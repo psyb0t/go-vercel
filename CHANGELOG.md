@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.39.0, 2026-12-01
+
+- Breaking: the audit log event payload types `UserEventPayloadNNN` are renumbered and reshaped. `UserEventPayload281` loses `Set` and `UnmarshalJSON`, and `UserEventPayload248`, `250` to `254` and `256` lose fields such as `OrganizationSlug`, `TargetUser`, `Avatar`, `Slug`, `DirectoryId` and `TeamId`. Matching `UserEvent_Payload_NNN_*` helper types are removed.
+- Added `UserEventPayload282` with `Set` and `UnmarshalJSON`, and `UserEvent_Payload.FromUserEventPayload558` to `561` with the matching `Merge*` methods.
+- Breaking: the element type of `AggregateEvents200JSONResponseBodyData0` and `AggregatePageviews200JSONResponseBodyData0` changes, so the `As*`, `From*` and `Merge*` methods on `AggregateEvents200JSONResponseBody_Data` and `AggregatePageviews200JSONResponseBody_Data` change signature. Added `BotCategory`, `BotName` and `BotStatus` to these rows and to `CountEvents200JSONResponseBodyData0` and `CountPageviews200JSONResponseBodyData0`.
+- Breaking: the `Builder` field of `CancelDeployment200JSONResponseBodyServices0` and `Services1`, and the `CreateDeployment` and `GetDeployment` equivalents, changes type. Added `Image` and `Proxy` to the `Services1` types, with `ProxyMatcher0` and `ProxyMatcher1` types.
+- Breaking: `ListOrganizationsResponse.JSON200` and `GetJSON200` change type because `Organization` gains `RequiresAuthentication`. Added `OrganizationRequiresAuthentication` with `True` and `False` constants.
+- Added `ListEventTypeName` and `ListEventTypeReplacedBy` constants for project transfer request events and `OrganizationAdminGrant`, for example `ListEventTypeNameProjectTransferRequestAccepted`.
+- Generated code is redistributed across the `client_NNN.gen.go` files.
+
 ## v0.38.1, 2026-11-27
 
 - Updated the doc comments of `UpdateTeamMember`, `UpdateTeamMemberWithBody`, `UpdateTeamMemberWithResponse` and `UpdateTeamMemberWithBodyWithResponse`. A pending membership superseded by Directory Sync cannot receive direct v0 roles.

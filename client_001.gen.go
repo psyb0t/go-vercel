@@ -4269,6 +4269,7 @@ const (
 	ListEventTypeNameAdminObservabilityDisabled                          ListEventTypeName = "admin-observability-disabled"
 	ListEventTypeNameAdminPlanUpdated                                    ListEventTypeName = "admin-plan-updated"
 	ListEventTypeNameAdminPreviewDeploymentSuffixClear                   ListEventTypeName = "admin-preview-deployment-suffix-clear"
+	ListEventTypeNameAdminProjectTransferRequestCanceled                 ListEventTypeName = "admin-project-transfer-request-canceled"
 	ListEventTypeNameAdminSamlIdpMaterialDeleted                         ListEventTypeName = "admin-saml-idp-material-deleted"
 	ListEventTypeNameAdminSamlIdpMaterialSet                             ListEventTypeName = "admin-saml-idp-material-set"
 	ListEventTypeNameAdminSamlSpSigningKeyCreated                        ListEventTypeName = "admin-saml-sp-signing-key-created"
@@ -4676,6 +4677,7 @@ const (
 	ListEventTypeNameOidcPolicyDeleted                                   ListEventTypeName = "oidc-policy-deleted"
 	ListEventTypeNameOidcPolicyUpdated                                   ListEventTypeName = "oidc-policy-updated"
 	ListEventTypeNameOidcPolicyUsedToObtainAppToken                      ListEventTypeName = "oidc-policy-used-to-obtain-app-token"
+	ListEventTypeNameOrganizationAdminGrant                              ListEventTypeName = "organization-admin-grant"
 	ListEventTypeNameOrganizationAdminInviteRevoked                      ListEventTypeName = "organization-admin-invite-revoked"
 	ListEventTypeNameOrganizationAdminRemoved                            ListEventTypeName = "organization-admin-removed"
 	ListEventTypeNameOrganizationAvatarUpdate                            ListEventTypeName = "organization-avatar-update"
@@ -4861,6 +4863,11 @@ const (
 	ListEventTypeNameProjectSpeedInsightsFreeDataStarted                 ListEventTypeName = "project-speed-insights-free-data-started"
 	ListEventTypeNameProjectSsoProtection                                ListEventTypeName = "project-sso-protection"
 	ListEventTypeNameProjectStaticIpsUpdated                             ListEventTypeName = "project-static-ips-updated"
+	ListEventTypeNameProjectTransferRequestAccepted                      ListEventTypeName = "project-transfer-request-accepted"
+	ListEventTypeNameProjectTransferRequestCanceled                      ListEventTypeName = "project-transfer-request-canceled"
+	ListEventTypeNameProjectTransferRequestCreated                       ListEventTypeName = "project-transfer-request-created"
+	ListEventTypeNameProjectTransferRequestRejected                      ListEventTypeName = "project-transfer-request-rejected"
+	ListEventTypeNameProjectTransferRequestRejectedByDestination         ListEventTypeName = "project-transfer-request-rejected-by-destination"
 	ListEventTypeNameProjectTrustedIps                                   ListEventTypeName = "project-trusted-ips"
 	ListEventTypeNameProjectTrustedSources                               ListEventTypeName = "project-trusted-sources"
 	ListEventTypeNameProjectUnpaused                                     ListEventTypeName = "project-unpaused"
@@ -5122,6 +5129,8 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameAdminPlanUpdated:
 		return true
 	case ListEventTypeNameAdminPreviewDeploymentSuffixClear:
+		return true
+	case ListEventTypeNameAdminProjectTransferRequestCanceled:
 		return true
 	case ListEventTypeNameAdminSamlIdpMaterialDeleted:
 		return true
@@ -5937,6 +5946,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameOidcPolicyUsedToObtainAppToken:
 		return true
+	case ListEventTypeNameOrganizationAdminGrant:
+		return true
 	case ListEventTypeNameOrganizationAdminInviteRevoked:
 		return true
 	case ListEventTypeNameOrganizationAdminRemoved:
@@ -6306,6 +6317,16 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameProjectSsoProtection:
 		return true
 	case ListEventTypeNameProjectStaticIpsUpdated:
+		return true
+	case ListEventTypeNameProjectTransferRequestAccepted:
+		return true
+	case ListEventTypeNameProjectTransferRequestCanceled:
+		return true
+	case ListEventTypeNameProjectTransferRequestCreated:
+		return true
+	case ListEventTypeNameProjectTransferRequestRejected:
+		return true
+	case ListEventTypeNameProjectTransferRequestRejectedByDestination:
 		return true
 	case ListEventTypeNameProjectTrustedIps:
 		return true
@@ -6798,6 +6819,7 @@ const (
 	ListEventTypeReplacedByAdminObservabilityDisabled                          ListEventTypeReplacedBy = "admin-observability-disabled"
 	ListEventTypeReplacedByAdminPlanUpdated                                    ListEventTypeReplacedBy = "admin-plan-updated"
 	ListEventTypeReplacedByAdminPreviewDeploymentSuffixClear                   ListEventTypeReplacedBy = "admin-preview-deployment-suffix-clear"
+	ListEventTypeReplacedByAdminProjectTransferRequestCanceled                 ListEventTypeReplacedBy = "admin-project-transfer-request-canceled"
 	ListEventTypeReplacedByAdminSamlIdpMaterialDeleted                         ListEventTypeReplacedBy = "admin-saml-idp-material-deleted"
 	ListEventTypeReplacedByAdminSamlIdpMaterialSet                             ListEventTypeReplacedBy = "admin-saml-idp-material-set"
 	ListEventTypeReplacedByAdminSamlSpSigningKeyCreated                        ListEventTypeReplacedBy = "admin-saml-sp-signing-key-created"
@@ -7205,6 +7227,7 @@ const (
 	ListEventTypeReplacedByOidcPolicyDeleted                                   ListEventTypeReplacedBy = "oidc-policy-deleted"
 	ListEventTypeReplacedByOidcPolicyUpdated                                   ListEventTypeReplacedBy = "oidc-policy-updated"
 	ListEventTypeReplacedByOidcPolicyUsedToObtainAppToken                      ListEventTypeReplacedBy = "oidc-policy-used-to-obtain-app-token"
+	ListEventTypeReplacedByOrganizationAdminGrant                              ListEventTypeReplacedBy = "organization-admin-grant"
 	ListEventTypeReplacedByOrganizationAdminInviteRevoked                      ListEventTypeReplacedBy = "organization-admin-invite-revoked"
 	ListEventTypeReplacedByOrganizationAdminRemoved                            ListEventTypeReplacedBy = "organization-admin-removed"
 	ListEventTypeReplacedByOrganizationAvatarUpdate                            ListEventTypeReplacedBy = "organization-avatar-update"
@@ -7390,6 +7413,11 @@ const (
 	ListEventTypeReplacedByProjectSpeedInsightsFreeDataStarted                 ListEventTypeReplacedBy = "project-speed-insights-free-data-started"
 	ListEventTypeReplacedByProjectSsoProtection                                ListEventTypeReplacedBy = "project-sso-protection"
 	ListEventTypeReplacedByProjectStaticIpsUpdated                             ListEventTypeReplacedBy = "project-static-ips-updated"
+	ListEventTypeReplacedByProjectTransferRequestAccepted                      ListEventTypeReplacedBy = "project-transfer-request-accepted"
+	ListEventTypeReplacedByProjectTransferRequestCanceled                      ListEventTypeReplacedBy = "project-transfer-request-canceled"
+	ListEventTypeReplacedByProjectTransferRequestCreated                       ListEventTypeReplacedBy = "project-transfer-request-created"
+	ListEventTypeReplacedByProjectTransferRequestRejected                      ListEventTypeReplacedBy = "project-transfer-request-rejected"
+	ListEventTypeReplacedByProjectTransferRequestRejectedByDestination         ListEventTypeReplacedBy = "project-transfer-request-rejected-by-destination"
 	ListEventTypeReplacedByProjectTrustedIps                                   ListEventTypeReplacedBy = "project-trusted-ips"
 	ListEventTypeReplacedByProjectTrustedSources                               ListEventTypeReplacedBy = "project-trusted-sources"
 	ListEventTypeReplacedByProjectUnpaused                                     ListEventTypeReplacedBy = "project-unpaused"
@@ -7651,6 +7679,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByAdminPlanUpdated:
 		return true
 	case ListEventTypeReplacedByAdminPreviewDeploymentSuffixClear:
+		return true
+	case ListEventTypeReplacedByAdminProjectTransferRequestCanceled:
 		return true
 	case ListEventTypeReplacedByAdminSamlIdpMaterialDeleted:
 		return true
@@ -8466,6 +8496,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByOidcPolicyUsedToObtainAppToken:
 		return true
+	case ListEventTypeReplacedByOrganizationAdminGrant:
+		return true
 	case ListEventTypeReplacedByOrganizationAdminInviteRevoked:
 		return true
 	case ListEventTypeReplacedByOrganizationAdminRemoved:
@@ -8835,6 +8867,16 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByProjectSsoProtection:
 		return true
 	case ListEventTypeReplacedByProjectStaticIpsUpdated:
+		return true
+	case ListEventTypeReplacedByProjectTransferRequestAccepted:
+		return true
+	case ListEventTypeReplacedByProjectTransferRequestCanceled:
+		return true
+	case ListEventTypeReplacedByProjectTransferRequestCreated:
+		return true
+	case ListEventTypeReplacedByProjectTransferRequestRejected:
+		return true
+	case ListEventTypeReplacedByProjectTransferRequestRejectedByDestination:
 		return true
 	case ListEventTypeReplacedByProjectTrustedIps:
 		return true
@@ -9783,6 +9825,24 @@ const (
 func (e OrderTooExpensiveStatus) Valid() bool {
 	switch e {
 	case OrderTooExpensiveStatusN400:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OrganizationRequiresAuthentication.
+const (
+	OrganizationRequiresAuthenticationFalse OrganizationRequiresAuthentication = false
+	OrganizationRequiresAuthenticationTrue  OrganizationRequiresAuthentication = true
+)
+
+// Valid indicates whether the value is a known member of the OrganizationRequiresAuthentication enum.
+func (e OrganizationRequiresAuthentication) Valid() bool {
+	switch e {
+	case OrganizationRequiresAuthenticationFalse:
+		return true
+	case OrganizationRequiresAuthenticationTrue:
 		return true
 	default:
 		return false
@@ -19949,57 +20009,3 @@ func (e UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimits)
 		return false
 	}
 }
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends1IsDefaultApp.
-const (
-	UserEventPayload244PrevProjectMicrofrontends1IsDefaultAppFalse UserEventPayload244PrevProjectMicrofrontends1IsDefaultApp = false
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends1IsDefaultApp enum.
-func (e UserEventPayload244PrevProjectMicrofrontends1IsDefaultApp) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends1IsDefaultAppFalse:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends1RouteObservabilityToThisProject.
-const (
-	UserEventPayload244PrevProjectMicrofrontends1RouteObservabilityToThisProjectFalse UserEventPayload244PrevProjectMicrofrontends1RouteObservabilityToThisProject = false
-	UserEventPayload244PrevProjectMicrofrontends1RouteObservabilityToThisProjectTrue  UserEventPayload244PrevProjectMicrofrontends1RouteObservabilityToThisProject = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends1RouteObservabilityToThisProject enum.
-func (e UserEventPayload244PrevProjectMicrofrontends1RouteObservabilityToThisProject) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends1RouteObservabilityToThisProjectFalse:
-		return true
-	case UserEventPayload244PrevProjectMicrofrontends1RouteObservabilityToThisProjectTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends2Enabled.
-const (
-	UserEventPayload244PrevProjectMicrofrontends2EnabledFalse UserEventPayload244PrevProjectMicrofrontends2Enabled = false
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends2Enabled enum.
-func (e UserEventPayload244PrevProjectMicrofrontends2Enabled) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends2EnabledFalse:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends2FreeProjectForLegacyLimits.
-const (
-	UserEventPayload244PrevProjectMicrofrontends2FreeProjectForLegacyLimitsFalse UserEventPayload244PrevProjectMicrofrontends2FreeProjectForLegacyLimits = false
-	UserEventPayload244PrevProjectMicrofrontends2FreeProjectForLegacyLimitsTrue  UserEventPayload244PrevProjectMicrofrontends2FreeProjectForLegacyLimits = true
-)

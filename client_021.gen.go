@@ -16,6 +16,1041 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// AsRemoveProjectEnv200JSONResponseBody1Target1 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_Target as a RemoveProjectEnv200JSONResponseBody1Target1
+func (t RemoveProjectEnv200JSONResponseBody_1_Target) AsRemoveProjectEnv200JSONResponseBody1Target1() (RemoveProjectEnv200JSONResponseBody1Target1, error) {
+	var body RemoveProjectEnv200JSONResponseBody1Target1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1Target1 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_Target as the provided RemoveProjectEnv200JSONResponseBody1Target1
+func (t *RemoveProjectEnv200JSONResponseBody_1_Target) FromRemoveProjectEnv200JSONResponseBody1Target1(v RemoveProjectEnv200JSONResponseBody1Target1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1Target1 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_Target, using the provided RemoveProjectEnv200JSONResponseBody1Target1
+func (t *RemoveProjectEnv200JSONResponseBody_1_Target) MergeRemoveProjectEnv200JSONResponseBody1Target1(v RemoveProjectEnv200JSONResponseBody1Target1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RemoveProjectEnv200JSONResponseBody_1_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RemoveProjectEnv200JSONResponseBody_1_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint0 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint0
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint0() (RemoveProjectEnv200JSONResponseBody2ContentHint0, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint0 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint0
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint0(v RemoveProjectEnv200JSONResponseBody2ContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint0 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint0
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint0(v RemoveProjectEnv200JSONResponseBody2ContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint1 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint1
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint1() (RemoveProjectEnv200JSONResponseBody2ContentHint1, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint1 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint1
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint1(v RemoveProjectEnv200JSONResponseBody2ContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint1 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint1
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint1(v RemoveProjectEnv200JSONResponseBody2ContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint2 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint2
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint2() (RemoveProjectEnv200JSONResponseBody2ContentHint2, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint2 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint2
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint2(v RemoveProjectEnv200JSONResponseBody2ContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint2 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint2
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint2(v RemoveProjectEnv200JSONResponseBody2ContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint3 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint3
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint3() (RemoveProjectEnv200JSONResponseBody2ContentHint3, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint3 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint3
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint3(v RemoveProjectEnv200JSONResponseBody2ContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint3 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint3
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint3(v RemoveProjectEnv200JSONResponseBody2ContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint4 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint4
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint4() (RemoveProjectEnv200JSONResponseBody2ContentHint4, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint4 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint4
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint4(v RemoveProjectEnv200JSONResponseBody2ContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint4 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint4
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint4(v RemoveProjectEnv200JSONResponseBody2ContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint5 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint5
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint5() (RemoveProjectEnv200JSONResponseBody2ContentHint5, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint5 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint5
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint5(v RemoveProjectEnv200JSONResponseBody2ContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint5 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint5
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint5(v RemoveProjectEnv200JSONResponseBody2ContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint6 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint6
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint6() (RemoveProjectEnv200JSONResponseBody2ContentHint6, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint6 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint6
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint6(v RemoveProjectEnv200JSONResponseBody2ContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint6 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint6
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint6(v RemoveProjectEnv200JSONResponseBody2ContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint7 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint7
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint7() (RemoveProjectEnv200JSONResponseBody2ContentHint7, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint7 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint7
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint7(v RemoveProjectEnv200JSONResponseBody2ContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint7 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint7
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint7(v RemoveProjectEnv200JSONResponseBody2ContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint8 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint8
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint8() (RemoveProjectEnv200JSONResponseBody2ContentHint8, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint8 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint8
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint8(v RemoveProjectEnv200JSONResponseBody2ContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint8 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint8
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint8(v RemoveProjectEnv200JSONResponseBody2ContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint9 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint9
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint9() (RemoveProjectEnv200JSONResponseBody2ContentHint9, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint9 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint9
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint9(v RemoveProjectEnv200JSONResponseBody2ContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint9 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint9
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint9(v RemoveProjectEnv200JSONResponseBody2ContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint10 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint10
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint10() (RemoveProjectEnv200JSONResponseBody2ContentHint10, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint10 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint10
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint10(v RemoveProjectEnv200JSONResponseBody2ContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint10 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint10
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint10(v RemoveProjectEnv200JSONResponseBody2ContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint11 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint11
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint11() (RemoveProjectEnv200JSONResponseBody2ContentHint11, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint11 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint11
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint11(v RemoveProjectEnv200JSONResponseBody2ContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint11 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint11
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint11(v RemoveProjectEnv200JSONResponseBody2ContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint12 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint12
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint12() (RemoveProjectEnv200JSONResponseBody2ContentHint12, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint12 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint12
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint12(v RemoveProjectEnv200JSONResponseBody2ContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint12 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint12
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint12(v RemoveProjectEnv200JSONResponseBody2ContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint13 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint13
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint13() (RemoveProjectEnv200JSONResponseBody2ContentHint13, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint13 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint13
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint13(v RemoveProjectEnv200JSONResponseBody2ContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint13 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint13
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint13(v RemoveProjectEnv200JSONResponseBody2ContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint14 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint14
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint14() (RemoveProjectEnv200JSONResponseBody2ContentHint14, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint14 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint14
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint14(v RemoveProjectEnv200JSONResponseBody2ContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint14 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint14
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint14(v RemoveProjectEnv200JSONResponseBody2ContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint15 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint15
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint15() (RemoveProjectEnv200JSONResponseBody2ContentHint15, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint15 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint15
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint15(v RemoveProjectEnv200JSONResponseBody2ContentHint15) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint15 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint15
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint15(v RemoveProjectEnv200JSONResponseBody2ContentHint15) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2ContentHint16 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as a RemoveProjectEnv200JSONResponseBody2ContentHint16
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) AsRemoveProjectEnv200JSONResponseBody2ContentHint16() (RemoveProjectEnv200JSONResponseBody2ContentHint16, error) {
+	var body RemoveProjectEnv200JSONResponseBody2ContentHint16
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2ContentHint16 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint as the provided RemoveProjectEnv200JSONResponseBody2ContentHint16
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) FromRemoveProjectEnv200JSONResponseBody2ContentHint16(v RemoveProjectEnv200JSONResponseBody2ContentHint16) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2ContentHint16 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody2ContentHint16
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) MergeRemoveProjectEnv200JSONResponseBody2ContentHint16(v RemoveProjectEnv200JSONResponseBody2ContentHint16) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RemoveProjectEnv200JSONResponseBody_2_ContentHint) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RemoveProjectEnv200JSONResponseBody_2_ContentHint) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2Target0 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_Target as a RemoveProjectEnv200JSONResponseBody2Target0
+func (t RemoveProjectEnv200JSONResponseBody_2_Target) AsRemoveProjectEnv200JSONResponseBody2Target0() (RemoveProjectEnv200JSONResponseBody2Target0, error) {
+	var body RemoveProjectEnv200JSONResponseBody2Target0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2Target0 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_Target as the provided RemoveProjectEnv200JSONResponseBody2Target0
+func (t *RemoveProjectEnv200JSONResponseBody_2_Target) FromRemoveProjectEnv200JSONResponseBody2Target0(v RemoveProjectEnv200JSONResponseBody2Target0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2Target0 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_Target, using the provided RemoveProjectEnv200JSONResponseBody2Target0
+func (t *RemoveProjectEnv200JSONResponseBody_2_Target) MergeRemoveProjectEnv200JSONResponseBody2Target0(v RemoveProjectEnv200JSONResponseBody2Target0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2Target1 returns the union data inside the RemoveProjectEnv200JSONResponseBody_2_Target as a RemoveProjectEnv200JSONResponseBody2Target1
+func (t RemoveProjectEnv200JSONResponseBody_2_Target) AsRemoveProjectEnv200JSONResponseBody2Target1() (RemoveProjectEnv200JSONResponseBody2Target1, error) {
+	var body RemoveProjectEnv200JSONResponseBody2Target1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2Target1 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_2_Target as the provided RemoveProjectEnv200JSONResponseBody2Target1
+func (t *RemoveProjectEnv200JSONResponseBody_2_Target) FromRemoveProjectEnv200JSONResponseBody2Target1(v RemoveProjectEnv200JSONResponseBody2Target1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2Target1 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_2_Target, using the provided RemoveProjectEnv200JSONResponseBody2Target1
+func (t *RemoveProjectEnv200JSONResponseBody_2_Target) MergeRemoveProjectEnv200JSONResponseBody2Target1(v RemoveProjectEnv200JSONResponseBody2Target1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RemoveProjectEnv200JSONResponseBody_2_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RemoveProjectEnv200JSONResponseBody_2_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0 returns the union data inside the RemoveProjectEnv200JSONResponseBody as a RemoveProjectEnv200JSONResponseBody0
+func (t RemoveProjectEnv200JSONResponseBody) AsRemoveProjectEnv200JSONResponseBody0() (RemoveProjectEnv200JSONResponseBody0, error) {
+	var body RemoveProjectEnv200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody as the provided RemoveProjectEnv200JSONResponseBody0
+func (t *RemoveProjectEnv200JSONResponseBody) FromRemoveProjectEnv200JSONResponseBody0(v RemoveProjectEnv200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody, using the provided RemoveProjectEnv200JSONResponseBody0
+func (t *RemoveProjectEnv200JSONResponseBody) MergeRemoveProjectEnv200JSONResponseBody0(v RemoveProjectEnv200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1 returns the union data inside the RemoveProjectEnv200JSONResponseBody as a RemoveProjectEnv200JSONResponseBody1
+func (t RemoveProjectEnv200JSONResponseBody) AsRemoveProjectEnv200JSONResponseBody1() (RemoveProjectEnv200JSONResponseBody1, error) {
+	var body RemoveProjectEnv200JSONResponseBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody as the provided RemoveProjectEnv200JSONResponseBody1
+func (t *RemoveProjectEnv200JSONResponseBody) FromRemoveProjectEnv200JSONResponseBody1(v RemoveProjectEnv200JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody, using the provided RemoveProjectEnv200JSONResponseBody1
+func (t *RemoveProjectEnv200JSONResponseBody) MergeRemoveProjectEnv200JSONResponseBody1(v RemoveProjectEnv200JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody2 returns the union data inside the RemoveProjectEnv200JSONResponseBody as a RemoveProjectEnv200JSONResponseBody2
+func (t RemoveProjectEnv200JSONResponseBody) AsRemoveProjectEnv200JSONResponseBody2() (RemoveProjectEnv200JSONResponseBody2, error) {
+	var body RemoveProjectEnv200JSONResponseBody2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody2 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody as the provided RemoveProjectEnv200JSONResponseBody2
+func (t *RemoveProjectEnv200JSONResponseBody) FromRemoveProjectEnv200JSONResponseBody2(v RemoveProjectEnv200JSONResponseBody2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody2 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody, using the provided RemoveProjectEnv200JSONResponseBody2
+func (t *RemoveProjectEnv200JSONResponseBody) MergeRemoveProjectEnv200JSONResponseBody2(v RemoveProjectEnv200JSONResponseBody2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RemoveProjectEnv200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RemoveProjectEnv200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint0 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint0
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint0() (EditProjectEnv200JSONResponseBodyContentHint0, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint0 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint0
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint0(v EditProjectEnv200JSONResponseBodyContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint0 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint0
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint0(v EditProjectEnv200JSONResponseBodyContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint1 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint1
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint1() (EditProjectEnv200JSONResponseBodyContentHint1, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint1 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint1
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint1(v EditProjectEnv200JSONResponseBodyContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint1 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint1
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint1(v EditProjectEnv200JSONResponseBodyContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint2 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint2
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint2() (EditProjectEnv200JSONResponseBodyContentHint2, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint2 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint2
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint2(v EditProjectEnv200JSONResponseBodyContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint2 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint2
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint2(v EditProjectEnv200JSONResponseBodyContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint3 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint3
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint3() (EditProjectEnv200JSONResponseBodyContentHint3, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint3 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint3
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint3(v EditProjectEnv200JSONResponseBodyContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint3 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint3
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint3(v EditProjectEnv200JSONResponseBodyContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint4 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint4
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint4() (EditProjectEnv200JSONResponseBodyContentHint4, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint4 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint4
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint4(v EditProjectEnv200JSONResponseBodyContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint4 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint4
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint4(v EditProjectEnv200JSONResponseBodyContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint5 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint5
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint5() (EditProjectEnv200JSONResponseBodyContentHint5, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint5 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint5
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint5(v EditProjectEnv200JSONResponseBodyContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint5 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint5
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint5(v EditProjectEnv200JSONResponseBodyContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint6 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint6
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint6() (EditProjectEnv200JSONResponseBodyContentHint6, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint6 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint6
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint6(v EditProjectEnv200JSONResponseBodyContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint6 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint6
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint6(v EditProjectEnv200JSONResponseBodyContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint7 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint7
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint7() (EditProjectEnv200JSONResponseBodyContentHint7, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint7 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint7
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint7(v EditProjectEnv200JSONResponseBodyContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint7 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint7
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint7(v EditProjectEnv200JSONResponseBodyContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint8 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint8
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint8() (EditProjectEnv200JSONResponseBodyContentHint8, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint8 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint8
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint8(v EditProjectEnv200JSONResponseBodyContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint8 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint8
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint8(v EditProjectEnv200JSONResponseBodyContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint9 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint9
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint9() (EditProjectEnv200JSONResponseBodyContentHint9, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint9 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint9
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint9(v EditProjectEnv200JSONResponseBodyContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint9 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint9
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint9(v EditProjectEnv200JSONResponseBodyContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint10 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint10
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint10() (EditProjectEnv200JSONResponseBodyContentHint10, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint10 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint10
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint10(v EditProjectEnv200JSONResponseBodyContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint10 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint10
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint10(v EditProjectEnv200JSONResponseBodyContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint11 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint11
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint11() (EditProjectEnv200JSONResponseBodyContentHint11, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint11 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint11
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint11(v EditProjectEnv200JSONResponseBodyContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint11 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint11
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint11(v EditProjectEnv200JSONResponseBodyContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint12 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint12
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint12() (EditProjectEnv200JSONResponseBodyContentHint12, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint12 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint12
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint12(v EditProjectEnv200JSONResponseBodyContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint12 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint12
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint12(v EditProjectEnv200JSONResponseBodyContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint13 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint13
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint13() (EditProjectEnv200JSONResponseBodyContentHint13, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint13 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint13
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint13(v EditProjectEnv200JSONResponseBodyContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint13 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint13
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint13(v EditProjectEnv200JSONResponseBodyContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint14 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint14
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint14() (EditProjectEnv200JSONResponseBodyContentHint14, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromEditProjectEnv200JSONResponseBodyContentHint14 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint14
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint14(v EditProjectEnv200JSONResponseBodyContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeEditProjectEnv200JSONResponseBodyContentHint14 performs a merge with any union data inside the EditProjectEnv200JSONResponseBody_ContentHint, using the provided EditProjectEnv200JSONResponseBodyContentHint14
+func (t *EditProjectEnv200JSONResponseBody_ContentHint) MergeEditProjectEnv200JSONResponseBodyContentHint14(v EditProjectEnv200JSONResponseBodyContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsEditProjectEnv200JSONResponseBodyContentHint15 returns the union data inside the EditProjectEnv200JSONResponseBody_ContentHint as a EditProjectEnv200JSONResponseBodyContentHint15
+func (t EditProjectEnv200JSONResponseBody_ContentHint) AsEditProjectEnv200JSONResponseBodyContentHint15() (EditProjectEnv200JSONResponseBodyContentHint15, error) {
+	var body EditProjectEnv200JSONResponseBodyContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
 // FromEditProjectEnv200JSONResponseBodyContentHint15 overwrites any union data inside the EditProjectEnv200JSONResponseBody_ContentHint as the provided EditProjectEnv200JSONResponseBodyContentHint15
 func (t *EditProjectEnv200JSONResponseBody_ContentHint) FromEditProjectEnv200JSONResponseBodyContentHint15(v EditProjectEnv200JSONResponseBodyContentHint15) error {
 	b, err := json.Marshal(v)
@@ -4332,7 +5367,7 @@ type ClientInterface interface {
 
 	// RequestPromote Point production traffic to a given deployment
 	//
-	// Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint.
+	// Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: "production"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: "production"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment.
 	//
 	// Corresponds with POST /v10/projects/{projectId}/promote/{deploymentId} (the `RequestPromote` operationId).
 	RequestPromote(ctx context.Context, projectId string, deploymentId string, params *RequestPromoteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5414,7 +6449,7 @@ type ClientInterface interface {
 
 	// GetDeployments List deployments
 	//
-	// List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`.
+	// List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`.
 	//
 	// Corresponds with GET /v7/deployments (the `GetDeployments` operationId).
 	GetDeployments(ctx context.Context, params *GetDeploymentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -14972,7 +16007,7 @@ func (c *Client) CreateProjectEnv(ctx context.Context, idOrName string, params *
 
 // RequestPromote Point production traffic to a given deployment
 //
-// Allows users to promote a deployment to production. Note: This does NOT rebuild the deployment. If you need that, then call create-deployments endpoint.
+// Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: "production"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: "production"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment.
 //
 // Corresponds with POST /v10/projects/{projectId}/promote/{deploymentId} (the `RequestPromote` operationId).
 func (c *Client) RequestPromote(ctx context.Context, projectId string, deploymentId string, params *RequestPromoteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17397,7 +18432,7 @@ func (c *Client) ListAuthTokens(ctx context.Context, params *ListAuthTokensParam
 
 // GetDeployments List deployments
 //
-// List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`.
+// List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`.
 //
 // Corresponds with GET /v7/deployments (the `GetDeployments` operationId).
 func (c *Client) GetDeployments(ctx context.Context, params *GetDeploymentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -19050,1031 +20085,6 @@ func NewDeleteAiGatewayByokCredentialRequest(server string, credentialId string,
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetAiGatewayByokCredentialRequest constructs an http.Request for the GetAiGatewayByokCredential method
-func NewGetAiGatewayByokCredentialRequest(server string, credentialId string, params *GetAiGatewayByokCredentialParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "credentialId", credentialId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/byok-credentials/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.OwnerId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateAiGatewayByokCredentialRequest calls the generic UpdateAiGatewayByokCredential builder with application/json body
-func NewUpdateAiGatewayByokCredentialRequest(server string, credentialId string, params *UpdateAiGatewayByokCredentialParams, body UpdateAiGatewayByokCredentialJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAiGatewayByokCredentialRequestWithBody(server, credentialId, params, "application/json", bodyReader)
-}
-
-// NewUpdateAiGatewayByokCredentialRequestWithBody constructs an http.Request for the UpdateAiGatewayByokCredential method, with any body, and a specified content type
-func NewUpdateAiGatewayByokCredentialRequestWithBody(server string, credentialId string, params *UpdateAiGatewayByokCredentialParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "credentialId", credentialId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/byok-credentials/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.OwnerId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteAiGatewayRuleRequest constructs an http.Request for the DeleteAiGatewayRule method
-func NewDeleteAiGatewayRuleRequest(server string, params *DeleteAiGatewayRuleParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/rules")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ruleId", params.RuleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListAiGatewayRulesRequest constructs an http.Request for the ListAiGatewayRules method
-func NewListAiGatewayRulesRequest(server string, params *ListAiGatewayRulesParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/rules")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.IncludeDisabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeDisabled", *params.IncludeDisabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateAiGatewayRuleRequest calls the generic UpdateAiGatewayRule builder with application/json body
-func NewUpdateAiGatewayRuleRequest(server string, params *UpdateAiGatewayRuleParams, body UpdateAiGatewayRuleJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAiGatewayRuleRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewUpdateAiGatewayRuleRequestWithBody constructs an http.Request for the UpdateAiGatewayRule method, with any body, and a specified content type
-func NewUpdateAiGatewayRuleRequestWithBody(server string, params *UpdateAiGatewayRuleParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/rules")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewCreateAiGatewayRuleRequest calls the generic CreateAiGatewayRule builder with application/json body
-func NewCreateAiGatewayRuleRequest(server string, params *CreateAiGatewayRuleParams, body CreateAiGatewayRuleJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateAiGatewayRuleRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewCreateAiGatewayRuleRequestWithBody constructs an http.Request for the CreateAiGatewayRule method, with any body, and a specified content type
-func NewCreateAiGatewayRuleRequestWithBody(server string, params *CreateAiGatewayRuleParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/rules")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteAiGatewayVirtualModelConfigRequest constructs an http.Request for the DeleteAiGatewayVirtualModelConfig method
-func NewDeleteAiGatewayVirtualModelConfigRequest(server string, params *DeleteAiGatewayVirtualModelConfigParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/virtual-model-configs")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.OwnerId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "virtualModelSlug", params.VirtualModelSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.UpdatedBy != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "updatedBy", *params.UpdatedBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ActingIp != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actingIp", *params.ActingIp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ActingUserAgent != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "actingUserAgent", *params.ActingUserAgent, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetAiGatewayVirtualModelConfigRequest constructs an http.Request for the GetAiGatewayVirtualModelConfig method
-func NewGetAiGatewayVirtualModelConfigRequest(server string, params *GetAiGatewayVirtualModelConfigParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/virtual-model-configs")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.OwnerId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.VirtualModelSlug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "virtualModelSlug", *params.VirtualModelSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateAiGatewayVirtualModelConfigRequest calls the generic UpdateAiGatewayVirtualModelConfig builder with application/json body
-func NewUpdateAiGatewayVirtualModelConfigRequest(server string, params *UpdateAiGatewayVirtualModelConfigParams, body UpdateAiGatewayVirtualModelConfigJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAiGatewayVirtualModelConfigRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewUpdateAiGatewayVirtualModelConfigRequestWithBody constructs an http.Request for the UpdateAiGatewayVirtualModelConfig method, with any body, and a specified content type
-func NewUpdateAiGatewayVirtualModelConfigRequestWithBody(server string, params *UpdateAiGatewayVirtualModelConfigParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/virtual-model-configs")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewCreateAiGatewayVirtualModelConfigRequest calls the generic CreateAiGatewayVirtualModelConfig builder with application/json body
-func NewCreateAiGatewayVirtualModelConfigRequest(server string, params *CreateAiGatewayVirtualModelConfigParams, body CreateAiGatewayVirtualModelConfigJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateAiGatewayVirtualModelConfigRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewCreateAiGatewayVirtualModelConfigRequestWithBody constructs an http.Request for the CreateAiGatewayVirtualModelConfig method, with any body, and a specified content type
-func NewCreateAiGatewayVirtualModelConfigRequestWithBody(server string, params *CreateAiGatewayVirtualModelConfigParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/virtual-model-configs")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListAiGatewayVirtualModelConfigsRequest constructs an http.Request for the ListAiGatewayVirtualModelConfigs method
-func NewListAiGatewayVirtualModelConfigsRequest(server string, params *ListAiGatewayVirtualModelConfigsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/virtual-model-configs/list")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.OwnerId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.IncludeArchived != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeArchived", *params.IncludeArchived, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
