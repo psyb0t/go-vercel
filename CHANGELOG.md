@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.40.0, 2026-12-02
+
+- Breaking: the conditional bypass endpoints are removed. `CreateConditionalBypass`, `CreateConditionalBypassWithBody`, `UpdateConditionalBypass`, `UpdateConditionalBypassWithBody`, `GetConditionalBypass` and `DeleteConditionalBypass` are gone from `Client` and `ClientInterface`, as are the matching `*WithResponse` methods on `ClientWithResponses` and `ClientWithResponsesInterface`. The `CreateConditionalBypass200JSONResponseBody...` types and constants are removed too.
+- Added `ResolveConfiguration` and `ResolveConfigurationWithBody` on `ClientInterface`, with `ResolveConfigurationWithResponse` and `ResolveConfigurationWithBodyWithResponse` on `ClientWithResponsesInterface`. Added `NewResolveConfigurationRequest`, `NewResolveConfigurationRequestWithBody`, `ParseResolveConfigurationResponse`, `ResolveConfigurationJSONBody`, `ResolveConfigurationJSONRequestBody` and `ResolveConfigurationResponse`.
+- Breaking: the drain union types change. The `From*` and `Merge*` methods on `GetDrains200JSONResponseBody_Drains` and `GetAllLogDrains200JSONResponseBody_1_Drains` take new element types. `GetDrainResponse.JSON200` and `GetJSON200` change type.
+- Breaking: the project response bodies change type. This affects `JSON200` and `GetJSON200` on `CreateProjectResponse`, `GetProjectResponse`, `UpdateProjectResponse`, `UploadProjectAvatarResponse`, `DeleteProjectAvatarResponse`, `GetMicrofrontendsInGroupResponse` and `UpdateMicrofrontendsResponse`, and `GetProjects200JSONResponseBody2.Projects`.
+- Breaking: audit log payload types change. `UserEventPayload541` to `549` lose fields such as `ProtectionEnabled`, `Vulnerabilities`, `Configuration`, `Cadence`, `Tier` and `ChatId`, and `UserEventPayload543.Peering` and `UserEventPayload545.Team` change type. `UserEventPayload400ToWorkos` is removed.
+- Generated code is redistributed across the `client_NNN.gen.go` files, and `client_030.gen.go` is deleted.
+
 ## v0.39.0, 2026-12-01
 
 - Breaking: the audit log event payload types `UserEventPayloadNNN` are renumbered and reshaped. `UserEventPayload281` loses `Set` and `UnmarshalJSON`, and `UserEventPayload248`, `250` to `254` and `256` lose fields such as `OrganizationSlug`, `TargetUser`, `Avatar`, `Slug`, `DirectoryId` and `TeamId`. Matching `UserEvent_Payload_NNN_*` helper types are removed.

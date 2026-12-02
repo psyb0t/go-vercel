@@ -10,916 +10,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// UserEventPayload424BudgetIsActive Is the budget currently active for a customer
-type UserEventPayload424BudgetIsActive bool
-
-// UserEventPayload424BudgetPauseProjects Should all projects be paused if budget is exceeded
-type UserEventPayload424BudgetPauseProjects bool
-
-// UserEventPayload424BudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-type UserEventPayload424BudgetScope string
-
-// UserEventPayload424BudgetType defines model for UserEvent.Payload.424.Budget.Type.
-type UserEventPayload424BudgetType string
-
-// UserEventPayload425 The payload of the event, if requested.
-type UserEventPayload425 struct {
-	// Budget Represents a budget for tracking and notifying teams on their spending.
-	Budget struct {
-		// CreatedAt Date time when budget is created
-		CreatedAt float32 `json:"createdAt"`
-
-		// FixedBudget Budget amount (USD / dollars)
-		FixedBudget float32 `json:"fixedBudget"`
-
-		// Id Sort key that needs to be unique per teamId
-		Id string `json:"id"`
-
-		// IsActive Is the budget currently active for a customer
-		IsActive   UserEventPayload425BudgetIsActive `json:"isActive"`
-		NotifiedAt []float32                         `json:"notifiedAt"`
-
-		// PauseProjects Should all projects be paused if budget is exceeded
-		PauseProjects *UserEventPayload425BudgetPauseProjects `json:"pauseProjects,omitempty"`
-		PreviousSpend []float32                               `json:"previousSpend"`
-
-		// Scope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-		Scope *UserEventPayload425BudgetScope `json:"scope,omitempty"`
-
-		// ScopeId What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.
-		ScopeId *string `json:"scopeId,omitempty"`
-
-		// TeamId Partition key
-		TeamId string                        `json:"teamId"`
-		Type   UserEventPayload425BudgetType `json:"type"`
-
-		// UpdatedAt Date time when budget is updated last
-		UpdatedAt *float32 `json:"updatedAt,omitempty"`
-
-		// WebhookId Webhook id that corresponds to a webhook in Cosmos webhook collection
-		WebhookId *string `json:"webhookId,omitempty"`
-	} `json:"budget"`
-
-	// ProjectId Stored for project budgets. Same value as `budget.scopeId`.
-	ProjectId   *string `json:"projectId,omitempty"`
-	ProjectName *string `json:"projectName,omitempty"`
-
-	// ScopeName Stored when activity clients can't resolve the name, as for products.
-	ScopeName *string `json:"scopeName,omitempty"`
-}
-
-// UserEventPayload425BudgetIsActive Is the budget currently active for a customer
-type UserEventPayload425BudgetIsActive bool
-
-// UserEventPayload425BudgetPauseProjects Should all projects be paused if budget is exceeded
-type UserEventPayload425BudgetPauseProjects bool
-
-// UserEventPayload425BudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-type UserEventPayload425BudgetScope string
-
-// UserEventPayload425BudgetType defines model for UserEvent.Payload.425.Budget.Type.
-type UserEventPayload425BudgetType string
-
-// UserEventPayload426 The payload of the event, if requested.
-type UserEventPayload426 struct {
-	// Budget Represents a budget for tracking and notifying teams on their spending.
-	Budget struct {
-		// CreatedAt Date time when budget is created
-		CreatedAt float32 `json:"createdAt"`
-
-		// FixedBudget Budget amount (USD / dollars)
-		FixedBudget float32 `json:"fixedBudget"`
-
-		// Id Sort key that needs to be unique per teamId
-		Id string `json:"id"`
-
-		// IsActive Is the budget currently active for a customer
-		IsActive   UserEventPayload426BudgetIsActive `json:"isActive"`
-		NotifiedAt []float32                         `json:"notifiedAt"`
-
-		// PauseProjects Should all projects be paused if budget is exceeded
-		PauseProjects *UserEventPayload426BudgetPauseProjects `json:"pauseProjects,omitempty"`
-		PreviousSpend []float32                               `json:"previousSpend"`
-
-		// Scope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-		Scope *UserEventPayload426BudgetScope `json:"scope,omitempty"`
-
-		// ScopeId What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.
-		ScopeId *string `json:"scopeId,omitempty"`
-
-		// TeamId Partition key
-		TeamId string                        `json:"teamId"`
-		Type   UserEventPayload426BudgetType `json:"type"`
-
-		// UpdatedAt Date time when budget is updated last
-		UpdatedAt *float32 `json:"updatedAt,omitempty"`
-
-		// WebhookId Webhook id that corresponds to a webhook in Cosmos webhook collection
-		WebhookId *string `json:"webhookId,omitempty"`
-	} `json:"budget"`
-
-	// PrevBudget Represents a budget for tracking and notifying teams on their spending.
-	PrevBudget *struct {
-		// CreatedAt Date time when budget is created
-		CreatedAt float32 `json:"createdAt"`
-
-		// FixedBudget Budget amount (USD / dollars)
-		FixedBudget float32 `json:"fixedBudget"`
-
-		// Id Sort key that needs to be unique per teamId
-		Id string `json:"id"`
-
-		// IsActive Is the budget currently active for a customer
-		IsActive   UserEventPayload426PrevBudgetIsActive `json:"isActive"`
-		NotifiedAt []float32                             `json:"notifiedAt"`
-
-		// PauseProjects Should all projects be paused if budget is exceeded
-		PauseProjects *UserEventPayload426PrevBudgetPauseProjects `json:"pauseProjects,omitempty"`
-		PreviousSpend []float32                                   `json:"previousSpend"`
-
-		// Scope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-		Scope *UserEventPayload426PrevBudgetScope `json:"scope,omitempty"`
-
-		// ScopeId What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`.
-		ScopeId *string `json:"scopeId,omitempty"`
-
-		// TeamId Partition key
-		TeamId string                            `json:"teamId"`
-		Type   UserEventPayload426PrevBudgetType `json:"type"`
-
-		// UpdatedAt Date time when budget is updated last
-		UpdatedAt *float32 `json:"updatedAt,omitempty"`
-
-		// WebhookId Webhook id that corresponds to a webhook in Cosmos webhook collection
-		WebhookId *string `json:"webhookId,omitempty"`
-	} `json:"prevBudget,omitempty"`
-	PrevWebhookUrl *string `json:"prevWebhookUrl,omitempty"`
-
-	// ProjectId Stored for project budgets. Same value as `budget.scopeId`.
-	ProjectId *string `json:"projectId,omitempty"`
-
-	// ProjectName Injected at read time from `payload.projectId`.
-	ProjectName *string `json:"projectName,omitempty"`
-
-	// ScopeName Stored when activity clients can't resolve the name, as for products.
-	ScopeName  *string `json:"scopeName,omitempty"`
-	WebhookUrl *string `json:"webhookUrl,omitempty"`
-}
-
-// UserEventPayload426BudgetIsActive Is the budget currently active for a customer
-type UserEventPayload426BudgetIsActive bool
-
-// UserEventPayload426BudgetPauseProjects Should all projects be paused if budget is exceeded
-type UserEventPayload426BudgetPauseProjects bool
-
-// UserEventPayload426BudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-type UserEventPayload426BudgetScope string
-
-// UserEventPayload426BudgetType defines model for UserEvent.Payload.426.Budget.Type.
-type UserEventPayload426BudgetType string
-
-// UserEventPayload426PrevBudgetIsActive Is the budget currently active for a customer
-type UserEventPayload426PrevBudgetIsActive bool
-
-// UserEventPayload426PrevBudgetPauseProjects Should all projects be paused if budget is exceeded
-type UserEventPayload426PrevBudgetPauseProjects bool
-
-// UserEventPayload426PrevBudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-type UserEventPayload426PrevBudgetScope string
-
-// UserEventPayload426PrevBudgetType defines model for UserEvent.Payload.426.PrevBudget.Type.
-type UserEventPayload426PrevBudgetType string
-
-// UserEventPayload427 The payload of the event, if requested.
-type UserEventPayload427 struct {
-	ProjectId   *string `json:"projectId,omitempty"`
-	ProjectName *string `json:"projectName,omitempty"`
-	WebhookUrl  *string `json:"webhookUrl,omitempty"`
-}
-
-// UserEventPayload428 The payload of the event, if requested.
-type UserEventPayload428 struct {
-	StoreType UserEventPayload428StoreType `json:"storeType"`
-}
-
-// UserEventPayload428StoreType defines model for UserEvent.Payload.428.StoreType.
-type UserEventPayload428StoreType string
-
-// UserEventPayload429 The payload of the event, if requested.
-type UserEventPayload429 struct {
-	Store struct {
-		Id   string                       `json:"id"`
-		Name *string                      `json:"name,omitempty"`
-		Type UserEventPayload429StoreType `json:"type"`
-	} `json:"store"`
-}
-
-// UserEventPayload429StoreType defines model for UserEvent.Payload.429.Store.Type.
-type UserEventPayload429StoreType string
-
-// UserEventPayload430 The payload of the event, if requested.
-type UserEventPayload430 struct {
-	DestinationTeamId   string `json:"destinationTeamId"`
-	DestinationTeamName string `json:"destinationTeamName"`
-	Store               struct {
-		Id   string                       `json:"id"`
-		Name *string                      `json:"name,omitempty"`
-		Type UserEventPayload430StoreType `json:"type"`
-	} `json:"store"`
-}
-
-// UserEventPayload430StoreType defines model for UserEvent.Payload.430.Store.Type.
-type UserEventPayload430StoreType string
-
-// UserEventPayload431 The payload of the event, if requested.
-type UserEventPayload431 struct {
-	OriginTeamId   string `json:"originTeamId"`
-	OriginTeamName string `json:"originTeamName"`
-	Store          struct {
-		Id   string                       `json:"id"`
-		Name *string                      `json:"name,omitempty"`
-		Type UserEventPayload431StoreType `json:"type"`
-	} `json:"store"`
-}
-
-// UserEventPayload431StoreType defines model for UserEvent.Payload.431.Store.Type.
-type UserEventPayload431StoreType string
-
-// UserEventPayload432 The payload of the event, if requested.
-type UserEventPayload432 struct {
-	Access                *UserEventPayload432Access `json:"access,omitempty"`
-	ComputeUnitsMax       *float32                   `json:"computeUnitsMax,omitempty"`
-	ComputeUnitsMin       *float32                   `json:"computeUnitsMin,omitempty"`
-	Id                    string                     `json:"id"`
-	Name                  *string                    `json:"name,omitempty"`
-	SuspendTimeoutSeconds *float32                   `json:"suspendTimeoutSeconds,omitempty"`
-	Type                  UserEventPayload432Type    `json:"type"`
-}
-
-// UserEventPayload432Access defines model for UserEvent.Payload.432.Access.
-type UserEventPayload432Access string
-
-// UserEventPayload432Type defines model for UserEvent.Payload.432.Type.
-type UserEventPayload432Type string
-
-// UserEventPayload433 The payload of the event, if requested.
-type UserEventPayload433 struct {
-	OwnerId *string `json:"ownerId,omitempty"`
-	Store   struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-	} `json:"store"`
-}
-
-// UserEventPayload434 The payload of the event, if requested.
-type UserEventPayload434 struct {
-	Access                *UserEventPayload434Access `json:"access,omitempty"`
-	ComputeUnitsMax       *float32                   `json:"computeUnitsMax,omitempty"`
-	ComputeUnitsMin       *float32                   `json:"computeUnitsMin,omitempty"`
-	Id                    string                     `json:"id"`
-	Locked                UserEventPayload434Locked  `json:"locked"`
-	Name                  *string                    `json:"name,omitempty"`
-	SuspendTimeoutSeconds *float32                   `json:"suspendTimeoutSeconds,omitempty"`
-	Type                  UserEventPayload434Type    `json:"type"`
-}
-
-// UserEventPayload434Access defines model for UserEvent.Payload.434.Access.
-type UserEventPayload434Access string
-
-// UserEventPayload434Locked defines model for UserEvent.Payload.434.Locked.
-type UserEventPayload434Locked bool
-
-// UserEventPayload434Type defines model for UserEvent.Payload.434.Type.
-type UserEventPayload434Type string
-
-// UserEventPayload435 The payload of the event, if requested.
-type UserEventPayload435 struct {
-	ActorId    *string                       `json:"actorId,omitempty"`
-	ActorType  *UserEventPayload435ActorType `json:"actorType,omitempty"`
-	CaseNumber *string                       `json:"caseNumber,omitempty"`
-	Client     *string                       `json:"client,omitempty"`
-	Reason     *string                       `json:"reason,omitempty"`
-}
-
-// UserEventPayload435ActorType defines model for UserEvent.Payload.435.ActorType.
-type UserEventPayload435ActorType string
-
-// UserEventPayload436 The payload of the event, if requested.
-type UserEventPayload436 struct {
-	Slug string `json:"slug"`
-}
-
-// UserEventPayload437 The payload of the event, if requested.
-type UserEventPayload437 struct {
-	BillingConsent UserEventPayload437BillingConsent `json:"billingConsent"`
-	Source         string                            `json:"source"`
-}
-
-// UserEventPayload437BillingConsent defines model for UserEvent.Payload.437.BillingConsent.
-type UserEventPayload437BillingConsent string
-
-// UserEventPayload438 The payload of the event, if requested.
-type UserEventPayload438 struct {
-	Action              UserEventPayload438Action            `json:"action"`
-	CodeReviewEnabled   UserEventPayload438CodeReviewEnabled `json:"codeReviewEnabled"`
-	CodeReviewSelection *struct {
-		Initial   UserEventPayload438CodeReviewSelectionInitial   `json:"initial"`
-		Submitted UserEventPayload438CodeReviewSelectionSubmitted `json:"submitted"`
-	} `json:"codeReviewSelection,omitempty"`
-	CumulativeBalance string                      `json:"cumulativeBalance"`
-	Endpoint          UserEventPayload438Endpoint `json:"endpoint"`
-	LedgerId          string                      `json:"ledgerId"`
-	Next              struct {
-		Enabled          UserEventPayload438NextEnabled `json:"enabled"`
-		MaximumOverdraft *string                        `json:"maximumOverdraft"`
-	} `json:"next"`
-	Previous struct {
-		Enabled          UserEventPayload438PreviousEnabled `json:"enabled"`
-		MaximumOverdraft *string                            `json:"maximumOverdraft"`
-	} `json:"previous"`
-	RemovedTopupIds       []string                                 `json:"removedTopupIds"`
-	Source                string                                   `json:"source"`
-	TopupCleanupCompleted UserEventPayload438TopupCleanupCompleted `json:"topupCleanupCompleted"`
-}
-
-// UserEventPayload438Action defines model for UserEvent.Payload.438.Action.
-type UserEventPayload438Action string
-
-// UserEventPayload438CodeReviewEnabled defines model for UserEvent.Payload.438.CodeReviewEnabled.
-type UserEventPayload438CodeReviewEnabled bool
-
-// UserEventPayload438CodeReviewSelectionInitial defines model for UserEvent.Payload.438.CodeReviewSelection.Initial.
-type UserEventPayload438CodeReviewSelectionInitial bool
-
-// UserEventPayload438CodeReviewSelectionSubmitted defines model for UserEvent.Payload.438.CodeReviewSelection.Submitted.
-type UserEventPayload438CodeReviewSelectionSubmitted bool
-
-// UserEventPayload438Endpoint defines model for UserEvent.Payload.438.Endpoint.
-type UserEventPayload438Endpoint string
-
-// UserEventPayload438NextEnabled defines model for UserEvent.Payload.438.Next.Enabled.
-type UserEventPayload438NextEnabled bool
-
-// UserEventPayload438PreviousEnabled defines model for UserEvent.Payload.438.Previous.Enabled.
-type UserEventPayload438PreviousEnabled bool
-
-// UserEventPayload438TopupCleanupCompleted defines model for UserEvent.Payload.438.TopupCleanupCompleted.
-type UserEventPayload438TopupCleanupCompleted bool
-
-// UserEventPayload439 The payload of the event, if requested.
-type UserEventPayload439 struct {
-	Action              *UserEventPayload439Action `json:"action,omitempty"`
-	CodeReviewSelection *struct {
-		Initial   UserEventPayload439CodeReviewSelectionInitial   `json:"initial"`
-		Submitted UserEventPayload439CodeReviewSelectionSubmitted `json:"submitted"`
-	} `json:"codeReviewSelection,omitempty"`
-	Endpoint *UserEventPayload439Endpoint `json:"endpoint,omitempty"`
-
-	// Next Automatic code review settings
-	Next struct {
-		// Enabled Whether automatic code reviews are enabled
-		Enabled UserEventPayload439NextEnabled `json:"enabled"`
-
-		// IncludeDrafts Whether to include draft pull requests in automatic reviews
-		IncludeDrafts UserEventPayload439NextIncludeDrafts `json:"includeDrafts"`
-
-		// Scope Which repository visibilities get automatic reviews
-		Scope UserEventPayload439NextScope `json:"scope"`
-
-		// SelectedRepos GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'.
-		SelectedRepos *[]string `json:"selectedRepos,omitempty"`
-	} `json:"next"`
-
-	// Previous Automatic code review settings
-	Previous *struct {
-		// Enabled Whether automatic code reviews are enabled
-		Enabled UserEventPayload439PreviousEnabled `json:"enabled"`
-
-		// IncludeDrafts Whether to include draft pull requests in automatic reviews
-		IncludeDrafts UserEventPayload439PreviousIncludeDrafts `json:"includeDrafts"`
-
-		// Scope Which repository visibilities get automatic reviews
-		Scope UserEventPayload439PreviousScope `json:"scope"`
-
-		// SelectedRepos GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'.
-		SelectedRepos *[]string `json:"selectedRepos,omitempty"`
-	} `json:"previous,omitempty"`
-
-	// Source Caller-reported surface, not proof of a browser interaction or consent.
-	Source *string `json:"source,omitempty"`
-}
-
-// UserEventPayload439Action defines model for UserEvent.Payload.439.Action.
-type UserEventPayload439Action string
-
-// UserEventPayload439CodeReviewSelectionInitial defines model for UserEvent.Payload.439.CodeReviewSelection.Initial.
-type UserEventPayload439CodeReviewSelectionInitial bool
-
-// UserEventPayload439CodeReviewSelectionSubmitted defines model for UserEvent.Payload.439.CodeReviewSelection.Submitted.
-type UserEventPayload439CodeReviewSelectionSubmitted bool
-
-// UserEventPayload439Endpoint defines model for UserEvent.Payload.439.Endpoint.
-type UserEventPayload439Endpoint string
-
-// UserEventPayload439NextEnabled Whether automatic code reviews are enabled
-type UserEventPayload439NextEnabled bool
-
-// UserEventPayload439NextIncludeDrafts Whether to include draft pull requests in automatic reviews
-type UserEventPayload439NextIncludeDrafts bool
-
-// UserEventPayload439NextScope Which repository visibilities get automatic reviews
-type UserEventPayload439NextScope string
-
-// UserEventPayload439PreviousEnabled Whether automatic code reviews are enabled
-type UserEventPayload439PreviousEnabled bool
-
-// UserEventPayload439PreviousIncludeDrafts Whether to include draft pull requests in automatic reviews
-type UserEventPayload439PreviousIncludeDrafts bool
-
-// UserEventPayload439PreviousScope Which repository visibilities get automatic reviews
-type UserEventPayload439PreviousScope string
-
-// UserEventPayload440 The payload of the event, if requested.
-type UserEventPayload440 struct {
-	// Next Mirrors the `security-review` setting value in `@api/api-settings`.
-	Next struct {
-		Enabled         UserEventPayload440NextEnabled          `json:"enabled"`
-		ProjectIds      *[]string                               `json:"projectIds,omitempty"`
-		ProjectScope    UserEventPayload440NextProjectScope     `json:"projectScope"`
-		RepositoryScope *UserEventPayload440NextRepositoryScope `json:"repositoryScope,omitempty"`
-	} `json:"next"`
-
-	// Previous Mirrors the `security-review` setting value in `@api/api-settings`.
-	Previous struct {
-		Enabled         UserEventPayload440PreviousEnabled          `json:"enabled"`
-		ProjectIds      *[]string                                   `json:"projectIds,omitempty"`
-		ProjectScope    UserEventPayload440PreviousProjectScope     `json:"projectScope"`
-		RepositoryScope *UserEventPayload440PreviousRepositoryScope `json:"repositoryScope,omitempty"`
-	} `json:"previous"`
-}
-
-// UserEventPayload440NextEnabled defines model for UserEvent.Payload.440.Next.Enabled.
-type UserEventPayload440NextEnabled bool
-
-// UserEventPayload440NextProjectScope defines model for UserEvent.Payload.440.Next.ProjectScope.
-type UserEventPayload440NextProjectScope string
-
-// UserEventPayload440NextRepositoryScope defines model for UserEvent.Payload.440.Next.RepositoryScope.
-type UserEventPayload440NextRepositoryScope string
-
-// UserEventPayload440PreviousEnabled defines model for UserEvent.Payload.440.Previous.Enabled.
-type UserEventPayload440PreviousEnabled bool
-
-// UserEventPayload440PreviousProjectScope defines model for UserEvent.Payload.440.Previous.ProjectScope.
-type UserEventPayload440PreviousProjectScope string
-
-// UserEventPayload440PreviousRepositoryScope defines model for UserEvent.Payload.440.Previous.RepositoryScope.
-type UserEventPayload440PreviousRepositoryScope string
-
-// UserEventPayload441 The payload of the event, if requested.
-type UserEventPayload441 struct {
-	Next struct {
-		AttachScreenshots *UserEventPayload441NextAttachScreenshots `json:"attachScreenshots,omitempty"`
-		Enabled           UserEventPayload441NextEnabled            `json:"enabled"`
-		RepositoryScope   *UserEventPayload441NextRepositoryScope   `json:"repositoryScope,omitempty"`
-	} `json:"next"`
-	Previous struct {
-		AttachScreenshots *UserEventPayload441PreviousAttachScreenshots `json:"attachScreenshots,omitempty"`
-		Enabled           UserEventPayload441PreviousEnabled            `json:"enabled"`
-		RepositoryScope   *UserEventPayload441PreviousRepositoryScope   `json:"repositoryScope,omitempty"`
-	} `json:"previous"`
-}
-
-// UserEventPayload441NextAttachScreenshots defines model for UserEvent.Payload.441.Next.AttachScreenshots.
-type UserEventPayload441NextAttachScreenshots bool
-
-// UserEventPayload441NextEnabled defines model for UserEvent.Payload.441.Next.Enabled.
-type UserEventPayload441NextEnabled bool
-
-// UserEventPayload441NextRepositoryScope defines model for UserEvent.Payload.441.Next.RepositoryScope.
-type UserEventPayload441NextRepositoryScope string
-
-// UserEventPayload441PreviousAttachScreenshots defines model for UserEvent.Payload.441.Previous.AttachScreenshots.
-type UserEventPayload441PreviousAttachScreenshots bool
-
-// UserEventPayload441PreviousEnabled defines model for UserEvent.Payload.441.Previous.Enabled.
-type UserEventPayload441PreviousEnabled bool
-
-// UserEventPayload441PreviousRepositoryScope defines model for UserEvent.Payload.441.Previous.RepositoryScope.
-type UserEventPayload441PreviousRepositoryScope string
-
-// UserEventPayload442 The payload of the event, if requested.
-type UserEventPayload442 struct {
-	Amount               string  `json:"amount"`
-	Currency             string  `json:"currency"`
-	ExpiresAt            string  `json:"expiresAt"`
-	TrialCreditsIssuedAt float32 `json:"trialCreditsIssuedAt"`
-}
-
-// UserEventPayload443 The payload of the event, if requested.
-type UserEventPayload443 struct {
-	EventId    string  `json:"eventId"`
-	OccurredAt float32 `json:"occurredAt"`
-	SessionId  string  `json:"sessionId"`
-
-	// SessionKind Currently emitted session kinds: chat, investigation.
-	SessionKind string `json:"sessionKind"`
-
-	// Surface Currently emitted surfaces: dashboard, internal, slack, automation, github.
-	Surface string `json:"surface"`
-}
-
-// UserEventPayload444 The payload of the event, if requested.
-type UserEventPayload444 struct {
-	ElevatedScopeCount float32 `json:"elevatedScopeCount"`
-
-	// ElevatedScopes Requested Vercel scopes that are not included in the baseline token.
-	ElevatedScopes   []string `json:"elevatedScopes"`
-	EventId          string   `json:"eventId"`
-	GithubScopeCount float32  `json:"githubScopeCount"`
-
-	// GithubScopes External GitHub scopes requested by the plan; these are not Vercel token scopes.
-	GithubScopes     []string `json:"githubScopes"`
-	MergedScopeCount float32  `json:"mergedScopeCount"`
-
-	// MergedScopes Baseline plus elevated Vercel scopes used when minting scoped tokens.
-	MergedScopes        []string `json:"mergedScopes"`
-	OccurredAt          float32  `json:"occurredAt"`
-	PlanId              string   `json:"planId"`
-	RequestedScopeCount float32  `json:"requestedScopeCount"`
-
-	// RequestedScopes Scopes requested by the model-authored plan.
-	RequestedScopes []string `json:"requestedScopes"`
-	SessionId       string   `json:"sessionId"`
-
-	// SessionKind Currently emitted session kinds: chat, investigation.
-	SessionKind string `json:"sessionKind"`
-
-	// Surface Currently emitted surfaces: dashboard, internal, slack, automation, github.
-	Surface string `json:"surface"`
-}
-
-// UserEventPayload445 The payload of the event, if requested.
-type UserEventPayload445 struct {
-	BranchRef *string `json:"branchRef"`
-	CommitSha *string `json:"commitSha,omitempty"`
-
-	// DeploymentId Null for a repository's findings and those of an undeployed commit.
-	DeploymentId *string `json:"deploymentId"`
-
-	// Environment Null for a repository's findings.
-	Environment       *string  `json:"environment"`
-	EventId           string   `json:"eventId"`
-	FindingId         string   `json:"findingId"`
-	FindingNumber     float32  `json:"findingNumber"`
-	OccurredAt        float32  `json:"occurredAt"`
-	PullRequestNumber *float32 `json:"pullRequestNumber,omitempty"`
-
-	// Repository The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.
-	Repository *string `json:"repository,omitempty"`
-	SessionId  string  `json:"sessionId"`
-
-	// SessionKind Currently emitted session kinds: chat, investigation.
-	SessionKind string `json:"sessionKind"`
-	Severity    string `json:"severity"`
-
-	// Surface Currently emitted surfaces: dashboard, internal, slack, automation, github.
-	Surface  string `json:"surface"`
-	TargetId string `json:"targetId"`
-
-	// TargetKind A repository's findings are in code no project runs.
-	TargetKind         UserEventPayload445TargetKind `json:"targetKind"`
-	TargetName         string                        `json:"targetName"`
-	VulnerabilityClass string                        `json:"vulnerabilityClass"`
-}
-
-// UserEventPayload445TargetKind A repository's findings are in code no project runs.
-type UserEventPayload445TargetKind string
-
-// UserEventPayload446 The payload of the event, if requested.
-type UserEventPayload446 struct {
-	BranchRef   *string                        `json:"branchRef"`
-	CloseReason UserEventPayload446CloseReason `json:"closeReason"`
-	CommitSha   *string                        `json:"commitSha,omitempty"`
-
-	// DeploymentId Null for a repository's findings and those of an undeployed commit.
-	DeploymentId *string `json:"deploymentId"`
-
-	// Environment Null for a repository's findings.
-	Environment       *string  `json:"environment"`
-	EventId           string   `json:"eventId"`
-	FindingId         string   `json:"findingId"`
-	FindingNumber     float32  `json:"findingNumber"`
-	OccurredAt        float32  `json:"occurredAt"`
-	PullRequestNumber *float32 `json:"pullRequestNumber,omitempty"`
-
-	// Repository The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.
-	Repository *string `json:"repository,omitempty"`
-	SessionId  string  `json:"sessionId"`
-
-	// SessionKind Currently emitted session kinds: chat, investigation.
-	SessionKind string `json:"sessionKind"`
-	Severity    string `json:"severity"`
-
-	// Surface Currently emitted surfaces: dashboard, internal, slack, automation, github.
-	Surface  string `json:"surface"`
-	TargetId string `json:"targetId"`
-
-	// TargetKind A repository's findings are in code no project runs.
-	TargetKind         UserEventPayload446TargetKind `json:"targetKind"`
-	TargetName         string                        `json:"targetName"`
-	VulnerabilityClass string                        `json:"vulnerabilityClass"`
-}
-
-// UserEventPayload446CloseReason defines model for UserEvent.Payload.446.CloseReason.
-type UserEventPayload446CloseReason string
-
-// UserEventPayload446TargetKind A repository's findings are in code no project runs.
-type UserEventPayload446TargetKind string
-
-// UserEventPayload447 The payload of the event, if requested.
-type UserEventPayload447 struct {
-	BranchRef *string `json:"branchRef"`
-	CommitSha *string `json:"commitSha,omitempty"`
-
-	// DeploymentId Null for a repository's findings and those of an undeployed commit.
-	DeploymentId    *string                            `json:"deploymentId"`
-	DismissalReason UserEventPayload447DismissalReason `json:"dismissalReason"`
-
-	// Environment Null for a repository's findings.
-	Environment       *string  `json:"environment"`
-	EventId           string   `json:"eventId"`
-	FindingId         string   `json:"findingId"`
-	FindingNumber     float32  `json:"findingNumber"`
-	OccurredAt        float32  `json:"occurredAt"`
-	PullRequestNumber *float32 `json:"pullRequestNumber,omitempty"`
-
-	// Repository The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.
-	Repository *string `json:"repository,omitempty"`
-	SessionId  string  `json:"sessionId"`
-
-	// SessionKind Currently emitted session kinds: chat, investigation.
-	SessionKind string `json:"sessionKind"`
-	Severity    string `json:"severity"`
-
-	// Surface Currently emitted surfaces: dashboard, internal, slack, automation, github.
-	Surface  string `json:"surface"`
-	TargetId string `json:"targetId"`
-
-	// TargetKind A repository's findings are in code no project runs.
-	TargetKind         UserEventPayload447TargetKind `json:"targetKind"`
-	TargetName         string                        `json:"targetName"`
-	VulnerabilityClass string                        `json:"vulnerabilityClass"`
-}
-
-// UserEventPayload447DismissalReason defines model for UserEvent.Payload.447.DismissalReason.
-type UserEventPayload447DismissalReason string
-
-// UserEventPayload447TargetKind A repository's findings are in code no project runs.
-type UserEventPayload447TargetKind string
-
-// UserEventPayload448 The payload of the event, if requested.
-type UserEventPayload448 struct {
-	EventId     string  `json:"eventId"`
-	OccurredAt  float32 `json:"occurredAt"`
-	ProjectId   *string `json:"projectId"`
-	ProjectName *string `json:"projectName,omitempty"`
-}
-
-// UserEventPayload449 The payload of the event, if requested.
-type UserEventPayload449 struct {
-	Next     *UserEventPayload449Next     `json:"next"`
-	Previous *UserEventPayload449Previous `json:"previous"`
-	TeamSlug *string                      `json:"teamSlug,omitempty"`
-}
-
-// UserEventPayload449Next defines model for UserEvent.Payload.449.Next.
-type UserEventPayload449Next string
-
-// UserEventPayload449Previous defines model for UserEvent.Payload.449.Previous.
-type UserEventPayload449Previous string
-
-// UserEventPayload450 The payload of the event, if requested.
-type UserEventPayload450 struct {
-	ActorName *string                       `json:"actorName,omitempty"`
-	ActorType *UserEventPayload450ActorType `json:"actorType,omitempty"`
-	Disabled  *UserEventPayload450Disabled  `json:"disabled,omitempty"`
-}
-
-// UserEventPayload450ActorType defines model for UserEvent.Payload.450.ActorType.
-type UserEventPayload450ActorType string
-
-// UserEventPayload450Disabled defines model for UserEvent.Payload.450.Disabled.
-type UserEventPayload450Disabled bool
-
-// UserEventPayload451 The payload of the event, if requested.
-type UserEventPayload451 struct {
-	IsSystemInitiated *UserEventPayload451IsSystemInitiated `json:"isSystemInitiated,omitempty"`
-	Next              *UserEventPayload451Next              `json:"next,omitempty"`
-	Previous          *UserEventPayload451Previous          `json:"previous,omitempty"`
-	Reason            *UserEventPayload451Reason            `json:"reason,omitempty"`
-}
-
-// UserEventPayload451IsSystemInitiated defines model for UserEvent.Payload.451.IsSystemInitiated.
-type UserEventPayload451IsSystemInitiated bool
-
-// UserEventPayload451Next defines model for UserEvent.Payload.451.Next.
-type UserEventPayload451Next string
-
-// UserEventPayload451Previous defines model for UserEvent.Payload.451.Previous.
-type UserEventPayload451Previous string
-
-// UserEventPayload451Reason defines model for UserEvent.Payload.451.Reason.
-type UserEventPayload451Reason string
-
-// UserEventPayload452 The payload of the event, if requested.
-type UserEventPayload452 struct {
-	ActorName *string                       `json:"actorName,omitempty"`
-	ActorType *UserEventPayload452ActorType `json:"actorType,omitempty"`
-	Enrolled  *UserEventPayload452Enrolled  `json:"enrolled,omitempty"`
-}
-
-// UserEventPayload452ActorType defines model for UserEvent.Payload.452.ActorType.
-type UserEventPayload452ActorType string
-
-// UserEventPayload452Enrolled defines model for UserEvent.Payload.452.Enrolled.
-type UserEventPayload452Enrolled bool
-
-// UserEventPayload453 The payload of the event, if requested.
-type UserEventPayload453 struct {
-	By      string  `json:"by"`
-	ByUid   *string `json:"byUid,omitempty"`
-	Reasons *[]struct {
-		Description string `json:"description"`
-		Slug        string `json:"slug"`
-	} `json:"reasons,omitempty"`
-	RemovedMemberCount *float32 `json:"removedMemberCount,omitempty"`
-	RemovedUsers       *map[string]struct {
-		Confirmed   UserEventPayload453RemovedUsersConfirmed `json:"confirmed"`
-		ConfirmedAt *float32                                 `json:"confirmedAt,omitempty"`
-		Role        UserEventPayload453RemovedUsersRole      `json:"role"`
-	} `json:"removedUsers,omitempty"`
-	Slug      string   `json:"slug"`
-	TeamId    string   `json:"teamId"`
-	Timestamp *float32 `json:"timestamp,omitempty"`
-}
-
-// UserEventPayload453RemovedUsersConfirmed defines model for UserEvent.Payload.453.RemovedUsers.Confirmed.
-type UserEventPayload453RemovedUsersConfirmed bool
-
-// UserEventPayload453RemovedUsersRole defines model for UserEvent.Payload.453.RemovedUsers.Role.
-type UserEventPayload453RemovedUsersRole string
-
-// UserEventPayload454 The payload of the event, if requested.
-type UserEventPayload454 struct {
-	Enabled UserEventPayload454Enabled `json:"enabled"`
-	Scope   *UserEventPayload454Scope  `json:"scope,omitempty"`
-}
-
-// UserEventPayload454Enabled defines model for UserEvent.Payload.454.Enabled.
-type UserEventPayload454Enabled bool
-
-// UserEventPayload454Scope defines model for UserEvent.Payload.454.Scope.
-type UserEventPayload454Scope string
-
-// UserEventPayload455 The payload of the event, if requested.
-type UserEventPayload455 struct {
-	Next *struct {
-		DeploymentSources *[]interface{} `json:"deploymentSources,omitempty"`
-		GitSources        *[]interface{} `json:"gitSources,omitempty"`
-	} `json:"next"`
-	Previous *struct {
-		DeploymentSources *[]interface{} `json:"deploymentSources,omitempty"`
-		GitSources        *[]interface{} `json:"gitSources,omitempty"`
-	} `json:"previous"`
-}
-
-// UserEventPayload456 The payload of the event, if requested.
-type UserEventPayload456 struct {
-	Action   UserEventPayload456Action `json:"action"`
-	TargetId string                    `json:"targetId"`
-}
-
-// UserEventPayload456Action defines model for UserEvent.Payload.456.Action.
-type UserEventPayload456Action string
-
-// UserEventPayload457 The payload of the event, if requested.
-type UserEventPayload457 struct {
-	Domain  *string                    `json:"domain,omitempty"`
-	Enabled UserEventPayload457Enabled `json:"enabled"`
-}
-
-// UserEventPayload457Enabled defines model for UserEvent.Payload.457.Enabled.
-type UserEventPayload457Enabled bool
-
-// UserEventPayload458 The payload of the event, if requested.
-type UserEventPayload458 struct {
-	Enabled     *UserEventPayload458Enabled    `json:"enabled"`
-	Environment UserEventPayload458Environment `json:"environment"`
-	ProjectId   string                         `json:"projectId"`
-	ProjectName string                         `json:"projectName"`
-}
-
-// UserEventPayload458Enabled defines model for UserEvent.Payload.458.Enabled.
-type UserEventPayload458Enabled bool
-
-// UserEventPayload458Environment defines model for UserEvent.Payload.458.Environment.
-type UserEventPayload458Environment string
-
-// UserEventPayload459 The payload of the event, if requested.
-type UserEventPayload459 struct {
-	Enabled     UserEventPayload459Enabled     `json:"enabled"`
-	Environment UserEventPayload459Environment `json:"environment"`
-}
-
-// UserEventPayload459Enabled defines model for UserEvent.Payload.459.Enabled.
-type UserEventPayload459Enabled string
-
-// UserEventPayload459Environment defines model for UserEvent.Payload.459.Environment.
-type UserEventPayload459Environment string
-
-// UserEventPayload460 The payload of the event, if requested.
-type UserEventPayload460 struct {
-	EmailDomain *string `json:"emailDomain,omitempty"`
-}
-
-// UserEventPayload461 The payload of the event, if requested.
-type UserEventPayload461 struct {
-	DeletedCount float32  `json:"deletedCount"`
-	InviteIds    []string `json:"inviteIds"`
-}
-
-// UserEventPayload462 The payload of the event, if requested.
-type UserEventPayload462 struct {
-	DirectoryType  *string   `json:"directoryType,omitempty"`
-	Entitlements   *[]string `json:"entitlements,omitempty"`
-	InvitationRole *string   `json:"invitationRole,omitempty"`
-	InvitedEmail   *string   `json:"invitedEmail,omitempty"`
-	InvitedUid     *string   `json:"invitedUid,omitempty"`
-	InvitedUser    *struct {
-		Email    string `json:"email"`
-		Username string `json:"username"`
-	} `json:"invitedUser,omitempty"`
-	Origin   *string `json:"origin,omitempty"`
-	SsoType  *string `json:"ssoType,omitempty"`
-	TeamSlug *string `json:"teamSlug,omitempty"`
-}
-
-// UserEventPayload463 The payload of the event, if requested.
-type UserEventPayload463 struct {
-	BitbucketUsername *string `json:"bitbucketUsername,omitempty"`
-	GitUsername       *string `json:"gitUsername,omitempty"`
-	GithubUsername    *string `json:"githubUsername,omitempty"`
-	GitlabUsername    *string `json:"gitlabUsername,omitempty"`
-	TeamId            *string `json:"teamId,omitempty"`
-	TeamName          string  `json:"teamName"`
-	UpdatedUid        *string `json:"updatedUid,omitempty"`
-	Username          *string `json:"username,omitempty"`
-}
-
-// UserEventPayload464 The payload of the event, if requested.
-type UserEventPayload464 struct {
-	BitbucketUsername *string `json:"bitbucketUsername,omitempty"`
-	GitUsername       *string `json:"gitUsername,omitempty"`
-	GithubUsername    *string `json:"githubUsername,omitempty"`
-	GitlabUsername    *string `json:"gitlabUsername,omitempty"`
-	TeamName          string  `json:"teamName"`
-	Username          *string `json:"username,omitempty"`
-}
-
-// UserEventPayload465 The payload of the event, if requested.
-type UserEventPayload465 struct {
-	// Automated Whether the removal was system-initiated rather than human-initiated.
-	Automated         *UserEventPayload465Automated `json:"automated,omitempty"`
-	BitbucketUsername *string                       `json:"bitbucketUsername,omitempty"`
-	DeletedUid        *string                       `json:"deletedUid,omitempty"`
-	DeletedUser       *struct {
-		Email    string `json:"email"`
-		Username string `json:"username"`
-	} `json:"deletedUser,omitempty"`
-	DirectoryType  *string                          `json:"directoryType,omitempty"`
-	GithubUsername *string                          `json:"githubUsername,omitempty"`
-	GitlabUsername *string                          `json:"gitlabUsername,omitempty"`
-	NewPlan        *UserEventPayload465NewPlan      `json:"newPlan,omitempty"`
-	PreviousPlan   *UserEventPayload465PreviousPlan `json:"previousPlan,omitempty"`
-
-	// Reason Why the member was removed. When removed due to a plan downgrade, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `trial_expired`, `user_downgrade`).
-	Reason *string                  `json:"reason,omitempty"`
-	Role   *UserEventPayload465Role `json:"role,omitempty"`
-}
-
-// UserEventPayload465Automated Whether the removal was system-initiated rather than human-initiated.
-type UserEventPayload465Automated bool
-
-// UserEventPayload465NewPlan defines model for UserEvent.Payload.465.NewPlan.
-type UserEventPayload465NewPlan string
-
-// UserEventPayload465PreviousPlan defines model for UserEvent.Payload.465.PreviousPlan.
-type UserEventPayload465PreviousPlan string
-
-// UserEventPayload465Role defines model for UserEvent.Payload.465.Role.
-type UserEventPayload465Role string
-
 // UserEventPayload466 The payload of the event, if requested.
 type UserEventPayload466 struct {
 	Entitlement string `json:"entitlement"`
@@ -1803,16 +893,24 @@ type UserEventPayload540 struct {
 
 // UserEventPayload541 The payload of the event, if requested.
 type UserEventPayload541 struct {
-	ProtectedProjectCount float32                              `json:"protectedProjectCount"`
-	ProtectionEnabled     UserEventPayload541ProtectionEnabled `json:"protectionEnabled"`
-	Vulnerabilities       []string                             `json:"vulnerabilities"`
+	AnalysisId     string `json:"analysisId"`
+	CommitSha      string `json:"commitSha"`
+	OrganizationId string `json:"organizationId"`
+	Repository     string `json:"repository"`
 }
-
-// UserEventPayload541ProtectionEnabled defines model for UserEvent.Payload.541.ProtectionEnabled.
-type UserEventPayload541ProtectionEnabled bool
 
 // UserEventPayload542 The payload of the event, if requested.
 type UserEventPayload542 struct {
+	ProtectedProjectCount float32                              `json:"protectedProjectCount"`
+	ProtectionEnabled     UserEventPayload542ProtectionEnabled `json:"protectionEnabled"`
+	Vulnerabilities       []string                             `json:"vulnerabilities"`
+}
+
+// UserEventPayload542ProtectionEnabled defines model for UserEvent.Payload.542.ProtectionEnabled.
+type UserEventPayload542ProtectionEnabled bool
+
+// UserEventPayload543 The payload of the event, if requested.
+type UserEventPayload543 struct {
 	Configuration struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -1829,8 +927,8 @@ type UserEventPayload542 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload543 The payload of the event, if requested.
-type UserEventPayload543 struct {
+// UserEventPayload544 The payload of the event, if requested.
+type UserEventPayload544 struct {
 	Configuration struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -1845,8 +943,8 @@ type UserEventPayload543 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload544 The payload of the event, if requested.
-type UserEventPayload544 struct {
+// UserEventPayload545 The payload of the event, if requested.
+type UserEventPayload545 struct {
 	Configuration struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -1862,9 +960,9 @@ type UserEventPayload544 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload545 The payload of the event, if requested.
-type UserEventPayload545 struct {
-	Cadence    UserEventPayload545Cadence `json:"cadence"`
+// UserEventPayload546 The payload of the event, if requested.
+type UserEventPayload546 struct {
+	Cadence    UserEventPayload546Cadence `json:"cadence"`
 	ProjectIds []string                   `json:"projectIds"`
 	Team       struct {
 		Id   string  `json:"id"`
@@ -1872,31 +970,31 @@ type UserEventPayload545 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload545Cadence defines model for UserEvent.Payload.545.Cadence.
-type UserEventPayload545Cadence string
-
-// UserEventPayload546 The payload of the event, if requested.
-type UserEventPayload546 struct {
-	Tier UserEventPayload546Tier `json:"tier"`
-}
-
-// UserEventPayload546Tier defines model for UserEvent.Payload.546.Tier.
-type UserEventPayload546Tier string
+// UserEventPayload546Cadence defines model for UserEvent.Payload.546.Cadence.
+type UserEventPayload546Cadence string
 
 // UserEventPayload547 The payload of the event, if requested.
 type UserEventPayload547 struct {
+	Tier UserEventPayload547Tier `json:"tier"`
+}
+
+// UserEventPayload547Tier defines model for UserEvent.Payload.547.Tier.
+type UserEventPayload547Tier string
+
+// UserEventPayload548 The payload of the event, if requested.
+type UserEventPayload548 struct {
 	Id  string `json:"id"`
 	Url string `json:"url"`
 }
 
-// UserEventPayload548 The payload of the event, if requested.
-type UserEventPayload548 struct {
+// UserEventPayload549 The payload of the event, if requested.
+type UserEventPayload549 struct {
 	ChatId    string  `json:"chatId"`
 	ChatTitle *string `json:"chatTitle,omitempty"`
 }
 
-// UserEventPayload549 The payload of the event, if requested.
-type UserEventPayload549 struct {
+// UserEventPayload550 The payload of the event, if requested.
+type UserEventPayload550 struct {
 	ChatId string `json:"chatId"`
 	Events []struct {
 		CacheCreationInputTokens float32 `json:"cacheCreationInputTokens"`
@@ -1916,69 +1014,19 @@ type UserEventPayload549 struct {
 	UseCase      string  `json:"useCase"`
 }
 
-// UserEventPayload550 The payload of the event, if requested.
-type UserEventPayload550 struct {
+// UserEventPayload551 The payload of the event, if requested.
+type UserEventPayload551 struct {
 	ChatId    string  `json:"chatId"`
 	ChatTitle *string `json:"chatTitle,omitempty"`
 	MessageId string  `json:"messageId"`
-}
-
-// UserEventPayload551 The payload of the event, if requested.
-type UserEventPayload551 struct {
-	Next     UserEvent_Payload_551_Next     `json:"next"`
-	Previous UserEvent_Payload_551_Previous `json:"previous"`
-	UserId   string                         `json:"userId"`
-	UserName *string                        `json:"userName,omitempty"`
-}
-
-// UserEventPayload551Next0 defines model for UserEvent.Payload.551.Next.0.
-type UserEventPayload551Next0 struct {
-	Access UserEventPayload551Next0Access `json:"access"`
-}
-
-// UserEventPayload551Next0Access defines model for UserEvent.Payload.551.Next.0.Access.
-type UserEventPayload551Next0Access string
-
-// UserEventPayload551Next1 defines model for UserEvent.Payload.551.Next.1.
-type UserEventPayload551Next1 struct {
-	Access UserEventPayload551Next1Access `json:"access"`
-	Limit  string                         `json:"limit"`
-}
-
-// UserEventPayload551Next1Access defines model for UserEvent.Payload.551.Next.1.Access.
-type UserEventPayload551Next1Access string
-
-// UserEvent_Payload_551_Next defines model for UserEvent.Payload.551.Next.
-type UserEvent_Payload_551_Next struct {
-	union json.RawMessage
-}
-
-// UserEventPayload551Previous0 defines model for UserEvent.Payload.551.Previous.0.
-type UserEventPayload551Previous0 struct {
-	Access UserEventPayload551Previous0Access `json:"access"`
-}
-
-// UserEventPayload551Previous0Access defines model for UserEvent.Payload.551.Previous.0.Access.
-type UserEventPayload551Previous0Access string
-
-// UserEventPayload551Previous1 defines model for UserEvent.Payload.551.Previous.1.
-type UserEventPayload551Previous1 struct {
-	Access UserEventPayload551Previous1Access `json:"access"`
-	Limit  string                             `json:"limit"`
-}
-
-// UserEventPayload551Previous1Access defines model for UserEvent.Payload.551.Previous.1.Access.
-type UserEventPayload551Previous1Access string
-
-// UserEvent_Payload_551_Previous defines model for UserEvent.Payload.551.Previous.
-type UserEvent_Payload_551_Previous struct {
-	union json.RawMessage
 }
 
 // UserEventPayload552 The payload of the event, if requested.
 type UserEventPayload552 struct {
 	Next     UserEvent_Payload_552_Next     `json:"next"`
 	Previous UserEvent_Payload_552_Previous `json:"previous"`
+	UserId   string                         `json:"userId"`
+	UserName *string                        `json:"userName,omitempty"`
 }
 
 // UserEventPayload552Next0 defines model for UserEvent.Payload.552.Next.0.
@@ -2027,40 +1075,90 @@ type UserEvent_Payload_552_Previous struct {
 
 // UserEventPayload553 The payload of the event, if requested.
 type UserEventPayload553 struct {
+	Next     UserEvent_Payload_553_Next     `json:"next"`
+	Previous UserEvent_Payload_553_Previous `json:"previous"`
+}
+
+// UserEventPayload553Next0 defines model for UserEvent.Payload.553.Next.0.
+type UserEventPayload553Next0 struct {
+	Access UserEventPayload553Next0Access `json:"access"`
+}
+
+// UserEventPayload553Next0Access defines model for UserEvent.Payload.553.Next.0.Access.
+type UserEventPayload553Next0Access string
+
+// UserEventPayload553Next1 defines model for UserEvent.Payload.553.Next.1.
+type UserEventPayload553Next1 struct {
+	Access UserEventPayload553Next1Access `json:"access"`
+	Limit  string                         `json:"limit"`
+}
+
+// UserEventPayload553Next1Access defines model for UserEvent.Payload.553.Next.1.Access.
+type UserEventPayload553Next1Access string
+
+// UserEvent_Payload_553_Next defines model for UserEvent.Payload.553.Next.
+type UserEvent_Payload_553_Next struct {
+	union json.RawMessage
+}
+
+// UserEventPayload553Previous0 defines model for UserEvent.Payload.553.Previous.0.
+type UserEventPayload553Previous0 struct {
+	Access UserEventPayload553Previous0Access `json:"access"`
+}
+
+// UserEventPayload553Previous0Access defines model for UserEvent.Payload.553.Previous.0.Access.
+type UserEventPayload553Previous0Access string
+
+// UserEventPayload553Previous1 defines model for UserEvent.Payload.553.Previous.1.
+type UserEventPayload553Previous1 struct {
+	Access UserEventPayload553Previous1Access `json:"access"`
+	Limit  string                             `json:"limit"`
+}
+
+// UserEventPayload553Previous1Access defines model for UserEvent.Payload.553.Previous.1.Access.
+type UserEventPayload553Previous1Access string
+
+// UserEvent_Payload_553_Previous defines model for UserEvent.Payload.553.Previous.
+type UserEvent_Payload_553_Previous struct {
+	union json.RawMessage
+}
+
+// UserEventPayload554 The payload of the event, if requested.
+type UserEventPayload554 struct {
 	DeploymentId string  `json:"deploymentId"`
 	ProjectId    string  `json:"projectId"`
 	ProjectName  *string `json:"projectName,omitempty"`
 	RunId        string  `json:"runId"`
 }
 
-// UserEventPayload554 The payload of the event, if requested.
-type UserEventPayload554 struct {
+// UserEventPayload555 The payload of the event, if requested.
+type UserEventPayload555 struct {
 	Next struct {
-		Enabled    UserEventPayload554NextEnabled `json:"enabled"`
+		Enabled    UserEventPayload555NextEnabled `json:"enabled"`
 		IssuerUrls []string                       `json:"issuerUrls"`
 	} `json:"next"`
 	Previous struct {
-		Enabled    UserEventPayload554PreviousEnabled `json:"enabled"`
+		Enabled    UserEventPayload555PreviousEnabled `json:"enabled"`
 		IssuerUrls []string                           `json:"issuerUrls"`
 	} `json:"previous"`
-	Scope UserEventPayload554Scope `json:"scope"`
+	Scope UserEventPayload555Scope `json:"scope"`
 }
 
-// UserEventPayload554NextEnabled defines model for UserEvent.Payload.554.Next.Enabled.
-type UserEventPayload554NextEnabled bool
+// UserEventPayload555NextEnabled defines model for UserEvent.Payload.555.Next.Enabled.
+type UserEventPayload555NextEnabled bool
 
-// UserEventPayload554PreviousEnabled defines model for UserEvent.Payload.554.Previous.Enabled.
-type UserEventPayload554PreviousEnabled bool
+// UserEventPayload555PreviousEnabled defines model for UserEvent.Payload.555.Previous.Enabled.
+type UserEventPayload555PreviousEnabled bool
 
-// UserEventPayload554Scope defines model for UserEvent.Payload.554.Scope.
-type UserEventPayload554Scope string
+// UserEventPayload555Scope defines model for UserEvent.Payload.555.Scope.
+type UserEventPayload555Scope string
 
-// UserEventPayload555 The payload of the event, if requested.
-type UserEventPayload555 struct {
+// UserEventPayload556 The payload of the event, if requested.
+type UserEventPayload556 struct {
 	// App optional since entries prior to 2025-10-13 do not contain app information
 	App *struct {
 		ClientAuthenticationUsed struct {
-			Method   UserEventPayload555AppClientAuthenticationUsedMethod `json:"method"`
+			Method   UserEventPayload556AppClientAuthenticationUsedMethod `json:"method"`
 			SecretId *string                                              `json:"secretId,omitempty"`
 		} `json:"clientAuthenticationUsed"`
 		ClientId string `json:"clientId"`
@@ -2074,7 +1172,7 @@ type UserEventPayload555 struct {
 
 	// AtTTL access_token TTL
 	AtTTL      float32                       `json:"atTTL"`
-	AuthMethod UserEventPayload555AuthMethod `json:"authMethod"`
+	AuthMethod UserEventPayload556AuthMethod `json:"authMethod"`
 
 	// Geolocation optional since entries prior to 2026-04-23 do not contain this field
 	Geolocation *struct {
@@ -2095,10 +1193,10 @@ type UserEventPayload555 struct {
 		} `json:"most_specific_subdivision,omitempty"`
 		RegionName *string `json:"regionName,omitempty"`
 	} `json:"geolocation,omitempty"`
-	GrantType UserEventPayload555GrantType `json:"grantType"`
+	GrantType UserEventPayload556GrantType `json:"grantType"`
 
 	// IncludesRefreshToken optional since entries prior to 2025-10-13 do not contain this field
-	IncludesRefreshToken *UserEventPayload555IncludesRefreshToken `json:"includesRefreshToken,omitempty"`
+	IncludesRefreshToken *UserEventPayload556IncludesRefreshToken `json:"includesRefreshToken,omitempty"`
 
 	// Ip optional since entries prior to 2026-04-23 do not contain this field
 	Ip *string `json:"ip,omitempty"`
@@ -2116,7 +1214,7 @@ type UserEventPayload555 struct {
 	PublicId *string `json:"publicId,omitempty"`
 
 	// RefreshTokenPrefix optional; only present when a refresh token was issued (offline_access).
-	RefreshTokenPrefix *UserEventPayload555RefreshTokenPrefix `json:"refreshTokenPrefix,omitempty"`
+	RefreshTokenPrefix *UserEventPayload556RefreshTokenPrefix `json:"refreshTokenPrefix,omitempty"`
 
 	// RefreshTokenPublicId optional; only present when a refresh token was issued (offline_access).
 	RefreshTokenPublicId *string `json:"refreshTokenPublicId,omitempty"`
@@ -2132,7 +1230,7 @@ type UserEventPayload555 struct {
 	SessionId *string `json:"sessionId,omitempty"`
 
 	// TokenPrefix optional since entries prior to 2026-04-23 do not contain this field
-	TokenPrefix *UserEventPayload555TokenPrefix `json:"tokenPrefix,omitempty"`
+	TokenPrefix *UserEventPayload556TokenPrefix `json:"tokenPrefix,omitempty"`
 
 	// TokenSuffix optional since entries prior to 2026-04-23 do not contain this field
 	TokenSuffix *string `json:"tokenSuffix,omitempty"`
@@ -2141,32 +1239,32 @@ type UserEventPayload555 struct {
 	UserAgent *string `json:"userAgent,omitempty"`
 }
 
-// UserEventPayload555AppClientAuthenticationUsedMethod defines model for UserEvent.Payload.555.App.ClientAuthenticationUsed.Method.
-type UserEventPayload555AppClientAuthenticationUsedMethod string
+// UserEventPayload556AppClientAuthenticationUsedMethod defines model for UserEvent.Payload.556.App.ClientAuthenticationUsed.Method.
+type UserEventPayload556AppClientAuthenticationUsedMethod string
 
-// UserEventPayload555AuthMethod defines model for UserEvent.Payload.555.AuthMethod.
-type UserEventPayload555AuthMethod string
+// UserEventPayload556AuthMethod defines model for UserEvent.Payload.556.AuthMethod.
+type UserEventPayload556AuthMethod string
 
-// UserEventPayload555GrantType defines model for UserEvent.Payload.555.GrantType.
-type UserEventPayload555GrantType string
+// UserEventPayload556GrantType defines model for UserEvent.Payload.556.GrantType.
+type UserEventPayload556GrantType string
 
-// UserEventPayload555IncludesRefreshToken optional since entries prior to 2025-10-13 do not contain this field
-type UserEventPayload555IncludesRefreshToken bool
+// UserEventPayload556IncludesRefreshToken optional since entries prior to 2025-10-13 do not contain this field
+type UserEventPayload556IncludesRefreshToken bool
 
-// UserEventPayload555RefreshTokenPrefix optional; only present when a refresh token was issued (offline_access).
-type UserEventPayload555RefreshTokenPrefix string
+// UserEventPayload556RefreshTokenPrefix optional; only present when a refresh token was issued (offline_access).
+type UserEventPayload556RefreshTokenPrefix string
 
-// UserEventPayload555TokenPrefix optional since entries prior to 2026-04-23 do not contain this field
-type UserEventPayload555TokenPrefix string
+// UserEventPayload556TokenPrefix optional since entries prior to 2026-04-23 do not contain this field
+type UserEventPayload556TokenPrefix string
 
-// UserEventPayload556 The payload of the event, if requested.
-type UserEventPayload556 struct {
+// UserEventPayload557 The payload of the event, if requested.
+type UserEventPayload557 struct {
 	Domain    string `json:"domain"`
 	ProjectId string `json:"projectId"`
 }
 
-// UserEventPayload557 The payload of the event, if requested.
-type UserEventPayload557 struct {
+// UserEventPayload558 The payload of the event, if requested.
+type UserEventPayload558 struct {
 	AppName *string `json:"appName,omitempty"`
 
 	// Policy A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
@@ -2176,7 +1274,7 @@ type UserEventPayload557 struct {
 			Name   string `json:"name"`
 			Values []struct {
 				Value     string                                         `json:"value"`
-				Wildcards UserEventPayload557PolicyClaimsValuesWildcards `json:"wildcards"`
+				Wildcards UserEventPayload558PolicyClaimsValuesWildcards `json:"wildcards"`
 			} `json:"values"`
 		} `json:"claims"`
 		ClientId string `json:"clientId"`
@@ -2203,11 +1301,11 @@ type UserEventPayload557 struct {
 	} `json:"policy"`
 }
 
-// UserEventPayload557PolicyClaimsValuesWildcards defines model for UserEvent.Payload.557.Policy.Claims.Values.Wildcards.
-type UserEventPayload557PolicyClaimsValuesWildcards bool
+// UserEventPayload558PolicyClaimsValuesWildcards defines model for UserEvent.Payload.558.Policy.Claims.Values.Wildcards.
+type UserEventPayload558PolicyClaimsValuesWildcards bool
 
-// UserEventPayload558 The payload of the event, if requested.
-type UserEventPayload558 struct {
+// UserEventPayload559 The payload of the event, if requested.
+type UserEventPayload559 struct {
 	// After A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
 	After struct {
 		// Claims Claim matchers an OIDC token must satisfy to use the policy.
@@ -2215,7 +1313,7 @@ type UserEventPayload558 struct {
 			Name   string `json:"name"`
 			Values []struct {
 				Value     string                                        `json:"value"`
-				Wildcards UserEventPayload558AfterClaimsValuesWildcards `json:"wildcards"`
+				Wildcards UserEventPayload559AfterClaimsValuesWildcards `json:"wildcards"`
 			} `json:"values"`
 		} `json:"claims"`
 		ClientId string `json:"clientId"`
@@ -2249,7 +1347,7 @@ type UserEventPayload558 struct {
 			Name   string `json:"name"`
 			Values []struct {
 				Value     string                                         `json:"value"`
-				Wildcards UserEventPayload558BeforeClaimsValuesWildcards `json:"wildcards"`
+				Wildcards UserEventPayload559BeforeClaimsValuesWildcards `json:"wildcards"`
 			} `json:"values"`
 		} `json:"claims"`
 		ClientId string `json:"clientId"`
@@ -2276,14 +1374,14 @@ type UserEventPayload558 struct {
 	} `json:"before"`
 }
 
-// UserEventPayload558AfterClaimsValuesWildcards defines model for UserEvent.Payload.558.After.Claims.Values.Wildcards.
-type UserEventPayload558AfterClaimsValuesWildcards bool
+// UserEventPayload559AfterClaimsValuesWildcards defines model for UserEvent.Payload.559.After.Claims.Values.Wildcards.
+type UserEventPayload559AfterClaimsValuesWildcards bool
 
-// UserEventPayload558BeforeClaimsValuesWildcards defines model for UserEvent.Payload.558.Before.Claims.Values.Wildcards.
-type UserEventPayload558BeforeClaimsValuesWildcards bool
+// UserEventPayload559BeforeClaimsValuesWildcards defines model for UserEvent.Payload.559.Before.Claims.Values.Wildcards.
+type UserEventPayload559BeforeClaimsValuesWildcards bool
 
-// UserEventPayload559 The payload of the event, if requested.
-type UserEventPayload559 struct {
+// UserEventPayload560 The payload of the event, if requested.
+type UserEventPayload560 struct {
 	CreatedByParentTeamId *string `json:"createdByParentTeamId,omitempty"`
 
 	// ExpiresAt Unix epoch milliseconds. Absent when the token never expires.
@@ -2308,14 +1406,14 @@ type UserEventPayload559 struct {
 	} `json:"geolocation,omitempty"`
 
 	// HasAuthorizationDetails Whether the token was issued with RFC 9396 authorization details.
-	HasAuthorizationDetails *UserEventPayload559HasAuthorizationDetails `json:"hasAuthorizationDetails,omitempty"`
+	HasAuthorizationDetails *UserEventPayload560HasAuthorizationDetails `json:"hasAuthorizationDetails,omitempty"`
 	Ip                      *string                                     `json:"ip,omitempty"`
 
 	// OrganizationScope Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO.
-	OrganizationScope *UserEventPayload559OrganizationScope `json:"organizationScope,omitempty"`
+	OrganizationScope *UserEventPayload560OrganizationScope `json:"organizationScope,omitempty"`
 
 	// Origin How the token was issued. Always `'manual'` for explicit PAT creation.
-	Origin UserEventPayload559Origin `json:"origin"`
+	Origin UserEventPayload560Origin `json:"origin"`
 
 	// ProjectId Present when `scope` is `'project'`.
 	ProjectId *string `json:"projectId,omitempty"`
@@ -2324,13 +1422,13 @@ type UserEventPayload559 struct {
 	ProjectName *string `json:"projectName,omitempty"`
 
 	// ProjectScope Present when `scope` is `'project'`.
-	ProjectScope *UserEventPayload559ProjectScope `json:"projectScope,omitempty"`
+	ProjectScope *UserEventPayload560ProjectScope `json:"projectScope,omitempty"`
 	ReqId        *string                          `json:"reqId,omitempty"`
 	ReqUrl       *string                          `json:"reqUrl,omitempty"`
 
 	// Scope Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
-	Scope  UserEventPayload559Scope   `json:"scope"`
-	Source *UserEventPayload559Source `json:"source,omitempty"`
+	Scope  UserEventPayload560Scope   `json:"scope"`
+	Source *UserEventPayload560Source `json:"source,omitempty"`
 
 	// TeamId Present when `scope` is `'team'` or `'project'`.
 	TeamId *string `json:"teamId,omitempty"`
@@ -2345,40 +1443,40 @@ type UserEventPayload559 struct {
 	TokenName string `json:"tokenName"`
 
 	// TokenPrefix The token prefix used when showing a safe checksum-style fingerprint.
-	TokenPrefix *UserEventPayload559TokenPrefix `json:"tokenPrefix,omitempty"`
+	TokenPrefix *UserEventPayload560TokenPrefix `json:"tokenPrefix,omitempty"`
 
 	// TokenSuffix The token checksum suffix.
 	TokenSuffix *string `json:"tokenSuffix,omitempty"`
 	UserAgent   *string `json:"userAgent,omitempty"`
 }
 
-// UserEventPayload559HasAuthorizationDetails Whether the token was issued with RFC 9396 authorization details.
-type UserEventPayload559HasAuthorizationDetails bool
+// UserEventPayload560HasAuthorizationDetails Whether the token was issued with RFC 9396 authorization details.
+type UserEventPayload560HasAuthorizationDetails bool
 
-// UserEventPayload559OrganizationScope Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO.
-type UserEventPayload559OrganizationScope bool
+// UserEventPayload560OrganizationScope Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO.
+type UserEventPayload560OrganizationScope bool
 
-// UserEventPayload559Origin How the token was issued. Always `'manual'` for explicit PAT creation.
-type UserEventPayload559Origin string
+// UserEventPayload560Origin How the token was issued. Always `'manual'` for explicit PAT creation.
+type UserEventPayload560Origin string
 
-// UserEventPayload559ProjectScope Present when `scope` is `'project'`.
-type UserEventPayload559ProjectScope string
+// UserEventPayload560ProjectScope Present when `scope` is `'project'`.
+type UserEventPayload560ProjectScope string
 
-// UserEventPayload559Scope Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
-type UserEventPayload559Scope string
+// UserEventPayload560Scope Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
+type UserEventPayload560Scope string
 
-// UserEventPayload559Source defines model for UserEvent.Payload.559.Source.
-type UserEventPayload559Source string
+// UserEventPayload560Source defines model for UserEvent.Payload.560.Source.
+type UserEventPayload560Source string
 
-// UserEventPayload559TokenPrefix The token prefix used when showing a safe checksum-style fingerprint.
-type UserEventPayload559TokenPrefix string
+// UserEventPayload560TokenPrefix The token prefix used when showing a safe checksum-style fingerprint.
+type UserEventPayload560TokenPrefix string
 
-// UserEventPayload560 The payload of the event, if requested.
-type UserEventPayload560 struct {
+// UserEventPayload561 The payload of the event, if requested.
+type UserEventPayload561 struct {
 	// ActorTokenId The token's public ID.
 	ActorTokenId          string                      `json:"actorTokenId"`
 	CreatedByParentTeamId *string                     `json:"createdByParentTeamId,omitempty"`
-	Expired               *UserEventPayload560Expired `json:"expired,omitempty"`
+	Expired               *UserEventPayload561Expired `json:"expired,omitempty"`
 	Geolocation           *struct {
 		City *struct {
 			Names struct {
@@ -2398,15 +1496,15 @@ type UserEventPayload560 struct {
 		RegionName *string `json:"regionName,omitempty"`
 	} `json:"geolocation,omitempty"`
 	Ip           *string                          `json:"ip,omitempty"`
-	Leaked       *UserEventPayload560Leaked       `json:"leaked,omitempty"`
-	LogoutSource *UserEventPayload560LogoutSource `json:"logoutSource,omitempty"`
-	Origin       *UserEventPayload560Origin       `json:"origin,omitempty"`
-	Reason       *UserEventPayload560Reason       `json:"reason,omitempty"`
+	Leaked       *UserEventPayload561Leaked       `json:"leaked,omitempty"`
+	LogoutSource *UserEventPayload561LogoutSource `json:"logoutSource,omitempty"`
+	Origin       *UserEventPayload561Origin       `json:"origin,omitempty"`
+	Reason       *UserEventPayload561Reason       `json:"reason,omitempty"`
 	ReqId        *string                          `json:"reqId,omitempty"`
 	ReqUrl       *string                          `json:"reqUrl,omitempty"`
-	Revoked      *UserEventPayload560Revoked      `json:"revoked,omitempty"`
-	Scope        *UserEventPayload560Scope        `json:"scope,omitempty"`
-	Source       *UserEventPayload560Source       `json:"source,omitempty"`
+	Revoked      *UserEventPayload561Revoked      `json:"revoked,omitempty"`
+	Scope        *UserEventPayload561Scope        `json:"scope,omitempty"`
+	Source       *UserEventPayload561Source       `json:"source,omitempty"`
 	TeamId       *string                          `json:"teamId,omitempty"`
 	TokenId      string                           `json:"tokenId"`
 	TokenName    string                           `json:"tokenName"`
@@ -2414,32 +1512,32 @@ type UserEventPayload560 struct {
 	UserAgent    *string                          `json:"userAgent,omitempty"`
 }
 
-// UserEventPayload560Expired defines model for UserEvent.Payload.560.Expired.
-type UserEventPayload560Expired bool
+// UserEventPayload561Expired defines model for UserEvent.Payload.561.Expired.
+type UserEventPayload561Expired bool
 
-// UserEventPayload560Leaked defines model for UserEvent.Payload.560.Leaked.
-type UserEventPayload560Leaked bool
+// UserEventPayload561Leaked defines model for UserEvent.Payload.561.Leaked.
+type UserEventPayload561Leaked bool
 
-// UserEventPayload560LogoutSource defines model for UserEvent.Payload.560.LogoutSource.
-type UserEventPayload560LogoutSource string
+// UserEventPayload561LogoutSource defines model for UserEvent.Payload.561.LogoutSource.
+type UserEventPayload561LogoutSource string
 
-// UserEventPayload560Origin defines model for UserEvent.Payload.560.Origin.
-type UserEventPayload560Origin string
+// UserEventPayload561Origin defines model for UserEvent.Payload.561.Origin.
+type UserEventPayload561Origin string
 
-// UserEventPayload560Reason defines model for UserEvent.Payload.560.Reason.
-type UserEventPayload560Reason string
+// UserEventPayload561Reason defines model for UserEvent.Payload.561.Reason.
+type UserEventPayload561Reason string
 
-// UserEventPayload560Revoked defines model for UserEvent.Payload.560.Revoked.
-type UserEventPayload560Revoked bool
+// UserEventPayload561Revoked defines model for UserEvent.Payload.561.Revoked.
+type UserEventPayload561Revoked bool
 
-// UserEventPayload560Scope defines model for UserEvent.Payload.560.Scope.
-type UserEventPayload560Scope string
+// UserEventPayload561Scope defines model for UserEvent.Payload.561.Scope.
+type UserEventPayload561Scope string
 
-// UserEventPayload560Source defines model for UserEvent.Payload.560.Source.
-type UserEventPayload560Source string
+// UserEventPayload561Source defines model for UserEvent.Payload.561.Source.
+type UserEventPayload561Source string
 
-// UserEventPayload561 The payload of the event, if requested.
-type UserEventPayload561 struct {
+// UserEventPayload562 The payload of the event, if requested.
+type UserEventPayload562 struct {
 	// ActorTokenId The token's public ID.
 	ActorTokenId string  `json:"actorTokenId"`
 	DeletedCount float32 `json:"deletedCount"`
@@ -6902,7 +6000,10 @@ type GetDrains200JSONResponseBodyDrains0 = []struct {
 	DisabledAt     *float32                                           `json:"disabledAt,omitempty"`
 	DisabledBy     *string                                            `json:"disabledBy,omitempty"`
 	DisabledReason *GetDrains200JSONResponseBodyDrains0DisabledReason `json:"disabledReason,omitempty"`
-	FilterV2       *struct {
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+	EnableAutoPause *GetDrains200JSONResponseBodyDrains0EnableAutoPause `json:"enableAutoPause,omitempty"`
+	FilterV2        *struct {
 		Filter  GetDrains200JSONResponseBody_Drains_0_FilterV2_Filter `json:"filter"`
 		Version GetDrains200JSONResponseBodyDrains0FilterV2Version    `json:"version"`
 	} `json:"filterV2,omitempty"`
@@ -7068,6 +6169,9 @@ type GetDrains200JSONResponseBodyDrains0DeliveryStatsWindow string
 // GetDrains200JSONResponseBodyDrains0DisabledReason defines parameters for GetDrains.
 type GetDrains200JSONResponseBodyDrains0DisabledReason string
 
+// GetDrains200JSONResponseBodyDrains0EnableAutoPause defines parameters for GetDrains.
+type GetDrains200JSONResponseBodyDrains0EnableAutoPause bool
+
 // GetDrains200JSONResponseBodyDrains0FilterV2Filter0 defines parameters for GetDrains.
 type GetDrains200JSONResponseBodyDrains0FilterV2Filter0 struct {
 	Deployment *struct {
@@ -7178,7 +6282,10 @@ type GetDrains200JSONResponseBodyDrains1 = []struct {
 	DisabledAt     *float32                                           `json:"disabledAt,omitempty"`
 	DisabledBy     *string                                            `json:"disabledBy,omitempty"`
 	DisabledReason *GetDrains200JSONResponseBodyDrains1DisabledReason `json:"disabledReason,omitempty"`
-	FilterV2       *struct {
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+	EnableAutoPause *GetDrains200JSONResponseBodyDrains1EnableAutoPause `json:"enableAutoPause,omitempty"`
+	FilterV2        *struct {
 		Filter  GetDrains200JSONResponseBody_Drains_1_FilterV2_Filter `json:"filter"`
 		Version GetDrains200JSONResponseBodyDrains1FilterV2Version    `json:"version"`
 	} `json:"filterV2,omitempty"`
@@ -7348,6 +6455,9 @@ type GetDrains200JSONResponseBodyDrains1DeliveryStatsWindow string
 // GetDrains200JSONResponseBodyDrains1DisabledReason defines parameters for GetDrains.
 type GetDrains200JSONResponseBodyDrains1DisabledReason string
 
+// GetDrains200JSONResponseBodyDrains1EnableAutoPause defines parameters for GetDrains.
+type GetDrains200JSONResponseBodyDrains1EnableAutoPause bool
+
 // GetDrains200JSONResponseBodyDrains1FilterV2Filter0 defines parameters for GetDrains.
 type GetDrains200JSONResponseBodyDrains1FilterV2Filter0 struct {
 	Deployment *struct {
@@ -7469,7 +6579,10 @@ type GetDrains200JSONResponseBody_Drains struct {
 // CreateDrainJSONBody defines parameters for CreateDrain.
 type CreateDrainJSONBody struct {
 	Delivery *CreateDrainJSONBody_Delivery `json:"delivery,omitempty"`
-	Filter   *struct {
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way.
+	EnableAutoPause *bool `json:"enableAutoPause,omitempty"`
+	Filter          *struct {
 		Filter  CreateDrainJSONBody_Filter_Filter `json:"filter"`
 		Version string                            `json:"version"`
 	} `json:"filter,omitempty"`
@@ -7673,7 +6786,10 @@ type CreateDrain200JSONResponseBody0 struct {
 	DisabledAt     *float32                                       `json:"disabledAt,omitempty"`
 	DisabledBy     *string                                        `json:"disabledBy,omitempty"`
 	DisabledReason *CreateDrain200JSONResponseBody0DisabledReason `json:"disabledReason,omitempty"`
-	FilterV2       *struct {
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+	EnableAutoPause *CreateDrain200JSONResponseBody0EnableAutoPause `json:"enableAutoPause,omitempty"`
+	FilterV2        *struct {
 		Filter  CreateDrain200JSONResponseBody_0_FilterV2_Filter `json:"filter"`
 		Version CreateDrain200JSONResponseBody0FilterV2Version   `json:"version"`
 	} `json:"filterV2,omitempty"`
@@ -7839,6 +6955,9 @@ type CreateDrain200JSONResponseBody0DeliveryStatsWindow string
 // CreateDrain200JSONResponseBody0DisabledReason defines parameters for CreateDrain.
 type CreateDrain200JSONResponseBody0DisabledReason string
 
+// CreateDrain200JSONResponseBody0EnableAutoPause defines parameters for CreateDrain.
+type CreateDrain200JSONResponseBody0EnableAutoPause bool
+
 // CreateDrain200JSONResponseBody0FilterV2Filter0 defines parameters for CreateDrain.
 type CreateDrain200JSONResponseBody0FilterV2Filter0 struct {
 	Deployment *struct {
@@ -7949,7 +7068,10 @@ type CreateDrain200JSONResponseBody1 struct {
 	DisabledAt     *float32                                       `json:"disabledAt,omitempty"`
 	DisabledBy     *string                                        `json:"disabledBy,omitempty"`
 	DisabledReason *CreateDrain200JSONResponseBody1DisabledReason `json:"disabledReason,omitempty"`
-	FilterV2       *struct {
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+	EnableAutoPause *CreateDrain200JSONResponseBody1EnableAutoPause `json:"enableAutoPause,omitempty"`
+	FilterV2        *struct {
 		Filter  CreateDrain200JSONResponseBody_1_FilterV2_Filter `json:"filter"`
 		Version CreateDrain200JSONResponseBody1FilterV2Version   `json:"version"`
 	} `json:"filterV2,omitempty"`
@@ -8118,6 +7240,9 @@ type CreateDrain200JSONResponseBody1DeliveryStatsWindow string
 
 // CreateDrain200JSONResponseBody1DisabledReason defines parameters for CreateDrain.
 type CreateDrain200JSONResponseBody1DisabledReason string
+
+// CreateDrain200JSONResponseBody1EnableAutoPause defines parameters for CreateDrain.
+type CreateDrain200JSONResponseBody1EnableAutoPause bool
 
 // CreateDrain200JSONResponseBody1FilterV2Filter0 defines parameters for CreateDrain.
 type CreateDrain200JSONResponseBody1FilterV2Filter0 struct {
@@ -8352,6 +7477,8 @@ type DeleteDrainParams struct {
 
 // GetDrainParams defines parameters for GetDrain.
 type GetDrainParams struct {
+	IncludeMetadata *bool `form:"includeMetadata,omitempty" json:"includeMetadata,omitempty"`
+
 	// IncludeDeliveryStats Include `deliveryStats` with the delivery health of the drain over the last 24 hours. Ignored for teams without drain delivery metrics.
 	IncludeDeliveryStats *bool `form:"includeDeliveryStats,omitempty" json:"includeDeliveryStats,omitempty"`
 
@@ -8498,6 +7625,9 @@ type GetDrain200JSONResponseBodyDeliveryStatsWindow string
 // GetDrain200JSONResponseBodyDisabledReason defines parameters for GetDrain.
 type GetDrain200JSONResponseBodyDisabledReason string
 
+// GetDrain200JSONResponseBodyEnableAutoPause defines parameters for GetDrain.
+type GetDrain200JSONResponseBodyEnableAutoPause bool
+
 // GetDrain200JSONResponseBodyFilterV2Filter0 defines parameters for GetDrain.
 type GetDrain200JSONResponseBodyFilterV2Filter0 struct {
 	Deployment *struct {
@@ -8583,12 +7713,15 @@ type GetDrain200JSONResponseBodyStatus string
 
 // UpdateDrainJSONBody defines parameters for UpdateDrain.
 type UpdateDrainJSONBody struct {
-	Delivery   *UpdateDrainJSONBody_Delivery `json:"delivery,omitempty"`
-	Filter     *UpdateDrainJSONBody_Filter   `json:"filter,omitempty"`
-	Name       *string                       `json:"name,omitempty"`
-	ProjectIds *[]string                     `json:"projectIds,omitempty"`
-	Projects   *UpdateDrainJSONBodyProjects  `json:"projects,omitempty"`
-	Sampling   *[]struct {
+	Delivery *UpdateDrainJSONBody_Delivery `json:"delivery,omitempty"`
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Defaults to `true`. Failure emails are sent either way.
+	EnableAutoPause *bool                        `json:"enableAutoPause,omitempty"`
+	Filter          *UpdateDrainJSONBody_Filter  `json:"filter,omitempty"`
+	Name            *string                      `json:"name,omitempty"`
+	ProjectIds      *[]string                    `json:"projectIds,omitempty"`
+	Projects        *UpdateDrainJSONBodyProjects `json:"projects,omitempty"`
+	Sampling        *[]struct {
 		// Env Environment to apply sampling to
 		Env *UpdateDrainJSONBodySamplingEnv `json:"env,omitempty"`
 
@@ -8803,7 +7936,10 @@ type UpdateDrain200JSONResponseBody0 struct {
 	DisabledAt     *float32                                       `json:"disabledAt,omitempty"`
 	DisabledBy     *string                                        `json:"disabledBy,omitempty"`
 	DisabledReason *UpdateDrain200JSONResponseBody0DisabledReason `json:"disabledReason,omitempty"`
-	FilterV2       *struct {
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+	EnableAutoPause *UpdateDrain200JSONResponseBody0EnableAutoPause `json:"enableAutoPause,omitempty"`
+	FilterV2        *struct {
 		Filter  UpdateDrain200JSONResponseBody_0_FilterV2_Filter `json:"filter"`
 		Version UpdateDrain200JSONResponseBody0FilterV2Version   `json:"version"`
 	} `json:"filterV2,omitempty"`
@@ -8969,6 +8105,9 @@ type UpdateDrain200JSONResponseBody0DeliveryStatsWindow string
 // UpdateDrain200JSONResponseBody0DisabledReason defines parameters for UpdateDrain.
 type UpdateDrain200JSONResponseBody0DisabledReason string
 
+// UpdateDrain200JSONResponseBody0EnableAutoPause defines parameters for UpdateDrain.
+type UpdateDrain200JSONResponseBody0EnableAutoPause bool
+
 // UpdateDrain200JSONResponseBody0FilterV2Filter0 defines parameters for UpdateDrain.
 type UpdateDrain200JSONResponseBody0FilterV2Filter0 struct {
 	Deployment *struct {
@@ -9079,7 +8218,10 @@ type UpdateDrain200JSONResponseBody1 struct {
 	DisabledAt     *float32                                       `json:"disabledAt,omitempty"`
 	DisabledBy     *string                                        `json:"disabledBy,omitempty"`
 	DisabledReason *UpdateDrain200JSONResponseBody1DisabledReason `json:"disabledReason,omitempty"`
-	FilterV2       *struct {
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+	EnableAutoPause *UpdateDrain200JSONResponseBody1EnableAutoPause `json:"enableAutoPause,omitempty"`
+	FilterV2        *struct {
 		Filter  UpdateDrain200JSONResponseBody_1_FilterV2_Filter `json:"filter"`
 		Version UpdateDrain200JSONResponseBody1FilterV2Version   `json:"version"`
 	} `json:"filterV2,omitempty"`
@@ -9248,6 +8390,9 @@ type UpdateDrain200JSONResponseBody1DeliveryStatsWindow string
 
 // UpdateDrain200JSONResponseBody1DisabledReason defines parameters for UpdateDrain.
 type UpdateDrain200JSONResponseBody1DisabledReason string
+
+// UpdateDrain200JSONResponseBody1EnableAutoPause defines parameters for UpdateDrain.
+type UpdateDrain200JSONResponseBody1EnableAutoPause bool
 
 // UpdateDrain200JSONResponseBody1FilterV2Filter0 defines parameters for UpdateDrain.
 type UpdateDrain200JSONResponseBody1FilterV2Filter0 struct {
@@ -11137,6 +10282,12 @@ type UpdateResourceSecretsByIdJSONBody struct {
 		Prefix *string `json:"prefix,omitempty"`
 		Value  string  `json:"value"`
 	} `json:"secrets"`
+}
+
+// ResolveConfigurationJSONBody defines parameters for ResolveConfiguration.
+type ResolveConfigurationJSONBody struct {
+	ClientId     string `json:"client_id"`
+	ClientSecret string `json:"client_secret"`
 }
 
 // DeleteConfigurationParams defines parameters for DeleteConfiguration.
@@ -14294,7 +13445,10 @@ type GetAllLogDrains200JSONResponseBody1Drains0 = []struct {
 	DisabledAt     *float32                                                  `json:"disabledAt,omitempty"`
 	DisabledBy     *string                                                   `json:"disabledBy,omitempty"`
 	DisabledReason *GetAllLogDrains200JSONResponseBody1Drains0DisabledReason `json:"disabledReason,omitempty"`
-	FilterV2       *struct {
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+	EnableAutoPause *GetAllLogDrains200JSONResponseBody1Drains0EnableAutoPause `json:"enableAutoPause,omitempty"`
+	FilterV2        *struct {
 		Filter  GetAllLogDrains200JSONResponseBody_1_Drains_0_FilterV2_Filter `json:"filter"`
 		Version GetAllLogDrains200JSONResponseBody1Drains0FilterV2Version     `json:"version"`
 	} `json:"filterV2,omitempty"`
@@ -14460,6 +13614,9 @@ type GetAllLogDrains200JSONResponseBody1Drains0DeliveryStatsWindow string
 // GetAllLogDrains200JSONResponseBody1Drains0DisabledReason defines parameters for GetAllLogDrains.
 type GetAllLogDrains200JSONResponseBody1Drains0DisabledReason string
 
+// GetAllLogDrains200JSONResponseBody1Drains0EnableAutoPause defines parameters for GetAllLogDrains.
+type GetAllLogDrains200JSONResponseBody1Drains0EnableAutoPause bool
+
 // GetAllLogDrains200JSONResponseBody1Drains0FilterV2Filter0 defines parameters for GetAllLogDrains.
 type GetAllLogDrains200JSONResponseBody1Drains0FilterV2Filter0 struct {
 	Deployment *struct {
@@ -14570,7 +13727,10 @@ type GetAllLogDrains200JSONResponseBody1Drains1 = []struct {
 	DisabledAt     *float32                                                  `json:"disabledAt,omitempty"`
 	DisabledBy     *string                                                   `json:"disabledBy,omitempty"`
 	DisabledReason *GetAllLogDrains200JSONResponseBody1Drains1DisabledReason `json:"disabledReason,omitempty"`
-	FilterV2       *struct {
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+	EnableAutoPause *GetAllLogDrains200JSONResponseBody1Drains1EnableAutoPause `json:"enableAutoPause,omitempty"`
+	FilterV2        *struct {
 		Filter  GetAllLogDrains200JSONResponseBody_1_Drains_1_FilterV2_Filter `json:"filter"`
 		Version GetAllLogDrains200JSONResponseBody1Drains1FilterV2Version     `json:"version"`
 	} `json:"filterV2,omitempty"`
@@ -14739,6 +13899,9 @@ type GetAllLogDrains200JSONResponseBody1Drains1DeliveryStatsWindow string
 
 // GetAllLogDrains200JSONResponseBody1Drains1DisabledReason defines parameters for GetAllLogDrains.
 type GetAllLogDrains200JSONResponseBody1Drains1DisabledReason string
+
+// GetAllLogDrains200JSONResponseBody1Drains1EnableAutoPause defines parameters for GetAllLogDrains.
+type GetAllLogDrains200JSONResponseBody1Drains1EnableAutoPause bool
 
 // GetAllLogDrains200JSONResponseBody1Drains1FilterV2Filter0 defines parameters for GetAllLogDrains.
 type GetAllLogDrains200JSONResponseBody1Drains1FilterV2Filter0 struct {
@@ -20016,4 +19179,838 @@ type UploadProjectAvatar200JSONResponseBodyLink6 struct {
 	Sourceless       *UploadProjectAvatar200JSONResponseBodyLink6Sourceless `json:"sourceless,omitempty"`
 	Type             UploadProjectAvatar200JSONResponseBodyLink6Type        `json:"type"`
 	UpdatedAt        *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink6Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink6Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink6Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink6Type string
+
+// UploadProjectAvatar200JSONResponseBodyLink7 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink7 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId string `json:"gitCredentialId"`
+
+	// Owner Owner (namespace) slug, e.g. `acme`.
+	Owner string `json:"owner"`
+
+	// OwnerId Origin namespace id (`ns_…`) of the owner.
+	OwnerId          string `json:"ownerId"`
+	ProductionBranch string `json:"productionBranch"`
+	Repo             string `json:"repo"`
+
+	// RepoId Origin repository id.
+	RepoId     string                                                 `json:"repoId"`
+	Sourceless *UploadProjectAvatar200JSONResponseBodyLink7Sourceless `json:"sourceless,omitempty"`
+	Type       UploadProjectAvatar200JSONResponseBodyLink7Type        `json:"type"`
+	UpdatedAt  *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink7Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink7Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink7Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink7Type string
+
+// UploadProjectAvatar200JSONResponseBody_Link defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Link struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyLive defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLive bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends0 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UploadProjectAvatar200JSONResponseBodyMicrofrontends0Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UploadProjectAvatar200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                          `json:"groupIds"`
+	IsDefaultApp UploadProjectAvatar200JSONResponseBodyMicrofrontends0IsDefaultApp `json:"isDefaultApp"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends0Enabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends0Enabled bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends0IsDefaultApp defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends0IsDefaultApp bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+	DoNotInheritDefaultAppManagedRules *UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules `json:"doNotInheritDefaultAppManagedRules,omitempty"`
+
+	// DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+	DoNotRouteWithMicrofrontendsRouting *UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting `json:"doNotRouteWithMicrofrontendsRouting,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UploadProjectAvatar200JSONResponseBodyMicrofrontends1Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UploadProjectAvatar200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                           `json:"groupIds"`
+	IsDefaultApp *UploadProjectAvatar200JSONResponseBodyMicrofrontends1IsDefaultApp `json:"isDefaultApp,omitempty"`
+
+	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
+	RouteObservabilityToThisProject *UploadProjectAvatar200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1Enabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1Enabled bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1IsDefaultApp defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1IsDefaultApp bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends2 struct {
+	Enabled                    UploadProjectAvatar200JSONResponseBodyMicrofrontends2Enabled                     `json:"enabled"`
+	FreeProjectForLegacyLimits *UploadProjectAvatar200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+	GroupIds                   []interface{}                                                                    `json:"groupIds"`
+	UpdatedAt                  float32                                                                          `json:"updatedAt"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends2Enabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends2Enabled bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits bool
+
+// UploadProjectAvatar200JSONResponseBody_Microfrontends defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Microfrontends struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyNodeVersion defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyNodeVersion string
+
+// UploadProjectAvatar200JSONResponseBodyOidcTokenConfigEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyOidcTokenConfigEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyOidcTokenConfigIssuerMode defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyOidcTokenConfigIssuerMode string
+
+// UploadProjectAvatar200JSONResponseBodyPassportDeploymentType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyPassportDeploymentType string
+
+// UploadProjectAvatar200JSONResponseBodyPasswordProtectionDeploymentType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyPasswordProtectionDeploymentType string
+
+// UploadProjectAvatar200JSONResponseBodyPaused defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyPaused bool
+
+// UploadProjectAvatar200JSONResponseBodyProductionDeploymentsFastLane defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProductionDeploymentsFastLane bool
+
+// UploadProjectAvatar200JSONResponseBodyProtectedSourcemaps defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProtectedSourcemaps bool
+
+// UploadProjectAvatar200JSONResponseBodyProtectionBypass0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProtectionBypass0 struct {
+	ConfigurationId string                                                       `json:"configurationId"`
+	CreatedAt       float32                                                      `json:"createdAt"`
+	CreatedBy       string                                                       `json:"createdBy"`
+	IntegrationId   string                                                       `json:"integrationId"`
+	Scope           UploadProjectAvatar200JSONResponseBodyProtectionBypass0Scope `json:"scope"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyProtectionBypass0Scope defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProtectionBypass0Scope string
+
+// UploadProjectAvatar200JSONResponseBodyProtectionBypass1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProtectionBypass1 struct {
+	CreatedAt float32 `json:"createdAt"`
+	CreatedBy string  `json:"createdBy"`
+
+	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
+	IsEnvVar *UploadProjectAvatar200JSONResponseBodyProtectionBypass1IsEnvVar `json:"isEnvVar,omitempty"`
+
+	// Note Optional note about the bypass to be displayed in the UI
+	Note  *string                                                      `json:"note,omitempty"`
+	Scope UploadProjectAvatar200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyProtectionBypass1IsEnvVar defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProtectionBypass1IsEnvVar bool
+
+// UploadProjectAvatar200JSONResponseBodyProtectionBypass1Scope defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProtectionBypass1Scope string
+
+// UploadProjectAvatar200JSONResponseBody_ProtectionBypass_AdditionalProperties defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_ProtectionBypass_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection bool
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticReason defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticReason string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineSelection defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineSelection string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineType string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigBuildQueueConfiguration defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigBuildQueueConfiguration string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0 struct {
+	Cores  UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Cores  `json:"cores"`
+	Label  UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Label  `json:"label"`
+	Memory UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Memory `json:"memory"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Cores defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Cores float32
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Label defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Label string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Memory defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Memory float32
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1 struct {
+	Cores  UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Cores  `json:"cores"`
+	Label  UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Label  `json:"label"`
+	Memory UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Memory `json:"memory"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Cores defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Cores float32
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Label defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Label string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Memory defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Memory float32
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2 struct {
+	Cores  UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Cores  `json:"cores"`
+	Label  UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Label  `json:"label"`
+	Memory UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Memory `json:"memory"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Cores defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Cores float32
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Label defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Label string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Memory defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Memory float32
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3 struct {
+	Cores  UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Cores  `json:"cores"`
+	Label  UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Label  `json:"label"`
+	Memory UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Memory `json:"memory"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Cores defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Cores float32
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Label defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Label string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Memory defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Memory float32
+
+// UploadProjectAvatar200JSONResponseBody_ResourceConfig_ElasticBuildMachine defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_ResourceConfig_ElasticBuildMachine struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigElasticConcurrencyEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigElasticConcurrencyEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigEnableFunctionsBeta defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigEnableFunctionsBeta bool
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigFluid defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigFluid bool
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigFunctionDefaultMemoryType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigFunctionDefaultMemoryType string
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigFunctionZeroConfigFailover defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigFunctionZeroConfigFailover bool
+
+// UploadProjectAvatar200JSONResponseBodyResourceConfigIsNSNBDisabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyResourceConfigIsNSNBDisabled bool
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0 struct {
+	Type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Type `json:"type"`
+	User struct {
+		Id string `json:"id"`
+	} `json:"user"`
+	Via *UploadProjectAvatar200JSONResponseBody_RollbackDescription_Principal_0_Via `json:"via"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Type string
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0 struct {
+	App struct {
+		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+		ClientId *string `json:"clientId,omitempty"`
+
+		// Id The internal ID of the Vercel App backing this principal.
+		Id string `json:"id"`
+	} `json:"app"`
+	Type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type string
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1 struct {
+	Integration struct {
+		ConfigurationId string `json:"configurationId"`
+		IntegrationId   string `json:"integrationId"`
+	} `json:"integration"`
+	Type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type string
+
+// UploadProjectAvatar200JSONResponseBody_RollbackDescription_Principal_0_Via defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_RollbackDescription_Principal_0_Via struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1 struct {
+	Project struct {
+		Id string `json:"id"`
+	} `json:"project"`
+	Type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1Type string
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2 struct {
+	App struct {
+		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+		ClientId *string `json:"clientId,omitempty"`
+
+		// Id The internal ID of the Vercel App backing this principal.
+		Id string `json:"id"`
+	} `json:"app"`
+	Type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2Type string
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3 struct {
+	Integration struct {
+		ConfigurationId string `json:"configurationId"`
+		IntegrationId   string `json:"integrationId"`
+	} `json:"integration"`
+	Type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3Type string
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4 struct {
+	Type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4Type string
+
+// UploadProjectAvatar200JSONResponseBody_RollbackDescription_Principal defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_RollbackDescription_Principal struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyRollingReleaseCanaryResponseHeader defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollingReleaseCanaryResponseHeader bool
+
+// UploadProjectAvatar200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollingReleaseStagesLinearShift bool
+
+// UploadProjectAvatar200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyRollingReleaseStagesRequireApproval bool
+
+// UploadProjectAvatar200JSONResponseBodySandboxFailoverRegions defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySandboxFailoverRegions string
+
+// UploadProjectAvatar200JSONResponseBodySandboxRegion defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySandboxRegion string
+
+// UploadProjectAvatar200JSONResponseBodySecurityAttackModeEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityAttackModeEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityBotIdEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityBotIdEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityFirewallEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityFirewallEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityFirewallSeawallEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityFirewallSeawallEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityJa3Enabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityJa3Enabled bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityJa4Enabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityJa4Enabled bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityLogHeaders0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityLogHeaders0 = []string
+
+// UploadProjectAvatar200JSONResponseBodySecurityLogHeaders1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityLogHeaders1 string
+
+// UploadProjectAvatar200JSONResponseBody_Security_LogHeaders defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Security_LogHeaders struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsAction defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsAction string
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsActive defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsActive bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterAction defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterAction string
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterActive defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterActive bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspAction defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspAction string
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspActive defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspActive bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesAction defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesAction string
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesActive defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesActive bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetAction defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetAction string
+
+// UploadProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetActive defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetActive bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityPageIntegrityEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityPageIntegrityEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityRulesetsAction defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityRulesetsAction string
+
+// UploadProjectAvatar200JSONResponseBodySecurityRulesetsBypassSystem defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityRulesetsBypassSystem bool
+
+// UploadProjectAvatar200JSONResponseBodySecurityRulesetsLogHeaders0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityRulesetsLogHeaders0 = []string
+
+// UploadProjectAvatar200JSONResponseBodySecurityRulesetsLogHeaders1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityRulesetsLogHeaders1 string
+
+// UploadProjectAvatar200JSONResponseBody_Security_Rulesets_LogHeaders defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Security_Rulesets_LogHeaders struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAction defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAction string
+
+// UploadProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAlgo defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAlgo string
+
+// UploadProjectAvatar200JSONResponseBodySecurityRulesetsRedirectPermanent defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySecurityRulesetsRedirectPermanent bool
+
+// UploadProjectAvatar200JSONResponseBodyServerlessFunctionZeroConfigFailover defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyServerlessFunctionZeroConfigFailover bool
+
+// UploadProjectAvatar200JSONResponseBodyServicesFramework defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyServicesFramework string
+
+// UploadProjectAvatar200JSONResponseBodyServicesServiceType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyServicesServiceType string
+
+// UploadProjectAvatar200JSONResponseBodySkipGitConnectDuringLink defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySkipGitConnectDuringLink bool
+
+// UploadProjectAvatar200JSONResponseBodySourceFilesOutsideRootDirectory defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySourceFilesOutsideRootDirectory bool
+
+// UploadProjectAvatar200JSONResponseBodySpeedInsightsHasData defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySpeedInsightsHasData bool
+
+// UploadProjectAvatar200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom string
+
+// UploadProjectAvatar200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom string
+
+// UploadProjectAvatar200JSONResponseBodySsoProtectionDeploymentType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodySsoProtectionDeploymentType string
+
+// UploadProjectAvatar200JSONResponseBodyStaticIpsBuilds defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyStaticIpsBuilds bool
+
+// UploadProjectAvatar200JSONResponseBodyStaticIpsEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyStaticIpsEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned0 = float32
+
+// UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1 bool
+
+// UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyTargetsBranchMatcherType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsBranchMatcherType string
+
+// UploadProjectAvatar200JSONResponseBodyTargetsChecksConclusion defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsChecksConclusion string
+
+// UploadProjectAvatar200JSONResponseBodyTargetsChecksState defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsChecksState string
+
+// UploadProjectAvatar200JSONResponseBodyTargetsConnectBuildsEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsConnectBuildsEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyTargetsForced defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsForced bool
+
+// UploadProjectAvatar200JSONResponseBodyTargetsPlan defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsPlan string
+
+// UploadProjectAvatar200JSONResponseBodyTargetsPreviewCommentsEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsPreviewCommentsEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyTargetsPrivate defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsPrivate bool
+
+// UploadProjectAvatar200JSONResponseBodyTargetsReadyState defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsReadyState string
+
+// UploadProjectAvatar200JSONResponseBodyTargetsReadySubstate defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsReadySubstate string
+
+// UploadProjectAvatar200JSONResponseBodyTargetsType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsType string
+
+// UploadProjectAvatar200JSONResponseBodyTargetsWithCache defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTargetsWithCache bool
+
+// UploadProjectAvatar200JSONResponseBodyTier defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTier string
+
+// UploadProjectAvatar200JSONResponseBodyTracingSamplingRulesDestination defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTracingSamplingRulesDestination string
+
+// UploadProjectAvatar200JSONResponseBodyTracingSamplingRulesEnv defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTracingSamplingRulesEnv string
+
+// UploadProjectAvatar200JSONResponseBodyTrustedIps0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedIps0 struct {
+	Addresses []struct {
+		Note  *string `json:"note,omitempty"`
+		Value string  `json:"value"`
+	} `json:"addresses"`
+	DeploymentType UploadProjectAvatar200JSONResponseBodyTrustedIps0DeploymentType `json:"deploymentType"`
+	ProtectionMode UploadProjectAvatar200JSONResponseBodyTrustedIps0ProtectionMode `json:"protectionMode"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedIps0DeploymentType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedIps0DeploymentType string
+
+// UploadProjectAvatar200JSONResponseBodyTrustedIps0ProtectionMode defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedIps0ProtectionMode string
+
+// UploadProjectAvatar200JSONResponseBodyTrustedIps1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedIps1 struct {
+	DeploymentType UploadProjectAvatar200JSONResponseBodyTrustedIps1DeploymentType `json:"deploymentType"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedIps1DeploymentType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedIps1DeploymentType string
+
+// UploadProjectAvatar200JSONResponseBody_TrustedIps defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_TrustedIps struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository bool
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0 struct {
+	Preset *UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset `json:"preset,omitempty"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs []string `json:"slugs"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset string
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1 struct {
+	Preset UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset `json:"preset"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs *[]string `json:"slugs,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset string
+
+// UploadProjectAvatar200JSONResponseBody_TrustedSources_OidcProviders_To defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_TrustedSources_OidcProviders_To struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 struct {
+	Preset *UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset `json:"preset,omitempty"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs []string `json:"slugs"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset string
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 struct {
+	Preset UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset `json:"preset"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs *[]string `json:"slugs,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset string
+
+// UploadProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 struct {
+	Preset *UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset `json:"preset,omitempty"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs []string `json:"slugs"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset string
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 struct {
+	Preset UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset `json:"preset"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs *[]string `json:"slugs,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset string
+
+// UploadProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyUsageStatusKind defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyUsageStatusKind string
+
+// UploadProjectAvatar200JSONResponseBodyUsageStatusTeamThrottled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyUsageStatusTeamThrottled bool
+
+// UploadProjectAvatar200JSONResponseBodyUsageStatusThrottled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyUsageStatusThrottled bool
+
+// UploadProjectAvatar200JSONResponseBodyV0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyV0 bool
+
+// UploadProjectAvatar200JSONResponseBodyV0Created defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyV0Created bool
+
+// UploadProjectAvatar200JSONResponseBodyWebAnalyticsHasData defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyWebAnalyticsHasData bool
+
+// GetProjectBoxesParams defines parameters for GetProjectBoxes.
+type GetProjectBoxesParams struct {
+	// Limit Maximum daemons to return (default: 10, max: 100)
+	Limit *string `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor Pagination cursor
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// ScopeType Filter by scope type
+	ScopeType *GetProjectBoxesParamsScopeType `form:"scopeType,omitempty" json:"scopeType,omitempty"`
+
+	// ScopeValue Filter by scope value (requires scopeType)
+	ScopeValue *string `form:"scopeValue,omitempty" json:"scopeValue,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectBoxesParamsScopeType defines parameters for GetProjectBoxes.
+type GetProjectBoxesParamsScopeType string
+
+// GetProjectBoxes200JSONResponseBodyDaemonsConfigConfiguredInstances0 defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsConfigConfiguredInstances0 = float32
+
+// GetProjectBoxes200JSONResponseBodyDaemonsConfigConfiguredInstances1 defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsConfigConfiguredInstances1 map[string]float32
+
+// GetProjectBoxes200JSONResponseBody_Daemons_Config_ConfiguredInstances defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBody_Daemons_Config_ConfiguredInstances struct {
+	union json.RawMessage
+}
+
+// GetProjectBoxes200JSONResponseBodyDaemonsConfigInstances0 defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsConfigInstances0 = float32
+
+// GetProjectBoxes200JSONResponseBodyDaemonsConfigInstances1 defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsConfigInstances1 map[string]float32
+
+// GetProjectBoxes200JSONResponseBody_Daemons_Config_Instances defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBody_Daemons_Config_Instances struct {
+	union json.RawMessage
+}
+
+// GetProjectBoxes200JSONResponseBodyDaemonsConfigLivenessProbeHttpGetScheme defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsConfigLivenessProbeHttpGetScheme string
+
+// GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsAlive defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsAlive bool
+
+// GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsProcessCrashLooping defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsProcessCrashLooping bool
+
+// GetProjectBoxes200JSONResponseBodyDaemonsScope0 defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsScope0 struct {
+	Type  GetProjectBoxes200JSONResponseBodyDaemonsScope0Type  `json:"type"`
+	Value GetProjectBoxes200JSONResponseBodyDaemonsScope0Value `json:"value"`
+}
+
+// GetProjectBoxes200JSONResponseBodyDaemonsScope0Type defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsScope0Type string
+
+// GetProjectBoxes200JSONResponseBodyDaemonsScope0Value defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsScope0Value string
+
+// GetProjectBoxes200JSONResponseBodyDaemonsScope1 defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsScope1 struct {
+	Type  GetProjectBoxes200JSONResponseBodyDaemonsScope1Type `json:"type"`
+	Value string                                              `json:"value"`
+}
+
+// GetProjectBoxes200JSONResponseBodyDaemonsScope1Type defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsScope1Type string
+
+// GetProjectBoxes200JSONResponseBodyDaemonsScope2 defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsScope2 struct {
+	Type  GetProjectBoxes200JSONResponseBodyDaemonsScope2Type `json:"type"`
+	Value string                                              `json:"value"`
+}
+
+// GetProjectBoxes200JSONResponseBodyDaemonsScope2Type defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsScope2Type string
+
+// GetProjectBoxes200JSONResponseBody_Daemons_Scope defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBody_Daemons_Scope struct {
+	union json.RawMessage
+}
+
+// GetProjectBoxes200JSONResponseBodyDaemonsStatus defines parameters for GetProjectBoxes.
+type GetProjectBoxes200JSONResponseBodyDaemonsStatus string
+
+// PutProjectDaemonInstancesJSONBody defines parameters for PutProjectDaemonInstances.
+type PutProjectDaemonInstancesJSONBody map[string]*int
+
+// PutProjectDaemonInstancesParams defines parameters for PutProjectDaemonInstances.
+type PutProjectDaemonInstancesParams struct {
+	// Target The deployment target for the daemon configuration.
+	Target *PutProjectDaemonInstancesParamsTarget `form:"target,omitempty" json:"target,omitempty"`
+
+	// CustomEnvironmentId The ID of the custom environment of the daemon, instead of `target`.
+	CustomEnvironmentId *string `form:"customEnvironmentId,omitempty" json:"customEnvironmentId,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 }

@@ -5092,6 +5092,7 @@ const (
 	ListEventTypeNameVercelCiRepositoryGithubRunnersUpdated              ListEventTypeName = "vercel-ci-repository-github-runners-updated"
 	ListEventTypeNameVercelCiRepositorySettingsUpdated                   ListEventTypeName = "vercel-ci-repository-settings-updated"
 	ListEventTypeNameVercelCiRunApproved                                 ListEventTypeName = "vercel-ci-run-approved"
+	ListEventTypeNameVercelCiTaskAnalysisCreated                         ListEventTypeName = "vercel-ci-task-analysis-created"
 	ListEventTypeNameVercelToolbar                                       ListEventTypeName = "vercel-toolbar"
 	ListEventTypeNameVpcPeeringConnectionAccepted                        ListEventTypeName = "vpc-peering-connection-accepted"
 	ListEventTypeNameVpcPeeringConnectionDeleted                         ListEventTypeName = "vpc-peering-connection-deleted"
@@ -6776,6 +6777,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameVercelCiRunApproved:
 		return true
+	case ListEventTypeNameVercelCiTaskAnalysisCreated:
+		return true
 	case ListEventTypeNameVercelToolbar:
 		return true
 	case ListEventTypeNameVpcPeeringConnectionAccepted:
@@ -7642,6 +7645,7 @@ const (
 	ListEventTypeReplacedByVercelCiRepositoryGithubRunnersUpdated              ListEventTypeReplacedBy = "vercel-ci-repository-github-runners-updated"
 	ListEventTypeReplacedByVercelCiRepositorySettingsUpdated                   ListEventTypeReplacedBy = "vercel-ci-repository-settings-updated"
 	ListEventTypeReplacedByVercelCiRunApproved                                 ListEventTypeReplacedBy = "vercel-ci-run-approved"
+	ListEventTypeReplacedByVercelCiTaskAnalysisCreated                         ListEventTypeReplacedBy = "vercel-ci-task-analysis-created"
 	ListEventTypeReplacedByVercelToolbar                                       ListEventTypeReplacedBy = "vercel-toolbar"
 	ListEventTypeReplacedByVpcPeeringConnectionAccepted                        ListEventTypeReplacedBy = "vpc-peering-connection-accepted"
 	ListEventTypeReplacedByVpcPeeringConnectionDeleted                         ListEventTypeReplacedBy = "vpc-peering-connection-deleted"
@@ -9325,6 +9329,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByVercelCiRepositorySettingsUpdated:
 		return true
 	case ListEventTypeReplacedByVercelCiRunApproved:
+		return true
+	case ListEventTypeReplacedByVercelCiTaskAnalysisCreated:
 		return true
 	case ListEventTypeReplacedByVercelToolbar:
 		return true
@@ -19997,15 +20003,3 @@ const (
 	UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimitsFalse UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimits = false
 	UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimitsTrue  UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimits = true
 )
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimits enum.
-func (e UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimits) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimitsFalse:
-		return true
-	case UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimitsTrue:
-		return true
-	default:
-		return false
-	}
-}
