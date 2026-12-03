@@ -4352,9 +4352,14 @@ const (
 	ListEventTypeNameAiOmniagent                                         ListEventTypeName = "ai-omniagent"
 	ListEventTypeNameAiSecurityReview                                    ListEventTypeName = "ai-security-review"
 	ListEventTypeNameAiVerification                                      ListEventTypeName = "ai-verification"
+	ListEventTypeNameAlertGroupAcknowledged                              ListEventTypeName = "alert-group-acknowledged"
 	ListEventTypeNameAlertGroupDetected                                  ListEventTypeName = "alert-group-detected"
 	ListEventTypeNameAlertGroupInvestigationCompleted                    ListEventTypeName = "alert-group-investigation-completed"
+	ListEventTypeNameAlertGroupMuteUpdated                               ListEventTypeName = "alert-group-mute-updated"
+	ListEventTypeNameAlertGroupMuted                                     ListEventTypeName = "alert-group-muted"
 	ListEventTypeNameAlertGroupPublished                                 ListEventTypeName = "alert-group-published"
+	ListEventTypeNameAlertGroupUnacknowledged                            ListEventTypeName = "alert-group-unacknowledged"
+	ListEventTypeNameAlertGroupUnmuted                                   ListEventTypeName = "alert-group-unmuted"
 	ListEventTypeNameAlertInvestigationProjectAllowlistUpdated           ListEventTypeName = "alert-investigation-project-allowlist-updated"
 	ListEventTypeNameAlertResolved                                       ListEventTypeName = "alert-resolved"
 	ListEventTypeNameAlertRuleCreated                                    ListEventTypeName = "alert-rule-created"
@@ -4633,23 +4638,29 @@ const (
 	ListEventTypeNameMessageboardChannelCreated                          ListEventTypeName = "messageboard-channel-created"
 	ListEventTypeNameMessageboardChannelUpdated                          ListEventTypeName = "messageboard-channel-updated"
 	ListEventTypeNameMessageboardCreated                                 ListEventTypeName = "messageboard-created"
+	ListEventTypeNameMessageboardDeleted                                 ListEventTypeName = "messageboard-deleted"
 	ListEventTypeNameMessageboardGrantCreated                            ListEventTypeName = "messageboard-grant-created"
 	ListEventTypeNameMessageboardGrantRevoked                            ListEventTypeName = "messageboard-grant-revoked"
 	ListEventTypeNameMessageboardGrantUpdated                            ListEventTypeName = "messageboard-grant-updated"
 	ListEventTypeNameMessageboardPrivateChannelCreated                   ListEventTypeName = "messageboard-private-channel-created"
 	ListEventTypeNameMessageboardPrivateChannelUpdated                   ListEventTypeName = "messageboard-private-channel-updated"
 	ListEventTypeNameMessageboardPrivateCreated                          ListEventTypeName = "messageboard-private-created"
+	ListEventTypeNameMessageboardPrivateDeleted                          ListEventTypeName = "messageboard-private-deleted"
 	ListEventTypeNameMessageboardPrivateGrantCreated                     ListEventTypeName = "messageboard-private-grant-created"
 	ListEventTypeNameMessageboardPrivateGrantRevoked                     ListEventTypeName = "messageboard-private-grant-revoked"
 	ListEventTypeNameMessageboardPrivateGrantUpdated                     ListEventTypeName = "messageboard-private-grant-updated"
 	ListEventTypeNameMessageboardPrivateProjectGranted                   ListEventTypeName = "messageboard-private-project-granted"
 	ListEventTypeNameMessageboardPrivateProjectRevoked                   ListEventTypeName = "messageboard-private-project-revoked"
+	ListEventTypeNameMessageboardPrivateSyncCreated                      ListEventTypeName = "messageboard-private-sync-created"
+	ListEventTypeNameMessageboardPrivateSyncRemoved                      ListEventTypeName = "messageboard-private-sync-removed"
 	ListEventTypeNameMessageboardProjectChannelCreated                   ListEventTypeName = "messageboard-project-channel-created"
 	ListEventTypeNameMessageboardProjectCreated                          ListEventTypeName = "messageboard-project-created"
 	ListEventTypeNameMessageboardProjectGranted                          ListEventTypeName = "messageboard-project-granted"
 	ListEventTypeNameMessageboardProjectPrivateChannelCreated            ListEventTypeName = "messageboard-project-private-channel-created"
 	ListEventTypeNameMessageboardProjectRevoked                          ListEventTypeName = "messageboard-project-revoked"
 	ListEventTypeNameMessageboardSchemaRegistered                        ListEventTypeName = "messageboard-schema-registered"
+	ListEventTypeNameMessageboardSyncCreated                             ListEventTypeName = "messageboard-sync-created"
+	ListEventTypeNameMessageboardSyncRemoved                             ListEventTypeName = "messageboard-sync-removed"
 	ListEventTypeNameMessageboardVisibilityUpdated                       ListEventTypeName = "messageboard-visibility-updated"
 	ListEventTypeNameMicrofrontendGroupAdded                             ListEventTypeName = "microfrontend-group-added"
 	ListEventTypeNameMicrofrontendGroupDeleted                           ListEventTypeName = "microfrontend-group-deleted"
@@ -5297,11 +5308,21 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameAiVerification:
 		return true
+	case ListEventTypeNameAlertGroupAcknowledged:
+		return true
 	case ListEventTypeNameAlertGroupDetected:
 		return true
 	case ListEventTypeNameAlertGroupInvestigationCompleted:
 		return true
+	case ListEventTypeNameAlertGroupMuteUpdated:
+		return true
+	case ListEventTypeNameAlertGroupMuted:
+		return true
 	case ListEventTypeNameAlertGroupPublished:
+		return true
+	case ListEventTypeNameAlertGroupUnacknowledged:
+		return true
+	case ListEventTypeNameAlertGroupUnmuted:
 		return true
 	case ListEventTypeNameAlertInvestigationProjectAllowlistUpdated:
 		return true
@@ -5859,6 +5880,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameMessageboardCreated:
 		return true
+	case ListEventTypeNameMessageboardDeleted:
+		return true
 	case ListEventTypeNameMessageboardGrantCreated:
 		return true
 	case ListEventTypeNameMessageboardGrantRevoked:
@@ -5871,6 +5894,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameMessageboardPrivateCreated:
 		return true
+	case ListEventTypeNameMessageboardPrivateDeleted:
+		return true
 	case ListEventTypeNameMessageboardPrivateGrantCreated:
 		return true
 	case ListEventTypeNameMessageboardPrivateGrantRevoked:
@@ -5880,6 +5905,10 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameMessageboardPrivateProjectGranted:
 		return true
 	case ListEventTypeNameMessageboardPrivateProjectRevoked:
+		return true
+	case ListEventTypeNameMessageboardPrivateSyncCreated:
+		return true
+	case ListEventTypeNameMessageboardPrivateSyncRemoved:
 		return true
 	case ListEventTypeNameMessageboardProjectChannelCreated:
 		return true
@@ -5892,6 +5921,10 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameMessageboardProjectRevoked:
 		return true
 	case ListEventTypeNameMessageboardSchemaRegistered:
+		return true
+	case ListEventTypeNameMessageboardSyncCreated:
+		return true
+	case ListEventTypeNameMessageboardSyncRemoved:
 		return true
 	case ListEventTypeNameMessageboardVisibilityUpdated:
 		return true
@@ -6905,9 +6938,14 @@ const (
 	ListEventTypeReplacedByAiOmniagent                                         ListEventTypeReplacedBy = "ai-omniagent"
 	ListEventTypeReplacedByAiSecurityReview                                    ListEventTypeReplacedBy = "ai-security-review"
 	ListEventTypeReplacedByAiVerification                                      ListEventTypeReplacedBy = "ai-verification"
+	ListEventTypeReplacedByAlertGroupAcknowledged                              ListEventTypeReplacedBy = "alert-group-acknowledged"
 	ListEventTypeReplacedByAlertGroupDetected                                  ListEventTypeReplacedBy = "alert-group-detected"
 	ListEventTypeReplacedByAlertGroupInvestigationCompleted                    ListEventTypeReplacedBy = "alert-group-investigation-completed"
+	ListEventTypeReplacedByAlertGroupMuteUpdated                               ListEventTypeReplacedBy = "alert-group-mute-updated"
+	ListEventTypeReplacedByAlertGroupMuted                                     ListEventTypeReplacedBy = "alert-group-muted"
 	ListEventTypeReplacedByAlertGroupPublished                                 ListEventTypeReplacedBy = "alert-group-published"
+	ListEventTypeReplacedByAlertGroupUnacknowledged                            ListEventTypeReplacedBy = "alert-group-unacknowledged"
+	ListEventTypeReplacedByAlertGroupUnmuted                                   ListEventTypeReplacedBy = "alert-group-unmuted"
 	ListEventTypeReplacedByAlertInvestigationProjectAllowlistUpdated           ListEventTypeReplacedBy = "alert-investigation-project-allowlist-updated"
 	ListEventTypeReplacedByAlertResolved                                       ListEventTypeReplacedBy = "alert-resolved"
 	ListEventTypeReplacedByAlertRuleCreated                                    ListEventTypeReplacedBy = "alert-rule-created"
@@ -7186,23 +7224,29 @@ const (
 	ListEventTypeReplacedByMessageboardChannelCreated                          ListEventTypeReplacedBy = "messageboard-channel-created"
 	ListEventTypeReplacedByMessageboardChannelUpdated                          ListEventTypeReplacedBy = "messageboard-channel-updated"
 	ListEventTypeReplacedByMessageboardCreated                                 ListEventTypeReplacedBy = "messageboard-created"
+	ListEventTypeReplacedByMessageboardDeleted                                 ListEventTypeReplacedBy = "messageboard-deleted"
 	ListEventTypeReplacedByMessageboardGrantCreated                            ListEventTypeReplacedBy = "messageboard-grant-created"
 	ListEventTypeReplacedByMessageboardGrantRevoked                            ListEventTypeReplacedBy = "messageboard-grant-revoked"
 	ListEventTypeReplacedByMessageboardGrantUpdated                            ListEventTypeReplacedBy = "messageboard-grant-updated"
 	ListEventTypeReplacedByMessageboardPrivateChannelCreated                   ListEventTypeReplacedBy = "messageboard-private-channel-created"
 	ListEventTypeReplacedByMessageboardPrivateChannelUpdated                   ListEventTypeReplacedBy = "messageboard-private-channel-updated"
 	ListEventTypeReplacedByMessageboardPrivateCreated                          ListEventTypeReplacedBy = "messageboard-private-created"
+	ListEventTypeReplacedByMessageboardPrivateDeleted                          ListEventTypeReplacedBy = "messageboard-private-deleted"
 	ListEventTypeReplacedByMessageboardPrivateGrantCreated                     ListEventTypeReplacedBy = "messageboard-private-grant-created"
 	ListEventTypeReplacedByMessageboardPrivateGrantRevoked                     ListEventTypeReplacedBy = "messageboard-private-grant-revoked"
 	ListEventTypeReplacedByMessageboardPrivateGrantUpdated                     ListEventTypeReplacedBy = "messageboard-private-grant-updated"
 	ListEventTypeReplacedByMessageboardPrivateProjectGranted                   ListEventTypeReplacedBy = "messageboard-private-project-granted"
 	ListEventTypeReplacedByMessageboardPrivateProjectRevoked                   ListEventTypeReplacedBy = "messageboard-private-project-revoked"
+	ListEventTypeReplacedByMessageboardPrivateSyncCreated                      ListEventTypeReplacedBy = "messageboard-private-sync-created"
+	ListEventTypeReplacedByMessageboardPrivateSyncRemoved                      ListEventTypeReplacedBy = "messageboard-private-sync-removed"
 	ListEventTypeReplacedByMessageboardProjectChannelCreated                   ListEventTypeReplacedBy = "messageboard-project-channel-created"
 	ListEventTypeReplacedByMessageboardProjectCreated                          ListEventTypeReplacedBy = "messageboard-project-created"
 	ListEventTypeReplacedByMessageboardProjectGranted                          ListEventTypeReplacedBy = "messageboard-project-granted"
 	ListEventTypeReplacedByMessageboardProjectPrivateChannelCreated            ListEventTypeReplacedBy = "messageboard-project-private-channel-created"
 	ListEventTypeReplacedByMessageboardProjectRevoked                          ListEventTypeReplacedBy = "messageboard-project-revoked"
 	ListEventTypeReplacedByMessageboardSchemaRegistered                        ListEventTypeReplacedBy = "messageboard-schema-registered"
+	ListEventTypeReplacedByMessageboardSyncCreated                             ListEventTypeReplacedBy = "messageboard-sync-created"
+	ListEventTypeReplacedByMessageboardSyncRemoved                             ListEventTypeReplacedBy = "messageboard-sync-removed"
 	ListEventTypeReplacedByMessageboardVisibilityUpdated                       ListEventTypeReplacedBy = "messageboard-visibility-updated"
 	ListEventTypeReplacedByMicrofrontendGroupAdded                             ListEventTypeReplacedBy = "microfrontend-group-added"
 	ListEventTypeReplacedByMicrofrontendGroupDeleted                           ListEventTypeReplacedBy = "microfrontend-group-deleted"
@@ -7850,11 +7894,21 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByAiVerification:
 		return true
+	case ListEventTypeReplacedByAlertGroupAcknowledged:
+		return true
 	case ListEventTypeReplacedByAlertGroupDetected:
 		return true
 	case ListEventTypeReplacedByAlertGroupInvestigationCompleted:
 		return true
+	case ListEventTypeReplacedByAlertGroupMuteUpdated:
+		return true
+	case ListEventTypeReplacedByAlertGroupMuted:
+		return true
 	case ListEventTypeReplacedByAlertGroupPublished:
+		return true
+	case ListEventTypeReplacedByAlertGroupUnacknowledged:
+		return true
+	case ListEventTypeReplacedByAlertGroupUnmuted:
 		return true
 	case ListEventTypeReplacedByAlertInvestigationProjectAllowlistUpdated:
 		return true
@@ -8412,6 +8466,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByMessageboardCreated:
 		return true
+	case ListEventTypeReplacedByMessageboardDeleted:
+		return true
 	case ListEventTypeReplacedByMessageboardGrantCreated:
 		return true
 	case ListEventTypeReplacedByMessageboardGrantRevoked:
@@ -8424,6 +8480,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByMessageboardPrivateCreated:
 		return true
+	case ListEventTypeReplacedByMessageboardPrivateDeleted:
+		return true
 	case ListEventTypeReplacedByMessageboardPrivateGrantCreated:
 		return true
 	case ListEventTypeReplacedByMessageboardPrivateGrantRevoked:
@@ -8433,6 +8491,10 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByMessageboardPrivateProjectGranted:
 		return true
 	case ListEventTypeReplacedByMessageboardPrivateProjectRevoked:
+		return true
+	case ListEventTypeReplacedByMessageboardPrivateSyncCreated:
+		return true
+	case ListEventTypeReplacedByMessageboardPrivateSyncRemoved:
 		return true
 	case ListEventTypeReplacedByMessageboardProjectChannelCreated:
 		return true
@@ -8445,6 +8507,10 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByMessageboardProjectRevoked:
 		return true
 	case ListEventTypeReplacedByMessageboardSchemaRegistered:
+		return true
+	case ListEventTypeReplacedByMessageboardSyncCreated:
+		return true
+	case ListEventTypeReplacedByMessageboardSyncRemoved:
 		return true
 	case ListEventTypeReplacedByMessageboardVisibilityUpdated:
 		return true
@@ -12726,36 +12792,18 @@ func (e UserEventPayload11UpdatedFields) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload18Visibility.
+// Defines values for UserEventPayload19Visibility.
 const (
-	UserEventPayload18VisibilityPrivate UserEventPayload18Visibility = "private"
-	UserEventPayload18VisibilityTeam    UserEventPayload18Visibility = "team"
+	UserEventPayload19VisibilityPrivate UserEventPayload19Visibility = "private"
+	UserEventPayload19VisibilityTeam    UserEventPayload19Visibility = "team"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload18Visibility enum.
-func (e UserEventPayload18Visibility) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload19Visibility enum.
+func (e UserEventPayload19Visibility) Valid() bool {
 	switch e {
-	case UserEventPayload18VisibilityPrivate:
+	case UserEventPayload19VisibilityPrivate:
 		return true
-	case UserEventPayload18VisibilityTeam:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload22Provider.
-const (
-	UserEventPayload22ProviderChatgpt UserEventPayload22Provider = "chatgpt"
-	UserEventPayload22ProviderStripe  UserEventPayload22Provider = "stripe"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload22Provider enum.
-func (e UserEventPayload22Provider) Valid() bool {
-	switch e {
-	case UserEventPayload22ProviderChatgpt:
-		return true
-	case UserEventPayload22ProviderStripe:
+	case UserEventPayload19VisibilityTeam:
 		return true
 	default:
 		return false
@@ -12834,21 +12882,6 @@ func (e UserEventPayload26Provider) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload27ActorType.
-const (
-	UserEventPayload27ActorTypeAdmin UserEventPayload27ActorType = "admin"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload27ActorType enum.
-func (e UserEventPayload27ActorType) Valid() bool {
-	switch e {
-	case UserEventPayload27ActorTypeAdmin:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UserEventPayload27Provider.
 const (
 	UserEventPayload27ProviderChatgpt UserEventPayload27Provider = "chatgpt"
@@ -12867,18 +12900,15 @@ func (e UserEventPayload27Provider) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload28FromPlan.
+// Defines values for UserEventPayload28ActorType.
 const (
-	UserEventPayload28FromPlanHobby UserEventPayload28FromPlan = "hobby"
-	UserEventPayload28FromPlanPro   UserEventPayload28FromPlan = "pro"
+	UserEventPayload28ActorTypeAdmin UserEventPayload28ActorType = "admin"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload28FromPlan enum.
-func (e UserEventPayload28FromPlan) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload28ActorType enum.
+func (e UserEventPayload28ActorType) Valid() bool {
 	switch e {
-	case UserEventPayload28FromPlanHobby:
-		return true
-	case UserEventPayload28FromPlanPro:
+	case UserEventPayload28ActorTypeAdmin:
 		return true
 	default:
 		return false
@@ -12903,174 +12933,162 @@ func (e UserEventPayload28Provider) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload28ToPlan.
+// Defines values for UserEventPayload29FromPlan.
 const (
-	UserEventPayload28ToPlanHobby UserEventPayload28ToPlan = "hobby"
-	UserEventPayload28ToPlanPro   UserEventPayload28ToPlan = "pro"
+	UserEventPayload29FromPlanHobby UserEventPayload29FromPlan = "hobby"
+	UserEventPayload29FromPlanPro   UserEventPayload29FromPlan = "pro"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload28ToPlan enum.
-func (e UserEventPayload28ToPlan) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload29FromPlan enum.
+func (e UserEventPayload29FromPlan) Valid() bool {
 	switch e {
-	case UserEventPayload28ToPlanHobby:
+	case UserEventPayload29FromPlanHobby:
 		return true
-	case UserEventPayload28ToPlanPro:
+	case UserEventPayload29FromPlanPro:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload31MemberKind.
+// Defines values for UserEventPayload29Provider.
 const (
-	UserEventPayload31MemberKindIamAccessGroup UserEventPayload31MemberKind = "iam-access-group"
-	UserEventPayload31MemberKindProject        UserEventPayload31MemberKind = "project"
-	UserEventPayload31MemberKindTeam           UserEventPayload31MemberKind = "team"
-	UserEventPayload31MemberKindUser           UserEventPayload31MemberKind = "user"
+	UserEventPayload29ProviderChatgpt UserEventPayload29Provider = "chatgpt"
+	UserEventPayload29ProviderStripe  UserEventPayload29Provider = "stripe"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload31MemberKind enum.
-func (e UserEventPayload31MemberKind) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload29Provider enum.
+func (e UserEventPayload29Provider) Valid() bool {
 	switch e {
-	case UserEventPayload31MemberKindIamAccessGroup:
+	case UserEventPayload29ProviderChatgpt:
 		return true
-	case UserEventPayload31MemberKindProject:
-		return true
-	case UserEventPayload31MemberKindTeam:
-		return true
-	case UserEventPayload31MemberKindUser:
+	case UserEventPayload29ProviderStripe:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload32BudgetRefreshPeriod.
+// Defines values for UserEventPayload29ToPlan.
 const (
-	UserEventPayload32BudgetRefreshPeriodDaily   UserEventPayload32BudgetRefreshPeriod = "daily"
-	UserEventPayload32BudgetRefreshPeriodMonthly UserEventPayload32BudgetRefreshPeriod = "monthly"
-	UserEventPayload32BudgetRefreshPeriodNone    UserEventPayload32BudgetRefreshPeriod = "none"
-	UserEventPayload32BudgetRefreshPeriodWeekly  UserEventPayload32BudgetRefreshPeriod = "weekly"
+	UserEventPayload29ToPlanHobby UserEventPayload29ToPlan = "hobby"
+	UserEventPayload29ToPlanPro   UserEventPayload29ToPlan = "pro"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload32BudgetRefreshPeriod enum.
-func (e UserEventPayload32BudgetRefreshPeriod) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload29ToPlan enum.
+func (e UserEventPayload29ToPlan) Valid() bool {
 	switch e {
-	case UserEventPayload32BudgetRefreshPeriodDaily:
+	case UserEventPayload29ToPlanHobby:
 		return true
-	case UserEventPayload32BudgetRefreshPeriodMonthly:
-		return true
-	case UserEventPayload32BudgetRefreshPeriodNone:
-		return true
-	case UserEventPayload32BudgetRefreshPeriodWeekly:
+	case UserEventPayload29ToPlanPro:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload32BypassAll.
+// Defines values for UserEventPayload32MemberKind.
 const (
-	UserEventPayload32BypassAllFalse UserEventPayload32BypassAll = false
-	UserEventPayload32BypassAllTrue  UserEventPayload32BypassAll = true
+	UserEventPayload32MemberKindIamAccessGroup UserEventPayload32MemberKind = "iam-access-group"
+	UserEventPayload32MemberKindProject        UserEventPayload32MemberKind = "project"
+	UserEventPayload32MemberKindTeam           UserEventPayload32MemberKind = "team"
+	UserEventPayload32MemberKindUser           UserEventPayload32MemberKind = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload32BypassAll enum.
-func (e UserEventPayload32BypassAll) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload32MemberKind enum.
+func (e UserEventPayload32MemberKind) Valid() bool {
 	switch e {
-	case UserEventPayload32BypassAllFalse:
+	case UserEventPayload32MemberKindIamAccessGroup:
 		return true
-	case UserEventPayload32BypassAllTrue:
+	case UserEventPayload32MemberKindProject:
+		return true
+	case UserEventPayload32MemberKindTeam:
+		return true
+	case UserEventPayload32MemberKindUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload32ZdrExemption.
+// Defines values for UserEventPayload33BudgetRefreshPeriod.
 const (
-	UserEventPayload32ZdrExemptionFalse UserEventPayload32ZdrExemption = false
-	UserEventPayload32ZdrExemptionTrue  UserEventPayload32ZdrExemption = true
+	UserEventPayload33BudgetRefreshPeriodDaily   UserEventPayload33BudgetRefreshPeriod = "daily"
+	UserEventPayload33BudgetRefreshPeriodMonthly UserEventPayload33BudgetRefreshPeriod = "monthly"
+	UserEventPayload33BudgetRefreshPeriodNone    UserEventPayload33BudgetRefreshPeriod = "none"
+	UserEventPayload33BudgetRefreshPeriodWeekly  UserEventPayload33BudgetRefreshPeriod = "weekly"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload32ZdrExemption enum.
-func (e UserEventPayload32ZdrExemption) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload33BudgetRefreshPeriod enum.
+func (e UserEventPayload33BudgetRefreshPeriod) Valid() bool {
 	switch e {
-	case UserEventPayload32ZdrExemptionFalse:
+	case UserEventPayload33BudgetRefreshPeriodDaily:
 		return true
-	case UserEventPayload32ZdrExemptionTrue:
+	case UserEventPayload33BudgetRefreshPeriodMonthly:
+		return true
+	case UserEventPayload33BudgetRefreshPeriodNone:
+		return true
+	case UserEventPayload33BudgetRefreshPeriodWeekly:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload34BudgetRefreshPeriod.
+// Defines values for UserEventPayload33BypassAll.
 const (
-	UserEventPayload34BudgetRefreshPeriodDaily   UserEventPayload34BudgetRefreshPeriod = "daily"
-	UserEventPayload34BudgetRefreshPeriodMonthly UserEventPayload34BudgetRefreshPeriod = "monthly"
-	UserEventPayload34BudgetRefreshPeriodNone    UserEventPayload34BudgetRefreshPeriod = "none"
-	UserEventPayload34BudgetRefreshPeriodWeekly  UserEventPayload34BudgetRefreshPeriod = "weekly"
+	UserEventPayload33BypassAllFalse UserEventPayload33BypassAll = false
+	UserEventPayload33BypassAllTrue  UserEventPayload33BypassAll = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload34BudgetRefreshPeriod enum.
-func (e UserEventPayload34BudgetRefreshPeriod) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload33BypassAll enum.
+func (e UserEventPayload33BypassAll) Valid() bool {
 	switch e {
-	case UserEventPayload34BudgetRefreshPeriodDaily:
+	case UserEventPayload33BypassAllFalse:
 		return true
-	case UserEventPayload34BudgetRefreshPeriodMonthly:
-		return true
-	case UserEventPayload34BudgetRefreshPeriodNone:
-		return true
-	case UserEventPayload34BudgetRefreshPeriodWeekly:
+	case UserEventPayload33BypassAllTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload34Change.
+// Defines values for UserEventPayload33ZdrExemption.
 const (
-	UserEventPayload34ChangeDisable UserEventPayload34Change = "disable"
-	UserEventPayload34ChangeEnable  UserEventPayload34Change = "enable"
-	UserEventPayload34ChangeRemove  UserEventPayload34Change = "remove"
-	UserEventPayload34ChangeSet     UserEventPayload34Change = "set"
+	UserEventPayload33ZdrExemptionFalse UserEventPayload33ZdrExemption = false
+	UserEventPayload33ZdrExemptionTrue  UserEventPayload33ZdrExemption = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload34Change enum.
-func (e UserEventPayload34Change) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload33ZdrExemption enum.
+func (e UserEventPayload33ZdrExemption) Valid() bool {
 	switch e {
-	case UserEventPayload34ChangeDisable:
+	case UserEventPayload33ZdrExemptionFalse:
 		return true
-	case UserEventPayload34ChangeEnable:
-		return true
-	case UserEventPayload34ChangeRemove:
-		return true
-	case UserEventPayload34ChangeSet:
+	case UserEventPayload33ZdrExemptionTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload34PreviousBudgetRefreshPeriod.
+// Defines values for UserEventPayload35BudgetRefreshPeriod.
 const (
-	UserEventPayload34PreviousBudgetRefreshPeriodDaily   UserEventPayload34PreviousBudgetRefreshPeriod = "daily"
-	UserEventPayload34PreviousBudgetRefreshPeriodMonthly UserEventPayload34PreviousBudgetRefreshPeriod = "monthly"
-	UserEventPayload34PreviousBudgetRefreshPeriodNone    UserEventPayload34PreviousBudgetRefreshPeriod = "none"
-	UserEventPayload34PreviousBudgetRefreshPeriodWeekly  UserEventPayload34PreviousBudgetRefreshPeriod = "weekly"
+	UserEventPayload35BudgetRefreshPeriodDaily   UserEventPayload35BudgetRefreshPeriod = "daily"
+	UserEventPayload35BudgetRefreshPeriodMonthly UserEventPayload35BudgetRefreshPeriod = "monthly"
+	UserEventPayload35BudgetRefreshPeriodNone    UserEventPayload35BudgetRefreshPeriod = "none"
+	UserEventPayload35BudgetRefreshPeriodWeekly  UserEventPayload35BudgetRefreshPeriod = "weekly"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload34PreviousBudgetRefreshPeriod enum.
-func (e UserEventPayload34PreviousBudgetRefreshPeriod) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload35BudgetRefreshPeriod enum.
+func (e UserEventPayload35BudgetRefreshPeriod) Valid() bool {
 	switch e {
-	case UserEventPayload34PreviousBudgetRefreshPeriodDaily:
+	case UserEventPayload35BudgetRefreshPeriodDaily:
 		return true
-	case UserEventPayload34PreviousBudgetRefreshPeriodMonthly:
+	case UserEventPayload35BudgetRefreshPeriodMonthly:
 		return true
-	case UserEventPayload34PreviousBudgetRefreshPeriodNone:
+	case UserEventPayload35BudgetRefreshPeriodNone:
 		return true
-	case UserEventPayload34PreviousBudgetRefreshPeriodWeekly:
+	case UserEventPayload35BudgetRefreshPeriodWeekly:
 		return true
 	default:
 		return false
@@ -13079,12 +13097,10 @@ func (e UserEventPayload34PreviousBudgetRefreshPeriod) Valid() bool {
 
 // Defines values for UserEventPayload35Change.
 const (
-	UserEventPayload35ChangeDisable           UserEventPayload35Change = "disable"
-	UserEventPayload35ChangeDisableCommitment UserEventPayload35Change = "disable-commitment"
-	UserEventPayload35ChangeEnable            UserEventPayload35Change = "enable"
-	UserEventPayload35ChangeEnableCommitment  UserEventPayload35Change = "enable-commitment"
-	UserEventPayload35ChangeUpdate            UserEventPayload35Change = "update"
-	UserEventPayload35ChangeUpdateCommitment  UserEventPayload35Change = "update-commitment"
+	UserEventPayload35ChangeDisable UserEventPayload35Change = "disable"
+	UserEventPayload35ChangeEnable  UserEventPayload35Change = "enable"
+	UserEventPayload35ChangeRemove  UserEventPayload35Change = "remove"
+	UserEventPayload35ChangeSet     UserEventPayload35Change = "set"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload35Change enum.
@@ -13092,57 +13108,35 @@ func (e UserEventPayload35Change) Valid() bool {
 	switch e {
 	case UserEventPayload35ChangeDisable:
 		return true
-	case UserEventPayload35ChangeDisableCommitment:
-		return true
 	case UserEventPayload35ChangeEnable:
 		return true
-	case UserEventPayload35ChangeEnableCommitment:
+	case UserEventPayload35ChangeRemove:
 		return true
-	case UserEventPayload35ChangeUpdate:
-		return true
-	case UserEventPayload35ChangeUpdateCommitment:
+	case UserEventPayload35ChangeSet:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload36BudgetAppliesTo.
+// Defines values for UserEventPayload35PreviousBudgetRefreshPeriod.
 const (
-	UserEventPayload36BudgetAppliesToTeam UserEventPayload36BudgetAppliesTo = "team"
-	UserEventPayload36BudgetAppliesToUser UserEventPayload36BudgetAppliesTo = "user"
+	UserEventPayload35PreviousBudgetRefreshPeriodDaily   UserEventPayload35PreviousBudgetRefreshPeriod = "daily"
+	UserEventPayload35PreviousBudgetRefreshPeriodMonthly UserEventPayload35PreviousBudgetRefreshPeriod = "monthly"
+	UserEventPayload35PreviousBudgetRefreshPeriodNone    UserEventPayload35PreviousBudgetRefreshPeriod = "none"
+	UserEventPayload35PreviousBudgetRefreshPeriodWeekly  UserEventPayload35PreviousBudgetRefreshPeriod = "weekly"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload36BudgetAppliesTo enum.
-func (e UserEventPayload36BudgetAppliesTo) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload35PreviousBudgetRefreshPeriod enum.
+func (e UserEventPayload35PreviousBudgetRefreshPeriod) Valid() bool {
 	switch e {
-	case UserEventPayload36BudgetAppliesToTeam:
+	case UserEventPayload35PreviousBudgetRefreshPeriodDaily:
 		return true
-	case UserEventPayload36BudgetAppliesToUser:
+	case UserEventPayload35PreviousBudgetRefreshPeriodMonthly:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload36BudgetRefreshPeriod.
-const (
-	UserEventPayload36BudgetRefreshPeriodDaily   UserEventPayload36BudgetRefreshPeriod = "daily"
-	UserEventPayload36BudgetRefreshPeriodMonthly UserEventPayload36BudgetRefreshPeriod = "monthly"
-	UserEventPayload36BudgetRefreshPeriodNone    UserEventPayload36BudgetRefreshPeriod = "none"
-	UserEventPayload36BudgetRefreshPeriodWeekly  UserEventPayload36BudgetRefreshPeriod = "weekly"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload36BudgetRefreshPeriod enum.
-func (e UserEventPayload36BudgetRefreshPeriod) Valid() bool {
-	switch e {
-	case UserEventPayload36BudgetRefreshPeriodDaily:
+	case UserEventPayload35PreviousBudgetRefreshPeriodNone:
 		return true
-	case UserEventPayload36BudgetRefreshPeriodMonthly:
-		return true
-	case UserEventPayload36BudgetRefreshPeriodNone:
-		return true
-	case UserEventPayload36BudgetRefreshPeriodWeekly:
+	case UserEventPayload35PreviousBudgetRefreshPeriodWeekly:
 		return true
 	default:
 		return false
@@ -13151,10 +13145,12 @@ func (e UserEventPayload36BudgetRefreshPeriod) Valid() bool {
 
 // Defines values for UserEventPayload36Change.
 const (
-	UserEventPayload36ChangeDisable UserEventPayload36Change = "disable"
-	UserEventPayload36ChangeEnable  UserEventPayload36Change = "enable"
-	UserEventPayload36ChangeRemove  UserEventPayload36Change = "remove"
-	UserEventPayload36ChangeSet     UserEventPayload36Change = "set"
+	UserEventPayload36ChangeDisable           UserEventPayload36Change = "disable"
+	UserEventPayload36ChangeDisableCommitment UserEventPayload36Change = "disable-commitment"
+	UserEventPayload36ChangeEnable            UserEventPayload36Change = "enable"
+	UserEventPayload36ChangeEnableCommitment  UserEventPayload36Change = "enable-commitment"
+	UserEventPayload36ChangeUpdate            UserEventPayload36Change = "update"
+	UserEventPayload36ChangeUpdateCommitment  UserEventPayload36Change = "update-commitment"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload36Change enum.
@@ -13162,80 +13158,33 @@ func (e UserEventPayload36Change) Valid() bool {
 	switch e {
 	case UserEventPayload36ChangeDisable:
 		return true
+	case UserEventPayload36ChangeDisableCommitment:
+		return true
 	case UserEventPayload36ChangeEnable:
 		return true
-	case UserEventPayload36ChangeRemove:
+	case UserEventPayload36ChangeEnableCommitment:
 		return true
-	case UserEventPayload36ChangeSet:
+	case UserEventPayload36ChangeUpdate:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload36PreviousBudgetAppliesTo.
-const (
-	UserEventPayload36PreviousBudgetAppliesToTeam UserEventPayload36PreviousBudgetAppliesTo = "team"
-	UserEventPayload36PreviousBudgetAppliesToUser UserEventPayload36PreviousBudgetAppliesTo = "user"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload36PreviousBudgetAppliesTo enum.
-func (e UserEventPayload36PreviousBudgetAppliesTo) Valid() bool {
-	switch e {
-	case UserEventPayload36PreviousBudgetAppliesToTeam:
-		return true
-	case UserEventPayload36PreviousBudgetAppliesToUser:
+	case UserEventPayload36ChangeUpdateCommitment:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload36PreviousBudgetRefreshPeriod.
+// Defines values for UserEventPayload37BudgetAppliesTo.
 const (
-	UserEventPayload36PreviousBudgetRefreshPeriodDaily   UserEventPayload36PreviousBudgetRefreshPeriod = "daily"
-	UserEventPayload36PreviousBudgetRefreshPeriodMonthly UserEventPayload36PreviousBudgetRefreshPeriod = "monthly"
-	UserEventPayload36PreviousBudgetRefreshPeriodNone    UserEventPayload36PreviousBudgetRefreshPeriod = "none"
-	UserEventPayload36PreviousBudgetRefreshPeriodWeekly  UserEventPayload36PreviousBudgetRefreshPeriod = "weekly"
+	UserEventPayload37BudgetAppliesToTeam UserEventPayload37BudgetAppliesTo = "team"
+	UserEventPayload37BudgetAppliesToUser UserEventPayload37BudgetAppliesTo = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload36PreviousBudgetRefreshPeriod enum.
-func (e UserEventPayload36PreviousBudgetRefreshPeriod) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload37BudgetAppliesTo enum.
+func (e UserEventPayload37BudgetAppliesTo) Valid() bool {
 	switch e {
-	case UserEventPayload36PreviousBudgetRefreshPeriodDaily:
+	case UserEventPayload37BudgetAppliesToTeam:
 		return true
-	case UserEventPayload36PreviousBudgetRefreshPeriodMonthly:
-		return true
-	case UserEventPayload36PreviousBudgetRefreshPeriodNone:
-		return true
-	case UserEventPayload36PreviousBudgetRefreshPeriodWeekly:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload36ScopeType.
-const (
-	UserEventPayload36ScopeTypeApiKey  UserEventPayload36ScopeType = "api-key"
-	UserEventPayload36ScopeTypeApp     UserEventPayload36ScopeType = "app"
-	UserEventPayload36ScopeTypeProject UserEventPayload36ScopeType = "project"
-	UserEventPayload36ScopeTypeTeam    UserEventPayload36ScopeType = "team"
-	UserEventPayload36ScopeTypeUser    UserEventPayload36ScopeType = "user"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload36ScopeType enum.
-func (e UserEventPayload36ScopeType) Valid() bool {
-	switch e {
-	case UserEventPayload36ScopeTypeApiKey:
-		return true
-	case UserEventPayload36ScopeTypeApp:
-		return true
-	case UserEventPayload36ScopeTypeProject:
-		return true
-	case UserEventPayload36ScopeTypeTeam:
-		return true
-	case UserEventPayload36ScopeTypeUser:
+	case UserEventPayload37BudgetAppliesToUser:
 		return true
 	default:
 		return false
@@ -13290,6 +13239,24 @@ func (e UserEventPayload37Change) Valid() bool {
 	}
 }
 
+// Defines values for UserEventPayload37PreviousBudgetAppliesTo.
+const (
+	UserEventPayload37PreviousBudgetAppliesToTeam UserEventPayload37PreviousBudgetAppliesTo = "team"
+	UserEventPayload37PreviousBudgetAppliesToUser UserEventPayload37PreviousBudgetAppliesTo = "user"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload37PreviousBudgetAppliesTo enum.
+func (e UserEventPayload37PreviousBudgetAppliesTo) Valid() bool {
+	switch e {
+	case UserEventPayload37PreviousBudgetAppliesToTeam:
+		return true
+	case UserEventPayload37PreviousBudgetAppliesToUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserEventPayload37PreviousBudgetRefreshPeriod.
 const (
 	UserEventPayload37PreviousBudgetRefreshPeriodDaily   UserEventPayload37PreviousBudgetRefreshPeriod = "daily"
@@ -13316,6 +13283,7 @@ func (e UserEventPayload37PreviousBudgetRefreshPeriod) Valid() bool {
 
 // Defines values for UserEventPayload37ScopeType.
 const (
+	UserEventPayload37ScopeTypeApiKey  UserEventPayload37ScopeType = "api-key"
 	UserEventPayload37ScopeTypeApp     UserEventPayload37ScopeType = "app"
 	UserEventPayload37ScopeTypeProject UserEventPayload37ScopeType = "project"
 	UserEventPayload37ScopeTypeTeam    UserEventPayload37ScopeType = "team"
@@ -13325,6 +13293,8 @@ const (
 // Valid indicates whether the value is a known member of the UserEventPayload37ScopeType enum.
 func (e UserEventPayload37ScopeType) Valid() bool {
 	switch e {
+	case UserEventPayload37ScopeTypeApiKey:
+		return true
 	case UserEventPayload37ScopeTypeApp:
 		return true
 	case UserEventPayload37ScopeTypeProject:
@@ -13338,438 +13308,489 @@ func (e UserEventPayload37ScopeType) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload38Enabled.
+// Defines values for UserEventPayload38BudgetRefreshPeriod.
 const (
-	UserEventPayload38EnabledFalse UserEventPayload38Enabled = false
-	UserEventPayload38EnabledTrue  UserEventPayload38Enabled = true
+	UserEventPayload38BudgetRefreshPeriodDaily   UserEventPayload38BudgetRefreshPeriod = "daily"
+	UserEventPayload38BudgetRefreshPeriodMonthly UserEventPayload38BudgetRefreshPeriod = "monthly"
+	UserEventPayload38BudgetRefreshPeriodNone    UserEventPayload38BudgetRefreshPeriod = "none"
+	UserEventPayload38BudgetRefreshPeriodWeekly  UserEventPayload38BudgetRefreshPeriod = "weekly"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload38Enabled enum.
-func (e UserEventPayload38Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload38BudgetRefreshPeriod enum.
+func (e UserEventPayload38BudgetRefreshPeriod) Valid() bool {
 	switch e {
-	case UserEventPayload38EnabledFalse:
+	case UserEventPayload38BudgetRefreshPeriodDaily:
 		return true
-	case UserEventPayload38EnabledTrue:
+	case UserEventPayload38BudgetRefreshPeriodMonthly:
+		return true
+	case UserEventPayload38BudgetRefreshPeriodNone:
+		return true
+	case UserEventPayload38BudgetRefreshPeriodWeekly:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload40ChangesActive.
+// Defines values for UserEventPayload38Change.
 const (
-	UserEventPayload40ChangesActiveFalse UserEventPayload40ChangesActive = false
-	UserEventPayload40ChangesActiveTrue  UserEventPayload40ChangesActive = true
+	UserEventPayload38ChangeDisable UserEventPayload38Change = "disable"
+	UserEventPayload38ChangeEnable  UserEventPayload38Change = "enable"
+	UserEventPayload38ChangeRemove  UserEventPayload38Change = "remove"
+	UserEventPayload38ChangeSet     UserEventPayload38Change = "set"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload40ChangesActive enum.
-func (e UserEventPayload40ChangesActive) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload38Change enum.
+func (e UserEventPayload38Change) Valid() bool {
 	switch e {
-	case UserEventPayload40ChangesActiveFalse:
+	case UserEventPayload38ChangeDisable:
 		return true
-	case UserEventPayload40ChangesActiveTrue:
+	case UserEventPayload38ChangeEnable:
+		return true
+	case UserEventPayload38ChangeRemove:
+		return true
+	case UserEventPayload38ChangeSet:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload40ChangesKeyReplaced.
+// Defines values for UserEventPayload38PreviousBudgetRefreshPeriod.
 const (
-	UserEventPayload40ChangesKeyReplacedFalse UserEventPayload40ChangesKeyReplaced = false
-	UserEventPayload40ChangesKeyReplacedTrue  UserEventPayload40ChangesKeyReplaced = true
+	UserEventPayload38PreviousBudgetRefreshPeriodDaily   UserEventPayload38PreviousBudgetRefreshPeriod = "daily"
+	UserEventPayload38PreviousBudgetRefreshPeriodMonthly UserEventPayload38PreviousBudgetRefreshPeriod = "monthly"
+	UserEventPayload38PreviousBudgetRefreshPeriodNone    UserEventPayload38PreviousBudgetRefreshPeriod = "none"
+	UserEventPayload38PreviousBudgetRefreshPeriodWeekly  UserEventPayload38PreviousBudgetRefreshPeriod = "weekly"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload40ChangesKeyReplaced enum.
-func (e UserEventPayload40ChangesKeyReplaced) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload38PreviousBudgetRefreshPeriod enum.
+func (e UserEventPayload38PreviousBudgetRefreshPeriod) Valid() bool {
 	switch e {
-	case UserEventPayload40ChangesKeyReplacedFalse:
+	case UserEventPayload38PreviousBudgetRefreshPeriodDaily:
 		return true
-	case UserEventPayload40ChangesKeyReplacedTrue:
+	case UserEventPayload38PreviousBudgetRefreshPeriodMonthly:
+		return true
+	case UserEventPayload38PreviousBudgetRefreshPeriodNone:
+		return true
+	case UserEventPayload38PreviousBudgetRefreshPeriodWeekly:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload40ChangesZeroDataRetention.
+// Defines values for UserEventPayload38ScopeType.
 const (
-	UserEventPayload40ChangesZeroDataRetentionFalse UserEventPayload40ChangesZeroDataRetention = false
-	UserEventPayload40ChangesZeroDataRetentionTrue  UserEventPayload40ChangesZeroDataRetention = true
+	UserEventPayload38ScopeTypeApp     UserEventPayload38ScopeType = "app"
+	UserEventPayload38ScopeTypeProject UserEventPayload38ScopeType = "project"
+	UserEventPayload38ScopeTypeTeam    UserEventPayload38ScopeType = "team"
+	UserEventPayload38ScopeTypeUser    UserEventPayload38ScopeType = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload40ChangesZeroDataRetention enum.
-func (e UserEventPayload40ChangesZeroDataRetention) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload38ScopeType enum.
+func (e UserEventPayload38ScopeType) Valid() bool {
 	switch e {
-	case UserEventPayload40ChangesZeroDataRetentionFalse:
+	case UserEventPayload38ScopeTypeApp:
 		return true
-	case UserEventPayload40ChangesZeroDataRetentionTrue:
+	case UserEventPayload38ScopeTypeProject:
+		return true
+	case UserEventPayload38ScopeTypeTeam:
+		return true
+	case UserEventPayload38ScopeTypeUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload47PiiRedactionFrom.
+// Defines values for UserEventPayload39Enabled.
 const (
-	UserEventPayload47PiiRedactionFromFalse UserEventPayload47PiiRedactionFrom = false
-	UserEventPayload47PiiRedactionFromTrue  UserEventPayload47PiiRedactionFrom = true
+	UserEventPayload39EnabledFalse UserEventPayload39Enabled = false
+	UserEventPayload39EnabledTrue  UserEventPayload39Enabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload47PiiRedactionFrom enum.
-func (e UserEventPayload47PiiRedactionFrom) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload39Enabled enum.
+func (e UserEventPayload39Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload47PiiRedactionFromFalse:
+	case UserEventPayload39EnabledFalse:
 		return true
-	case UserEventPayload47PiiRedactionFromTrue:
+	case UserEventPayload39EnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload47PiiRedactionTo.
+// Defines values for UserEventPayload41ChangesActive.
 const (
-	UserEventPayload47PiiRedactionToFalse UserEventPayload47PiiRedactionTo = false
-	UserEventPayload47PiiRedactionToTrue  UserEventPayload47PiiRedactionTo = true
+	UserEventPayload41ChangesActiveFalse UserEventPayload41ChangesActive = false
+	UserEventPayload41ChangesActiveTrue  UserEventPayload41ChangesActive = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload47PiiRedactionTo enum.
-func (e UserEventPayload47PiiRedactionTo) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload41ChangesActive enum.
+func (e UserEventPayload41ChangesActive) Valid() bool {
 	switch e {
-	case UserEventPayload47PiiRedactionToFalse:
+	case UserEventPayload41ChangesActiveFalse:
 		return true
-	case UserEventPayload47PiiRedactionToTrue:
+	case UserEventPayload41ChangesActiveTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload50Enabled.
+// Defines values for UserEventPayload41ChangesKeyReplaced.
 const (
-	UserEventPayload50EnabledFalse UserEventPayload50Enabled = false
-	UserEventPayload50EnabledTrue  UserEventPayload50Enabled = true
+	UserEventPayload41ChangesKeyReplacedFalse UserEventPayload41ChangesKeyReplaced = false
+	UserEventPayload41ChangesKeyReplacedTrue  UserEventPayload41ChangesKeyReplaced = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload50Enabled enum.
-func (e UserEventPayload50Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload41ChangesKeyReplaced enum.
+func (e UserEventPayload41ChangesKeyReplaced) Valid() bool {
 	switch e {
-	case UserEventPayload50EnabledFalse:
+	case UserEventPayload41ChangesKeyReplacedFalse:
 		return true
-	case UserEventPayload50EnabledTrue:
+	case UserEventPayload41ChangesKeyReplacedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload50Mode.
+// Defines values for UserEventPayload41ChangesZeroDataRetention.
 const (
-	UserEventPayload50ModeEnforce UserEventPayload50Mode = "enforce"
-	UserEventPayload50ModeShadow  UserEventPayload50Mode = "shadow"
+	UserEventPayload41ChangesZeroDataRetentionFalse UserEventPayload41ChangesZeroDataRetention = false
+	UserEventPayload41ChangesZeroDataRetentionTrue  UserEventPayload41ChangesZeroDataRetention = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload50Mode enum.
-func (e UserEventPayload50Mode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload41ChangesZeroDataRetention enum.
+func (e UserEventPayload41ChangesZeroDataRetention) Valid() bool {
 	switch e {
-	case UserEventPayload50ModeEnforce:
+	case UserEventPayload41ChangesZeroDataRetentionFalse:
 		return true
-	case UserEventPayload50ModeShadow:
+	case UserEventPayload41ChangesZeroDataRetentionTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload52FailureMode.
+// Defines values for UserEventPayload48PiiRedactionFrom.
 const (
-	UserEventPayload52FailureModeClosed UserEventPayload52FailureMode = "closed"
-	UserEventPayload52FailureModeOpen   UserEventPayload52FailureMode = "open"
+	UserEventPayload48PiiRedactionFromFalse UserEventPayload48PiiRedactionFrom = false
+	UserEventPayload48PiiRedactionFromTrue  UserEventPayload48PiiRedactionFrom = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload52FailureMode enum.
-func (e UserEventPayload52FailureMode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload48PiiRedactionFrom enum.
+func (e UserEventPayload48PiiRedactionFrom) Valid() bool {
 	switch e {
-	case UserEventPayload52FailureModeClosed:
+	case UserEventPayload48PiiRedactionFromFalse:
 		return true
-	case UserEventPayload52FailureModeOpen:
+	case UserEventPayload48PiiRedactionFromTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload52Mode.
+// Defines values for UserEventPayload48PiiRedactionTo.
 const (
-	UserEventPayload52ModeEnforce UserEventPayload52Mode = "enforce"
-	UserEventPayload52ModeShadow  UserEventPayload52Mode = "shadow"
+	UserEventPayload48PiiRedactionToFalse UserEventPayload48PiiRedactionTo = false
+	UserEventPayload48PiiRedactionToTrue  UserEventPayload48PiiRedactionTo = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload52Mode enum.
-func (e UserEventPayload52Mode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload48PiiRedactionTo enum.
+func (e UserEventPayload48PiiRedactionTo) Valid() bool {
 	switch e {
-	case UserEventPayload52ModeEnforce:
+	case UserEventPayload48PiiRedactionToFalse:
 		return true
-	case UserEventPayload52ModeShadow:
+	case UserEventPayload48PiiRedactionToTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload55RetentionCeilingMode.
+// Defines values for UserEventPayload51Enabled.
 const (
-	UserEventPayload55RetentionCeilingModeDays           UserEventPayload55RetentionCeilingMode = "days"
-	UserEventPayload55RetentionCeilingModeUntilRequested UserEventPayload55RetentionCeilingMode = "until-requested"
+	UserEventPayload51EnabledFalse UserEventPayload51Enabled = false
+	UserEventPayload51EnabledTrue  UserEventPayload51Enabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload55RetentionCeilingMode enum.
-func (e UserEventPayload55RetentionCeilingMode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload51Enabled enum.
+func (e UserEventPayload51Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload55RetentionCeilingModeDays:
+	case UserEventPayload51EnabledFalse:
 		return true
-	case UserEventPayload55RetentionCeilingModeUntilRequested:
+	case UserEventPayload51EnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload55RetentionDefaultMode.
+// Defines values for UserEventPayload51Mode.
 const (
-	UserEventPayload55RetentionDefaultModeDays           UserEventPayload55RetentionDefaultMode = "days"
-	UserEventPayload55RetentionDefaultModeUntilRequested UserEventPayload55RetentionDefaultMode = "until-requested"
+	UserEventPayload51ModeEnforce UserEventPayload51Mode = "enforce"
+	UserEventPayload51ModeShadow  UserEventPayload51Mode = "shadow"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload55RetentionDefaultMode enum.
-func (e UserEventPayload55RetentionDefaultMode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload51Mode enum.
+func (e UserEventPayload51Mode) Valid() bool {
 	switch e {
-	case UserEventPayload55RetentionDefaultModeDays:
+	case UserEventPayload51ModeEnforce:
 		return true
-	case UserEventPayload55RetentionDefaultModeUntilRequested:
+	case UserEventPayload51ModeShadow:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload57ChangedFields.
+// Defines values for UserEventPayload53FailureMode.
 const (
-	UserEventPayload57ChangedFieldsDescription  UserEventPayload57ChangedFields = "description"
-	UserEventPayload57ChangedFieldsEnabled      UserEventPayload57ChangedFields = "enabled"
-	UserEventPayload57ChangedFieldsReason       UserEventPayload57ChangedFields = "reason"
-	UserEventPayload57ChangedFieldsRewriteModel UserEventPayload57ChangedFields = "rewriteModel"
+	UserEventPayload53FailureModeClosed UserEventPayload53FailureMode = "closed"
+	UserEventPayload53FailureModeOpen   UserEventPayload53FailureMode = "open"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload57ChangedFields enum.
-func (e UserEventPayload57ChangedFields) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload53FailureMode enum.
+func (e UserEventPayload53FailureMode) Valid() bool {
 	switch e {
-	case UserEventPayload57ChangedFieldsDescription:
+	case UserEventPayload53FailureModeClosed:
 		return true
-	case UserEventPayload57ChangedFieldsEnabled:
-		return true
-	case UserEventPayload57ChangedFieldsReason:
-		return true
-	case UserEventPayload57ChangedFieldsRewriteModel:
+	case UserEventPayload53FailureModeOpen:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload57Enabled.
+// Defines values for UserEventPayload53Mode.
 const (
-	UserEventPayload57EnabledFalse UserEventPayload57Enabled = false
-	UserEventPayload57EnabledTrue  UserEventPayload57Enabled = true
+	UserEventPayload53ModeEnforce UserEventPayload53Mode = "enforce"
+	UserEventPayload53ModeShadow  UserEventPayload53Mode = "shadow"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload57Enabled enum.
-func (e UserEventPayload57Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload53Mode enum.
+func (e UserEventPayload53Mode) Valid() bool {
 	switch e {
-	case UserEventPayload57EnabledFalse:
+	case UserEventPayload53ModeEnforce:
 		return true
-	case UserEventPayload57EnabledTrue:
+	case UserEventPayload53ModeShadow:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload59ChangedFields.
+// Defines values for UserEventPayload56RetentionCeilingMode.
 const (
-	UserEventPayload59ChangedFieldsAllowFallbackFromFast  UserEventPayload59ChangedFields = "allowFallbackFromFast"
-	UserEventPayload59ChangedFieldsBaseUrl                UserEventPayload59ChangedFields = "baseUrl"
-	UserEventPayload59ChangedFieldsByokCredentialIds      UserEventPayload59ChangedFields = "byokCredentialIds"
-	UserEventPayload59ChangedFieldsCaching                UserEventPayload59ChangedFields = "caching"
-	UserEventPayload59ChangedFieldsDescription            UserEventPayload59ChangedFields = "description"
-	UserEventPayload59ChangedFieldsDisallowPromptTraining UserEventPayload59ChangedFields = "disallowPromptTraining"
-	UserEventPayload59ChangedFieldsDisplayName            UserEventPayload59ChangedFields = "displayName"
-	UserEventPayload59ChangedFieldsHas                    UserEventPayload59ChangedFields = "has"
-	UserEventPayload59ChangedFieldsHipaaCompliant         UserEventPayload59ChangedFields = "hipaaCompliant"
-	UserEventPayload59ChangedFieldsInferenceRegion        UserEventPayload59ChangedFields = "inferenceRegion"
-	UserEventPayload59ChangedFieldsModelSlug              UserEventPayload59ChangedFields = "modelSlug"
-	UserEventPayload59ChangedFieldsModels                 UserEventPayload59ChangedFields = "models"
-	UserEventPayload59ChangedFieldsObservabilityTags      UserEventPayload59ChangedFields = "observabilityTags"
-	UserEventPayload59ChangedFieldsProviderOnly           UserEventPayload59ChangedFields = "providerOnly"
-	UserEventPayload59ChangedFieldsProviderOptions        UserEventPayload59ChangedFields = "providerOptions"
-	UserEventPayload59ChangedFieldsProviderOrder          UserEventPayload59ChangedFields = "providerOrder"
-	UserEventPayload59ChangedFieldsProviderTimeouts       UserEventPayload59ChangedFields = "providerTimeouts"
-	UserEventPayload59ChangedFieldsSelector               UserEventPayload59ChangedFields = "selector"
-	UserEventPayload59ChangedFieldsSelectorOptions        UserEventPayload59ChangedFields = "selectorOptions"
-	UserEventPayload59ChangedFieldsServiceTier            UserEventPayload59ChangedFields = "serviceTier"
-	UserEventPayload59ChangedFieldsSort                   UserEventPayload59ChangedFields = "sort"
-	UserEventPayload59ChangedFieldsSpeed                  UserEventPayload59ChangedFields = "speed"
-	UserEventPayload59ChangedFieldsStatus                 UserEventPayload59ChangedFields = "status"
-	UserEventPayload59ChangedFieldsVisibility             UserEventPayload59ChangedFields = "visibility"
-	UserEventPayload59ChangedFieldsZeroDataRetention      UserEventPayload59ChangedFields = "zeroDataRetention"
+	UserEventPayload56RetentionCeilingModeDays           UserEventPayload56RetentionCeilingMode = "days"
+	UserEventPayload56RetentionCeilingModeUntilRequested UserEventPayload56RetentionCeilingMode = "until-requested"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload59ChangedFields enum.
-func (e UserEventPayload59ChangedFields) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload56RetentionCeilingMode enum.
+func (e UserEventPayload56RetentionCeilingMode) Valid() bool {
 	switch e {
-	case UserEventPayload59ChangedFieldsAllowFallbackFromFast:
+	case UserEventPayload56RetentionCeilingModeDays:
 		return true
-	case UserEventPayload59ChangedFieldsBaseUrl:
-		return true
-	case UserEventPayload59ChangedFieldsByokCredentialIds:
-		return true
-	case UserEventPayload59ChangedFieldsCaching:
-		return true
-	case UserEventPayload59ChangedFieldsDescription:
-		return true
-	case UserEventPayload59ChangedFieldsDisallowPromptTraining:
-		return true
-	case UserEventPayload59ChangedFieldsDisplayName:
-		return true
-	case UserEventPayload59ChangedFieldsHas:
-		return true
-	case UserEventPayload59ChangedFieldsHipaaCompliant:
-		return true
-	case UserEventPayload59ChangedFieldsInferenceRegion:
-		return true
-	case UserEventPayload59ChangedFieldsModelSlug:
-		return true
-	case UserEventPayload59ChangedFieldsModels:
-		return true
-	case UserEventPayload59ChangedFieldsObservabilityTags:
-		return true
-	case UserEventPayload59ChangedFieldsProviderOnly:
-		return true
-	case UserEventPayload59ChangedFieldsProviderOptions:
-		return true
-	case UserEventPayload59ChangedFieldsProviderOrder:
-		return true
-	case UserEventPayload59ChangedFieldsProviderTimeouts:
-		return true
-	case UserEventPayload59ChangedFieldsSelector:
-		return true
-	case UserEventPayload59ChangedFieldsSelectorOptions:
-		return true
-	case UserEventPayload59ChangedFieldsServiceTier:
-		return true
-	case UserEventPayload59ChangedFieldsSort:
-		return true
-	case UserEventPayload59ChangedFieldsSpeed:
-		return true
-	case UserEventPayload59ChangedFieldsStatus:
-		return true
-	case UserEventPayload59ChangedFieldsVisibility:
-		return true
-	case UserEventPayload59ChangedFieldsZeroDataRetention:
+	case UserEventPayload56RetentionCeilingModeUntilRequested:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload62NextRole.
+// Defines values for UserEventPayload56RetentionDefaultMode.
 const (
-	UserEventPayload62NextRoleADMIN            UserEventPayload62NextRole = "ADMIN"
-	UserEventPayload62NextRolePROJECTDEVELOPER UserEventPayload62NextRole = "PROJECT_DEVELOPER"
-	UserEventPayload62NextRolePROJECTGUEST     UserEventPayload62NextRole = "PROJECT_GUEST"
-	UserEventPayload62NextRolePROJECTVIEWER    UserEventPayload62NextRole = "PROJECT_VIEWER"
+	UserEventPayload56RetentionDefaultModeDays           UserEventPayload56RetentionDefaultMode = "days"
+	UserEventPayload56RetentionDefaultModeUntilRequested UserEventPayload56RetentionDefaultMode = "until-requested"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload62NextRole enum.
-func (e UserEventPayload62NextRole) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload56RetentionDefaultMode enum.
+func (e UserEventPayload56RetentionDefaultMode) Valid() bool {
 	switch e {
-	case UserEventPayload62NextRoleADMIN:
+	case UserEventPayload56RetentionDefaultModeDays:
 		return true
-	case UserEventPayload62NextRolePROJECTDEVELOPER:
-		return true
-	case UserEventPayload62NextRolePROJECTGUEST:
-		return true
-	case UserEventPayload62NextRolePROJECTVIEWER:
+	case UserEventPayload56RetentionDefaultModeUntilRequested:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload62PreviousRole.
+// Defines values for UserEventPayload58ChangedFields.
 const (
-	UserEventPayload62PreviousRoleADMIN            UserEventPayload62PreviousRole = "ADMIN"
-	UserEventPayload62PreviousRolePROJECTDEVELOPER UserEventPayload62PreviousRole = "PROJECT_DEVELOPER"
-	UserEventPayload62PreviousRolePROJECTGUEST     UserEventPayload62PreviousRole = "PROJECT_GUEST"
-	UserEventPayload62PreviousRolePROJECTVIEWER    UserEventPayload62PreviousRole = "PROJECT_VIEWER"
+	UserEventPayload58ChangedFieldsDescription  UserEventPayload58ChangedFields = "description"
+	UserEventPayload58ChangedFieldsEnabled      UserEventPayload58ChangedFields = "enabled"
+	UserEventPayload58ChangedFieldsReason       UserEventPayload58ChangedFields = "reason"
+	UserEventPayload58ChangedFieldsRewriteModel UserEventPayload58ChangedFields = "rewriteModel"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload62PreviousRole enum.
-func (e UserEventPayload62PreviousRole) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload58ChangedFields enum.
+func (e UserEventPayload58ChangedFields) Valid() bool {
 	switch e {
-	case UserEventPayload62PreviousRoleADMIN:
+	case UserEventPayload58ChangedFieldsDescription:
 		return true
-	case UserEventPayload62PreviousRolePROJECTDEVELOPER:
+	case UserEventPayload58ChangedFieldsEnabled:
 		return true
-	case UserEventPayload62PreviousRolePROJECTGUEST:
+	case UserEventPayload58ChangedFieldsReason:
 		return true
-	case UserEventPayload62PreviousRolePROJECTVIEWER:
+	case UserEventPayload58ChangedFieldsRewriteModel:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload66DeploymentAllowListedReadyStateReasonInternal.
+// Defines values for UserEventPayload58Enabled.
 const (
-	UserEventPayload66DeploymentAllowListedReadyStateReasonInternalEARLYIGNORESTEP   UserEventPayload66DeploymentAllowListedReadyStateReasonInternal = "EARLY_IGNORE_STEP"
-	UserEventPayload66DeploymentAllowListedReadyStateReasonInternalIGNORESTEP        UserEventPayload66DeploymentAllowListedReadyStateReasonInternal = "IGNORE_STEP"
-	UserEventPayload66DeploymentAllowListedReadyStateReasonInternalNAMESPACEPRUNED   UserEventPayload66DeploymentAllowListedReadyStateReasonInternal = "NAMESPACE_PRUNED"
-	UserEventPayload66DeploymentAllowListedReadyStateReasonInternalUNAFFECTEDPROJECT UserEventPayload66DeploymentAllowListedReadyStateReasonInternal = "UNAFFECTED_PROJECT"
-	UserEventPayload66DeploymentAllowListedReadyStateReasonInternalUNVERIFIEDCOMMIT  UserEventPayload66DeploymentAllowListedReadyStateReasonInternal = "UNVERIFIED_COMMIT"
+	UserEventPayload58EnabledFalse UserEventPayload58Enabled = false
+	UserEventPayload58EnabledTrue  UserEventPayload58Enabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload66DeploymentAllowListedReadyStateReasonInternal enum.
-func (e UserEventPayload66DeploymentAllowListedReadyStateReasonInternal) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload58Enabled enum.
+func (e UserEventPayload58Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload66DeploymentAllowListedReadyStateReasonInternalEARLYIGNORESTEP:
+	case UserEventPayload58EnabledFalse:
 		return true
-	case UserEventPayload66DeploymentAllowListedReadyStateReasonInternalIGNORESTEP:
-		return true
-	case UserEventPayload66DeploymentAllowListedReadyStateReasonInternalNAMESPACEPRUNED:
-		return true
-	case UserEventPayload66DeploymentAllowListedReadyStateReasonInternalUNAFFECTEDPROJECT:
-		return true
-	case UserEventPayload66DeploymentAllowListedReadyStateReasonInternalUNVERIFIEDCOMMIT:
+	case UserEventPayload58EnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload66System.
+// Defines values for UserEventPayload60ChangedFields.
 const (
-	UserEventPayload66SystemFalse UserEventPayload66System = false
-	UserEventPayload66SystemTrue  UserEventPayload66System = true
+	UserEventPayload60ChangedFieldsAllowFallbackFromFast  UserEventPayload60ChangedFields = "allowFallbackFromFast"
+	UserEventPayload60ChangedFieldsBaseUrl                UserEventPayload60ChangedFields = "baseUrl"
+	UserEventPayload60ChangedFieldsByokCredentialIds      UserEventPayload60ChangedFields = "byokCredentialIds"
+	UserEventPayload60ChangedFieldsCaching                UserEventPayload60ChangedFields = "caching"
+	UserEventPayload60ChangedFieldsDescription            UserEventPayload60ChangedFields = "description"
+	UserEventPayload60ChangedFieldsDisallowPromptTraining UserEventPayload60ChangedFields = "disallowPromptTraining"
+	UserEventPayload60ChangedFieldsDisplayName            UserEventPayload60ChangedFields = "displayName"
+	UserEventPayload60ChangedFieldsHas                    UserEventPayload60ChangedFields = "has"
+	UserEventPayload60ChangedFieldsHipaaCompliant         UserEventPayload60ChangedFields = "hipaaCompliant"
+	UserEventPayload60ChangedFieldsInferenceRegion        UserEventPayload60ChangedFields = "inferenceRegion"
+	UserEventPayload60ChangedFieldsModelSlug              UserEventPayload60ChangedFields = "modelSlug"
+	UserEventPayload60ChangedFieldsModels                 UserEventPayload60ChangedFields = "models"
+	UserEventPayload60ChangedFieldsObservabilityTags      UserEventPayload60ChangedFields = "observabilityTags"
+	UserEventPayload60ChangedFieldsProviderOnly           UserEventPayload60ChangedFields = "providerOnly"
+	UserEventPayload60ChangedFieldsProviderOptions        UserEventPayload60ChangedFields = "providerOptions"
+	UserEventPayload60ChangedFieldsProviderOrder          UserEventPayload60ChangedFields = "providerOrder"
+	UserEventPayload60ChangedFieldsProviderTimeouts       UserEventPayload60ChangedFields = "providerTimeouts"
+	UserEventPayload60ChangedFieldsSelector               UserEventPayload60ChangedFields = "selector"
+	UserEventPayload60ChangedFieldsSelectorOptions        UserEventPayload60ChangedFields = "selectorOptions"
+	UserEventPayload60ChangedFieldsServiceTier            UserEventPayload60ChangedFields = "serviceTier"
+	UserEventPayload60ChangedFieldsSort                   UserEventPayload60ChangedFields = "sort"
+	UserEventPayload60ChangedFieldsSpeed                  UserEventPayload60ChangedFields = "speed"
+	UserEventPayload60ChangedFieldsStatus                 UserEventPayload60ChangedFields = "status"
+	UserEventPayload60ChangedFieldsVisibility             UserEventPayload60ChangedFields = "visibility"
+	UserEventPayload60ChangedFieldsZeroDataRetention      UserEventPayload60ChangedFields = "zeroDataRetention"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload66System enum.
-func (e UserEventPayload66System) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload60ChangedFields enum.
+func (e UserEventPayload60ChangedFields) Valid() bool {
 	switch e {
-	case UserEventPayload66SystemFalse:
+	case UserEventPayload60ChangedFieldsAllowFallbackFromFast:
 		return true
-	case UserEventPayload66SystemTrue:
+	case UserEventPayload60ChangedFieldsBaseUrl:
+		return true
+	case UserEventPayload60ChangedFieldsByokCredentialIds:
+		return true
+	case UserEventPayload60ChangedFieldsCaching:
+		return true
+	case UserEventPayload60ChangedFieldsDescription:
+		return true
+	case UserEventPayload60ChangedFieldsDisallowPromptTraining:
+		return true
+	case UserEventPayload60ChangedFieldsDisplayName:
+		return true
+	case UserEventPayload60ChangedFieldsHas:
+		return true
+	case UserEventPayload60ChangedFieldsHipaaCompliant:
+		return true
+	case UserEventPayload60ChangedFieldsInferenceRegion:
+		return true
+	case UserEventPayload60ChangedFieldsModelSlug:
+		return true
+	case UserEventPayload60ChangedFieldsModels:
+		return true
+	case UserEventPayload60ChangedFieldsObservabilityTags:
+		return true
+	case UserEventPayload60ChangedFieldsProviderOnly:
+		return true
+	case UserEventPayload60ChangedFieldsProviderOptions:
+		return true
+	case UserEventPayload60ChangedFieldsProviderOrder:
+		return true
+	case UserEventPayload60ChangedFieldsProviderTimeouts:
+		return true
+	case UserEventPayload60ChangedFieldsSelector:
+		return true
+	case UserEventPayload60ChangedFieldsSelectorOptions:
+		return true
+	case UserEventPayload60ChangedFieldsServiceTier:
+		return true
+	case UserEventPayload60ChangedFieldsSort:
+		return true
+	case UserEventPayload60ChangedFieldsSpeed:
+		return true
+	case UserEventPayload60ChangedFieldsStatus:
+		return true
+	case UserEventPayload60ChangedFieldsVisibility:
+		return true
+	case UserEventPayload60ChangedFieldsZeroDataRetention:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload63NextRole.
+const (
+	UserEventPayload63NextRoleADMIN            UserEventPayload63NextRole = "ADMIN"
+	UserEventPayload63NextRolePROJECTDEVELOPER UserEventPayload63NextRole = "PROJECT_DEVELOPER"
+	UserEventPayload63NextRolePROJECTGUEST     UserEventPayload63NextRole = "PROJECT_GUEST"
+	UserEventPayload63NextRolePROJECTVIEWER    UserEventPayload63NextRole = "PROJECT_VIEWER"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload63NextRole enum.
+func (e UserEventPayload63NextRole) Valid() bool {
+	switch e {
+	case UserEventPayload63NextRoleADMIN:
+		return true
+	case UserEventPayload63NextRolePROJECTDEVELOPER:
+		return true
+	case UserEventPayload63NextRolePROJECTGUEST:
+		return true
+	case UserEventPayload63NextRolePROJECTVIEWER:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload63PreviousRole.
+const (
+	UserEventPayload63PreviousRoleADMIN            UserEventPayload63PreviousRole = "ADMIN"
+	UserEventPayload63PreviousRolePROJECTDEVELOPER UserEventPayload63PreviousRole = "PROJECT_DEVELOPER"
+	UserEventPayload63PreviousRolePROJECTGUEST     UserEventPayload63PreviousRole = "PROJECT_GUEST"
+	UserEventPayload63PreviousRolePROJECTVIEWER    UserEventPayload63PreviousRole = "PROJECT_VIEWER"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload63PreviousRole enum.
+func (e UserEventPayload63PreviousRole) Valid() bool {
+	switch e {
+	case UserEventPayload63PreviousRoleADMIN:
+		return true
+	case UserEventPayload63PreviousRolePROJECTDEVELOPER:
+		return true
+	case UserEventPayload63PreviousRolePROJECTGUEST:
+		return true
+	case UserEventPayload63PreviousRolePROJECTVIEWER:
 		return true
 	default:
 		return false
@@ -13803,1761 +13824,1803 @@ func (e UserEventPayload67DeploymentAllowListedReadyStateReasonInternal) Valid()
 	}
 }
 
-// Defines values for UserEventPayload74Action.
+// Defines values for UserEventPayload67System.
 const (
-	UserEventPayload74ActionCreated UserEventPayload74Action = "created"
-	UserEventPayload74ActionRemoved UserEventPayload74Action = "removed"
+	UserEventPayload67SystemFalse UserEventPayload67System = false
+	UserEventPayload67SystemTrue  UserEventPayload67System = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload74Action enum.
-func (e UserEventPayload74Action) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload67System enum.
+func (e UserEventPayload67System) Valid() bool {
 	switch e {
-	case UserEventPayload74ActionCreated:
+	case UserEventPayload67SystemFalse:
 		return true
-	case UserEventPayload74ActionRemoved:
+	case UserEventPayload67SystemTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload78Permissions.
+// Defines values for UserEventPayload68DeploymentAllowListedReadyStateReasonInternal.
 const (
-	UserEventPayload78PermissionsAsterisk                              UserEventPayload78Permissions = "*"
-	UserEventPayload78PermissionsManageSpeedInsights                   UserEventPayload78Permissions = "manage:speed-insights"
-	UserEventPayload78PermissionsManageWebAnalytics                    UserEventPayload78Permissions = "manage:web-analytics"
-	UserEventPayload78PermissionsReadAccessGroup                       UserEventPayload78Permissions = "read:access-group"
-	UserEventPayload78PermissionsReadAiGatewayBudgets                  UserEventPayload78Permissions = "read:ai-gateway-budgets"
-	UserEventPayload78PermissionsReadAiGatewayByokCredentials          UserEventPayload78Permissions = "read:ai-gateway-byok-credentials"
-	UserEventPayload78PermissionsReadAiGatewayGuardrails               UserEventPayload78Permissions = "read:ai-gateway-guardrails"
-	UserEventPayload78PermissionsReadAiGatewayPrivateModels            UserEventPayload78Permissions = "read:ai-gateway-private-models"
-	UserEventPayload78PermissionsReadAiGatewayRules                    UserEventPayload78Permissions = "read:ai-gateway-rules"
-	UserEventPayload78PermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload78Permissions = "read:ai-gateway-virtual-model-configs"
-	UserEventPayload78PermissionsReadAlerts                            UserEventPayload78Permissions = "read:alerts"
-	UserEventPayload78PermissionsReadAuditLog                          UserEventPayload78Permissions = "read:audit-log"
-	UserEventPayload78PermissionsReadAutomations                       UserEventPayload78Permissions = "read:automations"
-	UserEventPayload78PermissionsReadBilling                           UserEventPayload78Permissions = "read:billing"
-	UserEventPayload78PermissionsReadConnect                           UserEventPayload78Permissions = "read:connect"
-	UserEventPayload78PermissionsReadDeployment                        UserEventPayload78Permissions = "read:deployment"
-	UserEventPayload78PermissionsReadDeploymentCheck                   UserEventPayload78Permissions = "read:deployment-check"
-	UserEventPayload78PermissionsReadDomain                            UserEventPayload78Permissions = "read:domain"
-	UserEventPayload78PermissionsReadDrive                             UserEventPayload78Permissions = "read:drive"
-	UserEventPayload78PermissionsReadEvent                             UserEventPayload78Permissions = "read:event"
-	UserEventPayload78PermissionsReadFirewall                          UserEventPayload78Permissions = "read:firewall"
-	UserEventPayload78PermissionsReadIntegrationConfiguration          UserEventPayload78Permissions = "read:integration-configuration"
-	UserEventPayload78PermissionsReadIntegrationResource               UserEventPayload78Permissions = "read:integration-resource"
-	UserEventPayload78PermissionsReadKms                               UserEventPayload78Permissions = "read:kms"
-	UserEventPayload78PermissionsReadMessageboard                      UserEventPayload78Permissions = "read:messageboard"
-	UserEventPayload78PermissionsReadMonitoring                        UserEventPayload78Permissions = "read:monitoring"
-	UserEventPayload78PermissionsReadProject                           UserEventPayload78Permissions = "read:project"
-	UserEventPayload78PermissionsReadProjectEnvVarsNonProduction       UserEventPayload78Permissions = "read:project-env-vars-non-production"
-	UserEventPayload78PermissionsReadProjectEnvVarsProduction          UserEventPayload78Permissions = "read:project-env-vars-production"
-	UserEventPayload78PermissionsReadProjectFlags                      UserEventPayload78Permissions = "read:project-flags"
-	UserEventPayload78PermissionsReadProjectMembers                    UserEventPayload78Permissions = "read:project-members"
-	UserEventPayload78PermissionsReadProjectTrustedSources             UserEventPayload78Permissions = "read:project-trusted-sources"
-	UserEventPayload78PermissionsReadRemoteCache                       UserEventPayload78Permissions = "read:remote-cache"
-	UserEventPayload78PermissionsReadSandbox                           UserEventPayload78Permissions = "read:sandbox"
-	UserEventPayload78PermissionsReadSchedule                          UserEventPayload78Permissions = "read:schedule"
-	UserEventPayload78PermissionsReadSpeedInsights                     UserEventPayload78Permissions = "read:speed-insights"
-	UserEventPayload78PermissionsReadTeam                              UserEventPayload78Permissions = "read:team"
-	UserEventPayload78PermissionsReadUser                              UserEventPayload78Permissions = "read:user"
-	UserEventPayload78PermissionsReadVcr                               UserEventPayload78Permissions = "read:vcr"
-	UserEventPayload78PermissionsReadVercelCi                          UserEventPayload78Permissions = "read:vercel-ci"
-	UserEventPayload78PermissionsReadWebAnalytics                      UserEventPayload78Permissions = "read:web-analytics"
-	UserEventPayload78PermissionsReadWebhooks                          UserEventPayload78Permissions = "read:webhooks"
-	UserEventPayload78PermissionsReadWriteAccessGroup                  UserEventPayload78Permissions = "read-write:access-group"
-	UserEventPayload78PermissionsReadWriteAiGatewayApiKey              UserEventPayload78Permissions = "read-write:ai-gateway-api-key"
-	UserEventPayload78PermissionsReadWriteAiGatewayBudgets             UserEventPayload78Permissions = "read-write:ai-gateway-budgets"
-	UserEventPayload78PermissionsReadWriteAiGatewayByokCredentials     UserEventPayload78Permissions = "read-write:ai-gateway-byok-credentials"
-	UserEventPayload78PermissionsReadWriteAiGatewayGuardrails          UserEventPayload78Permissions = "read-write:ai-gateway-guardrails"
-	UserEventPayload78PermissionsReadWriteAiGatewayPrivateModels       UserEventPayload78Permissions = "read-write:ai-gateway-private-models"
-	UserEventPayload78PermissionsReadWriteAiGatewayRules               UserEventPayload78Permissions = "read-write:ai-gateway-rules"
-	UserEventPayload78PermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload78Permissions = "read-write:ai-gateway-virtual-model-configs"
-	UserEventPayload78PermissionsReadWriteAlerts                       UserEventPayload78Permissions = "read-write:alerts"
-	UserEventPayload78PermissionsReadWriteAutomations                  UserEventPayload78Permissions = "read-write:automations"
-	UserEventPayload78PermissionsReadWriteBilling                      UserEventPayload78Permissions = "read-write:billing"
-	UserEventPayload78PermissionsReadWriteBlob                         UserEventPayload78Permissions = "read-write:blob"
-	UserEventPayload78PermissionsReadWriteConnect                      UserEventPayload78Permissions = "read-write:connect"
-	UserEventPayload78PermissionsReadWriteConnectAnyUserToken          UserEventPayload78Permissions = "read-write:connect-any-user-token"
-	UserEventPayload78PermissionsReadWriteConnectAppToken              UserEventPayload78Permissions = "read-write:connect-app-token"
-	UserEventPayload78PermissionsReadWriteDeployment                   UserEventPayload78Permissions = "read-write:deployment"
-	UserEventPayload78PermissionsReadWriteDesktopDevice                UserEventPayload78Permissions = "read-write:desktop-device"
-	UserEventPayload78PermissionsReadWriteDomain                       UserEventPayload78Permissions = "read-write:domain"
-	UserEventPayload78PermissionsReadWriteDomainRegistrar              UserEventPayload78Permissions = "read-write:domain-registrar"
-	UserEventPayload78PermissionsReadWriteDrains                       UserEventPayload78Permissions = "read-write:drains"
-	UserEventPayload78PermissionsReadWriteDrive                        UserEventPayload78Permissions = "read-write:drive"
-	UserEventPayload78PermissionsReadWriteEdgeCache                    UserEventPayload78Permissions = "read-write:edge-cache"
-	UserEventPayload78PermissionsReadWriteEdgeConfig                   UserEventPayload78Permissions = "read-write:edge-config"
-	UserEventPayload78PermissionsReadWriteFirewall                     UserEventPayload78Permissions = "read-write:firewall"
-	UserEventPayload78PermissionsReadWriteIntegrationConfiguration     UserEventPayload78Permissions = "read-write:integration-configuration"
-	UserEventPayload78PermissionsReadWriteIntegrationResource          UserEventPayload78Permissions = "read-write:integration-resource"
-	UserEventPayload78PermissionsReadWriteKms                          UserEventPayload78Permissions = "read-write:kms"
-	UserEventPayload78PermissionsReadWriteMessageboard                 UserEventPayload78Permissions = "read-write:messageboard"
-	UserEventPayload78PermissionsReadWriteProject                      UserEventPayload78Permissions = "read-write:project"
-	UserEventPayload78PermissionsReadWriteProjectEnvVars               UserEventPayload78Permissions = "read-write:project-env-vars"
-	UserEventPayload78PermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload78Permissions = "read-write:project-env-vars-non-production"
-	UserEventPayload78PermissionsReadWriteProjectEnvVarsProduction     UserEventPayload78Permissions = "read-write:project-env-vars-production"
-	UserEventPayload78PermissionsReadWriteProjectFlagsNonProduction    UserEventPayload78Permissions = "read-write:project-flags-non-production"
-	UserEventPayload78PermissionsReadWriteProjectFlagsProduction       UserEventPayload78Permissions = "read-write:project-flags-production"
-	UserEventPayload78PermissionsReadWriteProjectMembers               UserEventPayload78Permissions = "read-write:project-members"
-	UserEventPayload78PermissionsReadWriteProjectProtectionBypass      UserEventPayload78Permissions = "read-write:project-protection-bypass"
-	UserEventPayload78PermissionsReadWriteProjectTrustedSources        UserEventPayload78Permissions = "read-write:project-trusted-sources"
-	UserEventPayload78PermissionsReadWriteRemoteCache                  UserEventPayload78Permissions = "read-write:remote-cache"
-	UserEventPayload78PermissionsReadWriteSandbox                      UserEventPayload78Permissions = "read-write:sandbox"
-	UserEventPayload78PermissionsReadWriteSchedule                     UserEventPayload78Permissions = "read-write:schedule"
-	UserEventPayload78PermissionsReadWriteTeamMembers                  UserEventPayload78Permissions = "read-write:team-members"
-	UserEventPayload78PermissionsReadWriteVcr                          UserEventPayload78Permissions = "read-write:vcr"
-	UserEventPayload78PermissionsReadWriteVercelCi                     UserEventPayload78Permissions = "read-write:vercel-ci"
-	UserEventPayload78PermissionsReadWriteWebhooks                     UserEventPayload78Permissions = "read-write:webhooks"
-	UserEventPayload78PermissionsUseAiGateway                          UserEventPayload78Permissions = "use:ai-gateway"
-	UserEventPayload78PermissionsUseGithub                             UserEventPayload78Permissions = "use:github"
-	UserEventPayload78PermissionsUsePrivateNpm                         UserEventPayload78Permissions = "use:private-npm"
-	UserEventPayload78PermissionsUseProjectFlagsOverridesNonProduction UserEventPayload78Permissions = "use:project-flags-overrides-non-production"
-	UserEventPayload78PermissionsUseProjectFlagsOverridesProduction    UserEventPayload78Permissions = "use:project-flags-overrides-production"
+	UserEventPayload68DeploymentAllowListedReadyStateReasonInternalEARLYIGNORESTEP   UserEventPayload68DeploymentAllowListedReadyStateReasonInternal = "EARLY_IGNORE_STEP"
+	UserEventPayload68DeploymentAllowListedReadyStateReasonInternalIGNORESTEP        UserEventPayload68DeploymentAllowListedReadyStateReasonInternal = "IGNORE_STEP"
+	UserEventPayload68DeploymentAllowListedReadyStateReasonInternalNAMESPACEPRUNED   UserEventPayload68DeploymentAllowListedReadyStateReasonInternal = "NAMESPACE_PRUNED"
+	UserEventPayload68DeploymentAllowListedReadyStateReasonInternalUNAFFECTEDPROJECT UserEventPayload68DeploymentAllowListedReadyStateReasonInternal = "UNAFFECTED_PROJECT"
+	UserEventPayload68DeploymentAllowListedReadyStateReasonInternalUNVERIFIEDCOMMIT  UserEventPayload68DeploymentAllowListedReadyStateReasonInternal = "UNVERIFIED_COMMIT"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload78Permissions enum.
-func (e UserEventPayload78Permissions) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload68DeploymentAllowListedReadyStateReasonInternal enum.
+func (e UserEventPayload68DeploymentAllowListedReadyStateReasonInternal) Valid() bool {
 	switch e {
-	case UserEventPayload78PermissionsAsterisk:
+	case UserEventPayload68DeploymentAllowListedReadyStateReasonInternalEARLYIGNORESTEP:
 		return true
-	case UserEventPayload78PermissionsManageSpeedInsights:
+	case UserEventPayload68DeploymentAllowListedReadyStateReasonInternalIGNORESTEP:
 		return true
-	case UserEventPayload78PermissionsManageWebAnalytics:
+	case UserEventPayload68DeploymentAllowListedReadyStateReasonInternalNAMESPACEPRUNED:
 		return true
-	case UserEventPayload78PermissionsReadAccessGroup:
+	case UserEventPayload68DeploymentAllowListedReadyStateReasonInternalUNAFFECTEDPROJECT:
 		return true
-	case UserEventPayload78PermissionsReadAiGatewayBudgets:
-		return true
-	case UserEventPayload78PermissionsReadAiGatewayByokCredentials:
-		return true
-	case UserEventPayload78PermissionsReadAiGatewayGuardrails:
-		return true
-	case UserEventPayload78PermissionsReadAiGatewayPrivateModels:
-		return true
-	case UserEventPayload78PermissionsReadAiGatewayRules:
-		return true
-	case UserEventPayload78PermissionsReadAiGatewayVirtualModelConfigs:
-		return true
-	case UserEventPayload78PermissionsReadAlerts:
-		return true
-	case UserEventPayload78PermissionsReadAuditLog:
-		return true
-	case UserEventPayload78PermissionsReadAutomations:
-		return true
-	case UserEventPayload78PermissionsReadBilling:
-		return true
-	case UserEventPayload78PermissionsReadConnect:
-		return true
-	case UserEventPayload78PermissionsReadDeployment:
-		return true
-	case UserEventPayload78PermissionsReadDeploymentCheck:
-		return true
-	case UserEventPayload78PermissionsReadDomain:
-		return true
-	case UserEventPayload78PermissionsReadDrive:
-		return true
-	case UserEventPayload78PermissionsReadEvent:
-		return true
-	case UserEventPayload78PermissionsReadFirewall:
-		return true
-	case UserEventPayload78PermissionsReadIntegrationConfiguration:
-		return true
-	case UserEventPayload78PermissionsReadIntegrationResource:
-		return true
-	case UserEventPayload78PermissionsReadKms:
-		return true
-	case UserEventPayload78PermissionsReadMessageboard:
-		return true
-	case UserEventPayload78PermissionsReadMonitoring:
-		return true
-	case UserEventPayload78PermissionsReadProject:
-		return true
-	case UserEventPayload78PermissionsReadProjectEnvVarsNonProduction:
-		return true
-	case UserEventPayload78PermissionsReadProjectEnvVarsProduction:
-		return true
-	case UserEventPayload78PermissionsReadProjectFlags:
-		return true
-	case UserEventPayload78PermissionsReadProjectMembers:
-		return true
-	case UserEventPayload78PermissionsReadProjectTrustedSources:
-		return true
-	case UserEventPayload78PermissionsReadRemoteCache:
-		return true
-	case UserEventPayload78PermissionsReadSandbox:
-		return true
-	case UserEventPayload78PermissionsReadSchedule:
-		return true
-	case UserEventPayload78PermissionsReadSpeedInsights:
-		return true
-	case UserEventPayload78PermissionsReadTeam:
-		return true
-	case UserEventPayload78PermissionsReadUser:
-		return true
-	case UserEventPayload78PermissionsReadVcr:
-		return true
-	case UserEventPayload78PermissionsReadVercelCi:
-		return true
-	case UserEventPayload78PermissionsReadWebAnalytics:
-		return true
-	case UserEventPayload78PermissionsReadWebhooks:
-		return true
-	case UserEventPayload78PermissionsReadWriteAccessGroup:
-		return true
-	case UserEventPayload78PermissionsReadWriteAiGatewayApiKey:
-		return true
-	case UserEventPayload78PermissionsReadWriteAiGatewayBudgets:
-		return true
-	case UserEventPayload78PermissionsReadWriteAiGatewayByokCredentials:
-		return true
-	case UserEventPayload78PermissionsReadWriteAiGatewayGuardrails:
-		return true
-	case UserEventPayload78PermissionsReadWriteAiGatewayPrivateModels:
-		return true
-	case UserEventPayload78PermissionsReadWriteAiGatewayRules:
-		return true
-	case UserEventPayload78PermissionsReadWriteAiGatewayVirtualModelConfigs:
-		return true
-	case UserEventPayload78PermissionsReadWriteAlerts:
-		return true
-	case UserEventPayload78PermissionsReadWriteAutomations:
-		return true
-	case UserEventPayload78PermissionsReadWriteBilling:
-		return true
-	case UserEventPayload78PermissionsReadWriteBlob:
-		return true
-	case UserEventPayload78PermissionsReadWriteConnect:
-		return true
-	case UserEventPayload78PermissionsReadWriteConnectAnyUserToken:
-		return true
-	case UserEventPayload78PermissionsReadWriteConnectAppToken:
-		return true
-	case UserEventPayload78PermissionsReadWriteDeployment:
-		return true
-	case UserEventPayload78PermissionsReadWriteDesktopDevice:
-		return true
-	case UserEventPayload78PermissionsReadWriteDomain:
-		return true
-	case UserEventPayload78PermissionsReadWriteDomainRegistrar:
-		return true
-	case UserEventPayload78PermissionsReadWriteDrains:
-		return true
-	case UserEventPayload78PermissionsReadWriteDrive:
-		return true
-	case UserEventPayload78PermissionsReadWriteEdgeCache:
-		return true
-	case UserEventPayload78PermissionsReadWriteEdgeConfig:
-		return true
-	case UserEventPayload78PermissionsReadWriteFirewall:
-		return true
-	case UserEventPayload78PermissionsReadWriteIntegrationConfiguration:
-		return true
-	case UserEventPayload78PermissionsReadWriteIntegrationResource:
-		return true
-	case UserEventPayload78PermissionsReadWriteKms:
-		return true
-	case UserEventPayload78PermissionsReadWriteMessageboard:
-		return true
-	case UserEventPayload78PermissionsReadWriteProject:
-		return true
-	case UserEventPayload78PermissionsReadWriteProjectEnvVars:
-		return true
-	case UserEventPayload78PermissionsReadWriteProjectEnvVarsNonProduction:
-		return true
-	case UserEventPayload78PermissionsReadWriteProjectEnvVarsProduction:
-		return true
-	case UserEventPayload78PermissionsReadWriteProjectFlagsNonProduction:
-		return true
-	case UserEventPayload78PermissionsReadWriteProjectFlagsProduction:
-		return true
-	case UserEventPayload78PermissionsReadWriteProjectMembers:
-		return true
-	case UserEventPayload78PermissionsReadWriteProjectProtectionBypass:
-		return true
-	case UserEventPayload78PermissionsReadWriteProjectTrustedSources:
-		return true
-	case UserEventPayload78PermissionsReadWriteRemoteCache:
-		return true
-	case UserEventPayload78PermissionsReadWriteSandbox:
-		return true
-	case UserEventPayload78PermissionsReadWriteSchedule:
-		return true
-	case UserEventPayload78PermissionsReadWriteTeamMembers:
-		return true
-	case UserEventPayload78PermissionsReadWriteVcr:
-		return true
-	case UserEventPayload78PermissionsReadWriteVercelCi:
-		return true
-	case UserEventPayload78PermissionsReadWriteWebhooks:
-		return true
-	case UserEventPayload78PermissionsUseAiGateway:
-		return true
-	case UserEventPayload78PermissionsUseGithub:
-		return true
-	case UserEventPayload78PermissionsUsePrivateNpm:
-		return true
-	case UserEventPayload78PermissionsUseProjectFlagsOverridesNonProduction:
-		return true
-	case UserEventPayload78PermissionsUseProjectFlagsOverridesProduction:
+	case UserEventPayload68DeploymentAllowListedReadyStateReasonInternalUNVERIFIEDCOMMIT:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload78Scopes.
+// Defines values for UserEventPayload75Action.
 const (
-	UserEventPayload78ScopesEmail         UserEventPayload78Scopes = "email"
-	UserEventPayload78ScopesOfflineAccess UserEventPayload78Scopes = "offline_access"
-	UserEventPayload78ScopesOpenid        UserEventPayload78Scopes = "openid"
-	UserEventPayload78ScopesProfile       UserEventPayload78Scopes = "profile"
+	UserEventPayload75ActionCreated UserEventPayload75Action = "created"
+	UserEventPayload75ActionRemoved UserEventPayload75Action = "removed"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload78Scopes enum.
-func (e UserEventPayload78Scopes) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload75Action enum.
+func (e UserEventPayload75Action) Valid() bool {
 	switch e {
-	case UserEventPayload78ScopesEmail:
+	case UserEventPayload75ActionCreated:
 		return true
-	case UserEventPayload78ScopesOfflineAccess:
-		return true
-	case UserEventPayload78ScopesOpenid:
-		return true
-	case UserEventPayload78ScopesProfile:
+	case UserEventPayload75ActionRemoved:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload80NextPermissions.
+// Defines values for UserEventPayload79Permissions.
 const (
-	UserEventPayload80NextPermissionsAsterisk                              UserEventPayload80NextPermissions = "*"
-	UserEventPayload80NextPermissionsManageSpeedInsights                   UserEventPayload80NextPermissions = "manage:speed-insights"
-	UserEventPayload80NextPermissionsManageWebAnalytics                    UserEventPayload80NextPermissions = "manage:web-analytics"
-	UserEventPayload80NextPermissionsReadAccessGroup                       UserEventPayload80NextPermissions = "read:access-group"
-	UserEventPayload80NextPermissionsReadAiGatewayBudgets                  UserEventPayload80NextPermissions = "read:ai-gateway-budgets"
-	UserEventPayload80NextPermissionsReadAiGatewayByokCredentials          UserEventPayload80NextPermissions = "read:ai-gateway-byok-credentials"
-	UserEventPayload80NextPermissionsReadAiGatewayGuardrails               UserEventPayload80NextPermissions = "read:ai-gateway-guardrails"
-	UserEventPayload80NextPermissionsReadAiGatewayPrivateModels            UserEventPayload80NextPermissions = "read:ai-gateway-private-models"
-	UserEventPayload80NextPermissionsReadAiGatewayRules                    UserEventPayload80NextPermissions = "read:ai-gateway-rules"
-	UserEventPayload80NextPermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload80NextPermissions = "read:ai-gateway-virtual-model-configs"
-	UserEventPayload80NextPermissionsReadAlerts                            UserEventPayload80NextPermissions = "read:alerts"
-	UserEventPayload80NextPermissionsReadAuditLog                          UserEventPayload80NextPermissions = "read:audit-log"
-	UserEventPayload80NextPermissionsReadAutomations                       UserEventPayload80NextPermissions = "read:automations"
-	UserEventPayload80NextPermissionsReadBilling                           UserEventPayload80NextPermissions = "read:billing"
-	UserEventPayload80NextPermissionsReadConnect                           UserEventPayload80NextPermissions = "read:connect"
-	UserEventPayload80NextPermissionsReadDeployment                        UserEventPayload80NextPermissions = "read:deployment"
-	UserEventPayload80NextPermissionsReadDeploymentCheck                   UserEventPayload80NextPermissions = "read:deployment-check"
-	UserEventPayload80NextPermissionsReadDomain                            UserEventPayload80NextPermissions = "read:domain"
-	UserEventPayload80NextPermissionsReadDrive                             UserEventPayload80NextPermissions = "read:drive"
-	UserEventPayload80NextPermissionsReadEvent                             UserEventPayload80NextPermissions = "read:event"
-	UserEventPayload80NextPermissionsReadFirewall                          UserEventPayload80NextPermissions = "read:firewall"
-	UserEventPayload80NextPermissionsReadIntegrationConfiguration          UserEventPayload80NextPermissions = "read:integration-configuration"
-	UserEventPayload80NextPermissionsReadIntegrationResource               UserEventPayload80NextPermissions = "read:integration-resource"
-	UserEventPayload80NextPermissionsReadKms                               UserEventPayload80NextPermissions = "read:kms"
-	UserEventPayload80NextPermissionsReadMessageboard                      UserEventPayload80NextPermissions = "read:messageboard"
-	UserEventPayload80NextPermissionsReadMonitoring                        UserEventPayload80NextPermissions = "read:monitoring"
-	UserEventPayload80NextPermissionsReadProject                           UserEventPayload80NextPermissions = "read:project"
-	UserEventPayload80NextPermissionsReadProjectEnvVarsNonProduction       UserEventPayload80NextPermissions = "read:project-env-vars-non-production"
-	UserEventPayload80NextPermissionsReadProjectEnvVarsProduction          UserEventPayload80NextPermissions = "read:project-env-vars-production"
-	UserEventPayload80NextPermissionsReadProjectFlags                      UserEventPayload80NextPermissions = "read:project-flags"
-	UserEventPayload80NextPermissionsReadProjectMembers                    UserEventPayload80NextPermissions = "read:project-members"
-	UserEventPayload80NextPermissionsReadProjectTrustedSources             UserEventPayload80NextPermissions = "read:project-trusted-sources"
-	UserEventPayload80NextPermissionsReadRemoteCache                       UserEventPayload80NextPermissions = "read:remote-cache"
-	UserEventPayload80NextPermissionsReadSandbox                           UserEventPayload80NextPermissions = "read:sandbox"
-	UserEventPayload80NextPermissionsReadSchedule                          UserEventPayload80NextPermissions = "read:schedule"
-	UserEventPayload80NextPermissionsReadSpeedInsights                     UserEventPayload80NextPermissions = "read:speed-insights"
-	UserEventPayload80NextPermissionsReadTeam                              UserEventPayload80NextPermissions = "read:team"
-	UserEventPayload80NextPermissionsReadUser                              UserEventPayload80NextPermissions = "read:user"
-	UserEventPayload80NextPermissionsReadVcr                               UserEventPayload80NextPermissions = "read:vcr"
-	UserEventPayload80NextPermissionsReadVercelCi                          UserEventPayload80NextPermissions = "read:vercel-ci"
-	UserEventPayload80NextPermissionsReadWebAnalytics                      UserEventPayload80NextPermissions = "read:web-analytics"
-	UserEventPayload80NextPermissionsReadWebhooks                          UserEventPayload80NextPermissions = "read:webhooks"
-	UserEventPayload80NextPermissionsReadWriteAccessGroup                  UserEventPayload80NextPermissions = "read-write:access-group"
-	UserEventPayload80NextPermissionsReadWriteAiGatewayApiKey              UserEventPayload80NextPermissions = "read-write:ai-gateway-api-key"
-	UserEventPayload80NextPermissionsReadWriteAiGatewayBudgets             UserEventPayload80NextPermissions = "read-write:ai-gateway-budgets"
-	UserEventPayload80NextPermissionsReadWriteAiGatewayByokCredentials     UserEventPayload80NextPermissions = "read-write:ai-gateway-byok-credentials"
-	UserEventPayload80NextPermissionsReadWriteAiGatewayGuardrails          UserEventPayload80NextPermissions = "read-write:ai-gateway-guardrails"
-	UserEventPayload80NextPermissionsReadWriteAiGatewayPrivateModels       UserEventPayload80NextPermissions = "read-write:ai-gateway-private-models"
-	UserEventPayload80NextPermissionsReadWriteAiGatewayRules               UserEventPayload80NextPermissions = "read-write:ai-gateway-rules"
-	UserEventPayload80NextPermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload80NextPermissions = "read-write:ai-gateway-virtual-model-configs"
-	UserEventPayload80NextPermissionsReadWriteAlerts                       UserEventPayload80NextPermissions = "read-write:alerts"
-	UserEventPayload80NextPermissionsReadWriteAutomations                  UserEventPayload80NextPermissions = "read-write:automations"
-	UserEventPayload80NextPermissionsReadWriteBilling                      UserEventPayload80NextPermissions = "read-write:billing"
-	UserEventPayload80NextPermissionsReadWriteBlob                         UserEventPayload80NextPermissions = "read-write:blob"
-	UserEventPayload80NextPermissionsReadWriteConnect                      UserEventPayload80NextPermissions = "read-write:connect"
-	UserEventPayload80NextPermissionsReadWriteConnectAnyUserToken          UserEventPayload80NextPermissions = "read-write:connect-any-user-token"
-	UserEventPayload80NextPermissionsReadWriteConnectAppToken              UserEventPayload80NextPermissions = "read-write:connect-app-token"
-	UserEventPayload80NextPermissionsReadWriteDeployment                   UserEventPayload80NextPermissions = "read-write:deployment"
-	UserEventPayload80NextPermissionsReadWriteDesktopDevice                UserEventPayload80NextPermissions = "read-write:desktop-device"
-	UserEventPayload80NextPermissionsReadWriteDomain                       UserEventPayload80NextPermissions = "read-write:domain"
-	UserEventPayload80NextPermissionsReadWriteDomainRegistrar              UserEventPayload80NextPermissions = "read-write:domain-registrar"
-	UserEventPayload80NextPermissionsReadWriteDrains                       UserEventPayload80NextPermissions = "read-write:drains"
-	UserEventPayload80NextPermissionsReadWriteDrive                        UserEventPayload80NextPermissions = "read-write:drive"
-	UserEventPayload80NextPermissionsReadWriteEdgeCache                    UserEventPayload80NextPermissions = "read-write:edge-cache"
-	UserEventPayload80NextPermissionsReadWriteEdgeConfig                   UserEventPayload80NextPermissions = "read-write:edge-config"
-	UserEventPayload80NextPermissionsReadWriteFirewall                     UserEventPayload80NextPermissions = "read-write:firewall"
-	UserEventPayload80NextPermissionsReadWriteIntegrationConfiguration     UserEventPayload80NextPermissions = "read-write:integration-configuration"
-	UserEventPayload80NextPermissionsReadWriteIntegrationResource          UserEventPayload80NextPermissions = "read-write:integration-resource"
-	UserEventPayload80NextPermissionsReadWriteKms                          UserEventPayload80NextPermissions = "read-write:kms"
-	UserEventPayload80NextPermissionsReadWriteMessageboard                 UserEventPayload80NextPermissions = "read-write:messageboard"
-	UserEventPayload80NextPermissionsReadWriteProject                      UserEventPayload80NextPermissions = "read-write:project"
-	UserEventPayload80NextPermissionsReadWriteProjectEnvVars               UserEventPayload80NextPermissions = "read-write:project-env-vars"
-	UserEventPayload80NextPermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload80NextPermissions = "read-write:project-env-vars-non-production"
-	UserEventPayload80NextPermissionsReadWriteProjectEnvVarsProduction     UserEventPayload80NextPermissions = "read-write:project-env-vars-production"
-	UserEventPayload80NextPermissionsReadWriteProjectFlagsNonProduction    UserEventPayload80NextPermissions = "read-write:project-flags-non-production"
-	UserEventPayload80NextPermissionsReadWriteProjectFlagsProduction       UserEventPayload80NextPermissions = "read-write:project-flags-production"
-	UserEventPayload80NextPermissionsReadWriteProjectMembers               UserEventPayload80NextPermissions = "read-write:project-members"
-	UserEventPayload80NextPermissionsReadWriteProjectProtectionBypass      UserEventPayload80NextPermissions = "read-write:project-protection-bypass"
-	UserEventPayload80NextPermissionsReadWriteProjectTrustedSources        UserEventPayload80NextPermissions = "read-write:project-trusted-sources"
-	UserEventPayload80NextPermissionsReadWriteRemoteCache                  UserEventPayload80NextPermissions = "read-write:remote-cache"
-	UserEventPayload80NextPermissionsReadWriteSandbox                      UserEventPayload80NextPermissions = "read-write:sandbox"
-	UserEventPayload80NextPermissionsReadWriteSchedule                     UserEventPayload80NextPermissions = "read-write:schedule"
-	UserEventPayload80NextPermissionsReadWriteTeamMembers                  UserEventPayload80NextPermissions = "read-write:team-members"
-	UserEventPayload80NextPermissionsReadWriteVcr                          UserEventPayload80NextPermissions = "read-write:vcr"
-	UserEventPayload80NextPermissionsReadWriteVercelCi                     UserEventPayload80NextPermissions = "read-write:vercel-ci"
-	UserEventPayload80NextPermissionsReadWriteWebhooks                     UserEventPayload80NextPermissions = "read-write:webhooks"
-	UserEventPayload80NextPermissionsUseAiGateway                          UserEventPayload80NextPermissions = "use:ai-gateway"
-	UserEventPayload80NextPermissionsUseGithub                             UserEventPayload80NextPermissions = "use:github"
-	UserEventPayload80NextPermissionsUsePrivateNpm                         UserEventPayload80NextPermissions = "use:private-npm"
-	UserEventPayload80NextPermissionsUseProjectFlagsOverridesNonProduction UserEventPayload80NextPermissions = "use:project-flags-overrides-non-production"
-	UserEventPayload80NextPermissionsUseProjectFlagsOverridesProduction    UserEventPayload80NextPermissions = "use:project-flags-overrides-production"
+	UserEventPayload79PermissionsAsterisk                              UserEventPayload79Permissions = "*"
+	UserEventPayload79PermissionsManageSpeedInsights                   UserEventPayload79Permissions = "manage:speed-insights"
+	UserEventPayload79PermissionsManageWebAnalytics                    UserEventPayload79Permissions = "manage:web-analytics"
+	UserEventPayload79PermissionsReadAccessGroup                       UserEventPayload79Permissions = "read:access-group"
+	UserEventPayload79PermissionsReadAiGatewayBudgets                  UserEventPayload79Permissions = "read:ai-gateway-budgets"
+	UserEventPayload79PermissionsReadAiGatewayByokCredentials          UserEventPayload79Permissions = "read:ai-gateway-byok-credentials"
+	UserEventPayload79PermissionsReadAiGatewayGuardrails               UserEventPayload79Permissions = "read:ai-gateway-guardrails"
+	UserEventPayload79PermissionsReadAiGatewayPrivateModels            UserEventPayload79Permissions = "read:ai-gateway-private-models"
+	UserEventPayload79PermissionsReadAiGatewayRules                    UserEventPayload79Permissions = "read:ai-gateway-rules"
+	UserEventPayload79PermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload79Permissions = "read:ai-gateway-virtual-model-configs"
+	UserEventPayload79PermissionsReadAlerts                            UserEventPayload79Permissions = "read:alerts"
+	UserEventPayload79PermissionsReadAuditLog                          UserEventPayload79Permissions = "read:audit-log"
+	UserEventPayload79PermissionsReadAutomations                       UserEventPayload79Permissions = "read:automations"
+	UserEventPayload79PermissionsReadBilling                           UserEventPayload79Permissions = "read:billing"
+	UserEventPayload79PermissionsReadConnect                           UserEventPayload79Permissions = "read:connect"
+	UserEventPayload79PermissionsReadDeployment                        UserEventPayload79Permissions = "read:deployment"
+	UserEventPayload79PermissionsReadDeploymentCheck                   UserEventPayload79Permissions = "read:deployment-check"
+	UserEventPayload79PermissionsReadDomain                            UserEventPayload79Permissions = "read:domain"
+	UserEventPayload79PermissionsReadDrive                             UserEventPayload79Permissions = "read:drive"
+	UserEventPayload79PermissionsReadEvent                             UserEventPayload79Permissions = "read:event"
+	UserEventPayload79PermissionsReadFirewall                          UserEventPayload79Permissions = "read:firewall"
+	UserEventPayload79PermissionsReadIntegrationConfiguration          UserEventPayload79Permissions = "read:integration-configuration"
+	UserEventPayload79PermissionsReadIntegrationResource               UserEventPayload79Permissions = "read:integration-resource"
+	UserEventPayload79PermissionsReadKms                               UserEventPayload79Permissions = "read:kms"
+	UserEventPayload79PermissionsReadMessageboard                      UserEventPayload79Permissions = "read:messageboard"
+	UserEventPayload79PermissionsReadMonitoring                        UserEventPayload79Permissions = "read:monitoring"
+	UserEventPayload79PermissionsReadPageIntegrity                     UserEventPayload79Permissions = "read:page-integrity"
+	UserEventPayload79PermissionsReadProject                           UserEventPayload79Permissions = "read:project"
+	UserEventPayload79PermissionsReadProjectEnvVarsNonProduction       UserEventPayload79Permissions = "read:project-env-vars-non-production"
+	UserEventPayload79PermissionsReadProjectEnvVarsProduction          UserEventPayload79Permissions = "read:project-env-vars-production"
+	UserEventPayload79PermissionsReadProjectFlags                      UserEventPayload79Permissions = "read:project-flags"
+	UserEventPayload79PermissionsReadProjectMembers                    UserEventPayload79Permissions = "read:project-members"
+	UserEventPayload79PermissionsReadProjectTrustedSources             UserEventPayload79Permissions = "read:project-trusted-sources"
+	UserEventPayload79PermissionsReadRemoteCache                       UserEventPayload79Permissions = "read:remote-cache"
+	UserEventPayload79PermissionsReadSandbox                           UserEventPayload79Permissions = "read:sandbox"
+	UserEventPayload79PermissionsReadSchedule                          UserEventPayload79Permissions = "read:schedule"
+	UserEventPayload79PermissionsReadSpeedInsights                     UserEventPayload79Permissions = "read:speed-insights"
+	UserEventPayload79PermissionsReadTeam                              UserEventPayload79Permissions = "read:team"
+	UserEventPayload79PermissionsReadTeamFirewall                      UserEventPayload79Permissions = "read:team-firewall"
+	UserEventPayload79PermissionsReadUser                              UserEventPayload79Permissions = "read:user"
+	UserEventPayload79PermissionsReadVcr                               UserEventPayload79Permissions = "read:vcr"
+	UserEventPayload79PermissionsReadVercelCi                          UserEventPayload79Permissions = "read:vercel-ci"
+	UserEventPayload79PermissionsReadWebAnalytics                      UserEventPayload79Permissions = "read:web-analytics"
+	UserEventPayload79PermissionsReadWebhooks                          UserEventPayload79Permissions = "read:webhooks"
+	UserEventPayload79PermissionsReadWriteAccessGroup                  UserEventPayload79Permissions = "read-write:access-group"
+	UserEventPayload79PermissionsReadWriteAiGatewayApiKey              UserEventPayload79Permissions = "read-write:ai-gateway-api-key"
+	UserEventPayload79PermissionsReadWriteAiGatewayBudgets             UserEventPayload79Permissions = "read-write:ai-gateway-budgets"
+	UserEventPayload79PermissionsReadWriteAiGatewayByokCredentials     UserEventPayload79Permissions = "read-write:ai-gateway-byok-credentials"
+	UserEventPayload79PermissionsReadWriteAiGatewayGuardrails          UserEventPayload79Permissions = "read-write:ai-gateway-guardrails"
+	UserEventPayload79PermissionsReadWriteAiGatewayPrivateModels       UserEventPayload79Permissions = "read-write:ai-gateway-private-models"
+	UserEventPayload79PermissionsReadWriteAiGatewayRules               UserEventPayload79Permissions = "read-write:ai-gateway-rules"
+	UserEventPayload79PermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload79Permissions = "read-write:ai-gateway-virtual-model-configs"
+	UserEventPayload79PermissionsReadWriteAlerts                       UserEventPayload79Permissions = "read-write:alerts"
+	UserEventPayload79PermissionsReadWriteAutomations                  UserEventPayload79Permissions = "read-write:automations"
+	UserEventPayload79PermissionsReadWriteBilling                      UserEventPayload79Permissions = "read-write:billing"
+	UserEventPayload79PermissionsReadWriteBlob                         UserEventPayload79Permissions = "read-write:blob"
+	UserEventPayload79PermissionsReadWriteConnect                      UserEventPayload79Permissions = "read-write:connect"
+	UserEventPayload79PermissionsReadWriteConnectAnyUserToken          UserEventPayload79Permissions = "read-write:connect-any-user-token"
+	UserEventPayload79PermissionsReadWriteConnectAppToken              UserEventPayload79Permissions = "read-write:connect-app-token"
+	UserEventPayload79PermissionsReadWriteDeployment                   UserEventPayload79Permissions = "read-write:deployment"
+	UserEventPayload79PermissionsReadWriteDesktopDevice                UserEventPayload79Permissions = "read-write:desktop-device"
+	UserEventPayload79PermissionsReadWriteDomain                       UserEventPayload79Permissions = "read-write:domain"
+	UserEventPayload79PermissionsReadWriteDomainRegistrar              UserEventPayload79Permissions = "read-write:domain-registrar"
+	UserEventPayload79PermissionsReadWriteDrains                       UserEventPayload79Permissions = "read-write:drains"
+	UserEventPayload79PermissionsReadWriteDrive                        UserEventPayload79Permissions = "read-write:drive"
+	UserEventPayload79PermissionsReadWriteEdgeCache                    UserEventPayload79Permissions = "read-write:edge-cache"
+	UserEventPayload79PermissionsReadWriteEdgeConfig                   UserEventPayload79Permissions = "read-write:edge-config"
+	UserEventPayload79PermissionsReadWriteFirewall                     UserEventPayload79Permissions = "read-write:firewall"
+	UserEventPayload79PermissionsReadWriteIntegrationConfiguration     UserEventPayload79Permissions = "read-write:integration-configuration"
+	UserEventPayload79PermissionsReadWriteIntegrationResource          UserEventPayload79Permissions = "read-write:integration-resource"
+	UserEventPayload79PermissionsReadWriteKms                          UserEventPayload79Permissions = "read-write:kms"
+	UserEventPayload79PermissionsReadWriteMessageboard                 UserEventPayload79Permissions = "read-write:messageboard"
+	UserEventPayload79PermissionsReadWritePageIntegrity                UserEventPayload79Permissions = "read-write:page-integrity"
+	UserEventPayload79PermissionsReadWriteProject                      UserEventPayload79Permissions = "read-write:project"
+	UserEventPayload79PermissionsReadWriteProjectEnvVars               UserEventPayload79Permissions = "read-write:project-env-vars"
+	UserEventPayload79PermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload79Permissions = "read-write:project-env-vars-non-production"
+	UserEventPayload79PermissionsReadWriteProjectEnvVarsProduction     UserEventPayload79Permissions = "read-write:project-env-vars-production"
+	UserEventPayload79PermissionsReadWriteProjectFlagsNonProduction    UserEventPayload79Permissions = "read-write:project-flags-non-production"
+	UserEventPayload79PermissionsReadWriteProjectFlagsProduction       UserEventPayload79Permissions = "read-write:project-flags-production"
+	UserEventPayload79PermissionsReadWriteProjectMembers               UserEventPayload79Permissions = "read-write:project-members"
+	UserEventPayload79PermissionsReadWriteProjectProtectionBypass      UserEventPayload79Permissions = "read-write:project-protection-bypass"
+	UserEventPayload79PermissionsReadWriteProjectTrustedSources        UserEventPayload79Permissions = "read-write:project-trusted-sources"
+	UserEventPayload79PermissionsReadWriteRemoteCache                  UserEventPayload79Permissions = "read-write:remote-cache"
+	UserEventPayload79PermissionsReadWriteSandbox                      UserEventPayload79Permissions = "read-write:sandbox"
+	UserEventPayload79PermissionsReadWriteSchedule                     UserEventPayload79Permissions = "read-write:schedule"
+	UserEventPayload79PermissionsReadWriteTeamFirewall                 UserEventPayload79Permissions = "read-write:team-firewall"
+	UserEventPayload79PermissionsReadWriteTeamMembers                  UserEventPayload79Permissions = "read-write:team-members"
+	UserEventPayload79PermissionsReadWriteVcr                          UserEventPayload79Permissions = "read-write:vcr"
+	UserEventPayload79PermissionsReadWriteVercelCi                     UserEventPayload79Permissions = "read-write:vercel-ci"
+	UserEventPayload79PermissionsReadWriteWebhooks                     UserEventPayload79Permissions = "read-write:webhooks"
+	UserEventPayload79PermissionsUseAiGateway                          UserEventPayload79Permissions = "use:ai-gateway"
+	UserEventPayload79PermissionsUseGithub                             UserEventPayload79Permissions = "use:github"
+	UserEventPayload79PermissionsUsePrivateNpm                         UserEventPayload79Permissions = "use:private-npm"
+	UserEventPayload79PermissionsUseProjectFlagsOverridesNonProduction UserEventPayload79Permissions = "use:project-flags-overrides-non-production"
+	UserEventPayload79PermissionsUseProjectFlagsOverridesProduction    UserEventPayload79Permissions = "use:project-flags-overrides-production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload80NextPermissions enum.
-func (e UserEventPayload80NextPermissions) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload79Permissions enum.
+func (e UserEventPayload79Permissions) Valid() bool {
 	switch e {
-	case UserEventPayload80NextPermissionsAsterisk:
+	case UserEventPayload79PermissionsAsterisk:
 		return true
-	case UserEventPayload80NextPermissionsManageSpeedInsights:
+	case UserEventPayload79PermissionsManageSpeedInsights:
 		return true
-	case UserEventPayload80NextPermissionsManageWebAnalytics:
+	case UserEventPayload79PermissionsManageWebAnalytics:
 		return true
-	case UserEventPayload80NextPermissionsReadAccessGroup:
+	case UserEventPayload79PermissionsReadAccessGroup:
 		return true
-	case UserEventPayload80NextPermissionsReadAiGatewayBudgets:
+	case UserEventPayload79PermissionsReadAiGatewayBudgets:
 		return true
-	case UserEventPayload80NextPermissionsReadAiGatewayByokCredentials:
+	case UserEventPayload79PermissionsReadAiGatewayByokCredentials:
 		return true
-	case UserEventPayload80NextPermissionsReadAiGatewayGuardrails:
+	case UserEventPayload79PermissionsReadAiGatewayGuardrails:
 		return true
-	case UserEventPayload80NextPermissionsReadAiGatewayPrivateModels:
+	case UserEventPayload79PermissionsReadAiGatewayPrivateModels:
 		return true
-	case UserEventPayload80NextPermissionsReadAiGatewayRules:
+	case UserEventPayload79PermissionsReadAiGatewayRules:
 		return true
-	case UserEventPayload80NextPermissionsReadAiGatewayVirtualModelConfigs:
+	case UserEventPayload79PermissionsReadAiGatewayVirtualModelConfigs:
 		return true
-	case UserEventPayload80NextPermissionsReadAlerts:
+	case UserEventPayload79PermissionsReadAlerts:
 		return true
-	case UserEventPayload80NextPermissionsReadAuditLog:
+	case UserEventPayload79PermissionsReadAuditLog:
 		return true
-	case UserEventPayload80NextPermissionsReadAutomations:
+	case UserEventPayload79PermissionsReadAutomations:
 		return true
-	case UserEventPayload80NextPermissionsReadBilling:
+	case UserEventPayload79PermissionsReadBilling:
 		return true
-	case UserEventPayload80NextPermissionsReadConnect:
+	case UserEventPayload79PermissionsReadConnect:
 		return true
-	case UserEventPayload80NextPermissionsReadDeployment:
+	case UserEventPayload79PermissionsReadDeployment:
 		return true
-	case UserEventPayload80NextPermissionsReadDeploymentCheck:
+	case UserEventPayload79PermissionsReadDeploymentCheck:
 		return true
-	case UserEventPayload80NextPermissionsReadDomain:
+	case UserEventPayload79PermissionsReadDomain:
 		return true
-	case UserEventPayload80NextPermissionsReadDrive:
+	case UserEventPayload79PermissionsReadDrive:
 		return true
-	case UserEventPayload80NextPermissionsReadEvent:
+	case UserEventPayload79PermissionsReadEvent:
 		return true
-	case UserEventPayload80NextPermissionsReadFirewall:
+	case UserEventPayload79PermissionsReadFirewall:
 		return true
-	case UserEventPayload80NextPermissionsReadIntegrationConfiguration:
+	case UserEventPayload79PermissionsReadIntegrationConfiguration:
 		return true
-	case UserEventPayload80NextPermissionsReadIntegrationResource:
+	case UserEventPayload79PermissionsReadIntegrationResource:
 		return true
-	case UserEventPayload80NextPermissionsReadKms:
+	case UserEventPayload79PermissionsReadKms:
 		return true
-	case UserEventPayload80NextPermissionsReadMessageboard:
+	case UserEventPayload79PermissionsReadMessageboard:
 		return true
-	case UserEventPayload80NextPermissionsReadMonitoring:
+	case UserEventPayload79PermissionsReadMonitoring:
 		return true
-	case UserEventPayload80NextPermissionsReadProject:
+	case UserEventPayload79PermissionsReadPageIntegrity:
 		return true
-	case UserEventPayload80NextPermissionsReadProjectEnvVarsNonProduction:
+	case UserEventPayload79PermissionsReadProject:
 		return true
-	case UserEventPayload80NextPermissionsReadProjectEnvVarsProduction:
+	case UserEventPayload79PermissionsReadProjectEnvVarsNonProduction:
 		return true
-	case UserEventPayload80NextPermissionsReadProjectFlags:
+	case UserEventPayload79PermissionsReadProjectEnvVarsProduction:
 		return true
-	case UserEventPayload80NextPermissionsReadProjectMembers:
+	case UserEventPayload79PermissionsReadProjectFlags:
 		return true
-	case UserEventPayload80NextPermissionsReadProjectTrustedSources:
+	case UserEventPayload79PermissionsReadProjectMembers:
 		return true
-	case UserEventPayload80NextPermissionsReadRemoteCache:
+	case UserEventPayload79PermissionsReadProjectTrustedSources:
 		return true
-	case UserEventPayload80NextPermissionsReadSandbox:
+	case UserEventPayload79PermissionsReadRemoteCache:
 		return true
-	case UserEventPayload80NextPermissionsReadSchedule:
+	case UserEventPayload79PermissionsReadSandbox:
 		return true
-	case UserEventPayload80NextPermissionsReadSpeedInsights:
+	case UserEventPayload79PermissionsReadSchedule:
 		return true
-	case UserEventPayload80NextPermissionsReadTeam:
+	case UserEventPayload79PermissionsReadSpeedInsights:
 		return true
-	case UserEventPayload80NextPermissionsReadUser:
+	case UserEventPayload79PermissionsReadTeam:
 		return true
-	case UserEventPayload80NextPermissionsReadVcr:
+	case UserEventPayload79PermissionsReadTeamFirewall:
 		return true
-	case UserEventPayload80NextPermissionsReadVercelCi:
+	case UserEventPayload79PermissionsReadUser:
 		return true
-	case UserEventPayload80NextPermissionsReadWebAnalytics:
+	case UserEventPayload79PermissionsReadVcr:
 		return true
-	case UserEventPayload80NextPermissionsReadWebhooks:
+	case UserEventPayload79PermissionsReadVercelCi:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAccessGroup:
+	case UserEventPayload79PermissionsReadWebAnalytics:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAiGatewayApiKey:
+	case UserEventPayload79PermissionsReadWebhooks:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAiGatewayBudgets:
+	case UserEventPayload79PermissionsReadWriteAccessGroup:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAiGatewayByokCredentials:
+	case UserEventPayload79PermissionsReadWriteAiGatewayApiKey:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAiGatewayGuardrails:
+	case UserEventPayload79PermissionsReadWriteAiGatewayBudgets:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAiGatewayPrivateModels:
+	case UserEventPayload79PermissionsReadWriteAiGatewayByokCredentials:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAiGatewayRules:
+	case UserEventPayload79PermissionsReadWriteAiGatewayGuardrails:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAiGatewayVirtualModelConfigs:
+	case UserEventPayload79PermissionsReadWriteAiGatewayPrivateModels:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAlerts:
+	case UserEventPayload79PermissionsReadWriteAiGatewayRules:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteAutomations:
+	case UserEventPayload79PermissionsReadWriteAiGatewayVirtualModelConfigs:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteBilling:
+	case UserEventPayload79PermissionsReadWriteAlerts:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteBlob:
+	case UserEventPayload79PermissionsReadWriteAutomations:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteConnect:
+	case UserEventPayload79PermissionsReadWriteBilling:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteConnectAnyUserToken:
+	case UserEventPayload79PermissionsReadWriteBlob:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteConnectAppToken:
+	case UserEventPayload79PermissionsReadWriteConnect:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteDeployment:
+	case UserEventPayload79PermissionsReadWriteConnectAnyUserToken:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteDesktopDevice:
+	case UserEventPayload79PermissionsReadWriteConnectAppToken:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteDomain:
+	case UserEventPayload79PermissionsReadWriteDeployment:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteDomainRegistrar:
+	case UserEventPayload79PermissionsReadWriteDesktopDevice:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteDrains:
+	case UserEventPayload79PermissionsReadWriteDomain:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteDrive:
+	case UserEventPayload79PermissionsReadWriteDomainRegistrar:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteEdgeCache:
+	case UserEventPayload79PermissionsReadWriteDrains:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteEdgeConfig:
+	case UserEventPayload79PermissionsReadWriteDrive:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteFirewall:
+	case UserEventPayload79PermissionsReadWriteEdgeCache:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteIntegrationConfiguration:
+	case UserEventPayload79PermissionsReadWriteEdgeConfig:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteIntegrationResource:
+	case UserEventPayload79PermissionsReadWriteFirewall:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteKms:
+	case UserEventPayload79PermissionsReadWriteIntegrationConfiguration:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteMessageboard:
+	case UserEventPayload79PermissionsReadWriteIntegrationResource:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteProject:
+	case UserEventPayload79PermissionsReadWriteKms:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteProjectEnvVars:
+	case UserEventPayload79PermissionsReadWriteMessageboard:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteProjectEnvVarsNonProduction:
+	case UserEventPayload79PermissionsReadWritePageIntegrity:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteProjectEnvVarsProduction:
+	case UserEventPayload79PermissionsReadWriteProject:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteProjectFlagsNonProduction:
+	case UserEventPayload79PermissionsReadWriteProjectEnvVars:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteProjectFlagsProduction:
+	case UserEventPayload79PermissionsReadWriteProjectEnvVarsNonProduction:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteProjectMembers:
+	case UserEventPayload79PermissionsReadWriteProjectEnvVarsProduction:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteProjectProtectionBypass:
+	case UserEventPayload79PermissionsReadWriteProjectFlagsNonProduction:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteProjectTrustedSources:
+	case UserEventPayload79PermissionsReadWriteProjectFlagsProduction:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteRemoteCache:
+	case UserEventPayload79PermissionsReadWriteProjectMembers:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteSandbox:
+	case UserEventPayload79PermissionsReadWriteProjectProtectionBypass:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteSchedule:
+	case UserEventPayload79PermissionsReadWriteProjectTrustedSources:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteTeamMembers:
+	case UserEventPayload79PermissionsReadWriteRemoteCache:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteVcr:
+	case UserEventPayload79PermissionsReadWriteSandbox:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteVercelCi:
+	case UserEventPayload79PermissionsReadWriteSchedule:
 		return true
-	case UserEventPayload80NextPermissionsReadWriteWebhooks:
+	case UserEventPayload79PermissionsReadWriteTeamFirewall:
 		return true
-	case UserEventPayload80NextPermissionsUseAiGateway:
+	case UserEventPayload79PermissionsReadWriteTeamMembers:
 		return true
-	case UserEventPayload80NextPermissionsUseGithub:
+	case UserEventPayload79PermissionsReadWriteVcr:
 		return true
-	case UserEventPayload80NextPermissionsUsePrivateNpm:
+	case UserEventPayload79PermissionsReadWriteVercelCi:
 		return true
-	case UserEventPayload80NextPermissionsUseProjectFlagsOverridesNonProduction:
+	case UserEventPayload79PermissionsReadWriteWebhooks:
 		return true
-	case UserEventPayload80NextPermissionsUseProjectFlagsOverridesProduction:
+	case UserEventPayload79PermissionsUseAiGateway:
+		return true
+	case UserEventPayload79PermissionsUseGithub:
+		return true
+	case UserEventPayload79PermissionsUsePrivateNpm:
+		return true
+	case UserEventPayload79PermissionsUseProjectFlagsOverridesNonProduction:
+		return true
+	case UserEventPayload79PermissionsUseProjectFlagsOverridesProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload80NextScopes.
+// Defines values for UserEventPayload79Scopes.
 const (
-	UserEventPayload80NextScopesEmail         UserEventPayload80NextScopes = "email"
-	UserEventPayload80NextScopesOfflineAccess UserEventPayload80NextScopes = "offline_access"
-	UserEventPayload80NextScopesOpenid        UserEventPayload80NextScopes = "openid"
-	UserEventPayload80NextScopesProfile       UserEventPayload80NextScopes = "profile"
+	UserEventPayload79ScopesEmail         UserEventPayload79Scopes = "email"
+	UserEventPayload79ScopesOfflineAccess UserEventPayload79Scopes = "offline_access"
+	UserEventPayload79ScopesOpenid        UserEventPayload79Scopes = "openid"
+	UserEventPayload79ScopesProfile       UserEventPayload79Scopes = "profile"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload80NextScopes enum.
-func (e UserEventPayload80NextScopes) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload79Scopes enum.
+func (e UserEventPayload79Scopes) Valid() bool {
 	switch e {
-	case UserEventPayload80NextScopesEmail:
+	case UserEventPayload79ScopesEmail:
 		return true
-	case UserEventPayload80NextScopesOfflineAccess:
+	case UserEventPayload79ScopesOfflineAccess:
 		return true
-	case UserEventPayload80NextScopesOpenid:
+	case UserEventPayload79ScopesOpenid:
 		return true
-	case UserEventPayload80NextScopesProfile:
+	case UserEventPayload79ScopesProfile:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload81AfterPermissions.
+// Defines values for UserEventPayload81NextPermissions.
 const (
-	UserEventPayload81AfterPermissionsManageSpeedInsights                   UserEventPayload81AfterPermissions = "manage:speed-insights"
-	UserEventPayload81AfterPermissionsManageWebAnalytics                    UserEventPayload81AfterPermissions = "manage:web-analytics"
-	UserEventPayload81AfterPermissionsReadAccessGroup                       UserEventPayload81AfterPermissions = "read:access-group"
-	UserEventPayload81AfterPermissionsReadAiGatewayBudgets                  UserEventPayload81AfterPermissions = "read:ai-gateway-budgets"
-	UserEventPayload81AfterPermissionsReadAiGatewayByokCredentials          UserEventPayload81AfterPermissions = "read:ai-gateway-byok-credentials"
-	UserEventPayload81AfterPermissionsReadAiGatewayGuardrails               UserEventPayload81AfterPermissions = "read:ai-gateway-guardrails"
-	UserEventPayload81AfterPermissionsReadAiGatewayPrivateModels            UserEventPayload81AfterPermissions = "read:ai-gateway-private-models"
-	UserEventPayload81AfterPermissionsReadAiGatewayRules                    UserEventPayload81AfterPermissions = "read:ai-gateway-rules"
-	UserEventPayload81AfterPermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload81AfterPermissions = "read:ai-gateway-virtual-model-configs"
-	UserEventPayload81AfterPermissionsReadAlerts                            UserEventPayload81AfterPermissions = "read:alerts"
-	UserEventPayload81AfterPermissionsReadAuditLog                          UserEventPayload81AfterPermissions = "read:audit-log"
-	UserEventPayload81AfterPermissionsReadAutomations                       UserEventPayload81AfterPermissions = "read:automations"
-	UserEventPayload81AfterPermissionsReadBilling                           UserEventPayload81AfterPermissions = "read:billing"
-	UserEventPayload81AfterPermissionsReadConnect                           UserEventPayload81AfterPermissions = "read:connect"
-	UserEventPayload81AfterPermissionsReadDeployment                        UserEventPayload81AfterPermissions = "read:deployment"
-	UserEventPayload81AfterPermissionsReadDeploymentCheck                   UserEventPayload81AfterPermissions = "read:deployment-check"
-	UserEventPayload81AfterPermissionsReadDomain                            UserEventPayload81AfterPermissions = "read:domain"
-	UserEventPayload81AfterPermissionsReadDrive                             UserEventPayload81AfterPermissions = "read:drive"
-	UserEventPayload81AfterPermissionsReadEvent                             UserEventPayload81AfterPermissions = "read:event"
-	UserEventPayload81AfterPermissionsReadFirewall                          UserEventPayload81AfterPermissions = "read:firewall"
-	UserEventPayload81AfterPermissionsReadIntegrationConfiguration          UserEventPayload81AfterPermissions = "read:integration-configuration"
-	UserEventPayload81AfterPermissionsReadIntegrationResource               UserEventPayload81AfterPermissions = "read:integration-resource"
-	UserEventPayload81AfterPermissionsReadKms                               UserEventPayload81AfterPermissions = "read:kms"
-	UserEventPayload81AfterPermissionsReadMessageboard                      UserEventPayload81AfterPermissions = "read:messageboard"
-	UserEventPayload81AfterPermissionsReadMonitoring                        UserEventPayload81AfterPermissions = "read:monitoring"
-	UserEventPayload81AfterPermissionsReadProject                           UserEventPayload81AfterPermissions = "read:project"
-	UserEventPayload81AfterPermissionsReadProjectEnvVarsNonProduction       UserEventPayload81AfterPermissions = "read:project-env-vars-non-production"
-	UserEventPayload81AfterPermissionsReadProjectEnvVarsProduction          UserEventPayload81AfterPermissions = "read:project-env-vars-production"
-	UserEventPayload81AfterPermissionsReadProjectFlags                      UserEventPayload81AfterPermissions = "read:project-flags"
-	UserEventPayload81AfterPermissionsReadProjectMembers                    UserEventPayload81AfterPermissions = "read:project-members"
-	UserEventPayload81AfterPermissionsReadProjectTrustedSources             UserEventPayload81AfterPermissions = "read:project-trusted-sources"
-	UserEventPayload81AfterPermissionsReadRemoteCache                       UserEventPayload81AfterPermissions = "read:remote-cache"
-	UserEventPayload81AfterPermissionsReadSandbox                           UserEventPayload81AfterPermissions = "read:sandbox"
-	UserEventPayload81AfterPermissionsReadSchedule                          UserEventPayload81AfterPermissions = "read:schedule"
-	UserEventPayload81AfterPermissionsReadSpeedInsights                     UserEventPayload81AfterPermissions = "read:speed-insights"
-	UserEventPayload81AfterPermissionsReadTeam                              UserEventPayload81AfterPermissions = "read:team"
-	UserEventPayload81AfterPermissionsReadVcr                               UserEventPayload81AfterPermissions = "read:vcr"
-	UserEventPayload81AfterPermissionsReadVercelCi                          UserEventPayload81AfterPermissions = "read:vercel-ci"
-	UserEventPayload81AfterPermissionsReadWebAnalytics                      UserEventPayload81AfterPermissions = "read:web-analytics"
-	UserEventPayload81AfterPermissionsReadWebhooks                          UserEventPayload81AfterPermissions = "read:webhooks"
-	UserEventPayload81AfterPermissionsReadWriteAccessGroup                  UserEventPayload81AfterPermissions = "read-write:access-group"
-	UserEventPayload81AfterPermissionsReadWriteAiGatewayApiKey              UserEventPayload81AfterPermissions = "read-write:ai-gateway-api-key"
-	UserEventPayload81AfterPermissionsReadWriteAiGatewayBudgets             UserEventPayload81AfterPermissions = "read-write:ai-gateway-budgets"
-	UserEventPayload81AfterPermissionsReadWriteAiGatewayByokCredentials     UserEventPayload81AfterPermissions = "read-write:ai-gateway-byok-credentials"
-	UserEventPayload81AfterPermissionsReadWriteAiGatewayGuardrails          UserEventPayload81AfterPermissions = "read-write:ai-gateway-guardrails"
-	UserEventPayload81AfterPermissionsReadWriteAiGatewayPrivateModels       UserEventPayload81AfterPermissions = "read-write:ai-gateway-private-models"
-	UserEventPayload81AfterPermissionsReadWriteAiGatewayRules               UserEventPayload81AfterPermissions = "read-write:ai-gateway-rules"
-	UserEventPayload81AfterPermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload81AfterPermissions = "read-write:ai-gateway-virtual-model-configs"
-	UserEventPayload81AfterPermissionsReadWriteAlerts                       UserEventPayload81AfterPermissions = "read-write:alerts"
-	UserEventPayload81AfterPermissionsReadWriteAutomations                  UserEventPayload81AfterPermissions = "read-write:automations"
-	UserEventPayload81AfterPermissionsReadWriteBilling                      UserEventPayload81AfterPermissions = "read-write:billing"
-	UserEventPayload81AfterPermissionsReadWriteBlob                         UserEventPayload81AfterPermissions = "read-write:blob"
-	UserEventPayload81AfterPermissionsReadWriteConnect                      UserEventPayload81AfterPermissions = "read-write:connect"
-	UserEventPayload81AfterPermissionsReadWriteConnectAnyUserToken          UserEventPayload81AfterPermissions = "read-write:connect-any-user-token"
-	UserEventPayload81AfterPermissionsReadWriteConnectAppToken              UserEventPayload81AfterPermissions = "read-write:connect-app-token"
-	UserEventPayload81AfterPermissionsReadWriteDeployment                   UserEventPayload81AfterPermissions = "read-write:deployment"
-	UserEventPayload81AfterPermissionsReadWriteDomain                       UserEventPayload81AfterPermissions = "read-write:domain"
-	UserEventPayload81AfterPermissionsReadWriteDomainRegistrar              UserEventPayload81AfterPermissions = "read-write:domain-registrar"
-	UserEventPayload81AfterPermissionsReadWriteDrains                       UserEventPayload81AfterPermissions = "read-write:drains"
-	UserEventPayload81AfterPermissionsReadWriteDrive                        UserEventPayload81AfterPermissions = "read-write:drive"
-	UserEventPayload81AfterPermissionsReadWriteEdgeCache                    UserEventPayload81AfterPermissions = "read-write:edge-cache"
-	UserEventPayload81AfterPermissionsReadWriteEdgeConfig                   UserEventPayload81AfterPermissions = "read-write:edge-config"
-	UserEventPayload81AfterPermissionsReadWriteFirewall                     UserEventPayload81AfterPermissions = "read-write:firewall"
-	UserEventPayload81AfterPermissionsReadWriteIntegrationConfiguration     UserEventPayload81AfterPermissions = "read-write:integration-configuration"
-	UserEventPayload81AfterPermissionsReadWriteIntegrationResource          UserEventPayload81AfterPermissions = "read-write:integration-resource"
-	UserEventPayload81AfterPermissionsReadWriteKms                          UserEventPayload81AfterPermissions = "read-write:kms"
-	UserEventPayload81AfterPermissionsReadWriteMessageboard                 UserEventPayload81AfterPermissions = "read-write:messageboard"
-	UserEventPayload81AfterPermissionsReadWriteProject                      UserEventPayload81AfterPermissions = "read-write:project"
-	UserEventPayload81AfterPermissionsReadWriteProjectEnvVars               UserEventPayload81AfterPermissions = "read-write:project-env-vars"
-	UserEventPayload81AfterPermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload81AfterPermissions = "read-write:project-env-vars-non-production"
-	UserEventPayload81AfterPermissionsReadWriteProjectEnvVarsProduction     UserEventPayload81AfterPermissions = "read-write:project-env-vars-production"
-	UserEventPayload81AfterPermissionsReadWriteProjectFlagsNonProduction    UserEventPayload81AfterPermissions = "read-write:project-flags-non-production"
-	UserEventPayload81AfterPermissionsReadWriteProjectFlagsProduction       UserEventPayload81AfterPermissions = "read-write:project-flags-production"
-	UserEventPayload81AfterPermissionsReadWriteProjectMembers               UserEventPayload81AfterPermissions = "read-write:project-members"
-	UserEventPayload81AfterPermissionsReadWriteProjectProtectionBypass      UserEventPayload81AfterPermissions = "read-write:project-protection-bypass"
-	UserEventPayload81AfterPermissionsReadWriteProjectTrustedSources        UserEventPayload81AfterPermissions = "read-write:project-trusted-sources"
-	UserEventPayload81AfterPermissionsReadWriteRemoteCache                  UserEventPayload81AfterPermissions = "read-write:remote-cache"
-	UserEventPayload81AfterPermissionsReadWriteSandbox                      UserEventPayload81AfterPermissions = "read-write:sandbox"
-	UserEventPayload81AfterPermissionsReadWriteSchedule                     UserEventPayload81AfterPermissions = "read-write:schedule"
-	UserEventPayload81AfterPermissionsReadWriteTeamMembers                  UserEventPayload81AfterPermissions = "read-write:team-members"
-	UserEventPayload81AfterPermissionsReadWriteVcr                          UserEventPayload81AfterPermissions = "read-write:vcr"
-	UserEventPayload81AfterPermissionsReadWriteVercelCi                     UserEventPayload81AfterPermissions = "read-write:vercel-ci"
-	UserEventPayload81AfterPermissionsReadWriteWebhooks                     UserEventPayload81AfterPermissions = "read-write:webhooks"
-	UserEventPayload81AfterPermissionsUseAiGateway                          UserEventPayload81AfterPermissions = "use:ai-gateway"
-	UserEventPayload81AfterPermissionsUsePrivateNpm                         UserEventPayload81AfterPermissions = "use:private-npm"
-	UserEventPayload81AfterPermissionsUseProjectFlagsOverridesNonProduction UserEventPayload81AfterPermissions = "use:project-flags-overrides-non-production"
-	UserEventPayload81AfterPermissionsUseProjectFlagsOverridesProduction    UserEventPayload81AfterPermissions = "use:project-flags-overrides-production"
+	UserEventPayload81NextPermissionsAsterisk                              UserEventPayload81NextPermissions = "*"
+	UserEventPayload81NextPermissionsManageSpeedInsights                   UserEventPayload81NextPermissions = "manage:speed-insights"
+	UserEventPayload81NextPermissionsManageWebAnalytics                    UserEventPayload81NextPermissions = "manage:web-analytics"
+	UserEventPayload81NextPermissionsReadAccessGroup                       UserEventPayload81NextPermissions = "read:access-group"
+	UserEventPayload81NextPermissionsReadAiGatewayBudgets                  UserEventPayload81NextPermissions = "read:ai-gateway-budgets"
+	UserEventPayload81NextPermissionsReadAiGatewayByokCredentials          UserEventPayload81NextPermissions = "read:ai-gateway-byok-credentials"
+	UserEventPayload81NextPermissionsReadAiGatewayGuardrails               UserEventPayload81NextPermissions = "read:ai-gateway-guardrails"
+	UserEventPayload81NextPermissionsReadAiGatewayPrivateModels            UserEventPayload81NextPermissions = "read:ai-gateway-private-models"
+	UserEventPayload81NextPermissionsReadAiGatewayRules                    UserEventPayload81NextPermissions = "read:ai-gateway-rules"
+	UserEventPayload81NextPermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload81NextPermissions = "read:ai-gateway-virtual-model-configs"
+	UserEventPayload81NextPermissionsReadAlerts                            UserEventPayload81NextPermissions = "read:alerts"
+	UserEventPayload81NextPermissionsReadAuditLog                          UserEventPayload81NextPermissions = "read:audit-log"
+	UserEventPayload81NextPermissionsReadAutomations                       UserEventPayload81NextPermissions = "read:automations"
+	UserEventPayload81NextPermissionsReadBilling                           UserEventPayload81NextPermissions = "read:billing"
+	UserEventPayload81NextPermissionsReadConnect                           UserEventPayload81NextPermissions = "read:connect"
+	UserEventPayload81NextPermissionsReadDeployment                        UserEventPayload81NextPermissions = "read:deployment"
+	UserEventPayload81NextPermissionsReadDeploymentCheck                   UserEventPayload81NextPermissions = "read:deployment-check"
+	UserEventPayload81NextPermissionsReadDomain                            UserEventPayload81NextPermissions = "read:domain"
+	UserEventPayload81NextPermissionsReadDrive                             UserEventPayload81NextPermissions = "read:drive"
+	UserEventPayload81NextPermissionsReadEvent                             UserEventPayload81NextPermissions = "read:event"
+	UserEventPayload81NextPermissionsReadFirewall                          UserEventPayload81NextPermissions = "read:firewall"
+	UserEventPayload81NextPermissionsReadIntegrationConfiguration          UserEventPayload81NextPermissions = "read:integration-configuration"
+	UserEventPayload81NextPermissionsReadIntegrationResource               UserEventPayload81NextPermissions = "read:integration-resource"
+	UserEventPayload81NextPermissionsReadKms                               UserEventPayload81NextPermissions = "read:kms"
+	UserEventPayload81NextPermissionsReadMessageboard                      UserEventPayload81NextPermissions = "read:messageboard"
+	UserEventPayload81NextPermissionsReadMonitoring                        UserEventPayload81NextPermissions = "read:monitoring"
+	UserEventPayload81NextPermissionsReadPageIntegrity                     UserEventPayload81NextPermissions = "read:page-integrity"
+	UserEventPayload81NextPermissionsReadProject                           UserEventPayload81NextPermissions = "read:project"
+	UserEventPayload81NextPermissionsReadProjectEnvVarsNonProduction       UserEventPayload81NextPermissions = "read:project-env-vars-non-production"
+	UserEventPayload81NextPermissionsReadProjectEnvVarsProduction          UserEventPayload81NextPermissions = "read:project-env-vars-production"
+	UserEventPayload81NextPermissionsReadProjectFlags                      UserEventPayload81NextPermissions = "read:project-flags"
+	UserEventPayload81NextPermissionsReadProjectMembers                    UserEventPayload81NextPermissions = "read:project-members"
+	UserEventPayload81NextPermissionsReadProjectTrustedSources             UserEventPayload81NextPermissions = "read:project-trusted-sources"
+	UserEventPayload81NextPermissionsReadRemoteCache                       UserEventPayload81NextPermissions = "read:remote-cache"
+	UserEventPayload81NextPermissionsReadSandbox                           UserEventPayload81NextPermissions = "read:sandbox"
+	UserEventPayload81NextPermissionsReadSchedule                          UserEventPayload81NextPermissions = "read:schedule"
+	UserEventPayload81NextPermissionsReadSpeedInsights                     UserEventPayload81NextPermissions = "read:speed-insights"
+	UserEventPayload81NextPermissionsReadTeam                              UserEventPayload81NextPermissions = "read:team"
+	UserEventPayload81NextPermissionsReadTeamFirewall                      UserEventPayload81NextPermissions = "read:team-firewall"
+	UserEventPayload81NextPermissionsReadUser                              UserEventPayload81NextPermissions = "read:user"
+	UserEventPayload81NextPermissionsReadVcr                               UserEventPayload81NextPermissions = "read:vcr"
+	UserEventPayload81NextPermissionsReadVercelCi                          UserEventPayload81NextPermissions = "read:vercel-ci"
+	UserEventPayload81NextPermissionsReadWebAnalytics                      UserEventPayload81NextPermissions = "read:web-analytics"
+	UserEventPayload81NextPermissionsReadWebhooks                          UserEventPayload81NextPermissions = "read:webhooks"
+	UserEventPayload81NextPermissionsReadWriteAccessGroup                  UserEventPayload81NextPermissions = "read-write:access-group"
+	UserEventPayload81NextPermissionsReadWriteAiGatewayApiKey              UserEventPayload81NextPermissions = "read-write:ai-gateway-api-key"
+	UserEventPayload81NextPermissionsReadWriteAiGatewayBudgets             UserEventPayload81NextPermissions = "read-write:ai-gateway-budgets"
+	UserEventPayload81NextPermissionsReadWriteAiGatewayByokCredentials     UserEventPayload81NextPermissions = "read-write:ai-gateway-byok-credentials"
+	UserEventPayload81NextPermissionsReadWriteAiGatewayGuardrails          UserEventPayload81NextPermissions = "read-write:ai-gateway-guardrails"
+	UserEventPayload81NextPermissionsReadWriteAiGatewayPrivateModels       UserEventPayload81NextPermissions = "read-write:ai-gateway-private-models"
+	UserEventPayload81NextPermissionsReadWriteAiGatewayRules               UserEventPayload81NextPermissions = "read-write:ai-gateway-rules"
+	UserEventPayload81NextPermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload81NextPermissions = "read-write:ai-gateway-virtual-model-configs"
+	UserEventPayload81NextPermissionsReadWriteAlerts                       UserEventPayload81NextPermissions = "read-write:alerts"
+	UserEventPayload81NextPermissionsReadWriteAutomations                  UserEventPayload81NextPermissions = "read-write:automations"
+	UserEventPayload81NextPermissionsReadWriteBilling                      UserEventPayload81NextPermissions = "read-write:billing"
+	UserEventPayload81NextPermissionsReadWriteBlob                         UserEventPayload81NextPermissions = "read-write:blob"
+	UserEventPayload81NextPermissionsReadWriteConnect                      UserEventPayload81NextPermissions = "read-write:connect"
+	UserEventPayload81NextPermissionsReadWriteConnectAnyUserToken          UserEventPayload81NextPermissions = "read-write:connect-any-user-token"
+	UserEventPayload81NextPermissionsReadWriteConnectAppToken              UserEventPayload81NextPermissions = "read-write:connect-app-token"
+	UserEventPayload81NextPermissionsReadWriteDeployment                   UserEventPayload81NextPermissions = "read-write:deployment"
+	UserEventPayload81NextPermissionsReadWriteDesktopDevice                UserEventPayload81NextPermissions = "read-write:desktop-device"
+	UserEventPayload81NextPermissionsReadWriteDomain                       UserEventPayload81NextPermissions = "read-write:domain"
+	UserEventPayload81NextPermissionsReadWriteDomainRegistrar              UserEventPayload81NextPermissions = "read-write:domain-registrar"
+	UserEventPayload81NextPermissionsReadWriteDrains                       UserEventPayload81NextPermissions = "read-write:drains"
+	UserEventPayload81NextPermissionsReadWriteDrive                        UserEventPayload81NextPermissions = "read-write:drive"
+	UserEventPayload81NextPermissionsReadWriteEdgeCache                    UserEventPayload81NextPermissions = "read-write:edge-cache"
+	UserEventPayload81NextPermissionsReadWriteEdgeConfig                   UserEventPayload81NextPermissions = "read-write:edge-config"
+	UserEventPayload81NextPermissionsReadWriteFirewall                     UserEventPayload81NextPermissions = "read-write:firewall"
+	UserEventPayload81NextPermissionsReadWriteIntegrationConfiguration     UserEventPayload81NextPermissions = "read-write:integration-configuration"
+	UserEventPayload81NextPermissionsReadWriteIntegrationResource          UserEventPayload81NextPermissions = "read-write:integration-resource"
+	UserEventPayload81NextPermissionsReadWriteKms                          UserEventPayload81NextPermissions = "read-write:kms"
+	UserEventPayload81NextPermissionsReadWriteMessageboard                 UserEventPayload81NextPermissions = "read-write:messageboard"
+	UserEventPayload81NextPermissionsReadWritePageIntegrity                UserEventPayload81NextPermissions = "read-write:page-integrity"
+	UserEventPayload81NextPermissionsReadWriteProject                      UserEventPayload81NextPermissions = "read-write:project"
+	UserEventPayload81NextPermissionsReadWriteProjectEnvVars               UserEventPayload81NextPermissions = "read-write:project-env-vars"
+	UserEventPayload81NextPermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload81NextPermissions = "read-write:project-env-vars-non-production"
+	UserEventPayload81NextPermissionsReadWriteProjectEnvVarsProduction     UserEventPayload81NextPermissions = "read-write:project-env-vars-production"
+	UserEventPayload81NextPermissionsReadWriteProjectFlagsNonProduction    UserEventPayload81NextPermissions = "read-write:project-flags-non-production"
+	UserEventPayload81NextPermissionsReadWriteProjectFlagsProduction       UserEventPayload81NextPermissions = "read-write:project-flags-production"
+	UserEventPayload81NextPermissionsReadWriteProjectMembers               UserEventPayload81NextPermissions = "read-write:project-members"
+	UserEventPayload81NextPermissionsReadWriteProjectProtectionBypass      UserEventPayload81NextPermissions = "read-write:project-protection-bypass"
+	UserEventPayload81NextPermissionsReadWriteProjectTrustedSources        UserEventPayload81NextPermissions = "read-write:project-trusted-sources"
+	UserEventPayload81NextPermissionsReadWriteRemoteCache                  UserEventPayload81NextPermissions = "read-write:remote-cache"
+	UserEventPayload81NextPermissionsReadWriteSandbox                      UserEventPayload81NextPermissions = "read-write:sandbox"
+	UserEventPayload81NextPermissionsReadWriteSchedule                     UserEventPayload81NextPermissions = "read-write:schedule"
+	UserEventPayload81NextPermissionsReadWriteTeamFirewall                 UserEventPayload81NextPermissions = "read-write:team-firewall"
+	UserEventPayload81NextPermissionsReadWriteTeamMembers                  UserEventPayload81NextPermissions = "read-write:team-members"
+	UserEventPayload81NextPermissionsReadWriteVcr                          UserEventPayload81NextPermissions = "read-write:vcr"
+	UserEventPayload81NextPermissionsReadWriteVercelCi                     UserEventPayload81NextPermissions = "read-write:vercel-ci"
+	UserEventPayload81NextPermissionsReadWriteWebhooks                     UserEventPayload81NextPermissions = "read-write:webhooks"
+	UserEventPayload81NextPermissionsUseAiGateway                          UserEventPayload81NextPermissions = "use:ai-gateway"
+	UserEventPayload81NextPermissionsUseGithub                             UserEventPayload81NextPermissions = "use:github"
+	UserEventPayload81NextPermissionsUsePrivateNpm                         UserEventPayload81NextPermissions = "use:private-npm"
+	UserEventPayload81NextPermissionsUseProjectFlagsOverridesNonProduction UserEventPayload81NextPermissions = "use:project-flags-overrides-non-production"
+	UserEventPayload81NextPermissionsUseProjectFlagsOverridesProduction    UserEventPayload81NextPermissions = "use:project-flags-overrides-production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload81AfterPermissions enum.
-func (e UserEventPayload81AfterPermissions) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload81NextPermissions enum.
+func (e UserEventPayload81NextPermissions) Valid() bool {
 	switch e {
-	case UserEventPayload81AfterPermissionsManageSpeedInsights:
+	case UserEventPayload81NextPermissionsAsterisk:
 		return true
-	case UserEventPayload81AfterPermissionsManageWebAnalytics:
+	case UserEventPayload81NextPermissionsManageSpeedInsights:
 		return true
-	case UserEventPayload81AfterPermissionsReadAccessGroup:
+	case UserEventPayload81NextPermissionsManageWebAnalytics:
 		return true
-	case UserEventPayload81AfterPermissionsReadAiGatewayBudgets:
+	case UserEventPayload81NextPermissionsReadAccessGroup:
 		return true
-	case UserEventPayload81AfterPermissionsReadAiGatewayByokCredentials:
+	case UserEventPayload81NextPermissionsReadAiGatewayBudgets:
 		return true
-	case UserEventPayload81AfterPermissionsReadAiGatewayGuardrails:
+	case UserEventPayload81NextPermissionsReadAiGatewayByokCredentials:
 		return true
-	case UserEventPayload81AfterPermissionsReadAiGatewayPrivateModels:
+	case UserEventPayload81NextPermissionsReadAiGatewayGuardrails:
 		return true
-	case UserEventPayload81AfterPermissionsReadAiGatewayRules:
+	case UserEventPayload81NextPermissionsReadAiGatewayPrivateModels:
 		return true
-	case UserEventPayload81AfterPermissionsReadAiGatewayVirtualModelConfigs:
+	case UserEventPayload81NextPermissionsReadAiGatewayRules:
 		return true
-	case UserEventPayload81AfterPermissionsReadAlerts:
+	case UserEventPayload81NextPermissionsReadAiGatewayVirtualModelConfigs:
 		return true
-	case UserEventPayload81AfterPermissionsReadAuditLog:
+	case UserEventPayload81NextPermissionsReadAlerts:
 		return true
-	case UserEventPayload81AfterPermissionsReadAutomations:
+	case UserEventPayload81NextPermissionsReadAuditLog:
 		return true
-	case UserEventPayload81AfterPermissionsReadBilling:
+	case UserEventPayload81NextPermissionsReadAutomations:
 		return true
-	case UserEventPayload81AfterPermissionsReadConnect:
+	case UserEventPayload81NextPermissionsReadBilling:
 		return true
-	case UserEventPayload81AfterPermissionsReadDeployment:
+	case UserEventPayload81NextPermissionsReadConnect:
 		return true
-	case UserEventPayload81AfterPermissionsReadDeploymentCheck:
+	case UserEventPayload81NextPermissionsReadDeployment:
 		return true
-	case UserEventPayload81AfterPermissionsReadDomain:
+	case UserEventPayload81NextPermissionsReadDeploymentCheck:
 		return true
-	case UserEventPayload81AfterPermissionsReadDrive:
+	case UserEventPayload81NextPermissionsReadDomain:
 		return true
-	case UserEventPayload81AfterPermissionsReadEvent:
+	case UserEventPayload81NextPermissionsReadDrive:
 		return true
-	case UserEventPayload81AfterPermissionsReadFirewall:
+	case UserEventPayload81NextPermissionsReadEvent:
 		return true
-	case UserEventPayload81AfterPermissionsReadIntegrationConfiguration:
+	case UserEventPayload81NextPermissionsReadFirewall:
 		return true
-	case UserEventPayload81AfterPermissionsReadIntegrationResource:
+	case UserEventPayload81NextPermissionsReadIntegrationConfiguration:
 		return true
-	case UserEventPayload81AfterPermissionsReadKms:
+	case UserEventPayload81NextPermissionsReadIntegrationResource:
 		return true
-	case UserEventPayload81AfterPermissionsReadMessageboard:
+	case UserEventPayload81NextPermissionsReadKms:
 		return true
-	case UserEventPayload81AfterPermissionsReadMonitoring:
+	case UserEventPayload81NextPermissionsReadMessageboard:
 		return true
-	case UserEventPayload81AfterPermissionsReadProject:
+	case UserEventPayload81NextPermissionsReadMonitoring:
 		return true
-	case UserEventPayload81AfterPermissionsReadProjectEnvVarsNonProduction:
+	case UserEventPayload81NextPermissionsReadPageIntegrity:
 		return true
-	case UserEventPayload81AfterPermissionsReadProjectEnvVarsProduction:
+	case UserEventPayload81NextPermissionsReadProject:
 		return true
-	case UserEventPayload81AfterPermissionsReadProjectFlags:
+	case UserEventPayload81NextPermissionsReadProjectEnvVarsNonProduction:
 		return true
-	case UserEventPayload81AfterPermissionsReadProjectMembers:
+	case UserEventPayload81NextPermissionsReadProjectEnvVarsProduction:
 		return true
-	case UserEventPayload81AfterPermissionsReadProjectTrustedSources:
+	case UserEventPayload81NextPermissionsReadProjectFlags:
 		return true
-	case UserEventPayload81AfterPermissionsReadRemoteCache:
+	case UserEventPayload81NextPermissionsReadProjectMembers:
 		return true
-	case UserEventPayload81AfterPermissionsReadSandbox:
+	case UserEventPayload81NextPermissionsReadProjectTrustedSources:
 		return true
-	case UserEventPayload81AfterPermissionsReadSchedule:
+	case UserEventPayload81NextPermissionsReadRemoteCache:
 		return true
-	case UserEventPayload81AfterPermissionsReadSpeedInsights:
+	case UserEventPayload81NextPermissionsReadSandbox:
 		return true
-	case UserEventPayload81AfterPermissionsReadTeam:
+	case UserEventPayload81NextPermissionsReadSchedule:
 		return true
-	case UserEventPayload81AfterPermissionsReadVcr:
+	case UserEventPayload81NextPermissionsReadSpeedInsights:
 		return true
-	case UserEventPayload81AfterPermissionsReadVercelCi:
+	case UserEventPayload81NextPermissionsReadTeam:
 		return true
-	case UserEventPayload81AfterPermissionsReadWebAnalytics:
+	case UserEventPayload81NextPermissionsReadTeamFirewall:
 		return true
-	case UserEventPayload81AfterPermissionsReadWebhooks:
+	case UserEventPayload81NextPermissionsReadUser:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAccessGroup:
+	case UserEventPayload81NextPermissionsReadVcr:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAiGatewayApiKey:
+	case UserEventPayload81NextPermissionsReadVercelCi:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAiGatewayBudgets:
+	case UserEventPayload81NextPermissionsReadWebAnalytics:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAiGatewayByokCredentials:
+	case UserEventPayload81NextPermissionsReadWebhooks:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAiGatewayGuardrails:
+	case UserEventPayload81NextPermissionsReadWriteAccessGroup:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAiGatewayPrivateModels:
+	case UserEventPayload81NextPermissionsReadWriteAiGatewayApiKey:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAiGatewayRules:
+	case UserEventPayload81NextPermissionsReadWriteAiGatewayBudgets:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAiGatewayVirtualModelConfigs:
+	case UserEventPayload81NextPermissionsReadWriteAiGatewayByokCredentials:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAlerts:
+	case UserEventPayload81NextPermissionsReadWriteAiGatewayGuardrails:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteAutomations:
+	case UserEventPayload81NextPermissionsReadWriteAiGatewayPrivateModels:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteBilling:
+	case UserEventPayload81NextPermissionsReadWriteAiGatewayRules:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteBlob:
+	case UserEventPayload81NextPermissionsReadWriteAiGatewayVirtualModelConfigs:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteConnect:
+	case UserEventPayload81NextPermissionsReadWriteAlerts:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteConnectAnyUserToken:
+	case UserEventPayload81NextPermissionsReadWriteAutomations:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteConnectAppToken:
+	case UserEventPayload81NextPermissionsReadWriteBilling:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteDeployment:
+	case UserEventPayload81NextPermissionsReadWriteBlob:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteDomain:
+	case UserEventPayload81NextPermissionsReadWriteConnect:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteDomainRegistrar:
+	case UserEventPayload81NextPermissionsReadWriteConnectAnyUserToken:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteDrains:
+	case UserEventPayload81NextPermissionsReadWriteConnectAppToken:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteDrive:
+	case UserEventPayload81NextPermissionsReadWriteDeployment:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteEdgeCache:
+	case UserEventPayload81NextPermissionsReadWriteDesktopDevice:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteEdgeConfig:
+	case UserEventPayload81NextPermissionsReadWriteDomain:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteFirewall:
+	case UserEventPayload81NextPermissionsReadWriteDomainRegistrar:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteIntegrationConfiguration:
+	case UserEventPayload81NextPermissionsReadWriteDrains:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteIntegrationResource:
+	case UserEventPayload81NextPermissionsReadWriteDrive:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteKms:
+	case UserEventPayload81NextPermissionsReadWriteEdgeCache:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteMessageboard:
+	case UserEventPayload81NextPermissionsReadWriteEdgeConfig:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteProject:
+	case UserEventPayload81NextPermissionsReadWriteFirewall:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteProjectEnvVars:
+	case UserEventPayload81NextPermissionsReadWriteIntegrationConfiguration:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteProjectEnvVarsNonProduction:
+	case UserEventPayload81NextPermissionsReadWriteIntegrationResource:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteProjectEnvVarsProduction:
+	case UserEventPayload81NextPermissionsReadWriteKms:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteProjectFlagsNonProduction:
+	case UserEventPayload81NextPermissionsReadWriteMessageboard:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteProjectFlagsProduction:
+	case UserEventPayload81NextPermissionsReadWritePageIntegrity:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteProjectMembers:
+	case UserEventPayload81NextPermissionsReadWriteProject:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteProjectProtectionBypass:
+	case UserEventPayload81NextPermissionsReadWriteProjectEnvVars:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteProjectTrustedSources:
+	case UserEventPayload81NextPermissionsReadWriteProjectEnvVarsNonProduction:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteRemoteCache:
+	case UserEventPayload81NextPermissionsReadWriteProjectEnvVarsProduction:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteSandbox:
+	case UserEventPayload81NextPermissionsReadWriteProjectFlagsNonProduction:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteSchedule:
+	case UserEventPayload81NextPermissionsReadWriteProjectFlagsProduction:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteTeamMembers:
+	case UserEventPayload81NextPermissionsReadWriteProjectMembers:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteVcr:
+	case UserEventPayload81NextPermissionsReadWriteProjectProtectionBypass:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteVercelCi:
+	case UserEventPayload81NextPermissionsReadWriteProjectTrustedSources:
 		return true
-	case UserEventPayload81AfterPermissionsReadWriteWebhooks:
+	case UserEventPayload81NextPermissionsReadWriteRemoteCache:
 		return true
-	case UserEventPayload81AfterPermissionsUseAiGateway:
+	case UserEventPayload81NextPermissionsReadWriteSandbox:
 		return true
-	case UserEventPayload81AfterPermissionsUsePrivateNpm:
+	case UserEventPayload81NextPermissionsReadWriteSchedule:
 		return true
-	case UserEventPayload81AfterPermissionsUseProjectFlagsOverridesNonProduction:
+	case UserEventPayload81NextPermissionsReadWriteTeamFirewall:
 		return true
-	case UserEventPayload81AfterPermissionsUseProjectFlagsOverridesProduction:
+	case UserEventPayload81NextPermissionsReadWriteTeamMembers:
+		return true
+	case UserEventPayload81NextPermissionsReadWriteVcr:
+		return true
+	case UserEventPayload81NextPermissionsReadWriteVercelCi:
+		return true
+	case UserEventPayload81NextPermissionsReadWriteWebhooks:
+		return true
+	case UserEventPayload81NextPermissionsUseAiGateway:
+		return true
+	case UserEventPayload81NextPermissionsUseGithub:
+		return true
+	case UserEventPayload81NextPermissionsUsePrivateNpm:
+		return true
+	case UserEventPayload81NextPermissionsUseProjectFlagsOverridesNonProduction:
+		return true
+	case UserEventPayload81NextPermissionsUseProjectFlagsOverridesProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload81AfterResourcesProjectIdsItemsType.
+// Defines values for UserEventPayload81NextScopes.
 const (
-	UserEventPayload81AfterResourcesProjectIdsItemsTypeString UserEventPayload81AfterResourcesProjectIdsItemsType = "string"
+	UserEventPayload81NextScopesEmail         UserEventPayload81NextScopes = "email"
+	UserEventPayload81NextScopesOfflineAccess UserEventPayload81NextScopes = "offline_access"
+	UserEventPayload81NextScopesOpenid        UserEventPayload81NextScopes = "openid"
+	UserEventPayload81NextScopesProfile       UserEventPayload81NextScopes = "profile"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload81AfterResourcesProjectIdsItemsType enum.
-func (e UserEventPayload81AfterResourcesProjectIdsItemsType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload81NextScopes enum.
+func (e UserEventPayload81NextScopes) Valid() bool {
 	switch e {
-	case UserEventPayload81AfterResourcesProjectIdsItemsTypeString:
+	case UserEventPayload81NextScopesEmail:
+		return true
+	case UserEventPayload81NextScopesOfflineAccess:
+		return true
+	case UserEventPayload81NextScopesOpenid:
+		return true
+	case UserEventPayload81NextScopesProfile:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload81AfterResourcesProjectIdsRequired.
+// Defines values for UserEventPayload82AfterPermissions.
 const (
-	UserEventPayload81AfterResourcesProjectIdsRequiredTrue UserEventPayload81AfterResourcesProjectIdsRequired = true
+	UserEventPayload82AfterPermissionsManageSpeedInsights                   UserEventPayload82AfterPermissions = "manage:speed-insights"
+	UserEventPayload82AfterPermissionsManageWebAnalytics                    UserEventPayload82AfterPermissions = "manage:web-analytics"
+	UserEventPayload82AfterPermissionsReadAccessGroup                       UserEventPayload82AfterPermissions = "read:access-group"
+	UserEventPayload82AfterPermissionsReadAiGatewayBudgets                  UserEventPayload82AfterPermissions = "read:ai-gateway-budgets"
+	UserEventPayload82AfterPermissionsReadAiGatewayByokCredentials          UserEventPayload82AfterPermissions = "read:ai-gateway-byok-credentials"
+	UserEventPayload82AfterPermissionsReadAiGatewayGuardrails               UserEventPayload82AfterPermissions = "read:ai-gateway-guardrails"
+	UserEventPayload82AfterPermissionsReadAiGatewayPrivateModels            UserEventPayload82AfterPermissions = "read:ai-gateway-private-models"
+	UserEventPayload82AfterPermissionsReadAiGatewayRules                    UserEventPayload82AfterPermissions = "read:ai-gateway-rules"
+	UserEventPayload82AfterPermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload82AfterPermissions = "read:ai-gateway-virtual-model-configs"
+	UserEventPayload82AfterPermissionsReadAlerts                            UserEventPayload82AfterPermissions = "read:alerts"
+	UserEventPayload82AfterPermissionsReadAuditLog                          UserEventPayload82AfterPermissions = "read:audit-log"
+	UserEventPayload82AfterPermissionsReadAutomations                       UserEventPayload82AfterPermissions = "read:automations"
+	UserEventPayload82AfterPermissionsReadBilling                           UserEventPayload82AfterPermissions = "read:billing"
+	UserEventPayload82AfterPermissionsReadConnect                           UserEventPayload82AfterPermissions = "read:connect"
+	UserEventPayload82AfterPermissionsReadDeployment                        UserEventPayload82AfterPermissions = "read:deployment"
+	UserEventPayload82AfterPermissionsReadDeploymentCheck                   UserEventPayload82AfterPermissions = "read:deployment-check"
+	UserEventPayload82AfterPermissionsReadDomain                            UserEventPayload82AfterPermissions = "read:domain"
+	UserEventPayload82AfterPermissionsReadDrive                             UserEventPayload82AfterPermissions = "read:drive"
+	UserEventPayload82AfterPermissionsReadEvent                             UserEventPayload82AfterPermissions = "read:event"
+	UserEventPayload82AfterPermissionsReadFirewall                          UserEventPayload82AfterPermissions = "read:firewall"
+	UserEventPayload82AfterPermissionsReadIntegrationConfiguration          UserEventPayload82AfterPermissions = "read:integration-configuration"
+	UserEventPayload82AfterPermissionsReadIntegrationResource               UserEventPayload82AfterPermissions = "read:integration-resource"
+	UserEventPayload82AfterPermissionsReadKms                               UserEventPayload82AfterPermissions = "read:kms"
+	UserEventPayload82AfterPermissionsReadMessageboard                      UserEventPayload82AfterPermissions = "read:messageboard"
+	UserEventPayload82AfterPermissionsReadMonitoring                        UserEventPayload82AfterPermissions = "read:monitoring"
+	UserEventPayload82AfterPermissionsReadPageIntegrity                     UserEventPayload82AfterPermissions = "read:page-integrity"
+	UserEventPayload82AfterPermissionsReadProject                           UserEventPayload82AfterPermissions = "read:project"
+	UserEventPayload82AfterPermissionsReadProjectEnvVarsNonProduction       UserEventPayload82AfterPermissions = "read:project-env-vars-non-production"
+	UserEventPayload82AfterPermissionsReadProjectEnvVarsProduction          UserEventPayload82AfterPermissions = "read:project-env-vars-production"
+	UserEventPayload82AfterPermissionsReadProjectFlags                      UserEventPayload82AfterPermissions = "read:project-flags"
+	UserEventPayload82AfterPermissionsReadProjectMembers                    UserEventPayload82AfterPermissions = "read:project-members"
+	UserEventPayload82AfterPermissionsReadProjectTrustedSources             UserEventPayload82AfterPermissions = "read:project-trusted-sources"
+	UserEventPayload82AfterPermissionsReadRemoteCache                       UserEventPayload82AfterPermissions = "read:remote-cache"
+	UserEventPayload82AfterPermissionsReadSandbox                           UserEventPayload82AfterPermissions = "read:sandbox"
+	UserEventPayload82AfterPermissionsReadSchedule                          UserEventPayload82AfterPermissions = "read:schedule"
+	UserEventPayload82AfterPermissionsReadSpeedInsights                     UserEventPayload82AfterPermissions = "read:speed-insights"
+	UserEventPayload82AfterPermissionsReadTeam                              UserEventPayload82AfterPermissions = "read:team"
+	UserEventPayload82AfterPermissionsReadTeamFirewall                      UserEventPayload82AfterPermissions = "read:team-firewall"
+	UserEventPayload82AfterPermissionsReadVcr                               UserEventPayload82AfterPermissions = "read:vcr"
+	UserEventPayload82AfterPermissionsReadVercelCi                          UserEventPayload82AfterPermissions = "read:vercel-ci"
+	UserEventPayload82AfterPermissionsReadWebAnalytics                      UserEventPayload82AfterPermissions = "read:web-analytics"
+	UserEventPayload82AfterPermissionsReadWebhooks                          UserEventPayload82AfterPermissions = "read:webhooks"
+	UserEventPayload82AfterPermissionsReadWriteAccessGroup                  UserEventPayload82AfterPermissions = "read-write:access-group"
+	UserEventPayload82AfterPermissionsReadWriteAiGatewayApiKey              UserEventPayload82AfterPermissions = "read-write:ai-gateway-api-key"
+	UserEventPayload82AfterPermissionsReadWriteAiGatewayBudgets             UserEventPayload82AfterPermissions = "read-write:ai-gateway-budgets"
+	UserEventPayload82AfterPermissionsReadWriteAiGatewayByokCredentials     UserEventPayload82AfterPermissions = "read-write:ai-gateway-byok-credentials"
+	UserEventPayload82AfterPermissionsReadWriteAiGatewayGuardrails          UserEventPayload82AfterPermissions = "read-write:ai-gateway-guardrails"
+	UserEventPayload82AfterPermissionsReadWriteAiGatewayPrivateModels       UserEventPayload82AfterPermissions = "read-write:ai-gateway-private-models"
+	UserEventPayload82AfterPermissionsReadWriteAiGatewayRules               UserEventPayload82AfterPermissions = "read-write:ai-gateway-rules"
+	UserEventPayload82AfterPermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload82AfterPermissions = "read-write:ai-gateway-virtual-model-configs"
+	UserEventPayload82AfterPermissionsReadWriteAlerts                       UserEventPayload82AfterPermissions = "read-write:alerts"
+	UserEventPayload82AfterPermissionsReadWriteAutomations                  UserEventPayload82AfterPermissions = "read-write:automations"
+	UserEventPayload82AfterPermissionsReadWriteBilling                      UserEventPayload82AfterPermissions = "read-write:billing"
+	UserEventPayload82AfterPermissionsReadWriteBlob                         UserEventPayload82AfterPermissions = "read-write:blob"
+	UserEventPayload82AfterPermissionsReadWriteConnect                      UserEventPayload82AfterPermissions = "read-write:connect"
+	UserEventPayload82AfterPermissionsReadWriteConnectAnyUserToken          UserEventPayload82AfterPermissions = "read-write:connect-any-user-token"
+	UserEventPayload82AfterPermissionsReadWriteConnectAppToken              UserEventPayload82AfterPermissions = "read-write:connect-app-token"
+	UserEventPayload82AfterPermissionsReadWriteDeployment                   UserEventPayload82AfterPermissions = "read-write:deployment"
+	UserEventPayload82AfterPermissionsReadWriteDomain                       UserEventPayload82AfterPermissions = "read-write:domain"
+	UserEventPayload82AfterPermissionsReadWriteDomainRegistrar              UserEventPayload82AfterPermissions = "read-write:domain-registrar"
+	UserEventPayload82AfterPermissionsReadWriteDrains                       UserEventPayload82AfterPermissions = "read-write:drains"
+	UserEventPayload82AfterPermissionsReadWriteDrive                        UserEventPayload82AfterPermissions = "read-write:drive"
+	UserEventPayload82AfterPermissionsReadWriteEdgeCache                    UserEventPayload82AfterPermissions = "read-write:edge-cache"
+	UserEventPayload82AfterPermissionsReadWriteEdgeConfig                   UserEventPayload82AfterPermissions = "read-write:edge-config"
+	UserEventPayload82AfterPermissionsReadWriteFirewall                     UserEventPayload82AfterPermissions = "read-write:firewall"
+	UserEventPayload82AfterPermissionsReadWriteIntegrationConfiguration     UserEventPayload82AfterPermissions = "read-write:integration-configuration"
+	UserEventPayload82AfterPermissionsReadWriteIntegrationResource          UserEventPayload82AfterPermissions = "read-write:integration-resource"
+	UserEventPayload82AfterPermissionsReadWriteKms                          UserEventPayload82AfterPermissions = "read-write:kms"
+	UserEventPayload82AfterPermissionsReadWriteMessageboard                 UserEventPayload82AfterPermissions = "read-write:messageboard"
+	UserEventPayload82AfterPermissionsReadWritePageIntegrity                UserEventPayload82AfterPermissions = "read-write:page-integrity"
+	UserEventPayload82AfterPermissionsReadWriteProject                      UserEventPayload82AfterPermissions = "read-write:project"
+	UserEventPayload82AfterPermissionsReadWriteProjectEnvVars               UserEventPayload82AfterPermissions = "read-write:project-env-vars"
+	UserEventPayload82AfterPermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload82AfterPermissions = "read-write:project-env-vars-non-production"
+	UserEventPayload82AfterPermissionsReadWriteProjectEnvVarsProduction     UserEventPayload82AfterPermissions = "read-write:project-env-vars-production"
+	UserEventPayload82AfterPermissionsReadWriteProjectFlagsNonProduction    UserEventPayload82AfterPermissions = "read-write:project-flags-non-production"
+	UserEventPayload82AfterPermissionsReadWriteProjectFlagsProduction       UserEventPayload82AfterPermissions = "read-write:project-flags-production"
+	UserEventPayload82AfterPermissionsReadWriteProjectMembers               UserEventPayload82AfterPermissions = "read-write:project-members"
+	UserEventPayload82AfterPermissionsReadWriteProjectProtectionBypass      UserEventPayload82AfterPermissions = "read-write:project-protection-bypass"
+	UserEventPayload82AfterPermissionsReadWriteProjectTrustedSources        UserEventPayload82AfterPermissions = "read-write:project-trusted-sources"
+	UserEventPayload82AfterPermissionsReadWriteRemoteCache                  UserEventPayload82AfterPermissions = "read-write:remote-cache"
+	UserEventPayload82AfterPermissionsReadWriteSandbox                      UserEventPayload82AfterPermissions = "read-write:sandbox"
+	UserEventPayload82AfterPermissionsReadWriteSchedule                     UserEventPayload82AfterPermissions = "read-write:schedule"
+	UserEventPayload82AfterPermissionsReadWriteTeamFirewall                 UserEventPayload82AfterPermissions = "read-write:team-firewall"
+	UserEventPayload82AfterPermissionsReadWriteTeamMembers                  UserEventPayload82AfterPermissions = "read-write:team-members"
+	UserEventPayload82AfterPermissionsReadWriteVcr                          UserEventPayload82AfterPermissions = "read-write:vcr"
+	UserEventPayload82AfterPermissionsReadWriteVercelCi                     UserEventPayload82AfterPermissions = "read-write:vercel-ci"
+	UserEventPayload82AfterPermissionsReadWriteWebhooks                     UserEventPayload82AfterPermissions = "read-write:webhooks"
+	UserEventPayload82AfterPermissionsUseAiGateway                          UserEventPayload82AfterPermissions = "use:ai-gateway"
+	UserEventPayload82AfterPermissionsUsePrivateNpm                         UserEventPayload82AfterPermissions = "use:private-npm"
+	UserEventPayload82AfterPermissionsUseProjectFlagsOverridesNonProduction UserEventPayload82AfterPermissions = "use:project-flags-overrides-non-production"
+	UserEventPayload82AfterPermissionsUseProjectFlagsOverridesProduction    UserEventPayload82AfterPermissions = "use:project-flags-overrides-production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload81AfterResourcesProjectIdsRequired enum.
-func (e UserEventPayload81AfterResourcesProjectIdsRequired) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload82AfterPermissions enum.
+func (e UserEventPayload82AfterPermissions) Valid() bool {
 	switch e {
-	case UserEventPayload81AfterResourcesProjectIdsRequiredTrue:
+	case UserEventPayload82AfterPermissionsManageSpeedInsights:
+		return true
+	case UserEventPayload82AfterPermissionsManageWebAnalytics:
+		return true
+	case UserEventPayload82AfterPermissionsReadAccessGroup:
+		return true
+	case UserEventPayload82AfterPermissionsReadAiGatewayBudgets:
+		return true
+	case UserEventPayload82AfterPermissionsReadAiGatewayByokCredentials:
+		return true
+	case UserEventPayload82AfterPermissionsReadAiGatewayGuardrails:
+		return true
+	case UserEventPayload82AfterPermissionsReadAiGatewayPrivateModels:
+		return true
+	case UserEventPayload82AfterPermissionsReadAiGatewayRules:
+		return true
+	case UserEventPayload82AfterPermissionsReadAiGatewayVirtualModelConfigs:
+		return true
+	case UserEventPayload82AfterPermissionsReadAlerts:
+		return true
+	case UserEventPayload82AfterPermissionsReadAuditLog:
+		return true
+	case UserEventPayload82AfterPermissionsReadAutomations:
+		return true
+	case UserEventPayload82AfterPermissionsReadBilling:
+		return true
+	case UserEventPayload82AfterPermissionsReadConnect:
+		return true
+	case UserEventPayload82AfterPermissionsReadDeployment:
+		return true
+	case UserEventPayload82AfterPermissionsReadDeploymentCheck:
+		return true
+	case UserEventPayload82AfterPermissionsReadDomain:
+		return true
+	case UserEventPayload82AfterPermissionsReadDrive:
+		return true
+	case UserEventPayload82AfterPermissionsReadEvent:
+		return true
+	case UserEventPayload82AfterPermissionsReadFirewall:
+		return true
+	case UserEventPayload82AfterPermissionsReadIntegrationConfiguration:
+		return true
+	case UserEventPayload82AfterPermissionsReadIntegrationResource:
+		return true
+	case UserEventPayload82AfterPermissionsReadKms:
+		return true
+	case UserEventPayload82AfterPermissionsReadMessageboard:
+		return true
+	case UserEventPayload82AfterPermissionsReadMonitoring:
+		return true
+	case UserEventPayload82AfterPermissionsReadPageIntegrity:
+		return true
+	case UserEventPayload82AfterPermissionsReadProject:
+		return true
+	case UserEventPayload82AfterPermissionsReadProjectEnvVarsNonProduction:
+		return true
+	case UserEventPayload82AfterPermissionsReadProjectEnvVarsProduction:
+		return true
+	case UserEventPayload82AfterPermissionsReadProjectFlags:
+		return true
+	case UserEventPayload82AfterPermissionsReadProjectMembers:
+		return true
+	case UserEventPayload82AfterPermissionsReadProjectTrustedSources:
+		return true
+	case UserEventPayload82AfterPermissionsReadRemoteCache:
+		return true
+	case UserEventPayload82AfterPermissionsReadSandbox:
+		return true
+	case UserEventPayload82AfterPermissionsReadSchedule:
+		return true
+	case UserEventPayload82AfterPermissionsReadSpeedInsights:
+		return true
+	case UserEventPayload82AfterPermissionsReadTeam:
+		return true
+	case UserEventPayload82AfterPermissionsReadTeamFirewall:
+		return true
+	case UserEventPayload82AfterPermissionsReadVcr:
+		return true
+	case UserEventPayload82AfterPermissionsReadVercelCi:
+		return true
+	case UserEventPayload82AfterPermissionsReadWebAnalytics:
+		return true
+	case UserEventPayload82AfterPermissionsReadWebhooks:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAccessGroup:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAiGatewayApiKey:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAiGatewayBudgets:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAiGatewayByokCredentials:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAiGatewayGuardrails:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAiGatewayPrivateModels:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAiGatewayRules:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAiGatewayVirtualModelConfigs:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAlerts:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteAutomations:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteBilling:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteBlob:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteConnect:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteConnectAnyUserToken:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteConnectAppToken:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteDeployment:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteDomain:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteDomainRegistrar:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteDrains:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteDrive:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteEdgeCache:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteEdgeConfig:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteFirewall:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteIntegrationConfiguration:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteIntegrationResource:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteKms:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteMessageboard:
+		return true
+	case UserEventPayload82AfterPermissionsReadWritePageIntegrity:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteProject:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteProjectEnvVars:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteProjectEnvVarsNonProduction:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteProjectEnvVarsProduction:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteProjectFlagsNonProduction:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteProjectFlagsProduction:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteProjectMembers:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteProjectProtectionBypass:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteProjectTrustedSources:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteRemoteCache:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteSandbox:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteSchedule:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteTeamFirewall:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteTeamMembers:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteVcr:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteVercelCi:
+		return true
+	case UserEventPayload82AfterPermissionsReadWriteWebhooks:
+		return true
+	case UserEventPayload82AfterPermissionsUseAiGateway:
+		return true
+	case UserEventPayload82AfterPermissionsUsePrivateNpm:
+		return true
+	case UserEventPayload82AfterPermissionsUseProjectFlagsOverridesNonProduction:
+		return true
+	case UserEventPayload82AfterPermissionsUseProjectFlagsOverridesProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload81AfterResourcesProjectIdsType.
+// Defines values for UserEventPayload82AfterResourcesProjectIdsItemsType.
 const (
-	UserEventPayload81AfterResourcesProjectIdsTypeList UserEventPayload81AfterResourcesProjectIdsType = "list"
+	UserEventPayload82AfterResourcesProjectIdsItemsTypeString UserEventPayload82AfterResourcesProjectIdsItemsType = "string"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload81AfterResourcesProjectIdsType enum.
-func (e UserEventPayload81AfterResourcesProjectIdsType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload82AfterResourcesProjectIdsItemsType enum.
+func (e UserEventPayload82AfterResourcesProjectIdsItemsType) Valid() bool {
 	switch e {
-	case UserEventPayload81AfterResourcesProjectIdsTypeList:
+	case UserEventPayload82AfterResourcesProjectIdsItemsTypeString:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload81BeforePermissions.
+// Defines values for UserEventPayload82AfterResourcesProjectIdsRequired.
 const (
-	UserEventPayload81BeforePermissionsManageSpeedInsights                   UserEventPayload81BeforePermissions = "manage:speed-insights"
-	UserEventPayload81BeforePermissionsManageWebAnalytics                    UserEventPayload81BeforePermissions = "manage:web-analytics"
-	UserEventPayload81BeforePermissionsReadAccessGroup                       UserEventPayload81BeforePermissions = "read:access-group"
-	UserEventPayload81BeforePermissionsReadAiGatewayBudgets                  UserEventPayload81BeforePermissions = "read:ai-gateway-budgets"
-	UserEventPayload81BeforePermissionsReadAiGatewayByokCredentials          UserEventPayload81BeforePermissions = "read:ai-gateway-byok-credentials"
-	UserEventPayload81BeforePermissionsReadAiGatewayGuardrails               UserEventPayload81BeforePermissions = "read:ai-gateway-guardrails"
-	UserEventPayload81BeforePermissionsReadAiGatewayPrivateModels            UserEventPayload81BeforePermissions = "read:ai-gateway-private-models"
-	UserEventPayload81BeforePermissionsReadAiGatewayRules                    UserEventPayload81BeforePermissions = "read:ai-gateway-rules"
-	UserEventPayload81BeforePermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload81BeforePermissions = "read:ai-gateway-virtual-model-configs"
-	UserEventPayload81BeforePermissionsReadAlerts                            UserEventPayload81BeforePermissions = "read:alerts"
-	UserEventPayload81BeforePermissionsReadAuditLog                          UserEventPayload81BeforePermissions = "read:audit-log"
-	UserEventPayload81BeforePermissionsReadAutomations                       UserEventPayload81BeforePermissions = "read:automations"
-	UserEventPayload81BeforePermissionsReadBilling                           UserEventPayload81BeforePermissions = "read:billing"
-	UserEventPayload81BeforePermissionsReadConnect                           UserEventPayload81BeforePermissions = "read:connect"
-	UserEventPayload81BeforePermissionsReadDeployment                        UserEventPayload81BeforePermissions = "read:deployment"
-	UserEventPayload81BeforePermissionsReadDeploymentCheck                   UserEventPayload81BeforePermissions = "read:deployment-check"
-	UserEventPayload81BeforePermissionsReadDomain                            UserEventPayload81BeforePermissions = "read:domain"
-	UserEventPayload81BeforePermissionsReadDrive                             UserEventPayload81BeforePermissions = "read:drive"
-	UserEventPayload81BeforePermissionsReadEvent                             UserEventPayload81BeforePermissions = "read:event"
-	UserEventPayload81BeforePermissionsReadFirewall                          UserEventPayload81BeforePermissions = "read:firewall"
-	UserEventPayload81BeforePermissionsReadIntegrationConfiguration          UserEventPayload81BeforePermissions = "read:integration-configuration"
-	UserEventPayload81BeforePermissionsReadIntegrationResource               UserEventPayload81BeforePermissions = "read:integration-resource"
-	UserEventPayload81BeforePermissionsReadKms                               UserEventPayload81BeforePermissions = "read:kms"
-	UserEventPayload81BeforePermissionsReadMessageboard                      UserEventPayload81BeforePermissions = "read:messageboard"
-	UserEventPayload81BeforePermissionsReadMonitoring                        UserEventPayload81BeforePermissions = "read:monitoring"
-	UserEventPayload81BeforePermissionsReadProject                           UserEventPayload81BeforePermissions = "read:project"
-	UserEventPayload81BeforePermissionsReadProjectEnvVarsNonProduction       UserEventPayload81BeforePermissions = "read:project-env-vars-non-production"
-	UserEventPayload81BeforePermissionsReadProjectEnvVarsProduction          UserEventPayload81BeforePermissions = "read:project-env-vars-production"
-	UserEventPayload81BeforePermissionsReadProjectFlags                      UserEventPayload81BeforePermissions = "read:project-flags"
-	UserEventPayload81BeforePermissionsReadProjectMembers                    UserEventPayload81BeforePermissions = "read:project-members"
-	UserEventPayload81BeforePermissionsReadProjectTrustedSources             UserEventPayload81BeforePermissions = "read:project-trusted-sources"
-	UserEventPayload81BeforePermissionsReadRemoteCache                       UserEventPayload81BeforePermissions = "read:remote-cache"
-	UserEventPayload81BeforePermissionsReadSandbox                           UserEventPayload81BeforePermissions = "read:sandbox"
-	UserEventPayload81BeforePermissionsReadSchedule                          UserEventPayload81BeforePermissions = "read:schedule"
-	UserEventPayload81BeforePermissionsReadSpeedInsights                     UserEventPayload81BeforePermissions = "read:speed-insights"
-	UserEventPayload81BeforePermissionsReadTeam                              UserEventPayload81BeforePermissions = "read:team"
-	UserEventPayload81BeforePermissionsReadVcr                               UserEventPayload81BeforePermissions = "read:vcr"
-	UserEventPayload81BeforePermissionsReadVercelCi                          UserEventPayload81BeforePermissions = "read:vercel-ci"
-	UserEventPayload81BeforePermissionsReadWebAnalytics                      UserEventPayload81BeforePermissions = "read:web-analytics"
-	UserEventPayload81BeforePermissionsReadWebhooks                          UserEventPayload81BeforePermissions = "read:webhooks"
-	UserEventPayload81BeforePermissionsReadWriteAccessGroup                  UserEventPayload81BeforePermissions = "read-write:access-group"
-	UserEventPayload81BeforePermissionsReadWriteAiGatewayApiKey              UserEventPayload81BeforePermissions = "read-write:ai-gateway-api-key"
-	UserEventPayload81BeforePermissionsReadWriteAiGatewayBudgets             UserEventPayload81BeforePermissions = "read-write:ai-gateway-budgets"
-	UserEventPayload81BeforePermissionsReadWriteAiGatewayByokCredentials     UserEventPayload81BeforePermissions = "read-write:ai-gateway-byok-credentials"
-	UserEventPayload81BeforePermissionsReadWriteAiGatewayGuardrails          UserEventPayload81BeforePermissions = "read-write:ai-gateway-guardrails"
-	UserEventPayload81BeforePermissionsReadWriteAiGatewayPrivateModels       UserEventPayload81BeforePermissions = "read-write:ai-gateway-private-models"
-	UserEventPayload81BeforePermissionsReadWriteAiGatewayRules               UserEventPayload81BeforePermissions = "read-write:ai-gateway-rules"
-	UserEventPayload81BeforePermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload81BeforePermissions = "read-write:ai-gateway-virtual-model-configs"
-	UserEventPayload81BeforePermissionsReadWriteAlerts                       UserEventPayload81BeforePermissions = "read-write:alerts"
-	UserEventPayload81BeforePermissionsReadWriteAutomations                  UserEventPayload81BeforePermissions = "read-write:automations"
-	UserEventPayload81BeforePermissionsReadWriteBilling                      UserEventPayload81BeforePermissions = "read-write:billing"
-	UserEventPayload81BeforePermissionsReadWriteBlob                         UserEventPayload81BeforePermissions = "read-write:blob"
-	UserEventPayload81BeforePermissionsReadWriteConnect                      UserEventPayload81BeforePermissions = "read-write:connect"
-	UserEventPayload81BeforePermissionsReadWriteConnectAnyUserToken          UserEventPayload81BeforePermissions = "read-write:connect-any-user-token"
-	UserEventPayload81BeforePermissionsReadWriteConnectAppToken              UserEventPayload81BeforePermissions = "read-write:connect-app-token"
-	UserEventPayload81BeforePermissionsReadWriteDeployment                   UserEventPayload81BeforePermissions = "read-write:deployment"
-	UserEventPayload81BeforePermissionsReadWriteDomain                       UserEventPayload81BeforePermissions = "read-write:domain"
-	UserEventPayload81BeforePermissionsReadWriteDomainRegistrar              UserEventPayload81BeforePermissions = "read-write:domain-registrar"
-	UserEventPayload81BeforePermissionsReadWriteDrains                       UserEventPayload81BeforePermissions = "read-write:drains"
-	UserEventPayload81BeforePermissionsReadWriteDrive                        UserEventPayload81BeforePermissions = "read-write:drive"
-	UserEventPayload81BeforePermissionsReadWriteEdgeCache                    UserEventPayload81BeforePermissions = "read-write:edge-cache"
-	UserEventPayload81BeforePermissionsReadWriteEdgeConfig                   UserEventPayload81BeforePermissions = "read-write:edge-config"
-	UserEventPayload81BeforePermissionsReadWriteFirewall                     UserEventPayload81BeforePermissions = "read-write:firewall"
-	UserEventPayload81BeforePermissionsReadWriteIntegrationConfiguration     UserEventPayload81BeforePermissions = "read-write:integration-configuration"
-	UserEventPayload81BeforePermissionsReadWriteIntegrationResource          UserEventPayload81BeforePermissions = "read-write:integration-resource"
-	UserEventPayload81BeforePermissionsReadWriteKms                          UserEventPayload81BeforePermissions = "read-write:kms"
-	UserEventPayload81BeforePermissionsReadWriteMessageboard                 UserEventPayload81BeforePermissions = "read-write:messageboard"
-	UserEventPayload81BeforePermissionsReadWriteProject                      UserEventPayload81BeforePermissions = "read-write:project"
-	UserEventPayload81BeforePermissionsReadWriteProjectEnvVars               UserEventPayload81BeforePermissions = "read-write:project-env-vars"
-	UserEventPayload81BeforePermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload81BeforePermissions = "read-write:project-env-vars-non-production"
-	UserEventPayload81BeforePermissionsReadWriteProjectEnvVarsProduction     UserEventPayload81BeforePermissions = "read-write:project-env-vars-production"
-	UserEventPayload81BeforePermissionsReadWriteProjectFlagsNonProduction    UserEventPayload81BeforePermissions = "read-write:project-flags-non-production"
-	UserEventPayload81BeforePermissionsReadWriteProjectFlagsProduction       UserEventPayload81BeforePermissions = "read-write:project-flags-production"
-	UserEventPayload81BeforePermissionsReadWriteProjectMembers               UserEventPayload81BeforePermissions = "read-write:project-members"
-	UserEventPayload81BeforePermissionsReadWriteProjectProtectionBypass      UserEventPayload81BeforePermissions = "read-write:project-protection-bypass"
-	UserEventPayload81BeforePermissionsReadWriteProjectTrustedSources        UserEventPayload81BeforePermissions = "read-write:project-trusted-sources"
-	UserEventPayload81BeforePermissionsReadWriteRemoteCache                  UserEventPayload81BeforePermissions = "read-write:remote-cache"
-	UserEventPayload81BeforePermissionsReadWriteSandbox                      UserEventPayload81BeforePermissions = "read-write:sandbox"
-	UserEventPayload81BeforePermissionsReadWriteSchedule                     UserEventPayload81BeforePermissions = "read-write:schedule"
-	UserEventPayload81BeforePermissionsReadWriteTeamMembers                  UserEventPayload81BeforePermissions = "read-write:team-members"
-	UserEventPayload81BeforePermissionsReadWriteVcr                          UserEventPayload81BeforePermissions = "read-write:vcr"
-	UserEventPayload81BeforePermissionsReadWriteVercelCi                     UserEventPayload81BeforePermissions = "read-write:vercel-ci"
-	UserEventPayload81BeforePermissionsReadWriteWebhooks                     UserEventPayload81BeforePermissions = "read-write:webhooks"
-	UserEventPayload81BeforePermissionsUseAiGateway                          UserEventPayload81BeforePermissions = "use:ai-gateway"
-	UserEventPayload81BeforePermissionsUsePrivateNpm                         UserEventPayload81BeforePermissions = "use:private-npm"
-	UserEventPayload81BeforePermissionsUseProjectFlagsOverridesNonProduction UserEventPayload81BeforePermissions = "use:project-flags-overrides-non-production"
-	UserEventPayload81BeforePermissionsUseProjectFlagsOverridesProduction    UserEventPayload81BeforePermissions = "use:project-flags-overrides-production"
+	UserEventPayload82AfterResourcesProjectIdsRequiredTrue UserEventPayload82AfterResourcesProjectIdsRequired = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload81BeforePermissions enum.
-func (e UserEventPayload81BeforePermissions) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload82AfterResourcesProjectIdsRequired enum.
+func (e UserEventPayload82AfterResourcesProjectIdsRequired) Valid() bool {
 	switch e {
-	case UserEventPayload81BeforePermissionsManageSpeedInsights:
-		return true
-	case UserEventPayload81BeforePermissionsManageWebAnalytics:
-		return true
-	case UserEventPayload81BeforePermissionsReadAccessGroup:
-		return true
-	case UserEventPayload81BeforePermissionsReadAiGatewayBudgets:
-		return true
-	case UserEventPayload81BeforePermissionsReadAiGatewayByokCredentials:
-		return true
-	case UserEventPayload81BeforePermissionsReadAiGatewayGuardrails:
-		return true
-	case UserEventPayload81BeforePermissionsReadAiGatewayPrivateModels:
-		return true
-	case UserEventPayload81BeforePermissionsReadAiGatewayRules:
-		return true
-	case UserEventPayload81BeforePermissionsReadAiGatewayVirtualModelConfigs:
-		return true
-	case UserEventPayload81BeforePermissionsReadAlerts:
-		return true
-	case UserEventPayload81BeforePermissionsReadAuditLog:
-		return true
-	case UserEventPayload81BeforePermissionsReadAutomations:
-		return true
-	case UserEventPayload81BeforePermissionsReadBilling:
-		return true
-	case UserEventPayload81BeforePermissionsReadConnect:
-		return true
-	case UserEventPayload81BeforePermissionsReadDeployment:
-		return true
-	case UserEventPayload81BeforePermissionsReadDeploymentCheck:
-		return true
-	case UserEventPayload81BeforePermissionsReadDomain:
-		return true
-	case UserEventPayload81BeforePermissionsReadDrive:
-		return true
-	case UserEventPayload81BeforePermissionsReadEvent:
-		return true
-	case UserEventPayload81BeforePermissionsReadFirewall:
-		return true
-	case UserEventPayload81BeforePermissionsReadIntegrationConfiguration:
-		return true
-	case UserEventPayload81BeforePermissionsReadIntegrationResource:
-		return true
-	case UserEventPayload81BeforePermissionsReadKms:
-		return true
-	case UserEventPayload81BeforePermissionsReadMessageboard:
-		return true
-	case UserEventPayload81BeforePermissionsReadMonitoring:
-		return true
-	case UserEventPayload81BeforePermissionsReadProject:
-		return true
-	case UserEventPayload81BeforePermissionsReadProjectEnvVarsNonProduction:
-		return true
-	case UserEventPayload81BeforePermissionsReadProjectEnvVarsProduction:
-		return true
-	case UserEventPayload81BeforePermissionsReadProjectFlags:
-		return true
-	case UserEventPayload81BeforePermissionsReadProjectMembers:
-		return true
-	case UserEventPayload81BeforePermissionsReadProjectTrustedSources:
-		return true
-	case UserEventPayload81BeforePermissionsReadRemoteCache:
-		return true
-	case UserEventPayload81BeforePermissionsReadSandbox:
-		return true
-	case UserEventPayload81BeforePermissionsReadSchedule:
-		return true
-	case UserEventPayload81BeforePermissionsReadSpeedInsights:
-		return true
-	case UserEventPayload81BeforePermissionsReadTeam:
-		return true
-	case UserEventPayload81BeforePermissionsReadVcr:
-		return true
-	case UserEventPayload81BeforePermissionsReadVercelCi:
-		return true
-	case UserEventPayload81BeforePermissionsReadWebAnalytics:
-		return true
-	case UserEventPayload81BeforePermissionsReadWebhooks:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAccessGroup:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAiGatewayApiKey:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAiGatewayBudgets:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAiGatewayByokCredentials:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAiGatewayGuardrails:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAiGatewayPrivateModels:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAiGatewayRules:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAiGatewayVirtualModelConfigs:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAlerts:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteAutomations:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteBilling:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteBlob:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteConnect:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteConnectAnyUserToken:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteConnectAppToken:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteDeployment:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteDomain:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteDomainRegistrar:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteDrains:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteDrive:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteEdgeCache:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteEdgeConfig:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteFirewall:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteIntegrationConfiguration:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteIntegrationResource:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteKms:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteMessageboard:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteProject:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteProjectEnvVars:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteProjectEnvVarsNonProduction:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteProjectEnvVarsProduction:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteProjectFlagsNonProduction:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteProjectFlagsProduction:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteProjectMembers:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteProjectProtectionBypass:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteProjectTrustedSources:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteRemoteCache:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteSandbox:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteSchedule:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteTeamMembers:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteVcr:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteVercelCi:
-		return true
-	case UserEventPayload81BeforePermissionsReadWriteWebhooks:
-		return true
-	case UserEventPayload81BeforePermissionsUseAiGateway:
-		return true
-	case UserEventPayload81BeforePermissionsUsePrivateNpm:
-		return true
-	case UserEventPayload81BeforePermissionsUseProjectFlagsOverridesNonProduction:
-		return true
-	case UserEventPayload81BeforePermissionsUseProjectFlagsOverridesProduction:
+	case UserEventPayload82AfterResourcesProjectIdsRequiredTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload81BeforeResourcesProjectIdsItemsType.
+// Defines values for UserEventPayload82AfterResourcesProjectIdsType.
 const (
-	UserEventPayload81BeforeResourcesProjectIdsItemsTypeString UserEventPayload81BeforeResourcesProjectIdsItemsType = "string"
+	UserEventPayload82AfterResourcesProjectIdsTypeList UserEventPayload82AfterResourcesProjectIdsType = "list"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload81BeforeResourcesProjectIdsItemsType enum.
-func (e UserEventPayload81BeforeResourcesProjectIdsItemsType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload82AfterResourcesProjectIdsType enum.
+func (e UserEventPayload82AfterResourcesProjectIdsType) Valid() bool {
 	switch e {
-	case UserEventPayload81BeforeResourcesProjectIdsItemsTypeString:
+	case UserEventPayload82AfterResourcesProjectIdsTypeList:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload81BeforeResourcesProjectIdsRequired.
+// Defines values for UserEventPayload82BeforePermissions.
 const (
-	UserEventPayload81BeforeResourcesProjectIdsRequiredTrue UserEventPayload81BeforeResourcesProjectIdsRequired = true
+	UserEventPayload82BeforePermissionsManageSpeedInsights                   UserEventPayload82BeforePermissions = "manage:speed-insights"
+	UserEventPayload82BeforePermissionsManageWebAnalytics                    UserEventPayload82BeforePermissions = "manage:web-analytics"
+	UserEventPayload82BeforePermissionsReadAccessGroup                       UserEventPayload82BeforePermissions = "read:access-group"
+	UserEventPayload82BeforePermissionsReadAiGatewayBudgets                  UserEventPayload82BeforePermissions = "read:ai-gateway-budgets"
+	UserEventPayload82BeforePermissionsReadAiGatewayByokCredentials          UserEventPayload82BeforePermissions = "read:ai-gateway-byok-credentials"
+	UserEventPayload82BeforePermissionsReadAiGatewayGuardrails               UserEventPayload82BeforePermissions = "read:ai-gateway-guardrails"
+	UserEventPayload82BeforePermissionsReadAiGatewayPrivateModels            UserEventPayload82BeforePermissions = "read:ai-gateway-private-models"
+	UserEventPayload82BeforePermissionsReadAiGatewayRules                    UserEventPayload82BeforePermissions = "read:ai-gateway-rules"
+	UserEventPayload82BeforePermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload82BeforePermissions = "read:ai-gateway-virtual-model-configs"
+	UserEventPayload82BeforePermissionsReadAlerts                            UserEventPayload82BeforePermissions = "read:alerts"
+	UserEventPayload82BeforePermissionsReadAuditLog                          UserEventPayload82BeforePermissions = "read:audit-log"
+	UserEventPayload82BeforePermissionsReadAutomations                       UserEventPayload82BeforePermissions = "read:automations"
+	UserEventPayload82BeforePermissionsReadBilling                           UserEventPayload82BeforePermissions = "read:billing"
+	UserEventPayload82BeforePermissionsReadConnect                           UserEventPayload82BeforePermissions = "read:connect"
+	UserEventPayload82BeforePermissionsReadDeployment                        UserEventPayload82BeforePermissions = "read:deployment"
+	UserEventPayload82BeforePermissionsReadDeploymentCheck                   UserEventPayload82BeforePermissions = "read:deployment-check"
+	UserEventPayload82BeforePermissionsReadDomain                            UserEventPayload82BeforePermissions = "read:domain"
+	UserEventPayload82BeforePermissionsReadDrive                             UserEventPayload82BeforePermissions = "read:drive"
+	UserEventPayload82BeforePermissionsReadEvent                             UserEventPayload82BeforePermissions = "read:event"
+	UserEventPayload82BeforePermissionsReadFirewall                          UserEventPayload82BeforePermissions = "read:firewall"
+	UserEventPayload82BeforePermissionsReadIntegrationConfiguration          UserEventPayload82BeforePermissions = "read:integration-configuration"
+	UserEventPayload82BeforePermissionsReadIntegrationResource               UserEventPayload82BeforePermissions = "read:integration-resource"
+	UserEventPayload82BeforePermissionsReadKms                               UserEventPayload82BeforePermissions = "read:kms"
+	UserEventPayload82BeforePermissionsReadMessageboard                      UserEventPayload82BeforePermissions = "read:messageboard"
+	UserEventPayload82BeforePermissionsReadMonitoring                        UserEventPayload82BeforePermissions = "read:monitoring"
+	UserEventPayload82BeforePermissionsReadPageIntegrity                     UserEventPayload82BeforePermissions = "read:page-integrity"
+	UserEventPayload82BeforePermissionsReadProject                           UserEventPayload82BeforePermissions = "read:project"
+	UserEventPayload82BeforePermissionsReadProjectEnvVarsNonProduction       UserEventPayload82BeforePermissions = "read:project-env-vars-non-production"
+	UserEventPayload82BeforePermissionsReadProjectEnvVarsProduction          UserEventPayload82BeforePermissions = "read:project-env-vars-production"
+	UserEventPayload82BeforePermissionsReadProjectFlags                      UserEventPayload82BeforePermissions = "read:project-flags"
+	UserEventPayload82BeforePermissionsReadProjectMembers                    UserEventPayload82BeforePermissions = "read:project-members"
+	UserEventPayload82BeforePermissionsReadProjectTrustedSources             UserEventPayload82BeforePermissions = "read:project-trusted-sources"
+	UserEventPayload82BeforePermissionsReadRemoteCache                       UserEventPayload82BeforePermissions = "read:remote-cache"
+	UserEventPayload82BeforePermissionsReadSandbox                           UserEventPayload82BeforePermissions = "read:sandbox"
+	UserEventPayload82BeforePermissionsReadSchedule                          UserEventPayload82BeforePermissions = "read:schedule"
+	UserEventPayload82BeforePermissionsReadSpeedInsights                     UserEventPayload82BeforePermissions = "read:speed-insights"
+	UserEventPayload82BeforePermissionsReadTeam                              UserEventPayload82BeforePermissions = "read:team"
+	UserEventPayload82BeforePermissionsReadTeamFirewall                      UserEventPayload82BeforePermissions = "read:team-firewall"
+	UserEventPayload82BeforePermissionsReadVcr                               UserEventPayload82BeforePermissions = "read:vcr"
+	UserEventPayload82BeforePermissionsReadVercelCi                          UserEventPayload82BeforePermissions = "read:vercel-ci"
+	UserEventPayload82BeforePermissionsReadWebAnalytics                      UserEventPayload82BeforePermissions = "read:web-analytics"
+	UserEventPayload82BeforePermissionsReadWebhooks                          UserEventPayload82BeforePermissions = "read:webhooks"
+	UserEventPayload82BeforePermissionsReadWriteAccessGroup                  UserEventPayload82BeforePermissions = "read-write:access-group"
+	UserEventPayload82BeforePermissionsReadWriteAiGatewayApiKey              UserEventPayload82BeforePermissions = "read-write:ai-gateway-api-key"
+	UserEventPayload82BeforePermissionsReadWriteAiGatewayBudgets             UserEventPayload82BeforePermissions = "read-write:ai-gateway-budgets"
+	UserEventPayload82BeforePermissionsReadWriteAiGatewayByokCredentials     UserEventPayload82BeforePermissions = "read-write:ai-gateway-byok-credentials"
+	UserEventPayload82BeforePermissionsReadWriteAiGatewayGuardrails          UserEventPayload82BeforePermissions = "read-write:ai-gateway-guardrails"
+	UserEventPayload82BeforePermissionsReadWriteAiGatewayPrivateModels       UserEventPayload82BeforePermissions = "read-write:ai-gateway-private-models"
+	UserEventPayload82BeforePermissionsReadWriteAiGatewayRules               UserEventPayload82BeforePermissions = "read-write:ai-gateway-rules"
+	UserEventPayload82BeforePermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload82BeforePermissions = "read-write:ai-gateway-virtual-model-configs"
+	UserEventPayload82BeforePermissionsReadWriteAlerts                       UserEventPayload82BeforePermissions = "read-write:alerts"
+	UserEventPayload82BeforePermissionsReadWriteAutomations                  UserEventPayload82BeforePermissions = "read-write:automations"
+	UserEventPayload82BeforePermissionsReadWriteBilling                      UserEventPayload82BeforePermissions = "read-write:billing"
+	UserEventPayload82BeforePermissionsReadWriteBlob                         UserEventPayload82BeforePermissions = "read-write:blob"
+	UserEventPayload82BeforePermissionsReadWriteConnect                      UserEventPayload82BeforePermissions = "read-write:connect"
+	UserEventPayload82BeforePermissionsReadWriteConnectAnyUserToken          UserEventPayload82BeforePermissions = "read-write:connect-any-user-token"
+	UserEventPayload82BeforePermissionsReadWriteConnectAppToken              UserEventPayload82BeforePermissions = "read-write:connect-app-token"
+	UserEventPayload82BeforePermissionsReadWriteDeployment                   UserEventPayload82BeforePermissions = "read-write:deployment"
+	UserEventPayload82BeforePermissionsReadWriteDomain                       UserEventPayload82BeforePermissions = "read-write:domain"
+	UserEventPayload82BeforePermissionsReadWriteDomainRegistrar              UserEventPayload82BeforePermissions = "read-write:domain-registrar"
+	UserEventPayload82BeforePermissionsReadWriteDrains                       UserEventPayload82BeforePermissions = "read-write:drains"
+	UserEventPayload82BeforePermissionsReadWriteDrive                        UserEventPayload82BeforePermissions = "read-write:drive"
+	UserEventPayload82BeforePermissionsReadWriteEdgeCache                    UserEventPayload82BeforePermissions = "read-write:edge-cache"
+	UserEventPayload82BeforePermissionsReadWriteEdgeConfig                   UserEventPayload82BeforePermissions = "read-write:edge-config"
+	UserEventPayload82BeforePermissionsReadWriteFirewall                     UserEventPayload82BeforePermissions = "read-write:firewall"
+	UserEventPayload82BeforePermissionsReadWriteIntegrationConfiguration     UserEventPayload82BeforePermissions = "read-write:integration-configuration"
+	UserEventPayload82BeforePermissionsReadWriteIntegrationResource          UserEventPayload82BeforePermissions = "read-write:integration-resource"
+	UserEventPayload82BeforePermissionsReadWriteKms                          UserEventPayload82BeforePermissions = "read-write:kms"
+	UserEventPayload82BeforePermissionsReadWriteMessageboard                 UserEventPayload82BeforePermissions = "read-write:messageboard"
+	UserEventPayload82BeforePermissionsReadWritePageIntegrity                UserEventPayload82BeforePermissions = "read-write:page-integrity"
+	UserEventPayload82BeforePermissionsReadWriteProject                      UserEventPayload82BeforePermissions = "read-write:project"
+	UserEventPayload82BeforePermissionsReadWriteProjectEnvVars               UserEventPayload82BeforePermissions = "read-write:project-env-vars"
+	UserEventPayload82BeforePermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload82BeforePermissions = "read-write:project-env-vars-non-production"
+	UserEventPayload82BeforePermissionsReadWriteProjectEnvVarsProduction     UserEventPayload82BeforePermissions = "read-write:project-env-vars-production"
+	UserEventPayload82BeforePermissionsReadWriteProjectFlagsNonProduction    UserEventPayload82BeforePermissions = "read-write:project-flags-non-production"
+	UserEventPayload82BeforePermissionsReadWriteProjectFlagsProduction       UserEventPayload82BeforePermissions = "read-write:project-flags-production"
+	UserEventPayload82BeforePermissionsReadWriteProjectMembers               UserEventPayload82BeforePermissions = "read-write:project-members"
+	UserEventPayload82BeforePermissionsReadWriteProjectProtectionBypass      UserEventPayload82BeforePermissions = "read-write:project-protection-bypass"
+	UserEventPayload82BeforePermissionsReadWriteProjectTrustedSources        UserEventPayload82BeforePermissions = "read-write:project-trusted-sources"
+	UserEventPayload82BeforePermissionsReadWriteRemoteCache                  UserEventPayload82BeforePermissions = "read-write:remote-cache"
+	UserEventPayload82BeforePermissionsReadWriteSandbox                      UserEventPayload82BeforePermissions = "read-write:sandbox"
+	UserEventPayload82BeforePermissionsReadWriteSchedule                     UserEventPayload82BeforePermissions = "read-write:schedule"
+	UserEventPayload82BeforePermissionsReadWriteTeamFirewall                 UserEventPayload82BeforePermissions = "read-write:team-firewall"
+	UserEventPayload82BeforePermissionsReadWriteTeamMembers                  UserEventPayload82BeforePermissions = "read-write:team-members"
+	UserEventPayload82BeforePermissionsReadWriteVcr                          UserEventPayload82BeforePermissions = "read-write:vcr"
+	UserEventPayload82BeforePermissionsReadWriteVercelCi                     UserEventPayload82BeforePermissions = "read-write:vercel-ci"
+	UserEventPayload82BeforePermissionsReadWriteWebhooks                     UserEventPayload82BeforePermissions = "read-write:webhooks"
+	UserEventPayload82BeforePermissionsUseAiGateway                          UserEventPayload82BeforePermissions = "use:ai-gateway"
+	UserEventPayload82BeforePermissionsUsePrivateNpm                         UserEventPayload82BeforePermissions = "use:private-npm"
+	UserEventPayload82BeforePermissionsUseProjectFlagsOverridesNonProduction UserEventPayload82BeforePermissions = "use:project-flags-overrides-non-production"
+	UserEventPayload82BeforePermissionsUseProjectFlagsOverridesProduction    UserEventPayload82BeforePermissions = "use:project-flags-overrides-production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload81BeforeResourcesProjectIdsRequired enum.
-func (e UserEventPayload81BeforeResourcesProjectIdsRequired) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload82BeforePermissions enum.
+func (e UserEventPayload82BeforePermissions) Valid() bool {
 	switch e {
-	case UserEventPayload81BeforeResourcesProjectIdsRequiredTrue:
+	case UserEventPayload82BeforePermissionsManageSpeedInsights:
+		return true
+	case UserEventPayload82BeforePermissionsManageWebAnalytics:
+		return true
+	case UserEventPayload82BeforePermissionsReadAccessGroup:
+		return true
+	case UserEventPayload82BeforePermissionsReadAiGatewayBudgets:
+		return true
+	case UserEventPayload82BeforePermissionsReadAiGatewayByokCredentials:
+		return true
+	case UserEventPayload82BeforePermissionsReadAiGatewayGuardrails:
+		return true
+	case UserEventPayload82BeforePermissionsReadAiGatewayPrivateModels:
+		return true
+	case UserEventPayload82BeforePermissionsReadAiGatewayRules:
+		return true
+	case UserEventPayload82BeforePermissionsReadAiGatewayVirtualModelConfigs:
+		return true
+	case UserEventPayload82BeforePermissionsReadAlerts:
+		return true
+	case UserEventPayload82BeforePermissionsReadAuditLog:
+		return true
+	case UserEventPayload82BeforePermissionsReadAutomations:
+		return true
+	case UserEventPayload82BeforePermissionsReadBilling:
+		return true
+	case UserEventPayload82BeforePermissionsReadConnect:
+		return true
+	case UserEventPayload82BeforePermissionsReadDeployment:
+		return true
+	case UserEventPayload82BeforePermissionsReadDeploymentCheck:
+		return true
+	case UserEventPayload82BeforePermissionsReadDomain:
+		return true
+	case UserEventPayload82BeforePermissionsReadDrive:
+		return true
+	case UserEventPayload82BeforePermissionsReadEvent:
+		return true
+	case UserEventPayload82BeforePermissionsReadFirewall:
+		return true
+	case UserEventPayload82BeforePermissionsReadIntegrationConfiguration:
+		return true
+	case UserEventPayload82BeforePermissionsReadIntegrationResource:
+		return true
+	case UserEventPayload82BeforePermissionsReadKms:
+		return true
+	case UserEventPayload82BeforePermissionsReadMessageboard:
+		return true
+	case UserEventPayload82BeforePermissionsReadMonitoring:
+		return true
+	case UserEventPayload82BeforePermissionsReadPageIntegrity:
+		return true
+	case UserEventPayload82BeforePermissionsReadProject:
+		return true
+	case UserEventPayload82BeforePermissionsReadProjectEnvVarsNonProduction:
+		return true
+	case UserEventPayload82BeforePermissionsReadProjectEnvVarsProduction:
+		return true
+	case UserEventPayload82BeforePermissionsReadProjectFlags:
+		return true
+	case UserEventPayload82BeforePermissionsReadProjectMembers:
+		return true
+	case UserEventPayload82BeforePermissionsReadProjectTrustedSources:
+		return true
+	case UserEventPayload82BeforePermissionsReadRemoteCache:
+		return true
+	case UserEventPayload82BeforePermissionsReadSandbox:
+		return true
+	case UserEventPayload82BeforePermissionsReadSchedule:
+		return true
+	case UserEventPayload82BeforePermissionsReadSpeedInsights:
+		return true
+	case UserEventPayload82BeforePermissionsReadTeam:
+		return true
+	case UserEventPayload82BeforePermissionsReadTeamFirewall:
+		return true
+	case UserEventPayload82BeforePermissionsReadVcr:
+		return true
+	case UserEventPayload82BeforePermissionsReadVercelCi:
+		return true
+	case UserEventPayload82BeforePermissionsReadWebAnalytics:
+		return true
+	case UserEventPayload82BeforePermissionsReadWebhooks:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAccessGroup:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAiGatewayApiKey:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAiGatewayBudgets:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAiGatewayByokCredentials:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAiGatewayGuardrails:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAiGatewayPrivateModels:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAiGatewayRules:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAiGatewayVirtualModelConfigs:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAlerts:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteAutomations:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteBilling:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteBlob:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteConnect:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteConnectAnyUserToken:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteConnectAppToken:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteDeployment:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteDomain:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteDomainRegistrar:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteDrains:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteDrive:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteEdgeCache:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteEdgeConfig:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteFirewall:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteIntegrationConfiguration:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteIntegrationResource:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteKms:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteMessageboard:
+		return true
+	case UserEventPayload82BeforePermissionsReadWritePageIntegrity:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteProject:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteProjectEnvVars:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteProjectEnvVarsNonProduction:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteProjectEnvVarsProduction:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteProjectFlagsNonProduction:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteProjectFlagsProduction:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteProjectMembers:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteProjectProtectionBypass:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteProjectTrustedSources:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteRemoteCache:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteSandbox:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteSchedule:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteTeamFirewall:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteTeamMembers:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteVcr:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteVercelCi:
+		return true
+	case UserEventPayload82BeforePermissionsReadWriteWebhooks:
+		return true
+	case UserEventPayload82BeforePermissionsUseAiGateway:
+		return true
+	case UserEventPayload82BeforePermissionsUsePrivateNpm:
+		return true
+	case UserEventPayload82BeforePermissionsUseProjectFlagsOverridesNonProduction:
+		return true
+	case UserEventPayload82BeforePermissionsUseProjectFlagsOverridesProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload81BeforeResourcesProjectIdsType.
+// Defines values for UserEventPayload82BeforeResourcesProjectIdsItemsType.
 const (
-	UserEventPayload81BeforeResourcesProjectIdsTypeList UserEventPayload81BeforeResourcesProjectIdsType = "list"
+	UserEventPayload82BeforeResourcesProjectIdsItemsTypeString UserEventPayload82BeforeResourcesProjectIdsItemsType = "string"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload81BeforeResourcesProjectIdsType enum.
-func (e UserEventPayload81BeforeResourcesProjectIdsType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload82BeforeResourcesProjectIdsItemsType enum.
+func (e UserEventPayload82BeforeResourcesProjectIdsItemsType) Valid() bool {
 	switch e {
-	case UserEventPayload81BeforeResourcesProjectIdsTypeList:
+	case UserEventPayload82BeforeResourcesProjectIdsItemsTypeString:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload82Permissions.
+// Defines values for UserEventPayload82BeforeResourcesProjectIdsRequired.
 const (
-	UserEventPayload82PermissionsManageSpeedInsights                   UserEventPayload82Permissions = "manage:speed-insights"
-	UserEventPayload82PermissionsManageWebAnalytics                    UserEventPayload82Permissions = "manage:web-analytics"
-	UserEventPayload82PermissionsReadAccessGroup                       UserEventPayload82Permissions = "read:access-group"
-	UserEventPayload82PermissionsReadAiGatewayBudgets                  UserEventPayload82Permissions = "read:ai-gateway-budgets"
-	UserEventPayload82PermissionsReadAiGatewayByokCredentials          UserEventPayload82Permissions = "read:ai-gateway-byok-credentials"
-	UserEventPayload82PermissionsReadAiGatewayGuardrails               UserEventPayload82Permissions = "read:ai-gateway-guardrails"
-	UserEventPayload82PermissionsReadAiGatewayPrivateModels            UserEventPayload82Permissions = "read:ai-gateway-private-models"
-	UserEventPayload82PermissionsReadAiGatewayRules                    UserEventPayload82Permissions = "read:ai-gateway-rules"
-	UserEventPayload82PermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload82Permissions = "read:ai-gateway-virtual-model-configs"
-	UserEventPayload82PermissionsReadAlerts                            UserEventPayload82Permissions = "read:alerts"
-	UserEventPayload82PermissionsReadAuditLog                          UserEventPayload82Permissions = "read:audit-log"
-	UserEventPayload82PermissionsReadAutomations                       UserEventPayload82Permissions = "read:automations"
-	UserEventPayload82PermissionsReadBilling                           UserEventPayload82Permissions = "read:billing"
-	UserEventPayload82PermissionsReadConnect                           UserEventPayload82Permissions = "read:connect"
-	UserEventPayload82PermissionsReadDeployment                        UserEventPayload82Permissions = "read:deployment"
-	UserEventPayload82PermissionsReadDeploymentCheck                   UserEventPayload82Permissions = "read:deployment-check"
-	UserEventPayload82PermissionsReadDomain                            UserEventPayload82Permissions = "read:domain"
-	UserEventPayload82PermissionsReadDrive                             UserEventPayload82Permissions = "read:drive"
-	UserEventPayload82PermissionsReadEvent                             UserEventPayload82Permissions = "read:event"
-	UserEventPayload82PermissionsReadFirewall                          UserEventPayload82Permissions = "read:firewall"
-	UserEventPayload82PermissionsReadIntegrationConfiguration          UserEventPayload82Permissions = "read:integration-configuration"
-	UserEventPayload82PermissionsReadIntegrationResource               UserEventPayload82Permissions = "read:integration-resource"
-	UserEventPayload82PermissionsReadKms                               UserEventPayload82Permissions = "read:kms"
-	UserEventPayload82PermissionsReadMessageboard                      UserEventPayload82Permissions = "read:messageboard"
-	UserEventPayload82PermissionsReadMonitoring                        UserEventPayload82Permissions = "read:monitoring"
-	UserEventPayload82PermissionsReadProject                           UserEventPayload82Permissions = "read:project"
-	UserEventPayload82PermissionsReadProjectEnvVarsNonProduction       UserEventPayload82Permissions = "read:project-env-vars-non-production"
-	UserEventPayload82PermissionsReadProjectEnvVarsProduction          UserEventPayload82Permissions = "read:project-env-vars-production"
-	UserEventPayload82PermissionsReadProjectFlags                      UserEventPayload82Permissions = "read:project-flags"
-	UserEventPayload82PermissionsReadProjectMembers                    UserEventPayload82Permissions = "read:project-members"
-	UserEventPayload82PermissionsReadProjectTrustedSources             UserEventPayload82Permissions = "read:project-trusted-sources"
-	UserEventPayload82PermissionsReadRemoteCache                       UserEventPayload82Permissions = "read:remote-cache"
-	UserEventPayload82PermissionsReadSandbox                           UserEventPayload82Permissions = "read:sandbox"
-	UserEventPayload82PermissionsReadSchedule                          UserEventPayload82Permissions = "read:schedule"
-	UserEventPayload82PermissionsReadSpeedInsights                     UserEventPayload82Permissions = "read:speed-insights"
-	UserEventPayload82PermissionsReadTeam                              UserEventPayload82Permissions = "read:team"
-	UserEventPayload82PermissionsReadVcr                               UserEventPayload82Permissions = "read:vcr"
-	UserEventPayload82PermissionsReadVercelCi                          UserEventPayload82Permissions = "read:vercel-ci"
-	UserEventPayload82PermissionsReadWebAnalytics                      UserEventPayload82Permissions = "read:web-analytics"
-	UserEventPayload82PermissionsReadWebhooks                          UserEventPayload82Permissions = "read:webhooks"
-	UserEventPayload82PermissionsReadWriteAccessGroup                  UserEventPayload82Permissions = "read-write:access-group"
-	UserEventPayload82PermissionsReadWriteAiGatewayApiKey              UserEventPayload82Permissions = "read-write:ai-gateway-api-key"
-	UserEventPayload82PermissionsReadWriteAiGatewayBudgets             UserEventPayload82Permissions = "read-write:ai-gateway-budgets"
-	UserEventPayload82PermissionsReadWriteAiGatewayByokCredentials     UserEventPayload82Permissions = "read-write:ai-gateway-byok-credentials"
-	UserEventPayload82PermissionsReadWriteAiGatewayGuardrails          UserEventPayload82Permissions = "read-write:ai-gateway-guardrails"
-	UserEventPayload82PermissionsReadWriteAiGatewayPrivateModels       UserEventPayload82Permissions = "read-write:ai-gateway-private-models"
-	UserEventPayload82PermissionsReadWriteAiGatewayRules               UserEventPayload82Permissions = "read-write:ai-gateway-rules"
-	UserEventPayload82PermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload82Permissions = "read-write:ai-gateway-virtual-model-configs"
-	UserEventPayload82PermissionsReadWriteAlerts                       UserEventPayload82Permissions = "read-write:alerts"
-	UserEventPayload82PermissionsReadWriteAutomations                  UserEventPayload82Permissions = "read-write:automations"
-	UserEventPayload82PermissionsReadWriteBilling                      UserEventPayload82Permissions = "read-write:billing"
-	UserEventPayload82PermissionsReadWriteBlob                         UserEventPayload82Permissions = "read-write:blob"
-	UserEventPayload82PermissionsReadWriteConnect                      UserEventPayload82Permissions = "read-write:connect"
-	UserEventPayload82PermissionsReadWriteConnectAnyUserToken          UserEventPayload82Permissions = "read-write:connect-any-user-token"
-	UserEventPayload82PermissionsReadWriteConnectAppToken              UserEventPayload82Permissions = "read-write:connect-app-token"
-	UserEventPayload82PermissionsReadWriteDeployment                   UserEventPayload82Permissions = "read-write:deployment"
-	UserEventPayload82PermissionsReadWriteDomain                       UserEventPayload82Permissions = "read-write:domain"
-	UserEventPayload82PermissionsReadWriteDomainRegistrar              UserEventPayload82Permissions = "read-write:domain-registrar"
-	UserEventPayload82PermissionsReadWriteDrains                       UserEventPayload82Permissions = "read-write:drains"
-	UserEventPayload82PermissionsReadWriteDrive                        UserEventPayload82Permissions = "read-write:drive"
-	UserEventPayload82PermissionsReadWriteEdgeCache                    UserEventPayload82Permissions = "read-write:edge-cache"
-	UserEventPayload82PermissionsReadWriteEdgeConfig                   UserEventPayload82Permissions = "read-write:edge-config"
-	UserEventPayload82PermissionsReadWriteFirewall                     UserEventPayload82Permissions = "read-write:firewall"
-	UserEventPayload82PermissionsReadWriteIntegrationConfiguration     UserEventPayload82Permissions = "read-write:integration-configuration"
-	UserEventPayload82PermissionsReadWriteIntegrationResource          UserEventPayload82Permissions = "read-write:integration-resource"
-	UserEventPayload82PermissionsReadWriteKms                          UserEventPayload82Permissions = "read-write:kms"
-	UserEventPayload82PermissionsReadWriteMessageboard                 UserEventPayload82Permissions = "read-write:messageboard"
-	UserEventPayload82PermissionsReadWriteProject                      UserEventPayload82Permissions = "read-write:project"
-	UserEventPayload82PermissionsReadWriteProjectEnvVars               UserEventPayload82Permissions = "read-write:project-env-vars"
-	UserEventPayload82PermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload82Permissions = "read-write:project-env-vars-non-production"
-	UserEventPayload82PermissionsReadWriteProjectEnvVarsProduction     UserEventPayload82Permissions = "read-write:project-env-vars-production"
-	UserEventPayload82PermissionsReadWriteProjectFlagsNonProduction    UserEventPayload82Permissions = "read-write:project-flags-non-production"
-	UserEventPayload82PermissionsReadWriteProjectFlagsProduction       UserEventPayload82Permissions = "read-write:project-flags-production"
-	UserEventPayload82PermissionsReadWriteProjectMembers               UserEventPayload82Permissions = "read-write:project-members"
-	UserEventPayload82PermissionsReadWriteProjectProtectionBypass      UserEventPayload82Permissions = "read-write:project-protection-bypass"
-	UserEventPayload82PermissionsReadWriteProjectTrustedSources        UserEventPayload82Permissions = "read-write:project-trusted-sources"
-	UserEventPayload82PermissionsReadWriteRemoteCache                  UserEventPayload82Permissions = "read-write:remote-cache"
-	UserEventPayload82PermissionsReadWriteSandbox                      UserEventPayload82Permissions = "read-write:sandbox"
-	UserEventPayload82PermissionsReadWriteSchedule                     UserEventPayload82Permissions = "read-write:schedule"
-	UserEventPayload82PermissionsReadWriteTeamMembers                  UserEventPayload82Permissions = "read-write:team-members"
-	UserEventPayload82PermissionsReadWriteVcr                          UserEventPayload82Permissions = "read-write:vcr"
-	UserEventPayload82PermissionsReadWriteVercelCi                     UserEventPayload82Permissions = "read-write:vercel-ci"
-	UserEventPayload82PermissionsReadWriteWebhooks                     UserEventPayload82Permissions = "read-write:webhooks"
-	UserEventPayload82PermissionsUseAiGateway                          UserEventPayload82Permissions = "use:ai-gateway"
-	UserEventPayload82PermissionsUsePrivateNpm                         UserEventPayload82Permissions = "use:private-npm"
-	UserEventPayload82PermissionsUseProjectFlagsOverridesNonProduction UserEventPayload82Permissions = "use:project-flags-overrides-non-production"
-	UserEventPayload82PermissionsUseProjectFlagsOverridesProduction    UserEventPayload82Permissions = "use:project-flags-overrides-production"
+	UserEventPayload82BeforeResourcesProjectIdsRequiredTrue UserEventPayload82BeforeResourcesProjectIdsRequired = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload82Permissions enum.
-func (e UserEventPayload82Permissions) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload82BeforeResourcesProjectIdsRequired enum.
+func (e UserEventPayload82BeforeResourcesProjectIdsRequired) Valid() bool {
 	switch e {
-	case UserEventPayload82PermissionsManageSpeedInsights:
-		return true
-	case UserEventPayload82PermissionsManageWebAnalytics:
-		return true
-	case UserEventPayload82PermissionsReadAccessGroup:
-		return true
-	case UserEventPayload82PermissionsReadAiGatewayBudgets:
-		return true
-	case UserEventPayload82PermissionsReadAiGatewayByokCredentials:
-		return true
-	case UserEventPayload82PermissionsReadAiGatewayGuardrails:
-		return true
-	case UserEventPayload82PermissionsReadAiGatewayPrivateModels:
-		return true
-	case UserEventPayload82PermissionsReadAiGatewayRules:
-		return true
-	case UserEventPayload82PermissionsReadAiGatewayVirtualModelConfigs:
-		return true
-	case UserEventPayload82PermissionsReadAlerts:
-		return true
-	case UserEventPayload82PermissionsReadAuditLog:
-		return true
-	case UserEventPayload82PermissionsReadAutomations:
-		return true
-	case UserEventPayload82PermissionsReadBilling:
-		return true
-	case UserEventPayload82PermissionsReadConnect:
-		return true
-	case UserEventPayload82PermissionsReadDeployment:
-		return true
-	case UserEventPayload82PermissionsReadDeploymentCheck:
-		return true
-	case UserEventPayload82PermissionsReadDomain:
-		return true
-	case UserEventPayload82PermissionsReadDrive:
-		return true
-	case UserEventPayload82PermissionsReadEvent:
-		return true
-	case UserEventPayload82PermissionsReadFirewall:
-		return true
-	case UserEventPayload82PermissionsReadIntegrationConfiguration:
-		return true
-	case UserEventPayload82PermissionsReadIntegrationResource:
-		return true
-	case UserEventPayload82PermissionsReadKms:
-		return true
-	case UserEventPayload82PermissionsReadMessageboard:
-		return true
-	case UserEventPayload82PermissionsReadMonitoring:
-		return true
-	case UserEventPayload82PermissionsReadProject:
-		return true
-	case UserEventPayload82PermissionsReadProjectEnvVarsNonProduction:
-		return true
-	case UserEventPayload82PermissionsReadProjectEnvVarsProduction:
-		return true
-	case UserEventPayload82PermissionsReadProjectFlags:
-		return true
-	case UserEventPayload82PermissionsReadProjectMembers:
-		return true
-	case UserEventPayload82PermissionsReadProjectTrustedSources:
-		return true
-	case UserEventPayload82PermissionsReadRemoteCache:
-		return true
-	case UserEventPayload82PermissionsReadSandbox:
-		return true
-	case UserEventPayload82PermissionsReadSchedule:
-		return true
-	case UserEventPayload82PermissionsReadSpeedInsights:
-		return true
-	case UserEventPayload82PermissionsReadTeam:
-		return true
-	case UserEventPayload82PermissionsReadVcr:
-		return true
-	case UserEventPayload82PermissionsReadVercelCi:
-		return true
-	case UserEventPayload82PermissionsReadWebAnalytics:
-		return true
-	case UserEventPayload82PermissionsReadWebhooks:
-		return true
-	case UserEventPayload82PermissionsReadWriteAccessGroup:
-		return true
-	case UserEventPayload82PermissionsReadWriteAiGatewayApiKey:
-		return true
-	case UserEventPayload82PermissionsReadWriteAiGatewayBudgets:
-		return true
-	case UserEventPayload82PermissionsReadWriteAiGatewayByokCredentials:
-		return true
-	case UserEventPayload82PermissionsReadWriteAiGatewayGuardrails:
-		return true
-	case UserEventPayload82PermissionsReadWriteAiGatewayPrivateModels:
-		return true
-	case UserEventPayload82PermissionsReadWriteAiGatewayRules:
-		return true
-	case UserEventPayload82PermissionsReadWriteAiGatewayVirtualModelConfigs:
-		return true
-	case UserEventPayload82PermissionsReadWriteAlerts:
-		return true
-	case UserEventPayload82PermissionsReadWriteAutomations:
-		return true
-	case UserEventPayload82PermissionsReadWriteBilling:
-		return true
-	case UserEventPayload82PermissionsReadWriteBlob:
-		return true
-	case UserEventPayload82PermissionsReadWriteConnect:
-		return true
-	case UserEventPayload82PermissionsReadWriteConnectAnyUserToken:
-		return true
-	case UserEventPayload82PermissionsReadWriteConnectAppToken:
-		return true
-	case UserEventPayload82PermissionsReadWriteDeployment:
-		return true
-	case UserEventPayload82PermissionsReadWriteDomain:
-		return true
-	case UserEventPayload82PermissionsReadWriteDomainRegistrar:
-		return true
-	case UserEventPayload82PermissionsReadWriteDrains:
-		return true
-	case UserEventPayload82PermissionsReadWriteDrive:
-		return true
-	case UserEventPayload82PermissionsReadWriteEdgeCache:
-		return true
-	case UserEventPayload82PermissionsReadWriteEdgeConfig:
-		return true
-	case UserEventPayload82PermissionsReadWriteFirewall:
-		return true
-	case UserEventPayload82PermissionsReadWriteIntegrationConfiguration:
-		return true
-	case UserEventPayload82PermissionsReadWriteIntegrationResource:
-		return true
-	case UserEventPayload82PermissionsReadWriteKms:
-		return true
-	case UserEventPayload82PermissionsReadWriteMessageboard:
-		return true
-	case UserEventPayload82PermissionsReadWriteProject:
-		return true
-	case UserEventPayload82PermissionsReadWriteProjectEnvVars:
-		return true
-	case UserEventPayload82PermissionsReadWriteProjectEnvVarsNonProduction:
-		return true
-	case UserEventPayload82PermissionsReadWriteProjectEnvVarsProduction:
-		return true
-	case UserEventPayload82PermissionsReadWriteProjectFlagsNonProduction:
-		return true
-	case UserEventPayload82PermissionsReadWriteProjectFlagsProduction:
-		return true
-	case UserEventPayload82PermissionsReadWriteProjectMembers:
-		return true
-	case UserEventPayload82PermissionsReadWriteProjectProtectionBypass:
-		return true
-	case UserEventPayload82PermissionsReadWriteProjectTrustedSources:
-		return true
-	case UserEventPayload82PermissionsReadWriteRemoteCache:
-		return true
-	case UserEventPayload82PermissionsReadWriteSandbox:
-		return true
-	case UserEventPayload82PermissionsReadWriteSchedule:
-		return true
-	case UserEventPayload82PermissionsReadWriteTeamMembers:
-		return true
-	case UserEventPayload82PermissionsReadWriteVcr:
-		return true
-	case UserEventPayload82PermissionsReadWriteVercelCi:
-		return true
-	case UserEventPayload82PermissionsReadWriteWebhooks:
-		return true
-	case UserEventPayload82PermissionsUseAiGateway:
-		return true
-	case UserEventPayload82PermissionsUsePrivateNpm:
-		return true
-	case UserEventPayload82PermissionsUseProjectFlagsOverridesNonProduction:
-		return true
-	case UserEventPayload82PermissionsUseProjectFlagsOverridesProduction:
+	case UserEventPayload82BeforeResourcesProjectIdsRequiredTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload82ResourcesProjectIdsItemsType.
+// Defines values for UserEventPayload82BeforeResourcesProjectIdsType.
 const (
-	UserEventPayload82ResourcesProjectIdsItemsTypeString UserEventPayload82ResourcesProjectIdsItemsType = "string"
+	UserEventPayload82BeforeResourcesProjectIdsTypeList UserEventPayload82BeforeResourcesProjectIdsType = "list"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload82ResourcesProjectIdsItemsType enum.
-func (e UserEventPayload82ResourcesProjectIdsItemsType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload82BeforeResourcesProjectIdsType enum.
+func (e UserEventPayload82BeforeResourcesProjectIdsType) Valid() bool {
 	switch e {
-	case UserEventPayload82ResourcesProjectIdsItemsTypeString:
+	case UserEventPayload82BeforeResourcesProjectIdsTypeList:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload82ResourcesProjectIdsRequired.
+// Defines values for UserEventPayload83Permissions.
 const (
-	UserEventPayload82ResourcesProjectIdsRequiredTrue UserEventPayload82ResourcesProjectIdsRequired = true
+	UserEventPayload83PermissionsManageSpeedInsights                   UserEventPayload83Permissions = "manage:speed-insights"
+	UserEventPayload83PermissionsManageWebAnalytics                    UserEventPayload83Permissions = "manage:web-analytics"
+	UserEventPayload83PermissionsReadAccessGroup                       UserEventPayload83Permissions = "read:access-group"
+	UserEventPayload83PermissionsReadAiGatewayBudgets                  UserEventPayload83Permissions = "read:ai-gateway-budgets"
+	UserEventPayload83PermissionsReadAiGatewayByokCredentials          UserEventPayload83Permissions = "read:ai-gateway-byok-credentials"
+	UserEventPayload83PermissionsReadAiGatewayGuardrails               UserEventPayload83Permissions = "read:ai-gateway-guardrails"
+	UserEventPayload83PermissionsReadAiGatewayPrivateModels            UserEventPayload83Permissions = "read:ai-gateway-private-models"
+	UserEventPayload83PermissionsReadAiGatewayRules                    UserEventPayload83Permissions = "read:ai-gateway-rules"
+	UserEventPayload83PermissionsReadAiGatewayVirtualModelConfigs      UserEventPayload83Permissions = "read:ai-gateway-virtual-model-configs"
+	UserEventPayload83PermissionsReadAlerts                            UserEventPayload83Permissions = "read:alerts"
+	UserEventPayload83PermissionsReadAuditLog                          UserEventPayload83Permissions = "read:audit-log"
+	UserEventPayload83PermissionsReadAutomations                       UserEventPayload83Permissions = "read:automations"
+	UserEventPayload83PermissionsReadBilling                           UserEventPayload83Permissions = "read:billing"
+	UserEventPayload83PermissionsReadConnect                           UserEventPayload83Permissions = "read:connect"
+	UserEventPayload83PermissionsReadDeployment                        UserEventPayload83Permissions = "read:deployment"
+	UserEventPayload83PermissionsReadDeploymentCheck                   UserEventPayload83Permissions = "read:deployment-check"
+	UserEventPayload83PermissionsReadDomain                            UserEventPayload83Permissions = "read:domain"
+	UserEventPayload83PermissionsReadDrive                             UserEventPayload83Permissions = "read:drive"
+	UserEventPayload83PermissionsReadEvent                             UserEventPayload83Permissions = "read:event"
+	UserEventPayload83PermissionsReadFirewall                          UserEventPayload83Permissions = "read:firewall"
+	UserEventPayload83PermissionsReadIntegrationConfiguration          UserEventPayload83Permissions = "read:integration-configuration"
+	UserEventPayload83PermissionsReadIntegrationResource               UserEventPayload83Permissions = "read:integration-resource"
+	UserEventPayload83PermissionsReadKms                               UserEventPayload83Permissions = "read:kms"
+	UserEventPayload83PermissionsReadMessageboard                      UserEventPayload83Permissions = "read:messageboard"
+	UserEventPayload83PermissionsReadMonitoring                        UserEventPayload83Permissions = "read:monitoring"
+	UserEventPayload83PermissionsReadPageIntegrity                     UserEventPayload83Permissions = "read:page-integrity"
+	UserEventPayload83PermissionsReadProject                           UserEventPayload83Permissions = "read:project"
+	UserEventPayload83PermissionsReadProjectEnvVarsNonProduction       UserEventPayload83Permissions = "read:project-env-vars-non-production"
+	UserEventPayload83PermissionsReadProjectEnvVarsProduction          UserEventPayload83Permissions = "read:project-env-vars-production"
+	UserEventPayload83PermissionsReadProjectFlags                      UserEventPayload83Permissions = "read:project-flags"
+	UserEventPayload83PermissionsReadProjectMembers                    UserEventPayload83Permissions = "read:project-members"
+	UserEventPayload83PermissionsReadProjectTrustedSources             UserEventPayload83Permissions = "read:project-trusted-sources"
+	UserEventPayload83PermissionsReadRemoteCache                       UserEventPayload83Permissions = "read:remote-cache"
+	UserEventPayload83PermissionsReadSandbox                           UserEventPayload83Permissions = "read:sandbox"
+	UserEventPayload83PermissionsReadSchedule                          UserEventPayload83Permissions = "read:schedule"
+	UserEventPayload83PermissionsReadSpeedInsights                     UserEventPayload83Permissions = "read:speed-insights"
+	UserEventPayload83PermissionsReadTeam                              UserEventPayload83Permissions = "read:team"
+	UserEventPayload83PermissionsReadTeamFirewall                      UserEventPayload83Permissions = "read:team-firewall"
+	UserEventPayload83PermissionsReadVcr                               UserEventPayload83Permissions = "read:vcr"
+	UserEventPayload83PermissionsReadVercelCi                          UserEventPayload83Permissions = "read:vercel-ci"
+	UserEventPayload83PermissionsReadWebAnalytics                      UserEventPayload83Permissions = "read:web-analytics"
+	UserEventPayload83PermissionsReadWebhooks                          UserEventPayload83Permissions = "read:webhooks"
+	UserEventPayload83PermissionsReadWriteAccessGroup                  UserEventPayload83Permissions = "read-write:access-group"
+	UserEventPayload83PermissionsReadWriteAiGatewayApiKey              UserEventPayload83Permissions = "read-write:ai-gateway-api-key"
+	UserEventPayload83PermissionsReadWriteAiGatewayBudgets             UserEventPayload83Permissions = "read-write:ai-gateway-budgets"
+	UserEventPayload83PermissionsReadWriteAiGatewayByokCredentials     UserEventPayload83Permissions = "read-write:ai-gateway-byok-credentials"
+	UserEventPayload83PermissionsReadWriteAiGatewayGuardrails          UserEventPayload83Permissions = "read-write:ai-gateway-guardrails"
+	UserEventPayload83PermissionsReadWriteAiGatewayPrivateModels       UserEventPayload83Permissions = "read-write:ai-gateway-private-models"
+	UserEventPayload83PermissionsReadWriteAiGatewayRules               UserEventPayload83Permissions = "read-write:ai-gateway-rules"
+	UserEventPayload83PermissionsReadWriteAiGatewayVirtualModelConfigs UserEventPayload83Permissions = "read-write:ai-gateway-virtual-model-configs"
+	UserEventPayload83PermissionsReadWriteAlerts                       UserEventPayload83Permissions = "read-write:alerts"
+	UserEventPayload83PermissionsReadWriteAutomations                  UserEventPayload83Permissions = "read-write:automations"
+	UserEventPayload83PermissionsReadWriteBilling                      UserEventPayload83Permissions = "read-write:billing"
+	UserEventPayload83PermissionsReadWriteBlob                         UserEventPayload83Permissions = "read-write:blob"
+	UserEventPayload83PermissionsReadWriteConnect                      UserEventPayload83Permissions = "read-write:connect"
+	UserEventPayload83PermissionsReadWriteConnectAnyUserToken          UserEventPayload83Permissions = "read-write:connect-any-user-token"
+	UserEventPayload83PermissionsReadWriteConnectAppToken              UserEventPayload83Permissions = "read-write:connect-app-token"
+	UserEventPayload83PermissionsReadWriteDeployment                   UserEventPayload83Permissions = "read-write:deployment"
+	UserEventPayload83PermissionsReadWriteDomain                       UserEventPayload83Permissions = "read-write:domain"
+	UserEventPayload83PermissionsReadWriteDomainRegistrar              UserEventPayload83Permissions = "read-write:domain-registrar"
+	UserEventPayload83PermissionsReadWriteDrains                       UserEventPayload83Permissions = "read-write:drains"
+	UserEventPayload83PermissionsReadWriteDrive                        UserEventPayload83Permissions = "read-write:drive"
+	UserEventPayload83PermissionsReadWriteEdgeCache                    UserEventPayload83Permissions = "read-write:edge-cache"
+	UserEventPayload83PermissionsReadWriteEdgeConfig                   UserEventPayload83Permissions = "read-write:edge-config"
+	UserEventPayload83PermissionsReadWriteFirewall                     UserEventPayload83Permissions = "read-write:firewall"
+	UserEventPayload83PermissionsReadWriteIntegrationConfiguration     UserEventPayload83Permissions = "read-write:integration-configuration"
+	UserEventPayload83PermissionsReadWriteIntegrationResource          UserEventPayload83Permissions = "read-write:integration-resource"
+	UserEventPayload83PermissionsReadWriteKms                          UserEventPayload83Permissions = "read-write:kms"
+	UserEventPayload83PermissionsReadWriteMessageboard                 UserEventPayload83Permissions = "read-write:messageboard"
+	UserEventPayload83PermissionsReadWritePageIntegrity                UserEventPayload83Permissions = "read-write:page-integrity"
+	UserEventPayload83PermissionsReadWriteProject                      UserEventPayload83Permissions = "read-write:project"
+	UserEventPayload83PermissionsReadWriteProjectEnvVars               UserEventPayload83Permissions = "read-write:project-env-vars"
+	UserEventPayload83PermissionsReadWriteProjectEnvVarsNonProduction  UserEventPayload83Permissions = "read-write:project-env-vars-non-production"
+	UserEventPayload83PermissionsReadWriteProjectEnvVarsProduction     UserEventPayload83Permissions = "read-write:project-env-vars-production"
+	UserEventPayload83PermissionsReadWriteProjectFlagsNonProduction    UserEventPayload83Permissions = "read-write:project-flags-non-production"
+	UserEventPayload83PermissionsReadWriteProjectFlagsProduction       UserEventPayload83Permissions = "read-write:project-flags-production"
+	UserEventPayload83PermissionsReadWriteProjectMembers               UserEventPayload83Permissions = "read-write:project-members"
+	UserEventPayload83PermissionsReadWriteProjectProtectionBypass      UserEventPayload83Permissions = "read-write:project-protection-bypass"
+	UserEventPayload83PermissionsReadWriteProjectTrustedSources        UserEventPayload83Permissions = "read-write:project-trusted-sources"
+	UserEventPayload83PermissionsReadWriteRemoteCache                  UserEventPayload83Permissions = "read-write:remote-cache"
+	UserEventPayload83PermissionsReadWriteSandbox                      UserEventPayload83Permissions = "read-write:sandbox"
+	UserEventPayload83PermissionsReadWriteSchedule                     UserEventPayload83Permissions = "read-write:schedule"
+	UserEventPayload83PermissionsReadWriteTeamFirewall                 UserEventPayload83Permissions = "read-write:team-firewall"
+	UserEventPayload83PermissionsReadWriteTeamMembers                  UserEventPayload83Permissions = "read-write:team-members"
+	UserEventPayload83PermissionsReadWriteVcr                          UserEventPayload83Permissions = "read-write:vcr"
+	UserEventPayload83PermissionsReadWriteVercelCi                     UserEventPayload83Permissions = "read-write:vercel-ci"
+	UserEventPayload83PermissionsReadWriteWebhooks                     UserEventPayload83Permissions = "read-write:webhooks"
+	UserEventPayload83PermissionsUseAiGateway                          UserEventPayload83Permissions = "use:ai-gateway"
+	UserEventPayload83PermissionsUsePrivateNpm                         UserEventPayload83Permissions = "use:private-npm"
+	UserEventPayload83PermissionsUseProjectFlagsOverridesNonProduction UserEventPayload83Permissions = "use:project-flags-overrides-non-production"
+	UserEventPayload83PermissionsUseProjectFlagsOverridesProduction    UserEventPayload83Permissions = "use:project-flags-overrides-production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload82ResourcesProjectIdsRequired enum.
-func (e UserEventPayload82ResourcesProjectIdsRequired) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload83Permissions enum.
+func (e UserEventPayload83Permissions) Valid() bool {
 	switch e {
-	case UserEventPayload82ResourcesProjectIdsRequiredTrue:
+	case UserEventPayload83PermissionsManageSpeedInsights:
+		return true
+	case UserEventPayload83PermissionsManageWebAnalytics:
+		return true
+	case UserEventPayload83PermissionsReadAccessGroup:
+		return true
+	case UserEventPayload83PermissionsReadAiGatewayBudgets:
+		return true
+	case UserEventPayload83PermissionsReadAiGatewayByokCredentials:
+		return true
+	case UserEventPayload83PermissionsReadAiGatewayGuardrails:
+		return true
+	case UserEventPayload83PermissionsReadAiGatewayPrivateModels:
+		return true
+	case UserEventPayload83PermissionsReadAiGatewayRules:
+		return true
+	case UserEventPayload83PermissionsReadAiGatewayVirtualModelConfigs:
+		return true
+	case UserEventPayload83PermissionsReadAlerts:
+		return true
+	case UserEventPayload83PermissionsReadAuditLog:
+		return true
+	case UserEventPayload83PermissionsReadAutomations:
+		return true
+	case UserEventPayload83PermissionsReadBilling:
+		return true
+	case UserEventPayload83PermissionsReadConnect:
+		return true
+	case UserEventPayload83PermissionsReadDeployment:
+		return true
+	case UserEventPayload83PermissionsReadDeploymentCheck:
+		return true
+	case UserEventPayload83PermissionsReadDomain:
+		return true
+	case UserEventPayload83PermissionsReadDrive:
+		return true
+	case UserEventPayload83PermissionsReadEvent:
+		return true
+	case UserEventPayload83PermissionsReadFirewall:
+		return true
+	case UserEventPayload83PermissionsReadIntegrationConfiguration:
+		return true
+	case UserEventPayload83PermissionsReadIntegrationResource:
+		return true
+	case UserEventPayload83PermissionsReadKms:
+		return true
+	case UserEventPayload83PermissionsReadMessageboard:
+		return true
+	case UserEventPayload83PermissionsReadMonitoring:
+		return true
+	case UserEventPayload83PermissionsReadPageIntegrity:
+		return true
+	case UserEventPayload83PermissionsReadProject:
+		return true
+	case UserEventPayload83PermissionsReadProjectEnvVarsNonProduction:
+		return true
+	case UserEventPayload83PermissionsReadProjectEnvVarsProduction:
+		return true
+	case UserEventPayload83PermissionsReadProjectFlags:
+		return true
+	case UserEventPayload83PermissionsReadProjectMembers:
+		return true
+	case UserEventPayload83PermissionsReadProjectTrustedSources:
+		return true
+	case UserEventPayload83PermissionsReadRemoteCache:
+		return true
+	case UserEventPayload83PermissionsReadSandbox:
+		return true
+	case UserEventPayload83PermissionsReadSchedule:
+		return true
+	case UserEventPayload83PermissionsReadSpeedInsights:
+		return true
+	case UserEventPayload83PermissionsReadTeam:
+		return true
+	case UserEventPayload83PermissionsReadTeamFirewall:
+		return true
+	case UserEventPayload83PermissionsReadVcr:
+		return true
+	case UserEventPayload83PermissionsReadVercelCi:
+		return true
+	case UserEventPayload83PermissionsReadWebAnalytics:
+		return true
+	case UserEventPayload83PermissionsReadWebhooks:
+		return true
+	case UserEventPayload83PermissionsReadWriteAccessGroup:
+		return true
+	case UserEventPayload83PermissionsReadWriteAiGatewayApiKey:
+		return true
+	case UserEventPayload83PermissionsReadWriteAiGatewayBudgets:
+		return true
+	case UserEventPayload83PermissionsReadWriteAiGatewayByokCredentials:
+		return true
+	case UserEventPayload83PermissionsReadWriteAiGatewayGuardrails:
+		return true
+	case UserEventPayload83PermissionsReadWriteAiGatewayPrivateModels:
+		return true
+	case UserEventPayload83PermissionsReadWriteAiGatewayRules:
+		return true
+	case UserEventPayload83PermissionsReadWriteAiGatewayVirtualModelConfigs:
+		return true
+	case UserEventPayload83PermissionsReadWriteAlerts:
+		return true
+	case UserEventPayload83PermissionsReadWriteAutomations:
+		return true
+	case UserEventPayload83PermissionsReadWriteBilling:
+		return true
+	case UserEventPayload83PermissionsReadWriteBlob:
+		return true
+	case UserEventPayload83PermissionsReadWriteConnect:
+		return true
+	case UserEventPayload83PermissionsReadWriteConnectAnyUserToken:
+		return true
+	case UserEventPayload83PermissionsReadWriteConnectAppToken:
+		return true
+	case UserEventPayload83PermissionsReadWriteDeployment:
+		return true
+	case UserEventPayload83PermissionsReadWriteDomain:
+		return true
+	case UserEventPayload83PermissionsReadWriteDomainRegistrar:
+		return true
+	case UserEventPayload83PermissionsReadWriteDrains:
+		return true
+	case UserEventPayload83PermissionsReadWriteDrive:
+		return true
+	case UserEventPayload83PermissionsReadWriteEdgeCache:
+		return true
+	case UserEventPayload83PermissionsReadWriteEdgeConfig:
+		return true
+	case UserEventPayload83PermissionsReadWriteFirewall:
+		return true
+	case UserEventPayload83PermissionsReadWriteIntegrationConfiguration:
+		return true
+	case UserEventPayload83PermissionsReadWriteIntegrationResource:
+		return true
+	case UserEventPayload83PermissionsReadWriteKms:
+		return true
+	case UserEventPayload83PermissionsReadWriteMessageboard:
+		return true
+	case UserEventPayload83PermissionsReadWritePageIntegrity:
+		return true
+	case UserEventPayload83PermissionsReadWriteProject:
+		return true
+	case UserEventPayload83PermissionsReadWriteProjectEnvVars:
+		return true
+	case UserEventPayload83PermissionsReadWriteProjectEnvVarsNonProduction:
+		return true
+	case UserEventPayload83PermissionsReadWriteProjectEnvVarsProduction:
+		return true
+	case UserEventPayload83PermissionsReadWriteProjectFlagsNonProduction:
+		return true
+	case UserEventPayload83PermissionsReadWriteProjectFlagsProduction:
+		return true
+	case UserEventPayload83PermissionsReadWriteProjectMembers:
+		return true
+	case UserEventPayload83PermissionsReadWriteProjectProtectionBypass:
+		return true
+	case UserEventPayload83PermissionsReadWriteProjectTrustedSources:
+		return true
+	case UserEventPayload83PermissionsReadWriteRemoteCache:
+		return true
+	case UserEventPayload83PermissionsReadWriteSandbox:
+		return true
+	case UserEventPayload83PermissionsReadWriteSchedule:
+		return true
+	case UserEventPayload83PermissionsReadWriteTeamFirewall:
+		return true
+	case UserEventPayload83PermissionsReadWriteTeamMembers:
+		return true
+	case UserEventPayload83PermissionsReadWriteVcr:
+		return true
+	case UserEventPayload83PermissionsReadWriteVercelCi:
+		return true
+	case UserEventPayload83PermissionsReadWriteWebhooks:
+		return true
+	case UserEventPayload83PermissionsUseAiGateway:
+		return true
+	case UserEventPayload83PermissionsUsePrivateNpm:
+		return true
+	case UserEventPayload83PermissionsUseProjectFlagsOverridesNonProduction:
+		return true
+	case UserEventPayload83PermissionsUseProjectFlagsOverridesProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload82ResourcesProjectIdsType.
+// Defines values for UserEventPayload83ResourcesProjectIdsItemsType.
 const (
-	UserEventPayload82ResourcesProjectIdsTypeList UserEventPayload82ResourcesProjectIdsType = "list"
+	UserEventPayload83ResourcesProjectIdsItemsTypeString UserEventPayload83ResourcesProjectIdsItemsType = "string"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload82ResourcesProjectIdsType enum.
-func (e UserEventPayload82ResourcesProjectIdsType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload83ResourcesProjectIdsItemsType enum.
+func (e UserEventPayload83ResourcesProjectIdsItemsType) Valid() bool {
 	switch e {
-	case UserEventPayload82ResourcesProjectIdsTypeList:
+	case UserEventPayload83ResourcesProjectIdsItemsTypeString:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload86AttackModeEnabled.
+// Defines values for UserEventPayload83ResourcesProjectIdsRequired.
 const (
-	UserEventPayload86AttackModeEnabledFalse UserEventPayload86AttackModeEnabled = false
-	UserEventPayload86AttackModeEnabledTrue  UserEventPayload86AttackModeEnabled = true
+	UserEventPayload83ResourcesProjectIdsRequiredTrue UserEventPayload83ResourcesProjectIdsRequired = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload86AttackModeEnabled enum.
-func (e UserEventPayload86AttackModeEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload83ResourcesProjectIdsRequired enum.
+func (e UserEventPayload83ResourcesProjectIdsRequired) Valid() bool {
 	switch e {
-	case UserEventPayload86AttackModeEnabledFalse:
-		return true
-	case UserEventPayload86AttackModeEnabledTrue:
+	case UserEventPayload83ResourcesProjectIdsRequiredTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload86PrevAttackModeEnabled.
+// Defines values for UserEventPayload83ResourcesProjectIdsType.
 const (
-	UserEventPayload86PrevAttackModeEnabledFalse UserEventPayload86PrevAttackModeEnabled = false
-	UserEventPayload86PrevAttackModeEnabledTrue  UserEventPayload86PrevAttackModeEnabled = true
+	UserEventPayload83ResourcesProjectIdsTypeList UserEventPayload83ResourcesProjectIdsType = "list"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload86PrevAttackModeEnabled enum.
-func (e UserEventPayload86PrevAttackModeEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload83ResourcesProjectIdsType enum.
+func (e UserEventPayload83ResourcesProjectIdsType) Valid() bool {
 	switch e {
-	case UserEventPayload86PrevAttackModeEnabledFalse:
-		return true
-	case UserEventPayload86PrevAttackModeEnabledTrue:
+	case UserEventPayload83ResourcesProjectIdsTypeList:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload89AutoExposeSystemEnvs.
+// Defines values for UserEventPayload87AttackModeEnabled.
 const (
-	UserEventPayload89AutoExposeSystemEnvsFalse UserEventPayload89AutoExposeSystemEnvs = false
-	UserEventPayload89AutoExposeSystemEnvsTrue  UserEventPayload89AutoExposeSystemEnvs = true
+	UserEventPayload87AttackModeEnabledFalse UserEventPayload87AttackModeEnabled = false
+	UserEventPayload87AttackModeEnabledTrue  UserEventPayload87AttackModeEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload89AutoExposeSystemEnvs enum.
-func (e UserEventPayload89AutoExposeSystemEnvs) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload87AttackModeEnabled enum.
+func (e UserEventPayload87AttackModeEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload89AutoExposeSystemEnvsFalse:
+	case UserEventPayload87AttackModeEnabledFalse:
 		return true
-	case UserEventPayload89AutoExposeSystemEnvsTrue:
+	case UserEventPayload87AttackModeEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload92SettlementMethod.
+// Defines values for UserEventPayload87PrevAttackModeEnabled.
 const (
-	UserEventPayload92SettlementMethodCreditedPaid           UserEventPayload92SettlementMethod = "credited-paid"
-	UserEventPayload92SettlementMethodCreditedPaymentPending UserEventPayload92SettlementMethod = "credited-payment-pending"
-	UserEventPayload92SettlementMethodRefundedPaid           UserEventPayload92SettlementMethod = "refunded-paid"
-	UserEventPayload92SettlementMethodRefundedPaymentPending UserEventPayload92SettlementMethod = "refunded-payment-pending"
+	UserEventPayload87PrevAttackModeEnabledFalse UserEventPayload87PrevAttackModeEnabled = false
+	UserEventPayload87PrevAttackModeEnabledTrue  UserEventPayload87PrevAttackModeEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload92SettlementMethod enum.
-func (e UserEventPayload92SettlementMethod) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload87PrevAttackModeEnabled enum.
+func (e UserEventPayload87PrevAttackModeEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload92SettlementMethodCreditedPaid:
+	case UserEventPayload87PrevAttackModeEnabledFalse:
 		return true
-	case UserEventPayload92SettlementMethodCreditedPaymentPending:
-		return true
-	case UserEventPayload92SettlementMethodRefundedPaid:
-		return true
-	case UserEventPayload92SettlementMethodRefundedPaymentPending:
+	case UserEventPayload87PrevAttackModeEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload96ChangedFields.
+// Defines values for UserEventPayload90AutoExposeSystemEnvs.
 const (
-	UserEventPayload96ChangedFieldsAddress       UserEventPayload96ChangedFields = "address"
-	UserEventPayload96ChangedFieldsEmail         UserEventPayload96ChangedFields = "email"
-	UserEventPayload96ChangedFieldsLanguage      UserEventPayload96ChangedFields = "language"
-	UserEventPayload96ChangedFieldsName          UserEventPayload96ChangedFields = "name"
-	UserEventPayload96ChangedFieldsPurchaseOrder UserEventPayload96ChangedFields = "purchaseOrder"
-	UserEventPayload96ChangedFieldsTax           UserEventPayload96ChangedFields = "tax"
+	UserEventPayload90AutoExposeSystemEnvsFalse UserEventPayload90AutoExposeSystemEnvs = false
+	UserEventPayload90AutoExposeSystemEnvsTrue  UserEventPayload90AutoExposeSystemEnvs = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload96ChangedFields enum.
-func (e UserEventPayload96ChangedFields) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload90AutoExposeSystemEnvs enum.
+func (e UserEventPayload90AutoExposeSystemEnvs) Valid() bool {
 	switch e {
-	case UserEventPayload96ChangedFieldsAddress:
+	case UserEventPayload90AutoExposeSystemEnvsFalse:
 		return true
-	case UserEventPayload96ChangedFieldsEmail:
-		return true
-	case UserEventPayload96ChangedFieldsLanguage:
-		return true
-	case UserEventPayload96ChangedFieldsName:
-		return true
-	case UserEventPayload96ChangedFieldsPurchaseOrder:
-		return true
-	case UserEventPayload96ChangedFieldsTax:
+	case UserEventPayload90AutoExposeSystemEnvsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload98Action.
+// Defines values for UserEventPayload93SettlementMethod.
 const (
-	UserEventPayload98ActionCancelPlan UserEventPayload98Action = "cancel_plan"
+	UserEventPayload93SettlementMethodCreditedPaid           UserEventPayload93SettlementMethod = "credited-paid"
+	UserEventPayload93SettlementMethodCreditedPaymentPending UserEventPayload93SettlementMethod = "credited-payment-pending"
+	UserEventPayload93SettlementMethodRefundedPaid           UserEventPayload93SettlementMethod = "refunded-paid"
+	UserEventPayload93SettlementMethodRefundedPaymentPending UserEventPayload93SettlementMethod = "refunded-payment-pending"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload98Action enum.
-func (e UserEventPayload98Action) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload93SettlementMethod enum.
+func (e UserEventPayload93SettlementMethod) Valid() bool {
 	switch e {
-	case UserEventPayload98ActionCancelPlan:
+	case UserEventPayload93SettlementMethodCreditedPaid:
+		return true
+	case UserEventPayload93SettlementMethodCreditedPaymentPending:
+		return true
+	case UserEventPayload93SettlementMethodRefundedPaid:
+		return true
+	case UserEventPayload93SettlementMethodRefundedPaymentPending:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload98Data0PlanSlug.
+// Defines values for UserEventPayload97ChangedFields.
 const (
-	UserEventPayload98Data0PlanSlugV0Business UserEventPayload98Data0PlanSlug = "v0_business"
-	UserEventPayload98Data0PlanSlugV0Teams    UserEventPayload98Data0PlanSlug = "v0_teams"
+	UserEventPayload97ChangedFieldsAddress       UserEventPayload97ChangedFields = "address"
+	UserEventPayload97ChangedFieldsEmail         UserEventPayload97ChangedFields = "email"
+	UserEventPayload97ChangedFieldsLanguage      UserEventPayload97ChangedFields = "language"
+	UserEventPayload97ChangedFieldsName          UserEventPayload97ChangedFields = "name"
+	UserEventPayload97ChangedFieldsPurchaseOrder UserEventPayload97ChangedFields = "purchaseOrder"
+	UserEventPayload97ChangedFieldsTax           UserEventPayload97ChangedFields = "tax"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload98Data0PlanSlug enum.
-func (e UserEventPayload98Data0PlanSlug) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload97ChangedFields enum.
+func (e UserEventPayload97ChangedFields) Valid() bool {
 	switch e {
-	case UserEventPayload98Data0PlanSlugV0Business:
+	case UserEventPayload97ChangedFieldsAddress:
 		return true
-	case UserEventPayload98Data0PlanSlugV0Teams:
+	case UserEventPayload97ChangedFieldsEmail:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload98Data0Reason.
-const (
-	UserEventPayload98Data0ReasonNonPayment UserEventPayload98Data0Reason = "non-payment"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload98Data0Reason enum.
-func (e UserEventPayload98Data0Reason) Valid() bool {
-	switch e {
-	case UserEventPayload98Data0ReasonNonPayment:
+	case UserEventPayload97ChangedFieldsLanguage:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload98Data1PlanSlug.
-const (
-	UserEventPayload98Data1PlanSlugHobby UserEventPayload98Data1PlanSlug = "hobby"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload98Data1PlanSlug enum.
-func (e UserEventPayload98Data1PlanSlug) Valid() bool {
-	switch e {
-	case UserEventPayload98Data1PlanSlugHobby:
+	case UserEventPayload97ChangedFieldsName:
+		return true
+	case UserEventPayload97ChangedFieldsPurchaseOrder:
+		return true
+	case UserEventPayload97ChangedFieldsTax:
 		return true
 	default:
 		return false
@@ -15566,31 +15629,61 @@ func (e UserEventPayload98Data1PlanSlug) Valid() bool {
 
 // Defines values for UserEventPayload99Action.
 const (
-	UserEventPayload99ActionResumePlan UserEventPayload99Action = "resume_plan"
+	UserEventPayload99ActionCancelPlan UserEventPayload99Action = "cancel_plan"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload99Action enum.
 func (e UserEventPayload99Action) Valid() bool {
 	switch e {
-	case UserEventPayload99ActionResumePlan:
+	case UserEventPayload99ActionCancelPlan:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload99DataPlanSlug.
+// Defines values for UserEventPayload99Data0PlanSlug.
 const (
-	UserEventPayload99DataPlanSlugV0Business UserEventPayload99DataPlanSlug = "v0_business"
-	UserEventPayload99DataPlanSlugV0Teams    UserEventPayload99DataPlanSlug = "v0_teams"
+	UserEventPayload99Data0PlanSlugV0Business UserEventPayload99Data0PlanSlug = "v0_business"
+	UserEventPayload99Data0PlanSlugV0Teams    UserEventPayload99Data0PlanSlug = "v0_teams"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload99DataPlanSlug enum.
-func (e UserEventPayload99DataPlanSlug) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99Data0PlanSlug enum.
+func (e UserEventPayload99Data0PlanSlug) Valid() bool {
 	switch e {
-	case UserEventPayload99DataPlanSlugV0Business:
+	case UserEventPayload99Data0PlanSlugV0Business:
 		return true
-	case UserEventPayload99DataPlanSlugV0Teams:
+	case UserEventPayload99Data0PlanSlugV0Teams:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload99Data0Reason.
+const (
+	UserEventPayload99Data0ReasonNonPayment UserEventPayload99Data0Reason = "non-payment"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload99Data0Reason enum.
+func (e UserEventPayload99Data0Reason) Valid() bool {
+	switch e {
+	case UserEventPayload99Data0ReasonNonPayment:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload99Data1PlanSlug.
+const (
+	UserEventPayload99Data1PlanSlugHobby UserEventPayload99Data1PlanSlug = "hobby"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload99Data1PlanSlug enum.
+func (e UserEventPayload99Data1PlanSlug) Valid() bool {
+	switch e {
+	case UserEventPayload99Data1PlanSlugHobby:
 		return true
 	default:
 		return false
@@ -15599,31 +15692,46 @@ func (e UserEventPayload99DataPlanSlug) Valid() bool {
 
 // Defines values for UserEventPayload100Action.
 const (
-	UserEventPayload100ActionMutate UserEventPayload100Action = "mutate"
+	UserEventPayload100ActionResumePlan UserEventPayload100Action = "resume_plan"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload100Action enum.
 func (e UserEventPayload100Action) Valid() bool {
 	switch e {
-	case UserEventPayload100ActionMutate:
+	case UserEventPayload100ActionResumePlan:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload104Custom.
+// Defines values for UserEventPayload100DataPlanSlug.
 const (
-	UserEventPayload104CustomFalse UserEventPayload104Custom = false
-	UserEventPayload104CustomTrue  UserEventPayload104Custom = true
+	UserEventPayload100DataPlanSlugV0Business UserEventPayload100DataPlanSlug = "v0_business"
+	UserEventPayload100DataPlanSlugV0Teams    UserEventPayload100DataPlanSlug = "v0_teams"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload104Custom enum.
-func (e UserEventPayload104Custom) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload100DataPlanSlug enum.
+func (e UserEventPayload100DataPlanSlug) Valid() bool {
 	switch e {
-	case UserEventPayload104CustomFalse:
+	case UserEventPayload100DataPlanSlugV0Business:
 		return true
-	case UserEventPayload104CustomTrue:
+	case UserEventPayload100DataPlanSlugV0Teams:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload101Action.
+const (
+	UserEventPayload101ActionMutate UserEventPayload101Action = "mutate"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload101Action enum.
+func (e UserEventPayload101Action) Valid() bool {
+	switch e {
+	case UserEventPayload101ActionMutate:
 		return true
 	default:
 		return false
@@ -15648,108 +15756,108 @@ func (e UserEventPayload105Custom) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload111IsAuthor.
+// Defines values for UserEventPayload106Custom.
 const (
-	UserEventPayload111IsAuthorFalse UserEventPayload111IsAuthor = false
-	UserEventPayload111IsAuthorTrue  UserEventPayload111IsAuthor = true
+	UserEventPayload106CustomFalse UserEventPayload106Custom = false
+	UserEventPayload106CustomTrue  UserEventPayload106Custom = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload111IsAuthor enum.
-func (e UserEventPayload111IsAuthor) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload106Custom enum.
+func (e UserEventPayload106Custom) Valid() bool {
 	switch e {
-	case UserEventPayload111IsAuthorFalse:
+	case UserEventPayload106CustomFalse:
 		return true
-	case UserEventPayload111IsAuthorTrue:
+	case UserEventPayload106CustomTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload112NextAutoAddReviewers.
+// Defines values for UserEventPayload112IsAuthor.
 const (
-	UserEventPayload112NextAutoAddReviewersFalse UserEventPayload112NextAutoAddReviewers = false
-	UserEventPayload112NextAutoAddReviewersTrue  UserEventPayload112NextAutoAddReviewers = true
+	UserEventPayload112IsAuthorFalse UserEventPayload112IsAuthor = false
+	UserEventPayload112IsAuthorTrue  UserEventPayload112IsAuthor = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload112NextAutoAddReviewers enum.
-func (e UserEventPayload112NextAutoAddReviewers) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload112IsAuthor enum.
+func (e UserEventPayload112IsAuthor) Valid() bool {
 	switch e {
-	case UserEventPayload112NextAutoAddReviewersFalse:
+	case UserEventPayload112IsAuthorFalse:
 		return true
-	case UserEventPayload112NextAutoAddReviewersTrue:
+	case UserEventPayload112IsAuthorTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload112NextEnabled.
+// Defines values for UserEventPayload113NextAutoAddReviewers.
 const (
-	UserEventPayload112NextEnabledFalse UserEventPayload112NextEnabled = false
-	UserEventPayload112NextEnabledTrue  UserEventPayload112NextEnabled = true
+	UserEventPayload113NextAutoAddReviewersFalse UserEventPayload113NextAutoAddReviewers = false
+	UserEventPayload113NextAutoAddReviewersTrue  UserEventPayload113NextAutoAddReviewers = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload112NextEnabled enum.
-func (e UserEventPayload112NextEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload113NextAutoAddReviewers enum.
+func (e UserEventPayload113NextAutoAddReviewers) Valid() bool {
 	switch e {
-	case UserEventPayload112NextEnabledFalse:
+	case UserEventPayload113NextAutoAddReviewersFalse:
 		return true
-	case UserEventPayload112NextEnabledTrue:
+	case UserEventPayload113NextAutoAddReviewersTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload112PreviousAutoAddReviewers.
+// Defines values for UserEventPayload113NextEnabled.
 const (
-	UserEventPayload112PreviousAutoAddReviewersFalse UserEventPayload112PreviousAutoAddReviewers = false
-	UserEventPayload112PreviousAutoAddReviewersTrue  UserEventPayload112PreviousAutoAddReviewers = true
+	UserEventPayload113NextEnabledFalse UserEventPayload113NextEnabled = false
+	UserEventPayload113NextEnabledTrue  UserEventPayload113NextEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload112PreviousAutoAddReviewers enum.
-func (e UserEventPayload112PreviousAutoAddReviewers) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload113NextEnabled enum.
+func (e UserEventPayload113NextEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload112PreviousAutoAddReviewersFalse:
+	case UserEventPayload113NextEnabledFalse:
 		return true
-	case UserEventPayload112PreviousAutoAddReviewersTrue:
+	case UserEventPayload113NextEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload112PreviousEnabled.
+// Defines values for UserEventPayload113PreviousAutoAddReviewers.
 const (
-	UserEventPayload112PreviousEnabledFalse UserEventPayload112PreviousEnabled = false
-	UserEventPayload112PreviousEnabledTrue  UserEventPayload112PreviousEnabled = true
+	UserEventPayload113PreviousAutoAddReviewersFalse UserEventPayload113PreviousAutoAddReviewers = false
+	UserEventPayload113PreviousAutoAddReviewersTrue  UserEventPayload113PreviousAutoAddReviewers = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload112PreviousEnabled enum.
-func (e UserEventPayload112PreviousEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload113PreviousAutoAddReviewers enum.
+func (e UserEventPayload113PreviousAutoAddReviewers) Valid() bool {
 	switch e {
-	case UserEventPayload112PreviousEnabledFalse:
+	case UserEventPayload113PreviousAutoAddReviewersFalse:
 		return true
-	case UserEventPayload112PreviousEnabledTrue:
+	case UserEventPayload113PreviousAutoAddReviewersTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116BuildsEnabled.
+// Defines values for UserEventPayload113PreviousEnabled.
 const (
-	UserEventPayload116BuildsEnabledFalse UserEventPayload116BuildsEnabled = false
-	UserEventPayload116BuildsEnabledTrue  UserEventPayload116BuildsEnabled = true
+	UserEventPayload113PreviousEnabledFalse UserEventPayload113PreviousEnabled = false
+	UserEventPayload113PreviousEnabledTrue  UserEventPayload113PreviousEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116BuildsEnabled enum.
-func (e UserEventPayload116BuildsEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload113PreviousEnabled enum.
+func (e UserEventPayload113PreviousEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload116BuildsEnabledFalse:
+	case UserEventPayload113PreviousEnabledFalse:
 		return true
-	case UserEventPayload116BuildsEnabledTrue:
+	case UserEventPayload113PreviousEnabledTrue:
 		return true
 	default:
 		return false
@@ -15774,171 +15882,102 @@ func (e UserEventPayload117BuildsEnabled) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload117Passive.
+// Defines values for UserEventPayload118BuildsEnabled.
 const (
-	UserEventPayload117PassiveFalse UserEventPayload117Passive = false
-	UserEventPayload117PassiveTrue  UserEventPayload117Passive = true
+	UserEventPayload118BuildsEnabledFalse UserEventPayload118BuildsEnabled = false
+	UserEventPayload118BuildsEnabledTrue  UserEventPayload118BuildsEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload117Passive enum.
-func (e UserEventPayload117Passive) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118BuildsEnabled enum.
+func (e UserEventPayload118BuildsEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload117PassiveFalse:
+	case UserEventPayload118BuildsEnabledFalse:
 		return true
-	case UserEventPayload117PassiveTrue:
+	case UserEventPayload118BuildsEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload132OldPasswordProtectionDeploymentType.
+// Defines values for UserEventPayload118Passive.
 const (
-	UserEventPayload132OldPasswordProtectionDeploymentTypeAll                              UserEventPayload132OldPasswordProtectionDeploymentType = "all"
-	UserEventPayload132OldPasswordProtectionDeploymentTypeAllExceptCustomDomains           UserEventPayload132OldPasswordProtectionDeploymentType = "all_except_custom_domains"
-	UserEventPayload132OldPasswordProtectionDeploymentTypePreview                          UserEventPayload132OldPasswordProtectionDeploymentType = "preview"
-	UserEventPayload132OldPasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload132OldPasswordProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload118PassiveFalse UserEventPayload118Passive = false
+	UserEventPayload118PassiveTrue  UserEventPayload118Passive = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload132OldPasswordProtectionDeploymentType enum.
-func (e UserEventPayload132OldPasswordProtectionDeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118Passive enum.
+func (e UserEventPayload118Passive) Valid() bool {
 	switch e {
-	case UserEventPayload132OldPasswordProtectionDeploymentTypeAll:
+	case UserEventPayload118PassiveFalse:
 		return true
-	case UserEventPayload132OldPasswordProtectionDeploymentTypeAllExceptCustomDomains:
-		return true
-	case UserEventPayload132OldPasswordProtectionDeploymentTypePreview:
-		return true
-	case UserEventPayload132OldPasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload118PassiveTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload132PasswordChanged.
+// Defines values for UserEventPayload133OldPasswordProtectionDeploymentType.
 const (
-	UserEventPayload132PasswordChangedFalse UserEventPayload132PasswordChanged = false
-	UserEventPayload132PasswordChangedTrue  UserEventPayload132PasswordChanged = true
+	UserEventPayload133OldPasswordProtectionDeploymentTypeAll                              UserEventPayload133OldPasswordProtectionDeploymentType = "all"
+	UserEventPayload133OldPasswordProtectionDeploymentTypeAllExceptCustomDomains           UserEventPayload133OldPasswordProtectionDeploymentType = "all_except_custom_domains"
+	UserEventPayload133OldPasswordProtectionDeploymentTypePreview                          UserEventPayload133OldPasswordProtectionDeploymentType = "preview"
+	UserEventPayload133OldPasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload133OldPasswordProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload132PasswordChanged enum.
-func (e UserEventPayload132PasswordChanged) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload133OldPasswordProtectionDeploymentType enum.
+func (e UserEventPayload133OldPasswordProtectionDeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload132PasswordChangedFalse:
+	case UserEventPayload133OldPasswordProtectionDeploymentTypeAll:
 		return true
-	case UserEventPayload132PasswordChangedTrue:
+	case UserEventPayload133OldPasswordProtectionDeploymentTypeAllExceptCustomDomains:
+		return true
+	case UserEventPayload133OldPasswordProtectionDeploymentTypePreview:
+		return true
+	case UserEventPayload133OldPasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload132PasswordProtectionDeploymentType.
+// Defines values for UserEventPayload133PasswordChanged.
 const (
-	UserEventPayload132PasswordProtectionDeploymentTypeAll                              UserEventPayload132PasswordProtectionDeploymentType = "all"
-	UserEventPayload132PasswordProtectionDeploymentTypeAllExceptCustomDomains           UserEventPayload132PasswordProtectionDeploymentType = "all_except_custom_domains"
-	UserEventPayload132PasswordProtectionDeploymentTypePreview                          UserEventPayload132PasswordProtectionDeploymentType = "preview"
-	UserEventPayload132PasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload132PasswordProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload133PasswordChangedFalse UserEventPayload133PasswordChanged = false
+	UserEventPayload133PasswordChangedTrue  UserEventPayload133PasswordChanged = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload132PasswordProtectionDeploymentType enum.
-func (e UserEventPayload132PasswordProtectionDeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload133PasswordChanged enum.
+func (e UserEventPayload133PasswordChanged) Valid() bool {
 	switch e {
-	case UserEventPayload132PasswordProtectionDeploymentTypeAll:
+	case UserEventPayload133PasswordChangedFalse:
 		return true
-	case UserEventPayload132PasswordProtectionDeploymentTypeAllExceptCustomDomains:
-		return true
-	case UserEventPayload132PasswordProtectionDeploymentTypePreview:
-		return true
-	case UserEventPayload132PasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload133PasswordChangedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload132Scope.
+// Defines values for UserEventPayload133PasswordProtectionDeploymentType.
 const (
-	UserEventPayload132ScopeTeam UserEventPayload132Scope = "team"
+	UserEventPayload133PasswordProtectionDeploymentTypeAll                              UserEventPayload133PasswordProtectionDeploymentType = "all"
+	UserEventPayload133PasswordProtectionDeploymentTypeAllExceptCustomDomains           UserEventPayload133PasswordProtectionDeploymentType = "all_except_custom_domains"
+	UserEventPayload133PasswordProtectionDeploymentTypePreview                          UserEventPayload133PasswordProtectionDeploymentType = "preview"
+	UserEventPayload133PasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload133PasswordProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload132Scope enum.
-func (e UserEventPayload132Scope) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload133PasswordProtectionDeploymentType enum.
+func (e UserEventPayload133PasswordProtectionDeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload132ScopeTeam:
+	case UserEventPayload133PasswordProtectionDeploymentTypeAll:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom.
-const (
-	UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll                              UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all"
-	UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains           UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all_except_custom_domains"
-	UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview                          UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "preview"
-	UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom enum.
-func (e UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom) Valid() bool {
-	switch e {
-	case UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll:
+	case UserEventPayload133PasswordProtectionDeploymentTypeAllExceptCustomDomains:
 		return true
-	case UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains:
+	case UserEventPayload133PasswordProtectionDeploymentTypePreview:
 		return true
-	case UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview:
-		return true
-	case UserEventPayload133OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFrom.
-const (
-	UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFromAll                              UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFrom = "all"
-	UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains           UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFrom = "all_except_custom_domains"
-	UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFromPreview                          UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFrom = "preview"
-	UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFrom enum.
-func (e UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFrom) Valid() bool {
-	switch e {
-	case UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFromAll:
-		return true
-	case UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains:
-		return true
-	case UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFromPreview:
-		return true
-	case UserEventPayload133OldSsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload133OldSsoProtectionDeploymentType.
-const (
-	UserEventPayload133OldSsoProtectionDeploymentTypeAll                              UserEventPayload133OldSsoProtectionDeploymentType = "all"
-	UserEventPayload133OldSsoProtectionDeploymentTypeAllExceptCustomDomains           UserEventPayload133OldSsoProtectionDeploymentType = "all_except_custom_domains"
-	UserEventPayload133OldSsoProtectionDeploymentTypePreview                          UserEventPayload133OldSsoProtectionDeploymentType = "preview"
-	UserEventPayload133OldSsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload133OldSsoProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload133OldSsoProtectionDeploymentType enum.
-func (e UserEventPayload133OldSsoProtectionDeploymentType) Valid() bool {
-	switch e {
-	case UserEventPayload133OldSsoProtectionDeploymentTypeAll:
-		return true
-	case UserEventPayload133OldSsoProtectionDeploymentTypeAllExceptCustomDomains:
-		return true
-	case UserEventPayload133OldSsoProtectionDeploymentTypePreview:
-		return true
-	case UserEventPayload133OldSsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload133PasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
@@ -15947,15 +15986,12 @@ func (e UserEventPayload133OldSsoProtectionDeploymentType) Valid() bool {
 
 // Defines values for UserEventPayload133Scope.
 const (
-	UserEventPayload133ScopeOrganization UserEventPayload133Scope = "organization"
-	UserEventPayload133ScopeTeam         UserEventPayload133Scope = "team"
+	UserEventPayload133ScopeTeam UserEventPayload133Scope = "team"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload133Scope enum.
 func (e UserEventPayload133Scope) Valid() bool {
 	switch e {
-	case UserEventPayload133ScopeOrganization:
-		return true
 	case UserEventPayload133ScopeTeam:
 		return true
 	default:
@@ -15963,2223 +15999,2268 @@ func (e UserEventPayload133Scope) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom.
+// Defines values for UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom.
 const (
-	UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll                              UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all"
-	UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains           UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all_except_custom_domains"
-	UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview                          UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "preview"
-	UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+	UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll                              UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all"
+	UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains           UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all_except_custom_domains"
+	UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview                          UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "preview"
+	UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom enum.
-func (e UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom enum.
+func (e UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom) Valid() bool {
 	switch e {
-	case UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll:
+	case UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll:
 		return true
-	case UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains:
+	case UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains:
 		return true
-	case UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview:
+	case UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview:
 		return true
-	case UserEventPayload133SsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload134OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload133SsoProtectionCve55182MigrationAppliedFrom.
+// Defines values for UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFrom.
 const (
-	UserEventPayload133SsoProtectionCve55182MigrationAppliedFromAll                              UserEventPayload133SsoProtectionCve55182MigrationAppliedFrom = "all"
-	UserEventPayload133SsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains           UserEventPayload133SsoProtectionCve55182MigrationAppliedFrom = "all_except_custom_domains"
-	UserEventPayload133SsoProtectionCve55182MigrationAppliedFromPreview                          UserEventPayload133SsoProtectionCve55182MigrationAppliedFrom = "preview"
-	UserEventPayload133SsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload133SsoProtectionCve55182MigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+	UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFromAll                              UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFrom = "all"
+	UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains           UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFrom = "all_except_custom_domains"
+	UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFromPreview                          UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFrom = "preview"
+	UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload133SsoProtectionCve55182MigrationAppliedFrom enum.
-func (e UserEventPayload133SsoProtectionCve55182MigrationAppliedFrom) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFrom enum.
+func (e UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFrom) Valid() bool {
 	switch e {
-	case UserEventPayload133SsoProtectionCve55182MigrationAppliedFromAll:
+	case UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFromAll:
 		return true
-	case UserEventPayload133SsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains:
+	case UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains:
 		return true
-	case UserEventPayload133SsoProtectionCve55182MigrationAppliedFromPreview:
+	case UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFromPreview:
 		return true
-	case UserEventPayload133SsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload134OldSsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload133SsoProtectionDeploymentType.
+// Defines values for UserEventPayload134OldSsoProtectionDeploymentType.
 const (
-	UserEventPayload133SsoProtectionDeploymentTypeAll                              UserEventPayload133SsoProtectionDeploymentType = "all"
-	UserEventPayload133SsoProtectionDeploymentTypeAllExceptCustomDomains           UserEventPayload133SsoProtectionDeploymentType = "all_except_custom_domains"
-	UserEventPayload133SsoProtectionDeploymentTypePreview                          UserEventPayload133SsoProtectionDeploymentType = "preview"
-	UserEventPayload133SsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload133SsoProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload134OldSsoProtectionDeploymentTypeAll                              UserEventPayload134OldSsoProtectionDeploymentType = "all"
+	UserEventPayload134OldSsoProtectionDeploymentTypeAllExceptCustomDomains           UserEventPayload134OldSsoProtectionDeploymentType = "all_except_custom_domains"
+	UserEventPayload134OldSsoProtectionDeploymentTypePreview                          UserEventPayload134OldSsoProtectionDeploymentType = "preview"
+	UserEventPayload134OldSsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload134OldSsoProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload133SsoProtectionDeploymentType enum.
-func (e UserEventPayload133SsoProtectionDeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload134OldSsoProtectionDeploymentType enum.
+func (e UserEventPayload134OldSsoProtectionDeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload133SsoProtectionDeploymentTypeAll:
+	case UserEventPayload134OldSsoProtectionDeploymentTypeAll:
 		return true
-	case UserEventPayload133SsoProtectionDeploymentTypeAllExceptCustomDomains:
+	case UserEventPayload134OldSsoProtectionDeploymentTypeAllExceptCustomDomains:
 		return true
-	case UserEventPayload133SsoProtectionDeploymentTypePreview:
+	case UserEventPayload134OldSsoProtectionDeploymentTypePreview:
 		return true
-	case UserEventPayload133SsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload134OldSsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload138DeploymentAllowListedReadyStateReasonInternal.
+// Defines values for UserEventPayload134Scope.
 const (
-	UserEventPayload138DeploymentAllowListedReadyStateReasonInternalEARLYIGNORESTEP   UserEventPayload138DeploymentAllowListedReadyStateReasonInternal = "EARLY_IGNORE_STEP"
-	UserEventPayload138DeploymentAllowListedReadyStateReasonInternalIGNORESTEP        UserEventPayload138DeploymentAllowListedReadyStateReasonInternal = "IGNORE_STEP"
-	UserEventPayload138DeploymentAllowListedReadyStateReasonInternalNAMESPACEPRUNED   UserEventPayload138DeploymentAllowListedReadyStateReasonInternal = "NAMESPACE_PRUNED"
-	UserEventPayload138DeploymentAllowListedReadyStateReasonInternalUNAFFECTEDPROJECT UserEventPayload138DeploymentAllowListedReadyStateReasonInternal = "UNAFFECTED_PROJECT"
-	UserEventPayload138DeploymentAllowListedReadyStateReasonInternalUNVERIFIEDCOMMIT  UserEventPayload138DeploymentAllowListedReadyStateReasonInternal = "UNVERIFIED_COMMIT"
+	UserEventPayload134ScopeOrganization UserEventPayload134Scope = "organization"
+	UserEventPayload134ScopeTeam         UserEventPayload134Scope = "team"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload138DeploymentAllowListedReadyStateReasonInternal enum.
-func (e UserEventPayload138DeploymentAllowListedReadyStateReasonInternal) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload134Scope enum.
+func (e UserEventPayload134Scope) Valid() bool {
 	switch e {
-	case UserEventPayload138DeploymentAllowListedReadyStateReasonInternalEARLYIGNORESTEP:
+	case UserEventPayload134ScopeOrganization:
 		return true
-	case UserEventPayload138DeploymentAllowListedReadyStateReasonInternalIGNORESTEP:
+	case UserEventPayload134ScopeTeam:
 		return true
-	case UserEventPayload138DeploymentAllowListedReadyStateReasonInternalNAMESPACEPRUNED:
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom.
+const (
+	UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll                              UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all"
+	UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains           UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all_except_custom_domains"
+	UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview                          UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "preview"
+	UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom enum.
+func (e UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom) Valid() bool {
+	switch e {
+	case UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll:
+		return true
+	case UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains:
+		return true
+	case UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview:
+		return true
+	case UserEventPayload134SsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload134SsoProtectionCve55182MigrationAppliedFrom.
+const (
+	UserEventPayload134SsoProtectionCve55182MigrationAppliedFromAll                              UserEventPayload134SsoProtectionCve55182MigrationAppliedFrom = "all"
+	UserEventPayload134SsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains           UserEventPayload134SsoProtectionCve55182MigrationAppliedFrom = "all_except_custom_domains"
+	UserEventPayload134SsoProtectionCve55182MigrationAppliedFromPreview                          UserEventPayload134SsoProtectionCve55182MigrationAppliedFrom = "preview"
+	UserEventPayload134SsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload134SsoProtectionCve55182MigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload134SsoProtectionCve55182MigrationAppliedFrom enum.
+func (e UserEventPayload134SsoProtectionCve55182MigrationAppliedFrom) Valid() bool {
+	switch e {
+	case UserEventPayload134SsoProtectionCve55182MigrationAppliedFromAll:
+		return true
+	case UserEventPayload134SsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains:
+		return true
+	case UserEventPayload134SsoProtectionCve55182MigrationAppliedFromPreview:
+		return true
+	case UserEventPayload134SsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload134SsoProtectionDeploymentType.
+const (
+	UserEventPayload134SsoProtectionDeploymentTypeAll                              UserEventPayload134SsoProtectionDeploymentType = "all"
+	UserEventPayload134SsoProtectionDeploymentTypeAllExceptCustomDomains           UserEventPayload134SsoProtectionDeploymentType = "all_except_custom_domains"
+	UserEventPayload134SsoProtectionDeploymentTypePreview                          UserEventPayload134SsoProtectionDeploymentType = "preview"
+	UserEventPayload134SsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload134SsoProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload134SsoProtectionDeploymentType enum.
+func (e UserEventPayload134SsoProtectionDeploymentType) Valid() bool {
+	switch e {
+	case UserEventPayload134SsoProtectionDeploymentTypeAll:
+		return true
+	case UserEventPayload134SsoProtectionDeploymentTypeAllExceptCustomDomains:
+		return true
+	case UserEventPayload134SsoProtectionDeploymentTypePreview:
+		return true
+	case UserEventPayload134SsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload139DeploymentAllowListedReadyStateReasonInternal.
+const (
+	UserEventPayload139DeploymentAllowListedReadyStateReasonInternalEARLYIGNORESTEP   UserEventPayload139DeploymentAllowListedReadyStateReasonInternal = "EARLY_IGNORE_STEP"
+	UserEventPayload139DeploymentAllowListedReadyStateReasonInternalIGNORESTEP        UserEventPayload139DeploymentAllowListedReadyStateReasonInternal = "IGNORE_STEP"
+	UserEventPayload139DeploymentAllowListedReadyStateReasonInternalNAMESPACEPRUNED   UserEventPayload139DeploymentAllowListedReadyStateReasonInternal = "NAMESPACE_PRUNED"
+	UserEventPayload139DeploymentAllowListedReadyStateReasonInternalUNAFFECTEDPROJECT UserEventPayload139DeploymentAllowListedReadyStateReasonInternal = "UNAFFECTED_PROJECT"
+	UserEventPayload139DeploymentAllowListedReadyStateReasonInternalUNVERIFIEDCOMMIT  UserEventPayload139DeploymentAllowListedReadyStateReasonInternal = "UNVERIFIED_COMMIT"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload139DeploymentAllowListedReadyStateReasonInternal enum.
+func (e UserEventPayload139DeploymentAllowListedReadyStateReasonInternal) Valid() bool {
+	switch e {
+	case UserEventPayload139DeploymentAllowListedReadyStateReasonInternalEARLYIGNORESTEP:
+		return true
+	case UserEventPayload139DeploymentAllowListedReadyStateReasonInternalIGNORESTEP:
+		return true
+	case UserEventPayload139DeploymentAllowListedReadyStateReasonInternalNAMESPACEPRUNED:
 		return true
-	case UserEventPayload138DeploymentAllowListedReadyStateReasonInternalUNAFFECTEDPROJECT:
+	case UserEventPayload139DeploymentAllowListedReadyStateReasonInternalUNAFFECTEDPROJECT:
 		return true
-	case UserEventPayload138DeploymentAllowListedReadyStateReasonInternalUNVERIFIEDCOMMIT:
+	case UserEventPayload139DeploymentAllowListedReadyStateReasonInternalUNVERIFIEDCOMMIT:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload138Forced.
+// Defines values for UserEventPayload139Forced.
 const (
-	UserEventPayload138ForcedFalse UserEventPayload138Forced = false
-	UserEventPayload138ForcedTrue  UserEventPayload138Forced = true
+	UserEventPayload139ForcedFalse UserEventPayload139Forced = false
+	UserEventPayload139ForcedTrue  UserEventPayload139Forced = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload138Forced enum.
-func (e UserEventPayload138Forced) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload139Forced enum.
+func (e UserEventPayload139Forced) Valid() bool {
 	switch e {
-	case UserEventPayload138ForcedFalse:
+	case UserEventPayload139ForcedFalse:
 		return true
-	case UserEventPayload138ForcedTrue:
+	case UserEventPayload139ForcedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload138GitCredentialSource.
+// Defines values for UserEventPayload139GitCredentialSource.
 const (
-	UserEventPayload138GitCredentialSourceExternalToken UserEventPayload138GitCredentialSource = "external-token"
+	UserEventPayload139GitCredentialSourceExternalToken UserEventPayload139GitCredentialSource = "external-token"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload138GitCredentialSource enum.
-func (e UserEventPayload138GitCredentialSource) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload139GitCredentialSource enum.
+func (e UserEventPayload139GitCredentialSource) Valid() bool {
 	switch e {
-	case UserEventPayload138GitCredentialSourceExternalToken:
+	case UserEventPayload139GitCredentialSourceExternalToken:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0Authorized.
+// Defines values for UserEventPayload140Job0Authorized.
 const (
-	UserEventPayload139Job0AuthorizedFalse UserEventPayload139Job0Authorized = false
-	UserEventPayload139Job0AuthorizedTrue  UserEventPayload139Job0Authorized = true
+	UserEventPayload140Job0AuthorizedFalse UserEventPayload140Job0Authorized = false
+	UserEventPayload140Job0AuthorizedTrue  UserEventPayload140Job0Authorized = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0Authorized enum.
-func (e UserEventPayload139Job0Authorized) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0Authorized enum.
+func (e UserEventPayload140Job0Authorized) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0AuthorizedFalse:
+	case UserEventPayload140Job0AuthorizedFalse:
 		return true
-	case UserEventPayload139Job0AuthorizedTrue:
+	case UserEventPayload140Job0AuthorizedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0CommitVerification.
+// Defines values for UserEventPayload140Job0CommitVerification.
 const (
-	UserEventPayload139Job0CommitVerificationUnknown    UserEventPayload139Job0CommitVerification = "unknown"
-	UserEventPayload139Job0CommitVerificationUnverified UserEventPayload139Job0CommitVerification = "unverified"
-	UserEventPayload139Job0CommitVerificationVerified   UserEventPayload139Job0CommitVerification = "verified"
+	UserEventPayload140Job0CommitVerificationUnknown    UserEventPayload140Job0CommitVerification = "unknown"
+	UserEventPayload140Job0CommitVerificationUnverified UserEventPayload140Job0CommitVerification = "unverified"
+	UserEventPayload140Job0CommitVerificationVerified   UserEventPayload140Job0CommitVerification = "verified"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0CommitVerification enum.
-func (e UserEventPayload139Job0CommitVerification) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0CommitVerification enum.
+func (e UserEventPayload140Job0CommitVerification) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0CommitVerificationUnknown:
+	case UserEventPayload140Job0CommitVerificationUnknown:
 		return true
-	case UserEventPayload139Job0CommitVerificationUnverified:
+	case UserEventPayload140Job0CommitVerificationUnverified:
 		return true
-	case UserEventPayload139Job0CommitVerificationVerified:
+	case UserEventPayload140Job0CommitVerificationVerified:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0Eventful.
+// Defines values for UserEventPayload140Job0Eventful.
 const (
-	UserEventPayload139Job0EventfulFalse UserEventPayload139Job0Eventful = false
-	UserEventPayload139Job0EventfulTrue  UserEventPayload139Job0Eventful = true
+	UserEventPayload140Job0EventfulFalse UserEventPayload140Job0Eventful = false
+	UserEventPayload140Job0EventfulTrue  UserEventPayload140Job0Eventful = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0Eventful enum.
-func (e UserEventPayload139Job0Eventful) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0Eventful enum.
+func (e UserEventPayload140Job0Eventful) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0EventfulFalse:
+	case UserEventPayload140Job0EventfulFalse:
 		return true
-	case UserEventPayload139Job0EventfulTrue:
+	case UserEventPayload140Job0EventfulTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0ForceNew.
+// Defines values for UserEventPayload140Job0ForceNew.
 const (
-	UserEventPayload139Job0ForceNewFalse UserEventPayload139Job0ForceNew = false
-	UserEventPayload139Job0ForceNewTrue  UserEventPayload139Job0ForceNew = true
+	UserEventPayload140Job0ForceNewFalse UserEventPayload140Job0ForceNew = false
+	UserEventPayload140Job0ForceNewTrue  UserEventPayload140Job0ForceNew = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0ForceNew enum.
-func (e UserEventPayload139Job0ForceNew) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0ForceNew enum.
+func (e UserEventPayload140Job0ForceNew) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0ForceNewFalse:
+	case UserEventPayload140Job0ForceNewFalse:
 		return true
-	case UserEventPayload139Job0ForceNewTrue:
+	case UserEventPayload140Job0ForceNewTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job0GitCommentsOnCommit.
 const (
-	UserEventPayload139Job0GitCommentsOnCommitFalse UserEventPayload139Job0GitCommentsOnCommit = false
-	UserEventPayload139Job0GitCommentsOnCommitTrue  UserEventPayload139Job0GitCommentsOnCommit = true
+	UserEventPayload140Job0GitCommentsOnCommitFalse UserEventPayload140Job0GitCommentsOnCommit = false
+	UserEventPayload140Job0GitCommentsOnCommitTrue  UserEventPayload140Job0GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0GitCommentsOnCommit enum.
-func (e UserEventPayload139Job0GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0GitCommentsOnCommit enum.
+func (e UserEventPayload140Job0GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0GitCommentsOnCommitFalse:
+	case UserEventPayload140Job0GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job0GitCommentsOnCommitTrue:
+	case UserEventPayload140Job0GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job0GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job0GitCommentsOnPullRequestFalse UserEventPayload139Job0GitCommentsOnPullRequest = false
-	UserEventPayload139Job0GitCommentsOnPullRequestTrue  UserEventPayload139Job0GitCommentsOnPullRequest = true
+	UserEventPayload140Job0GitCommentsOnPullRequestFalse UserEventPayload140Job0GitCommentsOnPullRequest = false
+	UserEventPayload140Job0GitCommentsOnPullRequestTrue  UserEventPayload140Job0GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job0GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job0GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job0GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job0GitCommentsOnPullRequestTrue:
+	case UserEventPayload140Job0GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0GitHashtagVercel.
+// Defines values for UserEventPayload140Job0GitHashtagVercel.
 const (
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload139Job0GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload139Job0GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload139Job0GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload139Job0GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload139Job0GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELSKIP                          UserEventPayload139Job0GitHashtagVercel = "#VERCEL_SKIP"
-	UserEventPayload139Job0GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload139Job0GitHashtagVercel = "#VERCEL_V0_MESSAGE"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload140Job0GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload140Job0GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload140Job0GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload140Job0GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload140Job0GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELSKIP                          UserEventPayload140Job0GitHashtagVercel = "#VERCEL_SKIP"
+	UserEventPayload140Job0GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload140Job0GitHashtagVercel = "#VERCEL_V0_MESSAGE"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0GitHashtagVercel enum.
-func (e UserEventPayload139Job0GitHashtagVercel) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0GitHashtagVercel enum.
+func (e UserEventPayload140Job0GitHashtagVercel) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDMACHINETURBO:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDMACHINETURBO:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO1:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO1:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO10:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO10:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO2:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO2:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO3:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO3:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO4:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO4:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO5:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO5:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO6:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO6:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO7:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO7:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO8:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO8:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELBUILDPRIO9:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELBUILDPRIO9:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELSKIP:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELSKIP:
 		return true
-	case UserEventPayload139Job0GitHashtagVercelHashVERCELV0MESSAGE:
+	case UserEventPayload140Job0GitHashtagVercelHashVERCELV0MESSAGE:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0IsManualGitDeploy.
+// Defines values for UserEventPayload140Job0IsManualGitDeploy.
 const (
-	UserEventPayload139Job0IsManualGitDeployFalse UserEventPayload139Job0IsManualGitDeploy = false
-	UserEventPayload139Job0IsManualGitDeployTrue  UserEventPayload139Job0IsManualGitDeploy = true
+	UserEventPayload140Job0IsManualGitDeployFalse UserEventPayload140Job0IsManualGitDeploy = false
+	UserEventPayload140Job0IsManualGitDeployTrue  UserEventPayload140Job0IsManualGitDeploy = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0IsManualGitDeploy enum.
-func (e UserEventPayload139Job0IsManualGitDeploy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0IsManualGitDeploy enum.
+func (e UserEventPayload140Job0IsManualGitDeploy) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0IsManualGitDeployFalse:
+	case UserEventPayload140Job0IsManualGitDeployFalse:
 		return true
-	case UserEventPayload139Job0IsManualGitDeployTrue:
+	case UserEventPayload140Job0IsManualGitDeployTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0NsnbSideEffectAction.
+// Defines values for UserEventPayload140Job0NsnbSideEffectAction.
 const (
-	UserEventPayload139Job0NsnbSideEffectActionAutoApprovedMember        UserEventPayload139Job0NsnbSideEffectAction = "auto-approved-member"
-	UserEventPayload139Job0NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload139Job0NsnbSideEffectAction = "auto-approved-pending-invite"
+	UserEventPayload140Job0NsnbSideEffectActionAutoApprovedMember        UserEventPayload140Job0NsnbSideEffectAction = "auto-approved-member"
+	UserEventPayload140Job0NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload140Job0NsnbSideEffectAction = "auto-approved-pending-invite"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0NsnbSideEffectAction enum.
-func (e UserEventPayload139Job0NsnbSideEffectAction) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0NsnbSideEffectAction enum.
+func (e UserEventPayload140Job0NsnbSideEffectAction) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0NsnbSideEffectActionAutoApprovedMember:
+	case UserEventPayload140Job0NsnbSideEffectActionAutoApprovedMember:
 		return true
-	case UserEventPayload139Job0NsnbSideEffectActionAutoApprovedPendingInvite:
+	case UserEventPayload140Job0NsnbSideEffectActionAutoApprovedPendingInvite:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0Provider.
+// Defines values for UserEventPayload140Job0Provider.
 const (
-	UserEventPayload139Job0ProviderBitbucket UserEventPayload139Job0Provider = "bitbucket"
+	UserEventPayload140Job0ProviderBitbucket UserEventPayload140Job0Provider = "bitbucket"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0Provider enum.
-func (e UserEventPayload139Job0Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0Provider enum.
+func (e UserEventPayload140Job0Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0ProviderBitbucket:
+	case UserEventPayload140Job0ProviderBitbucket:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0Silent.
+// Defines values for UserEventPayload140Job0Silent.
 const (
-	UserEventPayload139Job0SilentFalse UserEventPayload139Job0Silent = false
-	UserEventPayload139Job0SilentTrue  UserEventPayload139Job0Silent = true
+	UserEventPayload140Job0SilentFalse UserEventPayload140Job0Silent = false
+	UserEventPayload140Job0SilentTrue  UserEventPayload140Job0Silent = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0Silent enum.
-func (e UserEventPayload139Job0Silent) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0Silent enum.
+func (e UserEventPayload140Job0Silent) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0SilentFalse:
+	case UserEventPayload140Job0SilentFalse:
 		return true
-	case UserEventPayload139Job0SilentTrue:
+	case UserEventPayload140Job0SilentTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0Type.
+// Defines values for UserEventPayload140Job0Type.
 const (
-	UserEventPayload139Job0TypeBitbucketPush UserEventPayload139Job0Type = "bitbucket-push"
+	UserEventPayload140Job0TypeBitbucketPush UserEventPayload140Job0Type = "bitbucket-push"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0Type enum.
-func (e UserEventPayload139Job0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0Type enum.
+func (e UserEventPayload140Job0Type) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0TypeBitbucketPush:
+	case UserEventPayload140Job0TypeBitbucketPush:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job0WithCache.
+// Defines values for UserEventPayload140Job0WithCache.
 const (
-	UserEventPayload139Job0WithCacheFalse UserEventPayload139Job0WithCache = false
-	UserEventPayload139Job0WithCacheTrue  UserEventPayload139Job0WithCache = true
+	UserEventPayload140Job0WithCacheFalse UserEventPayload140Job0WithCache = false
+	UserEventPayload140Job0WithCacheTrue  UserEventPayload140Job0WithCache = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job0WithCache enum.
-func (e UserEventPayload139Job0WithCache) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job0WithCache enum.
+func (e UserEventPayload140Job0WithCache) Valid() bool {
 	switch e {
-	case UserEventPayload139Job0WithCacheFalse:
+	case UserEventPayload140Job0WithCacheFalse:
 		return true
-	case UserEventPayload139Job0WithCacheTrue:
+	case UserEventPayload140Job0WithCacheTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job1Eventful.
+// Defines values for UserEventPayload140Job1Eventful.
 const (
-	UserEventPayload139Job1EventfulFalse UserEventPayload139Job1Eventful = false
-	UserEventPayload139Job1EventfulTrue  UserEventPayload139Job1Eventful = true
+	UserEventPayload140Job1EventfulFalse UserEventPayload140Job1Eventful = false
+	UserEventPayload140Job1EventfulTrue  UserEventPayload140Job1Eventful = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job1Eventful enum.
-func (e UserEventPayload139Job1Eventful) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job1Eventful enum.
+func (e UserEventPayload140Job1Eventful) Valid() bool {
 	switch e {
-	case UserEventPayload139Job1EventfulFalse:
+	case UserEventPayload140Job1EventfulFalse:
 		return true
-	case UserEventPayload139Job1EventfulTrue:
+	case UserEventPayload140Job1EventfulTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job1GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job1GitCommentsOnCommit.
 const (
-	UserEventPayload139Job1GitCommentsOnCommitFalse UserEventPayload139Job1GitCommentsOnCommit = false
-	UserEventPayload139Job1GitCommentsOnCommitTrue  UserEventPayload139Job1GitCommentsOnCommit = true
+	UserEventPayload140Job1GitCommentsOnCommitFalse UserEventPayload140Job1GitCommentsOnCommit = false
+	UserEventPayload140Job1GitCommentsOnCommitTrue  UserEventPayload140Job1GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job1GitCommentsOnCommit enum.
-func (e UserEventPayload139Job1GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job1GitCommentsOnCommit enum.
+func (e UserEventPayload140Job1GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job1GitCommentsOnCommitFalse:
+	case UserEventPayload140Job1GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job1GitCommentsOnCommitTrue:
+	case UserEventPayload140Job1GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job1GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job1GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job1GitCommentsOnPullRequestFalse UserEventPayload139Job1GitCommentsOnPullRequest = false
-	UserEventPayload139Job1GitCommentsOnPullRequestTrue  UserEventPayload139Job1GitCommentsOnPullRequest = true
+	UserEventPayload140Job1GitCommentsOnPullRequestFalse UserEventPayload140Job1GitCommentsOnPullRequest = false
+	UserEventPayload140Job1GitCommentsOnPullRequestTrue  UserEventPayload140Job1GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job1GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job1GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job1GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job1GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job1GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job1GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job1GitCommentsOnPullRequestTrue:
+	case UserEventPayload140Job1GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job1Provider.
+// Defines values for UserEventPayload140Job1Provider.
 const (
-	UserEventPayload139Job1ProviderBitbucket UserEventPayload139Job1Provider = "bitbucket"
+	UserEventPayload140Job1ProviderBitbucket UserEventPayload140Job1Provider = "bitbucket"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job1Provider enum.
-func (e UserEventPayload139Job1Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job1Provider enum.
+func (e UserEventPayload140Job1Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job1ProviderBitbucket:
+	case UserEventPayload140Job1ProviderBitbucket:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job1Type.
+// Defines values for UserEventPayload140Job1Type.
 const (
-	UserEventPayload139Job1TypeBitbucketNowComment UserEventPayload139Job1Type = "bitbucket-now-comment"
+	UserEventPayload140Job1TypeBitbucketNowComment UserEventPayload140Job1Type = "bitbucket-now-comment"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job1Type enum.
-func (e UserEventPayload139Job1Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job1Type enum.
+func (e UserEventPayload140Job1Type) Valid() bool {
 	switch e {
-	case UserEventPayload139Job1TypeBitbucketNowComment:
+	case UserEventPayload140Job1TypeBitbucketNowComment:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2Authorized.
+// Defines values for UserEventPayload140Job2Authorized.
 const (
-	UserEventPayload139Job2AuthorizedFalse UserEventPayload139Job2Authorized = false
-	UserEventPayload139Job2AuthorizedTrue  UserEventPayload139Job2Authorized = true
+	UserEventPayload140Job2AuthorizedFalse UserEventPayload140Job2Authorized = false
+	UserEventPayload140Job2AuthorizedTrue  UserEventPayload140Job2Authorized = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2Authorized enum.
-func (e UserEventPayload139Job2Authorized) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2Authorized enum.
+func (e UserEventPayload140Job2Authorized) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2AuthorizedFalse:
+	case UserEventPayload140Job2AuthorizedFalse:
 		return true
-	case UserEventPayload139Job2AuthorizedTrue:
+	case UserEventPayload140Job2AuthorizedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2CommitVerification.
+// Defines values for UserEventPayload140Job2CommitVerification.
 const (
-	UserEventPayload139Job2CommitVerificationUnknown    UserEventPayload139Job2CommitVerification = "unknown"
-	UserEventPayload139Job2CommitVerificationUnverified UserEventPayload139Job2CommitVerification = "unverified"
-	UserEventPayload139Job2CommitVerificationVerified   UserEventPayload139Job2CommitVerification = "verified"
+	UserEventPayload140Job2CommitVerificationUnknown    UserEventPayload140Job2CommitVerification = "unknown"
+	UserEventPayload140Job2CommitVerificationUnverified UserEventPayload140Job2CommitVerification = "unverified"
+	UserEventPayload140Job2CommitVerificationVerified   UserEventPayload140Job2CommitVerification = "verified"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2CommitVerification enum.
-func (e UserEventPayload139Job2CommitVerification) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2CommitVerification enum.
+func (e UserEventPayload140Job2CommitVerification) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2CommitVerificationUnknown:
+	case UserEventPayload140Job2CommitVerificationUnknown:
 		return true
-	case UserEventPayload139Job2CommitVerificationUnverified:
+	case UserEventPayload140Job2CommitVerificationUnverified:
 		return true
-	case UserEventPayload139Job2CommitVerificationVerified:
+	case UserEventPayload140Job2CommitVerificationVerified:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2Eventful.
+// Defines values for UserEventPayload140Job2Eventful.
 const (
-	UserEventPayload139Job2EventfulFalse UserEventPayload139Job2Eventful = false
-	UserEventPayload139Job2EventfulTrue  UserEventPayload139Job2Eventful = true
+	UserEventPayload140Job2EventfulFalse UserEventPayload140Job2Eventful = false
+	UserEventPayload140Job2EventfulTrue  UserEventPayload140Job2Eventful = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2Eventful enum.
-func (e UserEventPayload139Job2Eventful) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2Eventful enum.
+func (e UserEventPayload140Job2Eventful) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2EventfulFalse:
+	case UserEventPayload140Job2EventfulFalse:
 		return true
-	case UserEventPayload139Job2EventfulTrue:
+	case UserEventPayload140Job2EventfulTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2ForceNew.
+// Defines values for UserEventPayload140Job2ForceNew.
 const (
-	UserEventPayload139Job2ForceNewFalse UserEventPayload139Job2ForceNew = false
-	UserEventPayload139Job2ForceNewTrue  UserEventPayload139Job2ForceNew = true
+	UserEventPayload140Job2ForceNewFalse UserEventPayload140Job2ForceNew = false
+	UserEventPayload140Job2ForceNewTrue  UserEventPayload140Job2ForceNew = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2ForceNew enum.
-func (e UserEventPayload139Job2ForceNew) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2ForceNew enum.
+func (e UserEventPayload140Job2ForceNew) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2ForceNewFalse:
+	case UserEventPayload140Job2ForceNewFalse:
 		return true
-	case UserEventPayload139Job2ForceNewTrue:
+	case UserEventPayload140Job2ForceNewTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job2GitCommentsOnCommit.
 const (
-	UserEventPayload139Job2GitCommentsOnCommitFalse UserEventPayload139Job2GitCommentsOnCommit = false
-	UserEventPayload139Job2GitCommentsOnCommitTrue  UserEventPayload139Job2GitCommentsOnCommit = true
+	UserEventPayload140Job2GitCommentsOnCommitFalse UserEventPayload140Job2GitCommentsOnCommit = false
+	UserEventPayload140Job2GitCommentsOnCommitTrue  UserEventPayload140Job2GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2GitCommentsOnCommit enum.
-func (e UserEventPayload139Job2GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2GitCommentsOnCommit enum.
+func (e UserEventPayload140Job2GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2GitCommentsOnCommitFalse:
+	case UserEventPayload140Job2GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job2GitCommentsOnCommitTrue:
+	case UserEventPayload140Job2GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job2GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job2GitCommentsOnPullRequestFalse UserEventPayload139Job2GitCommentsOnPullRequest = false
-	UserEventPayload139Job2GitCommentsOnPullRequestTrue  UserEventPayload139Job2GitCommentsOnPullRequest = true
+	UserEventPayload140Job2GitCommentsOnPullRequestFalse UserEventPayload140Job2GitCommentsOnPullRequest = false
+	UserEventPayload140Job2GitCommentsOnPullRequestTrue  UserEventPayload140Job2GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job2GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job2GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job2GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job2GitCommentsOnPullRequestTrue:
+	case UserEventPayload140Job2GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2GitHashtagVercel.
+// Defines values for UserEventPayload140Job2GitHashtagVercel.
 const (
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload139Job2GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload139Job2GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload139Job2GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload139Job2GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload139Job2GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELSKIP                          UserEventPayload139Job2GitHashtagVercel = "#VERCEL_SKIP"
-	UserEventPayload139Job2GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload139Job2GitHashtagVercel = "#VERCEL_V0_MESSAGE"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload140Job2GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload140Job2GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload140Job2GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload140Job2GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload140Job2GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELSKIP                          UserEventPayload140Job2GitHashtagVercel = "#VERCEL_SKIP"
+	UserEventPayload140Job2GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload140Job2GitHashtagVercel = "#VERCEL_V0_MESSAGE"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2GitHashtagVercel enum.
-func (e UserEventPayload139Job2GitHashtagVercel) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2GitHashtagVercel enum.
+func (e UserEventPayload140Job2GitHashtagVercel) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDMACHINETURBO:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDMACHINETURBO:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO1:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO1:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO10:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO10:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO2:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO2:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO3:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO3:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO4:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO4:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO5:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO5:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO6:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO6:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO7:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO7:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO8:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO8:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELBUILDPRIO9:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELBUILDPRIO9:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELSKIP:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELSKIP:
 		return true
-	case UserEventPayload139Job2GitHashtagVercelHashVERCELV0MESSAGE:
+	case UserEventPayload140Job2GitHashtagVercelHashVERCELV0MESSAGE:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2IsManualGitDeploy.
+// Defines values for UserEventPayload140Job2IsManualGitDeploy.
 const (
-	UserEventPayload139Job2IsManualGitDeployFalse UserEventPayload139Job2IsManualGitDeploy = false
-	UserEventPayload139Job2IsManualGitDeployTrue  UserEventPayload139Job2IsManualGitDeploy = true
+	UserEventPayload140Job2IsManualGitDeployFalse UserEventPayload140Job2IsManualGitDeploy = false
+	UserEventPayload140Job2IsManualGitDeployTrue  UserEventPayload140Job2IsManualGitDeploy = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2IsManualGitDeploy enum.
-func (e UserEventPayload139Job2IsManualGitDeploy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2IsManualGitDeploy enum.
+func (e UserEventPayload140Job2IsManualGitDeploy) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2IsManualGitDeployFalse:
+	case UserEventPayload140Job2IsManualGitDeployFalse:
 		return true
-	case UserEventPayload139Job2IsManualGitDeployTrue:
+	case UserEventPayload140Job2IsManualGitDeployTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2IsPrivate.
+// Defines values for UserEventPayload140Job2IsPrivate.
 const (
-	UserEventPayload139Job2IsPrivateFalse UserEventPayload139Job2IsPrivate = false
-	UserEventPayload139Job2IsPrivateTrue  UserEventPayload139Job2IsPrivate = true
+	UserEventPayload140Job2IsPrivateFalse UserEventPayload140Job2IsPrivate = false
+	UserEventPayload140Job2IsPrivateTrue  UserEventPayload140Job2IsPrivate = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2IsPrivate enum.
-func (e UserEventPayload139Job2IsPrivate) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2IsPrivate enum.
+func (e UserEventPayload140Job2IsPrivate) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2IsPrivateFalse:
+	case UserEventPayload140Job2IsPrivateFalse:
 		return true
-	case UserEventPayload139Job2IsPrivateTrue:
+	case UserEventPayload140Job2IsPrivateTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2NsnbSideEffectAction.
+// Defines values for UserEventPayload140Job2NsnbSideEffectAction.
 const (
-	UserEventPayload139Job2NsnbSideEffectActionAutoApprovedMember        UserEventPayload139Job2NsnbSideEffectAction = "auto-approved-member"
-	UserEventPayload139Job2NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload139Job2NsnbSideEffectAction = "auto-approved-pending-invite"
+	UserEventPayload140Job2NsnbSideEffectActionAutoApprovedMember        UserEventPayload140Job2NsnbSideEffectAction = "auto-approved-member"
+	UserEventPayload140Job2NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload140Job2NsnbSideEffectAction = "auto-approved-pending-invite"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2NsnbSideEffectAction enum.
-func (e UserEventPayload139Job2NsnbSideEffectAction) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2NsnbSideEffectAction enum.
+func (e UserEventPayload140Job2NsnbSideEffectAction) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2NsnbSideEffectActionAutoApprovedMember:
+	case UserEventPayload140Job2NsnbSideEffectActionAutoApprovedMember:
 		return true
-	case UserEventPayload139Job2NsnbSideEffectActionAutoApprovedPendingInvite:
+	case UserEventPayload140Job2NsnbSideEffectActionAutoApprovedPendingInvite:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2Provider.
+// Defines values for UserEventPayload140Job2Provider.
 const (
-	UserEventPayload139Job2ProviderGithub           UserEventPayload139Job2Provider = "github"
-	UserEventPayload139Job2ProviderGithubCustomHost UserEventPayload139Job2Provider = "github-custom-host"
-	UserEventPayload139Job2ProviderGithubLimited    UserEventPayload139Job2Provider = "github-limited"
+	UserEventPayload140Job2ProviderGithub           UserEventPayload140Job2Provider = "github"
+	UserEventPayload140Job2ProviderGithubCustomHost UserEventPayload140Job2Provider = "github-custom-host"
+	UserEventPayload140Job2ProviderGithubLimited    UserEventPayload140Job2Provider = "github-limited"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2Provider enum.
-func (e UserEventPayload139Job2Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2Provider enum.
+func (e UserEventPayload140Job2Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2ProviderGithub:
+	case UserEventPayload140Job2ProviderGithub:
 		return true
-	case UserEventPayload139Job2ProviderGithubCustomHost:
+	case UserEventPayload140Job2ProviderGithubCustomHost:
 		return true
-	case UserEventPayload139Job2ProviderGithubLimited:
+	case UserEventPayload140Job2ProviderGithubLimited:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2Type.
+// Defines values for UserEventPayload140Job2Type.
 const (
-	UserEventPayload139Job2TypePr UserEventPayload139Job2Type = "pr"
+	UserEventPayload140Job2TypePr UserEventPayload140Job2Type = "pr"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2Type enum.
-func (e UserEventPayload139Job2Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2Type enum.
+func (e UserEventPayload140Job2Type) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2TypePr:
+	case UserEventPayload140Job2TypePr:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job2WithCache.
+// Defines values for UserEventPayload140Job2WithCache.
 const (
-	UserEventPayload139Job2WithCacheFalse UserEventPayload139Job2WithCache = false
-	UserEventPayload139Job2WithCacheTrue  UserEventPayload139Job2WithCache = true
+	UserEventPayload140Job2WithCacheFalse UserEventPayload140Job2WithCache = false
+	UserEventPayload140Job2WithCacheTrue  UserEventPayload140Job2WithCache = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job2WithCache enum.
-func (e UserEventPayload139Job2WithCache) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job2WithCache enum.
+func (e UserEventPayload140Job2WithCache) Valid() bool {
 	switch e {
-	case UserEventPayload139Job2WithCacheFalse:
+	case UserEventPayload140Job2WithCacheFalse:
 		return true
-	case UserEventPayload139Job2WithCacheTrue:
+	case UserEventPayload140Job2WithCacheTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3Authorized.
+// Defines values for UserEventPayload140Job3Authorized.
 const (
-	UserEventPayload139Job3AuthorizedFalse UserEventPayload139Job3Authorized = false
-	UserEventPayload139Job3AuthorizedTrue  UserEventPayload139Job3Authorized = true
+	UserEventPayload140Job3AuthorizedFalse UserEventPayload140Job3Authorized = false
+	UserEventPayload140Job3AuthorizedTrue  UserEventPayload140Job3Authorized = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3Authorized enum.
-func (e UserEventPayload139Job3Authorized) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3Authorized enum.
+func (e UserEventPayload140Job3Authorized) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3AuthorizedFalse:
+	case UserEventPayload140Job3AuthorizedFalse:
 		return true
-	case UserEventPayload139Job3AuthorizedTrue:
+	case UserEventPayload140Job3AuthorizedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3CommitVerification.
+// Defines values for UserEventPayload140Job3CommitVerification.
 const (
-	UserEventPayload139Job3CommitVerificationUnknown    UserEventPayload139Job3CommitVerification = "unknown"
-	UserEventPayload139Job3CommitVerificationUnverified UserEventPayload139Job3CommitVerification = "unverified"
-	UserEventPayload139Job3CommitVerificationVerified   UserEventPayload139Job3CommitVerification = "verified"
+	UserEventPayload140Job3CommitVerificationUnknown    UserEventPayload140Job3CommitVerification = "unknown"
+	UserEventPayload140Job3CommitVerificationUnverified UserEventPayload140Job3CommitVerification = "unverified"
+	UserEventPayload140Job3CommitVerificationVerified   UserEventPayload140Job3CommitVerification = "verified"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3CommitVerification enum.
-func (e UserEventPayload139Job3CommitVerification) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3CommitVerification enum.
+func (e UserEventPayload140Job3CommitVerification) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3CommitVerificationUnknown:
+	case UserEventPayload140Job3CommitVerificationUnknown:
 		return true
-	case UserEventPayload139Job3CommitVerificationUnverified:
+	case UserEventPayload140Job3CommitVerificationUnverified:
 		return true
-	case UserEventPayload139Job3CommitVerificationVerified:
+	case UserEventPayload140Job3CommitVerificationVerified:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3Eventful.
+// Defines values for UserEventPayload140Job3Eventful.
 const (
-	UserEventPayload139Job3EventfulFalse UserEventPayload139Job3Eventful = false
-	UserEventPayload139Job3EventfulTrue  UserEventPayload139Job3Eventful = true
+	UserEventPayload140Job3EventfulFalse UserEventPayload140Job3Eventful = false
+	UserEventPayload140Job3EventfulTrue  UserEventPayload140Job3Eventful = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3Eventful enum.
-func (e UserEventPayload139Job3Eventful) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3Eventful enum.
+func (e UserEventPayload140Job3Eventful) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3EventfulFalse:
+	case UserEventPayload140Job3EventfulFalse:
 		return true
-	case UserEventPayload139Job3EventfulTrue:
+	case UserEventPayload140Job3EventfulTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3ForceNew.
+// Defines values for UserEventPayload140Job3ForceNew.
 const (
-	UserEventPayload139Job3ForceNewFalse UserEventPayload139Job3ForceNew = false
-	UserEventPayload139Job3ForceNewTrue  UserEventPayload139Job3ForceNew = true
+	UserEventPayload140Job3ForceNewFalse UserEventPayload140Job3ForceNew = false
+	UserEventPayload140Job3ForceNewTrue  UserEventPayload140Job3ForceNew = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3ForceNew enum.
-func (e UserEventPayload139Job3ForceNew) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3ForceNew enum.
+func (e UserEventPayload140Job3ForceNew) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3ForceNewFalse:
+	case UserEventPayload140Job3ForceNewFalse:
 		return true
-	case UserEventPayload139Job3ForceNewTrue:
+	case UserEventPayload140Job3ForceNewTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3Forced.
+// Defines values for UserEventPayload140Job3Forced.
 const (
-	UserEventPayload139Job3ForcedFalse UserEventPayload139Job3Forced = false
-	UserEventPayload139Job3ForcedTrue  UserEventPayload139Job3Forced = true
+	UserEventPayload140Job3ForcedFalse UserEventPayload140Job3Forced = false
+	UserEventPayload140Job3ForcedTrue  UserEventPayload140Job3Forced = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3Forced enum.
-func (e UserEventPayload139Job3Forced) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3Forced enum.
+func (e UserEventPayload140Job3Forced) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3ForcedFalse:
+	case UserEventPayload140Job3ForcedFalse:
 		return true
-	case UserEventPayload139Job3ForcedTrue:
+	case UserEventPayload140Job3ForcedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job3GitCommentsOnCommit.
 const (
-	UserEventPayload139Job3GitCommentsOnCommitFalse UserEventPayload139Job3GitCommentsOnCommit = false
-	UserEventPayload139Job3GitCommentsOnCommitTrue  UserEventPayload139Job3GitCommentsOnCommit = true
+	UserEventPayload140Job3GitCommentsOnCommitFalse UserEventPayload140Job3GitCommentsOnCommit = false
+	UserEventPayload140Job3GitCommentsOnCommitTrue  UserEventPayload140Job3GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3GitCommentsOnCommit enum.
-func (e UserEventPayload139Job3GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3GitCommentsOnCommit enum.
+func (e UserEventPayload140Job3GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3GitCommentsOnCommitFalse:
+	case UserEventPayload140Job3GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job3GitCommentsOnCommitTrue:
+	case UserEventPayload140Job3GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job3GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job3GitCommentsOnPullRequestFalse UserEventPayload139Job3GitCommentsOnPullRequest = false
-	UserEventPayload139Job3GitCommentsOnPullRequestTrue  UserEventPayload139Job3GitCommentsOnPullRequest = true
+	UserEventPayload140Job3GitCommentsOnPullRequestFalse UserEventPayload140Job3GitCommentsOnPullRequest = false
+	UserEventPayload140Job3GitCommentsOnPullRequestTrue  UserEventPayload140Job3GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job3GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job3GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job3GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job3GitCommentsOnPullRequestTrue:
+	case UserEventPayload140Job3GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3GitHashtagVercel.
+// Defines values for UserEventPayload140Job3GitHashtagVercel.
 const (
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload139Job3GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload139Job3GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload139Job3GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload139Job3GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload139Job3GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELSKIP                          UserEventPayload139Job3GitHashtagVercel = "#VERCEL_SKIP"
-	UserEventPayload139Job3GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload139Job3GitHashtagVercel = "#VERCEL_V0_MESSAGE"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload140Job3GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload140Job3GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload140Job3GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload140Job3GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload140Job3GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELSKIP                          UserEventPayload140Job3GitHashtagVercel = "#VERCEL_SKIP"
+	UserEventPayload140Job3GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload140Job3GitHashtagVercel = "#VERCEL_V0_MESSAGE"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3GitHashtagVercel enum.
-func (e UserEventPayload139Job3GitHashtagVercel) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3GitHashtagVercel enum.
+func (e UserEventPayload140Job3GitHashtagVercel) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDMACHINETURBO:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDMACHINETURBO:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO1:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO1:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO10:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO10:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO2:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO2:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO3:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO3:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO4:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO4:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO5:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO5:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO6:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO6:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO7:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO7:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO8:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO8:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELBUILDPRIO9:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELBUILDPRIO9:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELSKIP:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELSKIP:
 		return true
-	case UserEventPayload139Job3GitHashtagVercelHashVERCELV0MESSAGE:
+	case UserEventPayload140Job3GitHashtagVercelHashVERCELV0MESSAGE:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3IsManualGitDeploy.
+// Defines values for UserEventPayload140Job3IsManualGitDeploy.
 const (
-	UserEventPayload139Job3IsManualGitDeployFalse UserEventPayload139Job3IsManualGitDeploy = false
-	UserEventPayload139Job3IsManualGitDeployTrue  UserEventPayload139Job3IsManualGitDeploy = true
+	UserEventPayload140Job3IsManualGitDeployFalse UserEventPayload140Job3IsManualGitDeploy = false
+	UserEventPayload140Job3IsManualGitDeployTrue  UserEventPayload140Job3IsManualGitDeploy = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3IsManualGitDeploy enum.
-func (e UserEventPayload139Job3IsManualGitDeploy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3IsManualGitDeploy enum.
+func (e UserEventPayload140Job3IsManualGitDeploy) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3IsManualGitDeployFalse:
+	case UserEventPayload140Job3IsManualGitDeployFalse:
 		return true
-	case UserEventPayload139Job3IsManualGitDeployTrue:
+	case UserEventPayload140Job3IsManualGitDeployTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3IsPrivate.
+// Defines values for UserEventPayload140Job3IsPrivate.
 const (
-	UserEventPayload139Job3IsPrivateFalse UserEventPayload139Job3IsPrivate = false
-	UserEventPayload139Job3IsPrivateTrue  UserEventPayload139Job3IsPrivate = true
+	UserEventPayload140Job3IsPrivateFalse UserEventPayload140Job3IsPrivate = false
+	UserEventPayload140Job3IsPrivateTrue  UserEventPayload140Job3IsPrivate = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3IsPrivate enum.
-func (e UserEventPayload139Job3IsPrivate) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3IsPrivate enum.
+func (e UserEventPayload140Job3IsPrivate) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3IsPrivateFalse:
+	case UserEventPayload140Job3IsPrivateFalse:
 		return true
-	case UserEventPayload139Job3IsPrivateTrue:
+	case UserEventPayload140Job3IsPrivateTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3NsnbSideEffectAction.
+// Defines values for UserEventPayload140Job3NsnbSideEffectAction.
 const (
-	UserEventPayload139Job3NsnbSideEffectActionAutoApprovedMember        UserEventPayload139Job3NsnbSideEffectAction = "auto-approved-member"
-	UserEventPayload139Job3NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload139Job3NsnbSideEffectAction = "auto-approved-pending-invite"
+	UserEventPayload140Job3NsnbSideEffectActionAutoApprovedMember        UserEventPayload140Job3NsnbSideEffectAction = "auto-approved-member"
+	UserEventPayload140Job3NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload140Job3NsnbSideEffectAction = "auto-approved-pending-invite"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3NsnbSideEffectAction enum.
-func (e UserEventPayload139Job3NsnbSideEffectAction) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3NsnbSideEffectAction enum.
+func (e UserEventPayload140Job3NsnbSideEffectAction) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3NsnbSideEffectActionAutoApprovedMember:
+	case UserEventPayload140Job3NsnbSideEffectActionAutoApprovedMember:
 		return true
-	case UserEventPayload139Job3NsnbSideEffectActionAutoApprovedPendingInvite:
+	case UserEventPayload140Job3NsnbSideEffectActionAutoApprovedPendingInvite:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3Provider.
+// Defines values for UserEventPayload140Job3Provider.
 const (
-	UserEventPayload139Job3ProviderGithub           UserEventPayload139Job3Provider = "github"
-	UserEventPayload139Job3ProviderGithubCustomHost UserEventPayload139Job3Provider = "github-custom-host"
-	UserEventPayload139Job3ProviderGithubLimited    UserEventPayload139Job3Provider = "github-limited"
+	UserEventPayload140Job3ProviderGithub           UserEventPayload140Job3Provider = "github"
+	UserEventPayload140Job3ProviderGithubCustomHost UserEventPayload140Job3Provider = "github-custom-host"
+	UserEventPayload140Job3ProviderGithubLimited    UserEventPayload140Job3Provider = "github-limited"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3Provider enum.
-func (e UserEventPayload139Job3Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3Provider enum.
+func (e UserEventPayload140Job3Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3ProviderGithub:
+	case UserEventPayload140Job3ProviderGithub:
 		return true
-	case UserEventPayload139Job3ProviderGithubCustomHost:
+	case UserEventPayload140Job3ProviderGithubCustomHost:
 		return true
-	case UserEventPayload139Job3ProviderGithubLimited:
+	case UserEventPayload140Job3ProviderGithubLimited:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3Type.
+// Defines values for UserEventPayload140Job3Type.
 const (
-	UserEventPayload139Job3TypePush UserEventPayload139Job3Type = "push"
+	UserEventPayload140Job3TypePush UserEventPayload140Job3Type = "push"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3Type enum.
-func (e UserEventPayload139Job3Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3Type enum.
+func (e UserEventPayload140Job3Type) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3TypePush:
+	case UserEventPayload140Job3TypePush:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job3WithCache.
+// Defines values for UserEventPayload140Job3WithCache.
 const (
-	UserEventPayload139Job3WithCacheFalse UserEventPayload139Job3WithCache = false
-	UserEventPayload139Job3WithCacheTrue  UserEventPayload139Job3WithCache = true
+	UserEventPayload140Job3WithCacheFalse UserEventPayload140Job3WithCache = false
+	UserEventPayload140Job3WithCacheTrue  UserEventPayload140Job3WithCache = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job3WithCache enum.
-func (e UserEventPayload139Job3WithCache) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job3WithCache enum.
+func (e UserEventPayload140Job3WithCache) Valid() bool {
 	switch e {
-	case UserEventPayload139Job3WithCacheFalse:
+	case UserEventPayload140Job3WithCacheFalse:
 		return true
-	case UserEventPayload139Job3WithCacheTrue:
+	case UserEventPayload140Job3WithCacheTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job4Eventful.
+// Defines values for UserEventPayload140Job4Eventful.
 const (
-	UserEventPayload139Job4EventfulFalse UserEventPayload139Job4Eventful = false
-	UserEventPayload139Job4EventfulTrue  UserEventPayload139Job4Eventful = true
+	UserEventPayload140Job4EventfulFalse UserEventPayload140Job4Eventful = false
+	UserEventPayload140Job4EventfulTrue  UserEventPayload140Job4Eventful = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job4Eventful enum.
-func (e UserEventPayload139Job4Eventful) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job4Eventful enum.
+func (e UserEventPayload140Job4Eventful) Valid() bool {
 	switch e {
-	case UserEventPayload139Job4EventfulFalse:
+	case UserEventPayload140Job4EventfulFalse:
 		return true
-	case UserEventPayload139Job4EventfulTrue:
+	case UserEventPayload140Job4EventfulTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job4GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job4GitCommentsOnCommit.
 const (
-	UserEventPayload139Job4GitCommentsOnCommitFalse UserEventPayload139Job4GitCommentsOnCommit = false
-	UserEventPayload139Job4GitCommentsOnCommitTrue  UserEventPayload139Job4GitCommentsOnCommit = true
+	UserEventPayload140Job4GitCommentsOnCommitFalse UserEventPayload140Job4GitCommentsOnCommit = false
+	UserEventPayload140Job4GitCommentsOnCommitTrue  UserEventPayload140Job4GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job4GitCommentsOnCommit enum.
-func (e UserEventPayload139Job4GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job4GitCommentsOnCommit enum.
+func (e UserEventPayload140Job4GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job4GitCommentsOnCommitFalse:
+	case UserEventPayload140Job4GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job4GitCommentsOnCommitTrue:
+	case UserEventPayload140Job4GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job4GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job4GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job4GitCommentsOnPullRequestFalse UserEventPayload139Job4GitCommentsOnPullRequest = false
-	UserEventPayload139Job4GitCommentsOnPullRequestTrue  UserEventPayload139Job4GitCommentsOnPullRequest = true
+	UserEventPayload140Job4GitCommentsOnPullRequestFalse UserEventPayload140Job4GitCommentsOnPullRequest = false
+	UserEventPayload140Job4GitCommentsOnPullRequestTrue  UserEventPayload140Job4GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job4GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job4GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job4GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job4GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job4GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job4GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job4GitCommentsOnPullRequestTrue:
+	case UserEventPayload140Job4GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job4IsPrivate.
+// Defines values for UserEventPayload140Job4IsPrivate.
 const (
-	UserEventPayload139Job4IsPrivateFalse UserEventPayload139Job4IsPrivate = false
-	UserEventPayload139Job4IsPrivateTrue  UserEventPayload139Job4IsPrivate = true
+	UserEventPayload140Job4IsPrivateFalse UserEventPayload140Job4IsPrivate = false
+	UserEventPayload140Job4IsPrivateTrue  UserEventPayload140Job4IsPrivate = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job4IsPrivate enum.
-func (e UserEventPayload139Job4IsPrivate) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job4IsPrivate enum.
+func (e UserEventPayload140Job4IsPrivate) Valid() bool {
 	switch e {
-	case UserEventPayload139Job4IsPrivateFalse:
+	case UserEventPayload140Job4IsPrivateFalse:
 		return true
-	case UserEventPayload139Job4IsPrivateTrue:
+	case UserEventPayload140Job4IsPrivateTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job4Provider.
+// Defines values for UserEventPayload140Job4Provider.
 const (
-	UserEventPayload139Job4ProviderGithub           UserEventPayload139Job4Provider = "github"
-	UserEventPayload139Job4ProviderGithubCustomHost UserEventPayload139Job4Provider = "github-custom-host"
-	UserEventPayload139Job4ProviderGithubLimited    UserEventPayload139Job4Provider = "github-limited"
+	UserEventPayload140Job4ProviderGithub           UserEventPayload140Job4Provider = "github"
+	UserEventPayload140Job4ProviderGithubCustomHost UserEventPayload140Job4Provider = "github-custom-host"
+	UserEventPayload140Job4ProviderGithubLimited    UserEventPayload140Job4Provider = "github-limited"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job4Provider enum.
-func (e UserEventPayload139Job4Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job4Provider enum.
+func (e UserEventPayload140Job4Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job4ProviderGithub:
+	case UserEventPayload140Job4ProviderGithub:
 		return true
-	case UserEventPayload139Job4ProviderGithubCustomHost:
+	case UserEventPayload140Job4ProviderGithubCustomHost:
 		return true
-	case UserEventPayload139Job4ProviderGithubLimited:
+	case UserEventPayload140Job4ProviderGithubLimited:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job4Type.
+// Defines values for UserEventPayload140Job4Type.
 const (
-	UserEventPayload139Job4TypeNowComment UserEventPayload139Job4Type = "now-comment"
+	UserEventPayload140Job4TypeNowComment UserEventPayload140Job4Type = "now-comment"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job4Type enum.
-func (e UserEventPayload139Job4Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job4Type enum.
+func (e UserEventPayload140Job4Type) Valid() bool {
 	switch e {
-	case UserEventPayload139Job4TypeNowComment:
+	case UserEventPayload140Job4TypeNowComment:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5Authorized.
+// Defines values for UserEventPayload140Job5Authorized.
 const (
-	UserEventPayload139Job5AuthorizedFalse UserEventPayload139Job5Authorized = false
-	UserEventPayload139Job5AuthorizedTrue  UserEventPayload139Job5Authorized = true
+	UserEventPayload140Job5AuthorizedFalse UserEventPayload140Job5Authorized = false
+	UserEventPayload140Job5AuthorizedTrue  UserEventPayload140Job5Authorized = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5Authorized enum.
-func (e UserEventPayload139Job5Authorized) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5Authorized enum.
+func (e UserEventPayload140Job5Authorized) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5AuthorizedFalse:
+	case UserEventPayload140Job5AuthorizedFalse:
 		return true
-	case UserEventPayload139Job5AuthorizedTrue:
+	case UserEventPayload140Job5AuthorizedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5CommitVerification.
+// Defines values for UserEventPayload140Job5CommitVerification.
 const (
-	UserEventPayload139Job5CommitVerificationUnknown    UserEventPayload139Job5CommitVerification = "unknown"
-	UserEventPayload139Job5CommitVerificationUnverified UserEventPayload139Job5CommitVerification = "unverified"
-	UserEventPayload139Job5CommitVerificationVerified   UserEventPayload139Job5CommitVerification = "verified"
+	UserEventPayload140Job5CommitVerificationUnknown    UserEventPayload140Job5CommitVerification = "unknown"
+	UserEventPayload140Job5CommitVerificationUnverified UserEventPayload140Job5CommitVerification = "unverified"
+	UserEventPayload140Job5CommitVerificationVerified   UserEventPayload140Job5CommitVerification = "verified"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5CommitVerification enum.
-func (e UserEventPayload139Job5CommitVerification) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5CommitVerification enum.
+func (e UserEventPayload140Job5CommitVerification) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5CommitVerificationUnknown:
+	case UserEventPayload140Job5CommitVerificationUnknown:
 		return true
-	case UserEventPayload139Job5CommitVerificationUnverified:
+	case UserEventPayload140Job5CommitVerificationUnverified:
 		return true
-	case UserEventPayload139Job5CommitVerificationVerified:
+	case UserEventPayload140Job5CommitVerificationVerified:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5Eventful.
+// Defines values for UserEventPayload140Job5Eventful.
 const (
-	UserEventPayload139Job5EventfulFalse UserEventPayload139Job5Eventful = false
-	UserEventPayload139Job5EventfulTrue  UserEventPayload139Job5Eventful = true
+	UserEventPayload140Job5EventfulFalse UserEventPayload140Job5Eventful = false
+	UserEventPayload140Job5EventfulTrue  UserEventPayload140Job5Eventful = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5Eventful enum.
-func (e UserEventPayload139Job5Eventful) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5Eventful enum.
+func (e UserEventPayload140Job5Eventful) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5EventfulFalse:
+	case UserEventPayload140Job5EventfulFalse:
 		return true
-	case UserEventPayload139Job5EventfulTrue:
+	case UserEventPayload140Job5EventfulTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5ForceNew.
+// Defines values for UserEventPayload140Job5ForceNew.
 const (
-	UserEventPayload139Job5ForceNewFalse UserEventPayload139Job5ForceNew = false
-	UserEventPayload139Job5ForceNewTrue  UserEventPayload139Job5ForceNew = true
+	UserEventPayload140Job5ForceNewFalse UserEventPayload140Job5ForceNew = false
+	UserEventPayload140Job5ForceNewTrue  UserEventPayload140Job5ForceNew = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5ForceNew enum.
-func (e UserEventPayload139Job5ForceNew) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5ForceNew enum.
+func (e UserEventPayload140Job5ForceNew) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5ForceNewFalse:
+	case UserEventPayload140Job5ForceNewFalse:
 		return true
-	case UserEventPayload139Job5ForceNewTrue:
+	case UserEventPayload140Job5ForceNewTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job5GitCommentsOnCommit.
 const (
-	UserEventPayload139Job5GitCommentsOnCommitFalse UserEventPayload139Job5GitCommentsOnCommit = false
-	UserEventPayload139Job5GitCommentsOnCommitTrue  UserEventPayload139Job5GitCommentsOnCommit = true
+	UserEventPayload140Job5GitCommentsOnCommitFalse UserEventPayload140Job5GitCommentsOnCommit = false
+	UserEventPayload140Job5GitCommentsOnCommitTrue  UserEventPayload140Job5GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5GitCommentsOnCommit enum.
-func (e UserEventPayload139Job5GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5GitCommentsOnCommit enum.
+func (e UserEventPayload140Job5GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5GitCommentsOnCommitFalse:
+	case UserEventPayload140Job5GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job5GitCommentsOnCommitTrue:
+	case UserEventPayload140Job5GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job5GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job5GitCommentsOnPullRequestFalse UserEventPayload139Job5GitCommentsOnPullRequest = false
-	UserEventPayload139Job5GitCommentsOnPullRequestTrue  UserEventPayload139Job5GitCommentsOnPullRequest = true
+	UserEventPayload140Job5GitCommentsOnPullRequestFalse UserEventPayload140Job5GitCommentsOnPullRequest = false
+	UserEventPayload140Job5GitCommentsOnPullRequestTrue  UserEventPayload140Job5GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job5GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job5GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job5GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job5GitCommentsOnPullRequestTrue:
+	case UserEventPayload140Job5GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5GitHashtagVercel.
+// Defines values for UserEventPayload140Job5GitHashtagVercel.
 const (
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload139Job5GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload139Job5GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload139Job5GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload139Job5GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload139Job5GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELSKIP                          UserEventPayload139Job5GitHashtagVercel = "#VERCEL_SKIP"
-	UserEventPayload139Job5GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload139Job5GitHashtagVercel = "#VERCEL_V0_MESSAGE"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload140Job5GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload140Job5GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload140Job5GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload140Job5GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload140Job5GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELSKIP                          UserEventPayload140Job5GitHashtagVercel = "#VERCEL_SKIP"
+	UserEventPayload140Job5GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload140Job5GitHashtagVercel = "#VERCEL_V0_MESSAGE"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5GitHashtagVercel enum.
-func (e UserEventPayload139Job5GitHashtagVercel) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5GitHashtagVercel enum.
+func (e UserEventPayload140Job5GitHashtagVercel) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDMACHINETURBO:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDMACHINETURBO:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO1:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO1:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO10:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO10:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO2:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO2:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO3:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO3:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO4:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO4:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO5:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO5:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO6:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO6:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO7:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO7:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO8:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO8:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELBUILDPRIO9:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELBUILDPRIO9:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELSKIP:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELSKIP:
 		return true
-	case UserEventPayload139Job5GitHashtagVercelHashVERCELV0MESSAGE:
+	case UserEventPayload140Job5GitHashtagVercelHashVERCELV0MESSAGE:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5IsManualGitDeploy.
+// Defines values for UserEventPayload140Job5IsManualGitDeploy.
 const (
-	UserEventPayload139Job5IsManualGitDeployFalse UserEventPayload139Job5IsManualGitDeploy = false
-	UserEventPayload139Job5IsManualGitDeployTrue  UserEventPayload139Job5IsManualGitDeploy = true
+	UserEventPayload140Job5IsManualGitDeployFalse UserEventPayload140Job5IsManualGitDeploy = false
+	UserEventPayload140Job5IsManualGitDeployTrue  UserEventPayload140Job5IsManualGitDeploy = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5IsManualGitDeploy enum.
-func (e UserEventPayload139Job5IsManualGitDeploy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5IsManualGitDeploy enum.
+func (e UserEventPayload140Job5IsManualGitDeploy) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5IsManualGitDeployFalse:
+	case UserEventPayload140Job5IsManualGitDeployFalse:
 		return true
-	case UserEventPayload139Job5IsManualGitDeployTrue:
+	case UserEventPayload140Job5IsManualGitDeployTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5NsnbSideEffectAction.
+// Defines values for UserEventPayload140Job5NsnbSideEffectAction.
 const (
-	UserEventPayload139Job5NsnbSideEffectActionAutoApprovedMember        UserEventPayload139Job5NsnbSideEffectAction = "auto-approved-member"
-	UserEventPayload139Job5NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload139Job5NsnbSideEffectAction = "auto-approved-pending-invite"
+	UserEventPayload140Job5NsnbSideEffectActionAutoApprovedMember        UserEventPayload140Job5NsnbSideEffectAction = "auto-approved-member"
+	UserEventPayload140Job5NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload140Job5NsnbSideEffectAction = "auto-approved-pending-invite"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5NsnbSideEffectAction enum.
-func (e UserEventPayload139Job5NsnbSideEffectAction) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5NsnbSideEffectAction enum.
+func (e UserEventPayload140Job5NsnbSideEffectAction) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5NsnbSideEffectActionAutoApprovedMember:
+	case UserEventPayload140Job5NsnbSideEffectActionAutoApprovedMember:
 		return true
-	case UserEventPayload139Job5NsnbSideEffectActionAutoApprovedPendingInvite:
+	case UserEventPayload140Job5NsnbSideEffectActionAutoApprovedPendingInvite:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5Provider.
+// Defines values for UserEventPayload140Job5Provider.
 const (
-	UserEventPayload139Job5ProviderGitlab UserEventPayload139Job5Provider = "gitlab"
+	UserEventPayload140Job5ProviderGitlab UserEventPayload140Job5Provider = "gitlab"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5Provider enum.
-func (e UserEventPayload139Job5Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5Provider enum.
+func (e UserEventPayload140Job5Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5ProviderGitlab:
+	case UserEventPayload140Job5ProviderGitlab:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5Silent.
+// Defines values for UserEventPayload140Job5Silent.
 const (
-	UserEventPayload139Job5SilentFalse UserEventPayload139Job5Silent = false
-	UserEventPayload139Job5SilentTrue  UserEventPayload139Job5Silent = true
+	UserEventPayload140Job5SilentFalse UserEventPayload140Job5Silent = false
+	UserEventPayload140Job5SilentTrue  UserEventPayload140Job5Silent = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5Silent enum.
-func (e UserEventPayload139Job5Silent) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5Silent enum.
+func (e UserEventPayload140Job5Silent) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5SilentFalse:
+	case UserEventPayload140Job5SilentFalse:
 		return true
-	case UserEventPayload139Job5SilentTrue:
+	case UserEventPayload140Job5SilentTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5Type.
+// Defines values for UserEventPayload140Job5Type.
 const (
-	UserEventPayload139Job5TypeGitlabPush UserEventPayload139Job5Type = "gitlab-push"
+	UserEventPayload140Job5TypeGitlabPush UserEventPayload140Job5Type = "gitlab-push"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5Type enum.
-func (e UserEventPayload139Job5Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5Type enum.
+func (e UserEventPayload140Job5Type) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5TypeGitlabPush:
+	case UserEventPayload140Job5TypeGitlabPush:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job5WithCache.
+// Defines values for UserEventPayload140Job5WithCache.
 const (
-	UserEventPayload139Job5WithCacheFalse UserEventPayload139Job5WithCache = false
-	UserEventPayload139Job5WithCacheTrue  UserEventPayload139Job5WithCache = true
+	UserEventPayload140Job5WithCacheFalse UserEventPayload140Job5WithCache = false
+	UserEventPayload140Job5WithCacheTrue  UserEventPayload140Job5WithCache = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job5WithCache enum.
-func (e UserEventPayload139Job5WithCache) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job5WithCache enum.
+func (e UserEventPayload140Job5WithCache) Valid() bool {
 	switch e {
-	case UserEventPayload139Job5WithCacheFalse:
+	case UserEventPayload140Job5WithCacheFalse:
 		return true
-	case UserEventPayload139Job5WithCacheTrue:
+	case UserEventPayload140Job5WithCacheTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job6Eventful.
+// Defines values for UserEventPayload140Job6Eventful.
 const (
-	UserEventPayload139Job6EventfulFalse UserEventPayload139Job6Eventful = false
-	UserEventPayload139Job6EventfulTrue  UserEventPayload139Job6Eventful = true
+	UserEventPayload140Job6EventfulFalse UserEventPayload140Job6Eventful = false
+	UserEventPayload140Job6EventfulTrue  UserEventPayload140Job6Eventful = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job6Eventful enum.
-func (e UserEventPayload139Job6Eventful) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job6Eventful enum.
+func (e UserEventPayload140Job6Eventful) Valid() bool {
 	switch e {
-	case UserEventPayload139Job6EventfulFalse:
+	case UserEventPayload140Job6EventfulFalse:
 		return true
-	case UserEventPayload139Job6EventfulTrue:
+	case UserEventPayload140Job6EventfulTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job6GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job6GitCommentsOnCommit.
 const (
-	UserEventPayload139Job6GitCommentsOnCommitFalse UserEventPayload139Job6GitCommentsOnCommit = false
-	UserEventPayload139Job6GitCommentsOnCommitTrue  UserEventPayload139Job6GitCommentsOnCommit = true
+	UserEventPayload140Job6GitCommentsOnCommitFalse UserEventPayload140Job6GitCommentsOnCommit = false
+	UserEventPayload140Job6GitCommentsOnCommitTrue  UserEventPayload140Job6GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job6GitCommentsOnCommit enum.
-func (e UserEventPayload139Job6GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job6GitCommentsOnCommit enum.
+func (e UserEventPayload140Job6GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job6GitCommentsOnCommitFalse:
+	case UserEventPayload140Job6GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job6GitCommentsOnCommitTrue:
+	case UserEventPayload140Job6GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job6GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job6GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job6GitCommentsOnPullRequestFalse UserEventPayload139Job6GitCommentsOnPullRequest = false
-	UserEventPayload139Job6GitCommentsOnPullRequestTrue  UserEventPayload139Job6GitCommentsOnPullRequest = true
+	UserEventPayload140Job6GitCommentsOnPullRequestFalse UserEventPayload140Job6GitCommentsOnPullRequest = false
+	UserEventPayload140Job6GitCommentsOnPullRequestTrue  UserEventPayload140Job6GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job6GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job6GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job6GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job6GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job6GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job6GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job6GitCommentsOnPullRequestTrue:
+	case UserEventPayload140Job6GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job6Provider.
+// Defines values for UserEventPayload140Job6Provider.
 const (
-	UserEventPayload139Job6ProviderGitlab UserEventPayload139Job6Provider = "gitlab"
+	UserEventPayload140Job6ProviderGitlab UserEventPayload140Job6Provider = "gitlab"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job6Provider enum.
-func (e UserEventPayload139Job6Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job6Provider enum.
+func (e UserEventPayload140Job6Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job6ProviderGitlab:
+	case UserEventPayload140Job6ProviderGitlab:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job6Type.
+// Defines values for UserEventPayload140Job6Type.
 const (
-	UserEventPayload139Job6TypeGitlabNowComment UserEventPayload139Job6Type = "gitlab-now-comment"
+	UserEventPayload140Job6TypeGitlabNowComment UserEventPayload140Job6Type = "gitlab-now-comment"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job6Type enum.
-func (e UserEventPayload139Job6Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job6Type enum.
+func (e UserEventPayload140Job6Type) Valid() bool {
 	switch e {
-	case UserEventPayload139Job6TypeGitlabNowComment:
+	case UserEventPayload140Job6TypeGitlabNowComment:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job7Authorized.
+// Defines values for UserEventPayload140Job7Authorized.
 const (
-	UserEventPayload139Job7AuthorizedFalse UserEventPayload139Job7Authorized = false
-	UserEventPayload139Job7AuthorizedTrue  UserEventPayload139Job7Authorized = true
+	UserEventPayload140Job7AuthorizedFalse UserEventPayload140Job7Authorized = false
+	UserEventPayload140Job7AuthorizedTrue  UserEventPayload140Job7Authorized = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job7Authorized enum.
-func (e UserEventPayload139Job7Authorized) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job7Authorized enum.
+func (e UserEventPayload140Job7Authorized) Valid() bool {
 	switch e {
-	case UserEventPayload139Job7AuthorizedFalse:
+	case UserEventPayload140Job7AuthorizedFalse:
 		return true
-	case UserEventPayload139Job7AuthorizedTrue:
+	case UserEventPayload140Job7AuthorizedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job7CommitVerification.
+// Defines values for UserEventPayload140Job7CommitVerification.
 const (
-	UserEventPayload139Job7CommitVerificationUnknown    UserEventPayload139Job7CommitVerification = "unknown"
-	UserEventPayload139Job7CommitVerificationUnverified UserEventPayload139Job7CommitVerification = "unverified"
-	UserEventPayload139Job7CommitVerificationVerified   UserEventPayload139Job7CommitVerification = "verified"
+	UserEventPayload140Job7CommitVerificationUnknown    UserEventPayload140Job7CommitVerification = "unknown"
+	UserEventPayload140Job7CommitVerificationUnverified UserEventPayload140Job7CommitVerification = "unverified"
+	UserEventPayload140Job7CommitVerificationVerified   UserEventPayload140Job7CommitVerification = "verified"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job7CommitVerification enum.
-func (e UserEventPayload139Job7CommitVerification) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job7CommitVerification enum.
+func (e UserEventPayload140Job7CommitVerification) Valid() bool {
 	switch e {
-	case UserEventPayload139Job7CommitVerificationUnknown:
+	case UserEventPayload140Job7CommitVerificationUnknown:
 		return true
-	case UserEventPayload139Job7CommitVerificationUnverified:
+	case UserEventPayload140Job7CommitVerificationUnverified:
 		return true
-	case UserEventPayload139Job7CommitVerificationVerified:
+	case UserEventPayload140Job7CommitVerificationVerified:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job7GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job7GitCommentsOnCommit.
 const (
-	UserEventPayload139Job7GitCommentsOnCommitFalse UserEventPayload139Job7GitCommentsOnCommit = false
-	UserEventPayload139Job7GitCommentsOnCommitTrue  UserEventPayload139Job7GitCommentsOnCommit = true
+	UserEventPayload140Job7GitCommentsOnCommitFalse UserEventPayload140Job7GitCommentsOnCommit = false
+	UserEventPayload140Job7GitCommentsOnCommitTrue  UserEventPayload140Job7GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job7GitCommentsOnCommit enum.
-func (e UserEventPayload139Job7GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job7GitCommentsOnCommit enum.
+func (e UserEventPayload140Job7GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job7GitCommentsOnCommitFalse:
+	case UserEventPayload140Job7GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job7GitCommentsOnCommitTrue:
+	case UserEventPayload140Job7GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job7GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job7GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job7GitCommentsOnPullRequestFalse UserEventPayload139Job7GitCommentsOnPullRequest = false
-	UserEventPayload139Job7GitCommentsOnPullRequestTrue  UserEventPayload139Job7GitCommentsOnPullRequest = true
+	UserEventPayload140Job7GitCommentsOnPullRequestFalse UserEventPayload140Job7GitCommentsOnPullRequest = false
+	UserEventPayload140Job7GitCommentsOnPullRequestTrue  UserEventPayload140Job7GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job7GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job7GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job7GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job7GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job7GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job7GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job7GitCommentsOnPullRequestTrue:
+	case UserEventPayload140Job7GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job7GitHashtagVercel.
+// Defines values for UserEventPayload140Job7GitHashtagVercel.
 const (
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload139Job7GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload139Job7GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload139Job7GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload139Job7GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload139Job7GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELSKIP                          UserEventPayload139Job7GitHashtagVercel = "#VERCEL_SKIP"
-	UserEventPayload139Job7GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload139Job7GitHashtagVercel = "#VERCEL_V0_MESSAGE"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload140Job7GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload140Job7GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload140Job7GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload140Job7GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload140Job7GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELSKIP                          UserEventPayload140Job7GitHashtagVercel = "#VERCEL_SKIP"
+	UserEventPayload140Job7GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload140Job7GitHashtagVercel = "#VERCEL_V0_MESSAGE"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job7GitHashtagVercel enum.
-func (e UserEventPayload139Job7GitHashtagVercel) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job7GitHashtagVercel enum.
+func (e UserEventPayload140Job7GitHashtagVercel) Valid() bool {
 	switch e {
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDMACHINETURBO:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDMACHINETURBO:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO1:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO1:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO10:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO10:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO2:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO2:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO3:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO3:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO4:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO4:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO5:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO5:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO6:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO6:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO7:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO7:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO8:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO8:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELBUILDPRIO9:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELBUILDPRIO9:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELSKIP:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELSKIP:
 		return true
-	case UserEventPayload139Job7GitHashtagVercelHashVERCELV0MESSAGE:
+	case UserEventPayload140Job7GitHashtagVercelHashVERCELV0MESSAGE:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job7IsManualGitDeploy.
+// Defines values for UserEventPayload140Job7IsManualGitDeploy.
 const (
-	UserEventPayload139Job7IsManualGitDeployFalse UserEventPayload139Job7IsManualGitDeploy = false
-	UserEventPayload139Job7IsManualGitDeployTrue  UserEventPayload139Job7IsManualGitDeploy = true
+	UserEventPayload140Job7IsManualGitDeployFalse UserEventPayload140Job7IsManualGitDeploy = false
+	UserEventPayload140Job7IsManualGitDeployTrue  UserEventPayload140Job7IsManualGitDeploy = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job7IsManualGitDeploy enum.
-func (e UserEventPayload139Job7IsManualGitDeploy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job7IsManualGitDeploy enum.
+func (e UserEventPayload140Job7IsManualGitDeploy) Valid() bool {
 	switch e {
-	case UserEventPayload139Job7IsManualGitDeployFalse:
+	case UserEventPayload140Job7IsManualGitDeployFalse:
 		return true
-	case UserEventPayload139Job7IsManualGitDeployTrue:
+	case UserEventPayload140Job7IsManualGitDeployTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job7NsnbSideEffectAction.
+// Defines values for UserEventPayload140Job7NsnbSideEffectAction.
 const (
-	UserEventPayload139Job7NsnbSideEffectActionAutoApprovedMember        UserEventPayload139Job7NsnbSideEffectAction = "auto-approved-member"
-	UserEventPayload139Job7NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload139Job7NsnbSideEffectAction = "auto-approved-pending-invite"
+	UserEventPayload140Job7NsnbSideEffectActionAutoApprovedMember        UserEventPayload140Job7NsnbSideEffectAction = "auto-approved-member"
+	UserEventPayload140Job7NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload140Job7NsnbSideEffectAction = "auto-approved-pending-invite"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job7NsnbSideEffectAction enum.
-func (e UserEventPayload139Job7NsnbSideEffectAction) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job7NsnbSideEffectAction enum.
+func (e UserEventPayload140Job7NsnbSideEffectAction) Valid() bool {
 	switch e {
-	case UserEventPayload139Job7NsnbSideEffectActionAutoApprovedMember:
+	case UserEventPayload140Job7NsnbSideEffectActionAutoApprovedMember:
 		return true
-	case UserEventPayload139Job7NsnbSideEffectActionAutoApprovedPendingInvite:
+	case UserEventPayload140Job7NsnbSideEffectActionAutoApprovedPendingInvite:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job7Provider.
+// Defines values for UserEventPayload140Job7Provider.
 const (
-	UserEventPayload139Job7ProviderVercel UserEventPayload139Job7Provider = "vercel"
+	UserEventPayload140Job7ProviderVercel UserEventPayload140Job7Provider = "vercel"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job7Provider enum.
-func (e UserEventPayload139Job7Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job7Provider enum.
+func (e UserEventPayload140Job7Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job7ProviderVercel:
+	case UserEventPayload140Job7ProviderVercel:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job7Type.
+// Defines values for UserEventPayload140Job7Type.
 const (
-	UserEventPayload139Job7TypeVercelPush UserEventPayload139Job7Type = "vercel-push"
+	UserEventPayload140Job7TypeVercelPush UserEventPayload140Job7Type = "vercel-push"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job7Type enum.
-func (e UserEventPayload139Job7Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job7Type enum.
+func (e UserEventPayload140Job7Type) Valid() bool {
 	switch e {
-	case UserEventPayload139Job7TypeVercelPush:
+	case UserEventPayload140Job7TypeVercelPush:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8Authorized.
+// Defines values for UserEventPayload140Job8Authorized.
 const (
-	UserEventPayload139Job8AuthorizedFalse UserEventPayload139Job8Authorized = false
-	UserEventPayload139Job8AuthorizedTrue  UserEventPayload139Job8Authorized = true
+	UserEventPayload140Job8AuthorizedFalse UserEventPayload140Job8Authorized = false
+	UserEventPayload140Job8AuthorizedTrue  UserEventPayload140Job8Authorized = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8Authorized enum.
-func (e UserEventPayload139Job8Authorized) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8Authorized enum.
+func (e UserEventPayload140Job8Authorized) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8AuthorizedFalse:
+	case UserEventPayload140Job8AuthorizedFalse:
 		return true
-	case UserEventPayload139Job8AuthorizedTrue:
+	case UserEventPayload140Job8AuthorizedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8CommitVerification.
+// Defines values for UserEventPayload140Job8CommitVerification.
 const (
-	UserEventPayload139Job8CommitVerificationUnknown    UserEventPayload139Job8CommitVerification = "unknown"
-	UserEventPayload139Job8CommitVerificationUnverified UserEventPayload139Job8CommitVerification = "unverified"
-	UserEventPayload139Job8CommitVerificationVerified   UserEventPayload139Job8CommitVerification = "verified"
+	UserEventPayload140Job8CommitVerificationUnknown    UserEventPayload140Job8CommitVerification = "unknown"
+	UserEventPayload140Job8CommitVerificationUnverified UserEventPayload140Job8CommitVerification = "unverified"
+	UserEventPayload140Job8CommitVerificationVerified   UserEventPayload140Job8CommitVerification = "verified"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8CommitVerification enum.
-func (e UserEventPayload139Job8CommitVerification) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8CommitVerification enum.
+func (e UserEventPayload140Job8CommitVerification) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8CommitVerificationUnknown:
+	case UserEventPayload140Job8CommitVerificationUnknown:
 		return true
-	case UserEventPayload139Job8CommitVerificationUnverified:
+	case UserEventPayload140Job8CommitVerificationUnverified:
 		return true
-	case UserEventPayload139Job8CommitVerificationVerified:
+	case UserEventPayload140Job8CommitVerificationVerified:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8Eventful.
+// Defines values for UserEventPayload140Job8Eventful.
 const (
-	UserEventPayload139Job8EventfulFalse UserEventPayload139Job8Eventful = false
-	UserEventPayload139Job8EventfulTrue  UserEventPayload139Job8Eventful = true
+	UserEventPayload140Job8EventfulFalse UserEventPayload140Job8Eventful = false
+	UserEventPayload140Job8EventfulTrue  UserEventPayload140Job8Eventful = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8Eventful enum.
-func (e UserEventPayload139Job8Eventful) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8Eventful enum.
+func (e UserEventPayload140Job8Eventful) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8EventfulFalse:
+	case UserEventPayload140Job8EventfulFalse:
 		return true
-	case UserEventPayload139Job8EventfulTrue:
+	case UserEventPayload140Job8EventfulTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8ForceNew.
+// Defines values for UserEventPayload140Job8ForceNew.
 const (
-	UserEventPayload139Job8ForceNewFalse UserEventPayload139Job8ForceNew = false
-	UserEventPayload139Job8ForceNewTrue  UserEventPayload139Job8ForceNew = true
+	UserEventPayload140Job8ForceNewFalse UserEventPayload140Job8ForceNew = false
+	UserEventPayload140Job8ForceNewTrue  UserEventPayload140Job8ForceNew = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8ForceNew enum.
-func (e UserEventPayload139Job8ForceNew) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8ForceNew enum.
+func (e UserEventPayload140Job8ForceNew) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8ForceNewFalse:
+	case UserEventPayload140Job8ForceNewFalse:
 		return true
-	case UserEventPayload139Job8ForceNewTrue:
+	case UserEventPayload140Job8ForceNewTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8Forced.
+// Defines values for UserEventPayload140Job8Forced.
 const (
-	UserEventPayload139Job8ForcedFalse UserEventPayload139Job8Forced = false
-	UserEventPayload139Job8ForcedTrue  UserEventPayload139Job8Forced = true
+	UserEventPayload140Job8ForcedFalse UserEventPayload140Job8Forced = false
+	UserEventPayload140Job8ForcedTrue  UserEventPayload140Job8Forced = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8Forced enum.
-func (e UserEventPayload139Job8Forced) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8Forced enum.
+func (e UserEventPayload140Job8Forced) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8ForcedFalse:
+	case UserEventPayload140Job8ForcedFalse:
 		return true
-	case UserEventPayload139Job8ForcedTrue:
+	case UserEventPayload140Job8ForcedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job8GitCommentsOnCommit.
 const (
-	UserEventPayload139Job8GitCommentsOnCommitFalse UserEventPayload139Job8GitCommentsOnCommit = false
-	UserEventPayload139Job8GitCommentsOnCommitTrue  UserEventPayload139Job8GitCommentsOnCommit = true
+	UserEventPayload140Job8GitCommentsOnCommitFalse UserEventPayload140Job8GitCommentsOnCommit = false
+	UserEventPayload140Job8GitCommentsOnCommitTrue  UserEventPayload140Job8GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8GitCommentsOnCommit enum.
-func (e UserEventPayload139Job8GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8GitCommentsOnCommit enum.
+func (e UserEventPayload140Job8GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8GitCommentsOnCommitFalse:
+	case UserEventPayload140Job8GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job8GitCommentsOnCommitTrue:
+	case UserEventPayload140Job8GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job8GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job8GitCommentsOnPullRequestFalse UserEventPayload139Job8GitCommentsOnPullRequest = false
-	UserEventPayload139Job8GitCommentsOnPullRequestTrue  UserEventPayload139Job8GitCommentsOnPullRequest = true
+	UserEventPayload140Job8GitCommentsOnPullRequestFalse UserEventPayload140Job8GitCommentsOnPullRequest = false
+	UserEventPayload140Job8GitCommentsOnPullRequestTrue  UserEventPayload140Job8GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job8GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job8GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job8GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job8GitCommentsOnPullRequestTrue:
+	case UserEventPayload140Job8GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8GitHashtagVercel.
+// Defines values for UserEventPayload140Job8GitHashtagVercel.
 const (
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload139Job8GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload139Job8GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload139Job8GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload139Job8GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload139Job8GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELSKIP                          UserEventPayload139Job8GitHashtagVercel = "#VERCEL_SKIP"
-	UserEventPayload139Job8GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload139Job8GitHashtagVercel = "#VERCEL_V0_MESSAGE"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDMACHINETURBO             UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_MACHINE=TURBO"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO1                    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_1"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO10                   UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_10"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO2                    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_2"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO3                    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_3"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO4                    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_4"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO5                    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_5"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO6                    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_6"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO7                    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_7"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO8                    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_8"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO9                    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_BUILD_PRIO_9"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL   UserEventPayload140Job8GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_CANCEL"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_SDDJ_AFTER_GET_REPO_FORCE_ERROR"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL    UserEventPayload140Job8GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_CANCEL"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR     UserEventPayload140Job8GitHashtagVercel = "#VERCEL_SDDJ_AFTER_VERIFY_FORCE_ERROR"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR UserEventPayload140Job8GitHashtagVercel = "#VERCEL_SDDJ_BEFORE_BUILD_JOB_QUEUED_ERROR"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR         UserEventPayload140Job8GitHashtagVercel = "#VERCEL_SDDJ_FORCE_GIT_FORK_ERROR"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELSKIP                          UserEventPayload140Job8GitHashtagVercel = "#VERCEL_SKIP"
+	UserEventPayload140Job8GitHashtagVercelHashVERCELV0MESSAGE                     UserEventPayload140Job8GitHashtagVercel = "#VERCEL_V0_MESSAGE"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8GitHashtagVercel enum.
-func (e UserEventPayload139Job8GitHashtagVercel) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8GitHashtagVercel enum.
+func (e UserEventPayload140Job8GitHashtagVercel) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDMACHINETURBO:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDMACHINETURBO:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO1:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO1:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO10:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO10:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO2:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO2:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO3:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO3:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO4:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO4:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO5:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO5:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO6:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO6:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO7:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO7:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO8:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO8:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELBUILDPRIO9:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELBUILDPRIO9:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCECANCEL:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJAFTERGETREPOFORCEERROR:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCECANCEL:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJAFTERVERIFYFORCEERROR:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJBEFOREBUILDJOBQUEUEDERROR:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELSDDJFORCEGITFORKERROR:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELSKIP:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELSKIP:
 		return true
-	case UserEventPayload139Job8GitHashtagVercelHashVERCELV0MESSAGE:
+	case UserEventPayload140Job8GitHashtagVercelHashVERCELV0MESSAGE:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8IsManualGitDeploy.
+// Defines values for UserEventPayload140Job8IsManualGitDeploy.
 const (
-	UserEventPayload139Job8IsManualGitDeployFalse UserEventPayload139Job8IsManualGitDeploy = false
-	UserEventPayload139Job8IsManualGitDeployTrue  UserEventPayload139Job8IsManualGitDeploy = true
+	UserEventPayload140Job8IsManualGitDeployFalse UserEventPayload140Job8IsManualGitDeploy = false
+	UserEventPayload140Job8IsManualGitDeployTrue  UserEventPayload140Job8IsManualGitDeploy = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8IsManualGitDeploy enum.
-func (e UserEventPayload139Job8IsManualGitDeploy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8IsManualGitDeploy enum.
+func (e UserEventPayload140Job8IsManualGitDeploy) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8IsManualGitDeployFalse:
+	case UserEventPayload140Job8IsManualGitDeployFalse:
 		return true
-	case UserEventPayload139Job8IsManualGitDeployTrue:
+	case UserEventPayload140Job8IsManualGitDeployTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8NsnbSideEffectAction.
+// Defines values for UserEventPayload140Job8NsnbSideEffectAction.
 const (
-	UserEventPayload139Job8NsnbSideEffectActionAutoApprovedMember        UserEventPayload139Job8NsnbSideEffectAction = "auto-approved-member"
-	UserEventPayload139Job8NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload139Job8NsnbSideEffectAction = "auto-approved-pending-invite"
+	UserEventPayload140Job8NsnbSideEffectActionAutoApprovedMember        UserEventPayload140Job8NsnbSideEffectAction = "auto-approved-member"
+	UserEventPayload140Job8NsnbSideEffectActionAutoApprovedPendingInvite UserEventPayload140Job8NsnbSideEffectAction = "auto-approved-pending-invite"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8NsnbSideEffectAction enum.
-func (e UserEventPayload139Job8NsnbSideEffectAction) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8NsnbSideEffectAction enum.
+func (e UserEventPayload140Job8NsnbSideEffectAction) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8NsnbSideEffectActionAutoApprovedMember:
+	case UserEventPayload140Job8NsnbSideEffectActionAutoApprovedMember:
 		return true
-	case UserEventPayload139Job8NsnbSideEffectActionAutoApprovedPendingInvite:
+	case UserEventPayload140Job8NsnbSideEffectActionAutoApprovedPendingInvite:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8Provider.
+// Defines values for UserEventPayload140Job8Provider.
 const (
-	UserEventPayload139Job8ProviderCursorOrigin UserEventPayload139Job8Provider = "cursor-origin"
+	UserEventPayload140Job8ProviderCursorOrigin UserEventPayload140Job8Provider = "cursor-origin"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8Provider enum.
-func (e UserEventPayload139Job8Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8Provider enum.
+func (e UserEventPayload140Job8Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8ProviderCursorOrigin:
+	case UserEventPayload140Job8ProviderCursorOrigin:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job8Type.
+// Defines values for UserEventPayload140Job8Type.
 const (
-	UserEventPayload139Job8TypeCursorOriginPush UserEventPayload139Job8Type = "cursor-origin-push"
+	UserEventPayload140Job8TypeCursorOriginPush UserEventPayload140Job8Type = "cursor-origin-push"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job8Type enum.
-func (e UserEventPayload139Job8Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job8Type enum.
+func (e UserEventPayload140Job8Type) Valid() bool {
 	switch e {
-	case UserEventPayload139Job8TypeCursorOriginPush:
+	case UserEventPayload140Job8TypeCursorOriginPush:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job9Eventful.
+// Defines values for UserEventPayload140Job9Eventful.
 const (
-	UserEventPayload139Job9EventfulFalse UserEventPayload139Job9Eventful = false
-	UserEventPayload139Job9EventfulTrue  UserEventPayload139Job9Eventful = true
+	UserEventPayload140Job9EventfulFalse UserEventPayload140Job9Eventful = false
+	UserEventPayload140Job9EventfulTrue  UserEventPayload140Job9Eventful = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job9Eventful enum.
-func (e UserEventPayload139Job9Eventful) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job9Eventful enum.
+func (e UserEventPayload140Job9Eventful) Valid() bool {
 	switch e {
-	case UserEventPayload139Job9EventfulFalse:
+	case UserEventPayload140Job9EventfulFalse:
 		return true
-	case UserEventPayload139Job9EventfulTrue:
+	case UserEventPayload140Job9EventfulTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job9GitCommentsOnCommit.
+// Defines values for UserEventPayload140Job9GitCommentsOnCommit.
 const (
-	UserEventPayload139Job9GitCommentsOnCommitFalse UserEventPayload139Job9GitCommentsOnCommit = false
-	UserEventPayload139Job9GitCommentsOnCommitTrue  UserEventPayload139Job9GitCommentsOnCommit = true
+	UserEventPayload140Job9GitCommentsOnCommitFalse UserEventPayload140Job9GitCommentsOnCommit = false
+	UserEventPayload140Job9GitCommentsOnCommitTrue  UserEventPayload140Job9GitCommentsOnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job9GitCommentsOnCommit enum.
-func (e UserEventPayload139Job9GitCommentsOnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job9GitCommentsOnCommit enum.
+func (e UserEventPayload140Job9GitCommentsOnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload139Job9GitCommentsOnCommitFalse:
+	case UserEventPayload140Job9GitCommentsOnCommitFalse:
 		return true
-	case UserEventPayload139Job9GitCommentsOnCommitTrue:
+	case UserEventPayload140Job9GitCommentsOnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job9GitCommentsOnPullRequest.
+// Defines values for UserEventPayload140Job9GitCommentsOnPullRequest.
 const (
-	UserEventPayload139Job9GitCommentsOnPullRequestFalse UserEventPayload139Job9GitCommentsOnPullRequest = false
-	UserEventPayload139Job9GitCommentsOnPullRequestTrue  UserEventPayload139Job9GitCommentsOnPullRequest = true
+	UserEventPayload140Job9GitCommentsOnPullRequestFalse UserEventPayload140Job9GitCommentsOnPullRequest = false
+	UserEventPayload140Job9GitCommentsOnPullRequestTrue  UserEventPayload140Job9GitCommentsOnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job9GitCommentsOnPullRequest enum.
-func (e UserEventPayload139Job9GitCommentsOnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job9GitCommentsOnPullRequest enum.
+func (e UserEventPayload140Job9GitCommentsOnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload139Job9GitCommentsOnPullRequestFalse:
+	case UserEventPayload140Job9GitCommentsOnPullRequestFalse:
 		return true
-	case UserEventPayload139Job9GitCommentsOnPullRequestTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload139Job9Provider.
-const (
-	UserEventPayload139Job9ProviderCursorOrigin UserEventPayload139Job9Provider = "cursor-origin"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload139Job9Provider enum.
-func (e UserEventPayload139Job9Provider) Valid() bool {
-	switch e {
-	case UserEventPayload139Job9ProviderCursorOrigin:
+	case UserEventPayload140Job9GitCommentsOnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139Job9Type.
+// Defines values for UserEventPayload140Job9Provider.
 const (
-	UserEventPayload139Job9TypeCursorOriginNowComment UserEventPayload139Job9Type = "cursor-origin-now-comment"
+	UserEventPayload140Job9ProviderCursorOrigin UserEventPayload140Job9Provider = "cursor-origin"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139Job9Type enum.
-func (e UserEventPayload139Job9Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job9Provider enum.
+func (e UserEventPayload140Job9Provider) Valid() bool {
 	switch e {
-	case UserEventPayload139Job9TypeCursorOriginNowComment:
+	case UserEventPayload140Job9ProviderCursorOrigin:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload141Reason.
+// Defines values for UserEventPayload140Job9Type.
 const (
-	UserEventPayload141ReasonIpAllowList UserEventPayload141Reason = "ip_allow_list"
+	UserEventPayload140Job9TypeCursorOriginNowComment UserEventPayload140Job9Type = "cursor-origin-now-comment"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload141Reason enum.
-func (e UserEventPayload141Reason) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload140Job9Type enum.
+func (e UserEventPayload140Job9Type) Valid() bool {
 	switch e {
-	case UserEventPayload141ReasonIpAllowList:
+	case UserEventPayload140Job9TypeCursorOriginNowComment:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload143RuleName.
+// Defines values for UserEventPayload142Reason.
 const (
-	UserEventPayload143RuleNameDeploymentSources UserEventPayload143RuleName = "deploymentSources"
-	UserEventPayload143RuleNameGitSources        UserEventPayload143RuleName = "gitSources"
+	UserEventPayload142ReasonIpAllowList UserEventPayload142Reason = "ip_allow_list"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload143RuleName enum.
-func (e UserEventPayload143RuleName) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload142Reason enum.
+func (e UserEventPayload142Reason) Valid() bool {
 	switch e {
-	case UserEventPayload143RuleNameDeploymentSources:
+	case UserEventPayload142ReasonIpAllowList:
 		return true
-	case UserEventPayload143RuleNameGitSources:
-		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload143RuleProvenance.
+// Defines values for UserEventPayload144RuleName.
 const (
-	UserEventPayload143RuleProvenanceDefault UserEventPayload143RuleProvenance = "default"
-	UserEventPayload143RuleProvenanceProject UserEventPayload143RuleProvenance = "project"
-	UserEventPayload143RuleProvenanceTeam    UserEventPayload143RuleProvenance = "team"
+	UserEventPayload144RuleNameDeploymentSources UserEventPayload144RuleName = "deploymentSources"
+	UserEventPayload144RuleNameGitSources        UserEventPayload144RuleName = "gitSources"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload143RuleProvenance enum.
-func (e UserEventPayload143RuleProvenance) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload144RuleName enum.
+func (e UserEventPayload144RuleName) Valid() bool {
 	switch e {
-	case UserEventPayload143RuleProvenanceDefault:
-		return true
-	case UserEventPayload143RuleProvenanceProject:
+	case UserEventPayload144RuleNameDeploymentSources:
 		return true
-	case UserEventPayload143RuleProvenanceTeam:
+	case UserEventPayload144RuleNameGitSources:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload144Mode.
+// Defines values for UserEventPayload144RuleProvenance.
 const (
-	UserEventPayload144ModeNone UserEventPayload144Mode = "none"
+	UserEventPayload144RuleProvenanceDefault UserEventPayload144RuleProvenance = "default"
+	UserEventPayload144RuleProvenanceProject UserEventPayload144RuleProvenance = "project"
+	UserEventPayload144RuleProvenanceTeam    UserEventPayload144RuleProvenance = "team"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload144Mode enum.
-func (e UserEventPayload144Mode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload144RuleProvenance enum.
+func (e UserEventPayload144RuleProvenance) Valid() bool {
 	switch e {
-	case UserEventPayload144ModeNone:
+	case UserEventPayload144RuleProvenanceDefault:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload144PreviousMode.
-const (
-	UserEventPayload144PreviousModeNone UserEventPayload144PreviousMode = "none"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload144PreviousMode enum.
-func (e UserEventPayload144PreviousMode) Valid() bool {
-	switch e {
-	case UserEventPayload144PreviousModeNone:
+	case UserEventPayload144RuleProvenanceProject:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload144Scope.
-const (
-	UserEventPayload144ScopeOrganization UserEventPayload144Scope = "organization"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload144Scope enum.
-func (e UserEventPayload144Scope) Valid() bool {
-	switch e {
-	case UserEventPayload144ScopeOrganization:
+	case UserEventPayload144RuleProvenanceTeam:
 		return true
 	default:
 		return false
@@ -18188,18 +18269,12 @@ func (e UserEventPayload144Scope) Valid() bool {
 
 // Defines values for UserEventPayload145Mode.
 const (
-	UserEventPayload145ModeAll         UserEventPayload145Mode = "all"
-	UserEventPayload145ModeEmailDomain UserEventPayload145Mode = "email-domain"
-	UserEventPayload145ModeNone        UserEventPayload145Mode = "none"
+	UserEventPayload145ModeNone UserEventPayload145Mode = "none"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload145Mode enum.
 func (e UserEventPayload145Mode) Valid() bool {
 	switch e {
-	case UserEventPayload145ModeAll:
-		return true
-	case UserEventPayload145ModeEmailDomain:
-		return true
 	case UserEventPayload145ModeNone:
 		return true
 	default:
@@ -18209,18 +18284,12 @@ func (e UserEventPayload145Mode) Valid() bool {
 
 // Defines values for UserEventPayload145PreviousMode.
 const (
-	UserEventPayload145PreviousModeAll         UserEventPayload145PreviousMode = "all"
-	UserEventPayload145PreviousModeEmailDomain UserEventPayload145PreviousMode = "email-domain"
-	UserEventPayload145PreviousModeNone        UserEventPayload145PreviousMode = "none"
+	UserEventPayload145PreviousModeNone UserEventPayload145PreviousMode = "none"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload145PreviousMode enum.
 func (e UserEventPayload145PreviousMode) Valid() bool {
 	switch e {
-	case UserEventPayload145PreviousModeAll:
-		return true
-	case UserEventPayload145PreviousModeEmailDomain:
-		return true
 	case UserEventPayload145PreviousModeNone:
 		return true
 	default:
@@ -18228,171 +18297,174 @@ func (e UserEventPayload145PreviousMode) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload149Action.
+// Defines values for UserEventPayload145Scope.
 const (
-	UserEventPayload149ActionAdd    UserEventPayload149Action = "add"
-	UserEventPayload149ActionDelete UserEventPayload149Action = "delete"
-	UserEventPayload149ActionUpdate UserEventPayload149Action = "update"
+	UserEventPayload145ScopeOrganization UserEventPayload145Scope = "organization"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload149Action enum.
-func (e UserEventPayload149Action) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload145Scope enum.
+func (e UserEventPayload145Scope) Valid() bool {
 	switch e {
-	case UserEventPayload149ActionAdd:
-		return true
-	case UserEventPayload149ActionDelete:
-		return true
-	case UserEventPayload149ActionUpdate:
+	case UserEventPayload145ScopeOrganization:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload149Initiator.
+// Defines values for UserEventPayload146Mode.
 const (
-	UserEventPayload149InitiatorSystem UserEventPayload149Initiator = "system"
-	UserEventPayload149InitiatorUser   UserEventPayload149Initiator = "user"
+	UserEventPayload146ModeAll         UserEventPayload146Mode = "all"
+	UserEventPayload146ModeEmailDomain UserEventPayload146Mode = "email-domain"
+	UserEventPayload146ModeNone        UserEventPayload146Mode = "none"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload149Initiator enum.
-func (e UserEventPayload149Initiator) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload146Mode enum.
+func (e UserEventPayload146Mode) Valid() bool {
 	switch e {
-	case UserEventPayload149InitiatorSystem:
+	case UserEventPayload146ModeAll:
 		return true
-	case UserEventPayload149InitiatorUser:
+	case UserEventPayload146ModeEmailDomain:
+		return true
+	case UserEventPayload146ModeNone:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload151Zone.
+// Defines values for UserEventPayload146PreviousMode.
 const (
-	UserEventPayload151ZoneFalse UserEventPayload151Zone = false
-	UserEventPayload151ZoneTrue  UserEventPayload151Zone = true
+	UserEventPayload146PreviousModeAll         UserEventPayload146PreviousMode = "all"
+	UserEventPayload146PreviousModeEmailDomain UserEventPayload146PreviousMode = "email-domain"
+	UserEventPayload146PreviousModeNone        UserEventPayload146PreviousMode = "none"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload151Zone enum.
-func (e UserEventPayload151Zone) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload146PreviousMode enum.
+func (e UserEventPayload146PreviousMode) Valid() bool {
 	switch e {
-	case UserEventPayload151ZoneFalse:
+	case UserEventPayload146PreviousModeAll:
 		return true
-	case UserEventPayload151ZoneTrue:
+	case UserEventPayload146PreviousModeEmailDomain:
+		return true
+	case UserEventPayload146PreviousModeNone:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload153CdnEnabled.
+// Defines values for UserEventPayload150Action.
 const (
-	UserEventPayload153CdnEnabledFalse UserEventPayload153CdnEnabled = false
-	UserEventPayload153CdnEnabledTrue  UserEventPayload153CdnEnabled = true
+	UserEventPayload150ActionAdd    UserEventPayload150Action = "add"
+	UserEventPayload150ActionDelete UserEventPayload150Action = "delete"
+	UserEventPayload150ActionUpdate UserEventPayload150Action = "update"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload153CdnEnabled enum.
-func (e UserEventPayload153CdnEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload150Action enum.
+func (e UserEventPayload150Action) Valid() bool {
 	switch e {
-	case UserEventPayload153CdnEnabledFalse:
+	case UserEventPayload150ActionAdd:
 		return true
-	case UserEventPayload153CdnEnabledTrue:
+	case UserEventPayload150ActionDelete:
+		return true
+	case UserEventPayload150ActionUpdate:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload160EchMode.
+// Defines values for UserEventPayload150Initiator.
 const (
-	UserEventPayload160EchModeAuto     UserEventPayload160EchMode = "auto"
-	UserEventPayload160EchModeDisabled UserEventPayload160EchMode = "disabled"
-	UserEventPayload160EchModeEnabled  UserEventPayload160EchMode = "enabled"
+	UserEventPayload150InitiatorSystem UserEventPayload150Initiator = "system"
+	UserEventPayload150InitiatorUser   UserEventPayload150Initiator = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload160EchMode enum.
-func (e UserEventPayload160EchMode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload150Initiator enum.
+func (e UserEventPayload150Initiator) Valid() bool {
 	switch e {
-	case UserEventPayload160EchModeAuto:
+	case UserEventPayload150InitiatorSystem:
 		return true
-	case UserEventPayload160EchModeDisabled:
-		return true
-	case UserEventPayload160EchModeEnabled:
+	case UserEventPayload150InitiatorUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload160PreviousEchMode.
+// Defines values for UserEventPayload152Zone.
 const (
-	UserEventPayload160PreviousEchModeAuto     UserEventPayload160PreviousEchMode = "auto"
-	UserEventPayload160PreviousEchModeDisabled UserEventPayload160PreviousEchMode = "disabled"
-	UserEventPayload160PreviousEchModeEnabled  UserEventPayload160PreviousEchMode = "enabled"
+	UserEventPayload152ZoneFalse UserEventPayload152Zone = false
+	UserEventPayload152ZoneTrue  UserEventPayload152Zone = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload160PreviousEchMode enum.
-func (e UserEventPayload160PreviousEchMode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload152Zone enum.
+func (e UserEventPayload152Zone) Valid() bool {
 	switch e {
-	case UserEventPayload160PreviousEchModeAuto:
+	case UserEventPayload152ZoneFalse:
 		return true
-	case UserEventPayload160PreviousEchModeDisabled:
-		return true
-	case UserEventPayload160PreviousEchModeEnabled:
+	case UserEventPayload152ZoneTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload161Zone.
+// Defines values for UserEventPayload154CdnEnabled.
 const (
-	UserEventPayload161ZoneFalse UserEventPayload161Zone = false
-	UserEventPayload161ZoneTrue  UserEventPayload161Zone = true
+	UserEventPayload154CdnEnabledFalse UserEventPayload154CdnEnabled = false
+	UserEventPayload154CdnEnabledTrue  UserEventPayload154CdnEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload161Zone enum.
-func (e UserEventPayload161Zone) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload154CdnEnabled enum.
+func (e UserEventPayload154CdnEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload161ZoneFalse:
+	case UserEventPayload154CdnEnabledFalse:
 		return true
-	case UserEventPayload161ZoneTrue:
+	case UserEventPayload154CdnEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload162Initiator.
+// Defines values for UserEventPayload161EchMode.
 const (
-	UserEventPayload162InitiatorSystem UserEventPayload162Initiator = "system"
-	UserEventPayload162InitiatorUser   UserEventPayload162Initiator = "user"
+	UserEventPayload161EchModeAuto     UserEventPayload161EchMode = "auto"
+	UserEventPayload161EchModeDisabled UserEventPayload161EchMode = "disabled"
+	UserEventPayload161EchModeEnabled  UserEventPayload161EchMode = "enabled"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload162Initiator enum.
-func (e UserEventPayload162Initiator) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload161EchMode enum.
+func (e UserEventPayload161EchMode) Valid() bool {
 	switch e {
-	case UserEventPayload162InitiatorSystem:
+	case UserEventPayload161EchModeAuto:
 		return true
-	case UserEventPayload162InitiatorUser:
+	case UserEventPayload161EchModeDisabled:
+		return true
+	case UserEventPayload161EchModeEnabled:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload162PreviousZone.
+// Defines values for UserEventPayload161PreviousEchMode.
 const (
-	UserEventPayload162PreviousZoneFalse UserEventPayload162PreviousZone = false
-	UserEventPayload162PreviousZoneTrue  UserEventPayload162PreviousZone = true
+	UserEventPayload161PreviousEchModeAuto     UserEventPayload161PreviousEchMode = "auto"
+	UserEventPayload161PreviousEchModeDisabled UserEventPayload161PreviousEchMode = "disabled"
+	UserEventPayload161PreviousEchModeEnabled  UserEventPayload161PreviousEchMode = "enabled"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload162PreviousZone enum.
-func (e UserEventPayload162PreviousZone) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload161PreviousEchMode enum.
+func (e UserEventPayload161PreviousEchMode) Valid() bool {
 	switch e {
-	case UserEventPayload162PreviousZoneFalse:
+	case UserEventPayload161PreviousEchModeAuto:
 		return true
-	case UserEventPayload162PreviousZoneTrue:
+	case UserEventPayload161PreviousEchModeDisabled:
+		return true
+	case UserEventPayload161PreviousEchModeEnabled:
 		return true
 	default:
 		return false
@@ -18417,279 +18489,288 @@ func (e UserEventPayload162Zone) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload166Renew.
+// Defines values for UserEventPayload163Initiator.
 const (
-	UserEventPayload166RenewFalse UserEventPayload166Renew = false
-	UserEventPayload166RenewTrue  UserEventPayload166Renew = true
+	UserEventPayload163InitiatorSystem UserEventPayload163Initiator = "system"
+	UserEventPayload163InitiatorUser   UserEventPayload163Initiator = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload166Renew enum.
-func (e UserEventPayload166Renew) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload163Initiator enum.
+func (e UserEventPayload163Initiator) Valid() bool {
 	switch e {
-	case UserEventPayload166RenewFalse:
+	case UserEventPayload163InitiatorSystem:
 		return true
-	case UserEventPayload166RenewTrue:
+	case UserEventPayload163InitiatorUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload181FromAccountType.
+// Defines values for UserEventPayload163PreviousZone.
 const (
-	UserEventPayload181FromAccountTypeTeam UserEventPayload181FromAccountType = "team"
-	UserEventPayload181FromAccountTypeUser UserEventPayload181FromAccountType = "user"
+	UserEventPayload163PreviousZoneFalse UserEventPayload163PreviousZone = false
+	UserEventPayload163PreviousZoneTrue  UserEventPayload163PreviousZone = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload181FromAccountType enum.
-func (e UserEventPayload181FromAccountType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload163PreviousZone enum.
+func (e UserEventPayload163PreviousZone) Valid() bool {
 	switch e {
-	case UserEventPayload181FromAccountTypeTeam:
+	case UserEventPayload163PreviousZoneFalse:
 		return true
-	case UserEventPayload181FromAccountTypeUser:
+	case UserEventPayload163PreviousZoneTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload181ToAccountType.
+// Defines values for UserEventPayload163Zone.
 const (
-	UserEventPayload181ToAccountTypeTeam UserEventPayload181ToAccountType = "team"
-	UserEventPayload181ToAccountTypeUser UserEventPayload181ToAccountType = "user"
+	UserEventPayload163ZoneFalse UserEventPayload163Zone = false
+	UserEventPayload163ZoneTrue  UserEventPayload163Zone = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload181ToAccountType enum.
-func (e UserEventPayload181ToAccountType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload163Zone enum.
+func (e UserEventPayload163Zone) Valid() bool {
 	switch e {
-	case UserEventPayload181ToAccountTypeTeam:
+	case UserEventPayload163ZoneFalse:
 		return true
-	case UserEventPayload181ToAccountTypeUser:
+	case UserEventPayload163ZoneTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload189UpdateDiffChangedComment.
+// Defines values for UserEventPayload167Renew.
 const (
-	UserEventPayload189UpdateDiffChangedCommentFalse UserEventPayload189UpdateDiffChangedComment = false
-	UserEventPayload189UpdateDiffChangedCommentTrue  UserEventPayload189UpdateDiffChangedComment = true
+	UserEventPayload167RenewFalse UserEventPayload167Renew = false
+	UserEventPayload167RenewTrue  UserEventPayload167Renew = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload189UpdateDiffChangedComment enum.
-func (e UserEventPayload189UpdateDiffChangedComment) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload167Renew enum.
+func (e UserEventPayload167Renew) Valid() bool {
 	switch e {
-	case UserEventPayload189UpdateDiffChangedCommentFalse:
+	case UserEventPayload167RenewFalse:
 		return true
-	case UserEventPayload189UpdateDiffChangedCommentTrue:
+	case UserEventPayload167RenewTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload189UpdateDiffChangedGitBranch.
+// Defines values for UserEventPayload182FromAccountType.
 const (
-	UserEventPayload189UpdateDiffChangedGitBranchFalse UserEventPayload189UpdateDiffChangedGitBranch = false
-	UserEventPayload189UpdateDiffChangedGitBranchTrue  UserEventPayload189UpdateDiffChangedGitBranch = true
+	UserEventPayload182FromAccountTypeTeam UserEventPayload182FromAccountType = "team"
+	UserEventPayload182FromAccountTypeUser UserEventPayload182FromAccountType = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload189UpdateDiffChangedGitBranch enum.
-func (e UserEventPayload189UpdateDiffChangedGitBranch) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload182FromAccountType enum.
+func (e UserEventPayload182FromAccountType) Valid() bool {
 	switch e {
-	case UserEventPayload189UpdateDiffChangedGitBranchFalse:
+	case UserEventPayload182FromAccountTypeTeam:
 		return true
-	case UserEventPayload189UpdateDiffChangedGitBranchTrue:
+	case UserEventPayload182FromAccountTypeUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload189UpdateDiffChangedValue.
+// Defines values for UserEventPayload182ToAccountType.
 const (
-	UserEventPayload189UpdateDiffChangedValueFalse UserEventPayload189UpdateDiffChangedValue = false
-	UserEventPayload189UpdateDiffChangedValueTrue  UserEventPayload189UpdateDiffChangedValue = true
+	UserEventPayload182ToAccountTypeTeam UserEventPayload182ToAccountType = "team"
+	UserEventPayload182ToAccountTypeUser UserEventPayload182ToAccountType = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload189UpdateDiffChangedValue enum.
-func (e UserEventPayload189UpdateDiffChangedValue) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload182ToAccountType enum.
+func (e UserEventPayload182ToAccountType) Valid() bool {
 	switch e {
-	case UserEventPayload189UpdateDiffChangedValueFalse:
+	case UserEventPayload182ToAccountTypeTeam:
 		return true
-	case UserEventPayload189UpdateDiffChangedValueTrue:
+	case UserEventPayload182ToAccountTypeUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload189UpdateDiffNewTarget.
+// Defines values for UserEventPayload190UpdateDiffChangedComment.
 const (
-	UserEventPayload189UpdateDiffNewTargetDevelopment UserEventPayload189UpdateDiffNewTarget = "development"
-	UserEventPayload189UpdateDiffNewTargetPreview     UserEventPayload189UpdateDiffNewTarget = "preview"
-	UserEventPayload189UpdateDiffNewTargetProduction  UserEventPayload189UpdateDiffNewTarget = "production"
+	UserEventPayload190UpdateDiffChangedCommentFalse UserEventPayload190UpdateDiffChangedComment = false
+	UserEventPayload190UpdateDiffChangedCommentTrue  UserEventPayload190UpdateDiffChangedComment = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload189UpdateDiffNewTarget enum.
-func (e UserEventPayload189UpdateDiffNewTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload190UpdateDiffChangedComment enum.
+func (e UserEventPayload190UpdateDiffChangedComment) Valid() bool {
 	switch e {
-	case UserEventPayload189UpdateDiffNewTargetDevelopment:
+	case UserEventPayload190UpdateDiffChangedCommentFalse:
 		return true
-	case UserEventPayload189UpdateDiffNewTargetPreview:
-		return true
-	case UserEventPayload189UpdateDiffNewTargetProduction:
+	case UserEventPayload190UpdateDiffChangedCommentTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload189UpdateDiffOldTarget.
+// Defines values for UserEventPayload190UpdateDiffChangedGitBranch.
 const (
-	UserEventPayload189UpdateDiffOldTargetDevelopment UserEventPayload189UpdateDiffOldTarget = "development"
-	UserEventPayload189UpdateDiffOldTargetPreview     UserEventPayload189UpdateDiffOldTarget = "preview"
-	UserEventPayload189UpdateDiffOldTargetProduction  UserEventPayload189UpdateDiffOldTarget = "production"
+	UserEventPayload190UpdateDiffChangedGitBranchFalse UserEventPayload190UpdateDiffChangedGitBranch = false
+	UserEventPayload190UpdateDiffChangedGitBranchTrue  UserEventPayload190UpdateDiffChangedGitBranch = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload189UpdateDiffOldTarget enum.
-func (e UserEventPayload189UpdateDiffOldTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload190UpdateDiffChangedGitBranch enum.
+func (e UserEventPayload190UpdateDiffChangedGitBranch) Valid() bool {
 	switch e {
-	case UserEventPayload189UpdateDiffOldTargetDevelopment:
+	case UserEventPayload190UpdateDiffChangedGitBranchFalse:
 		return true
-	case UserEventPayload189UpdateDiffOldTargetPreview:
-		return true
-	case UserEventPayload189UpdateDiffOldTargetProduction:
+	case UserEventPayload190UpdateDiffChangedGitBranchTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload191Visibility.
+// Defines values for UserEventPayload190UpdateDiffChangedValue.
 const (
-	UserEventPayload191VisibilityConfig UserEventPayload191Visibility = "config"
-	UserEventPayload191VisibilitySecret UserEventPayload191Visibility = "secret"
+	UserEventPayload190UpdateDiffChangedValueFalse UserEventPayload190UpdateDiffChangedValue = false
+	UserEventPayload190UpdateDiffChangedValueTrue  UserEventPayload190UpdateDiffChangedValue = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload191Visibility enum.
-func (e UserEventPayload191Visibility) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload190UpdateDiffChangedValue enum.
+func (e UserEventPayload190UpdateDiffChangedValue) Valid() bool {
 	switch e {
-	case UserEventPayload191VisibilityConfig:
+	case UserEventPayload190UpdateDiffChangedValueFalse:
 		return true
-	case UserEventPayload191VisibilitySecret:
+	case UserEventPayload190UpdateDiffChangedValueTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload192ApplyToAllCustomEnvironments.
+// Defines values for UserEventPayload190UpdateDiffNewTarget.
 const (
-	UserEventPayload192ApplyToAllCustomEnvironmentsFalse UserEventPayload192ApplyToAllCustomEnvironments = false
-	UserEventPayload192ApplyToAllCustomEnvironmentsTrue  UserEventPayload192ApplyToAllCustomEnvironments = true
+	UserEventPayload190UpdateDiffNewTargetDevelopment UserEventPayload190UpdateDiffNewTarget = "development"
+	UserEventPayload190UpdateDiffNewTargetPreview     UserEventPayload190UpdateDiffNewTarget = "preview"
+	UserEventPayload190UpdateDiffNewTargetProduction  UserEventPayload190UpdateDiffNewTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload192ApplyToAllCustomEnvironments enum.
-func (e UserEventPayload192ApplyToAllCustomEnvironments) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload190UpdateDiffNewTarget enum.
+func (e UserEventPayload190UpdateDiffNewTarget) Valid() bool {
 	switch e {
-	case UserEventPayload192ApplyToAllCustomEnvironmentsFalse:
+	case UserEventPayload190UpdateDiffNewTargetDevelopment:
 		return true
-	case UserEventPayload192ApplyToAllCustomEnvironmentsTrue:
+	case UserEventPayload190UpdateDiffNewTargetPreview:
+		return true
+	case UserEventPayload190UpdateDiffNewTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload192Decrypted.
+// Defines values for UserEventPayload190UpdateDiffOldTarget.
 const (
-	UserEventPayload192DecryptedFalse UserEventPayload192Decrypted = false
-	UserEventPayload192DecryptedTrue  UserEventPayload192Decrypted = true
+	UserEventPayload190UpdateDiffOldTargetDevelopment UserEventPayload190UpdateDiffOldTarget = "development"
+	UserEventPayload190UpdateDiffOldTargetPreview     UserEventPayload190UpdateDiffOldTarget = "preview"
+	UserEventPayload190UpdateDiffOldTargetProduction  UserEventPayload190UpdateDiffOldTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload192Decrypted enum.
-func (e UserEventPayload192Decrypted) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload190UpdateDiffOldTarget enum.
+func (e UserEventPayload190UpdateDiffOldTarget) Valid() bool {
 	switch e {
-	case UserEventPayload192DecryptedFalse:
+	case UserEventPayload190UpdateDiffOldTargetDevelopment:
 		return true
-	case UserEventPayload192DecryptedTrue:
+	case UserEventPayload190UpdateDiffOldTargetPreview:
+		return true
+	case UserEventPayload190UpdateDiffOldTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload192LastEditedByPrincipal0Type.
+// Defines values for UserEventPayload192Visibility.
 const (
-	UserEventPayload192LastEditedByPrincipal0TypeUser UserEventPayload192LastEditedByPrincipal0Type = "user"
+	UserEventPayload192VisibilityConfig UserEventPayload192Visibility = "config"
+	UserEventPayload192VisibilitySecret UserEventPayload192Visibility = "secret"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload192LastEditedByPrincipal0Type enum.
-func (e UserEventPayload192LastEditedByPrincipal0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload192Visibility enum.
+func (e UserEventPayload192Visibility) Valid() bool {
 	switch e {
-	case UserEventPayload192LastEditedByPrincipal0TypeUser:
+	case UserEventPayload192VisibilityConfig:
+		return true
+	case UserEventPayload192VisibilitySecret:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload192LastEditedByPrincipal1Type.
+// Defines values for UserEventPayload193ApplyToAllCustomEnvironments.
 const (
-	UserEventPayload192LastEditedByPrincipal1TypeApp UserEventPayload192LastEditedByPrincipal1Type = "app"
+	UserEventPayload193ApplyToAllCustomEnvironmentsFalse UserEventPayload193ApplyToAllCustomEnvironments = false
+	UserEventPayload193ApplyToAllCustomEnvironmentsTrue  UserEventPayload193ApplyToAllCustomEnvironments = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload192LastEditedByPrincipal1Type enum.
-func (e UserEventPayload192LastEditedByPrincipal1Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload193ApplyToAllCustomEnvironments enum.
+func (e UserEventPayload193ApplyToAllCustomEnvironments) Valid() bool {
 	switch e {
-	case UserEventPayload192LastEditedByPrincipal1TypeApp:
+	case UserEventPayload193ApplyToAllCustomEnvironmentsFalse:
+		return true
+	case UserEventPayload193ApplyToAllCustomEnvironmentsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload192Target.
+// Defines values for UserEventPayload193Decrypted.
 const (
-	UserEventPayload192TargetDevelopment UserEventPayload192Target = "development"
-	UserEventPayload192TargetPreview     UserEventPayload192Target = "preview"
-	UserEventPayload192TargetProduction  UserEventPayload192Target = "production"
+	UserEventPayload193DecryptedFalse UserEventPayload193Decrypted = false
+	UserEventPayload193DecryptedTrue  UserEventPayload193Decrypted = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload192Target enum.
-func (e UserEventPayload192Target) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload193Decrypted enum.
+func (e UserEventPayload193Decrypted) Valid() bool {
 	switch e {
-	case UserEventPayload192TargetDevelopment:
+	case UserEventPayload193DecryptedFalse:
 		return true
-	case UserEventPayload192TargetPreview:
-		return true
-	case UserEventPayload192TargetProduction:
+	case UserEventPayload193DecryptedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload192Type.
+// Defines values for UserEventPayload193LastEditedByPrincipal0Type.
 const (
-	UserEventPayload192TypeEncrypted UserEventPayload192Type = "encrypted"
-	UserEventPayload192TypePlain     UserEventPayload192Type = "plain"
-	UserEventPayload192TypeSensitive UserEventPayload192Type = "sensitive"
-	UserEventPayload192TypeSystem    UserEventPayload192Type = "system"
+	UserEventPayload193LastEditedByPrincipal0TypeUser UserEventPayload193LastEditedByPrincipal0Type = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload192Type enum.
-func (e UserEventPayload192Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload193LastEditedByPrincipal0Type enum.
+func (e UserEventPayload193LastEditedByPrincipal0Type) Valid() bool {
 	switch e {
-	case UserEventPayload192TypeEncrypted:
+	case UserEventPayload193LastEditedByPrincipal0TypeUser:
 		return true
-	case UserEventPayload192TypePlain:
-		return true
-	case UserEventPayload192TypeSensitive:
-		return true
-	case UserEventPayload192TypeSystem:
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload193LastEditedByPrincipal1Type.
+const (
+	UserEventPayload193LastEditedByPrincipal1TypeApp UserEventPayload193LastEditedByPrincipal1Type = "app"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload193LastEditedByPrincipal1Type enum.
+func (e UserEventPayload193LastEditedByPrincipal1Type) Valid() bool {
+	switch e {
+	case UserEventPayload193LastEditedByPrincipal1TypeApp:
 		return true
 	default:
 		return false
@@ -18717,615 +18798,624 @@ func (e UserEventPayload193Target) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload194NewEnvVarApplyToAllCustomEnvironments.
+// Defines values for UserEventPayload193Type.
 const (
-	UserEventPayload194NewEnvVarApplyToAllCustomEnvironmentsFalse UserEventPayload194NewEnvVarApplyToAllCustomEnvironments = false
-	UserEventPayload194NewEnvVarApplyToAllCustomEnvironmentsTrue  UserEventPayload194NewEnvVarApplyToAllCustomEnvironments = true
+	UserEventPayload193TypeEncrypted UserEventPayload193Type = "encrypted"
+	UserEventPayload193TypePlain     UserEventPayload193Type = "plain"
+	UserEventPayload193TypeSensitive UserEventPayload193Type = "sensitive"
+	UserEventPayload193TypeSystem    UserEventPayload193Type = "system"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194NewEnvVarApplyToAllCustomEnvironments enum.
-func (e UserEventPayload194NewEnvVarApplyToAllCustomEnvironments) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload193Type enum.
+func (e UserEventPayload193Type) Valid() bool {
 	switch e {
-	case UserEventPayload194NewEnvVarApplyToAllCustomEnvironmentsFalse:
+	case UserEventPayload193TypeEncrypted:
 		return true
-	case UserEventPayload194NewEnvVarApplyToAllCustomEnvironmentsTrue:
+	case UserEventPayload193TypePlain:
+		return true
+	case UserEventPayload193TypeSensitive:
+		return true
+	case UserEventPayload193TypeSystem:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194NewEnvVarDecrypted.
+// Defines values for UserEventPayload194Target.
 const (
-	UserEventPayload194NewEnvVarDecryptedFalse UserEventPayload194NewEnvVarDecrypted = false
-	UserEventPayload194NewEnvVarDecryptedTrue  UserEventPayload194NewEnvVarDecrypted = true
+	UserEventPayload194TargetDevelopment UserEventPayload194Target = "development"
+	UserEventPayload194TargetPreview     UserEventPayload194Target = "preview"
+	UserEventPayload194TargetProduction  UserEventPayload194Target = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194NewEnvVarDecrypted enum.
-func (e UserEventPayload194NewEnvVarDecrypted) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload194Target enum.
+func (e UserEventPayload194Target) Valid() bool {
 	switch e {
-	case UserEventPayload194NewEnvVarDecryptedFalse:
+	case UserEventPayload194TargetDevelopment:
 		return true
-	case UserEventPayload194NewEnvVarDecryptedTrue:
+	case UserEventPayload194TargetPreview:
+		return true
+	case UserEventPayload194TargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194NewEnvVarLastEditedByPrincipal0Type.
+// Defines values for UserEventPayload195NewEnvVarApplyToAllCustomEnvironments.
 const (
-	UserEventPayload194NewEnvVarLastEditedByPrincipal0TypeUser UserEventPayload194NewEnvVarLastEditedByPrincipal0Type = "user"
+	UserEventPayload195NewEnvVarApplyToAllCustomEnvironmentsFalse UserEventPayload195NewEnvVarApplyToAllCustomEnvironments = false
+	UserEventPayload195NewEnvVarApplyToAllCustomEnvironmentsTrue  UserEventPayload195NewEnvVarApplyToAllCustomEnvironments = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194NewEnvVarLastEditedByPrincipal0Type enum.
-func (e UserEventPayload194NewEnvVarLastEditedByPrincipal0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195NewEnvVarApplyToAllCustomEnvironments enum.
+func (e UserEventPayload195NewEnvVarApplyToAllCustomEnvironments) Valid() bool {
 	switch e {
-	case UserEventPayload194NewEnvVarLastEditedByPrincipal0TypeUser:
+	case UserEventPayload195NewEnvVarApplyToAllCustomEnvironmentsFalse:
+		return true
+	case UserEventPayload195NewEnvVarApplyToAllCustomEnvironmentsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194NewEnvVarLastEditedByPrincipal1Type.
+// Defines values for UserEventPayload195NewEnvVarDecrypted.
 const (
-	UserEventPayload194NewEnvVarLastEditedByPrincipal1TypeApp UserEventPayload194NewEnvVarLastEditedByPrincipal1Type = "app"
+	UserEventPayload195NewEnvVarDecryptedFalse UserEventPayload195NewEnvVarDecrypted = false
+	UserEventPayload195NewEnvVarDecryptedTrue  UserEventPayload195NewEnvVarDecrypted = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194NewEnvVarLastEditedByPrincipal1Type enum.
-func (e UserEventPayload194NewEnvVarLastEditedByPrincipal1Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195NewEnvVarDecrypted enum.
+func (e UserEventPayload195NewEnvVarDecrypted) Valid() bool {
 	switch e {
-	case UserEventPayload194NewEnvVarLastEditedByPrincipal1TypeApp:
+	case UserEventPayload195NewEnvVarDecryptedFalse:
+		return true
+	case UserEventPayload195NewEnvVarDecryptedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194NewEnvVarTarget.
+// Defines values for UserEventPayload195NewEnvVarLastEditedByPrincipal0Type.
 const (
-	UserEventPayload194NewEnvVarTargetDevelopment UserEventPayload194NewEnvVarTarget = "development"
-	UserEventPayload194NewEnvVarTargetPreview     UserEventPayload194NewEnvVarTarget = "preview"
-	UserEventPayload194NewEnvVarTargetProduction  UserEventPayload194NewEnvVarTarget = "production"
+	UserEventPayload195NewEnvVarLastEditedByPrincipal0TypeUser UserEventPayload195NewEnvVarLastEditedByPrincipal0Type = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194NewEnvVarTarget enum.
-func (e UserEventPayload194NewEnvVarTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195NewEnvVarLastEditedByPrincipal0Type enum.
+func (e UserEventPayload195NewEnvVarLastEditedByPrincipal0Type) Valid() bool {
 	switch e {
-	case UserEventPayload194NewEnvVarTargetDevelopment:
-		return true
-	case UserEventPayload194NewEnvVarTargetPreview:
-		return true
-	case UserEventPayload194NewEnvVarTargetProduction:
+	case UserEventPayload195NewEnvVarLastEditedByPrincipal0TypeUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194NewEnvVarType.
+// Defines values for UserEventPayload195NewEnvVarLastEditedByPrincipal1Type.
 const (
-	UserEventPayload194NewEnvVarTypeEncrypted UserEventPayload194NewEnvVarType = "encrypted"
-	UserEventPayload194NewEnvVarTypePlain     UserEventPayload194NewEnvVarType = "plain"
-	UserEventPayload194NewEnvVarTypeSensitive UserEventPayload194NewEnvVarType = "sensitive"
-	UserEventPayload194NewEnvVarTypeSystem    UserEventPayload194NewEnvVarType = "system"
+	UserEventPayload195NewEnvVarLastEditedByPrincipal1TypeApp UserEventPayload195NewEnvVarLastEditedByPrincipal1Type = "app"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194NewEnvVarType enum.
-func (e UserEventPayload194NewEnvVarType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195NewEnvVarLastEditedByPrincipal1Type enum.
+func (e UserEventPayload195NewEnvVarLastEditedByPrincipal1Type) Valid() bool {
 	switch e {
-	case UserEventPayload194NewEnvVarTypeEncrypted:
-		return true
-	case UserEventPayload194NewEnvVarTypePlain:
-		return true
-	case UserEventPayload194NewEnvVarTypeSensitive:
-		return true
-	case UserEventPayload194NewEnvVarTypeSystem:
+	case UserEventPayload195NewEnvVarLastEditedByPrincipal1TypeApp:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194OldEnvVarApplyToAllCustomEnvironments.
+// Defines values for UserEventPayload195NewEnvVarTarget.
 const (
-	UserEventPayload194OldEnvVarApplyToAllCustomEnvironmentsFalse UserEventPayload194OldEnvVarApplyToAllCustomEnvironments = false
-	UserEventPayload194OldEnvVarApplyToAllCustomEnvironmentsTrue  UserEventPayload194OldEnvVarApplyToAllCustomEnvironments = true
+	UserEventPayload195NewEnvVarTargetDevelopment UserEventPayload195NewEnvVarTarget = "development"
+	UserEventPayload195NewEnvVarTargetPreview     UserEventPayload195NewEnvVarTarget = "preview"
+	UserEventPayload195NewEnvVarTargetProduction  UserEventPayload195NewEnvVarTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194OldEnvVarApplyToAllCustomEnvironments enum.
-func (e UserEventPayload194OldEnvVarApplyToAllCustomEnvironments) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195NewEnvVarTarget enum.
+func (e UserEventPayload195NewEnvVarTarget) Valid() bool {
 	switch e {
-	case UserEventPayload194OldEnvVarApplyToAllCustomEnvironmentsFalse:
+	case UserEventPayload195NewEnvVarTargetDevelopment:
 		return true
-	case UserEventPayload194OldEnvVarApplyToAllCustomEnvironmentsTrue:
+	case UserEventPayload195NewEnvVarTargetPreview:
+		return true
+	case UserEventPayload195NewEnvVarTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194OldEnvVarDecrypted.
+// Defines values for UserEventPayload195NewEnvVarType.
 const (
-	UserEventPayload194OldEnvVarDecryptedFalse UserEventPayload194OldEnvVarDecrypted = false
-	UserEventPayload194OldEnvVarDecryptedTrue  UserEventPayload194OldEnvVarDecrypted = true
+	UserEventPayload195NewEnvVarTypeEncrypted UserEventPayload195NewEnvVarType = "encrypted"
+	UserEventPayload195NewEnvVarTypePlain     UserEventPayload195NewEnvVarType = "plain"
+	UserEventPayload195NewEnvVarTypeSensitive UserEventPayload195NewEnvVarType = "sensitive"
+	UserEventPayload195NewEnvVarTypeSystem    UserEventPayload195NewEnvVarType = "system"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194OldEnvVarDecrypted enum.
-func (e UserEventPayload194OldEnvVarDecrypted) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195NewEnvVarType enum.
+func (e UserEventPayload195NewEnvVarType) Valid() bool {
 	switch e {
-	case UserEventPayload194OldEnvVarDecryptedFalse:
+	case UserEventPayload195NewEnvVarTypeEncrypted:
 		return true
-	case UserEventPayload194OldEnvVarDecryptedTrue:
+	case UserEventPayload195NewEnvVarTypePlain:
+		return true
+	case UserEventPayload195NewEnvVarTypeSensitive:
+		return true
+	case UserEventPayload195NewEnvVarTypeSystem:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194OldEnvVarLastEditedByPrincipal0Type.
+// Defines values for UserEventPayload195OldEnvVarApplyToAllCustomEnvironments.
 const (
-	UserEventPayload194OldEnvVarLastEditedByPrincipal0TypeUser UserEventPayload194OldEnvVarLastEditedByPrincipal0Type = "user"
+	UserEventPayload195OldEnvVarApplyToAllCustomEnvironmentsFalse UserEventPayload195OldEnvVarApplyToAllCustomEnvironments = false
+	UserEventPayload195OldEnvVarApplyToAllCustomEnvironmentsTrue  UserEventPayload195OldEnvVarApplyToAllCustomEnvironments = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194OldEnvVarLastEditedByPrincipal0Type enum.
-func (e UserEventPayload194OldEnvVarLastEditedByPrincipal0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195OldEnvVarApplyToAllCustomEnvironments enum.
+func (e UserEventPayload195OldEnvVarApplyToAllCustomEnvironments) Valid() bool {
 	switch e {
-	case UserEventPayload194OldEnvVarLastEditedByPrincipal0TypeUser:
+	case UserEventPayload195OldEnvVarApplyToAllCustomEnvironmentsFalse:
+		return true
+	case UserEventPayload195OldEnvVarApplyToAllCustomEnvironmentsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194OldEnvVarLastEditedByPrincipal1Type.
+// Defines values for UserEventPayload195OldEnvVarDecrypted.
 const (
-	UserEventPayload194OldEnvVarLastEditedByPrincipal1TypeApp UserEventPayload194OldEnvVarLastEditedByPrincipal1Type = "app"
+	UserEventPayload195OldEnvVarDecryptedFalse UserEventPayload195OldEnvVarDecrypted = false
+	UserEventPayload195OldEnvVarDecryptedTrue  UserEventPayload195OldEnvVarDecrypted = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194OldEnvVarLastEditedByPrincipal1Type enum.
-func (e UserEventPayload194OldEnvVarLastEditedByPrincipal1Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195OldEnvVarDecrypted enum.
+func (e UserEventPayload195OldEnvVarDecrypted) Valid() bool {
 	switch e {
-	case UserEventPayload194OldEnvVarLastEditedByPrincipal1TypeApp:
+	case UserEventPayload195OldEnvVarDecryptedFalse:
+		return true
+	case UserEventPayload195OldEnvVarDecryptedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194OldEnvVarTarget.
+// Defines values for UserEventPayload195OldEnvVarLastEditedByPrincipal0Type.
 const (
-	UserEventPayload194OldEnvVarTargetDevelopment UserEventPayload194OldEnvVarTarget = "development"
-	UserEventPayload194OldEnvVarTargetPreview     UserEventPayload194OldEnvVarTarget = "preview"
-	UserEventPayload194OldEnvVarTargetProduction  UserEventPayload194OldEnvVarTarget = "production"
+	UserEventPayload195OldEnvVarLastEditedByPrincipal0TypeUser UserEventPayload195OldEnvVarLastEditedByPrincipal0Type = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194OldEnvVarTarget enum.
-func (e UserEventPayload194OldEnvVarTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195OldEnvVarLastEditedByPrincipal0Type enum.
+func (e UserEventPayload195OldEnvVarLastEditedByPrincipal0Type) Valid() bool {
 	switch e {
-	case UserEventPayload194OldEnvVarTargetDevelopment:
-		return true
-	case UserEventPayload194OldEnvVarTargetPreview:
-		return true
-	case UserEventPayload194OldEnvVarTargetProduction:
+	case UserEventPayload195OldEnvVarLastEditedByPrincipal0TypeUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194OldEnvVarType.
+// Defines values for UserEventPayload195OldEnvVarLastEditedByPrincipal1Type.
 const (
-	UserEventPayload194OldEnvVarTypeEncrypted UserEventPayload194OldEnvVarType = "encrypted"
-	UserEventPayload194OldEnvVarTypePlain     UserEventPayload194OldEnvVarType = "plain"
-	UserEventPayload194OldEnvVarTypeSensitive UserEventPayload194OldEnvVarType = "sensitive"
-	UserEventPayload194OldEnvVarTypeSystem    UserEventPayload194OldEnvVarType = "system"
+	UserEventPayload195OldEnvVarLastEditedByPrincipal1TypeApp UserEventPayload195OldEnvVarLastEditedByPrincipal1Type = "app"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194OldEnvVarType enum.
-func (e UserEventPayload194OldEnvVarType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195OldEnvVarLastEditedByPrincipal1Type enum.
+func (e UserEventPayload195OldEnvVarLastEditedByPrincipal1Type) Valid() bool {
 	switch e {
-	case UserEventPayload194OldEnvVarTypeEncrypted:
-		return true
-	case UserEventPayload194OldEnvVarTypePlain:
-		return true
-	case UserEventPayload194OldEnvVarTypeSensitive:
-		return true
-	case UserEventPayload194OldEnvVarTypeSystem:
+	case UserEventPayload195OldEnvVarLastEditedByPrincipal1TypeApp:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194UpdateDiffChangedComment.
+// Defines values for UserEventPayload195OldEnvVarTarget.
 const (
-	UserEventPayload194UpdateDiffChangedCommentFalse UserEventPayload194UpdateDiffChangedComment = false
-	UserEventPayload194UpdateDiffChangedCommentTrue  UserEventPayload194UpdateDiffChangedComment = true
+	UserEventPayload195OldEnvVarTargetDevelopment UserEventPayload195OldEnvVarTarget = "development"
+	UserEventPayload195OldEnvVarTargetPreview     UserEventPayload195OldEnvVarTarget = "preview"
+	UserEventPayload195OldEnvVarTargetProduction  UserEventPayload195OldEnvVarTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194UpdateDiffChangedComment enum.
-func (e UserEventPayload194UpdateDiffChangedComment) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195OldEnvVarTarget enum.
+func (e UserEventPayload195OldEnvVarTarget) Valid() bool {
 	switch e {
-	case UserEventPayload194UpdateDiffChangedCommentFalse:
+	case UserEventPayload195OldEnvVarTargetDevelopment:
 		return true
-	case UserEventPayload194UpdateDiffChangedCommentTrue:
+	case UserEventPayload195OldEnvVarTargetPreview:
+		return true
+	case UserEventPayload195OldEnvVarTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194UpdateDiffChangedGitBranch.
+// Defines values for UserEventPayload195OldEnvVarType.
 const (
-	UserEventPayload194UpdateDiffChangedGitBranchFalse UserEventPayload194UpdateDiffChangedGitBranch = false
-	UserEventPayload194UpdateDiffChangedGitBranchTrue  UserEventPayload194UpdateDiffChangedGitBranch = true
+	UserEventPayload195OldEnvVarTypeEncrypted UserEventPayload195OldEnvVarType = "encrypted"
+	UserEventPayload195OldEnvVarTypePlain     UserEventPayload195OldEnvVarType = "plain"
+	UserEventPayload195OldEnvVarTypeSensitive UserEventPayload195OldEnvVarType = "sensitive"
+	UserEventPayload195OldEnvVarTypeSystem    UserEventPayload195OldEnvVarType = "system"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194UpdateDiffChangedGitBranch enum.
-func (e UserEventPayload194UpdateDiffChangedGitBranch) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195OldEnvVarType enum.
+func (e UserEventPayload195OldEnvVarType) Valid() bool {
 	switch e {
-	case UserEventPayload194UpdateDiffChangedGitBranchFalse:
+	case UserEventPayload195OldEnvVarTypeEncrypted:
 		return true
-	case UserEventPayload194UpdateDiffChangedGitBranchTrue:
+	case UserEventPayload195OldEnvVarTypePlain:
+		return true
+	case UserEventPayload195OldEnvVarTypeSensitive:
+		return true
+	case UserEventPayload195OldEnvVarTypeSystem:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194UpdateDiffChangedValue.
+// Defines values for UserEventPayload195UpdateDiffChangedComment.
 const (
-	UserEventPayload194UpdateDiffChangedValueFalse UserEventPayload194UpdateDiffChangedValue = false
-	UserEventPayload194UpdateDiffChangedValueTrue  UserEventPayload194UpdateDiffChangedValue = true
+	UserEventPayload195UpdateDiffChangedCommentFalse UserEventPayload195UpdateDiffChangedComment = false
+	UserEventPayload195UpdateDiffChangedCommentTrue  UserEventPayload195UpdateDiffChangedComment = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194UpdateDiffChangedValue enum.
-func (e UserEventPayload194UpdateDiffChangedValue) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195UpdateDiffChangedComment enum.
+func (e UserEventPayload195UpdateDiffChangedComment) Valid() bool {
 	switch e {
-	case UserEventPayload194UpdateDiffChangedValueFalse:
+	case UserEventPayload195UpdateDiffChangedCommentFalse:
 		return true
-	case UserEventPayload194UpdateDiffChangedValueTrue:
+	case UserEventPayload195UpdateDiffChangedCommentTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194UpdateDiffNewTarget.
+// Defines values for UserEventPayload195UpdateDiffChangedGitBranch.
 const (
-	UserEventPayload194UpdateDiffNewTargetDevelopment UserEventPayload194UpdateDiffNewTarget = "development"
-	UserEventPayload194UpdateDiffNewTargetPreview     UserEventPayload194UpdateDiffNewTarget = "preview"
-	UserEventPayload194UpdateDiffNewTargetProduction  UserEventPayload194UpdateDiffNewTarget = "production"
+	UserEventPayload195UpdateDiffChangedGitBranchFalse UserEventPayload195UpdateDiffChangedGitBranch = false
+	UserEventPayload195UpdateDiffChangedGitBranchTrue  UserEventPayload195UpdateDiffChangedGitBranch = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194UpdateDiffNewTarget enum.
-func (e UserEventPayload194UpdateDiffNewTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195UpdateDiffChangedGitBranch enum.
+func (e UserEventPayload195UpdateDiffChangedGitBranch) Valid() bool {
 	switch e {
-	case UserEventPayload194UpdateDiffNewTargetDevelopment:
+	case UserEventPayload195UpdateDiffChangedGitBranchFalse:
 		return true
-	case UserEventPayload194UpdateDiffNewTargetPreview:
-		return true
-	case UserEventPayload194UpdateDiffNewTargetProduction:
+	case UserEventPayload195UpdateDiffChangedGitBranchTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194UpdateDiffOldTarget.
+// Defines values for UserEventPayload195UpdateDiffChangedValue.
 const (
-	UserEventPayload194UpdateDiffOldTargetDevelopment UserEventPayload194UpdateDiffOldTarget = "development"
-	UserEventPayload194UpdateDiffOldTargetPreview     UserEventPayload194UpdateDiffOldTarget = "preview"
-	UserEventPayload194UpdateDiffOldTargetProduction  UserEventPayload194UpdateDiffOldTarget = "production"
+	UserEventPayload195UpdateDiffChangedValueFalse UserEventPayload195UpdateDiffChangedValue = false
+	UserEventPayload195UpdateDiffChangedValueTrue  UserEventPayload195UpdateDiffChangedValue = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194UpdateDiffOldTarget enum.
-func (e UserEventPayload194UpdateDiffOldTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195UpdateDiffChangedValue enum.
+func (e UserEventPayload195UpdateDiffChangedValue) Valid() bool {
 	switch e {
-	case UserEventPayload194UpdateDiffOldTargetDevelopment:
+	case UserEventPayload195UpdateDiffChangedValueFalse:
 		return true
-	case UserEventPayload194UpdateDiffOldTargetPreview:
-		return true
-	case UserEventPayload194UpdateDiffOldTargetProduction:
+	case UserEventPayload195UpdateDiffChangedValueTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload200Restore.
+// Defines values for UserEventPayload195UpdateDiffNewTarget.
 const (
-	UserEventPayload200RestoreFalse UserEventPayload200Restore = false
-	UserEventPayload200RestoreTrue  UserEventPayload200Restore = true
+	UserEventPayload195UpdateDiffNewTargetDevelopment UserEventPayload195UpdateDiffNewTarget = "development"
+	UserEventPayload195UpdateDiffNewTargetPreview     UserEventPayload195UpdateDiffNewTarget = "preview"
+	UserEventPayload195UpdateDiffNewTargetProduction  UserEventPayload195UpdateDiffNewTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload200Restore enum.
-func (e UserEventPayload200Restore) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195UpdateDiffNewTarget enum.
+func (e UserEventPayload195UpdateDiffNewTarget) Valid() bool {
 	switch e {
-	case UserEventPayload200RestoreFalse:
+	case UserEventPayload195UpdateDiffNewTargetDevelopment:
 		return true
-	case UserEventPayload200RestoreTrue:
+	case UserEventPayload195UpdateDiffNewTargetPreview:
+		return true
+	case UserEventPayload195UpdateDiffNewTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload201RuleGroupsAction.
+// Defines values for UserEventPayload195UpdateDiffOldTarget.
 const (
-	UserEventPayload201RuleGroupsActionChallenge UserEventPayload201RuleGroupsAction = "challenge"
-	UserEventPayload201RuleGroupsActionDeny      UserEventPayload201RuleGroupsAction = "deny"
-	UserEventPayload201RuleGroupsActionLog       UserEventPayload201RuleGroupsAction = "log"
+	UserEventPayload195UpdateDiffOldTargetDevelopment UserEventPayload195UpdateDiffOldTarget = "development"
+	UserEventPayload195UpdateDiffOldTargetPreview     UserEventPayload195UpdateDiffOldTarget = "preview"
+	UserEventPayload195UpdateDiffOldTargetProduction  UserEventPayload195UpdateDiffOldTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload201RuleGroupsAction enum.
-func (e UserEventPayload201RuleGroupsAction) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload195UpdateDiffOldTarget enum.
+func (e UserEventPayload195UpdateDiffOldTarget) Valid() bool {
 	switch e {
-	case UserEventPayload201RuleGroupsActionChallenge:
+	case UserEventPayload195UpdateDiffOldTargetDevelopment:
 		return true
-	case UserEventPayload201RuleGroupsActionDeny:
+	case UserEventPayload195UpdateDiffOldTargetPreview:
 		return true
-	case UserEventPayload201RuleGroupsActionLog:
+	case UserEventPayload195UpdateDiffOldTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload201RuleGroupsActive.
+// Defines values for UserEventPayload201Restore.
 const (
-	UserEventPayload201RuleGroupsActiveFalse UserEventPayload201RuleGroupsActive = false
-	UserEventPayload201RuleGroupsActiveTrue  UserEventPayload201RuleGroupsActive = true
+	UserEventPayload201RestoreFalse UserEventPayload201Restore = false
+	UserEventPayload201RestoreTrue  UserEventPayload201Restore = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload201RuleGroupsActive enum.
-func (e UserEventPayload201RuleGroupsActive) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload201Restore enum.
+func (e UserEventPayload201Restore) Valid() bool {
 	switch e {
-	case UserEventPayload201RuleGroupsActiveFalse:
+	case UserEventPayload201RestoreFalse:
 		return true
-	case UserEventPayload201RuleGroupsActiveTrue:
+	case UserEventPayload201RestoreTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload202Action.
+// Defines values for UserEventPayload202RuleGroupsAction.
 const (
-	UserEventPayload202ActionChallenge UserEventPayload202Action = "challenge"
-	UserEventPayload202ActionDeny      UserEventPayload202Action = "deny"
-	UserEventPayload202ActionLog       UserEventPayload202Action = "log"
+	UserEventPayload202RuleGroupsActionChallenge UserEventPayload202RuleGroupsAction = "challenge"
+	UserEventPayload202RuleGroupsActionDeny      UserEventPayload202RuleGroupsAction = "deny"
+	UserEventPayload202RuleGroupsActionLog       UserEventPayload202RuleGroupsAction = "log"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload202Action enum.
-func (e UserEventPayload202Action) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload202RuleGroupsAction enum.
+func (e UserEventPayload202RuleGroupsAction) Valid() bool {
 	switch e {
-	case UserEventPayload202ActionChallenge:
+	case UserEventPayload202RuleGroupsActionChallenge:
 		return true
-	case UserEventPayload202ActionDeny:
+	case UserEventPayload202RuleGroupsActionDeny:
 		return true
-	case UserEventPayload202ActionLog:
+	case UserEventPayload202RuleGroupsActionLog:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload202Active.
+// Defines values for UserEventPayload202RuleGroupsActive.
 const (
-	UserEventPayload202ActiveFalse UserEventPayload202Active = false
-	UserEventPayload202ActiveTrue  UserEventPayload202Active = true
+	UserEventPayload202RuleGroupsActiveFalse UserEventPayload202RuleGroupsActive = false
+	UserEventPayload202RuleGroupsActiveTrue  UserEventPayload202RuleGroupsActive = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload202Active enum.
-func (e UserEventPayload202Active) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload202RuleGroupsActive enum.
+func (e UserEventPayload202RuleGroupsActive) Valid() bool {
 	switch e {
-	case UserEventPayload202ActiveFalse:
+	case UserEventPayload202RuleGroupsActiveFalse:
 		return true
-	case UserEventPayload202ActiveTrue:
+	case UserEventPayload202RuleGroupsActiveTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload205Action.
+// Defines values for UserEventPayload203Action.
 const (
-	UserEventPayload205ActionDisable UserEventPayload205Action = "disable"
-	UserEventPayload205ActionEnable  UserEventPayload205Action = "enable"
+	UserEventPayload203ActionChallenge UserEventPayload203Action = "challenge"
+	UserEventPayload203ActionDeny      UserEventPayload203Action = "deny"
+	UserEventPayload203ActionLog       UserEventPayload203Action = "log"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload205Action enum.
-func (e UserEventPayload205Action) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload203Action enum.
+func (e UserEventPayload203Action) Valid() bool {
 	switch e {
-	case UserEventPayload205ActionDisable:
+	case UserEventPayload203ActionChallenge:
 		return true
-	case UserEventPayload205ActionEnable:
+	case UserEventPayload203ActionDeny:
+		return true
+	case UserEventPayload203ActionLog:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload207Source.
+// Defines values for UserEventPayload203Active.
 const (
-	UserEventPayload207SourceCreate  UserEventPayload207Source = "create"
-	UserEventPayload207SourceEnable  UserEventPayload207Source = "enable"
-	UserEventPayload207SourceUpgrade UserEventPayload207Source = "upgrade"
+	UserEventPayload203ActiveFalse UserEventPayload203Active = false
+	UserEventPayload203ActiveTrue  UserEventPayload203Active = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload207Source enum.
-func (e UserEventPayload207Source) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload203Active enum.
+func (e UserEventPayload203Active) Valid() bool {
 	switch e {
-	case UserEventPayload207SourceCreate:
+	case UserEventPayload203ActiveFalse:
 		return true
-	case UserEventPayload207SourceEnable:
-		return true
-	case UserEventPayload207SourceUpgrade:
+	case UserEventPayload203ActiveTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload209FailureStage.
+// Defines values for UserEventPayload206Action.
 const (
-	UserEventPayload209FailureStageAuthorization UserEventPayload209FailureStage = "authorization"
-	UserEventPayload209FailureStagePush          UserEventPayload209FailureStage = "push"
-	UserEventPayload209FailureStageUnexpected    UserEventPayload209FailureStage = "unexpected"
-	UserEventPayload209FailureStageUnknown       UserEventPayload209FailureStage = "unknown"
-	UserEventPayload209FailureStageValidation    UserEventPayload209FailureStage = "validation"
+	UserEventPayload206ActionDisable UserEventPayload206Action = "disable"
+	UserEventPayload206ActionEnable  UserEventPayload206Action = "enable"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload209FailureStage enum.
-func (e UserEventPayload209FailureStage) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload206Action enum.
+func (e UserEventPayload206Action) Valid() bool {
 	switch e {
-	case UserEventPayload209FailureStageAuthorization:
+	case UserEventPayload206ActionDisable:
 		return true
-	case UserEventPayload209FailureStagePush:
-		return true
-	case UserEventPayload209FailureStageUnexpected:
-		return true
-	case UserEventPayload209FailureStageUnknown:
-		return true
-	case UserEventPayload209FailureStageValidation:
+	case UserEventPayload206ActionEnable:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload209Outcome.
+// Defines values for UserEventPayload208Source.
 const (
-	UserEventPayload209OutcomeFailure UserEventPayload209Outcome = "failure"
-	UserEventPayload209OutcomeSuccess UserEventPayload209Outcome = "success"
+	UserEventPayload208SourceCreate  UserEventPayload208Source = "create"
+	UserEventPayload208SourceEnable  UserEventPayload208Source = "enable"
+	UserEventPayload208SourceUpgrade UserEventPayload208Source = "upgrade"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload209Outcome enum.
-func (e UserEventPayload209Outcome) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload208Source enum.
+func (e UserEventPayload208Source) Valid() bool {
 	switch e {
-	case UserEventPayload209OutcomeFailure:
+	case UserEventPayload208SourceCreate:
 		return true
-	case UserEventPayload209OutcomeSuccess:
+	case UserEventPayload208SourceEnable:
+		return true
+	case UserEventPayload208SourceUpgrade:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload209Provider.
+// Defines values for UserEventPayload210FailureStage.
 const (
-	UserEventPayload209ProviderBitbucket    UserEventPayload209Provider = "bitbucket"
-	UserEventPayload209ProviderCursorOrigin UserEventPayload209Provider = "cursor-origin"
-	UserEventPayload209ProviderGithub       UserEventPayload209Provider = "github"
-	UserEventPayload209ProviderGitlab       UserEventPayload209Provider = "gitlab"
+	UserEventPayload210FailureStageAuthorization UserEventPayload210FailureStage = "authorization"
+	UserEventPayload210FailureStagePush          UserEventPayload210FailureStage = "push"
+	UserEventPayload210FailureStageUnexpected    UserEventPayload210FailureStage = "unexpected"
+	UserEventPayload210FailureStageUnknown       UserEventPayload210FailureStage = "unknown"
+	UserEventPayload210FailureStageValidation    UserEventPayload210FailureStage = "validation"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload209Provider enum.
-func (e UserEventPayload209Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload210FailureStage enum.
+func (e UserEventPayload210FailureStage) Valid() bool {
 	switch e {
-	case UserEventPayload209ProviderBitbucket:
+	case UserEventPayload210FailureStageAuthorization:
 		return true
-	case UserEventPayload209ProviderCursorOrigin:
+	case UserEventPayload210FailureStagePush:
 		return true
-	case UserEventPayload209ProviderGithub:
+	case UserEventPayload210FailureStageUnexpected:
 		return true
-	case UserEventPayload209ProviderGitlab:
+	case UserEventPayload210FailureStageUnknown:
+		return true
+	case UserEventPayload210FailureStageValidation:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload209UsedAppToken.
+// Defines values for UserEventPayload210Outcome.
 const (
-	UserEventPayload209UsedAppTokenFalse UserEventPayload209UsedAppToken = false
-	UserEventPayload209UsedAppTokenTrue  UserEventPayload209UsedAppToken = true
+	UserEventPayload210OutcomeFailure UserEventPayload210Outcome = "failure"
+	UserEventPayload210OutcomeSuccess UserEventPayload210Outcome = "success"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload209UsedAppToken enum.
-func (e UserEventPayload209UsedAppToken) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload210Outcome enum.
+func (e UserEventPayload210Outcome) Valid() bool {
 	switch e {
-	case UserEventPayload209UsedAppTokenFalse:
+	case UserEventPayload210OutcomeFailure:
 		return true
-	case UserEventPayload209UsedAppTokenTrue:
+	case UserEventPayload210OutcomeSuccess:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload218ProjectIds1.
+// Defines values for UserEventPayload210Provider.
 const (
-	UserEventPayload218ProjectIds1All UserEventPayload218ProjectIds1 = "all"
+	UserEventPayload210ProviderBitbucket    UserEventPayload210Provider = "bitbucket"
+	UserEventPayload210ProviderCursorOrigin UserEventPayload210Provider = "cursor-origin"
+	UserEventPayload210ProviderGithub       UserEventPayload210Provider = "github"
+	UserEventPayload210ProviderGitlab       UserEventPayload210Provider = "gitlab"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload218ProjectIds1 enum.
-func (e UserEventPayload218ProjectIds1) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload210Provider enum.
+func (e UserEventPayload210Provider) Valid() bool {
 	switch e {
-	case UserEventPayload218ProjectIds1All:
+	case UserEventPayload210ProviderBitbucket:
+		return true
+	case UserEventPayload210ProviderCursorOrigin:
+		return true
+	case UserEventPayload210ProviderGithub:
+		return true
+	case UserEventPayload210ProviderGitlab:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload220QueryType.
+// Defines values for UserEventPayload210UsedAppToken.
 const (
-	UserEventPayload220QueryTypeDataEdit UserEventPayload220QueryType = "data-edit"
-	UserEventPayload220QueryTypeDataView UserEventPayload220QueryType = "data-view"
-	UserEventPayload220QueryTypeSchema   UserEventPayload220QueryType = "schema"
-	UserEventPayload220QueryTypeUser     UserEventPayload220QueryType = "user"
+	UserEventPayload210UsedAppTokenFalse UserEventPayload210UsedAppToken = false
+	UserEventPayload210UsedAppTokenTrue  UserEventPayload210UsedAppToken = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload220QueryType enum.
-func (e UserEventPayload220QueryType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload210UsedAppToken enum.
+func (e UserEventPayload210UsedAppToken) Valid() bool {
 	switch e {
-	case UserEventPayload220QueryTypeDataEdit:
+	case UserEventPayload210UsedAppTokenFalse:
 		return true
-	case UserEventPayload220QueryTypeDataView:
-		return true
-	case UserEventPayload220QueryTypeSchema:
-		return true
-	case UserEventPayload220QueryTypeUser:
+	case UserEventPayload210UsedAppTokenTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload220Readonly.
+// Defines values for UserEventPayload219ProjectIds1.
 const (
-	UserEventPayload220ReadonlyFalse UserEventPayload220Readonly = false
-	UserEventPayload220ReadonlyTrue  UserEventPayload220Readonly = true
+	UserEventPayload219ProjectIds1All UserEventPayload219ProjectIds1 = "all"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload220Readonly enum.
-func (e UserEventPayload220Readonly) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload219ProjectIds1 enum.
+func (e UserEventPayload219ProjectIds1) Valid() bool {
 	switch e {
-	case UserEventPayload220ReadonlyFalse:
-		return true
-	case UserEventPayload220ReadonlyTrue:
+	case UserEventPayload219ProjectIds1All:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload220RolledBack.
+// Defines values for UserEventPayload221QueryType.
 const (
-	UserEventPayload220RolledBackFalse UserEventPayload220RolledBack = false
-	UserEventPayload220RolledBackTrue  UserEventPayload220RolledBack = true
+	UserEventPayload221QueryTypeDataEdit UserEventPayload221QueryType = "data-edit"
+	UserEventPayload221QueryTypeDataView UserEventPayload221QueryType = "data-view"
+	UserEventPayload221QueryTypeSchema   UserEventPayload221QueryType = "schema"
+	UserEventPayload221QueryTypeUser     UserEventPayload221QueryType = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload220RolledBack enum.
-func (e UserEventPayload220RolledBack) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload221QueryType enum.
+func (e UserEventPayload221QueryType) Valid() bool {
 	switch e {
-	case UserEventPayload220RolledBackFalse:
+	case UserEventPayload221QueryTypeDataEdit:
 		return true
-	case UserEventPayload220RolledBackTrue:
+	case UserEventPayload221QueryTypeDataView:
+		return true
+	case UserEventPayload221QueryTypeSchema:
+		return true
+	case UserEventPayload221QueryTypeUser:
 		return true
 	default:
 		return false
@@ -19350,15 +19440,36 @@ func (e UserEventPayload221Readonly) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload221RequestKind.
+// Defines values for UserEventPayload221RolledBack.
 const (
-	UserEventPayload221RequestKindRawCommands UserEventPayload221RequestKind = "raw_commands"
+	UserEventPayload221RolledBackFalse UserEventPayload221RolledBack = false
+	UserEventPayload221RolledBackTrue  UserEventPayload221RolledBack = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload221RequestKind enum.
-func (e UserEventPayload221RequestKind) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload221RolledBack enum.
+func (e UserEventPayload221RolledBack) Valid() bool {
 	switch e {
-	case UserEventPayload221RequestKindRawCommands:
+	case UserEventPayload221RolledBackFalse:
+		return true
+	case UserEventPayload221RolledBackTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload222Readonly.
+const (
+	UserEventPayload222ReadonlyFalse UserEventPayload222Readonly = false
+	UserEventPayload222ReadonlyTrue  UserEventPayload222Readonly = true
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload222Readonly enum.
+func (e UserEventPayload222Readonly) Valid() bool {
+	switch e {
+	case UserEventPayload222ReadonlyFalse:
+		return true
+	case UserEventPayload222ReadonlyTrue:
 		return true
 	default:
 		return false
@@ -19367,13 +19478,13 @@ func (e UserEventPayload221RequestKind) Valid() bool {
 
 // Defines values for UserEventPayload222RequestKind.
 const (
-	UserEventPayload222RequestKindListKeys UserEventPayload222RequestKind = "list_keys"
+	UserEventPayload222RequestKindRawCommands UserEventPayload222RequestKind = "raw_commands"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload222RequestKind enum.
 func (e UserEventPayload222RequestKind) Valid() bool {
 	switch e {
-	case UserEventPayload222RequestKindListKeys:
+	case UserEventPayload222RequestKindRawCommands:
 		return true
 	default:
 		return false
@@ -19382,13 +19493,13 @@ func (e UserEventPayload222RequestKind) Valid() bool {
 
 // Defines values for UserEventPayload223RequestKind.
 const (
-	UserEventPayload223RequestKindGetKeysMetadata UserEventPayload223RequestKind = "get_keys_metadata"
+	UserEventPayload223RequestKindListKeys UserEventPayload223RequestKind = "list_keys"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload223RequestKind enum.
 func (e UserEventPayload223RequestKind) Valid() bool {
 	switch e {
-	case UserEventPayload223RequestKindGetKeysMetadata:
+	case UserEventPayload223RequestKindListKeys:
 		return true
 	default:
 		return false
@@ -19397,73 +19508,46 @@ func (e UserEventPayload223RequestKind) Valid() bool {
 
 // Defines values for UserEventPayload224RequestKind.
 const (
-	UserEventPayload224RequestKindGetKeyData UserEventPayload224RequestKind = "get_key_data"
+	UserEventPayload224RequestKindGetKeysMetadata UserEventPayload224RequestKind = "get_keys_metadata"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload224RequestKind enum.
 func (e UserEventPayload224RequestKind) Valid() bool {
 	switch e {
-	case UserEventPayload224RequestKindGetKeyData:
+	case UserEventPayload224RequestKindGetKeysMetadata:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload226AccessTokenRotation.
+// Defines values for UserEventPayload225RequestKind.
 const (
-	UserEventPayload226AccessTokenRotationFalse UserEventPayload226AccessTokenRotation = false
-	UserEventPayload226AccessTokenRotationTrue  UserEventPayload226AccessTokenRotation = true
+	UserEventPayload225RequestKindGetKeyData UserEventPayload225RequestKind = "get_key_data"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload226AccessTokenRotation enum.
-func (e UserEventPayload226AccessTokenRotation) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload225RequestKind enum.
+func (e UserEventPayload225RequestKind) Valid() bool {
 	switch e {
-	case UserEventPayload226AccessTokenRotationFalse:
-		return true
-	case UserEventPayload226AccessTokenRotationTrue:
+	case UserEventPayload225RequestKindGetKeyData:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload234Provider.
+// Defines values for UserEventPayload227AccessTokenRotation.
 const (
-	UserEventPayload234ProviderApple            UserEventPayload234Provider = "apple"
-	UserEventPayload234ProviderBitbucket        UserEventPayload234Provider = "bitbucket"
-	UserEventPayload234ProviderChatgpt          UserEventPayload234Provider = "chatgpt"
-	UserEventPayload234ProviderClaude           UserEventPayload234Provider = "claude"
-	UserEventPayload234ProviderGithub           UserEventPayload234Provider = "github"
-	UserEventPayload234ProviderGithubCustomHost UserEventPayload234Provider = "github-custom-host"
-	UserEventPayload234ProviderGithubLimited    UserEventPayload234Provider = "github-limited"
-	UserEventPayload234ProviderGitlab           UserEventPayload234Provider = "gitlab"
-	UserEventPayload234ProviderGoogle           UserEventPayload234Provider = "google"
-	UserEventPayload234ProviderSaml             UserEventPayload234Provider = "saml"
+	UserEventPayload227AccessTokenRotationFalse UserEventPayload227AccessTokenRotation = false
+	UserEventPayload227AccessTokenRotationTrue  UserEventPayload227AccessTokenRotation = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload234Provider enum.
-func (e UserEventPayload234Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload227AccessTokenRotation enum.
+func (e UserEventPayload227AccessTokenRotation) Valid() bool {
 	switch e {
-	case UserEventPayload234ProviderApple:
+	case UserEventPayload227AccessTokenRotationFalse:
 		return true
-	case UserEventPayload234ProviderBitbucket:
-		return true
-	case UserEventPayload234ProviderChatgpt:
-		return true
-	case UserEventPayload234ProviderClaude:
-		return true
-	case UserEventPayload234ProviderGithub:
-		return true
-	case UserEventPayload234ProviderGithubCustomHost:
-		return true
-	case UserEventPayload234ProviderGithubLimited:
-		return true
-	case UserEventPayload234ProviderGitlab:
-		return true
-	case UserEventPayload234ProviderGoogle:
-		return true
-	case UserEventPayload234ProviderSaml:
+	case UserEventPayload227AccessTokenRotationTrue:
 		return true
 	default:
 		return false
@@ -19512,494 +19596,413 @@ func (e UserEventPayload235Provider) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload236Factors0Legacy.
+// Defines values for UserEventPayload236Provider.
 const (
-	UserEventPayload236Factors0LegacyFalse UserEventPayload236Factors0Legacy = false
-	UserEventPayload236Factors0LegacyTrue  UserEventPayload236Factors0Legacy = true
+	UserEventPayload236ProviderApple            UserEventPayload236Provider = "apple"
+	UserEventPayload236ProviderBitbucket        UserEventPayload236Provider = "bitbucket"
+	UserEventPayload236ProviderChatgpt          UserEventPayload236Provider = "chatgpt"
+	UserEventPayload236ProviderClaude           UserEventPayload236Provider = "claude"
+	UserEventPayload236ProviderGithub           UserEventPayload236Provider = "github"
+	UserEventPayload236ProviderGithubCustomHost UserEventPayload236Provider = "github-custom-host"
+	UserEventPayload236ProviderGithubLimited    UserEventPayload236Provider = "github-limited"
+	UserEventPayload236ProviderGitlab           UserEventPayload236Provider = "gitlab"
+	UserEventPayload236ProviderGoogle           UserEventPayload236Provider = "google"
+	UserEventPayload236ProviderSaml             UserEventPayload236Provider = "saml"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236Factors0Legacy enum.
-func (e UserEventPayload236Factors0Legacy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload236Provider enum.
+func (e UserEventPayload236Provider) Valid() bool {
 	switch e {
-	case UserEventPayload236Factors0LegacyFalse:
+	case UserEventPayload236ProviderApple:
 		return true
-	case UserEventPayload236Factors0LegacyTrue:
+	case UserEventPayload236ProviderBitbucket:
+		return true
+	case UserEventPayload236ProviderChatgpt:
+		return true
+	case UserEventPayload236ProviderClaude:
+		return true
+	case UserEventPayload236ProviderGithub:
+		return true
+	case UserEventPayload236ProviderGithubCustomHost:
+		return true
+	case UserEventPayload236ProviderGithubLimited:
+		return true
+	case UserEventPayload236ProviderGitlab:
+		return true
+	case UserEventPayload236ProviderGoogle:
+		return true
+	case UserEventPayload236ProviderSaml:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236Factors0Origin.
+// Defines values for UserEventPayload237Factors0Legacy.
 const (
-	UserEventPayload236Factors0OriginApple       UserEventPayload236Factors0Origin = "apple"
-	UserEventPayload236Factors0OriginBitbucket   UserEventPayload236Factors0Origin = "bitbucket"
-	UserEventPayload236Factors0OriginChatgpt     UserEventPayload236Factors0Origin = "chatgpt"
-	UserEventPayload236Factors0OriginClaude      UserEventPayload236Factors0Origin = "claude"
-	UserEventPayload236Factors0OriginEmail       UserEventPayload236Factors0Origin = "email"
-	UserEventPayload236Factors0OriginEmuRecovery UserEventPayload236Factors0Origin = "emu-recovery"
-	UserEventPayload236Factors0OriginGithub      UserEventPayload236Factors0Origin = "github"
-	UserEventPayload236Factors0OriginGitlab      UserEventPayload236Factors0Origin = "gitlab"
-	UserEventPayload236Factors0OriginGoogle      UserEventPayload236Factors0Origin = "google"
-	UserEventPayload236Factors0OriginInvite      UserEventPayload236Factors0Origin = "invite"
-	UserEventPayload236Factors0OriginMagicLink   UserEventPayload236Factors0Origin = "magic-link"
-	UserEventPayload236Factors0OriginOtp         UserEventPayload236Factors0Origin = "otp"
-	UserEventPayload236Factors0OriginOtpLink     UserEventPayload236Factors0Origin = "otp-link"
-	UserEventPayload236Factors0OriginSaml        UserEventPayload236Factors0Origin = "saml"
-	UserEventPayload236Factors0OriginWebauthn    UserEventPayload236Factors0Origin = "webauthn"
+	UserEventPayload237Factors0LegacyFalse UserEventPayload237Factors0Legacy = false
+	UserEventPayload237Factors0LegacyTrue  UserEventPayload237Factors0Legacy = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236Factors0Origin enum.
-func (e UserEventPayload236Factors0Origin) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237Factors0Legacy enum.
+func (e UserEventPayload237Factors0Legacy) Valid() bool {
 	switch e {
-	case UserEventPayload236Factors0OriginApple:
+	case UserEventPayload237Factors0LegacyFalse:
 		return true
-	case UserEventPayload236Factors0OriginBitbucket:
-		return true
-	case UserEventPayload236Factors0OriginChatgpt:
-		return true
-	case UserEventPayload236Factors0OriginClaude:
-		return true
-	case UserEventPayload236Factors0OriginEmail:
-		return true
-	case UserEventPayload236Factors0OriginEmuRecovery:
-		return true
-	case UserEventPayload236Factors0OriginGithub:
-		return true
-	case UserEventPayload236Factors0OriginGitlab:
-		return true
-	case UserEventPayload236Factors0OriginGoogle:
-		return true
-	case UserEventPayload236Factors0OriginInvite:
-		return true
-	case UserEventPayload236Factors0OriginMagicLink:
-		return true
-	case UserEventPayload236Factors0OriginOtp:
-		return true
-	case UserEventPayload236Factors0OriginOtpLink:
-		return true
-	case UserEventPayload236Factors0OriginSaml:
-		return true
-	case UserEventPayload236Factors0OriginWebauthn:
+	case UserEventPayload237Factors0LegacyTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236Factors10Legacy.
+// Defines values for UserEventPayload237Factors0Origin.
 const (
-	UserEventPayload236Factors10LegacyFalse UserEventPayload236Factors10Legacy = false
-	UserEventPayload236Factors10LegacyTrue  UserEventPayload236Factors10Legacy = true
+	UserEventPayload237Factors0OriginApple       UserEventPayload237Factors0Origin = "apple"
+	UserEventPayload237Factors0OriginBitbucket   UserEventPayload237Factors0Origin = "bitbucket"
+	UserEventPayload237Factors0OriginChatgpt     UserEventPayload237Factors0Origin = "chatgpt"
+	UserEventPayload237Factors0OriginClaude      UserEventPayload237Factors0Origin = "claude"
+	UserEventPayload237Factors0OriginEmail       UserEventPayload237Factors0Origin = "email"
+	UserEventPayload237Factors0OriginEmuRecovery UserEventPayload237Factors0Origin = "emu-recovery"
+	UserEventPayload237Factors0OriginGithub      UserEventPayload237Factors0Origin = "github"
+	UserEventPayload237Factors0OriginGitlab      UserEventPayload237Factors0Origin = "gitlab"
+	UserEventPayload237Factors0OriginGoogle      UserEventPayload237Factors0Origin = "google"
+	UserEventPayload237Factors0OriginInvite      UserEventPayload237Factors0Origin = "invite"
+	UserEventPayload237Factors0OriginMagicLink   UserEventPayload237Factors0Origin = "magic-link"
+	UserEventPayload237Factors0OriginOtp         UserEventPayload237Factors0Origin = "otp"
+	UserEventPayload237Factors0OriginOtpLink     UserEventPayload237Factors0Origin = "otp-link"
+	UserEventPayload237Factors0OriginSaml        UserEventPayload237Factors0Origin = "saml"
+	UserEventPayload237Factors0OriginWebauthn    UserEventPayload237Factors0Origin = "webauthn"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236Factors10Legacy enum.
-func (e UserEventPayload236Factors10Legacy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237Factors0Origin enum.
+func (e UserEventPayload237Factors0Origin) Valid() bool {
 	switch e {
-	case UserEventPayload236Factors10LegacyFalse:
+	case UserEventPayload237Factors0OriginApple:
 		return true
-	case UserEventPayload236Factors10LegacyTrue:
+	case UserEventPayload237Factors0OriginBitbucket:
+		return true
+	case UserEventPayload237Factors0OriginChatgpt:
+		return true
+	case UserEventPayload237Factors0OriginClaude:
+		return true
+	case UserEventPayload237Factors0OriginEmail:
+		return true
+	case UserEventPayload237Factors0OriginEmuRecovery:
+		return true
+	case UserEventPayload237Factors0OriginGithub:
+		return true
+	case UserEventPayload237Factors0OriginGitlab:
+		return true
+	case UserEventPayload237Factors0OriginGoogle:
+		return true
+	case UserEventPayload237Factors0OriginInvite:
+		return true
+	case UserEventPayload237Factors0OriginMagicLink:
+		return true
+	case UserEventPayload237Factors0OriginOtp:
+		return true
+	case UserEventPayload237Factors0OriginOtpLink:
+		return true
+	case UserEventPayload237Factors0OriginSaml:
+		return true
+	case UserEventPayload237Factors0OriginWebauthn:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236Factors10Origin.
+// Defines values for UserEventPayload237Factors10Legacy.
 const (
-	UserEventPayload236Factors10OriginApple       UserEventPayload236Factors10Origin = "apple"
-	UserEventPayload236Factors10OriginBitbucket   UserEventPayload236Factors10Origin = "bitbucket"
-	UserEventPayload236Factors10OriginChatgpt     UserEventPayload236Factors10Origin = "chatgpt"
-	UserEventPayload236Factors10OriginClaude      UserEventPayload236Factors10Origin = "claude"
-	UserEventPayload236Factors10OriginEmail       UserEventPayload236Factors10Origin = "email"
-	UserEventPayload236Factors10OriginEmuRecovery UserEventPayload236Factors10Origin = "emu-recovery"
-	UserEventPayload236Factors10OriginGithub      UserEventPayload236Factors10Origin = "github"
-	UserEventPayload236Factors10OriginGitlab      UserEventPayload236Factors10Origin = "gitlab"
-	UserEventPayload236Factors10OriginGoogle      UserEventPayload236Factors10Origin = "google"
-	UserEventPayload236Factors10OriginInvite      UserEventPayload236Factors10Origin = "invite"
-	UserEventPayload236Factors10OriginMagicLink   UserEventPayload236Factors10Origin = "magic-link"
-	UserEventPayload236Factors10OriginOtp         UserEventPayload236Factors10Origin = "otp"
-	UserEventPayload236Factors10OriginOtpLink     UserEventPayload236Factors10Origin = "otp-link"
-	UserEventPayload236Factors10OriginSaml        UserEventPayload236Factors10Origin = "saml"
-	UserEventPayload236Factors10OriginWebauthn    UserEventPayload236Factors10Origin = "webauthn"
+	UserEventPayload237Factors10LegacyFalse UserEventPayload237Factors10Legacy = false
+	UserEventPayload237Factors10LegacyTrue  UserEventPayload237Factors10Legacy = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236Factors10Origin enum.
-func (e UserEventPayload236Factors10Origin) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237Factors10Legacy enum.
+func (e UserEventPayload237Factors10Legacy) Valid() bool {
 	switch e {
-	case UserEventPayload236Factors10OriginApple:
+	case UserEventPayload237Factors10LegacyFalse:
 		return true
-	case UserEventPayload236Factors10OriginBitbucket:
-		return true
-	case UserEventPayload236Factors10OriginChatgpt:
-		return true
-	case UserEventPayload236Factors10OriginClaude:
-		return true
-	case UserEventPayload236Factors10OriginEmail:
-		return true
-	case UserEventPayload236Factors10OriginEmuRecovery:
-		return true
-	case UserEventPayload236Factors10OriginGithub:
-		return true
-	case UserEventPayload236Factors10OriginGitlab:
-		return true
-	case UserEventPayload236Factors10OriginGoogle:
-		return true
-	case UserEventPayload236Factors10OriginInvite:
-		return true
-	case UserEventPayload236Factors10OriginMagicLink:
-		return true
-	case UserEventPayload236Factors10OriginOtp:
-		return true
-	case UserEventPayload236Factors10OriginOtpLink:
-		return true
-	case UserEventPayload236Factors10OriginSaml:
-		return true
-	case UserEventPayload236Factors10OriginWebauthn:
+	case UserEventPayload237Factors10LegacyTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236Factors11Origin.
+// Defines values for UserEventPayload237Factors10Origin.
 const (
-	UserEventPayload236Factors11OriginRecoveryCode UserEventPayload236Factors11Origin = "recovery-code"
-	UserEventPayload236Factors11OriginTotp         UserEventPayload236Factors11Origin = "totp"
-	UserEventPayload236Factors11OriginWebauthn     UserEventPayload236Factors11Origin = "webauthn"
+	UserEventPayload237Factors10OriginApple       UserEventPayload237Factors10Origin = "apple"
+	UserEventPayload237Factors10OriginBitbucket   UserEventPayload237Factors10Origin = "bitbucket"
+	UserEventPayload237Factors10OriginChatgpt     UserEventPayload237Factors10Origin = "chatgpt"
+	UserEventPayload237Factors10OriginClaude      UserEventPayload237Factors10Origin = "claude"
+	UserEventPayload237Factors10OriginEmail       UserEventPayload237Factors10Origin = "email"
+	UserEventPayload237Factors10OriginEmuRecovery UserEventPayload237Factors10Origin = "emu-recovery"
+	UserEventPayload237Factors10OriginGithub      UserEventPayload237Factors10Origin = "github"
+	UserEventPayload237Factors10OriginGitlab      UserEventPayload237Factors10Origin = "gitlab"
+	UserEventPayload237Factors10OriginGoogle      UserEventPayload237Factors10Origin = "google"
+	UserEventPayload237Factors10OriginInvite      UserEventPayload237Factors10Origin = "invite"
+	UserEventPayload237Factors10OriginMagicLink   UserEventPayload237Factors10Origin = "magic-link"
+	UserEventPayload237Factors10OriginOtp         UserEventPayload237Factors10Origin = "otp"
+	UserEventPayload237Factors10OriginOtpLink     UserEventPayload237Factors10Origin = "otp-link"
+	UserEventPayload237Factors10OriginSaml        UserEventPayload237Factors10Origin = "saml"
+	UserEventPayload237Factors10OriginWebauthn    UserEventPayload237Factors10Origin = "webauthn"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236Factors11Origin enum.
-func (e UserEventPayload236Factors11Origin) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237Factors10Origin enum.
+func (e UserEventPayload237Factors10Origin) Valid() bool {
 	switch e {
-	case UserEventPayload236Factors11OriginRecoveryCode:
+	case UserEventPayload237Factors10OriginApple:
 		return true
-	case UserEventPayload236Factors11OriginTotp:
+	case UserEventPayload237Factors10OriginBitbucket:
 		return true
-	case UserEventPayload236Factors11OriginWebauthn:
+	case UserEventPayload237Factors10OriginChatgpt:
+		return true
+	case UserEventPayload237Factors10OriginClaude:
+		return true
+	case UserEventPayload237Factors10OriginEmail:
+		return true
+	case UserEventPayload237Factors10OriginEmuRecovery:
+		return true
+	case UserEventPayload237Factors10OriginGithub:
+		return true
+	case UserEventPayload237Factors10OriginGitlab:
+		return true
+	case UserEventPayload237Factors10OriginGoogle:
+		return true
+	case UserEventPayload237Factors10OriginInvite:
+		return true
+	case UserEventPayload237Factors10OriginMagicLink:
+		return true
+	case UserEventPayload237Factors10OriginOtp:
+		return true
+	case UserEventPayload237Factors10OriginOtpLink:
+		return true
+	case UserEventPayload237Factors10OriginSaml:
+		return true
+	case UserEventPayload237Factors10OriginWebauthn:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236ViaApple.
+// Defines values for UserEventPayload237Factors11Origin.
 const (
-	UserEventPayload236ViaAppleFalse UserEventPayload236ViaApple = false
-	UserEventPayload236ViaAppleTrue  UserEventPayload236ViaApple = true
+	UserEventPayload237Factors11OriginRecoveryCode UserEventPayload237Factors11Origin = "recovery-code"
+	UserEventPayload237Factors11OriginTotp         UserEventPayload237Factors11Origin = "totp"
+	UserEventPayload237Factors11OriginWebauthn     UserEventPayload237Factors11Origin = "webauthn"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236ViaApple enum.
-func (e UserEventPayload236ViaApple) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237Factors11Origin enum.
+func (e UserEventPayload237Factors11Origin) Valid() bool {
 	switch e {
-	case UserEventPayload236ViaAppleFalse:
+	case UserEventPayload237Factors11OriginRecoveryCode:
 		return true
-	case UserEventPayload236ViaAppleTrue:
+	case UserEventPayload237Factors11OriginTotp:
+		return true
+	case UserEventPayload237Factors11OriginWebauthn:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236ViaBitbucket.
+// Defines values for UserEventPayload237ViaApple.
 const (
-	UserEventPayload236ViaBitbucketFalse UserEventPayload236ViaBitbucket = false
-	UserEventPayload236ViaBitbucketTrue  UserEventPayload236ViaBitbucket = true
+	UserEventPayload237ViaAppleFalse UserEventPayload237ViaApple = false
+	UserEventPayload237ViaAppleTrue  UserEventPayload237ViaApple = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236ViaBitbucket enum.
-func (e UserEventPayload236ViaBitbucket) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237ViaApple enum.
+func (e UserEventPayload237ViaApple) Valid() bool {
 	switch e {
-	case UserEventPayload236ViaBitbucketFalse:
+	case UserEventPayload237ViaAppleFalse:
 		return true
-	case UserEventPayload236ViaBitbucketTrue:
+	case UserEventPayload237ViaAppleTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236ViaGithub.
+// Defines values for UserEventPayload237ViaBitbucket.
 const (
-	UserEventPayload236ViaGithubFalse UserEventPayload236ViaGithub = false
-	UserEventPayload236ViaGithubTrue  UserEventPayload236ViaGithub = true
+	UserEventPayload237ViaBitbucketFalse UserEventPayload237ViaBitbucket = false
+	UserEventPayload237ViaBitbucketTrue  UserEventPayload237ViaBitbucket = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236ViaGithub enum.
-func (e UserEventPayload236ViaGithub) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237ViaBitbucket enum.
+func (e UserEventPayload237ViaBitbucket) Valid() bool {
 	switch e {
-	case UserEventPayload236ViaGithubFalse:
+	case UserEventPayload237ViaBitbucketFalse:
 		return true
-	case UserEventPayload236ViaGithubTrue:
+	case UserEventPayload237ViaBitbucketTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236ViaGitlab.
+// Defines values for UserEventPayload237ViaGithub.
 const (
-	UserEventPayload236ViaGitlabFalse UserEventPayload236ViaGitlab = false
-	UserEventPayload236ViaGitlabTrue  UserEventPayload236ViaGitlab = true
+	UserEventPayload237ViaGithubFalse UserEventPayload237ViaGithub = false
+	UserEventPayload237ViaGithubTrue  UserEventPayload237ViaGithub = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236ViaGitlab enum.
-func (e UserEventPayload236ViaGitlab) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237ViaGithub enum.
+func (e UserEventPayload237ViaGithub) Valid() bool {
 	switch e {
-	case UserEventPayload236ViaGitlabFalse:
+	case UserEventPayload237ViaGithubFalse:
 		return true
-	case UserEventPayload236ViaGitlabTrue:
+	case UserEventPayload237ViaGithubTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236ViaGoogle.
+// Defines values for UserEventPayload237ViaGitlab.
 const (
-	UserEventPayload236ViaGoogleFalse UserEventPayload236ViaGoogle = false
-	UserEventPayload236ViaGoogleTrue  UserEventPayload236ViaGoogle = true
+	UserEventPayload237ViaGitlabFalse UserEventPayload237ViaGitlab = false
+	UserEventPayload237ViaGitlabTrue  UserEventPayload237ViaGitlab = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236ViaGoogle enum.
-func (e UserEventPayload236ViaGoogle) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237ViaGitlab enum.
+func (e UserEventPayload237ViaGitlab) Valid() bool {
 	switch e {
-	case UserEventPayload236ViaGoogleFalse:
+	case UserEventPayload237ViaGitlabFalse:
 		return true
-	case UserEventPayload236ViaGoogleTrue:
+	case UserEventPayload237ViaGitlabTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236ViaOTP.
+// Defines values for UserEventPayload237ViaGoogle.
 const (
-	UserEventPayload236ViaOTPFalse UserEventPayload236ViaOTP = false
-	UserEventPayload236ViaOTPTrue  UserEventPayload236ViaOTP = true
+	UserEventPayload237ViaGoogleFalse UserEventPayload237ViaGoogle = false
+	UserEventPayload237ViaGoogleTrue  UserEventPayload237ViaGoogle = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236ViaOTP enum.
-func (e UserEventPayload236ViaOTP) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237ViaGoogle enum.
+func (e UserEventPayload237ViaGoogle) Valid() bool {
 	switch e {
-	case UserEventPayload236ViaOTPFalse:
+	case UserEventPayload237ViaGoogleFalse:
 		return true
-	case UserEventPayload236ViaOTPTrue:
+	case UserEventPayload237ViaGoogleTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236ViaPasskey.
+// Defines values for UserEventPayload237ViaOTP.
 const (
-	UserEventPayload236ViaPasskeyFalse UserEventPayload236ViaPasskey = false
-	UserEventPayload236ViaPasskeyTrue  UserEventPayload236ViaPasskey = true
+	UserEventPayload237ViaOTPFalse UserEventPayload237ViaOTP = false
+	UserEventPayload237ViaOTPTrue  UserEventPayload237ViaOTP = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236ViaPasskey enum.
-func (e UserEventPayload236ViaPasskey) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237ViaOTP enum.
+func (e UserEventPayload237ViaOTP) Valid() bool {
 	switch e {
-	case UserEventPayload236ViaPasskeyFalse:
+	case UserEventPayload237ViaOTPFalse:
 		return true
-	case UserEventPayload236ViaPasskeyTrue:
+	case UserEventPayload237ViaOTPTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload236ViaSamlSso.
+// Defines values for UserEventPayload237ViaPasskey.
 const (
-	UserEventPayload236ViaSamlSsoFalse UserEventPayload236ViaSamlSso = false
-	UserEventPayload236ViaSamlSsoTrue  UserEventPayload236ViaSamlSso = true
+	UserEventPayload237ViaPasskeyFalse UserEventPayload237ViaPasskey = false
+	UserEventPayload237ViaPasskeyTrue  UserEventPayload237ViaPasskey = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload236ViaSamlSso enum.
-func (e UserEventPayload236ViaSamlSso) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237ViaPasskey enum.
+func (e UserEventPayload237ViaPasskey) Valid() bool {
 	switch e {
-	case UserEventPayload236ViaSamlSsoFalse:
+	case UserEventPayload237ViaPasskeyFalse:
 		return true
-	case UserEventPayload236ViaSamlSsoTrue:
+	case UserEventPayload237ViaPasskeyTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload238InvoiceCollection.
+// Defines values for UserEventPayload237ViaSamlSso.
 const (
-	UserEventPayload238InvoiceCollectionFalse UserEventPayload238InvoiceCollection = false
-	UserEventPayload238InvoiceCollectionTrue  UserEventPayload238InvoiceCollection = true
+	UserEventPayload237ViaSamlSsoFalse UserEventPayload237ViaSamlSso = false
+	UserEventPayload237ViaSamlSsoTrue  UserEventPayload237ViaSamlSso = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload238InvoiceCollection enum.
-func (e UserEventPayload238InvoiceCollection) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload237ViaSamlSso enum.
+func (e UserEventPayload237ViaSamlSso) Valid() bool {
 	switch e {
-	case UserEventPayload238InvoiceCollectionFalse:
+	case UserEventPayload237ViaSamlSsoFalse:
 		return true
-	case UserEventPayload238InvoiceCollectionTrue:
+	case UserEventPayload237ViaSamlSsoTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload240Enabled.
+// Defines values for UserEventPayload239InvoiceCollection.
 const (
-	UserEventPayload240EnabledFalse UserEventPayload240Enabled = false
-	UserEventPayload240EnabledTrue  UserEventPayload240Enabled = true
+	UserEventPayload239InvoiceCollectionFalse UserEventPayload239InvoiceCollection = false
+	UserEventPayload239InvoiceCollectionTrue  UserEventPayload239InvoiceCollection = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload240Enabled enum.
-func (e UserEventPayload240Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload239InvoiceCollection enum.
+func (e UserEventPayload239InvoiceCollection) Valid() bool {
 	switch e {
-	case UserEventPayload240EnabledFalse:
+	case UserEventPayload239InvoiceCollectionFalse:
 		return true
-	case UserEventPayload240EnabledTrue:
+	case UserEventPayload239InvoiceCollectionTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload242EnablePolyrepoBranchRouting.
+// Defines values for UserEventPayload241Enabled.
 const (
-	UserEventPayload242EnablePolyrepoBranchRoutingFalse UserEventPayload242EnablePolyrepoBranchRouting = false
-	UserEventPayload242EnablePolyrepoBranchRoutingTrue  UserEventPayload242EnablePolyrepoBranchRouting = true
+	UserEventPayload241EnabledFalse UserEventPayload241Enabled = false
+	UserEventPayload241EnabledTrue  UserEventPayload241Enabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload242EnablePolyrepoBranchRouting enum.
-func (e UserEventPayload242EnablePolyrepoBranchRouting) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload241Enabled enum.
+func (e UserEventPayload241Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload242EnablePolyrepoBranchRoutingFalse:
+	case UserEventPayload241EnabledFalse:
 		return true
-	case UserEventPayload242EnablePolyrepoBranchRoutingTrue:
+	case UserEventPayload241EnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload242PrevEnablePolyrepoBranchRouting.
+// Defines values for UserEventPayload243EnablePolyrepoBranchRouting.
 const (
-	UserEventPayload242PrevEnablePolyrepoBranchRoutingFalse UserEventPayload242PrevEnablePolyrepoBranchRouting = false
-	UserEventPayload242PrevEnablePolyrepoBranchRoutingTrue  UserEventPayload242PrevEnablePolyrepoBranchRouting = true
+	UserEventPayload243EnablePolyrepoBranchRoutingFalse UserEventPayload243EnablePolyrepoBranchRouting = false
+	UserEventPayload243EnablePolyrepoBranchRoutingTrue  UserEventPayload243EnablePolyrepoBranchRouting = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload242PrevEnablePolyrepoBranchRouting enum.
-func (e UserEventPayload242PrevEnablePolyrepoBranchRouting) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload243EnablePolyrepoBranchRouting enum.
+func (e UserEventPayload243EnablePolyrepoBranchRouting) Valid() bool {
 	switch e {
-	case UserEventPayload242PrevEnablePolyrepoBranchRoutingFalse:
+	case UserEventPayload243EnablePolyrepoBranchRoutingFalse:
 		return true
-	case UserEventPayload242PrevEnablePolyrepoBranchRoutingTrue:
+	case UserEventPayload243EnablePolyrepoBranchRoutingTrue:
 		return true
 	default:
 		return false
 	}
 }
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends0Enabled.
-const (
-	UserEventPayload244PrevProjectMicrofrontends0EnabledTrue UserEventPayload244PrevProjectMicrofrontends0Enabled = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends0Enabled enum.
-func (e UserEventPayload244PrevProjectMicrofrontends0Enabled) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends0EnabledTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends0FreeProjectForLegacyLimits.
-const (
-	UserEventPayload244PrevProjectMicrofrontends0FreeProjectForLegacyLimitsFalse UserEventPayload244PrevProjectMicrofrontends0FreeProjectForLegacyLimits = false
-	UserEventPayload244PrevProjectMicrofrontends0FreeProjectForLegacyLimitsTrue  UserEventPayload244PrevProjectMicrofrontends0FreeProjectForLegacyLimits = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends0FreeProjectForLegacyLimits enum.
-func (e UserEventPayload244PrevProjectMicrofrontends0FreeProjectForLegacyLimits) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends0FreeProjectForLegacyLimitsFalse:
-		return true
-	case UserEventPayload244PrevProjectMicrofrontends0FreeProjectForLegacyLimitsTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends0IsDefaultApp.
-const (
-	UserEventPayload244PrevProjectMicrofrontends0IsDefaultAppTrue UserEventPayload244PrevProjectMicrofrontends0IsDefaultApp = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends0IsDefaultApp enum.
-func (e UserEventPayload244PrevProjectMicrofrontends0IsDefaultApp) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends0IsDefaultAppTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules.
-const (
-	UserEventPayload244PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse UserEventPayload244PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = false
-	UserEventPayload244PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue  UserEventPayload244PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules enum.
-func (e UserEventPayload244PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse:
-		return true
-	case UserEventPayload244PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting.
-const (
-	UserEventPayload244PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse UserEventPayload244PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = false
-	UserEventPayload244PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue  UserEventPayload244PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting enum.
-func (e UserEventPayload244PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse:
-		return true
-	case UserEventPayload244PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends1Enabled.
-const (
-	UserEventPayload244PrevProjectMicrofrontends1EnabledTrue UserEventPayload244PrevProjectMicrofrontends1Enabled = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload244PrevProjectMicrofrontends1Enabled enum.
-func (e UserEventPayload244PrevProjectMicrofrontends1Enabled) Valid() bool {
-	switch e {
-	case UserEventPayload244PrevProjectMicrofrontends1EnabledTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimits.
-const (
-	UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimitsFalse UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimits = false
-	UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimitsTrue  UserEventPayload244PrevProjectMicrofrontends1FreeProjectForLegacyLimits = true
-)

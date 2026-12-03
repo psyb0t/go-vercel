@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.41.0, 2026-12-03
+
+- Breaking: `CreateSecurityFirewallConfigByConfigVersionActivate` and `DeleteSecurityFirewallConfigByConfigVersion` now take a params argument (`CreateSecurityFirewallConfigByConfigVersionActivateParams`, `DeleteSecurityFirewallConfigByConfigVersionParams`). This changes the matching `WithResponse` methods, the `ClientInterface` and `ClientWithResponsesInterface` entries, and `NewCreateSecurityFirewallConfigByConfigVersionActivateRequest` and `NewDeleteSecurityFirewallConfigByConfigVersionRequest`.
+- Breaking: the `tty build logs` field `TtyBuildLogs` is removed from `CreateDeployment200JSONResponseBody1`, and the `CancelDeployment200JSONResponseBodyTtyBuildLogs` types and constants are removed.
+- Breaking: the response bodies for `CancelDeploymentResponse`, `CreateSecurityFirewallConfigByConfigVersionActivateResponse`, `PutFirewallConfigResponse`, `EditRedirectResponse`, `StageRedirectsResponse`, `RestoreRedirectsResponse` and `UpdateVersionResponse` change type, so `JSON200` and `GetJSON200` differ. `DeleteRedirects200JSONResponseBody0`, `1` and `2` change their `Version` field type.
+- Breaking: audit log payload types change. `UserEventPayload100.Data` becomes a struct, and fields are removed from `UserEventPayload101`, `UserEventPayload102` (now not comparable), `UserEventPayload103` and `UserEventPayload104`. `UserEventPayload128` and `UserEventPayload282` lose `Set` and `UnmarshalJSON`, and `UserEvent_Payload` loses `FromUserEventPayload138` and `MergeUserEventPayload138`.
+- Added list event type names such as `ListEventTypeNameAlertGroupAcknowledged`, `ListEventTypeNameAlertGroupMuted`, `ListEventTypeNameAlertGroupUnmuted` and `ListEventTypeNameMessageboardDeleted`.
+- Generated code is redistributed across the `client_NNN.gen.go` files, and `client_030.gen.go` is added.
+
 ## v0.40.0, 2026-12-02
 
 - Breaking: the conditional bypass endpoints are removed. `CreateConditionalBypass`, `CreateConditionalBypassWithBody`, `UpdateConditionalBypass`, `UpdateConditionalBypassWithBody`, `GetConditionalBypass` and `DeleteConditionalBypass` are gone from `Client` and `ClientInterface`, as are the matching `*WithResponse` methods on `ClientWithResponses` and `ClientWithResponsesInterface`. The `CreateConditionalBypass200JSONResponseBody...` types and constants are removed too.
