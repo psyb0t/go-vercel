@@ -4,17 +4,4023 @@
 package vercel
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
-	"net/url"
 	"strings"
 
 	"github.com/oapi-codegen/runtime"
 )
+
+func (t UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 returns the union data inside the UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover as a UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0
+func (t UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) AsUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0() (UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0, error) {
+	var body UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 overwrites any union data inside the UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover as the provided UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0
+func (t *UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) FromUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0(v UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 performs a merge with any union data inside the UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover, using the provided UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0
+func (t *UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) MergeUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0(v UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 returns the union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To as a UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0
+func (t UpdateProjectJSONBody_TrustedSources_OidcProviders_To) AsUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0() (UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0, error) {
+	var body UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To as the provided UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0
+func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) FromUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0(v UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To, using the provided UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0
+func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) MergeUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0(v UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 returns the union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To as a UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1
+func (t UpdateProjectJSONBody_TrustedSources_OidcProviders_To) AsUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1() (UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1, error) {
+	var body UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To as the provided UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1
+func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) FromUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1(v UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To, using the provided UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1
+func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) MergeUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1(v UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProjectJSONBody_TrustedSources_OidcProviders_To) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.Preset != nil {
+		object["preset"], err = json.Marshal(t.Preset)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'preset': %w", err)
+		}
+	}
+
+	if t.Slugs != nil {
+		object["slugs"], err = json.Marshal(t.Slugs)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'slugs': %w", err)
+		}
+	}
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["preset"]; found {
+		err = json.Unmarshal(raw, &t.Preset)
+		if err != nil {
+			return fmt.Errorf("error reading 'preset': %w", err)
+		}
+	}
+
+	if raw, found := object["slugs"]; found {
+		err = json.Unmarshal(raw, &t.Slugs)
+		if err != nil {
+			return fmt.Errorf("error reading 'slugs': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 returns the union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From as a UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0
+func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0() (UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0, error) {
+	var body UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From as the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From, using the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 returns the union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From as a UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1
+func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1() (UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1, error) {
+	var body UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From as the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From, using the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.Preset != nil {
+		object["preset"], err = json.Marshal(t.Preset)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'preset': %w", err)
+		}
+	}
+
+	if t.Slugs != nil {
+		object["slugs"], err = json.Marshal(t.Slugs)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'slugs': %w", err)
+		}
+	}
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["preset"]; found {
+		err = json.Unmarshal(raw, &t.Preset)
+		if err != nil {
+			return fmt.Errorf("error reading 'preset': %w", err)
+		}
+	}
+
+	if raw, found := object["slugs"]; found {
+		err = json.Unmarshal(raw, &t.Slugs)
+		if err != nil {
+			return fmt.Errorf("error reading 'slugs': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0 returns the union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To as a UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0
+func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To) AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0() (UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0, error) {
+	var body UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To as the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To) FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To, using the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To) MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1 returns the union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To as a UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1
+func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To) AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1() (UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1, error) {
+	var body UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To as the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To) FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To, using the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To) MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.Preset != nil {
+		object["preset"], err = json.Marshal(t.Preset)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'preset': %w", err)
+		}
+	}
+
+	if t.Slugs != nil {
+		object["slugs"], err = json.Marshal(t.Slugs)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'slugs': %w", err)
+		}
+	}
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["preset"]; found {
+		err = json.Unmarshal(raw, &t.Preset)
+		if err != nil {
+			return fmt.Errorf("error reading 'preset': %w", err)
+		}
+	}
+
+	if raw, found := object["slugs"]; found {
+		err = json.Unmarshal(raw, &t.Slugs)
+		if err != nil {
+			return fmt.Errorf("error reading 'slugs': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0 returns the union data inside the UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned as a UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0
+func (t UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned) AsUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0() (UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0, error) {
+	var body UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0 overwrites any union data inside the UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned as the provided UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0
+func (t *UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned) FromUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0(v UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned, using the provided UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0
+func (t *UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned) MergeUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0(v UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1 returns the union data inside the UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned as a UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1
+func (t UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned) AsUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1() (UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1, error) {
+	var body UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1 overwrites any union data inside the UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned as the provided UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1
+func (t *UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned) FromUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1(v UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned, using the provided UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1
+func (t *UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned) MergeUpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1(v UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyConnectConfigurationsEnvId0 returns the union data inside the UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId as a UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0
+func (t UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId) AsUpdateProject200JSONResponseBodyConnectConfigurationsEnvId0() (UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0, error) {
+	var body UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyConnectConfigurationsEnvId0 overwrites any union data inside the UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId as the provided UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0
+func (t *UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId) FromUpdateProject200JSONResponseBodyConnectConfigurationsEnvId0(v UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyConnectConfigurationsEnvId0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId, using the provided UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0
+func (t *UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId) MergeUpdateProject200JSONResponseBodyConnectConfigurationsEnvId0(v UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyConnectConfigurationsEnvId1 returns the union data inside the UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId as a UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1
+func (t UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId) AsUpdateProject200JSONResponseBodyConnectConfigurationsEnvId1() (UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1, error) {
+	var body UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyConnectConfigurationsEnvId1 overwrites any union data inside the UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId as the provided UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1
+func (t *UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId) FromUpdateProject200JSONResponseBodyConnectConfigurationsEnvId1(v UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyConnectConfigurationsEnvId1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId, using the provided UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1
+func (t *UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId) MergeUpdateProject200JSONResponseBodyConnectConfigurationsEnvId1(v UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyCreator0Via0 returns the union data inside the UpdateProject200JSONResponseBody_Creator_0_Via as a UpdateProject200JSONResponseBodyCreator0Via0
+func (t UpdateProject200JSONResponseBody_Creator_0_Via) AsUpdateProject200JSONResponseBodyCreator0Via0() (UpdateProject200JSONResponseBodyCreator0Via0, error) {
+	var body UpdateProject200JSONResponseBodyCreator0Via0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyCreator0Via0 overwrites any union data inside the UpdateProject200JSONResponseBody_Creator_0_Via as the provided UpdateProject200JSONResponseBodyCreator0Via0
+func (t *UpdateProject200JSONResponseBody_Creator_0_Via) FromUpdateProject200JSONResponseBodyCreator0Via0(v UpdateProject200JSONResponseBodyCreator0Via0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyCreator0Via0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Creator_0_Via, using the provided UpdateProject200JSONResponseBodyCreator0Via0
+func (t *UpdateProject200JSONResponseBody_Creator_0_Via) MergeUpdateProject200JSONResponseBodyCreator0Via0(v UpdateProject200JSONResponseBodyCreator0Via0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyCreator0Via1 returns the union data inside the UpdateProject200JSONResponseBody_Creator_0_Via as a UpdateProject200JSONResponseBodyCreator0Via1
+func (t UpdateProject200JSONResponseBody_Creator_0_Via) AsUpdateProject200JSONResponseBodyCreator0Via1() (UpdateProject200JSONResponseBodyCreator0Via1, error) {
+	var body UpdateProject200JSONResponseBodyCreator0Via1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyCreator0Via1 overwrites any union data inside the UpdateProject200JSONResponseBody_Creator_0_Via as the provided UpdateProject200JSONResponseBodyCreator0Via1
+func (t *UpdateProject200JSONResponseBody_Creator_0_Via) FromUpdateProject200JSONResponseBodyCreator0Via1(v UpdateProject200JSONResponseBodyCreator0Via1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyCreator0Via1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Creator_0_Via, using the provided UpdateProject200JSONResponseBodyCreator0Via1
+func (t *UpdateProject200JSONResponseBody_Creator_0_Via) MergeUpdateProject200JSONResponseBodyCreator0Via1(v UpdateProject200JSONResponseBodyCreator0Via1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Creator_0_Via) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Creator_0_Via) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyCreator0 returns the union data inside the UpdateProject200JSONResponseBody_Creator as a UpdateProject200JSONResponseBodyCreator0
+func (t UpdateProject200JSONResponseBody_Creator) AsUpdateProject200JSONResponseBodyCreator0() (UpdateProject200JSONResponseBodyCreator0, error) {
+	var body UpdateProject200JSONResponseBodyCreator0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyCreator0 overwrites any union data inside the UpdateProject200JSONResponseBody_Creator as the provided UpdateProject200JSONResponseBodyCreator0
+func (t *UpdateProject200JSONResponseBody_Creator) FromUpdateProject200JSONResponseBodyCreator0(v UpdateProject200JSONResponseBodyCreator0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyCreator0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Creator, using the provided UpdateProject200JSONResponseBodyCreator0
+func (t *UpdateProject200JSONResponseBody_Creator) MergeUpdateProject200JSONResponseBodyCreator0(v UpdateProject200JSONResponseBodyCreator0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyCreator1 returns the union data inside the UpdateProject200JSONResponseBody_Creator as a UpdateProject200JSONResponseBodyCreator1
+func (t UpdateProject200JSONResponseBody_Creator) AsUpdateProject200JSONResponseBodyCreator1() (UpdateProject200JSONResponseBodyCreator1, error) {
+	var body UpdateProject200JSONResponseBodyCreator1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyCreator1 overwrites any union data inside the UpdateProject200JSONResponseBody_Creator as the provided UpdateProject200JSONResponseBodyCreator1
+func (t *UpdateProject200JSONResponseBody_Creator) FromUpdateProject200JSONResponseBodyCreator1(v UpdateProject200JSONResponseBodyCreator1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyCreator1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Creator, using the provided UpdateProject200JSONResponseBodyCreator1
+func (t *UpdateProject200JSONResponseBody_Creator) MergeUpdateProject200JSONResponseBodyCreator1(v UpdateProject200JSONResponseBodyCreator1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyCreator2 returns the union data inside the UpdateProject200JSONResponseBody_Creator as a UpdateProject200JSONResponseBodyCreator2
+func (t UpdateProject200JSONResponseBody_Creator) AsUpdateProject200JSONResponseBodyCreator2() (UpdateProject200JSONResponseBodyCreator2, error) {
+	var body UpdateProject200JSONResponseBodyCreator2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyCreator2 overwrites any union data inside the UpdateProject200JSONResponseBody_Creator as the provided UpdateProject200JSONResponseBodyCreator2
+func (t *UpdateProject200JSONResponseBody_Creator) FromUpdateProject200JSONResponseBodyCreator2(v UpdateProject200JSONResponseBodyCreator2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyCreator2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Creator, using the provided UpdateProject200JSONResponseBodyCreator2
+func (t *UpdateProject200JSONResponseBody_Creator) MergeUpdateProject200JSONResponseBodyCreator2(v UpdateProject200JSONResponseBodyCreator2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyCreator3 returns the union data inside the UpdateProject200JSONResponseBody_Creator as a UpdateProject200JSONResponseBodyCreator3
+func (t UpdateProject200JSONResponseBody_Creator) AsUpdateProject200JSONResponseBodyCreator3() (UpdateProject200JSONResponseBodyCreator3, error) {
+	var body UpdateProject200JSONResponseBodyCreator3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyCreator3 overwrites any union data inside the UpdateProject200JSONResponseBody_Creator as the provided UpdateProject200JSONResponseBodyCreator3
+func (t *UpdateProject200JSONResponseBody_Creator) FromUpdateProject200JSONResponseBodyCreator3(v UpdateProject200JSONResponseBodyCreator3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyCreator3 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Creator, using the provided UpdateProject200JSONResponseBodyCreator3
+func (t *UpdateProject200JSONResponseBody_Creator) MergeUpdateProject200JSONResponseBodyCreator3(v UpdateProject200JSONResponseBodyCreator3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyCreator4 returns the union data inside the UpdateProject200JSONResponseBody_Creator as a UpdateProject200JSONResponseBodyCreator4
+func (t UpdateProject200JSONResponseBody_Creator) AsUpdateProject200JSONResponseBodyCreator4() (UpdateProject200JSONResponseBodyCreator4, error) {
+	var body UpdateProject200JSONResponseBodyCreator4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyCreator4 overwrites any union data inside the UpdateProject200JSONResponseBody_Creator as the provided UpdateProject200JSONResponseBodyCreator4
+func (t *UpdateProject200JSONResponseBody_Creator) FromUpdateProject200JSONResponseBodyCreator4(v UpdateProject200JSONResponseBodyCreator4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyCreator4 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Creator, using the provided UpdateProject200JSONResponseBodyCreator4
+func (t *UpdateProject200JSONResponseBody_Creator) MergeUpdateProject200JSONResponseBodyCreator4(v UpdateProject200JSONResponseBodyCreator4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Creator) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Creator) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0 returns the union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine as a UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0
+func (t UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) AsUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0() (UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0, error) {
+	var body UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0 overwrites any union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine as the provided UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0
+func (t *UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) FromUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0(v UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine, using the provided UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0
+func (t *UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) MergeUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0(v UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1 returns the union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine as a UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1
+func (t UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) AsUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1() (UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1, error) {
+	var body UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1 overwrites any union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine as the provided UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1
+func (t *UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) FromUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1(v UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine, using the provided UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1
+func (t *UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) MergeUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1(v UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2 returns the union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine as a UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2
+func (t UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) AsUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2() (UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2, error) {
+	var body UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2 overwrites any union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine as the provided UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2
+func (t *UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) FromUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2(v UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine, using the provided UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2
+func (t *UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) MergeUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2(v UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3 returns the union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine as a UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3
+func (t UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) AsUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3() (UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3, error) {
+	var body UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3 overwrites any union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine as the provided UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3
+func (t *UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) FromUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3(v UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine, using the provided UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3
+func (t *UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) MergeUpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3(v UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0 returns the union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item as a UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0
+func (t UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item) AsUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0() (UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0, error) {
+	var body UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0 overwrites any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item as the provided UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item) FromUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0(v UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item, using the provided UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item) MergeUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0(v UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1 returns the union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item as a UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1
+func (t UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item) AsUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1() (UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1, error) {
+	var body UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1 overwrites any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item as the provided UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item) FromUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1(v UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item, using the provided UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item) MergeUpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1(v UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0 returns the union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item as a UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0
+func (t UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item) AsUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0() (UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0, error) {
+	var body UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0 overwrites any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item as the provided UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item) FromUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0(v UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item, using the provided UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item) MergeUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0(v UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1 returns the union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item as a UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1
+func (t UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item) AsUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1() (UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1, error) {
+	var body UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1 overwrites any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item as the provided UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item) FromUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1(v UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item, using the provided UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item) MergeUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1(v UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0 returns the union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item as a UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0
+func (t UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item) AsUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0() (UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0, error) {
+	var body UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0 overwrites any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item as the provided UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item) FromUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0(v UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item, using the provided UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item) MergeUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0(v UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1 returns the union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item as a UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1
+func (t UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item) AsUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1() (UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1, error) {
+	var body UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1 overwrites any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item as the provided UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item) FromUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1(v UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item, using the provided UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item) MergeUpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1(v UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue as a UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) AsUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0() (UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue as the provided UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) FromUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0(v UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) MergeUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0(v UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue as a UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) AsUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1() (UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue as the provided UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) FromUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1(v UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) MergeUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1(v UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue as a UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) AsUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2() (UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue as the provided UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) FromUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2(v UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) MergeUpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2(v UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue as a UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) AsUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0() (UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue as the provided UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) FromUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0(v UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) MergeUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0(v UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue as a UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) AsUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1() (UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue as the provided UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) FromUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1(v UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) MergeUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1(v UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue as a UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) AsUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2() (UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue as the provided UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) FromUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2(v UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) MergeUpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2(v UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue0 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value as a UpdateProject200JSONResponseBodyDismissedToastsValue0
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value) AsUpdateProject200JSONResponseBodyDismissedToastsValue0() (UpdateProject200JSONResponseBodyDismissedToastsValue0, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue0 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value as the provided UpdateProject200JSONResponseBodyDismissedToastsValue0
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value) FromUpdateProject200JSONResponseBodyDismissedToastsValue0(v UpdateProject200JSONResponseBodyDismissedToastsValue0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue0
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value) MergeUpdateProject200JSONResponseBodyDismissedToastsValue0(v UpdateProject200JSONResponseBodyDismissedToastsValue0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue1 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value as a UpdateProject200JSONResponseBodyDismissedToastsValue1
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value) AsUpdateProject200JSONResponseBodyDismissedToastsValue1() (UpdateProject200JSONResponseBodyDismissedToastsValue1, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue1 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value as the provided UpdateProject200JSONResponseBodyDismissedToastsValue1
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value) FromUpdateProject200JSONResponseBodyDismissedToastsValue1(v UpdateProject200JSONResponseBodyDismissedToastsValue1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue1
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value) MergeUpdateProject200JSONResponseBodyDismissedToastsValue1(v UpdateProject200JSONResponseBodyDismissedToastsValue1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue2 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value as a UpdateProject200JSONResponseBodyDismissedToastsValue2
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value) AsUpdateProject200JSONResponseBodyDismissedToastsValue2() (UpdateProject200JSONResponseBodyDismissedToastsValue2, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue2 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value as the provided UpdateProject200JSONResponseBodyDismissedToastsValue2
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value) FromUpdateProject200JSONResponseBodyDismissedToastsValue2(v UpdateProject200JSONResponseBodyDismissedToastsValue2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue2
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value) MergeUpdateProject200JSONResponseBodyDismissedToastsValue2(v UpdateProject200JSONResponseBodyDismissedToastsValue2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyDismissedToastsValue3 returns the union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value as a UpdateProject200JSONResponseBodyDismissedToastsValue3
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value) AsUpdateProject200JSONResponseBodyDismissedToastsValue3() (UpdateProject200JSONResponseBodyDismissedToastsValue3, error) {
+	var body UpdateProject200JSONResponseBodyDismissedToastsValue3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyDismissedToastsValue3 overwrites any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value as the provided UpdateProject200JSONResponseBodyDismissedToastsValue3
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value) FromUpdateProject200JSONResponseBodyDismissedToastsValue3(v UpdateProject200JSONResponseBodyDismissedToastsValue3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyDismissedToastsValue3 performs a merge with any union data inside the UpdateProject200JSONResponseBody_DismissedToasts_Value, using the provided UpdateProject200JSONResponseBodyDismissedToastsValue3
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value) MergeUpdateProject200JSONResponseBodyDismissedToastsValue3(v UpdateProject200JSONResponseBodyDismissedToastsValue3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_DismissedToasts_Value) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_DismissedToasts_Value) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint0 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint0
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint0() (UpdateProject200JSONResponseBodyEnvContentHint0, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint0 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint0
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint0(v UpdateProject200JSONResponseBodyEnvContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint0
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint0(v UpdateProject200JSONResponseBodyEnvContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint1 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint1
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint1() (UpdateProject200JSONResponseBodyEnvContentHint1, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint1 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint1
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint1(v UpdateProject200JSONResponseBodyEnvContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint1
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint1(v UpdateProject200JSONResponseBodyEnvContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint2 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint2
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint2() (UpdateProject200JSONResponseBodyEnvContentHint2, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint2 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint2
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint2(v UpdateProject200JSONResponseBodyEnvContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint2
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint2(v UpdateProject200JSONResponseBodyEnvContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint3 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint3
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint3() (UpdateProject200JSONResponseBodyEnvContentHint3, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint3 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint3
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint3(v UpdateProject200JSONResponseBodyEnvContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint3 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint3
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint3(v UpdateProject200JSONResponseBodyEnvContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint4 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint4
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint4() (UpdateProject200JSONResponseBodyEnvContentHint4, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint4 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint4
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint4(v UpdateProject200JSONResponseBodyEnvContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint4 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint4
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint4(v UpdateProject200JSONResponseBodyEnvContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint5 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint5
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint5() (UpdateProject200JSONResponseBodyEnvContentHint5, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint5 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint5
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint5(v UpdateProject200JSONResponseBodyEnvContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint5 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint5
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint5(v UpdateProject200JSONResponseBodyEnvContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint6 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint6
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint6() (UpdateProject200JSONResponseBodyEnvContentHint6, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint6 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint6
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint6(v UpdateProject200JSONResponseBodyEnvContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint6 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint6
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint6(v UpdateProject200JSONResponseBodyEnvContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint7 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint7
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint7() (UpdateProject200JSONResponseBodyEnvContentHint7, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint7 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint7
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint7(v UpdateProject200JSONResponseBodyEnvContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint7 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint7
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint7(v UpdateProject200JSONResponseBodyEnvContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint8 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint8
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint8() (UpdateProject200JSONResponseBodyEnvContentHint8, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint8 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint8
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint8(v UpdateProject200JSONResponseBodyEnvContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint8 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint8
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint8(v UpdateProject200JSONResponseBodyEnvContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint9 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint9
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint9() (UpdateProject200JSONResponseBodyEnvContentHint9, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint9 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint9
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint9(v UpdateProject200JSONResponseBodyEnvContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint9 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint9
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint9(v UpdateProject200JSONResponseBodyEnvContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint10 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint10
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint10() (UpdateProject200JSONResponseBodyEnvContentHint10, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint10 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint10
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint10(v UpdateProject200JSONResponseBodyEnvContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint10 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint10
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint10(v UpdateProject200JSONResponseBodyEnvContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint11 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint11
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint11() (UpdateProject200JSONResponseBodyEnvContentHint11, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint11 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint11
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint11(v UpdateProject200JSONResponseBodyEnvContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint11 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint11
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint11(v UpdateProject200JSONResponseBodyEnvContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint12 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint12
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint12() (UpdateProject200JSONResponseBodyEnvContentHint12, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint12 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint12
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint12(v UpdateProject200JSONResponseBodyEnvContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint12 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint12
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint12(v UpdateProject200JSONResponseBodyEnvContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint13 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint13
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint13() (UpdateProject200JSONResponseBodyEnvContentHint13, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint13 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint13
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint13(v UpdateProject200JSONResponseBodyEnvContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint13 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint13
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint13(v UpdateProject200JSONResponseBodyEnvContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint14 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint14
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint14() (UpdateProject200JSONResponseBodyEnvContentHint14, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint14 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint14
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint14(v UpdateProject200JSONResponseBodyEnvContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint14 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint14
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint14(v UpdateProject200JSONResponseBodyEnvContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint15 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint15
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint15() (UpdateProject200JSONResponseBodyEnvContentHint15, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint15 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint15
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint15(v UpdateProject200JSONResponseBodyEnvContentHint15) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint15 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint15
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint15(v UpdateProject200JSONResponseBodyEnvContentHint15) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvContentHint16 returns the union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as a UpdateProject200JSONResponseBodyEnvContentHint16
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) AsUpdateProject200JSONResponseBodyEnvContentHint16() (UpdateProject200JSONResponseBodyEnvContentHint16, error) {
+	var body UpdateProject200JSONResponseBodyEnvContentHint16
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvContentHint16 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint as the provided UpdateProject200JSONResponseBodyEnvContentHint16
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) FromUpdateProject200JSONResponseBodyEnvContentHint16(v UpdateProject200JSONResponseBodyEnvContentHint16) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvContentHint16 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_ContentHint, using the provided UpdateProject200JSONResponseBodyEnvContentHint16
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) MergeUpdateProject200JSONResponseBodyEnvContentHint16(v UpdateProject200JSONResponseBodyEnvContentHint16) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Env_ContentHint) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Env_ContentHint) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvTarget0 returns the union data inside the UpdateProject200JSONResponseBody_Env_Target as a UpdateProject200JSONResponseBodyEnvTarget0
+func (t UpdateProject200JSONResponseBody_Env_Target) AsUpdateProject200JSONResponseBodyEnvTarget0() (UpdateProject200JSONResponseBodyEnvTarget0, error) {
+	var body UpdateProject200JSONResponseBodyEnvTarget0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvTarget0 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_Target as the provided UpdateProject200JSONResponseBodyEnvTarget0
+func (t *UpdateProject200JSONResponseBody_Env_Target) FromUpdateProject200JSONResponseBodyEnvTarget0(v UpdateProject200JSONResponseBodyEnvTarget0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvTarget0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_Target, using the provided UpdateProject200JSONResponseBodyEnvTarget0
+func (t *UpdateProject200JSONResponseBody_Env_Target) MergeUpdateProject200JSONResponseBodyEnvTarget0(v UpdateProject200JSONResponseBodyEnvTarget0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyEnvTarget1 returns the union data inside the UpdateProject200JSONResponseBody_Env_Target as a UpdateProject200JSONResponseBodyEnvTarget1
+func (t UpdateProject200JSONResponseBody_Env_Target) AsUpdateProject200JSONResponseBodyEnvTarget1() (UpdateProject200JSONResponseBodyEnvTarget1, error) {
+	var body UpdateProject200JSONResponseBodyEnvTarget1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyEnvTarget1 overwrites any union data inside the UpdateProject200JSONResponseBody_Env_Target as the provided UpdateProject200JSONResponseBodyEnvTarget1
+func (t *UpdateProject200JSONResponseBody_Env_Target) FromUpdateProject200JSONResponseBodyEnvTarget1(v UpdateProject200JSONResponseBodyEnvTarget1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyEnvTarget1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Env_Target, using the provided UpdateProject200JSONResponseBodyEnvTarget1
+func (t *UpdateProject200JSONResponseBody_Env_Target) MergeUpdateProject200JSONResponseBodyEnvTarget1(v UpdateProject200JSONResponseBodyEnvTarget1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Env_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Env_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyExpiration0 returns the union data inside the UpdateProject200JSONResponseBody_Expiration as a UpdateProject200JSONResponseBodyExpiration0
+func (t UpdateProject200JSONResponseBody_Expiration) AsUpdateProject200JSONResponseBodyExpiration0() (UpdateProject200JSONResponseBodyExpiration0, error) {
+	var body UpdateProject200JSONResponseBodyExpiration0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyExpiration0 overwrites any union data inside the UpdateProject200JSONResponseBody_Expiration as the provided UpdateProject200JSONResponseBodyExpiration0
+func (t *UpdateProject200JSONResponseBody_Expiration) FromUpdateProject200JSONResponseBodyExpiration0(v UpdateProject200JSONResponseBodyExpiration0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyExpiration0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Expiration, using the provided UpdateProject200JSONResponseBodyExpiration0
+func (t *UpdateProject200JSONResponseBody_Expiration) MergeUpdateProject200JSONResponseBodyExpiration0(v UpdateProject200JSONResponseBodyExpiration0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyExpiration1 returns the union data inside the UpdateProject200JSONResponseBody_Expiration as a UpdateProject200JSONResponseBodyExpiration1
+func (t UpdateProject200JSONResponseBody_Expiration) AsUpdateProject200JSONResponseBodyExpiration1() (UpdateProject200JSONResponseBodyExpiration1, error) {
+	var body UpdateProject200JSONResponseBodyExpiration1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyExpiration1 overwrites any union data inside the UpdateProject200JSONResponseBody_Expiration as the provided UpdateProject200JSONResponseBodyExpiration1
+func (t *UpdateProject200JSONResponseBody_Expiration) FromUpdateProject200JSONResponseBodyExpiration1(v UpdateProject200JSONResponseBodyExpiration1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyExpiration1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Expiration, using the provided UpdateProject200JSONResponseBodyExpiration1
+func (t *UpdateProject200JSONResponseBody_Expiration) MergeUpdateProject200JSONResponseBodyExpiration1(v UpdateProject200JSONResponseBodyExpiration1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Expiration) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Expiration) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyInternalRoutes1Has0 returns the union data inside the UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item as a UpdateProject200JSONResponseBodyInternalRoutes1Has0
+func (t UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item) AsUpdateProject200JSONResponseBodyInternalRoutes1Has0() (UpdateProject200JSONResponseBodyInternalRoutes1Has0, error) {
+	var body UpdateProject200JSONResponseBodyInternalRoutes1Has0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyInternalRoutes1Has0 overwrites any union data inside the UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item as the provided UpdateProject200JSONResponseBodyInternalRoutes1Has0
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item) FromUpdateProject200JSONResponseBodyInternalRoutes1Has0(v UpdateProject200JSONResponseBodyInternalRoutes1Has0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyInternalRoutes1Has0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item, using the provided UpdateProject200JSONResponseBodyInternalRoutes1Has0
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item) MergeUpdateProject200JSONResponseBodyInternalRoutes1Has0(v UpdateProject200JSONResponseBodyInternalRoutes1Has0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyInternalRoutes1Has1 returns the union data inside the UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item as a UpdateProject200JSONResponseBodyInternalRoutes1Has1
+func (t UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item) AsUpdateProject200JSONResponseBodyInternalRoutes1Has1() (UpdateProject200JSONResponseBodyInternalRoutes1Has1, error) {
+	var body UpdateProject200JSONResponseBodyInternalRoutes1Has1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyInternalRoutes1Has1 overwrites any union data inside the UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item as the provided UpdateProject200JSONResponseBodyInternalRoutes1Has1
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item) FromUpdateProject200JSONResponseBodyInternalRoutes1Has1(v UpdateProject200JSONResponseBodyInternalRoutes1Has1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyInternalRoutes1Has1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item, using the provided UpdateProject200JSONResponseBodyInternalRoutes1Has1
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item) MergeUpdateProject200JSONResponseBodyInternalRoutes1Has1(v UpdateProject200JSONResponseBodyInternalRoutes1Has1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyInternalRoutes0 returns the union data inside the UpdateProject200JSONResponseBody_InternalRoutes_Item as a UpdateProject200JSONResponseBodyInternalRoutes0
+func (t UpdateProject200JSONResponseBody_InternalRoutes_Item) AsUpdateProject200JSONResponseBodyInternalRoutes0() (UpdateProject200JSONResponseBodyInternalRoutes0, error) {
+	var body UpdateProject200JSONResponseBodyInternalRoutes0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyInternalRoutes0 overwrites any union data inside the UpdateProject200JSONResponseBody_InternalRoutes_Item as the provided UpdateProject200JSONResponseBodyInternalRoutes0
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_Item) FromUpdateProject200JSONResponseBodyInternalRoutes0(v UpdateProject200JSONResponseBodyInternalRoutes0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyInternalRoutes0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_InternalRoutes_Item, using the provided UpdateProject200JSONResponseBodyInternalRoutes0
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_Item) MergeUpdateProject200JSONResponseBodyInternalRoutes0(v UpdateProject200JSONResponseBodyInternalRoutes0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyInternalRoutes1 returns the union data inside the UpdateProject200JSONResponseBody_InternalRoutes_Item as a UpdateProject200JSONResponseBodyInternalRoutes1
+func (t UpdateProject200JSONResponseBody_InternalRoutes_Item) AsUpdateProject200JSONResponseBodyInternalRoutes1() (UpdateProject200JSONResponseBodyInternalRoutes1, error) {
+	var body UpdateProject200JSONResponseBodyInternalRoutes1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyInternalRoutes1 overwrites any union data inside the UpdateProject200JSONResponseBody_InternalRoutes_Item as the provided UpdateProject200JSONResponseBodyInternalRoutes1
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_Item) FromUpdateProject200JSONResponseBodyInternalRoutes1(v UpdateProject200JSONResponseBodyInternalRoutes1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyInternalRoutes1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_InternalRoutes_Item, using the provided UpdateProject200JSONResponseBodyInternalRoutes1
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_Item) MergeUpdateProject200JSONResponseBodyInternalRoutes1(v UpdateProject200JSONResponseBodyInternalRoutes1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_InternalRoutes_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_InternalRoutes_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0 returns the union data inside the UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned as a UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0
+func (t UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned) AsUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0() (UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0, error) {
+	var body UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0 overwrites any union data inside the UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned as the provided UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0
+func (t *UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned) FromUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0(v UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned, using the provided UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0
+func (t *UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned) MergeUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0(v UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1 returns the union data inside the UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned as a UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1
+func (t UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned) AsUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1() (UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1, error) {
+	var body UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1 overwrites any union data inside the UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned as the provided UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1
+func (t *UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned) FromUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1(v UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned, using the provided UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1
+func (t *UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned) MergeUpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1(v UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLink0 returns the union data inside the UpdateProject200JSONResponseBody_Link as a UpdateProject200JSONResponseBodyLink0
+func (t UpdateProject200JSONResponseBody_Link) AsUpdateProject200JSONResponseBodyLink0() (UpdateProject200JSONResponseBodyLink0, error) {
+	var body UpdateProject200JSONResponseBodyLink0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLink0 overwrites any union data inside the UpdateProject200JSONResponseBody_Link as the provided UpdateProject200JSONResponseBodyLink0
+func (t *UpdateProject200JSONResponseBody_Link) FromUpdateProject200JSONResponseBodyLink0(v UpdateProject200JSONResponseBodyLink0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLink0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Link, using the provided UpdateProject200JSONResponseBodyLink0
+func (t *UpdateProject200JSONResponseBody_Link) MergeUpdateProject200JSONResponseBodyLink0(v UpdateProject200JSONResponseBodyLink0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLink1 returns the union data inside the UpdateProject200JSONResponseBody_Link as a UpdateProject200JSONResponseBodyLink1
+func (t UpdateProject200JSONResponseBody_Link) AsUpdateProject200JSONResponseBodyLink1() (UpdateProject200JSONResponseBodyLink1, error) {
+	var body UpdateProject200JSONResponseBodyLink1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLink1 overwrites any union data inside the UpdateProject200JSONResponseBody_Link as the provided UpdateProject200JSONResponseBodyLink1
+func (t *UpdateProject200JSONResponseBody_Link) FromUpdateProject200JSONResponseBodyLink1(v UpdateProject200JSONResponseBodyLink1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLink1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Link, using the provided UpdateProject200JSONResponseBodyLink1
+func (t *UpdateProject200JSONResponseBody_Link) MergeUpdateProject200JSONResponseBodyLink1(v UpdateProject200JSONResponseBodyLink1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLink2 returns the union data inside the UpdateProject200JSONResponseBody_Link as a UpdateProject200JSONResponseBodyLink2
+func (t UpdateProject200JSONResponseBody_Link) AsUpdateProject200JSONResponseBodyLink2() (UpdateProject200JSONResponseBodyLink2, error) {
+	var body UpdateProject200JSONResponseBodyLink2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLink2 overwrites any union data inside the UpdateProject200JSONResponseBody_Link as the provided UpdateProject200JSONResponseBodyLink2
+func (t *UpdateProject200JSONResponseBody_Link) FromUpdateProject200JSONResponseBodyLink2(v UpdateProject200JSONResponseBodyLink2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLink2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Link, using the provided UpdateProject200JSONResponseBodyLink2
+func (t *UpdateProject200JSONResponseBody_Link) MergeUpdateProject200JSONResponseBodyLink2(v UpdateProject200JSONResponseBodyLink2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLink3 returns the union data inside the UpdateProject200JSONResponseBody_Link as a UpdateProject200JSONResponseBodyLink3
+func (t UpdateProject200JSONResponseBody_Link) AsUpdateProject200JSONResponseBodyLink3() (UpdateProject200JSONResponseBodyLink3, error) {
+	var body UpdateProject200JSONResponseBodyLink3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLink3 overwrites any union data inside the UpdateProject200JSONResponseBody_Link as the provided UpdateProject200JSONResponseBodyLink3
+func (t *UpdateProject200JSONResponseBody_Link) FromUpdateProject200JSONResponseBodyLink3(v UpdateProject200JSONResponseBodyLink3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLink3 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Link, using the provided UpdateProject200JSONResponseBodyLink3
+func (t *UpdateProject200JSONResponseBody_Link) MergeUpdateProject200JSONResponseBodyLink3(v UpdateProject200JSONResponseBodyLink3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLink4 returns the union data inside the UpdateProject200JSONResponseBody_Link as a UpdateProject200JSONResponseBodyLink4
+func (t UpdateProject200JSONResponseBody_Link) AsUpdateProject200JSONResponseBodyLink4() (UpdateProject200JSONResponseBodyLink4, error) {
+	var body UpdateProject200JSONResponseBodyLink4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLink4 overwrites any union data inside the UpdateProject200JSONResponseBody_Link as the provided UpdateProject200JSONResponseBodyLink4
+func (t *UpdateProject200JSONResponseBody_Link) FromUpdateProject200JSONResponseBodyLink4(v UpdateProject200JSONResponseBodyLink4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLink4 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Link, using the provided UpdateProject200JSONResponseBodyLink4
+func (t *UpdateProject200JSONResponseBody_Link) MergeUpdateProject200JSONResponseBodyLink4(v UpdateProject200JSONResponseBodyLink4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLink5 returns the union data inside the UpdateProject200JSONResponseBody_Link as a UpdateProject200JSONResponseBodyLink5
+func (t UpdateProject200JSONResponseBody_Link) AsUpdateProject200JSONResponseBodyLink5() (UpdateProject200JSONResponseBodyLink5, error) {
+	var body UpdateProject200JSONResponseBodyLink5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLink5 overwrites any union data inside the UpdateProject200JSONResponseBody_Link as the provided UpdateProject200JSONResponseBodyLink5
+func (t *UpdateProject200JSONResponseBody_Link) FromUpdateProject200JSONResponseBodyLink5(v UpdateProject200JSONResponseBodyLink5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLink5 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Link, using the provided UpdateProject200JSONResponseBodyLink5
+func (t *UpdateProject200JSONResponseBody_Link) MergeUpdateProject200JSONResponseBodyLink5(v UpdateProject200JSONResponseBodyLink5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLink6 returns the union data inside the UpdateProject200JSONResponseBody_Link as a UpdateProject200JSONResponseBodyLink6
+func (t UpdateProject200JSONResponseBody_Link) AsUpdateProject200JSONResponseBodyLink6() (UpdateProject200JSONResponseBodyLink6, error) {
+	var body UpdateProject200JSONResponseBodyLink6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLink6 overwrites any union data inside the UpdateProject200JSONResponseBody_Link as the provided UpdateProject200JSONResponseBodyLink6
+func (t *UpdateProject200JSONResponseBody_Link) FromUpdateProject200JSONResponseBodyLink6(v UpdateProject200JSONResponseBodyLink6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLink6 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Link, using the provided UpdateProject200JSONResponseBodyLink6
+func (t *UpdateProject200JSONResponseBody_Link) MergeUpdateProject200JSONResponseBodyLink6(v UpdateProject200JSONResponseBodyLink6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLink7 returns the union data inside the UpdateProject200JSONResponseBody_Link as a UpdateProject200JSONResponseBodyLink7
+func (t UpdateProject200JSONResponseBody_Link) AsUpdateProject200JSONResponseBodyLink7() (UpdateProject200JSONResponseBodyLink7, error) {
+	var body UpdateProject200JSONResponseBodyLink7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLink7 overwrites any union data inside the UpdateProject200JSONResponseBody_Link as the provided UpdateProject200JSONResponseBodyLink7
+func (t *UpdateProject200JSONResponseBody_Link) FromUpdateProject200JSONResponseBodyLink7(v UpdateProject200JSONResponseBodyLink7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLink7 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Link, using the provided UpdateProject200JSONResponseBodyLink7
+func (t *UpdateProject200JSONResponseBody_Link) MergeUpdateProject200JSONResponseBodyLink7(v UpdateProject200JSONResponseBodyLink7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyLink8 returns the union data inside the UpdateProject200JSONResponseBody_Link as a UpdateProject200JSONResponseBodyLink8
+func (t UpdateProject200JSONResponseBody_Link) AsUpdateProject200JSONResponseBodyLink8() (UpdateProject200JSONResponseBodyLink8, error) {
+	var body UpdateProject200JSONResponseBodyLink8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyLink8 overwrites any union data inside the UpdateProject200JSONResponseBody_Link as the provided UpdateProject200JSONResponseBodyLink8
+func (t *UpdateProject200JSONResponseBody_Link) FromUpdateProject200JSONResponseBodyLink8(v UpdateProject200JSONResponseBodyLink8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyLink8 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Link, using the provided UpdateProject200JSONResponseBodyLink8
+func (t *UpdateProject200JSONResponseBody_Link) MergeUpdateProject200JSONResponseBodyLink8(v UpdateProject200JSONResponseBodyLink8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Link) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Link) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyMicrofrontends0 returns the union data inside the UpdateProject200JSONResponseBody_Microfrontends as a UpdateProject200JSONResponseBodyMicrofrontends0
+func (t UpdateProject200JSONResponseBody_Microfrontends) AsUpdateProject200JSONResponseBodyMicrofrontends0() (UpdateProject200JSONResponseBodyMicrofrontends0, error) {
+	var body UpdateProject200JSONResponseBodyMicrofrontends0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyMicrofrontends0 overwrites any union data inside the UpdateProject200JSONResponseBody_Microfrontends as the provided UpdateProject200JSONResponseBodyMicrofrontends0
+func (t *UpdateProject200JSONResponseBody_Microfrontends) FromUpdateProject200JSONResponseBodyMicrofrontends0(v UpdateProject200JSONResponseBodyMicrofrontends0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyMicrofrontends0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Microfrontends, using the provided UpdateProject200JSONResponseBodyMicrofrontends0
+func (t *UpdateProject200JSONResponseBody_Microfrontends) MergeUpdateProject200JSONResponseBodyMicrofrontends0(v UpdateProject200JSONResponseBodyMicrofrontends0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyMicrofrontends1 returns the union data inside the UpdateProject200JSONResponseBody_Microfrontends as a UpdateProject200JSONResponseBodyMicrofrontends1
+func (t UpdateProject200JSONResponseBody_Microfrontends) AsUpdateProject200JSONResponseBodyMicrofrontends1() (UpdateProject200JSONResponseBodyMicrofrontends1, error) {
+	var body UpdateProject200JSONResponseBodyMicrofrontends1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyMicrofrontends1 overwrites any union data inside the UpdateProject200JSONResponseBody_Microfrontends as the provided UpdateProject200JSONResponseBodyMicrofrontends1
+func (t *UpdateProject200JSONResponseBody_Microfrontends) FromUpdateProject200JSONResponseBodyMicrofrontends1(v UpdateProject200JSONResponseBodyMicrofrontends1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyMicrofrontends1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Microfrontends, using the provided UpdateProject200JSONResponseBodyMicrofrontends1
+func (t *UpdateProject200JSONResponseBody_Microfrontends) MergeUpdateProject200JSONResponseBodyMicrofrontends1(v UpdateProject200JSONResponseBodyMicrofrontends1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyMicrofrontends2 returns the union data inside the UpdateProject200JSONResponseBody_Microfrontends as a UpdateProject200JSONResponseBodyMicrofrontends2
+func (t UpdateProject200JSONResponseBody_Microfrontends) AsUpdateProject200JSONResponseBodyMicrofrontends2() (UpdateProject200JSONResponseBodyMicrofrontends2, error) {
+	var body UpdateProject200JSONResponseBodyMicrofrontends2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyMicrofrontends2 overwrites any union data inside the UpdateProject200JSONResponseBody_Microfrontends as the provided UpdateProject200JSONResponseBodyMicrofrontends2
+func (t *UpdateProject200JSONResponseBody_Microfrontends) FromUpdateProject200JSONResponseBodyMicrofrontends2(v UpdateProject200JSONResponseBodyMicrofrontends2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyMicrofrontends2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Microfrontends, using the provided UpdateProject200JSONResponseBodyMicrofrontends2
+func (t *UpdateProject200JSONResponseBody_Microfrontends) MergeUpdateProject200JSONResponseBodyMicrofrontends2(v UpdateProject200JSONResponseBodyMicrofrontends2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Microfrontends) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Microfrontends) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyProtectionBypass0 returns the union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties as a UpdateProject200JSONResponseBodyProtectionBypass0
+func (t UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) AsUpdateProject200JSONResponseBodyProtectionBypass0() (UpdateProject200JSONResponseBodyProtectionBypass0, error) {
+	var body UpdateProject200JSONResponseBodyProtectionBypass0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyProtectionBypass0 overwrites any union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties as the provided UpdateProject200JSONResponseBodyProtectionBypass0
+func (t *UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) FromUpdateProject200JSONResponseBodyProtectionBypass0(v UpdateProject200JSONResponseBodyProtectionBypass0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyProtectionBypass0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties, using the provided UpdateProject200JSONResponseBodyProtectionBypass0
+func (t *UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) MergeUpdateProject200JSONResponseBodyProtectionBypass0(v UpdateProject200JSONResponseBodyProtectionBypass0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyProtectionBypass1 returns the union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties as a UpdateProject200JSONResponseBodyProtectionBypass1
+func (t UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) AsUpdateProject200JSONResponseBodyProtectionBypass1() (UpdateProject200JSONResponseBodyProtectionBypass1, error) {
+	var body UpdateProject200JSONResponseBodyProtectionBypass1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyProtectionBypass1 overwrites any union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties as the provided UpdateProject200JSONResponseBodyProtectionBypass1
+func (t *UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) FromUpdateProject200JSONResponseBodyProtectionBypass1(v UpdateProject200JSONResponseBodyProtectionBypass1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyProtectionBypass1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties, using the provided UpdateProject200JSONResponseBodyProtectionBypass1
+func (t *UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) MergeUpdateProject200JSONResponseBodyProtectionBypass1(v UpdateProject200JSONResponseBodyProtectionBypass1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0 returns the union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine as a UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0
+func (t UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) AsUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0() (UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0, error) {
+	var body UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0 overwrites any union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine as the provided UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0
+func (t *UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) FromUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0(v UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine, using the provided UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0
+func (t *UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) MergeUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0(v UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1 returns the union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine as a UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1
+func (t UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) AsUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1() (UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1, error) {
+	var body UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1 overwrites any union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine as the provided UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1
+func (t *UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) FromUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1(v UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine, using the provided UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1
+func (t *UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) MergeUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1(v UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2 returns the union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine as a UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2
+func (t UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) AsUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2() (UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2, error) {
+	var body UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2 overwrites any union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine as the provided UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2
+func (t *UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) FromUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2(v UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine, using the provided UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2
+func (t *UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) MergeUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2(v UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3 returns the union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine as a UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3
+func (t UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) AsUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3() (UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3, error) {
+	var body UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3 overwrites any union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine as the provided UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3
+func (t *UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) FromUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3(v UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine, using the provided UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3
+func (t *UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) MergeUpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3(v UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0 returns the union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via as a UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0
+func (t UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via) AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0() (UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0, error) {
+	var body UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0 overwrites any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via as the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via) FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via, using the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via) MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1 returns the union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via as a UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1
+func (t UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via) AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1() (UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1, error) {
+	var body UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1 overwrites any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via as the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via) FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via, using the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via) MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0 returns the union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as a UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0
+func (t UpdateProject200JSONResponseBody_RollbackDescription_Principal) AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0() (UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0, error) {
+	var body UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0 overwrites any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal, using the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1 returns the union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as a UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1
+func (t UpdateProject200JSONResponseBody_RollbackDescription_Principal) AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1() (UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1, error) {
+	var body UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1 overwrites any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal, using the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2 returns the union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as a UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2
+func (t UpdateProject200JSONResponseBody_RollbackDescription_Principal) AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2() (UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2, error) {
+	var body UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2 overwrites any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal, using the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3 returns the union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as a UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3
+func (t UpdateProject200JSONResponseBody_RollbackDescription_Principal) AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3() (UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3, error) {
+	var body UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3 overwrites any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3 performs a merge with any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal, using the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4 returns the union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as a UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4
+func (t UpdateProject200JSONResponseBody_RollbackDescription_Principal) AsUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4() (UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4, error) {
+	var body UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4 overwrites any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal as the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) FromUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4 performs a merge with any union data inside the UpdateProject200JSONResponseBody_RollbackDescription_Principal, using the provided UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) MergeUpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4(v UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_RollbackDescription_Principal) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_RollbackDescription_Principal) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodySecurityLogHeaders0 returns the union data inside the UpdateProject200JSONResponseBody_Security_LogHeaders as a UpdateProject200JSONResponseBodySecurityLogHeaders0
+func (t UpdateProject200JSONResponseBody_Security_LogHeaders) AsUpdateProject200JSONResponseBodySecurityLogHeaders0() (UpdateProject200JSONResponseBodySecurityLogHeaders0, error) {
+	var body UpdateProject200JSONResponseBodySecurityLogHeaders0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodySecurityLogHeaders0 overwrites any union data inside the UpdateProject200JSONResponseBody_Security_LogHeaders as the provided UpdateProject200JSONResponseBodySecurityLogHeaders0
+func (t *UpdateProject200JSONResponseBody_Security_LogHeaders) FromUpdateProject200JSONResponseBodySecurityLogHeaders0(v UpdateProject200JSONResponseBodySecurityLogHeaders0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodySecurityLogHeaders0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Security_LogHeaders, using the provided UpdateProject200JSONResponseBodySecurityLogHeaders0
+func (t *UpdateProject200JSONResponseBody_Security_LogHeaders) MergeUpdateProject200JSONResponseBodySecurityLogHeaders0(v UpdateProject200JSONResponseBodySecurityLogHeaders0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodySecurityLogHeaders1 returns the union data inside the UpdateProject200JSONResponseBody_Security_LogHeaders as a UpdateProject200JSONResponseBodySecurityLogHeaders1
+func (t UpdateProject200JSONResponseBody_Security_LogHeaders) AsUpdateProject200JSONResponseBodySecurityLogHeaders1() (UpdateProject200JSONResponseBodySecurityLogHeaders1, error) {
+	var body UpdateProject200JSONResponseBodySecurityLogHeaders1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodySecurityLogHeaders1 overwrites any union data inside the UpdateProject200JSONResponseBody_Security_LogHeaders as the provided UpdateProject200JSONResponseBodySecurityLogHeaders1
+func (t *UpdateProject200JSONResponseBody_Security_LogHeaders) FromUpdateProject200JSONResponseBodySecurityLogHeaders1(v UpdateProject200JSONResponseBodySecurityLogHeaders1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodySecurityLogHeaders1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Security_LogHeaders, using the provided UpdateProject200JSONResponseBodySecurityLogHeaders1
+func (t *UpdateProject200JSONResponseBody_Security_LogHeaders) MergeUpdateProject200JSONResponseBodySecurityLogHeaders1(v UpdateProject200JSONResponseBodySecurityLogHeaders1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Security_LogHeaders) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Security_LogHeaders) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0 returns the union data inside the UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders as a UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0
+func (t UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders) AsUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0() (UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0, error) {
+	var body UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0 overwrites any union data inside the UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders as the provided UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0
+func (t *UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders) FromUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0(v UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders, using the provided UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0
+func (t *UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders) MergeUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0(v UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1 returns the union data inside the UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders as a UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1
+func (t UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders) AsUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1() (UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1, error) {
+	var body UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1 overwrites any union data inside the UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders as the provided UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1
+func (t *UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders) FromUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1(v UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders, using the provided UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1
+func (t *UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders) MergeUpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1(v UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTargetsAliasAssigned0 returns the union data inside the UpdateProject200JSONResponseBody_Targets_AliasAssigned as a UpdateProject200JSONResponseBodyTargetsAliasAssigned0
+func (t UpdateProject200JSONResponseBody_Targets_AliasAssigned) AsUpdateProject200JSONResponseBodyTargetsAliasAssigned0() (UpdateProject200JSONResponseBodyTargetsAliasAssigned0, error) {
+	var body UpdateProject200JSONResponseBodyTargetsAliasAssigned0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTargetsAliasAssigned0 overwrites any union data inside the UpdateProject200JSONResponseBody_Targets_AliasAssigned as the provided UpdateProject200JSONResponseBodyTargetsAliasAssigned0
+func (t *UpdateProject200JSONResponseBody_Targets_AliasAssigned) FromUpdateProject200JSONResponseBodyTargetsAliasAssigned0(v UpdateProject200JSONResponseBodyTargetsAliasAssigned0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTargetsAliasAssigned0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Targets_AliasAssigned, using the provided UpdateProject200JSONResponseBodyTargetsAliasAssigned0
+func (t *UpdateProject200JSONResponseBody_Targets_AliasAssigned) MergeUpdateProject200JSONResponseBodyTargetsAliasAssigned0(v UpdateProject200JSONResponseBodyTargetsAliasAssigned0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTargetsAliasAssigned1 returns the union data inside the UpdateProject200JSONResponseBody_Targets_AliasAssigned as a UpdateProject200JSONResponseBodyTargetsAliasAssigned1
+func (t UpdateProject200JSONResponseBody_Targets_AliasAssigned) AsUpdateProject200JSONResponseBodyTargetsAliasAssigned1() (UpdateProject200JSONResponseBodyTargetsAliasAssigned1, error) {
+	var body UpdateProject200JSONResponseBodyTargetsAliasAssigned1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTargetsAliasAssigned1 overwrites any union data inside the UpdateProject200JSONResponseBody_Targets_AliasAssigned as the provided UpdateProject200JSONResponseBodyTargetsAliasAssigned1
+func (t *UpdateProject200JSONResponseBody_Targets_AliasAssigned) FromUpdateProject200JSONResponseBodyTargetsAliasAssigned1(v UpdateProject200JSONResponseBodyTargetsAliasAssigned1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTargetsAliasAssigned1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_Targets_AliasAssigned, using the provided UpdateProject200JSONResponseBodyTargetsAliasAssigned1
+func (t *UpdateProject200JSONResponseBody_Targets_AliasAssigned) MergeUpdateProject200JSONResponseBodyTargetsAliasAssigned1(v UpdateProject200JSONResponseBodyTargetsAliasAssigned1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_Targets_AliasAssigned) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_Targets_AliasAssigned) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTrustedIps0 returns the union data inside the UpdateProject200JSONResponseBody_TrustedIps as a UpdateProject200JSONResponseBodyTrustedIps0
+func (t UpdateProject200JSONResponseBody_TrustedIps) AsUpdateProject200JSONResponseBodyTrustedIps0() (UpdateProject200JSONResponseBodyTrustedIps0, error) {
+	var body UpdateProject200JSONResponseBodyTrustedIps0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTrustedIps0 overwrites any union data inside the UpdateProject200JSONResponseBody_TrustedIps as the provided UpdateProject200JSONResponseBodyTrustedIps0
+func (t *UpdateProject200JSONResponseBody_TrustedIps) FromUpdateProject200JSONResponseBodyTrustedIps0(v UpdateProject200JSONResponseBodyTrustedIps0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTrustedIps0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_TrustedIps, using the provided UpdateProject200JSONResponseBodyTrustedIps0
+func (t *UpdateProject200JSONResponseBody_TrustedIps) MergeUpdateProject200JSONResponseBodyTrustedIps0(v UpdateProject200JSONResponseBodyTrustedIps0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTrustedIps1 returns the union data inside the UpdateProject200JSONResponseBody_TrustedIps as a UpdateProject200JSONResponseBodyTrustedIps1
+func (t UpdateProject200JSONResponseBody_TrustedIps) AsUpdateProject200JSONResponseBodyTrustedIps1() (UpdateProject200JSONResponseBodyTrustedIps1, error) {
+	var body UpdateProject200JSONResponseBodyTrustedIps1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTrustedIps1 overwrites any union data inside the UpdateProject200JSONResponseBody_TrustedIps as the provided UpdateProject200JSONResponseBodyTrustedIps1
+func (t *UpdateProject200JSONResponseBody_TrustedIps) FromUpdateProject200JSONResponseBodyTrustedIps1(v UpdateProject200JSONResponseBodyTrustedIps1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTrustedIps1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_TrustedIps, using the provided UpdateProject200JSONResponseBodyTrustedIps1
+func (t *UpdateProject200JSONResponseBody_TrustedIps) MergeUpdateProject200JSONResponseBodyTrustedIps1(v UpdateProject200JSONResponseBodyTrustedIps1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_TrustedIps) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_TrustedIps) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0 returns the union data inside the UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To as a UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0
+func (t UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To) AsUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0() (UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0, error) {
+	var body UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0 overwrites any union data inside the UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To as the provided UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0
+func (t *UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To) FromUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0(v UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To, using the provided UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0
+func (t *UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To) MergeUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0(v UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1 returns the union data inside the UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To as a UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1
+func (t UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To) AsUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1() (UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1, error) {
+	var body UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1 overwrites any union data inside the UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To as the provided UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1
+func (t *UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To) FromUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1(v UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To, using the provided UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1
+func (t *UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To) MergeUpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1(v UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 returns the union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From as a UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0
+func (t UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) AsUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0() (UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0, error) {
+	var body UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 overwrites any union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From as the provided UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) FromUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0(v UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From, using the provided UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) MergeUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0(v UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 returns the union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From as a UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1
+func (t UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) AsUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1() (UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1, error) {
+	var body UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 overwrites any union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From as the provided UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) FromUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1(v UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From, using the provided UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) MergeUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1(v UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 returns the union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To as a UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0
+func (t UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) AsUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0() (UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0, error) {
+	var body UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 overwrites any union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To as the provided UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) FromUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0(v UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 performs a merge with any union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To, using the provided UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) MergeUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0(v UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 returns the union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To as a UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1
+func (t UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) AsUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1() (UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1, error) {
+	var body UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 overwrites any union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To as the provided UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) FromUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1(v UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To, using the provided UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) MergeUpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1(v UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsGetProjectDomains200JSONResponseBody0 returns the union data inside the GetProjectDomains200JSONResponseBody as a GetProjectDomains200JSONResponseBody0
+func (t GetProjectDomains200JSONResponseBody) AsGetProjectDomains200JSONResponseBody0() (GetProjectDomains200JSONResponseBody0, error) {
+	var body GetProjectDomains200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetProjectDomains200JSONResponseBody0 overwrites any union data inside the GetProjectDomains200JSONResponseBody as the provided GetProjectDomains200JSONResponseBody0
+func (t *GetProjectDomains200JSONResponseBody) FromGetProjectDomains200JSONResponseBody0(v GetProjectDomains200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetProjectDomains200JSONResponseBody0 performs a merge with any union data inside the GetProjectDomains200JSONResponseBody, using the provided GetProjectDomains200JSONResponseBody0
+func (t *GetProjectDomains200JSONResponseBody) MergeGetProjectDomains200JSONResponseBody0(v GetProjectDomains200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGetProjectDomains200JSONResponseBody1 returns the union data inside the GetProjectDomains200JSONResponseBody as a GetProjectDomains200JSONResponseBody1
+func (t GetProjectDomains200JSONResponseBody) AsGetProjectDomains200JSONResponseBody1() (GetProjectDomains200JSONResponseBody1, error) {
+	var body GetProjectDomains200JSONResponseBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetProjectDomains200JSONResponseBody1 overwrites any union data inside the GetProjectDomains200JSONResponseBody as the provided GetProjectDomains200JSONResponseBody1
+func (t *GetProjectDomains200JSONResponseBody) FromGetProjectDomains200JSONResponseBody1(v GetProjectDomains200JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetProjectDomains200JSONResponseBody1 performs a merge with any union data inside the GetProjectDomains200JSONResponseBody, using the provided GetProjectDomains200JSONResponseBody1
+func (t *GetProjectDomains200JSONResponseBody) MergeGetProjectDomains200JSONResponseBody1(v GetProjectDomains200JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetProjectDomains200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetProjectDomains200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint0 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint0
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint0() (RemoveProjectEnv200JSONResponseBody0ContentHint0, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint0 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint0
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint0(v RemoveProjectEnv200JSONResponseBody0ContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint0 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint0
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint0(v RemoveProjectEnv200JSONResponseBody0ContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint1 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint1
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint1() (RemoveProjectEnv200JSONResponseBody0ContentHint1, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint1 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint1
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint1(v RemoveProjectEnv200JSONResponseBody0ContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint1 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint1
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint1(v RemoveProjectEnv200JSONResponseBody0ContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint2 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint2
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint2() (RemoveProjectEnv200JSONResponseBody0ContentHint2, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint2 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint2
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint2(v RemoveProjectEnv200JSONResponseBody0ContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint2 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint2
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint2(v RemoveProjectEnv200JSONResponseBody0ContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint3 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint3
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint3() (RemoveProjectEnv200JSONResponseBody0ContentHint3, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint3 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint3
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint3(v RemoveProjectEnv200JSONResponseBody0ContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint3 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint3
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint3(v RemoveProjectEnv200JSONResponseBody0ContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint4 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint4
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint4() (RemoveProjectEnv200JSONResponseBody0ContentHint4, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint4 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint4
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint4(v RemoveProjectEnv200JSONResponseBody0ContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint4 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint4
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint4(v RemoveProjectEnv200JSONResponseBody0ContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint5 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint5
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint5() (RemoveProjectEnv200JSONResponseBody0ContentHint5, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint5 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint5
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint5(v RemoveProjectEnv200JSONResponseBody0ContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint5 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint5
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint5(v RemoveProjectEnv200JSONResponseBody0ContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint6 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint6
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint6() (RemoveProjectEnv200JSONResponseBody0ContentHint6, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint6 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint6
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint6(v RemoveProjectEnv200JSONResponseBody0ContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint6 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint6
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint6(v RemoveProjectEnv200JSONResponseBody0ContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint7 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint7
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint7() (RemoveProjectEnv200JSONResponseBody0ContentHint7, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint7 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint7
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint7(v RemoveProjectEnv200JSONResponseBody0ContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint7 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint7
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint7(v RemoveProjectEnv200JSONResponseBody0ContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint8 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint8
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint8() (RemoveProjectEnv200JSONResponseBody0ContentHint8, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint8 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint8
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint8(v RemoveProjectEnv200JSONResponseBody0ContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint8 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint8
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint8(v RemoveProjectEnv200JSONResponseBody0ContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint9 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint9
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint9() (RemoveProjectEnv200JSONResponseBody0ContentHint9, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint9 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint9
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint9(v RemoveProjectEnv200JSONResponseBody0ContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint9 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint9
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint9(v RemoveProjectEnv200JSONResponseBody0ContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint10 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint10
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint10() (RemoveProjectEnv200JSONResponseBody0ContentHint10, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint10 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint10
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint10(v RemoveProjectEnv200JSONResponseBody0ContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint10 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint10
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint10(v RemoveProjectEnv200JSONResponseBody0ContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint11 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint11
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint11() (RemoveProjectEnv200JSONResponseBody0ContentHint11, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint11 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint11
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint11(v RemoveProjectEnv200JSONResponseBody0ContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint11 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint11
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint11(v RemoveProjectEnv200JSONResponseBody0ContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint12 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint12
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint12() (RemoveProjectEnv200JSONResponseBody0ContentHint12, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint12 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint12
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint12(v RemoveProjectEnv200JSONResponseBody0ContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint12 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint12
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint12(v RemoveProjectEnv200JSONResponseBody0ContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint13 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint13
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint13() (RemoveProjectEnv200JSONResponseBody0ContentHint13, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint13 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint13
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint13(v RemoveProjectEnv200JSONResponseBody0ContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint13 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint13
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint13(v RemoveProjectEnv200JSONResponseBody0ContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint14 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint14
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint14() (RemoveProjectEnv200JSONResponseBody0ContentHint14, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint14 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint14
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint14(v RemoveProjectEnv200JSONResponseBody0ContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint14 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint14
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint14(v RemoveProjectEnv200JSONResponseBody0ContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint15 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint15
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint15() (RemoveProjectEnv200JSONResponseBody0ContentHint15, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint15 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint15
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint15(v RemoveProjectEnv200JSONResponseBody0ContentHint15) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint15 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint15
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint15(v RemoveProjectEnv200JSONResponseBody0ContentHint15) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0ContentHint16 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as a RemoveProjectEnv200JSONResponseBody0ContentHint16
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) AsRemoveProjectEnv200JSONResponseBody0ContentHint16() (RemoveProjectEnv200JSONResponseBody0ContentHint16, error) {
+	var body RemoveProjectEnv200JSONResponseBody0ContentHint16
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0ContentHint16 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint as the provided RemoveProjectEnv200JSONResponseBody0ContentHint16
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) FromRemoveProjectEnv200JSONResponseBody0ContentHint16(v RemoveProjectEnv200JSONResponseBody0ContentHint16) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0ContentHint16 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody0ContentHint16
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) MergeRemoveProjectEnv200JSONResponseBody0ContentHint16(v RemoveProjectEnv200JSONResponseBody0ContentHint16) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RemoveProjectEnv200JSONResponseBody_0_ContentHint) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RemoveProjectEnv200JSONResponseBody_0_ContentHint) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0Target0 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_Target as a RemoveProjectEnv200JSONResponseBody0Target0
+func (t RemoveProjectEnv200JSONResponseBody_0_Target) AsRemoveProjectEnv200JSONResponseBody0Target0() (RemoveProjectEnv200JSONResponseBody0Target0, error) {
+	var body RemoveProjectEnv200JSONResponseBody0Target0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0Target0 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_Target as the provided RemoveProjectEnv200JSONResponseBody0Target0
+func (t *RemoveProjectEnv200JSONResponseBody_0_Target) FromRemoveProjectEnv200JSONResponseBody0Target0(v RemoveProjectEnv200JSONResponseBody0Target0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0Target0 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_Target, using the provided RemoveProjectEnv200JSONResponseBody0Target0
+func (t *RemoveProjectEnv200JSONResponseBody_0_Target) MergeRemoveProjectEnv200JSONResponseBody0Target0(v RemoveProjectEnv200JSONResponseBody0Target0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody0Target1 returns the union data inside the RemoveProjectEnv200JSONResponseBody_0_Target as a RemoveProjectEnv200JSONResponseBody0Target1
+func (t RemoveProjectEnv200JSONResponseBody_0_Target) AsRemoveProjectEnv200JSONResponseBody0Target1() (RemoveProjectEnv200JSONResponseBody0Target1, error) {
+	var body RemoveProjectEnv200JSONResponseBody0Target1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody0Target1 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_0_Target as the provided RemoveProjectEnv200JSONResponseBody0Target1
+func (t *RemoveProjectEnv200JSONResponseBody_0_Target) FromRemoveProjectEnv200JSONResponseBody0Target1(v RemoveProjectEnv200JSONResponseBody0Target1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody0Target1 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_0_Target, using the provided RemoveProjectEnv200JSONResponseBody0Target1
+func (t *RemoveProjectEnv200JSONResponseBody_0_Target) MergeRemoveProjectEnv200JSONResponseBody0Target1(v RemoveProjectEnv200JSONResponseBody0Target1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t RemoveProjectEnv200JSONResponseBody_0_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *RemoveProjectEnv200JSONResponseBody_0_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1ContentHint0 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint0
+func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint0() (RemoveProjectEnv200JSONResponseBody1ContentHint0, error) {
+	var body RemoveProjectEnv200JSONResponseBody1ContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1ContentHint0 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as the provided RemoveProjectEnv200JSONResponseBody1ContentHint0
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) FromRemoveProjectEnv200JSONResponseBody1ContentHint0(v RemoveProjectEnv200JSONResponseBody1ContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1ContentHint0 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody1ContentHint0
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) MergeRemoveProjectEnv200JSONResponseBody1ContentHint0(v RemoveProjectEnv200JSONResponseBody1ContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1ContentHint1 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint1
+func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint1() (RemoveProjectEnv200JSONResponseBody1ContentHint1, error) {
+	var body RemoveProjectEnv200JSONResponseBody1ContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1ContentHint1 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as the provided RemoveProjectEnv200JSONResponseBody1ContentHint1
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) FromRemoveProjectEnv200JSONResponseBody1ContentHint1(v RemoveProjectEnv200JSONResponseBody1ContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1ContentHint1 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody1ContentHint1
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) MergeRemoveProjectEnv200JSONResponseBody1ContentHint1(v RemoveProjectEnv200JSONResponseBody1ContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1ContentHint2 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint2
+func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint2() (RemoveProjectEnv200JSONResponseBody1ContentHint2, error) {
+	var body RemoveProjectEnv200JSONResponseBody1ContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1ContentHint2 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as the provided RemoveProjectEnv200JSONResponseBody1ContentHint2
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) FromRemoveProjectEnv200JSONResponseBody1ContentHint2(v RemoveProjectEnv200JSONResponseBody1ContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1ContentHint2 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody1ContentHint2
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) MergeRemoveProjectEnv200JSONResponseBody1ContentHint2(v RemoveProjectEnv200JSONResponseBody1ContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1ContentHint3 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint3
+func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint3() (RemoveProjectEnv200JSONResponseBody1ContentHint3, error) {
+	var body RemoveProjectEnv200JSONResponseBody1ContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1ContentHint3 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as the provided RemoveProjectEnv200JSONResponseBody1ContentHint3
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) FromRemoveProjectEnv200JSONResponseBody1ContentHint3(v RemoveProjectEnv200JSONResponseBody1ContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1ContentHint3 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody1ContentHint3
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) MergeRemoveProjectEnv200JSONResponseBody1ContentHint3(v RemoveProjectEnv200JSONResponseBody1ContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1ContentHint4 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint4
+func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint4() (RemoveProjectEnv200JSONResponseBody1ContentHint4, error) {
+	var body RemoveProjectEnv200JSONResponseBody1ContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1ContentHint4 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as the provided RemoveProjectEnv200JSONResponseBody1ContentHint4
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) FromRemoveProjectEnv200JSONResponseBody1ContentHint4(v RemoveProjectEnv200JSONResponseBody1ContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1ContentHint4 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody1ContentHint4
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) MergeRemoveProjectEnv200JSONResponseBody1ContentHint4(v RemoveProjectEnv200JSONResponseBody1ContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1ContentHint5 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint5
+func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint5() (RemoveProjectEnv200JSONResponseBody1ContentHint5, error) {
+	var body RemoveProjectEnv200JSONResponseBody1ContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1ContentHint5 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as the provided RemoveProjectEnv200JSONResponseBody1ContentHint5
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) FromRemoveProjectEnv200JSONResponseBody1ContentHint5(v RemoveProjectEnv200JSONResponseBody1ContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1ContentHint5 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody1ContentHint5
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) MergeRemoveProjectEnv200JSONResponseBody1ContentHint5(v RemoveProjectEnv200JSONResponseBody1ContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1ContentHint6 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint6
+func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint6() (RemoveProjectEnv200JSONResponseBody1ContentHint6, error) {
+	var body RemoveProjectEnv200JSONResponseBody1ContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1ContentHint6 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as the provided RemoveProjectEnv200JSONResponseBody1ContentHint6
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) FromRemoveProjectEnv200JSONResponseBody1ContentHint6(v RemoveProjectEnv200JSONResponseBody1ContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1ContentHint6 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody1ContentHint6
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) MergeRemoveProjectEnv200JSONResponseBody1ContentHint6(v RemoveProjectEnv200JSONResponseBody1ContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1ContentHint7 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint7
+func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint7() (RemoveProjectEnv200JSONResponseBody1ContentHint7, error) {
+	var body RemoveProjectEnv200JSONResponseBody1ContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1ContentHint7 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as the provided RemoveProjectEnv200JSONResponseBody1ContentHint7
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) FromRemoveProjectEnv200JSONResponseBody1ContentHint7(v RemoveProjectEnv200JSONResponseBody1ContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1ContentHint7 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody1ContentHint7
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) MergeRemoveProjectEnv200JSONResponseBody1ContentHint7(v RemoveProjectEnv200JSONResponseBody1ContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsRemoveProjectEnv200JSONResponseBody1ContentHint8 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint8
+func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint8() (RemoveProjectEnv200JSONResponseBody1ContentHint8, error) {
+	var body RemoveProjectEnv200JSONResponseBody1ContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromRemoveProjectEnv200JSONResponseBody1ContentHint8 overwrites any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as the provided RemoveProjectEnv200JSONResponseBody1ContentHint8
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) FromRemoveProjectEnv200JSONResponseBody1ContentHint8(v RemoveProjectEnv200JSONResponseBody1ContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeRemoveProjectEnv200JSONResponseBody1ContentHint8 performs a merge with any union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint, using the provided RemoveProjectEnv200JSONResponseBody1ContentHint8
+func (t *RemoveProjectEnv200JSONResponseBody_1_ContentHint) MergeRemoveProjectEnv200JSONResponseBody1ContentHint8(v RemoveProjectEnv200JSONResponseBody1ContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
 
 // AsRemoveProjectEnv200JSONResponseBody1ContentHint9 returns the union data inside the RemoveProjectEnv200JSONResponseBody_1_ContentHint as a RemoveProjectEnv200JSONResponseBody1ContentHint9
 func (t RemoveProjectEnv200JSONResponseBody_1_ContentHint) AsRemoveProjectEnv200JSONResponseBody1ContentHint9() (RemoveProjectEnv200JSONResponseBody1ContentHint9, error) {
@@ -2511,6 +6517,45 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/drives (the `ListDrivesV1` operationId).
 	ListDrivesV1(ctx context.Context, params *ListDrivesV1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteDriveSnapshot Delete a drive snapshot
+	//
+	// Deletes a drive snapshot by name or ID from a drive identified by name or ID.
+	//
+	// Corresponds with DELETE /v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId} (the `DeleteDriveSnapshot` operationId).
+	DeleteDriveSnapshot(ctx context.Context, driveNameOrId string, snapshotNameOrId string, params *DeleteDriveSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDriveSnapshots List drive snapshots
+	//
+	// Retrieves a paginated list of snapshots from the given drive.
+	//
+	// Corresponds with GET /v1/drives/{driveName}/snapshots (the `ListDriveSnapshots` operationId).
+	ListDriveSnapshots(ctx context.Context, driveName string, params *ListDriveSnapshotsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDriveSnapshotWithBody Create a drive snapshot
+	//
+	// Creates a read-only snapshot of a drive. The snapshot name must be unique within the drive.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/drives/{driveName}/snapshots (the `CreateDriveSnapshot` operationId).
+	CreateDriveSnapshotWithBody(ctx context.Context, driveName string, params *CreateDriveSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDriveSnapshot Create a drive snapshot
+	//
+	// Creates a read-only snapshot of a drive. The snapshot name must be unique within the drive.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/drives/{driveName}/snapshots (the `CreateDriveSnapshot` operationId).
+	CreateDriveSnapshot(ctx context.Context, driveName string, params *CreateDriveSnapshotParams, body CreateDriveSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDriveSnapshot Get a drive snapshot
+	//
+	// Retrieves a drive snapshot by its name.
+	//
+	// Corresponds with GET /v1/drives/{driveName}/snapshots/{snapshotName} (the `GetDriveSnapshot` operationId).
+	GetDriveSnapshot(ctx context.Context, driveName string, snapshotName string, params *GetDriveSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteDriveV1 Delete a drive
 	//
 	// Deletes a drive by project and name or drive ID. Attached drives cannot be deleted. Stop or replace the session currently using the drive before retrying deletion.
@@ -2560,6 +6605,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/drives/{name}/fork (the `ForkDriveV1` operationId).
 	ForkDriveV1(ctx context.Context, name string, params *ForkDriveV1Params, body ForkDriveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ForkDriveSnapshotV1WithBody Fork a drive snapshot
+	//
+	// Create a writable drive from a named snapshot of the source drive.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/drives/{name}/snapshots/{snapshotName}/fork (the `ForkDriveSnapshotV1` operationId).
+	ForkDriveSnapshotV1WithBody(ctx context.Context, name string, snapshotName string, params *ForkDriveSnapshotV1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ForkDriveSnapshotV1 Fork a drive snapshot
+	//
+	// Create a writable drive from a named snapshot of the source drive.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/drives/{name}/snapshots/{snapshotName}/fork (the `ForkDriveSnapshotV1` operationId).
+	ForkDriveSnapshotV1(ctx context.Context, name string, snapshotName string, params *ForkDriveSnapshotV1Params, body ForkDriveSnapshotV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DangerouslyDeleteBySrcImagesWithBody Dangerously delete by source image
 	//
@@ -3761,7 +7824,7 @@ type ClientInterface interface {
 
 	// DeleteOrganizationDsyncGroup Delete Organization Directory Sync Group Configuration
 	//
-	// Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. A deletion that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+	// Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. While the Organization's Directory Sync is on, a deletion that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 	//
 	// Corresponds with DELETE /v1/organizations/{organizationId}/dsync/groups/{groupId} (the `DeleteOrganizationDsyncGroup` operationId).
 	DeleteOrganizationDsyncGroup(ctx context.Context, organizationId string, groupId string, params *DeleteOrganizationDsyncGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3775,7 +7838,7 @@ type ClientInterface interface {
 
 	// PutOrganizationDsyncGroupWithBody Create or Replace Organization Directory Sync Group Configuration
 	//
-	// Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+	// Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3784,7 +7847,7 @@ type ClientInterface interface {
 
 	// PutOrganizationDsyncGroup Create or Replace Organization Directory Sync Group Configuration
 	//
-	// Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+	// Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3800,7 +7863,7 @@ type ClientInterface interface {
 
 	// AddOrganizationTeamWithBody Create or Add Team to Organization
 	//
-	// Create a new team under an organization, or add an existing team. `mode: "create"` creates a brand-new child team from `slug` + `name` — a platform child by default, or an enterprise child (billed on the organization root's flex subscription) when `billingPlan: "enterprise"` is supplied. `mode: "link"` links an existing team identified by `teamId` or `slug`. The request must state the child's billing profile in `billingPlan`: `enterprise` or `platform`. Both modes respond with the resulting organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
+	// Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3809,7 +7872,7 @@ type ClientInterface interface {
 
 	// AddOrganizationTeam Create or Add Team to Organization
 	//
-	// Create a new team under an organization, or add an existing team. `mode: "create"` creates a brand-new child team from `slug` + `name` — a platform child by default, or an enterprise child (billed on the organization root's flex subscription) when `billingPlan: "enterprise"` is supplied. `mode: "link"` links an existing team identified by `teamId` or `slug`. The request must state the child's billing profile in `billingPlan`: `enterprise` or `platform`. Both modes respond with the resulting organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
+	// Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3825,7 +7888,7 @@ type ClientInterface interface {
 
 	// PutOrganizationTeamDsyncWithBody Update Organization Team Directory Sync Mode
 	//
-	// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+	// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -3834,7 +7897,7 @@ type ClientInterface interface {
 
 	// PutOrganizationTeamDsync Update Organization Team Directory Sync Mode
 	//
-	// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+	// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -3868,14 +7931,14 @@ type ClientInterface interface {
 
 	// DeleteProjectAvatar Delete a project avatar
 	//
-	// Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next production deploy can run auto-detection again. Does not delete the stored image.
+	// Remove the avatar of the project identified by `idOrName`. By default, removes both light and dark variants. An explicit colorScheme removes only that variant. The next production deploy can run auto-detection again. Does not delete the stored image.
 	//
 	// Corresponds with DELETE /v1/projects/{idOrName}/avatar (the `DeleteProjectAvatar` operationId).
 	DeleteProjectAvatar(ctx context.Context, idOrName string, params *DeleteProjectAvatarParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UploadProjectAvatarWithBody Upload a project avatar
 	//
-	// Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.
+	// Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. By default, also clears `avatarDarkMode` so the uploaded image is used in both themes until a later deployment detects a dark icon. An explicit colorScheme updates only that variant. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5536,7 +9599,7 @@ type ClientInterface interface {
 
 	// AddProjectDomainWithBody Add a domain to a project
 	//
-	// Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code.
+	// Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `409` status code.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5545,7 +9608,7 @@ type ClientInterface interface {
 
 	// AddProjectDomain Add a domain to a project
 	//
-	// Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code.
+	// Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `409` status code.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9302,6 +13365,95 @@ func (c *Client) ListDrivesV1(ctx context.Context, params *ListDrivesV1Params, r
 	return c.Client.Do(req)
 }
 
+// DeleteDriveSnapshot Delete a drive snapshot
+//
+// Deletes a drive snapshot by name or ID from a drive identified by name or ID.
+//
+// Corresponds with DELETE /v1/drives/{driveNameOrId}/snapshots/{snapshotNameOrId} (the `DeleteDriveSnapshot` operationId).
+func (c *Client) DeleteDriveSnapshot(ctx context.Context, driveNameOrId string, snapshotNameOrId string, params *DeleteDriveSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDriveSnapshotRequest(c.Server, driveNameOrId, snapshotNameOrId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListDriveSnapshots List drive snapshots
+//
+// Retrieves a paginated list of snapshots from the given drive.
+//
+// Corresponds with GET /v1/drives/{driveName}/snapshots (the `ListDriveSnapshots` operationId).
+func (c *Client) ListDriveSnapshots(ctx context.Context, driveName string, params *ListDriveSnapshotsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDriveSnapshotsRequest(c.Server, driveName, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDriveSnapshotWithBody Create a drive snapshot
+//
+// Creates a read-only snapshot of a drive. The snapshot name must be unique within the drive.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/drives/{driveName}/snapshots (the `CreateDriveSnapshot` operationId).
+func (c *Client) CreateDriveSnapshotWithBody(ctx context.Context, driveName string, params *CreateDriveSnapshotParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDriveSnapshotRequestWithBody(c.Server, driveName, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateDriveSnapshot Create a drive snapshot
+//
+// Creates a read-only snapshot of a drive. The snapshot name must be unique within the drive.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/drives/{driveName}/snapshots (the `CreateDriveSnapshot` operationId).
+func (c *Client) CreateDriveSnapshot(ctx context.Context, driveName string, params *CreateDriveSnapshotParams, body CreateDriveSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDriveSnapshotRequest(c.Server, driveName, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetDriveSnapshot Get a drive snapshot
+//
+// Retrieves a drive snapshot by its name.
+//
+// Corresponds with GET /v1/drives/{driveName}/snapshots/{snapshotName} (the `GetDriveSnapshot` operationId).
+func (c *Client) GetDriveSnapshot(ctx context.Context, driveName string, snapshotName string, params *GetDriveSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDriveSnapshotRequest(c.Server, driveName, snapshotName, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteDriveV1 Delete a drive
 //
 // Deletes a drive by project and name or drive ID. Attached drives cannot be deleted. Stop or replace the session currently using the drive before retrying deletion.
@@ -9402,6 +13554,44 @@ func (c *Client) ForkDriveV1WithBody(ctx context.Context, name string, params *F
 // Corresponds with POST /v1/drives/{name}/fork (the `ForkDriveV1` operationId).
 func (c *Client) ForkDriveV1(ctx context.Context, name string, params *ForkDriveV1Params, body ForkDriveV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewForkDriveV1Request(c.Server, name, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ForkDriveSnapshotV1WithBody Fork a drive snapshot
+//
+// Create a writable drive from a named snapshot of the source drive.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/drives/{name}/snapshots/{snapshotName}/fork (the `ForkDriveSnapshotV1` operationId).
+func (c *Client) ForkDriveSnapshotV1WithBody(ctx context.Context, name string, snapshotName string, params *ForkDriveSnapshotV1Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewForkDriveSnapshotV1RequestWithBody(c.Server, name, snapshotName, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ForkDriveSnapshotV1 Fork a drive snapshot
+//
+// Create a writable drive from a named snapshot of the source drive.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/drives/{name}/snapshots/{snapshotName}/fork (the `ForkDriveSnapshotV1` operationId).
+func (c *Client) ForkDriveSnapshotV1(ctx context.Context, name string, snapshotName string, params *ForkDriveSnapshotV1Params, body ForkDriveSnapshotV1JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewForkDriveSnapshotV1Request(c.Server, name, snapshotName, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -12069,7 +16259,7 @@ func (c *Client) ListOrganizationDsyncGroups(ctx context.Context, organizationId
 
 // DeleteOrganizationDsyncGroup Delete Organization Directory Sync Group Configuration
 //
-// Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. A deletion that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+// Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. While the Organization's Directory Sync is on, a deletion that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 //
 // Corresponds with DELETE /v1/organizations/{organizationId}/dsync/groups/{groupId} (the `DeleteOrganizationDsyncGroup` operationId).
 func (c *Client) DeleteOrganizationDsyncGroup(ctx context.Context, organizationId string, groupId string, params *DeleteOrganizationDsyncGroupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12103,7 +16293,7 @@ func (c *Client) GetOrganizationDsyncGroup(ctx context.Context, organizationId s
 
 // PutOrganizationDsyncGroupWithBody Create or Replace Organization Directory Sync Group Configuration
 //
-// Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+// Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12122,7 +16312,7 @@ func (c *Client) PutOrganizationDsyncGroupWithBody(ctx context.Context, organiza
 
 // PutOrganizationDsyncGroup Create or Replace Organization Directory Sync Group Configuration
 //
-// Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+// Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12158,7 +16348,7 @@ func (c *Client) ListOrganizationTeams(ctx context.Context, organizationId strin
 
 // AddOrganizationTeamWithBody Create or Add Team to Organization
 //
-// Create a new team under an organization, or add an existing team. `mode: "create"` creates a brand-new child team from `slug` + `name` — a platform child by default, or an enterprise child (billed on the organization root's flex subscription) when `billingPlan: "enterprise"` is supplied. `mode: "link"` links an existing team identified by `teamId` or `slug`. The request must state the child's billing profile in `billingPlan`: `enterprise` or `platform`. Both modes respond with the resulting organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
+// Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12177,7 +16367,7 @@ func (c *Client) AddOrganizationTeamWithBody(ctx context.Context, organizationId
 
 // AddOrganizationTeam Create or Add Team to Organization
 //
-// Create a new team under an organization, or add an existing team. `mode: "create"` creates a brand-new child team from `slug` + `name` — a platform child by default, or an enterprise child (billed on the organization root's flex subscription) when `billingPlan: "enterprise"` is supplied. `mode: "link"` links an existing team identified by `teamId` or `slug`. The request must state the child's billing profile in `billingPlan`: `enterprise` or `platform`. Both modes respond with the resulting organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
+// Create a new team under an organization, or add an existing team. In `mode: "create"`, pass `slug` and `name` to create a new child team. In `mode: "create"`, `billingPlan` is optional and defaults to `platform`. In `mode: "link"`, pass `teamId` or `slug` to add an existing team. In `mode: "link"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12213,7 +16403,7 @@ func (c *Client) RemoveOrganizationTeam(ctx context.Context, organizationId stri
 
 // PutOrganizationTeamDsyncWithBody Update Organization Team Directory Sync Mode
 //
-// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 //
 // Takes any type of body and a specified content type.
 //
@@ -12232,7 +16422,7 @@ func (c *Client) PutOrganizationTeamDsyncWithBody(ctx context.Context, organizat
 
 // PutOrganizationTeamDsync Update Organization Team Directory Sync Mode
 //
-// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.
+// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -12306,7 +16496,7 @@ func (c *Client) CreateTraceSession(ctx context.Context, params *CreateTraceSess
 
 // DeleteProjectAvatar Delete a project avatar
 //
-// Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next production deploy can run auto-detection again. Does not delete the stored image.
+// Remove the avatar of the project identified by `idOrName`. By default, removes both light and dark variants. An explicit colorScheme removes only that variant. The next production deploy can run auto-detection again. Does not delete the stored image.
 //
 // Corresponds with DELETE /v1/projects/{idOrName}/avatar (the `DeleteProjectAvatar` operationId).
 func (c *Client) DeleteProjectAvatar(ctx context.Context, idOrName string, params *DeleteProjectAvatarParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -12323,7 +16513,7 @@ func (c *Client) DeleteProjectAvatar(ctx context.Context, idOrName string, param
 
 // UploadProjectAvatarWithBody Upload a project avatar
 //
-// Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.
+// Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. By default, also clears `avatarDarkMode` so the uploaded image is used in both themes until a later deployment detects a dark icon. An explicit colorScheme updates only that variant. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.
 //
 // Takes any type of body and a specified content type.
 //
@@ -15825,4312 +20015,4 @@ func (c *Client) UpdateVercelCiRepositorySettingsWithBody(ctx context.Context, p
 		return nil, err
 	}
 	return c.Client.Do(req)
-}
-
-// UpdateVercelCiRepositorySettings Enable or disable Vercel CI for a connected repository
-//
-// Update Repository Settings.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v1/vercel-ci/repository-settings (the `UpdateVercelCiRepositorySettings` operationId).
-func (c *Client) UpdateVercelCiRepositorySettings(ctx context.Context, params *UpdateVercelCiRepositorySettingsParams, body UpdateVercelCiRepositorySettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateVercelCiRepositorySettingsRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateVercelCiTaskAnalysisWithBody Start an asynchronous Vercel CI task analysis
-//
-// Create task analysis.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/vercel-ci/task-analyses (the `CreateVercelCiTaskAnalysis` operationId).
-func (c *Client) CreateVercelCiTaskAnalysisWithBody(ctx context.Context, params *CreateVercelCiTaskAnalysisParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateVercelCiTaskAnalysisRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateVercelCiTaskAnalysis Start an asynchronous Vercel CI task analysis
-//
-// Create task analysis.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/vercel-ci/task-analyses (the `CreateVercelCiTaskAnalysis` operationId).
-func (c *Client) CreateVercelCiTaskAnalysis(ctx context.Context, params *CreateVercelCiTaskAnalysisParams, body CreateVercelCiTaskAnalysisJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateVercelCiTaskAnalysisRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetVercelCiTaskAnalysis Get the current status of a Vercel CI task analysis
-//
-// Get task analysis.
-//
-// Corresponds with GET /v1/vercel-ci/task-analyses/{analysisId} (the `GetVercelCiTaskAnalysis` operationId).
-func (c *Client) GetVercelCiTaskAnalysis(ctx context.Context, analysisId string, params *GetVercelCiTaskAnalysisParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetVercelCiTaskAnalysisRequest(c.Server, analysisId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateVercelCiTaskConfigurationPullRequestWithBody Create a GitHub pull request that adds Vercel CI tags for the completed analysis
-//
-// Create task configuration pull request.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/vercel-ci/task-analyses/{analysisId}/pull-request (the `CreateVercelCiTaskConfigurationPullRequest` operationId).
-func (c *Client) CreateVercelCiTaskConfigurationPullRequestWithBody(ctx context.Context, analysisId string, params *CreateVercelCiTaskConfigurationPullRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateVercelCiTaskConfigurationPullRequestRequestWithBody(c.Server, analysisId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateVercelCiTaskConfigurationPullRequest Create a GitHub pull request that adds Vercel CI tags for the completed analysis
-//
-// Create task configuration pull request.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/vercel-ci/task-analyses/{analysisId}/pull-request (the `CreateVercelCiTaskConfigurationPullRequest` operationId).
-func (c *Client) CreateVercelCiTaskConfigurationPullRequest(ctx context.Context, analysisId string, params *CreateVercelCiTaskConfigurationPullRequestParams, body CreateVercelCiTaskConfigurationPullRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateVercelCiTaskConfigurationPullRequestRequest(c.Server, analysisId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListVercelCiTaskAnalysisTasks List discovered tasks for a completed Vercel CI task analysis
-//
-// List task analysis tasks.
-//
-// Corresponds with GET /v1/vercel-ci/task-analyses/{analysisId}/tasks (the `ListVercelCiTaskAnalysisTasks` operationId).
-func (c *Client) ListVercelCiTaskAnalysisTasks(ctx context.Context, analysisId string, params *ListVercelCiTaskAnalysisTasksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListVercelCiTaskAnalysisTasksRequest(c.Server, analysisId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWebhooks Get a list of webhooks
-//
-// Corresponds with GET /v1/webhooks (the `GetWebhooks` operationId).
-func (c *Client) GetWebhooks(ctx context.Context, params *GetWebhooksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWebhooksRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateWebhookWithBody Creates a webhook
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/webhooks (the `CreateWebhook` operationId).
-func (c *Client) CreateWebhookWithBody(ctx context.Context, params *CreateWebhookParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateWebhookRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateWebhook Creates a webhook
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/webhooks (the `CreateWebhook` operationId).
-func (c *Client) CreateWebhook(ctx context.Context, params *CreateWebhookParams, body CreateWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateWebhookRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteWebhook Deletes a webhook
-//
-// Corresponds with DELETE /v1/webhooks/{id} (the `DeleteWebhook` operationId).
-func (c *Client) DeleteWebhook(ctx context.Context, id string, params *DeleteWebhookParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteWebhookRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetWebhook Get a webhook
-//
-// Corresponds with GET /v1/webhooks/{id} (the `GetWebhook` operationId).
-func (c *Client) GetWebhook(ctx context.Context, id string, params *GetWebhookParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetWebhookRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetProjects Retrieve a list of projects
-//
-// Allows to retrieve the list of projects of the authenticated user or team. The list will be paginated and the provided query parameters allow filtering the returned projects.
-//
-// Corresponds with GET /v10/projects (the `GetProjects` operationId).
-func (c *Client) GetProjects(ctx context.Context, params *GetProjectsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetProjectsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddProjectDomainWithBody Add a domain to a project
-//
-// Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v10/projects/{idOrName}/domains (the `AddProjectDomain` operationId).
-func (c *Client) AddProjectDomainWithBody(ctx context.Context, idOrName string, params *AddProjectDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddProjectDomainRequestWithBody(c.Server, idOrName, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddProjectDomain Add a domain to a project
-//
-// Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `400` status code.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v10/projects/{idOrName}/domains (the `AddProjectDomain` operationId).
-func (c *Client) AddProjectDomain(ctx context.Context, idOrName string, params *AddProjectDomainParams, body AddProjectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddProjectDomainRequest(c.Server, idOrName, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// FilterProjectEnvs Retrieve the environment variables of a project by id or name
-//
-// Retrieve the environment variables for a given project by passing either the project `id` or `name` in the URL.
-//
-// Corresponds with GET /v10/projects/{idOrName}/env (the `FilterProjectEnvs` operationId).
-func (c *Client) FilterProjectEnvs(ctx context.Context, idOrName string, params *FilterProjectEnvsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFilterProjectEnvsRequest(c.Server, idOrName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateProjectEnvWithBody Create one or more environment variables
-//
-// Create one or more environment variables for a project by passing its `key`, `value`, `type` and `target` and by specifying the project by either passing the project `id` or `name` in the URL. If you include `upsert=true` as a query parameter, a new environment variable will not be created if it already exists but, the existing variable's value will be updated.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v10/projects/{idOrName}/env (the `CreateProjectEnv` operationId).
-func (c *Client) CreateProjectEnvWithBody(ctx context.Context, idOrName string, params *CreateProjectEnvParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateProjectEnvRequestWithBody(c.Server, idOrName, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateProjectEnv Create one or more environment variables
-//
-// Create one or more environment variables for a project by passing its `key`, `value`, `type` and `target` and by specifying the project by either passing the project `id` or `name` in the URL. If you include `upsert=true` as a query parameter, a new environment variable will not be created if it already exists but, the existing variable's value will be updated.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v10/projects/{idOrName}/env (the `CreateProjectEnv` operationId).
-func (c *Client) CreateProjectEnv(ctx context.Context, idOrName string, params *CreateProjectEnvParams, body CreateProjectEnvJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateProjectEnvRequest(c.Server, idOrName, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RequestPromote Point production traffic to a given deployment
-//
-// Promotes a deployment to production without a rebuild. This endpoint promotes only deployments with `target: "production"`. If the deployment has a different `target` (such as a preview deployment where `target` is `null`), the API returns `422` (`unprocessable_entity`). To deploy a preview to production, send `POST /v13/deployments` with `name`, `target: "production"`, and the preview ID as `deploymentId`. That request builds the deployment again with your production environment.
-//
-// Corresponds with POST /v10/projects/{projectId}/promote/{deploymentId} (the `RequestPromote` operationId).
-func (c *Client) RequestPromote(ctx context.Context, projectId string, deploymentId string, params *RequestPromoteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRequestPromoteRequest(c.Server, projectId, deploymentId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateProjectWithBody Create a new project
-//
-// Allows to create a new project with the provided configuration. It only requires the project `name` but more configuration can be provided to override the defaults.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v11/projects (the `CreateProject` operationId).
-func (c *Client) CreateProjectWithBody(ctx context.Context, params *CreateProjectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateProjectRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateProject Create a new project
-//
-// Allows to create a new project with the provided configuration. It only requires the project `name` but more configuration can be provided to override the defaults.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v11/projects (the `CreateProject` operationId).
-func (c *Client) CreateProject(ctx context.Context, params *CreateProjectParams, body CreateProjectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateProjectRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CancelDeployment Cancel a deployment
-//
-// Cancels a deployment that is currently in progress, stopping the build before it completes. Use this to recover quickly from accidental deploys, wrong-branch pushes, or builds with known errors — without waiting for them to finish. Returns 400 if the deployment is no longer cancelable (already `READY`, `ERROR`, or `CANCELED`). Returns the updated deployment object with `readyState: 'CANCELED'` on success.
-//
-// Corresponds with PATCH /v12/deployments/{id}/cancel (the `CancelDeployment` operationId).
-func (c *Client) CancelDeployment(ctx context.Context, id string, params *CancelDeploymentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCancelDeploymentRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDeploymentWithBody Create a new deployment
-//
-// Creates a new deployment for the authenticated team or user. For non-git deployments, upload files first via the file upload API, then reference them here by SHA — or inline small files directly in the request body. To redeploy an existing deployment, provide its `deploymentId`; all settings are inherited unless explicitly overridden. The deployment begins building immediately and transitions through `QUEUED` → `INITIALIZING` → `BUILDING` before reaching `READY` or `ERROR`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v13/deployments (the `CreateDeployment` operationId).
-func (c *Client) CreateDeploymentWithBody(ctx context.Context, params *CreateDeploymentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDeploymentRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDeployment Create a new deployment
-//
-// Creates a new deployment for the authenticated team or user. For non-git deployments, upload files first via the file upload API, then reference them here by SHA — or inline small files directly in the request body. To redeploy an existing deployment, provide its `deploymentId`; all settings are inherited unless explicitly overridden. The deployment begins building immediately and transitions through `QUEUED` → `INITIALIZING` → `BUILDING` before reaching `READY` or `ERROR`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v13/deployments (the `CreateDeployment` operationId).
-func (c *Client) CreateDeployment(ctx context.Context, params *CreateDeploymentParams, body CreateDeploymentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDeploymentRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDeployment Get a deployment by ID or URL
-//
-// Retrieves information for a deployment either by supplying its ID (`id` property) or Hostname (`url` property). Additional details will be included when the authenticated user or team is an owner of the deployment.
-//
-// Corresponds with GET /v13/deployments/{idOrUrl} (the `GetDeployment` operationId).
-func (c *Client) GetDeployment(ctx context.Context, idOrUrl string, params *GetDeploymentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDeploymentRequest(c.Server, idOrUrl, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDeployment Delete a Deployment
-//
-// This API allows you to delete a deployment, either by supplying its `id` in the URL or the `url` of the deployment as a query parameter. You can obtain the ID, for example, by listing all deployments.
-//
-// Corresponds with DELETE /v13/deployments/{id} (the `DeleteDeployment` operationId).
-func (c *Client) DeleteDeployment(ctx context.Context, id string, params *DeleteDeploymentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDeploymentRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetRoot Check registry API version support
-//
-// GET /v2/ Docker Registry v2 version check. Returns a 401 challenge when no credentials are provided, prompting the Docker client to send auth. With valid credentials, returns 200 so the client can proceed.
-//
-// Corresponds with GET /v2/ (the `GetRoot` operationId).
-func (c *Client) GetRoot(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetRootRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAlias Delete an Alias
-//
-// Delete an Alias with the specified ID.
-//
-// Corresponds with DELETE /v2/aliases/{aliasId} (the `DeleteAlias` operationId).
-func (c *Client) DeleteAlias(ctx context.Context, aliasId struct {
-	union json.RawMessage
-}, params *DeleteAliasParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAliasRequest(c.Server, aliasId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListConnectors List connectors
-//
-// List connectors that belong to a team.
-//
-// Corresponds with GET /v2/connect/connectors (the `ListConnectors` operationId).
-func (c *Client) ListConnectors(ctx context.Context, params *ListConnectorsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListConnectorsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateConnectorWithBody Update a connector
-//
-// Update a connector and return the connector with any service-side update signals that the caller must handle.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v2/connect/connectors/{connector} (the `UpdateConnector` operationId).
-func (c *Client) UpdateConnectorWithBody(ctx context.Context, connector string, params *UpdateConnectorParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateConnectorRequestWithBody(c.Server, connector, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateConnector Update a connector
-//
-// Update a connector and return the connector with any service-side update signals that the caller must handle.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v2/connect/connectors/{connector} (the `UpdateConnector` operationId).
-func (c *Client) UpdateConnector(ctx context.Context, connector string, params *UpdateConnectorParams, body UpdateConnectorJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateConnectorRequest(c.Server, connector, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListConnectorProjectConnections List projects for a connector
-//
-// List the projects connected to a connector and the environments where each connection is available.
-//
-// Corresponds with GET /v2/connect/connectors/{connector}/projects (the `ListConnectorProjectConnections` operationId).
-func (c *Client) ListConnectorProjectConnections(ctx context.Context, connector string, params *ListConnectorProjectConnectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListConnectorProjectConnectionsRequest(c.Server, connector, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListProjectConnectorConnections List connectors for a project
-//
-// List the connectors connected to a project and the environments where each connection is available.
-//
-// Corresponds with GET /v2/connect/projects/{projectId}/connectors (the `ListProjectConnectorConnections` operationId).
-func (c *Client) ListProjectConnectorConnections(ctx context.Context, projectId string, params *ListProjectConnectorConnectionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListProjectConnectorConnectionsRequest(c.Server, projectId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListDeploymentCheckRuns List check runs for a deployment
-//
-// List all check runs for a deployment.
-//
-// Corresponds with GET /v2/deployments/{deploymentId}/check-runs (the `ListDeploymentCheckRuns` operationId).
-func (c *Client) ListDeploymentCheckRuns(ctx context.Context, deploymentId string, params *ListDeploymentCheckRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListDeploymentCheckRunsRequest(c.Server, deploymentId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDeploymentCheckRunWithBody Create a check run
-//
-// Creates a new check run for a deployment.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/deployments/{deploymentId}/check-runs (the `CreateDeploymentCheckRun` operationId).
-func (c *Client) CreateDeploymentCheckRunWithBody(ctx context.Context, deploymentId string, params *CreateDeploymentCheckRunParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDeploymentCheckRunRequestWithBody(c.Server, deploymentId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateDeploymentCheckRun Create a check run
-//
-// Creates a new check run for a deployment.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/deployments/{deploymentId}/check-runs (the `CreateDeploymentCheckRun` operationId).
-func (c *Client) CreateDeploymentCheckRun(ctx context.Context, deploymentId string, params *CreateDeploymentCheckRunParams, body CreateDeploymentCheckRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateDeploymentCheckRunRequest(c.Server, deploymentId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDeploymentCheckRun Get a check run
-//
-// Return a detailed response for a single check run.
-//
-// Corresponds with GET /v2/deployments/{deploymentId}/check-runs/{checkRunId} (the `GetDeploymentCheckRun` operationId).
-func (c *Client) GetDeploymentCheckRun(ctx context.Context, deploymentId string, checkRunId string, params *GetDeploymentCheckRunParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDeploymentCheckRunRequest(c.Server, deploymentId, checkRunId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateDeploymentCheckRunWithBody Update a check run
-//
-// Update an existing check run for a deployment.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v2/deployments/{deploymentId}/check-runs/{checkRunId} (the `UpdateDeploymentCheckRun` operationId).
-func (c *Client) UpdateDeploymentCheckRunWithBody(ctx context.Context, deploymentId string, checkRunId string, params *UpdateDeploymentCheckRunParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDeploymentCheckRunRequestWithBody(c.Server, deploymentId, checkRunId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateDeploymentCheckRun Update a check run
-//
-// Update an existing check run for a deployment.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v2/deployments/{deploymentId}/check-runs/{checkRunId} (the `UpdateDeploymentCheckRun` operationId).
-func (c *Client) UpdateDeploymentCheckRun(ctx context.Context, deploymentId string, checkRunId string, params *UpdateDeploymentCheckRunParams, body UpdateDeploymentCheckRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateDeploymentCheckRunRequest(c.Server, deploymentId, checkRunId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListDeploymentAliases List Deployment Aliases
-//
-// Retrieves all Aliases for the Deployment with the given ID. The authenticated user or team must own the deployment.
-//
-// Corresponds with GET /v2/deployments/{id}/aliases (the `ListDeploymentAliases` operationId).
-func (c *Client) ListDeploymentAliases(ctx context.Context, id string, params *ListDeploymentAliasesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListDeploymentAliasesRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AssignAliasWithBody Assign an Alias
-//
-// Creates a new alias for the deployment resolved from the given deployment or alias ID or URL. The authenticated user or team must own this deployment. If the desired alias is already assigned to another deployment, then it will be removed from the old deployment and assigned to the new one.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/deployments/{id}/aliases (the `AssignAlias` operationId).
-func (c *Client) AssignAliasWithBody(ctx context.Context, id struct {
-	union json.RawMessage
-}, params *AssignAliasParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssignAliasRequestWithBody(c.Server, id, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AssignAlias Assign an Alias
-//
-// Creates a new alias for the deployment resolved from the given deployment or alias ID or URL. The authenticated user or team must own this deployment. If the desired alias is already assigned to another deployment, then it will be removed from the old deployment and assigned to the new one.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/deployments/{id}/aliases (the `AssignAlias` operationId).
-func (c *Client) AssignAlias(ctx context.Context, id struct {
-	union json.RawMessage
-}, params *AssignAliasParams, body AssignAliasJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAssignAliasRequest(c.Server, id, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateRecordWithBody Create a DNS record
-//
-// Creates a DNS record for a domain.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/domains/{domain}/records (the `CreateRecord` operationId).
-func (c *Client) CreateRecordWithBody(ctx context.Context, domain string, params *CreateRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateRecordRequestWithBody(c.Server, domain, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateRecord Create a DNS record
-//
-// Creates a DNS record for a domain.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/domains/{domain}/records (the `CreateRecord` operationId).
-func (c *Client) CreateRecord(ctx context.Context, domain string, params *CreateRecordParams, body CreateRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateRecordRequest(c.Server, domain, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveRecord Delete a DNS record
-//
-// Removes an existing DNS record from a domain name.
-//
-// Corresponds with DELETE /v2/domains/{domain}/records/{recordId} (the `RemoveRecord` operationId).
-func (c *Client) RemoveRecord(ctx context.Context, domain string, recordId string, params *RemoveRecordParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveRecordRequest(c.Server, domain, recordId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UploadFileWithBody Upload Deployment Files
-//
-// Before you create a deployment you need to upload the required files for that deployment. To do it, you need to first upload each file to this endpoint. Once that's completed, you can create a new deployment with the uploaded files. The file content must be placed inside the body of the request. In the case of a successful response you'll receive a status code 200 with an empty body.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/files (the `UploadFile` operationId).
-func (c *Client) UploadFileWithBody(ctx context.Context, params *UploadFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUploadFileRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetIntegrationLogDrains Retrieves a list of Integration log drains (deprecated)
-//
-// Retrieves a list of all Integration log drains that are defined for the authenticated user or team. When using an OAuth2 token, the list is limited to log drains created by the authenticated integration.
-//
-// Corresponds with GET /v2/integrations/log-drains (the `GetIntegrationLogDrains` operationId).
-func (c *Client) GetIntegrationLogDrains(ctx context.Context, params *GetIntegrationLogDrainsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetIntegrationLogDrainsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateLogDrainWithBody Creates a new Integration Log Drain (deprecated)
-//
-// Creates an Integration log drain. This endpoint must be called with an OAuth2 client (integration), since log drains are tied to integrations. If it is called with a different token type it will produce a 400 error.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/integrations/log-drains (the `CreateLogDrain` operationId).
-func (c *Client) CreateLogDrainWithBody(ctx context.Context, params *CreateLogDrainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateLogDrainRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateLogDrain Creates a new Integration Log Drain (deprecated)
-//
-// Creates an Integration log drain. This endpoint must be called with an OAuth2 client (integration), since log drains are tied to integrations. If it is called with a different token type it will produce a 400 error.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/integrations/log-drains (the `CreateLogDrain` operationId).
-func (c *Client) CreateLogDrain(ctx context.Context, params *CreateLogDrainParams, body CreateLogDrainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateLogDrainRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateObservabilityQueryWithBody performs a POST /v2/observability/query (the `CreateObservabilityQuery` operationId) request,
-// with any type of body and a specified content type.
-func (c *Client) CreateObservabilityQueryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateObservabilityQueryRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateObservabilityQuery performs a POST /v2/observability/query (the `CreateObservabilityQuery` operationId) request.
-// Takes a body of the `application/json` content type.
-func (c *Client) CreateObservabilityQuery(ctx context.Context, body CreateObservabilityQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateObservabilityQueryRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetObservabilitySchema performs a GET /v2/observability/schema (the `GetObservabilitySchema` operationId) request.
-func (c *Client) GetObservabilitySchema(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetObservabilitySchemaRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetObservabilitySchemaByMetricId performs a GET /v2/observability/schema/{metricId} (the `GetObservabilitySchemaByMetricId` operationId) request.
-func (c *Client) GetObservabilitySchemaByMetricId(ctx context.Context, metricId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetObservabilitySchemaByMetricIdRequest(c.Server, metricId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListProjectChecks List all checks for a project
-//
-// List all checks for a project, optionally filtered by target.
-//
-// Corresponds with GET /v2/projects/{projectIdOrName}/checks (the `ListProjectChecks` operationId).
-func (c *Client) ListProjectChecks(ctx context.Context, projectIdOrName string, params *ListProjectChecksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListProjectChecksRequest(c.Server, projectIdOrName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateProjectCheckWithBody Create a check
-//
-// Creates a new check for a project.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/projects/{projectIdOrName}/checks (the `CreateProjectCheck` operationId).
-func (c *Client) CreateProjectCheckWithBody(ctx context.Context, projectIdOrName string, params *CreateProjectCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateProjectCheckRequestWithBody(c.Server, projectIdOrName, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateProjectCheck Create a check
-//
-// Creates a new check for a project.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/projects/{projectIdOrName}/checks (the `CreateProjectCheck` operationId).
-func (c *Client) CreateProjectCheck(ctx context.Context, projectIdOrName string, params *CreateProjectCheckParams, body CreateProjectCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateProjectCheckRequest(c.Server, projectIdOrName, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteProjectCheck Delete a check
-//
-// Delete an existing check and all of its runs.
-//
-// Corresponds with DELETE /v2/projects/{projectIdOrName}/checks/{checkId} (the `DeleteProjectCheck` operationId).
-func (c *Client) DeleteProjectCheck(ctx context.Context, projectIdOrName string, checkId string, params *DeleteProjectCheckParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteProjectCheckRequest(c.Server, projectIdOrName, checkId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetProjectCheck Get a check
-//
-// Return a detailed response for a single check.
-//
-// Corresponds with GET /v2/projects/{projectIdOrName}/checks/{checkId} (the `GetProjectCheck` operationId).
-func (c *Client) GetProjectCheck(ctx context.Context, projectIdOrName string, checkId string, params *GetProjectCheckParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetProjectCheckRequest(c.Server, projectIdOrName, checkId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateProjectCheckWithBody Update a check
-//
-// Update an existing check.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v2/projects/{projectIdOrName}/checks/{checkId} (the `UpdateProjectCheck` operationId).
-func (c *Client) UpdateProjectCheckWithBody(ctx context.Context, projectIdOrName string, checkId string, params *UpdateProjectCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProjectCheckRequestWithBody(c.Server, projectIdOrName, checkId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateProjectCheck Update a check
-//
-// Update an existing check.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v2/projects/{projectIdOrName}/checks/{checkId} (the `UpdateProjectCheck` operationId).
-func (c *Client) UpdateProjectCheck(ctx context.Context, projectIdOrName string, checkId string, params *UpdateProjectCheckParams, body UpdateProjectCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProjectCheckRequest(c.Server, projectIdOrName, checkId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListCheckRuns List runs for a check
-//
-// List all runs associated with a given check.
-//
-// Corresponds with GET /v2/projects/{projectIdOrName}/checks/{checkId}/runs (the `ListCheckRuns` operationId).
-func (c *Client) ListCheckRuns(ctx context.Context, projectIdOrName string, checkId string, params *ListCheckRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListCheckRunsRequest(c.Server, projectIdOrName, checkId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListFlagsV2 List flags
-//
-// Retrieve feature flags for a project. Returns an opaque cursor for pagination.
-//
-// Corresponds with GET /v2/projects/{projectIdOrName}/feature-flags/flags (the `ListFlagsV2` operationId).
-func (c *Client) ListFlagsV2(ctx context.Context, projectIdOrName string, params *ListFlagsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListFlagsV2Request(c.Server, projectIdOrName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListNamedSandboxes List sandboxes
-//
-// Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be sorted by creation time or name, and optionally filtered by name prefix or status. Overdue sessions for running and stopping sandboxes are recovered before returning the page, so an entry may no longer match its queried status after recovery.
-//
-// Corresponds with GET /v2/sandboxes (the `ListNamedSandboxes` operationId).
-func (c *Client) ListNamedSandboxes(ctx context.Context, params *ListNamedSandboxesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListNamedSandboxesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesV2WithBody Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes (the `CreateSandboxesV2` operationId).
-func (c *Client) CreateSandboxesV2WithBody(ctx context.Context, params *CreateSandboxesV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesV2RequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesV2 Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes (the `CreateSandboxesV2` operationId).
-func (c *Client) CreateSandboxesV2(ctx context.Context, params *CreateSandboxesV2Params, body CreateSandboxesV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesV2Request(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListDrives Deprecated: Use GET /v1/drives. Requires the read:drive app scope instead of read:sandbox, and drive:list instead of vercelRun:read. List drives
-//
-// Retrieves a paginated list of drives belonging to a specific project.
-//
-// Corresponds with GET /v2/sandboxes/drives (the `ListDrives` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) ListDrives(ctx context.Context, params *ListDrivesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListDrivesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDrive Deprecated: Use DELETE /v1/drives/:nameOrId. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:delete instead of vercelRun:delete.
-// Emits drive-deleted activity events instead of sandbox-drive-deleted. Delete a drive
-//
-// Deletes a drive by project and name or drive ID. Attached drives cannot be deleted. Stop or replace the session currently using the drive before retrying deletion.
-//
-// Corresponds with DELETE /v2/sandboxes/drives/{nameOrId} (the `DeleteDrive` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) DeleteDrive(ctx context.Context, nameOrId string, params *DeleteDriveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDriveRequest(c.Server, nameOrId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDrive Deprecated: Use GET /v1/drives/:nameOrId. Requires the read:drive app scope instead of read:sandbox, and drive:read instead of vercelRun:read. Get a drive
-//
-// Gets an existing drive by project and name or drive ID. Returns 404 if doesn't exist.
-//
-// Corresponds with GET /v2/sandboxes/drives/{nameOrId} (the `GetDrive` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) GetDrive(ctx context.Context, nameOrId string, params *GetDriveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDriveRequest(c.Server, nameOrId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetOrCreateDriveWithBody Deprecated: Use POST /v1/drives/:name. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:create instead of vercelRun:create.
-// Emits drive-created activity events instead of sandbox-drive-created. Get or create a drive
-//
-// Gets an existing drive by project and name, or creates it when it does not exist.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/drives/{name} (the `GetOrCreateDrive` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) GetOrCreateDriveWithBody(ctx context.Context, name string, params *GetOrCreateDriveParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetOrCreateDriveRequestWithBody(c.Server, name, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetOrCreateDrive Deprecated: Use POST /v1/drives/:name. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:create instead of vercelRun:create.
-// Emits drive-created activity events instead of sandbox-drive-created. Get or create a drive
-//
-// Gets an existing drive by project and name, or creates it when it does not exist.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/drives/{name} (the `GetOrCreateDrive` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) GetOrCreateDrive(ctx context.Context, name string, params *GetOrCreateDriveParams, body GetOrCreateDriveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetOrCreateDriveRequest(c.Server, name, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ForkDriveWithBody Deprecated: Use POST /v1/drives/:name/fork. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:read and drive:create instead of vercelRun:read and vercelRun:create.
-// Emits drive-created activity events instead of sandbox-drive-created. Fork a drive
-//
-// Fork the provided drive into a new one with the provided name, inheriting the region and max size.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/drives/{name}/fork (the `ForkDrive` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) ForkDriveWithBody(ctx context.Context, name string, params *ForkDriveParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewForkDriveRequestWithBody(c.Server, name, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ForkDrive Deprecated: Use POST /v1/drives/:name/fork. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:read and drive:create instead of vercelRun:read and vercelRun:create.
-// Emits drive-created activity events instead of sandbox-drive-created. Fork a drive
-//
-// Fork the provided drive into a new one with the provided name, inheriting the region and max size.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/drives/{name}/fork (the `ForkDrive` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) ForkDrive(ctx context.Context, name string, params *ForkDriveParams, body ForkDriveJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewForkDriveRequest(c.Server, name, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListSessions List sessions
-//
-// Retrieves a paginated list of sessions belonging to a specific sandbox. Results are sorted by creation time and paginated using an opaque cursor.
-//
-// Corresponds with GET /v2/sandboxes/sessions (the `ListSessions` operationId).
-func (c *Client) ListSessions(ctx context.Context, params *ListSessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListSessionsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetSession Get a session
-//
-// Retrieves detailed information about a specific session, including its current status, resource configuration, and exposed routes.
-//
-// Corresponds with GET /v2/sandboxes/sessions/{sessionId} (the `GetSession` operationId).
-func (c *Client) GetSession(ctx context.Context, sessionId string, params *GetSessionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetSessionRequest(c.Server, sessionId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListSessionCommands List commands
-//
-// Retrieves a list of all commands that have been executed in a session, including their current status, exit codes, and execution times, ordered from the most recent to the oldest.
-//
-// Corresponds with GET /v2/sandboxes/sessions/{sessionId}/cmd (the `ListSessionCommands` operationId).
-func (c *Client) ListSessionCommands(ctx context.Context, sessionId string, params *ListSessionCommandsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListSessionCommandsRequest(c.Server, sessionId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RunSessionCommandWithBody Execute a command
-//
-// Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter to stream the command status until completion. When `wait` is true, send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the stream as a CBOR Sequence (RFC 8742) instead of ND-JSON. Each item is a two-element array `[TYPE, PAYLOAD]`. `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, `3` for a stream failure with a `{ code, message }` map, or `128` for the `SessionCommand` as a map, sent when the command starts and again when it finishes.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd (the `RunSessionCommand` operationId).
-func (c *Client) RunSessionCommandWithBody(ctx context.Context, sessionId string, params *RunSessionCommandParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRunSessionCommandRequestWithBody(c.Server, sessionId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RunSessionCommand Execute a command
-//
-// Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter to stream the command status until completion. When `wait` is true, send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the stream as a CBOR Sequence (RFC 8742) instead of ND-JSON. Each item is a two-element array `[TYPE, PAYLOAD]`. `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, `3` for a stream failure with a `{ code, message }` map, or `128` for the `SessionCommand` as a map, sent when the command starts and again when it finishes.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd (the `RunSessionCommand` operationId).
-func (c *Client) RunSessionCommand(ctx context.Context, sessionId string, params *RunSessionCommandParams, body RunSessionCommandJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRunSessionCommandRequest(c.Server, sessionId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetSessionCommand Get a command
-//
-// Retrieves the current status and details of a command executed in a session. Without `wait`, the stored command is returned as-is: its `exitCode` is `null` unless a previous request waited for the command to finish. Set `wait` to `true` to block until the command finishes and get its exit code.
-//
-// Corresponds with GET /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId} (the `GetSessionCommand` operationId).
-func (c *Client) GetSessionCommand(ctx context.Context, sessionId string, cmdId string, params *GetSessionCommandParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetSessionCommandRequest(c.Server, sessionId, cmdId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// KillSessionCommandWithBody Kill a command
-//
-// Sends a signal to terminate a running command in a session. The signal can be used to gracefully stop (SIGTERM) or forcefully kill (SIGKILL) the process. The command must still be running for this operation to succeed.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/kill (the `KillSessionCommand` operationId).
-func (c *Client) KillSessionCommandWithBody(ctx context.Context, sessionId string, cmdId string, params *KillSessionCommandParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewKillSessionCommandRequestWithBody(c.Server, sessionId, cmdId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// KillSessionCommand Kill a command
-//
-// Sends a signal to terminate a running command in a session. The signal can be used to gracefully stop (SIGTERM) or forcefully kill (SIGKILL) the process. The command must still be running for this operation to succeed.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/kill (the `KillSessionCommand` operationId).
-func (c *Client) KillSessionCommand(ctx context.Context, sessionId string, cmdId string, params *KillSessionCommandParams, body KillSessionCommandJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewKillSessionCommandRequest(c.Server, sessionId, cmdId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetSessionCommandLogs Stream command logs
-//
-// Streams the output of a command in real-time using newline-delimited JSON (ND-JSON). Each entry includes the output data and stream type. Stream types include `stdout`, `stderr`, and `error` (for stream failures). Send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the raw output bytes as a CBOR Sequence (RFC 8742) instead. Each item is a two-element array `[TYPE, PAYLOAD]`, where `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, or `3` for a stream failure with a `{ code, message }` map.
-//
-// Corresponds with GET /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/logs (the `GetSessionCommandLogs` operationId).
-func (c *Client) GetSessionCommandLogs(ctx context.Context, sessionId string, cmdId string, params *GetSessionCommandLogsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetSessionCommandLogsRequest(c.Server, sessionId, cmdId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// WriteSessionCommandStdinWithBody Write to command stdin
-//
-// Writes data to the stdin of a running command, and optionally closes it. The command must have been started with `attachStdin` set to true. Writes are applied in the order they are received. Send them one at a time to keep the data in order. A write returns once the command has accepted the data, and fails with a 504 after 30 seconds if the command is not reading stdin. Each write counts against the sandbox control plane rate limit, so batch small writes where possible. Set `offset` to the position in stdin where `data` starts to make a request safe to resend, for example after a 502 or 504: bytes the command has already received are skipped, and an offset past them fails with a 409. The response returns `bytesWritten`, the total written so far, and a 504 includes it in the error when the sandbox reports it. A request with no `data` and no `close` writes nothing and returns it.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/stdin (the `WriteSessionCommandStdin` operationId).
-func (c *Client) WriteSessionCommandStdinWithBody(ctx context.Context, sessionId string, cmdId string, params *WriteSessionCommandStdinParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewWriteSessionCommandStdinRequestWithBody(c.Server, sessionId, cmdId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// WriteSessionCommandStdin Write to command stdin
-//
-// Writes data to the stdin of a running command, and optionally closes it. The command must have been started with `attachStdin` set to true. Writes are applied in the order they are received. Send them one at a time to keep the data in order. A write returns once the command has accepted the data, and fails with a 504 after 30 seconds if the command is not reading stdin. Each write counts against the sandbox control plane rate limit, so batch small writes where possible. Set `offset` to the position in stdin where `data` starts to make a request safe to resend, for example after a 502 or 504: bytes the command has already received are skipped, and an offset past them fails with a 409. The response returns `bytesWritten`, the total written so far, and a 504 includes it in the error when the sandbox reports it. A request with no `data` and no `close` writes nothing and returns it.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/stdin (the `WriteSessionCommandStdin` operationId).
-func (c *Client) WriteSessionCommandStdin(ctx context.Context, sessionId string, cmdId string, params *WriteSessionCommandStdinParams, body WriteSessionCommandStdinJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewWriteSessionCommandStdinRequest(c.Server, sessionId, cmdId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ExtendSessionTimeoutWithBody Extend session timeout
-//
-// Extends the maximum execution time of a running session. The session must be active and able to accept commands. The total timeout cannot exceed the maximum allowed limit for your account.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/extend-timeout (the `ExtendSessionTimeout` operationId).
-func (c *Client) ExtendSessionTimeoutWithBody(ctx context.Context, sessionId string, params *ExtendSessionTimeoutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewExtendSessionTimeoutRequestWithBody(c.Server, sessionId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ExtendSessionTimeout Extend session timeout
-//
-// Extends the maximum execution time of a running session. The session must be active and able to accept commands. The total timeout cannot exceed the maximum allowed limit for your account.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/extend-timeout (the `ExtendSessionTimeout` operationId).
-func (c *Client) ExtendSessionTimeout(ctx context.Context, sessionId string, params *ExtendSessionTimeoutParams, body ExtendSessionTimeoutJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewExtendSessionTimeoutRequest(c.Server, sessionId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSessionDirectoryWithBody Create a directory
-//
-// Creates a new directory in a session's filesystem. By default, parent directories are created recursively if they don't exist (similar to `mkdir -p`).
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/mkdir (the `CreateSessionDirectory` operationId).
-func (c *Client) CreateSessionDirectoryWithBody(ctx context.Context, sessionId string, params *CreateSessionDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSessionDirectoryRequestWithBody(c.Server, sessionId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSessionDirectory Create a directory
-//
-// Creates a new directory in a session's filesystem. By default, parent directories are created recursively if they don't exist (similar to `mkdir -p`).
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/mkdir (the `CreateSessionDirectory` operationId).
-func (c *Client) CreateSessionDirectory(ctx context.Context, sessionId string, params *CreateSessionDirectoryParams, body CreateSessionDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSessionDirectoryRequest(c.Server, sessionId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReadSessionFileWithBody Read a file
-//
-// Downloads the contents of a file from a session's filesystem. The file content is returned as a binary stream with appropriate Content-Disposition headers for file download.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/read (the `ReadSessionFile` operationId).
-func (c *Client) ReadSessionFileWithBody(ctx context.Context, sessionId string, params *ReadSessionFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReadSessionFileRequestWithBody(c.Server, sessionId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReadSessionFile Read a file
-//
-// Downloads the contents of a file from a session's filesystem. The file content is returned as a binary stream with appropriate Content-Disposition headers for file download.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/read (the `ReadSessionFile` operationId).
-func (c *Client) ReadSessionFile(ctx context.Context, sessionId string, params *ReadSessionFileParams, body ReadSessionFileJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReadSessionFileRequest(c.Server, sessionId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// WriteSessionFiles Write files
-//
-// Uploads and extracts files to a session's filesystem. Files must be uploaded as a gzipped tarball (`.tar.gz`) with the `Content-Type` header set to `application/gzip`. The tarball contents are extracted to the session's working directory, or to a custom directory specified via the `x-cwd` header.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/write (the `WriteSessionFiles` operationId).
-func (c *Client) WriteSessionFiles(ctx context.Context, sessionId string, params *WriteSessionFilesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewWriteSessionFilesRequest(c.Server, sessionId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateSessionNetworkPolicyWithBody Update network policy
-//
-// Replaces the network access policy of a running session. Use this to control which external hosts the session can communicate with. This is a full replacement. Any previously configured network rules will be overwritten.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/network-policy (the `UpdateSessionNetworkPolicy` operationId).
-func (c *Client) UpdateSessionNetworkPolicyWithBody(ctx context.Context, sessionId string, params *UpdateSessionNetworkPolicyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateSessionNetworkPolicyRequestWithBody(c.Server, sessionId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateSessionNetworkPolicy Update network policy
-//
-// Replaces the network access policy of a running session. Use this to control which external hosts the session can communicate with. This is a full replacement. Any previously configured network rules will be overwritten.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/network-policy (the `UpdateSessionNetworkPolicy` operationId).
-func (c *Client) UpdateSessionNetworkPolicy(ctx context.Context, sessionId string, params *UpdateSessionNetworkPolicyParams, body UpdateSessionNetworkPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateSessionNetworkPolicyRequest(c.Server, sessionId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesSessionsBySessionIdSnapshotV2WithBody Create a snapshot
-//
-// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV2` operationId).
-func (c *Client) CreateSandboxesSessionsBySessionIdSnapshotV2WithBody(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesSessionsBySessionIdSnapshotV2RequestWithBody(c.Server, sessionId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesSessionsBySessionIdSnapshotV2 Create a snapshot
-//
-// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV2` operationId).
-func (c *Client) CreateSandboxesSessionsBySessionIdSnapshotV2(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV2Params, body CreateSandboxesSessionsBySessionIdSnapshotV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesSessionsBySessionIdSnapshotV2Request(c.Server, sessionId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// StopSession Stop a session
-//
-// Stops a running session and releases its allocated resources. All running processes within the session will be terminated. This action cannot be undone. A stopped session cannot be restarted.
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/stop (the `StopSession` operationId).
-func (c *Client) StopSession(ctx context.Context, sessionId string, params *StopSessionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStopSessionRequest(c.Server, sessionId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListSessionSnapshots List snapshots
-//
-// Retrieves a paginated list of snapshots for a specific project.
-//
-// Corresponds with GET /v2/sandboxes/snapshots (the `ListSessionSnapshots` operationId).
-func (c *Client) ListSessionSnapshots(ctx context.Context, params *ListSessionSnapshotsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListSessionSnapshotsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteSessionSnapshot Delete a snapshot
-//
-// Permanently deletes a snapshot and frees its associated storage. This action cannot be undone. After deletion, the snapshot can no longer be used to create new sessions.
-//
-// Corresponds with DELETE /v2/sandboxes/snapshots/{snapshotId} (the `DeleteSessionSnapshot` operationId).
-func (c *Client) DeleteSessionSnapshot(ctx context.Context, snapshotId string, params *DeleteSessionSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSessionSnapshotRequest(c.Server, snapshotId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetSessionSnapshot Get a snapshot
-//
-// Retrieves detailed information about a specific snapshot, including its creation time, size, expiration date, and the source session it was created from.
-//
-// Corresponds with GET /v2/sandboxes/snapshots/{snapshotId} (the `GetSessionSnapshot` operationId).
-func (c *Client) GetSessionSnapshot(ctx context.Context, snapshotId string, params *GetSessionSnapshotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetSessionSnapshotRequest(c.Server, snapshotId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteSandbox Delete a sandbox
-//
-// Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata. When the config item is already missing, the returned sandbox uses stored metadata and defaults; config fields may be stale.
-//
-// Corresponds with DELETE /v2/sandboxes/{name} (the `DeleteSandbox` operationId).
-func (c *Client) DeleteSandbox(ctx context.Context, name string, params *DeleteSandboxParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSandboxRequest(c.Server, name, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetNamedSandbox Get a named sandbox
-//
-// Retrieves a named sandbox by name, including its current sandbox and routes. If the sandbox is stopped and resume is true, a new sandbox will be created from the most recent snapshot. Returns 404 if the named sandbox or its configuration no longer exists.
-//
-// Corresponds with GET /v2/sandboxes/{name} (the `GetNamedSandbox` operationId).
-func (c *Client) GetNamedSandbox(ctx context.Context, name string, params *GetNamedSandboxParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetNamedSandboxRequest(c.Server, name, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateSandboxWithBody Update a sandbox
-//
-// Updates the configuration of a sandbox. Only the provided fields will be modified; omitted fields remain unchanged.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v2/sandboxes/{name} (the `UpdateSandbox` operationId).
-func (c *Client) UpdateSandboxWithBody(ctx context.Context, name string, params *UpdateSandboxParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateSandboxRequestWithBody(c.Server, name, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateSandbox Update a sandbox
-//
-// Updates the configuration of a sandbox. Only the provided fields will be modified; omitted fields remain unchanged.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v2/sandboxes/{name} (the `UpdateSandbox` operationId).
-func (c *Client) UpdateSandbox(ctx context.Context, name string, params *UpdateSandboxParams, body UpdateSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateSandboxRequest(c.Server, name, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesByNameForkV2WithBody Fork a named sandbox
-//
-// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV2` operationId).
-func (c *Client) CreateSandboxesByNameForkV2WithBody(ctx context.Context, name string, params *CreateSandboxesByNameForkV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesByNameForkV2RequestWithBody(c.Server, name, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesByNameForkV2 Fork a named sandbox
-//
-// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV2` operationId).
-func (c *Client) CreateSandboxesByNameForkV2(ctx context.Context, name string, params *CreateSandboxesByNameForkV2Params, body CreateSandboxesByNameForkV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesByNameForkV2Request(c.Server, name, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetTeams List all teams
-//
-// Get a paginated list of all the Teams the authenticated User is a member of. An app-principal token needs `read:team` and lists only the team it is bound to.
-//
-// Corresponds with GET /v2/teams (the `GetTeams` operationId).
-func (c *Client) GetTeams(ctx context.Context, params *GetTeamsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetTeamsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetTeam Get a Team
-//
-// Get information for the Team specified by the `teamId` parameter.
-//
-// Corresponds with GET /v2/teams/{teamId} (the `GetTeam` operationId).
-func (c *Client) GetTeam(ctx context.Context, teamId string, params *GetTeamParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetTeamRequest(c.Server, teamId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchTeamWithBody Update a Team
-//
-// Update the information of a Team specified by the `teamId` parameter. The request body should contain the information that will be updated on the Team.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v2/teams/{teamId} (the `PatchTeam` operationId).
-func (c *Client) PatchTeamWithBody(ctx context.Context, teamId string, params *PatchTeamParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchTeamRequestWithBody(c.Server, teamId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchTeam Update a Team
-//
-// Update the information of a Team specified by the `teamId` parameter. The request body should contain the information that will be updated on the Team.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v2/teams/{teamId} (the `PatchTeam` operationId).
-func (c *Client) PatchTeam(ctx context.Context, teamId string, params *PatchTeamParams, body PatchTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchTeamRequest(c.Server, teamId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListTeamFlagsV2 List all flags for a team
-//
-// Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
-//
-// Corresponds with GET /v2/teams/{teamId}/feature-flags/flags (the `ListTeamFlagsV2` operationId).
-func (c *Client) ListTeamFlagsV2(ctx context.Context, teamId string, params *ListTeamFlagsV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListTeamFlagsV2Request(c.Server, teamId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// InviteUserToTeamWithBody Invite a user
-//
-// Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to successfully invoke this endpoint. The user to be invited must be specified by email.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v2/teams/{teamId}/members (the `InviteUserToTeam` operationId).
-func (c *Client) InviteUserToTeamWithBody(ctx context.Context, teamId string, params *InviteUserToTeamParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewInviteUserToTeamRequestWithBody(c.Server, teamId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// InviteUserToTeam Invite a user
-//
-// Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to successfully invoke this endpoint. The user to be invited must be specified by email.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v2/teams/{teamId}/members (the `InviteUserToTeam` operationId).
-func (c *Client) InviteUserToTeam(ctx context.Context, teamId string, params *InviteUserToTeamParams, body InviteUserToTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewInviteUserToTeamRequest(c.Server, teamId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAuthUser Get the User
-//
-// Retrieves information related to the currently authenticated User.
-//
-// Corresponds with GET /v2/user (the `GetAuthUser` operationId).
-func (c *Client) GetAuthUser(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAuthUserRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListVercelCiBranches List Vercel CI branch suggestions for a team
-//
-// List branches.
-//
-// Corresponds with GET /v2/vercel-ci/branches (the `ListVercelCiBranches` operationId).
-func (c *Client) ListVercelCiBranches(ctx context.Context, params *ListVercelCiBranchesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListVercelCiBranchesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListVercelCiInvocations List invocations for a team, optionally filtered by repository and invocation metadata
-//
-// List Invocations.
-//
-// Corresponds with GET /v2/vercel-ci/invocations (the `ListVercelCiInvocations` operationId).
-func (c *Client) ListVercelCiInvocations(ctx context.Context, params *ListVercelCiInvocationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListVercelCiInvocationsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads Start a blob upload
-//
-// POST /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/[?mount=<digest>&from=<repo>] Initiate a blob upload. Returns a UUID in the Location header that the client uses for subsequent PATCH (chunk) and PUT (complete) requests.
-//
-// Corresponds with POST /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/ (the `CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads` operationId).
-func (c *Client) CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, params *CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsRequest(c.Server, teamSlug, projectSlug, repositoryName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid Cancel a blob upload
-//
-// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Cancel an in-flight blob upload. Aborts the underlying S3 multipart upload (if one was started) and discards the session.
-//
-// Corresponds with DELETE /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
-func (c *Client) DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRequest(c.Server, teamSlug, projectSlug, repositoryName, uuid)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid Get blob upload status
-//
-// GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Query the status of an in-progress blob upload. Used by clients to resume a partial upload after an interruption.
-//
-// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
-func (c *Client) GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRequest(c.Server, teamSlug, projectSlug, repositoryName, uuid)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid Upload a blob chunk
-//
-// PATCH /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Upload a chunk of blob data. The request body is streamed directly to S3 as a multipart upload part while hashing incrementally. The client may call this multiple times for chunked uploads.
-//
-// Corresponds with PATCH /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
-func (c *Client) UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRequest(c.Server, teamSlug, projectSlug, repositoryName, uuid)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid Complete a blob upload
-//
-// PUT /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid?digest=<digest> Complete the blob upload. This may include a final chunk of data in the request body (monolithic upload) or just finalize a previous chunked upload.
-//
-// Corresponds with PUT /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
-func (c *Client) ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, params *ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRequest(c.Server, teamSlug, projectSlug, repositoryName, uuid, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest Delete a blob
-//
-// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Blob deletion is intentionally not supported. Matches the behaviour of most public registries.
-//
-// Corresponds with DELETE /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest} (the `DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest` operationId).
-func (c *Client) DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, digest string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestRequest(c.Server, teamSlug, projectSlug, repositoryName, digest)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest Download a blob
-//
-// GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Fetch a blob by digest.
-//
-// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest} (the `GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest` operationId).
-func (c *Client) GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, digest string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestRequest(c.Server, teamSlug, projectSlug, repositoryName, digest)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest Check if a blob exists
-//
-// HEAD /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Check whether a blob exists. Used by the Docker client before pushing a layer to avoid re-uploading content that already exists.
-//
-// Corresponds with HEAD /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest} (the `HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest` operationId).
-func (c *Client) HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, digest string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestRequest(c.Server, teamSlug, projectSlug, repositoryName, digest)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference Delete an image manifest
-//
-// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Reference must be a digest.
-//
-// Corresponds with DELETE /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
-func (c *Client) DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRequest(c.Server, teamSlug, projectSlug, repositoryName, reference)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReference Pull an image manifest
-//
-// GET /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Fetch a manifest by tag or digest.
-//
-// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
-func (c *Client) GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRequest(c.Server, teamSlug, projectSlug, repositoryName, reference)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReference Check if a manifest exists
-//
-// HEAD /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Check whether a manifest exists. Used by Docker client during push to determine if a manifest (or config blob referenced by digest) is already present.
-//
-// Corresponds with HEAD /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
-func (c *Client) HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewHeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRequest(c.Server, teamSlug, projectSlug, repositoryName, reference)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference Push an image manifest
-//
-// PUT /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Upload an image manifest. The digest is computed from the body and returned in the Docker-Content-Digest header.
-//
-// Corresponds with PUT /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
-func (c *Client) ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRequest(c.Server, teamSlug, projectSlug, repositoryName, reference)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetByTeamSlugByProjectSlugByRepositoryNameTagsList List image tags
-//
-// GET /v2/:teamSlug/:projectSlug/:repositoryName/tags/list List the tags in a repository. The `last` parameter accepts the opaque cursor from a previous response's `Link` header. Unparseable cursors return HTTP 400 with code `invalid_cursor`.
-//
-// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/tags/list (the `GetByTeamSlugByProjectSlugByRepositoryNameTagsList` operationId).
-func (c *Client) GetByTeamSlugByProjectSlugByRepositoryNameTagsList(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, params *GetByTeamSlugByProjectSlugByRepositoryNameTagsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetByTeamSlugByProjectSlugByRepositoryNameTagsListRequest(c.Server, teamSlug, projectSlug, repositoryName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDeploymentEvents Get deployment events
-//
-// Get the build logs of a deployment by deployment ID and build ID. It can work as an infinite stream of logs or as a JSON endpoint depending on the input parameters.
-//
-// Corresponds with GET /v3/deployments/{idOrUrl}/events (the `GetDeploymentEvents` operationId).
-func (c *Client) GetDeploymentEvents(ctx context.Context, idOrUrl string, params *GetDeploymentEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDeploymentEventsRequest(c.Server, idOrUrl, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchDomainWithBody Update or move apex domain
-//
-// Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For this, please use the endpoints [Update auto-renew for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-auto-renew-for-a-domain) and [Update nameservers for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-nameservers-for-a-domain).
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v3/domains/{domain} (the `PatchDomain` operationId).
-func (c *Client) PatchDomainWithBody(ctx context.Context, domain string, params *PatchDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDomainRequestWithBody(c.Server, domain, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PatchDomain Update or move apex domain
-//
-// Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For this, please use the endpoints [Update auto-renew for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-auto-renew-for-a-domain) and [Update nameservers for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-nameservers-for-a-domain).
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v3/domains/{domain} (the `PatchDomain` operationId).
-func (c *Client) PatchDomain(ctx context.Context, domain string, params *PatchDomainParams, body PatchDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchDomainRequest(c.Server, domain, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListUserEvents List User Events
-//
-// Retrieves a list of "events" generated by the User on Vercel. Events are generated when the User performs a particular action, such as logging in, creating a deployment, and joining a Team (just to name a few). When the `teamId` parameter is supplied, then the events that are returned will be in relation to the Team that was specified.
-//
-// Corresponds with GET /v3/events (the `ListUserEvents` operationId).
-func (c *Client) ListUserEvents(ctx context.Context, params *ListUserEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListUserEventsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesV3WithBody Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. Unlike v2, this version has no `runtime` parameter: when no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v3/sandboxes (the `CreateSandboxesV3` operationId).
-func (c *Client) CreateSandboxesV3WithBody(ctx context.Context, params *CreateSandboxesV3Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesV3RequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesV3 Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. Unlike v2, this version has no `runtime` parameter: when no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v3/sandboxes (the `CreateSandboxesV3` operationId).
-func (c *Client) CreateSandboxesV3(ctx context.Context, params *CreateSandboxesV3Params, body CreateSandboxesV3JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesV3Request(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesSessionsBySessionIdSnapshotV3WithBody Create a snapshot
-//
-// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created. Unlike v2, snapshots expire after 7 days when neither the request nor the sandbox configuration specifies an expiration.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v3/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV3` operationId).
-func (c *Client) CreateSandboxesSessionsBySessionIdSnapshotV3WithBody(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV3Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesSessionsBySessionIdSnapshotV3RequestWithBody(c.Server, sessionId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesSessionsBySessionIdSnapshotV3 Create a snapshot
-//
-// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created. Unlike v2, snapshots expire after 7 days when neither the request nor the sandbox configuration specifies an expiration.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v3/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV3` operationId).
-func (c *Client) CreateSandboxesSessionsBySessionIdSnapshotV3(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV3Params, body CreateSandboxesSessionsBySessionIdSnapshotV3JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesSessionsBySessionIdSnapshotV3Request(c.Server, sessionId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesByNameForkV3WithBody Fork a named sandbox
-//
-// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v3/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV3` operationId).
-func (c *Client) CreateSandboxesByNameForkV3WithBody(ctx context.Context, name string, params *CreateSandboxesByNameForkV3Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesByNameForkV3RequestWithBody(c.Server, name, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesByNameForkV3 Fork a named sandbox
-//
-// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v3/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV3` operationId).
-func (c *Client) CreateSandboxesByNameForkV3(ctx context.Context, name string, params *CreateSandboxesByNameForkV3Params, body CreateSandboxesByNameForkV3JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesByNameForkV3Request(c.Server, name, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetTeamMembers List team members
-//
-// Get a paginated list of team members for the provided team.
-//
-// Corresponds with GET /v3/teams/{teamId}/members (the `GetTeamMembers` operationId).
-func (c *Client) GetTeamMembers(ctx context.Context, teamId string, params *GetTeamMembersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetTeamMembersRequest(c.Server, teamId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAuthTokenWithBody Create an Auth Token
-//
-// Creates and returns a new authentication token for the currently authenticated User. The `bearerToken` property is only provided once, in the response body, so be sure to save it on the client for use with API requests.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v3/user/tokens (the `CreateAuthToken` operationId).
-func (c *Client) CreateAuthTokenWithBody(ctx context.Context, params *CreateAuthTokenParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAuthTokenRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateAuthToken Create an Auth Token
-//
-// Creates and returns a new authentication token for the currently authenticated User. The `bearerToken` property is only provided once, in the response body, so be sure to save it on the client for use with API requests.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v3/user/tokens (the `CreateAuthToken` operationId).
-func (c *Client) CreateAuthToken(ctx context.Context, params *CreateAuthTokenParams, body CreateAuthTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAuthTokenRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAuthToken Delete an authentication token
-//
-// Invalidate an authentication token, such that it will no longer be valid for future HTTP requests.
-//
-// Corresponds with DELETE /v3/user/tokens/{tokenId} (the `DeleteAuthToken` operationId).
-func (c *Client) DeleteAuthToken(ctx context.Context, tokenId string, params *DeleteAuthTokenParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAuthTokenRequest(c.Server, tokenId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListAliases List aliases
-//
-// Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided, only aliases for that domain will be returned. When `projectId` is provided, it will only return the given project aliases.
-//
-// Corresponds with GET /v4/aliases (the `ListAliases` operationId).
-func (c *Client) ListAliases(ctx context.Context, params *ListAliasesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListAliasesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAlias Get an Alias
-//
-// Retrieves an Alias for the given host name or alias ID.
-//
-// Corresponds with GET /v4/aliases/{idOrAlias} (the `GetAlias` operationId).
-func (c *Client) GetAlias(ctx context.Context, idOrAlias string, params *GetAliasParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAliasRequest(c.Server, idOrAlias, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesV4WithBody Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. When no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. Unlike v3, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot unless `keepLastSnapshots` is configured otherwise (or set to `null` to disable the limit).
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v4/sandboxes (the `CreateSandboxesV4` operationId).
-func (c *Client) CreateSandboxesV4WithBody(ctx context.Context, params *CreateSandboxesV4Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesV4RequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateSandboxesV4 Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. When no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. Unlike v3, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot unless `keepLastSnapshots` is configured otherwise (or set to `null` to disable the limit).
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v4/sandboxes (the `CreateSandboxesV4` operationId).
-func (c *Client) CreateSandboxesV4(ctx context.Context, params *CreateSandboxesV4Params, body CreateSandboxesV4JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateSandboxesV4Request(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDomains List all the domains
-//
-// Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20 domains if no limit is provided.
-//
-// Corresponds with GET /v5/domains (the `GetDomains` operationId).
-func (c *Client) GetDomains(ctx context.Context, params *GetDomainsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDomainsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDomain Get Information for a Single Domain
-//
-// Get information for a single domain in an account or team.
-//
-// Corresponds with GET /v5/domains/{domain} (the `GetDomain` operationId).
-func (c *Client) GetDomain(ctx context.Context, domain string, params *GetDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDomainRequest(c.Server, domain, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetRecords List existing DNS records
-//
-// Retrieves a list of DNS records created for a domain name. By default it returns 20 records if no limit is provided. The rest can be retrieved using the pagination options.
-//
-// Corresponds with GET /v5/domains/{domain}/records (the `GetRecords` operationId).
-func (c *Client) GetRecords(ctx context.Context, domain string, params *GetRecordsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetRecordsRequest(c.Server, domain, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAuthToken Get Auth Token Metadata
-//
-// Retrieve metadata about an authentication token belonging to the currently authenticated User.
-//
-// Corresponds with GET /v5/user/tokens/{tokenId} (the `GetAuthToken` operationId).
-func (c *Client) GetAuthToken(ctx context.Context, tokenId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAuthTokenRequest(c.Server, tokenId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListDeploymentFiles List Deployment Files
-//
-// Allows to retrieve the file structure of the source code of a deployment by supplying the deployment unique identifier. If the deployment was created with the Vercel CLI or the API directly with the `files` key, it will have a file tree that can be retrievable.
-//
-// Corresponds with GET /v6/deployments/{id}/files (the `ListDeploymentFiles` operationId).
-func (c *Client) ListDeploymentFiles(ctx context.Context, id string, params *ListDeploymentFilesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListDeploymentFilesRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteDomain Remove a domain by name
-//
-// Delete a previously registered domain name from Vercel. Deleting a domain will automatically remove any associated aliases.
-//
-// Corresponds with DELETE /v6/domains/{domain} (the `DeleteDomain` operationId).
-func (c *Client) DeleteDomain(ctx context.Context, domain string, params *DeleteDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteDomainRequest(c.Server, domain, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDomainConfig Get a Domain's configuration
-//
-// Get a Domain's configuration.
-//
-// Corresponds with GET /v6/domains/{domain}/config (the `GetDomainConfig` operationId).
-func (c *Client) GetDomainConfig(ctx context.Context, domain string, params *GetDomainConfigParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDomainConfigRequest(c.Server, domain, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListAuthTokens List Auth Tokens
-//
-// Retrieve a list of the current User's authentication tokens.
-//
-// Corresponds with GET /v6/user/tokens (the `ListAuthTokens` operationId).
-func (c *Client) ListAuthTokens(ctx context.Context, params *ListAuthTokensParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListAuthTokensRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDeployments List deployments
-//
-// List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`.
-//
-// Corresponds with GET /v7/deployments (the `GetDeployments` operationId).
-func (c *Client) GetDeployments(ctx context.Context, params *GetDeploymentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDeploymentsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrTransferDomainWithBody Add an existing domain to the Vercel platform
-//
-// This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this, please use the endpoint [Transfer-in a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/transfer-in-a-domain).
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v7/domains (the `CreateOrTransferDomain` operationId).
-func (c *Client) CreateOrTransferDomainWithBody(ctx context.Context, params *CreateOrTransferDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrTransferDomainRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrTransferDomain Add an existing domain to the Vercel platform
-//
-// This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this, please use the endpoint [Transfer-in a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/transfer-in-a-domain).
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v7/domains (the `CreateOrTransferDomain` operationId).
-func (c *Client) CreateOrTransferDomain(ctx context.Context, params *CreateOrTransferDomainParams, body CreateOrTransferDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrTransferDomainRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteAllArtifacts Delete all cache artifacts
-//
-// Deletes all cache artifacts stored for the authenticated team or user, clearing the Remote Cache. Subsequent builds will re-populate the cache.
-//
-// Corresponds with DELETE /v8/artifacts (the `DeleteAllArtifacts` operationId).
-func (c *Client) DeleteAllArtifacts(ctx context.Context, params *DeleteAllArtifactsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAllArtifactsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ArtifactQueryWithBody Query information about an artifact
-//
-// Query information about an array of artifacts.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v8/artifacts (the `ArtifactQuery` operationId).
-func (c *Client) ArtifactQueryWithBody(ctx context.Context, params *ArtifactQueryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewArtifactQueryRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ArtifactQuery Query information about an artifact
-//
-// Query information about an array of artifacts.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v8/artifacts (the `ArtifactQuery` operationId).
-func (c *Client) ArtifactQuery(ctx context.Context, params *ArtifactQueryParams, body ArtifactQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewArtifactQueryRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RecordEventsWithBody Record an artifacts cache usage event
-//
-// Records an artifacts cache usage event. The body of this request is an array of cache usage events. The supported event types are `HIT` and `MISS`. The source is either `LOCAL` the cache event was on the users filesystem cache or `REMOTE` if the cache event is for a remote cache. When the event is a `HIT` the request also accepts a number `duration` which is the time taken to generate the artifact in the cache.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v8/artifacts/events (the `RecordEvents` operationId).
-func (c *Client) RecordEventsWithBody(ctx context.Context, params *RecordEventsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRecordEventsRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RecordEvents Record an artifacts cache usage event
-//
-// Records an artifacts cache usage event. The body of this request is an array of cache usage events. The supported event types are `HIT` and `MISS`. The source is either `LOCAL` the cache event was on the users filesystem cache or `REMOTE` if the cache event is for a remote cache. When the event is a `HIT` the request also accepts a number `duration` which is the time taken to generate the artifact in the cache.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v8/artifacts/events (the `RecordEvents` operationId).
-func (c *Client) RecordEvents(ctx context.Context, params *RecordEventsParams, body RecordEventsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRecordEventsRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Status Get status of Remote Caching for this principal
-//
-// Check the status of Remote Caching for this principal. Returns a JSON-encoded status indicating if Remote Caching is enabled, disabled, or disabled due to usage limits.
-//
-// Corresponds with GET /v8/artifacts/status (the `Status` operationId).
-func (c *Client) Status(ctx context.Context, params *StatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStatusRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DownloadArtifact Download a cache artifact
-//
-// Downloads a cache artifact indentified by its `hash` specified on the request path. The artifact is downloaded as an octet-stream. The client should verify the content-length header and response body.
-//
-// Corresponds with GET /v8/artifacts/{hash} (the `DownloadArtifact` operationId).
-func (c *Client) DownloadArtifact(ctx context.Context, hash string, params *DownloadArtifactParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDownloadArtifactRequest(c.Server, hash, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ArtifactExists Check if a cache artifact exists
-//
-// Check that a cache artifact with the given `hash` exists. This request returns response headers only and is equivalent to a `GET` request to this endpoint where the response contains no body.
-//
-// Corresponds with HEAD /v8/artifacts/{hash} (the `ArtifactExists` operationId).
-func (c *Client) ArtifactExists(ctx context.Context, hash string, params *ArtifactExistsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewArtifactExistsRequest(c.Server, hash, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UploadArtifactWithBody Upload a cache artifact
-//
-// Uploads a cache artifact identified by the `hash` specified on the path. The cache artifact can then be downloaded with the provided `hash`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v8/artifacts/{hash} (the `UploadArtifact` operationId).
-func (c *Client) UploadArtifactWithBody(ctx context.Context, hash string, params *UploadArtifactParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUploadArtifactRequestWithBody(c.Server, hash, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetCerts Get certs
-//
-// Corresponds with GET /v8/certs (the `GetCerts` operationId).
-func (c *Client) GetCerts(ctx context.Context, params *GetCertsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetCertsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// IssueCertWithBody Issue a new cert
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v8/certs (the `IssueCert` operationId).
-func (c *Client) IssueCertWithBody(ctx context.Context, params *IssueCertParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewIssueCertRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// IssueCert Issue a new cert
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v8/certs (the `IssueCert` operationId).
-func (c *Client) IssueCert(ctx context.Context, params *IssueCertParams, body IssueCertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewIssueCertRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UploadCertWithBody Upload a cert
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /v8/certs (the `UploadCert` operationId).
-func (c *Client) UploadCertWithBody(ctx context.Context, params *UploadCertParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUploadCertRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UploadCert Upload a cert
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /v8/certs (the `UploadCert` operationId).
-func (c *Client) UploadCert(ctx context.Context, params *UploadCertParams, body UploadCertJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUploadCertRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveCert Remove cert
-//
-// Corresponds with DELETE /v8/certs/{id} (the `RemoveCert` operationId).
-func (c *Client) RemoveCert(ctx context.Context, id string, params *RemoveCertParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveCertRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetCertById Get cert by id
-//
-// Corresponds with GET /v8/certs/{id} (the `GetCertById` operationId).
-func (c *Client) GetCertById(ctx context.Context, id string, params *GetCertByIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetCertByIdRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDeploymentFileContents Get Deployment File Contents
-//
-// Allows to retrieve the content of a file by supplying the file identifier and the deployment unique identifier. The response body will contain a JSON response containing the contents of the file encoded as base64.
-//
-// Corresponds with GET /v8/deployments/{id}/files/{fileId} (the `GetDeploymentFileContents` operationId).
-func (c *Client) GetDeploymentFileContents(ctx context.Context, id string, fileId string, params *GetDeploymentFileContentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDeploymentFileContentsRequest(c.Server, id, fileId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ClaimDomainOwnership Claim Domain Ownership
-//
-// Claim ownership of a domain for the authenticated team by verifying a TXT record. The caller must first add a TXT record to `_vercel.{domain}` (obtained from GET /domains/:domain/verification), then call this endpoint to complete the ownership transfer. Proof must be unexpired and issued for the domain's current ownership. If the TXT record is verified, the domain ownership will be transferred to the caller's team, even if the domain is currently owned by another user or team.
-//
-// Corresponds with POST /v9/domains/{domain}/claim (the `ClaimDomainOwnership` operationId).
-func (c *Client) ClaimDomainOwnership(ctx context.Context, domain string, params *ClaimDomainOwnershipParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewClaimDomainOwnershipRequest(c.Server, domain, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetDomainVerificationRecord Get Domain Verification Record
-//
-// Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller must add this TXT record to `_vercel.{domain}` in their DNS configuration, then call POST /domains/:domain/claim to complete the ownership transfer. Records expire at the returned expiresAt (at most 24 hours) or when ownership changes.
-//
-// Corresponds with GET /v9/domains/{domain}/verification (the `GetDomainVerificationRecord` operationId).
-func (c *Client) GetDomainVerificationRecord(ctx context.Context, domain string, params *GetDomainVerificationRecordParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDomainVerificationRecordRequest(c.Server, domain, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteProject Delete a Project
-//
-// Delete a specific project by passing either the project `id` or `name` in the URL.
-//
-// Corresponds with DELETE /v9/projects/{idOrName} (the `DeleteProject` operationId).
-func (c *Client) DeleteProject(ctx context.Context, idOrName string, params *DeleteProjectParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteProjectRequest(c.Server, idOrName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetProject Find a project by id or name
-//
-// Get the information for a specific project by passing either the project `id` or `name` in the URL.
-//
-// Corresponds with GET /v9/projects/{idOrName} (the `GetProject` operationId).
-func (c *Client) GetProject(ctx context.Context, idOrName string, params *GetProjectParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetProjectRequest(c.Server, idOrName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateProjectWithBody Update an existing project
-//
-// Update the fields of a project using either its `name` or `id`.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v9/projects/{idOrName} (the `UpdateProject` operationId).
-func (c *Client) UpdateProjectWithBody(ctx context.Context, idOrName string, params *UpdateProjectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProjectRequestWithBody(c.Server, idOrName, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateProject Update an existing project
-//
-// Update the fields of a project using either its `name` or `id`.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v9/projects/{idOrName} (the `UpdateProject` operationId).
-func (c *Client) UpdateProject(ctx context.Context, idOrName string, params *UpdateProjectParams, body UpdateProjectJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProjectRequest(c.Server, idOrName, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetProjectsByIdOrNameCustomEnvironments Retrieve custom environments
-//
-// Retrieve custom environments for the project. Must not be named 'Production' or 'Preview'.
-//
-// Corresponds with GET /v9/projects/{idOrName}/custom-environments (the `GetProjectsByIdOrNameCustomEnvironments` operationId).
-func (c *Client) GetProjectsByIdOrNameCustomEnvironments(ctx context.Context, idOrName string, params *GetProjectsByIdOrNameCustomEnvironmentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetProjectsByIdOrNameCustomEnvironmentsRequest(c.Server, idOrName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateCustomEnvironmentWithBody Create a custom environment for the current project.
-//
-// Creates a custom environment for the current project. Cannot be named 'Production' or 'Preview'.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v9/projects/{idOrName}/custom-environments (the `CreateCustomEnvironment` operationId).
-func (c *Client) CreateCustomEnvironmentWithBody(ctx context.Context, idOrName string, params *CreateCustomEnvironmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCustomEnvironmentRequestWithBody(c.Server, idOrName, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateCustomEnvironment Create a custom environment for the current project.
-//
-// Creates a custom environment for the current project. Cannot be named 'Production' or 'Preview'.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v9/projects/{idOrName}/custom-environments (the `CreateCustomEnvironment` operationId).
-func (c *Client) CreateCustomEnvironment(ctx context.Context, idOrName string, params *CreateCustomEnvironmentParams, body CreateCustomEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCustomEnvironmentRequest(c.Server, idOrName, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveCustomEnvironmentWithBody Remove a custom environment
-//
-// Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `RemoveCustomEnvironment` operationId).
-func (c *Client) RemoveCustomEnvironmentWithBody(ctx context.Context, idOrName string, environmentSlugOrId string, params *RemoveCustomEnvironmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveCustomEnvironmentRequestWithBody(c.Server, idOrName, environmentSlugOrId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveCustomEnvironment Remove a custom environment
-//
-// Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `RemoveCustomEnvironment` operationId).
-func (c *Client) RemoveCustomEnvironment(ctx context.Context, idOrName string, environmentSlugOrId string, params *RemoveCustomEnvironmentParams, body RemoveCustomEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveCustomEnvironmentRequest(c.Server, idOrName, environmentSlugOrId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetCustomEnvironment Retrieve a custom environment
-//
-// Retrieve a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Corresponds with GET /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `GetCustomEnvironment` operationId).
-func (c *Client) GetCustomEnvironment(ctx context.Context, idOrName string, environmentSlugOrId string, params *GetCustomEnvironmentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetCustomEnvironmentRequest(c.Server, idOrName, environmentSlugOrId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateCustomEnvironmentWithBody Update a custom environment
-//
-// Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `UpdateCustomEnvironment` operationId).
-func (c *Client) UpdateCustomEnvironmentWithBody(ctx context.Context, idOrName string, environmentSlugOrId string, params *UpdateCustomEnvironmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCustomEnvironmentRequestWithBody(c.Server, idOrName, environmentSlugOrId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateCustomEnvironment Update a custom environment
-//
-// Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `UpdateCustomEnvironment` operationId).
-func (c *Client) UpdateCustomEnvironment(ctx context.Context, idOrName string, environmentSlugOrId string, params *UpdateCustomEnvironmentParams, body UpdateCustomEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCustomEnvironmentRequest(c.Server, idOrName, environmentSlugOrId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetProjectDomains Retrieve project domains by project by id or name
-//
-// Retrieve the domains associated with a given project by passing either the project `id` or `name` in the URL.
-//
-// Corresponds with GET /v9/projects/{idOrName}/domains (the `GetProjectDomains` operationId).
-func (c *Client) GetProjectDomains(ctx context.Context, idOrName struct {
-	union json.RawMessage
-}, params *GetProjectDomainsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetProjectDomainsRequest(c.Server, idOrName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveProjectDomainWithBody Remove a domain from a project
-//
-// Remove a domain from a project by passing the domain name and by specifying the project by either passing the project `id` or `name` in the URL.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/domains/{domain} (the `RemoveProjectDomain` operationId).
-func (c *Client) RemoveProjectDomainWithBody(ctx context.Context, idOrName string, domain string, params *RemoveProjectDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveProjectDomainRequestWithBody(c.Server, idOrName, domain, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveProjectDomain Remove a domain from a project
-//
-// Remove a domain from a project by passing the domain name and by specifying the project by either passing the project `id` or `name` in the URL.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/domains/{domain} (the `RemoveProjectDomain` operationId).
-func (c *Client) RemoveProjectDomain(ctx context.Context, idOrName string, domain string, params *RemoveProjectDomainParams, body RemoveProjectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveProjectDomainRequest(c.Server, idOrName, domain, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetProjectDomain Get a project domain
-//
-// Get project domain by project id/name and domain name.
-//
-// Corresponds with GET /v9/projects/{idOrName}/domains/{domain} (the `GetProjectDomain` operationId).
-func (c *Client) GetProjectDomain(ctx context.Context, idOrName string, domain string, params *GetProjectDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetProjectDomainRequest(c.Server, idOrName, domain, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateProjectDomainWithBody Update a project domain
-//
-// Update a project domain's configuration, including the name, git branch and redirect of the domain.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/domains/{domain} (the `UpdateProjectDomain` operationId).
-func (c *Client) UpdateProjectDomainWithBody(ctx context.Context, idOrName string, domain string, params *UpdateProjectDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProjectDomainRequestWithBody(c.Server, idOrName, domain, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateProjectDomain Update a project domain
-//
-// Update a project domain's configuration, including the name, git branch and redirect of the domain.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/domains/{domain} (the `UpdateProjectDomain` operationId).
-func (c *Client) UpdateProjectDomain(ctx context.Context, idOrName string, domain string, params *UpdateProjectDomainParams, body UpdateProjectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProjectDomainRequest(c.Server, idOrName, domain, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// VerifyProjectDomain Verify project domain
-//
-// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge.
-//
-// Corresponds with POST /v9/projects/{idOrName}/domains/{domain}/verify (the `VerifyProjectDomain` operationId).
-func (c *Client) VerifyProjectDomain(ctx context.Context, idOrName string, domain string, params *VerifyProjectDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewVerifyProjectDomainRequest(c.Server, idOrName, domain, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RemoveProjectEnv Remove an environment variable
-//
-// Delete a specific environment variable for a given project by passing the environment variable identifier and either passing the project `id` or `name` in the URL.
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/env/{id} (the `RemoveProjectEnv` operationId).
-func (c *Client) RemoveProjectEnv(ctx context.Context, idOrName string, id string, params *RemoveProjectEnvParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveProjectEnvRequest(c.Server, idOrName, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EditProjectEnvWithBody Edit an environment variable
-//
-// Edit a specific environment variable for a given project by passing the environment variable identifier and either passing the project `id` or `name` in the URL.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/env/{id} (the `EditProjectEnv` operationId).
-func (c *Client) EditProjectEnvWithBody(ctx context.Context, idOrName string, id string, params *EditProjectEnvParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEditProjectEnvRequestWithBody(c.Server, idOrName, id, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// EditProjectEnv Edit an environment variable
-//
-// Edit a specific environment variable for a given project by passing the environment variable identifier and either passing the project `id` or `name` in the URL.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/env/{id} (the `EditProjectEnv` operationId).
-func (c *Client) EditProjectEnv(ctx context.Context, idOrName string, id string, params *EditProjectEnvParams, body EditProjectEnvJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewEditProjectEnvRequest(c.Server, idOrName, id, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateWebInsightsToggleWithBody performs a POST /web/insights/toggle (the `CreateWebInsightsToggle` operationId) request,
-// with any type of body and a specified content type.
-func (c *Client) CreateWebInsightsToggleWithBody(ctx context.Context, params *CreateWebInsightsToggleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateWebInsightsToggleRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateWebInsightsToggle performs a POST /web/insights/toggle (the `CreateWebInsightsToggle` operationId) request.
-// Takes a body of the `application/json` content type.
-func (c *Client) CreateWebInsightsToggle(ctx context.Context, params *CreateWebInsightsToggleParams, body CreateWebInsightsToggleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateWebInsightsToggleRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// NewArchiveAiGatewayBudgetRequest constructs an http.Request for the ArchiveAiGatewayBudget method
-func NewArchiveAiGatewayBudgetRequest(server string, params *ArchiveAiGatewayBudgetParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/budgets")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scopeType", params.ScopeType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.ProjectId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.UserId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "userId", *params.UserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.AppId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "appId", *params.AppId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Justification != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "justification", *params.Justification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpsertAiGatewayBudgetRequest calls the generic UpsertAiGatewayBudget builder with application/json body
-func NewUpsertAiGatewayBudgetRequest(server string, params *UpsertAiGatewayBudgetParams, body UpsertAiGatewayBudgetJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpsertAiGatewayBudgetRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewUpsertAiGatewayBudgetRequestWithBody constructs an http.Request for the UpsertAiGatewayBudget method, with any body, and a specified content type
-func NewUpsertAiGatewayBudgetRequestWithBody(server string, params *UpsertAiGatewayBudgetParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/budgets")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewArchiveAiGatewayBudgetDefaultRequest constructs an http.Request for the ArchiveAiGatewayBudgetDefault method
-func NewArchiveAiGatewayBudgetDefaultRequest(server string, params *ArchiveAiGatewayBudgetDefaultParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/budgets/defaults")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scopeType", params.ScopeType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.Justification != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "justification", *params.Justification, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpsertAiGatewayBudgetDefaultRequest calls the generic UpsertAiGatewayBudgetDefault builder with application/json body
-func NewUpsertAiGatewayBudgetDefaultRequest(server string, params *UpsertAiGatewayBudgetDefaultParams, body UpsertAiGatewayBudgetDefaultJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpsertAiGatewayBudgetDefaultRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewUpsertAiGatewayBudgetDefaultRequestWithBody constructs an http.Request for the UpsertAiGatewayBudgetDefault method, with any body, and a specified content type
-func NewUpsertAiGatewayBudgetDefaultRequestWithBody(server string, params *UpsertAiGatewayBudgetDefaultParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/budgets/defaults")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListAiGatewayBudgetDefaultsRequest constructs an http.Request for the ListAiGatewayBudgetDefaults method
-func NewListAiGatewayBudgetDefaultsRequest(server string, params *ListAiGatewayBudgetDefaultsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/budgets/defaults/list")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListAiGatewayBudgetsRequest constructs an http.Request for the ListAiGatewayBudgets method
-func NewListAiGatewayBudgetsRequest(server string, params *ListAiGatewayBudgetsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/budgets/list")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.ScopeType != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scopeType", *params.ScopeType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.IncludeDefaultCovered != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeDefaultCovered", *params.IncludeDefaultCovered, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Limit != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Cursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateAiGatewayByokCredentialRequest calls the generic CreateAiGatewayByokCredential builder with application/json body
-func NewCreateAiGatewayByokCredentialRequest(server string, params *CreateAiGatewayByokCredentialParams, body CreateAiGatewayByokCredentialJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateAiGatewayByokCredentialRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewCreateAiGatewayByokCredentialRequestWithBody constructs an http.Request for the CreateAiGatewayByokCredential method, with any body, and a specified content type
-func NewCreateAiGatewayByokCredentialRequestWithBody(server string, params *CreateAiGatewayByokCredentialParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/byok-credentials")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListAiGatewayByokCredentialsRequest constructs an http.Request for the ListAiGatewayByokCredentials method
-func NewListAiGatewayByokCredentialsRequest(server string, params *ListAiGatewayByokCredentialsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/ai-gateway/byok-credentials/list")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.OwnerId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ownerId", *params.OwnerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.ProviderSlug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "providerSlug", *params.ProviderSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.IncludeDeleted != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeDeleted", *params.IncludeDeleted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Decrypt != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "decrypt", *params.Decrypt, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.IncludeModelMappings != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeModelMappings", *params.IncludeModelMappings, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Slug != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
 }

@@ -2,6 +2,18 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.42.0, 2026-12-04
+
+- Added drive snapshot endpoints: `CreateDriveSnapshot`, `CreateDriveSnapshotWithBody`, `DeleteDriveSnapshot`, `ForkDriveSnapshotV1`, `ForkDriveSnapshotV1WithBody`, `GetDriveSnapshot` and `ListDriveSnapshots` on `Client` and `ClientInterface`, with the matching `*WithResponse` methods on `ClientWithResponses` and `ClientWithResponsesInterface`. Added the `DriveSnapshot` type, the `CreateDriveSnapshotParams`, `DeleteDriveSnapshotParams`, `GetDriveSnapshotParams` and `ListDriveSnapshotsParams` types, and the matching `*Response` types and sort constants.
+- Breaking: the git source and git repo unions in the deployment responses change. `CancelDeployment200JSONResponseBodyGitSource11` to `18` lose fields such as `GitUrl`, `Org`, `Repo`, `RepoId`, `Host`, `ProjectId`, `Owner` and `Slug`, and their `Type*` constants are removed. `Ref` and `Sha` become `*string`. The same applies to the `CreateDeployment`, `GetDeployment`, `GetDeployments` and `SearchRepo` response types.
+- Breaking: the `Mounts` field on `CreateSandboxesV2JSONBody`, `CreateSandboxesByNameForkV2JSONBody` and `CreateSandboxesByNameForkV3JSONBody` (and the matching `JSONRequestBody` types) changes type.
+- Breaking: the `Builder` field on `CancelDeployment200JSONResponseBodyServices0` and similar service types changes type.
+- Breaking: the drain union types change again. The `From*` and `Merge*` methods on `GetDrains200JSONResponseBody_Drains` and `GetAllLogDrains200JSONResponseBody_1_Drains` take new element types.
+- Breaking: audit log payload types change throughout. Many `UserEventPayload` types lose fields, `UserEventPayload129` and `UserEventPayload283` lose `Set` and `UnmarshalJSON`, and `UserEvent_Payload` loses `FromUserEventPayload82` and `MergeUserEventPayload82`.
+- Added `AuthUserImportFlowGitProviderEntire` and `GetVercelCiRepositorySettingsParamsProviderEntire`.
+- Added list event type names such as `ListEventTypeNameAdminSamlLoginProviderChanged`, `ListEventTypeNameIntegrationResourceTokenMinted`, `ListEventTypeNameMessageboardUpdated`, `ListEventTypeNameOrganizationDsyncActivate` and `ListEventTypeNameVercelCiResumed`, with matching `ListEventTypeReplacedBy*` constants.
+- Generated code is redistributed across the `client_NNN.gen.go` files.
+
 ## v0.41.0, 2026-12-03
 
 - Breaking: `CreateSecurityFirewallConfigByConfigVersionActivate` and `DeleteSecurityFirewallConfigByConfigVersion` now take a params argument (`CreateSecurityFirewallConfigByConfigVersionActivateParams`, `DeleteSecurityFirewallConfigByConfigVersionParams`). This changes the matching `WithResponse` methods, the `ClientInterface` and `ClientWithResponsesInterface` entries, and `NewCreateSecurityFirewallConfigByConfigVersionActivateRequest` and `NewDeleteSecurityFirewallConfigByConfigVersionRequest`.

@@ -10,6 +10,1935 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// DeleteProjectAvatar200JSONResponseBodyLink8Sourceless defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyLink8Sourceless bool
+
+// DeleteProjectAvatar200JSONResponseBodyLink8Type defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyLink8Type string
+
+// DeleteProjectAvatar200JSONResponseBody_Link defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_Link struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyLive defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyLive bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends0 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled DeleteProjectAvatar200JSONResponseBodyMicrofrontends0Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *DeleteProjectAvatar200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                          `json:"groupIds"`
+	IsDefaultApp DeleteProjectAvatar200JSONResponseBodyMicrofrontends0IsDefaultApp `json:"isDefaultApp"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends0Enabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends0Enabled bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends0IsDefaultApp defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends0IsDefaultApp bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends1 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+	DoNotInheritDefaultAppManagedRules *DeleteProjectAvatar200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules `json:"doNotInheritDefaultAppManagedRules,omitempty"`
+
+	// DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+	DoNotRouteWithMicrofrontendsRouting *DeleteProjectAvatar200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting `json:"doNotRouteWithMicrofrontendsRouting,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled DeleteProjectAvatar200JSONResponseBodyMicrofrontends1Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *DeleteProjectAvatar200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                           `json:"groupIds"`
+	IsDefaultApp *DeleteProjectAvatar200JSONResponseBodyMicrofrontends1IsDefaultApp `json:"isDefaultApp,omitempty"`
+
+	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
+	RouteObservabilityToThisProject *DeleteProjectAvatar200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends1Enabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends1Enabled bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends1IsDefaultApp defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends1IsDefaultApp bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends2 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends2 struct {
+	Enabled                    DeleteProjectAvatar200JSONResponseBodyMicrofrontends2Enabled                     `json:"enabled"`
+	FreeProjectForLegacyLimits *DeleteProjectAvatar200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+	GroupIds                   []interface{}                                                                    `json:"groupIds"`
+	UpdatedAt                  float32                                                                          `json:"updatedAt"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends2Enabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends2Enabled bool
+
+// DeleteProjectAvatar200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits bool
+
+// DeleteProjectAvatar200JSONResponseBody_Microfrontends defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_Microfrontends struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyNodeVersion defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyNodeVersion string
+
+// DeleteProjectAvatar200JSONResponseBodyOidcTokenConfigEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyOidcTokenConfigEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodyOidcTokenConfigIssuerMode defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyOidcTokenConfigIssuerMode string
+
+// DeleteProjectAvatar200JSONResponseBodyPassportDeploymentType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyPassportDeploymentType string
+
+// DeleteProjectAvatar200JSONResponseBodyPasswordProtectionDeploymentType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyPasswordProtectionDeploymentType string
+
+// DeleteProjectAvatar200JSONResponseBodyPaused defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyPaused bool
+
+// DeleteProjectAvatar200JSONResponseBodyProductionDeploymentsFastLane defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyProductionDeploymentsFastLane bool
+
+// DeleteProjectAvatar200JSONResponseBodyProtectedSourcemaps defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyProtectedSourcemaps bool
+
+// DeleteProjectAvatar200JSONResponseBodyProtectionBypass0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyProtectionBypass0 struct {
+	ConfigurationId string                                                       `json:"configurationId"`
+	CreatedAt       float32                                                      `json:"createdAt"`
+	CreatedBy       string                                                       `json:"createdBy"`
+	IntegrationId   string                                                       `json:"integrationId"`
+	Scope           DeleteProjectAvatar200JSONResponseBodyProtectionBypass0Scope `json:"scope"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyProtectionBypass0Scope defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyProtectionBypass0Scope string
+
+// DeleteProjectAvatar200JSONResponseBodyProtectionBypass1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyProtectionBypass1 struct {
+	CreatedAt float32 `json:"createdAt"`
+	CreatedBy string  `json:"createdBy"`
+
+	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
+	IsEnvVar *DeleteProjectAvatar200JSONResponseBodyProtectionBypass1IsEnvVar `json:"isEnvVar,omitempty"`
+
+	// Note Optional note about the bypass to be displayed in the UI
+	Note  *string                                                      `json:"note,omitempty"`
+	Scope DeleteProjectAvatar200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyProtectionBypass1IsEnvVar defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyProtectionBypass1IsEnvVar bool
+
+// DeleteProjectAvatar200JSONResponseBodyProtectionBypass1Scope defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyProtectionBypass1Scope string
+
+// DeleteProjectAvatar200JSONResponseBody_ProtectionBypass_AdditionalProperties defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_ProtectionBypass_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection bool
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticReason defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticReason string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineSelection defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineSelection string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineType string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildQueueConfiguration defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildQueueConfiguration string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0 struct {
+	Cores  DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Cores  `json:"cores"`
+	Label  DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Label  `json:"label"`
+	Memory DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Memory `json:"memory"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Cores defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Cores float32
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Label defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Label string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Memory defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine0Memory float32
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1 struct {
+	Cores  DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Cores  `json:"cores"`
+	Label  DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Label  `json:"label"`
+	Memory DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Memory `json:"memory"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Cores defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Cores float32
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Label defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Label string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Memory defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine1Memory float32
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2 struct {
+	Cores  DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Cores  `json:"cores"`
+	Label  DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Label  `json:"label"`
+	Memory DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Memory `json:"memory"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Cores defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Cores float32
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Label defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Label string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Memory defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine2Memory float32
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3 struct {
+	Cores  DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Cores  `json:"cores"`
+	Label  DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Label  `json:"label"`
+	Memory DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Memory `json:"memory"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Cores defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Cores float32
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Label defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Label string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Memory defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticBuildMachine3Memory float32
+
+// DeleteProjectAvatar200JSONResponseBody_ResourceConfig_ElasticBuildMachine defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_ResourceConfig_ElasticBuildMachine struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticConcurrencyEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigElasticConcurrencyEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigEnableFunctionsBeta defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigEnableFunctionsBeta bool
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigFluid defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigFluid bool
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigFunctionDefaultMemoryType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigFunctionDefaultMemoryType string
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigFunctionZeroConfigFailover defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigFunctionZeroConfigFailover bool
+
+// DeleteProjectAvatar200JSONResponseBodyResourceConfigIsNSNBDisabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyResourceConfigIsNSNBDisabled bool
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0 struct {
+	Type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Type `json:"type"`
+	User struct {
+		Id string `json:"id"`
+	} `json:"user"`
+	Via *DeleteProjectAvatar200JSONResponseBody_RollbackDescription_Principal_0_Via `json:"via"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Type defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Type string
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0 struct {
+	App struct {
+		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+		ClientId *string `json:"clientId,omitempty"`
+
+		// Id The internal ID of the Vercel App backing this principal.
+		Id string `json:"id"`
+	} `json:"app"`
+	Type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type `json:"type"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type string
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1 struct {
+	Integration struct {
+		ConfigurationId string `json:"configurationId"`
+		IntegrationId   string `json:"integrationId"`
+	} `json:"integration"`
+	Type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type `json:"type"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type string
+
+// DeleteProjectAvatar200JSONResponseBody_RollbackDescription_Principal_0_Via defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_RollbackDescription_Principal_0_Via struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1 struct {
+	Project struct {
+		Id string `json:"id"`
+	} `json:"project"`
+	Type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1Type `json:"type"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1Type defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal1Type string
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2 struct {
+	App struct {
+		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+		ClientId *string `json:"clientId,omitempty"`
+
+		// Id The internal ID of the Vercel App backing this principal.
+		Id string `json:"id"`
+	} `json:"app"`
+	Type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2Type `json:"type"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2Type defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal2Type string
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3 struct {
+	Integration struct {
+		ConfigurationId string `json:"configurationId"`
+		IntegrationId   string `json:"integrationId"`
+	} `json:"integration"`
+	Type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3Type `json:"type"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3Type defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal3Type string
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4 struct {
+	Type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4Type `json:"type"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4Type defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollbackDescriptionPrincipal4Type string
+
+// DeleteProjectAvatar200JSONResponseBody_RollbackDescription_Principal defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_RollbackDescription_Principal struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyRollingReleaseCanaryResponseHeader defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollingReleaseCanaryResponseHeader bool
+
+// DeleteProjectAvatar200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollingReleaseStagesLinearShift bool
+
+// DeleteProjectAvatar200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyRollingReleaseStagesRequireApproval bool
+
+// DeleteProjectAvatar200JSONResponseBodySandboxFailoverRegions defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySandboxFailoverRegions string
+
+// DeleteProjectAvatar200JSONResponseBodySandboxRegion defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySandboxRegion string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityAttackModeEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityAttackModeEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityBotIdEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityBotIdEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityFirewallEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityFirewallEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityFirewallSeawallEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityFirewallSeawallEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityJa3Enabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityJa3Enabled bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityJa4Enabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityJa4Enabled bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityLogHeaders0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityLogHeaders0 = []string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityLogHeaders1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityLogHeaders1 string
+
+// DeleteProjectAvatar200JSONResponseBody_Security_LogHeaders defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_Security_LogHeaders struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsAction defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsAction string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsActive defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsActive bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterAction defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterAction string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterActive defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterActive bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspAction defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspAction string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspActive defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspActive bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesAction defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesAction string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesActive defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesActive bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetAction defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetAction string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetActive defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetActive bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityPageIntegrityEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityPageIntegrityEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityRulesetsAction defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityRulesetsAction string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityRulesetsBypassSystem defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityRulesetsBypassSystem bool
+
+// DeleteProjectAvatar200JSONResponseBodySecurityRulesetsLogHeaders0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityRulesetsLogHeaders0 = []string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityRulesetsLogHeaders1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityRulesetsLogHeaders1 string
+
+// DeleteProjectAvatar200JSONResponseBody_Security_Rulesets_LogHeaders defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_Security_Rulesets_LogHeaders struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAction defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAction string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAlgo defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAlgo string
+
+// DeleteProjectAvatar200JSONResponseBodySecurityRulesetsRedirectPermanent defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySecurityRulesetsRedirectPermanent bool
+
+// DeleteProjectAvatar200JSONResponseBodyServerlessFunctionZeroConfigFailover defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyServerlessFunctionZeroConfigFailover bool
+
+// DeleteProjectAvatar200JSONResponseBodyServicesFramework defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyServicesFramework string
+
+// DeleteProjectAvatar200JSONResponseBodyServicesServiceType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyServicesServiceType string
+
+// DeleteProjectAvatar200JSONResponseBodySkipGitConnectDuringLink defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySkipGitConnectDuringLink bool
+
+// DeleteProjectAvatar200JSONResponseBodySourceFilesOutsideRootDirectory defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySourceFilesOutsideRootDirectory bool
+
+// DeleteProjectAvatar200JSONResponseBodySpeedInsightsHasData defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySpeedInsightsHasData bool
+
+// DeleteProjectAvatar200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom string
+
+// DeleteProjectAvatar200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom string
+
+// DeleteProjectAvatar200JSONResponseBodySsoProtectionDeploymentType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodySsoProtectionDeploymentType string
+
+// DeleteProjectAvatar200JSONResponseBodyStaticIpsBuilds defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyStaticIpsBuilds bool
+
+// DeleteProjectAvatar200JSONResponseBodyStaticIpsEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyStaticIpsEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsAliasAssigned0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsAliasAssigned0 = float32
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsAliasAssigned1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsAliasAssigned1 bool
+
+// DeleteProjectAvatar200JSONResponseBody_Targets_AliasAssigned defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_Targets_AliasAssigned struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsBranchMatcherType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsBranchMatcherType string
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsChecksConclusion defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsChecksConclusion string
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsChecksState defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsChecksState string
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsConnectBuildsEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsConnectBuildsEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsForced defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsForced bool
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsPlan defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsPlan string
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsPreviewCommentsEnabled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsPreviewCommentsEnabled bool
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsPrivate defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsPrivate bool
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsReadyState defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsReadyState string
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsReadySubstate defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsReadySubstate string
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsType string
+
+// DeleteProjectAvatar200JSONResponseBodyTargetsWithCache defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTargetsWithCache bool
+
+// DeleteProjectAvatar200JSONResponseBodyTier defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTier string
+
+// DeleteProjectAvatar200JSONResponseBodyTracingSamplingRulesDestination defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTracingSamplingRulesDestination string
+
+// DeleteProjectAvatar200JSONResponseBodyTracingSamplingRulesEnv defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTracingSamplingRulesEnv string
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedIps0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedIps0 struct {
+	Addresses []struct {
+		Note  *string `json:"note,omitempty"`
+		Value string  `json:"value"`
+	} `json:"addresses"`
+	DeploymentType DeleteProjectAvatar200JSONResponseBodyTrustedIps0DeploymentType `json:"deploymentType"`
+	ProtectionMode DeleteProjectAvatar200JSONResponseBodyTrustedIps0ProtectionMode `json:"protectionMode"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedIps0DeploymentType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedIps0DeploymentType string
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedIps0ProtectionMode defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedIps0ProtectionMode string
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedIps1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedIps1 struct {
+	DeploymentType DeleteProjectAvatar200JSONResponseBodyTrustedIps1DeploymentType `json:"deploymentType"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedIps1DeploymentType defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedIps1DeploymentType string
+
+// DeleteProjectAvatar200JSONResponseBody_TrustedIps defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_TrustedIps struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository bool
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0 struct {
+	Preset *DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset `json:"preset,omitempty"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs []string `json:"slugs"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset string
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1 struct {
+	Preset DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset `json:"preset"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs *[]string `json:"slugs,omitempty"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset string
+
+// DeleteProjectAvatar200JSONResponseBody_TrustedSources_OidcProviders_To defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_TrustedSources_OidcProviders_To struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 struct {
+	Preset *DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset `json:"preset,omitempty"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs []string `json:"slugs"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset string
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 struct {
+	Preset DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset `json:"preset"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs *[]string `json:"slugs,omitempty"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset string
+
+// DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 struct {
+	Preset *DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset `json:"preset,omitempty"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs []string `json:"slugs"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset string
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 struct {
+	Preset DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset `json:"preset"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs *[]string `json:"slugs,omitempty"`
+}
+
+// DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset string
+
+// DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To struct {
+	union json.RawMessage
+}
+
+// DeleteProjectAvatar200JSONResponseBodyUsageStatusKind defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyUsageStatusKind string
+
+// DeleteProjectAvatar200JSONResponseBodyUsageStatusTeamThrottled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyUsageStatusTeamThrottled bool
+
+// DeleteProjectAvatar200JSONResponseBodyUsageStatusThrottled defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyUsageStatusThrottled bool
+
+// DeleteProjectAvatar200JSONResponseBodyV0 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyV0 bool
+
+// DeleteProjectAvatar200JSONResponseBodyV0Created defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyV0Created bool
+
+// DeleteProjectAvatar200JSONResponseBodyWebAnalyticsHasData defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyWebAnalyticsHasData bool
+
+// UploadProjectAvatarParams defines parameters for UploadProjectAvatar.
+type UploadProjectAvatarParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyAliasConfiguredBy defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasConfiguredBy string
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentAliasAssigned0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentAliasAssigned0 = float32
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentAliasAssigned1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentAliasAssigned1 bool
+
+// UploadProjectAvatar200JSONResponseBody_Alias_Deployment_AliasAssigned defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Alias_Deployment_AliasAssigned struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentBranchMatcherType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentBranchMatcherType string
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentChecksConclusion defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentChecksConclusion string
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentChecksState defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentChecksState string
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentConnectBuildsEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentConnectBuildsEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentForced defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentForced bool
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentPlan defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentPlan string
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentPrivate defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentPrivate bool
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentReadyState defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentReadyState string
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentReadySubstate defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentReadySubstate string
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentType string
+
+// UploadProjectAvatar200JSONResponseBodyAliasDeploymentWithCache defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasDeploymentWithCache bool
+
+// UploadProjectAvatar200JSONResponseBodyAliasEnvironment defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasEnvironment string
+
+// UploadProjectAvatar200JSONResponseBodyAliasRedirectStatusCode defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasRedirectStatusCode float32
+
+// UploadProjectAvatar200JSONResponseBodyAliasTarget defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAliasTarget string
+
+// UploadProjectAvatar200JSONResponseBodyAppliedCve55182Migration defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAppliedCve55182Migration bool
+
+// UploadProjectAvatar200JSONResponseBodyAutoAssignCustomDomains defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAutoAssignCustomDomains bool
+
+// UploadProjectAvatar200JSONResponseBodyAutoExposeSystemEnvs defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyAutoExposeSystemEnvs bool
+
+// UploadProjectAvatar200JSONResponseBodyBlobsIsDefaultApp defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyBlobsIsDefaultApp bool
+
+// UploadProjectAvatar200JSONResponseBodyConnectBuildsEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyConnectBuildsEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyConnectConfigurationsBuildsEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyConnectConfigurationsBuildsEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyConnectConfigurationsEnvId0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyConnectConfigurationsEnvId0 = string
+
+// UploadProjectAvatar200JSONResponseBodyConnectConfigurationsEnvId1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyConnectConfigurationsEnvId1 string
+
+// UploadProjectAvatar200JSONResponseBody_ConnectConfigurations_EnvId defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_ConnectConfigurations_EnvId struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyConnectConfigurationsPassive defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyConnectConfigurationsPassive bool
+
+// UploadProjectAvatar200JSONResponseBodyCreator0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator0 struct {
+	Type UploadProjectAvatar200JSONResponseBodyCreator0Type `json:"type"`
+	User struct {
+		Id string `json:"id"`
+	} `json:"user"`
+	Via *UploadProjectAvatar200JSONResponseBody_Creator_0_Via `json:"via"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyCreator0Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator0Type string
+
+// UploadProjectAvatar200JSONResponseBodyCreator0Via0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator0Via0 struct {
+	App struct {
+		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+		ClientId *string `json:"clientId,omitempty"`
+
+		// Id The internal ID of the Vercel App backing this principal.
+		Id string `json:"id"`
+	} `json:"app"`
+	Type UploadProjectAvatar200JSONResponseBodyCreator0Via0Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyCreator0Via0Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator0Via0Type string
+
+// UploadProjectAvatar200JSONResponseBodyCreator0Via1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator0Via1 struct {
+	Integration struct {
+		ConfigurationId string `json:"configurationId"`
+		IntegrationId   string `json:"integrationId"`
+	} `json:"integration"`
+	Type UploadProjectAvatar200JSONResponseBodyCreator0Via1Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyCreator0Via1Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator0Via1Type string
+
+// UploadProjectAvatar200JSONResponseBody_Creator_0_Via defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Creator_0_Via struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyCreator1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator1 struct {
+	Project struct {
+		Id string `json:"id"`
+	} `json:"project"`
+	Type UploadProjectAvatar200JSONResponseBodyCreator1Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyCreator1Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator1Type string
+
+// UploadProjectAvatar200JSONResponseBodyCreator2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator2 struct {
+	App struct {
+		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+		ClientId *string `json:"clientId,omitempty"`
+
+		// Id The internal ID of the Vercel App backing this principal.
+		Id string `json:"id"`
+	} `json:"app"`
+	Type UploadProjectAvatar200JSONResponseBodyCreator2Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyCreator2Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator2Type string
+
+// UploadProjectAvatar200JSONResponseBodyCreator3 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator3 struct {
+	Integration struct {
+		ConfigurationId string `json:"configurationId"`
+		IntegrationId   string `json:"integrationId"`
+	} `json:"integration"`
+	Type UploadProjectAvatar200JSONResponseBodyCreator3Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyCreator3Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator3Type string
+
+// UploadProjectAvatar200JSONResponseBodyCreator4 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator4 struct {
+	Type UploadProjectAvatar200JSONResponseBodyCreator4Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyCreator4Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCreator4Type string
+
+// UploadProjectAvatar200JSONResponseBody_Creator defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Creator struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyCronsDefinitionsHostInferred defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCronsDefinitionsHostInferred bool
+
+// UploadProjectAvatar200JSONResponseBodyCronsDefinitionsSource defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCronsDefinitionsSource string
+
+// UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsBranchMatcherType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsBranchMatcherType string
+
+// UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsDomainsRedirectStatusCode defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsDomainsRedirectStatusCode float32
+
+// UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsDomainsVerified defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsDomainsVerified bool
+
+// UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsType string
+
+// UploadProjectAvatar200JSONResponseBodyCustomerSupportCodeVisibility defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyCustomerSupportCodeVisibility bool
+
+// UploadProjectAvatar200JSONResponseBodyDataCacheUnlimited defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDataCacheUnlimited bool
+
+// UploadProjectAvatar200JSONResponseBodyDataCacheUserDisabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDataCacheUserDisabled bool
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineElasticTransitionDirection defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineElasticTransitionDirection string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineSelection defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineSelection string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineType string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildQueueConfiguration defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildQueueConfiguration string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0 struct {
+	Cores  UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Cores  `json:"cores"`
+	Label  UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Label  `json:"label"`
+	Memory UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Memory `json:"memory"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Cores defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Cores float32
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Label defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Label string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Memory defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Memory float32
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1 struct {
+	Cores  UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Cores  `json:"cores"`
+	Label  UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Label  `json:"label"`
+	Memory UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Memory `json:"memory"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Cores defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Cores float32
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Label defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Label string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Memory defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Memory float32
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2 struct {
+	Cores  UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Cores  `json:"cores"`
+	Label  UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Label  `json:"label"`
+	Memory UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Memory `json:"memory"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Cores defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Cores float32
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Label defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Label string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Memory defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Memory float32
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3 struct {
+	Cores  UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Cores  `json:"cores"`
+	Label  UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Label  `json:"label"`
+	Memory UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Memory `json:"memory"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Cores defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Cores float32
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Label defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Label string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Memory defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Memory float32
+
+// UploadProjectAvatar200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticConcurrencyEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticConcurrencyEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigEnableFunctionsBeta defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigEnableFunctionsBeta bool
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigFluid defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigFluid bool
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigFunctionDefaultMemoryType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigFunctionDefaultMemoryType string
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigFunctionZeroConfigFailover defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigFunctionZeroConfigFailover bool
+
+// UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled bool
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0 struct {
+	Target UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Target `json:"target"`
+	Type   UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Type   `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Target defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Target string
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Type string
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1 struct {
+	EnvironmentId string                                                                                   `json:"environmentId"`
+	Type          UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1Type string
+
+// UploadProjectAvatar200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesSources defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesSources string
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0 struct {
+	Target UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Target `json:"target"`
+	Type   UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Type   `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Target defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Target string
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Type string
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1 struct {
+	EnvironmentId string                                                                            `json:"environmentId"`
+	Type          UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1Type string
+
+// UploadProjectAvatar200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources0 struct {
+	Org      string                                                                           `json:"org"`
+	Provider UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources0Provider `json:"provider"`
+	Repo     *string                                                                          `json:"repo,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources0Provider defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources0Provider string
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources1 struct {
+	Namespace string                                                                           `json:"namespace"`
+	Project   *string                                                                          `json:"project,omitempty"`
+	Provider  UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources1Provider `json:"provider"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources1Provider defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesSources1Provider string
+
+// UploadProjectAvatar200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyDirectoryListing defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDirectoryListing bool
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsAction defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsAction string
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue0 = string
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue1 = float32
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2 struct {
+	CurrentValue  UploadProjectAvatar200JSONResponseBody_DismissedToasts_Value_2_CurrentValue  `json:"currentValue"`
+	PreviousValue UploadProjectAvatar200JSONResponseBody_DismissedToasts_Value_2_PreviousValue `json:"previousValue"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2CurrentValue0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2CurrentValue0 = string
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2CurrentValue1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2CurrentValue1 = float32
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2CurrentValue2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2CurrentValue2 bool
+
+// UploadProjectAvatar200JSONResponseBody_DismissedToasts_Value_2_CurrentValue defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_DismissedToasts_Value_2_CurrentValue struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2PreviousValue0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2PreviousValue0 = string
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2PreviousValue1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2PreviousValue1 = float32
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2PreviousValue2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue2PreviousValue2 bool
+
+// UploadProjectAvatar200JSONResponseBody_DismissedToasts_Value_2_PreviousValue defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_DismissedToasts_Value_2_PreviousValue struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyDismissedToastsValue3 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyDismissedToastsValue3 bool
+
+// UploadProjectAvatar200JSONResponseBody_DismissedToasts_Value defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_DismissedToasts_Value struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnableAffectedProjectsDeployments defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnableAffectedProjectsDeployments bool
+
+// UploadProjectAvatar200JSONResponseBodyEnableExternalRewriteCaching defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnableExternalRewriteCaching bool
+
+// UploadProjectAvatar200JSONResponseBodyEnablePreviewFeedback defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnablePreviewFeedback bool
+
+// UploadProjectAvatar200JSONResponseBodyEnableProductionFeedback defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnableProductionFeedback bool
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint0 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint0Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint0Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint0Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint1 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint1Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint1Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint1Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint2 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint2Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint2Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint2Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint3 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint3 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint3Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint3Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint3Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint4 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint4 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint4Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint4Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint4Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint5 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint5 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint5Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint5Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint5Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint6 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint6 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint6Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint6Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint6Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint7 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint7 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint7Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint7Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint7Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint8 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint8 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint8Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint8Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint8Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint9 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint9 struct {
+	StoreId string                                                    `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint9Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint9Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint9Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint10 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint10 struct {
+	StoreId string                                                     `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint10Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint10Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint10Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint11 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint11 struct {
+	StoreId string                                                     `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint11Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint11Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint11Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint12 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint12 struct {
+	StoreId string                                                     `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint12Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint12Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint12Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint13 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint13 struct {
+	StoreId string                                                     `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint13Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint13Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint13Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint14 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint14 struct {
+	StoreId string                                                     `json:"storeId"`
+	Type    UploadProjectAvatar200JSONResponseBodyEnvContentHint14Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint14Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint14Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint15 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint15 struct {
+	IntegrationConfigurationId string                                                     `json:"integrationConfigurationId"`
+	IntegrationId              string                                                     `json:"integrationId"`
+	IntegrationProductId       string                                                     `json:"integrationProductId"`
+	StoreId                    string                                                     `json:"storeId"`
+	Type                       UploadProjectAvatar200JSONResponseBodyEnvContentHint15Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint15Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint15Type string
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint16 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint16 struct {
+	ProjectId string                                                     `json:"projectId"`
+	Type      UploadProjectAvatar200JSONResponseBodyEnvContentHint16Type `json:"type"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvContentHint16Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvContentHint16Type string
+
+// UploadProjectAvatar200JSONResponseBody_Env_ContentHint defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Env_ContentHint struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvDecrypted defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvDecrypted bool
+
+// UploadProjectAvatar200JSONResponseBodyEnvInternalContentHintType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvInternalContentHintType string
+
+// UploadProjectAvatar200JSONResponseBodyEnvTarget0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvTarget0 = []string
+
+// UploadProjectAvatar200JSONResponseBodyEnvTarget1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvTarget1 string
+
+// UploadProjectAvatar200JSONResponseBody_Env_Target defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Env_Target struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyEnvType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvType string
+
+// UploadProjectAvatar200JSONResponseBodyEnvVisibility defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyEnvVisibility string
+
+// UploadProjectAvatar200JSONResponseBodyExpiration0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyExpiration0 struct {
+	// ExpiresAt Unix ms timestamp when the project is scheduled to expire.
+	ExpiresAt float32 `json:"expiresAt"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyExpiration1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyExpiration1 struct {
+	// LockedAt Unix ms timestamp when the project was locked.
+	LockedAt float32 `json:"lockedAt"`
+
+	// LockedBy ID of the user, app, or integration that locked the project, or `system`.
+	LockedBy string `json:"lockedBy"`
+}
+
+// UploadProjectAvatar200JSONResponseBody_Expiration defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Expiration struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyFeaturesWebAnalytics defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyFeaturesWebAnalytics bool
+
+// UploadProjectAvatar200JSONResponseBodyFramework defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyFramework string
+
+// UploadProjectAvatar200JSONResponseBodyGitCommentsOnCommit defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitCommentsOnCommit bool
+
+// UploadProjectAvatar200JSONResponseBodyGitCommentsOnPullRequest defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitCommentsOnPullRequest bool
+
+// UploadProjectAvatar200JSONResponseBodyGitForkProtection defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitForkProtection bool
+
+// UploadProjectAvatar200JSONResponseBodyGitLFS defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitLFS bool
+
+// UploadProjectAvatar200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusPropagateFailures defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusPropagateFailures bool
+
+// UploadProjectAvatar200JSONResponseBodyGitProviderOptionsCreateDeployments defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitProviderOptionsCreateDeployments string
+
+// UploadProjectAvatar200JSONResponseBodyGitProviderOptionsDisableRepositoryDispatchEvents defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitProviderOptionsDisableRepositoryDispatchEvents bool
+
+// UploadProjectAvatar200JSONResponseBodyGitProviderOptionsGitCommitStatus defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitProviderOptionsGitCommitStatus bool
+
+// UploadProjectAvatar200JSONResponseBodyGitProviderOptionsRequireVerifiedCommits defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyGitProviderOptionsRequireVerifiedCommits bool
+
+// UploadProjectAvatar200JSONResponseBodyHasActiveBranches defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyHasActiveBranches bool
+
+// UploadProjectAvatar200JSONResponseBodyHasDeployments defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyHasDeployments bool
+
+// UploadProjectAvatar200JSONResponseBodyInternalRoutes0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyInternalRoutes0 struct {
+	Expiry *float32 `json:"expiry,omitempty"`
+	Src    string   `json:"src"`
+	Status float32  `json:"status"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyInternalRoutes1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyInternalRoutes1 struct {
+	Has      []UploadProjectAvatar200JSONResponseBody_InternalRoutes_1_Has_Item `json:"has"`
+	Mitigate struct {
+		Action UploadProjectAvatar200JSONResponseBodyInternalRoutes1MitigateAction `json:"action"`
+	} `json:"mitigate"`
+	Src *string `json:"src,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has0 struct {
+	Key   UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has0Key  `json:"key"`
+	Type  UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has0Type `json:"type"`
+	Value struct {
+		Eq string `json:"eq"`
+	} `json:"value"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has0Key defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has0Key string
+
+// UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has0Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has0Type string
+
+// UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has1 struct {
+	Type  UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has1Type `json:"type"`
+	Value struct {
+		Eq string `json:"eq"`
+	} `json:"value"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has1Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyInternalRoutes1Has1Type string
+
+// UploadProjectAvatar200JSONResponseBody_InternalRoutes_1_Has_Item defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_InternalRoutes_1_Has_Item struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyInternalRoutes1MitigateAction defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyInternalRoutes1MitigateAction string
+
+// UploadProjectAvatar200JSONResponseBody_InternalRoutes_Item defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_InternalRoutes_Item struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyIpBucketsDefault defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyIpBucketsDefault bool
+
+// UploadProjectAvatar200JSONResponseBodyLastAliasRequestJobStatus defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLastAliasRequestJobStatus string
+
+// UploadProjectAvatar200JSONResponseBodyLastAliasRequestType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLastAliasRequestType string
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsAliasAssigned0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsAliasAssigned0 = float32
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsAliasAssigned1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsAliasAssigned1 bool
+
+// UploadProjectAvatar200JSONResponseBody_LatestDeployments_AliasAssigned defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_LatestDeployments_AliasAssigned struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsBranchMatcherType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsBranchMatcherType string
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsChecksConclusion defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsChecksConclusion string
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsChecksState defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsChecksState string
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsConnectBuildsEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsConnectBuildsEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsForced defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsForced bool
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsPlan defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsPlan string
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsPreviewCommentsEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsPreviewCommentsEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsPrivate defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsPrivate bool
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsReadyState defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsReadyState string
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsReadySubstate defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsReadySubstate string
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsType string
+
+// UploadProjectAvatar200JSONResponseBodyLatestDeploymentsWithCache defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsWithCache bool
+
+// UploadProjectAvatar200JSONResponseBodyLink0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink0 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string   `json:"gitCredentialId"`
+	Org              string   `json:"org"`
+	ProductionBranch string   `json:"productionBranch"`
+	Repo             *string  `json:"repo,omitempty"`
+	RepoId           *float32 `json:"repoId,omitempty"`
+
+	// RepoOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+	RepoOwnerId *float32                                               `json:"repoOwnerId,omitempty"`
+	Sourceless  *UploadProjectAvatar200JSONResponseBodyLink0Sourceless `json:"sourceless,omitempty"`
+	Type        UploadProjectAvatar200JSONResponseBodyLink0Type        `json:"type"`
+	UpdatedAt   *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink0Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink0Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink0Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink0Type string
+
+// UploadProjectAvatar200JSONResponseBodyLink1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink1 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string   `json:"gitCredentialId"`
+	Org              string   `json:"org"`
+	ProductionBranch string   `json:"productionBranch"`
+	Repo             *string  `json:"repo,omitempty"`
+	RepoId           *float32 `json:"repoId,omitempty"`
+
+	// RepoOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+	RepoOwnerId *float32                                               `json:"repoOwnerId,omitempty"`
+	Sourceless  *UploadProjectAvatar200JSONResponseBodyLink1Sourceless `json:"sourceless,omitempty"`
+	Type        UploadProjectAvatar200JSONResponseBodyLink1Type        `json:"type"`
+	UpdatedAt   *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink1Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink1Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink1Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink1Type string
+
+// UploadProjectAvatar200JSONResponseBodyLink2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink2 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string   `json:"gitCredentialId"`
+	Host             string   `json:"host"`
+	Org              string   `json:"org"`
+	ProductionBranch string   `json:"productionBranch"`
+	Repo             *string  `json:"repo,omitempty"`
+	RepoId           *float32 `json:"repoId,omitempty"`
+
+	// RepoOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+	RepoOwnerId *float32                                               `json:"repoOwnerId,omitempty"`
+	Sourceless  *UploadProjectAvatar200JSONResponseBodyLink2Sourceless `json:"sourceless,omitempty"`
+	Type        UploadProjectAvatar200JSONResponseBodyLink2Type        `json:"type"`
+	UpdatedAt   *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink2Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink2Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink2Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink2Type string
+
+// UploadProjectAvatar200JSONResponseBodyLink3 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink3 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId          string `json:"gitCredentialId"`
+	ProductionBranch         string `json:"productionBranch"`
+	ProjectId                string `json:"projectId"`
+	ProjectName              string `json:"projectName"`
+	ProjectNameWithNamespace string `json:"projectNameWithNamespace"`
+	ProjectNamespace         string `json:"projectNamespace"`
+
+	// ProjectOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes. This is the id of the top level group that a namespace belongs to. Gitlab supports group nesting (up to 20 levels).
+	ProjectOwnerId *float32                                               `json:"projectOwnerId,omitempty"`
+	ProjectUrl     string                                                 `json:"projectUrl"`
+	Sourceless     *UploadProjectAvatar200JSONResponseBodyLink3Sourceless `json:"sourceless,omitempty"`
+	Type           UploadProjectAvatar200JSONResponseBodyLink3Type        `json:"type"`
+	UpdatedAt      *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink3Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink3Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink3Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink3Type string
+
+// UploadProjectAvatar200JSONResponseBodyLink4 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink4 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string                                                 `json:"gitCredentialId"`
+	Name             string                                                 `json:"name"`
+	Owner            string                                                 `json:"owner"`
+	ProductionBranch string                                                 `json:"productionBranch"`
+	Slug             string                                                 `json:"slug"`
+	Sourceless       *UploadProjectAvatar200JSONResponseBodyLink4Sourceless `json:"sourceless,omitempty"`
+	Type             UploadProjectAvatar200JSONResponseBodyLink4Type        `json:"type"`
+	UpdatedAt        *float32                                               `json:"updatedAt,omitempty"`
+	Uuid             string                                                 `json:"uuid"`
+	WorkspaceUuid    string                                                 `json:"workspaceUuid"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink4Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink4Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink4Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink4Type string
+
+// UploadProjectAvatar200JSONResponseBodyLink5 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink5 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string                                                 `json:"gitCredentialId"`
+	Org              string                                                 `json:"org"`
+	ProductionBranch string                                                 `json:"productionBranch"`
+	Repo             string                                                 `json:"repo"`
+	RepoId           string                                                 `json:"repoId"`
+	Sourceless       *UploadProjectAvatar200JSONResponseBodyLink5Sourceless `json:"sourceless,omitempty"`
+	Type             UploadProjectAvatar200JSONResponseBodyLink5Type        `json:"type"`
+	UpdatedAt        *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink5Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink5Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink5Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink5Type string
+
+// UploadProjectAvatar200JSONResponseBodyLink6 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink6 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string                                                 `json:"gitCredentialId"`
+	Org              string                                                 `json:"org"`
+	ProductionBranch string                                                 `json:"productionBranch"`
+	Repo             string                                                 `json:"repo"`
+	RepoId           string                                                 `json:"repoId"`
+	Sourceless       *UploadProjectAvatar200JSONResponseBodyLink6Sourceless `json:"sourceless,omitempty"`
+	Type             UploadProjectAvatar200JSONResponseBodyLink6Type        `json:"type"`
+	UpdatedAt        *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink6Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink6Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink6Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink6Type string
+
+// UploadProjectAvatar200JSONResponseBodyLink7 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink7 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId string `json:"gitCredentialId"`
+
+	// Owner Owner (namespace) slug, e.g. `acme`.
+	Owner string `json:"owner"`
+
+	// OwnerId Origin namespace id (`ns_…`) of the owner.
+	OwnerId          string `json:"ownerId"`
+	ProductionBranch string `json:"productionBranch"`
+	Repo             string `json:"repo"`
+
+	// RepoId Origin repository id.
+	RepoId     string                                                 `json:"repoId"`
+	Sourceless *UploadProjectAvatar200JSONResponseBodyLink7Sourceless `json:"sourceless,omitempty"`
+	Type       UploadProjectAvatar200JSONResponseBodyLink7Type        `json:"type"`
+	UpdatedAt  *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink7Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink7Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink7Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink7Type string
+
+// UploadProjectAvatar200JSONResponseBodyLink8 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink8 struct {
+	// ApiBaseUrl Entire processing-primary repository API base URL.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for Build Container.
+	CloneUrl    *string  `json:"cloneUrl,omitempty"`
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+
+	// EntireCloneUrl Entire clone URL used by `git-remote-entire`.
+	EntireCloneUrl  *string `json:"entireCloneUrl,omitempty"`
+	GitCredentialId string  `json:"gitCredentialId"`
+	Owner           string  `json:"owner"`
+
+	// OwnerId Entire project id that owns the installation.
+	OwnerId string `json:"ownerId"`
+
+	// Path Entire web/repository path, e.g. `/et/acme/api`.
+	Path             *string                                                `json:"path,omitempty"`
+	ProductionBranch string                                                 `json:"productionBranch"`
+	Repo             string                                                 `json:"repo"`
+	RepoId           string                                                 `json:"repoId"`
+	Sourceless       *UploadProjectAvatar200JSONResponseBodyLink8Sourceless `json:"sourceless,omitempty"`
+	Type             UploadProjectAvatar200JSONResponseBodyLink8Type        `json:"type"`
+	UpdatedAt        *float32                                               `json:"updatedAt,omitempty"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyLink8Sourceless defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink8Sourceless bool
+
+// UploadProjectAvatar200JSONResponseBodyLink8Type defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLink8Type string
+
+// UploadProjectAvatar200JSONResponseBody_Link defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Link struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyLive defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyLive bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends0 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UploadProjectAvatar200JSONResponseBodyMicrofrontends0Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UploadProjectAvatar200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                          `json:"groupIds"`
+	IsDefaultApp UploadProjectAvatar200JSONResponseBodyMicrofrontends0IsDefaultApp `json:"isDefaultApp"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends0Enabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends0Enabled bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends0IsDefaultApp defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends0IsDefaultApp bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+	DoNotInheritDefaultAppManagedRules *UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules `json:"doNotInheritDefaultAppManagedRules,omitempty"`
+
+	// DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+	DoNotRouteWithMicrofrontendsRouting *UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting `json:"doNotRouteWithMicrofrontendsRouting,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UploadProjectAvatar200JSONResponseBodyMicrofrontends1Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UploadProjectAvatar200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                           `json:"groupIds"`
+	IsDefaultApp *UploadProjectAvatar200JSONResponseBodyMicrofrontends1IsDefaultApp `json:"isDefaultApp,omitempty"`
+
+	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
+	RouteObservabilityToThisProject *UploadProjectAvatar200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1Enabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1Enabled bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1IsDefaultApp defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1IsDefaultApp bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends2 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends2 struct {
+	Enabled                    UploadProjectAvatar200JSONResponseBodyMicrofrontends2Enabled                     `json:"enabled"`
+	FreeProjectForLegacyLimits *UploadProjectAvatar200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+	GroupIds                   []interface{}                                                                    `json:"groupIds"`
+	UpdatedAt                  float32                                                                          `json:"updatedAt"`
+}
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends2Enabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends2Enabled bool
+
+// UploadProjectAvatar200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits bool
+
+// UploadProjectAvatar200JSONResponseBody_Microfrontends defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBody_Microfrontends struct {
+	union json.RawMessage
+}
+
+// UploadProjectAvatar200JSONResponseBodyNodeVersion defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyNodeVersion string
+
+// UploadProjectAvatar200JSONResponseBodyOidcTokenConfigEnabled defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyOidcTokenConfigEnabled bool
+
+// UploadProjectAvatar200JSONResponseBodyOidcTokenConfigIssuerMode defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyOidcTokenConfigIssuerMode string
+
+// UploadProjectAvatar200JSONResponseBodyPassportDeploymentType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyPassportDeploymentType string
+
+// UploadProjectAvatar200JSONResponseBodyPasswordProtectionDeploymentType defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyPasswordProtectionDeploymentType string
+
+// UploadProjectAvatar200JSONResponseBodyPaused defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyPaused bool
+
+// UploadProjectAvatar200JSONResponseBodyProductionDeploymentsFastLane defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProductionDeploymentsFastLane bool
+
+// UploadProjectAvatar200JSONResponseBodyProtectedSourcemaps defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProtectedSourcemaps bool
+
+// UploadProjectAvatar200JSONResponseBodyProtectionBypass0 defines parameters for UploadProjectAvatar.
+type UploadProjectAvatar200JSONResponseBodyProtectionBypass0 struct {
+	ConfigurationId string                                                       `json:"configurationId"`
+	CreatedAt       float32                                                      `json:"createdAt"`
+	CreatedBy       string                                                       `json:"createdBy"`
+	IntegrationId   string                                                       `json:"integrationId"`
+	Scope           UploadProjectAvatar200JSONResponseBodyProtectionBypass0Scope `json:"scope"`
+}
+
 // UploadProjectAvatar200JSONResponseBodyProtectionBypass0Scope defines parameters for UploadProjectAvatar.
 type UploadProjectAvatar200JSONResponseBodyProtectionBypass0Scope string
 
@@ -5912,6 +7841,46 @@ type UpdateMicrofrontends200JSONResponseBodyLink7Sourceless bool
 
 // UpdateMicrofrontends200JSONResponseBodyLink7Type defines parameters for UpdateMicrofrontends.
 type UpdateMicrofrontends200JSONResponseBodyLink7Type string
+
+// UpdateMicrofrontends200JSONResponseBodyLink8 defines parameters for UpdateMicrofrontends.
+type UpdateMicrofrontends200JSONResponseBodyLink8 struct {
+	// ApiBaseUrl Entire processing-primary repository API base URL.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for Build Container.
+	CloneUrl    *string  `json:"cloneUrl,omitempty"`
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+
+	// EntireCloneUrl Entire clone URL used by `git-remote-entire`.
+	EntireCloneUrl  *string `json:"entireCloneUrl,omitempty"`
+	GitCredentialId string  `json:"gitCredentialId"`
+	Owner           string  `json:"owner"`
+
+	// OwnerId Entire project id that owns the installation.
+	OwnerId string `json:"ownerId"`
+
+	// Path Entire web/repository path, e.g. `/et/acme/api`.
+	Path             *string                                                 `json:"path,omitempty"`
+	ProductionBranch string                                                  `json:"productionBranch"`
+	Repo             string                                                  `json:"repo"`
+	RepoId           string                                                  `json:"repoId"`
+	Sourceless       *UpdateMicrofrontends200JSONResponseBodyLink8Sourceless `json:"sourceless,omitempty"`
+	Type             UpdateMicrofrontends200JSONResponseBodyLink8Type        `json:"type"`
+	UpdatedAt        *float32                                                `json:"updatedAt,omitempty"`
+}
+
+// UpdateMicrofrontends200JSONResponseBodyLink8Sourceless defines parameters for UpdateMicrofrontends.
+type UpdateMicrofrontends200JSONResponseBodyLink8Sourceless bool
+
+// UpdateMicrofrontends200JSONResponseBodyLink8Type defines parameters for UpdateMicrofrontends.
+type UpdateMicrofrontends200JSONResponseBodyLink8Type string
 
 // UpdateMicrofrontends200JSONResponseBody_Link defines parameters for UpdateMicrofrontends.
 type UpdateMicrofrontends200JSONResponseBody_Link struct {
@@ -17294,6 +19263,17 @@ type ListVercelCiInvocationAttemptsParams struct {
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 }
 
+// ListVercelCiInvocationAttempts200JSONResponseBodyAttemptsCancellationMode0 defines parameters for ListVercelCiInvocationAttempts.
+type ListVercelCiInvocationAttempts200JSONResponseBodyAttemptsCancellationMode0 = string
+
+// ListVercelCiInvocationAttempts200JSONResponseBodyAttemptsCancellationMode1 defines parameters for ListVercelCiInvocationAttempts.
+type ListVercelCiInvocationAttempts200JSONResponseBodyAttemptsCancellationMode1 = string
+
+// ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Cancellation_Mode defines parameters for ListVercelCiInvocationAttempts.
+type ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Cancellation_Mode struct {
+	union json.RawMessage
+}
+
 // ListVercelCiInvocationAttempts200JSONResponseBodyAttemptsCompletedConclusion0 defines parameters for ListVercelCiInvocationAttempts.
 type ListVercelCiInvocationAttempts200JSONResponseBodyAttemptsCompletedConclusion0 = string
 
@@ -17428,6 +19408,17 @@ type GetVercelCiInvocationParams struct {
 
 	// Slug The Team slug to perform the request on behalf of.
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetVercelCiInvocation200JSONResponseBodyInvocationCancellationMode0 defines parameters for GetVercelCiInvocation.
+type GetVercelCiInvocation200JSONResponseBodyInvocationCancellationMode0 = string
+
+// GetVercelCiInvocation200JSONResponseBodyInvocationCancellationMode1 defines parameters for GetVercelCiInvocation.
+type GetVercelCiInvocation200JSONResponseBodyInvocationCancellationMode1 = string
+
+// GetVercelCiInvocation200JSONResponseBody_Invocation_Cancellation_Mode defines parameters for GetVercelCiInvocation.
+type GetVercelCiInvocation200JSONResponseBody_Invocation_Cancellation_Mode struct {
+	union json.RawMessage
 }
 
 // GetVercelCiInvocation200JSONResponseBodyInvocationCompletedConclusion0 defines parameters for GetVercelCiInvocation.
@@ -17877,6 +19868,17 @@ type GetVercelCiInvocationTreeParams struct {
 // GetVercelCiInvocationTreeParamsFollow defines parameters for GetVercelCiInvocationTree.
 type GetVercelCiInvocationTreeParamsFollow float32
 
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationCancellationMode0 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationCancellationMode0 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationCancellationMode1 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationCancellationMode1 = string
+
+// GetVercelCiInvocationTree200JSONResponseBody_Invocation_Cancellation_Mode defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBody_Invocation_Cancellation_Mode struct {
+	union json.RawMessage
+}
+
 // GetVercelCiInvocationTree200JSONResponseBodyInvocationCompletedConclusion0 defines parameters for GetVercelCiInvocationTree.
 type GetVercelCiInvocationTree200JSONResponseBodyInvocationCompletedConclusion0 = string
 
@@ -18009,2004 +20011,3 @@ type GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind0 = string
 
 // GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind1 defines parameters for GetVercelCiInvocationTree.
 type GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind1 = string
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Definition_Kind defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Definition_Kind struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion0 struct {
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion1 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion2 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion2 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Run_Completed_Conclusion defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Run_Completed_Conclusion struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation0 struct {
-	Command string `json:"command"`
-	Kind    string `json:"kind"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1 struct {
-	Kind      string                                                                                `json:"kind"`
-	ProjectId string                                                                                `json:"projectId"`
-	Target    GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation_1_Target `json:"target"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1Target0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1Target0 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1Target1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1Target1 = string
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation_1_Target defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation_1_Target struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion0 struct {
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion1 struct {
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion2 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion2 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion3 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion3 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Run_Completed_Conclusion defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Run_Completed_Conclusion struct {
-	union json.RawMessage
-}
-
-// SearchVercelCiLogsParams defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogsParams struct {
-	// Invocation Invocation attempts to search, as \"<invocationId>:<attempt>\" (at most 50).
-	Invocation []string `form:"invocation" json:"invocation"`
-
-	// Search Only return log lines containing this text, ignoring case.
-	Search string `form:"search" json:"search"`
-
-	// Level Only return log lines with one of these levels.
-	Level *[]SearchVercelCiLogsParamsLevel `form:"level,omitempty" json:"level,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// SearchVercelCiLogsParamsLevel defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogsParamsLevel string
-
-// SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion0 defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion0 struct {
-	Result string `json:"result"`
-}
-
-// SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion1 defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion1 struct {
-	Result string `json:"result"`
-}
-
-// SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion2 defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion2 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion3 defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion3 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// SearchVercelCiLogs200JSONResponseBody_Invocations_Tasks_Conclusion defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBody_Invocations_Tasks_Conclusion struct {
-	union json.RawMessage
-}
-
-// GetVercelCiRepositorySettingsParams defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettingsParams struct {
-	Provider       GetVercelCiRepositorySettingsParamsProvider `form:"provider" json:"provider"`
-	OrganizationId string                                      `form:"organizationId" json:"organizationId"`
-	Repository     string                                      `form:"repository" json:"repository"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetVercelCiRepositorySettingsParamsProvider defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettingsParamsProvider string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider0 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider0 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider1 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider1 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider2 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider2 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider3 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider3 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider4 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider4 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBody_Provider defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBody_Provider struct {
-	union json.RawMessage
-}
-
-// UpdateVercelCiRepositorySettingsJSONBody defines parameters for UpdateVercelCiRepositorySettings.
-type UpdateVercelCiRepositorySettingsJSONBody struct {
-	CiEnabled bool `json:"ciEnabled"`
-}
-
-// UpdateVercelCiRepositorySettingsParams defines parameters for UpdateVercelCiRepositorySettings.
-type UpdateVercelCiRepositorySettingsParams struct {
-	Provider       UpdateVercelCiRepositorySettingsParamsProvider `form:"provider" json:"provider"`
-	OrganizationId string                                         `form:"organizationId" json:"organizationId"`
-	Repository     string                                         `form:"repository" json:"repository"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateVercelCiRepositorySettingsParamsProvider defines parameters for UpdateVercelCiRepositorySettings.
-type UpdateVercelCiRepositorySettingsParamsProvider string
-
-// UpdateVercelCiRepositorySettings200JSONResponseBodyProvider0 defines parameters for UpdateVercelCiRepositorySettings.
-type UpdateVercelCiRepositorySettings200JSONResponseBodyProvider0 = string
-
-// UpdateVercelCiRepositorySettings200JSONResponseBodyProvider1 defines parameters for UpdateVercelCiRepositorySettings.
-type UpdateVercelCiRepositorySettings200JSONResponseBodyProvider1 = string
-
-// UpdateVercelCiRepositorySettings200JSONResponseBodyProvider2 defines parameters for UpdateVercelCiRepositorySettings.
-type UpdateVercelCiRepositorySettings200JSONResponseBodyProvider2 = string
-
-// UpdateVercelCiRepositorySettings200JSONResponseBodyProvider3 defines parameters for UpdateVercelCiRepositorySettings.
-type UpdateVercelCiRepositorySettings200JSONResponseBodyProvider3 = string
-
-// UpdateVercelCiRepositorySettings200JSONResponseBodyProvider4 defines parameters for UpdateVercelCiRepositorySettings.
-type UpdateVercelCiRepositorySettings200JSONResponseBodyProvider4 = string
-
-// UpdateVercelCiRepositorySettings200JSONResponseBody_Provider defines parameters for UpdateVercelCiRepositorySettings.
-type UpdateVercelCiRepositorySettings200JSONResponseBody_Provider struct {
-	union json.RawMessage
-}
-
-// CreateVercelCiTaskAnalysisJSONBody defines parameters for CreateVercelCiTaskAnalysis.
-type CreateVercelCiTaskAnalysisJSONBody struct {
-	Owner string `json:"owner"`
-	Repo  string `json:"repo"`
-}
-
-// CreateVercelCiTaskAnalysisParams defines parameters for CreateVercelCiTaskAnalysis.
-type CreateVercelCiTaskAnalysisParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// CreateVercelCiTaskAnalysis202JSONResponseBodyStatus0 defines parameters for CreateVercelCiTaskAnalysis.
-type CreateVercelCiTaskAnalysis202JSONResponseBodyStatus0 = string
-
-// CreateVercelCiTaskAnalysis202JSONResponseBodyStatus1 defines parameters for CreateVercelCiTaskAnalysis.
-type CreateVercelCiTaskAnalysis202JSONResponseBodyStatus1 = string
-
-// CreateVercelCiTaskAnalysis202JSONResponseBodyStatus2 defines parameters for CreateVercelCiTaskAnalysis.
-type CreateVercelCiTaskAnalysis202JSONResponseBodyStatus2 = string
-
-// CreateVercelCiTaskAnalysis202JSONResponseBody_Status defines parameters for CreateVercelCiTaskAnalysis.
-type CreateVercelCiTaskAnalysis202JSONResponseBody_Status struct {
-	union json.RawMessage
-}
-
-// GetVercelCiTaskAnalysisParams defines parameters for GetVercelCiTaskAnalysis.
-type GetVercelCiTaskAnalysisParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetVercelCiTaskAnalysis200JSONResponseBodyStatus0 defines parameters for GetVercelCiTaskAnalysis.
-type GetVercelCiTaskAnalysis200JSONResponseBodyStatus0 = string
-
-// GetVercelCiTaskAnalysis200JSONResponseBodyStatus1 defines parameters for GetVercelCiTaskAnalysis.
-type GetVercelCiTaskAnalysis200JSONResponseBodyStatus1 = string
-
-// GetVercelCiTaskAnalysis200JSONResponseBodyStatus2 defines parameters for GetVercelCiTaskAnalysis.
-type GetVercelCiTaskAnalysis200JSONResponseBodyStatus2 = string
-
-// GetVercelCiTaskAnalysis200JSONResponseBody_Status defines parameters for GetVercelCiTaskAnalysis.
-type GetVercelCiTaskAnalysis200JSONResponseBody_Status struct {
-	union json.RawMessage
-}
-
-// CreateVercelCiTaskConfigurationPullRequestJSONBody defines parameters for CreateVercelCiTaskConfigurationPullRequest.
-type CreateVercelCiTaskConfigurationPullRequestJSONBody struct {
-	Tasks []struct {
-		ConfigPath string `json:"configPath"`
-		Name       string `json:"name"`
-	} `json:"tasks"`
-}
-
-// CreateVercelCiTaskConfigurationPullRequestParams defines parameters for CreateVercelCiTaskConfigurationPullRequest.
-type CreateVercelCiTaskConfigurationPullRequestParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// ListVercelCiTaskAnalysisTasksParams defines parameters for ListVercelCiTaskAnalysisTasks.
-type ListVercelCiTaskAnalysisTasksParams struct {
-	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-	Limit  *string `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetWebhooksParams defines parameters for GetWebhooks.
-type GetWebhooksParams struct {
-	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetWebhooks200JSONResponseBody0 defines parameters for GetWebhooks.
-type GetWebhooks200JSONResponseBody0 = []struct {
-	AlertRuleIds *[]string `json:"alertRuleIds,omitempty"`
-
-	// CreatedAt A number containing the date when the webhook was created in in milliseconds
-	//
-	// Example: 1567024758130
-	CreatedAt float32 `json:"createdAt"`
-
-	// Events The webhooks events
-	//
-	// Example: deployment.created
-	Events []GetWebhooks200JSONResponseBody0Events `json:"events"`
-
-	// Id The webhook id
-	//
-	// Example: account_hook_GflD6EYyo7F4ViYS
-	Id string `json:"id"`
-
-	// OwnerId The unique ID of the team the webhook belongs to
-	//
-	// Example: ZspSRT4ljIEEmMHgoDwKWDei
-	OwnerId string `json:"ownerId"`
-
-	// ProjectIds The ID of the projects the webhook is associated with
-	//
-	// Example: ["prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB"]
-	ProjectIds       *[]string `json:"projectIds,omitempty"`
-	ProjectsMetadata *[]struct {
-		Framework        *GetWebhooks200JSONResponseBody0ProjectsMetadataFramework `json:"framework,omitempty"`
-		Id               string                                                    `json:"id"`
-		LatestDeployment *string                                                   `json:"latestDeployment,omitempty"`
-		Name             string                                                    `json:"name"`
-	} `json:"projectsMetadata"`
-
-	// UpdatedAt A number containing the date when the webhook was updated in in milliseconds
-	//
-	// Example: 1567024758130
-	UpdatedAt float32 `json:"updatedAt"`
-
-	// Url A string with the URL of the webhook
-	//
-	// Example: https://my-webhook.com
-	Url string `json:"url"`
-}
-
-// GetWebhooks200JSONResponseBody0Events defines parameters for GetWebhooks.
-type GetWebhooks200JSONResponseBody0Events string
-
-// GetWebhooks200JSONResponseBody0ProjectsMetadataFramework defines parameters for GetWebhooks.
-type GetWebhooks200JSONResponseBody0ProjectsMetadataFramework string
-
-// GetWebhooks200JSONResponseBody1 defines parameters for GetWebhooks.
-type GetWebhooks200JSONResponseBody1 = []struct {
-	AlertRuleIds *[]string `json:"alertRuleIds,omitempty"`
-
-	// CreatedAt A number containing the date when the webhook was created in in milliseconds
-	//
-	// Example: 1567024758130
-	CreatedAt float32 `json:"createdAt"`
-
-	// Events The webhooks events
-	//
-	// Example: deployment.created
-	Events []GetWebhooks200JSONResponseBody1Events `json:"events"`
-
-	// Id The webhook id
-	//
-	// Example: account_hook_GflD6EYyo7F4ViYS
-	Id string `json:"id"`
-
-	// OwnerId The unique ID of the team the webhook belongs to
-	//
-	// Example: ZspSRT4ljIEEmMHgoDwKWDei
-	OwnerId string `json:"ownerId"`
-
-	// ProjectIds The ID of the projects the webhook is associated with
-	//
-	// Example: ["prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB"]
-	ProjectIds *[]string `json:"projectIds,omitempty"`
-
-	// UpdatedAt A number containing the date when the webhook was updated in in milliseconds
-	//
-	// Example: 1567024758130
-	UpdatedAt float32 `json:"updatedAt"`
-
-	// Url A string with the URL of the webhook
-	//
-	// Example: https://my-webhook.com
-	Url string `json:"url"`
-}
-
-// GetWebhooks200JSONResponseBody1Events defines parameters for GetWebhooks.
-type GetWebhooks200JSONResponseBody1Events string
-
-// GetWebhooks200JSONResponseBody defines parameters for GetWebhooks.
-type GetWebhooks200JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// CreateWebhookJSONBody defines parameters for CreateWebhook.
-type CreateWebhookJSONBody struct {
-	Events     []CreateWebhookJSONBodyEvents `json:"events"`
-	ProjectIds *[]string                     `json:"projectIds,omitempty"`
-	Url        string                        `json:"url"`
-}
-
-// CreateWebhookParams defines parameters for CreateWebhook.
-type CreateWebhookParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// CreateWebhookJSONBodyEvents defines parameters for CreateWebhook.
-type CreateWebhookJSONBodyEvents string
-
-// CreateWebhook200JSONResponseBodyEvents defines parameters for CreateWebhook.
-type CreateWebhook200JSONResponseBodyEvents string
-
-// DeleteWebhookParams defines parameters for DeleteWebhook.
-type DeleteWebhookParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetWebhookParams defines parameters for GetWebhook.
-type GetWebhookParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetWebhook200JSONResponseBodyEvents defines parameters for GetWebhook.
-type GetWebhook200JSONResponseBodyEvents string
-
-// GetProjectsParams defines parameters for GetProjects.
-type GetProjectsParams struct {
-	// From Query only projects updated after the given timestamp or continuation token.
-	From *string `form:"from,omitempty" json:"from,omitempty"`
-
-	// Since Query only projects updated after this JavaScript timestamp.
-	Since *float32 `form:"since,omitempty" json:"since,omitempty"`
-
-	// Until Query only projects updated before this JavaScript timestamp.
-	Until *float32 `form:"until,omitempty" json:"until,omitempty"`
-
-	// GitForkProtection Specifies whether PRs from Git forks should require a team member's authorization before it can be deployed
-	GitForkProtection *GetProjectsParamsGitForkProtection `form:"gitForkProtection,omitempty" json:"gitForkProtection,omitempty"`
-
-	// Limit Limit the number of projects returned
-	Limit *string `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Search Search projects by the name field
-	Search *string `form:"search,omitempty" json:"search,omitempty"`
-
-	// Repo Filter results by repo. Also used for project count
-	Repo *string `form:"repo,omitempty" json:"repo,omitempty"`
-
-	// RepoId Filter results by Repository ID.
-	RepoId *string `form:"repoId,omitempty" json:"repoId,omitempty"`
-
-	// RepoUrl Filter results by Repository URL.
-	RepoUrl *string `form:"repoUrl,omitempty" json:"repoUrl,omitempty"`
-
-	// ExcludeRepos Filter results by excluding those projects that belong to a repo
-	ExcludeRepos *string `form:"excludeRepos,omitempty" json:"excludeRepos,omitempty"`
-
-	// EdgeConfigId Filter results by connected Global Config ID
-	EdgeConfigId *string `form:"edgeConfigId,omitempty" json:"edgeConfigId,omitempty"`
-
-	// EdgeConfigTokenId Filter results by connected Global Config Token ID
-	EdgeConfigTokenId *string `form:"edgeConfigTokenId,omitempty" json:"edgeConfigTokenId,omitempty"`
-	Deprecated        *bool   `form:"deprecated,omitempty" json:"deprecated,omitempty"`
-
-	// ElasticConcurrencyEnabled Filter results by projects with elastic concurrency enabled
-	ElasticConcurrencyEnabled *GetProjectsParamsElasticConcurrencyEnabled `form:"elasticConcurrencyEnabled,omitempty" json:"elasticConcurrencyEnabled,omitempty"`
-
-	// StaticIpsEnabled Filter results by projects with Static IPs enabled
-	StaticIpsEnabled *GetProjectsParamsStaticIpsEnabled `form:"staticIpsEnabled,omitempty" json:"staticIpsEnabled,omitempty"`
-
-	// BuildMachineTypes Filter results by effective build machine types. Accepts comma-separated values. Use \"elastic\" for projects with elastic selection and \"default\" for projects without a build machine type set.
-	BuildMachineTypes *string `form:"buildMachineTypes,omitempty" json:"buildMachineTypes,omitempty"`
-
-	// BuildQueueConfiguration Filter results by build queue configuration. SKIP_NAMESPACE_QUEUE includes projects without a configuration set.
-	BuildQueueConfiguration *GetProjectsParamsBuildQueueConfiguration `form:"buildQueueConfiguration,omitempty" json:"buildQueueConfiguration,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetProjectsParamsGitForkProtection defines parameters for GetProjects.
-type GetProjectsParamsGitForkProtection string
-
-// GetProjectsParamsElasticConcurrencyEnabled defines parameters for GetProjects.
-type GetProjectsParamsElasticConcurrencyEnabled string
-
-// GetProjectsParamsStaticIpsEnabled defines parameters for GetProjects.
-type GetProjectsParamsStaticIpsEnabled string
-
-// GetProjectsParamsBuildQueueConfiguration defines parameters for GetProjects.
-type GetProjectsParamsBuildQueueConfiguration string
-
-// GetProjects200JSONResponseBody0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0 = []struct {
-	AccountId string `json:"accountId"`
-	Alias     []struct {
-		ConfiguredBy        *GetProjects200JSONResponseBody0AliasConfiguredBy `json:"configuredBy,omitempty"`
-		ConfiguredChangedAt *float32                                          `json:"configuredChangedAt,omitempty"`
-		CreatedAt           *float32                                          `json:"createdAt,omitempty"`
-		Deployment          *struct {
-			Alias         *[]string                                                        `json:"alias,omitempty"`
-			AliasAssigned *GetProjects200JSONResponseBody_0_Alias_Deployment_AliasAssigned `json:"aliasAssigned,omitempty"`
-			AliasError    *struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"aliasError,omitempty"`
-			AliasFinal       *string   `json:"aliasFinal,omitempty"`
-			AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-			BranchMatcher    *struct {
-				// Pattern The pattern to match against branch names
-				Pattern string `json:"pattern"`
-
-				// Type The type of matching to perform
-				Type GetProjects200JSONResponseBody0AliasDeploymentBranchMatcherType `json:"type"`
-			} `json:"branchMatcher,omitempty"`
-			BuildingAt *float32 `json:"buildingAt,omitempty"`
-			Builds     *[]struct {
-				Dest *string `json:"dest,omitempty"`
-				Src  *string `json:"src,omitempty"`
-				Use  string  `json:"use"`
-			} `json:"builds,omitempty"`
-			ChecksConclusion       *GetProjects200JSONResponseBody0AliasDeploymentChecksConclusion     `json:"checksConclusion,omitempty"`
-			ChecksState            *GetProjects200JSONResponseBody0AliasDeploymentChecksState          `json:"checksState,omitempty"`
-			ConnectBuildsEnabled   *GetProjects200JSONResponseBody0AliasDeploymentConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-			ConnectConfigurationId *string                                                             `json:"connectConfigurationId,omitempty"`
-			CreatedAt              float32                                                             `json:"createdAt"`
-			CreatedIn              string                                                              `json:"createdIn"`
-			Creator                *struct {
-				Email       string  `json:"email"`
-				GithubLogin *string `json:"githubLogin,omitempty"`
-				GitlabLogin *string `json:"gitlabLogin,omitempty"`
-				Uid         string  `json:"uid"`
-				Username    string  `json:"username"`
-			} `json:"creator"`
-			DeletedAt          *float32                                              `json:"deletedAt,omitempty"`
-			DeploymentHostname string                                                `json:"deploymentHostname"`
-			Forced             *GetProjects200JSONResponseBody0AliasDeploymentForced `json:"forced,omitempty"`
-			Id                 string                                                `json:"id"`
-			Meta               *map[string]string                                    `json:"meta,omitempty"`
-			MonorepoManager    *string                                               `json:"monorepoManager,omitempty"`
-			Name               string                                                `json:"name"`
-			OidcTokenClaims    *struct {
-				Aud                 string    `json:"aud"`
-				CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-				DeploymentId        *string   `json:"deployment_id,omitempty"`
-				Environment         string    `json:"environment"`
-				Iss                 string    `json:"iss"`
-				MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-				Owner               string    `json:"owner"`
-				OwnerId             string    `json:"owner_id"`
-				Plan                *string   `json:"plan,omitempty"`
-				Project             string    `json:"project"`
-				ProjectId           string    `json:"project_id"`
-				Scope               string    `json:"scope"`
-				Sub                 string    `json:"sub"`
-			} `json:"oidcTokenClaims,omitempty"`
-			Plan GetProjects200JSONResponseBody0AliasDeploymentPlan `json:"plan"`
-
-			// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-			//
-			// Example: false
-			PreviewCommentsEnabled *GetProjects200JSONResponseBody0AliasDeploymentPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-			Private                GetProjects200JSONResponseBody0AliasDeploymentPrivate                 `json:"private"`
-			ReadyAt                *float32                                                              `json:"readyAt,omitempty"`
-			ReadyState             GetProjects200JSONResponseBody0AliasDeploymentReadyState              `json:"readyState"`
-			ReadySubstate          *GetProjects200JSONResponseBody0AliasDeploymentReadySubstate          `json:"readySubstate,omitempty"`
-			RequestedAt            *float32                                                              `json:"requestedAt,omitempty"`
-			Target                 *string                                                               `json:"target,omitempty"`
-			TeamId                 *string                                                               `json:"teamId,omitempty"`
-			Type                   GetProjects200JSONResponseBody0AliasDeploymentType                    `json:"type"`
-			Url                    string                                                                `json:"url"`
-
-			// UserId Present for user creators; omitted for app/integration/system creators.
-			UserId    *string                                                  `json:"userId,omitempty"`
-			WithCache *GetProjects200JSONResponseBody0AliasDeploymentWithCache `json:"withCache,omitempty"`
-		} `json:"deployment"`
-		Domain             string                                                  `json:"domain"`
-		Environment        GetProjects200JSONResponseBody0AliasEnvironment         `json:"environment"`
-		GitBranch          *string                                                 `json:"gitBranch,omitempty"`
-		Redirect           *string                                                 `json:"redirect,omitempty"`
-		RedirectStatusCode *GetProjects200JSONResponseBody0AliasRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-		Target             GetProjects200JSONResponseBody0AliasTarget              `json:"target"`
-	} `json:"alias"`
-	Analytics *struct {
-		CanceledAt          *float32 `json:"canceledAt,omitempty"`
-		DisabledAt          float32  `json:"disabledAt"`
-		EnabledAt           float32  `json:"enabledAt"`
-		Id                  string   `json:"id"`
-		PaidAt              *float32 `json:"paidAt,omitempty"`
-		SampleRatePercent   *float32 `json:"sampleRatePercent,omitempty"`
-		SpendLimitInDollars *float32 `json:"spendLimitInDollars,omitempty"`
-	} `json:"analytics,omitempty"`
-	AppliedCve55182Migration         *GetProjects200JSONResponseBody0AppliedCve55182Migration      `json:"appliedCve55182Migration,omitempty"`
-	AutoAssignCustomDomains          *GetProjects200JSONResponseBody0AutoAssignCustomDomains       `json:"autoAssignCustomDomains,omitempty"`
-	AutoAssignCustomDomainsUpdatedBy *string                                                       `json:"autoAssignCustomDomainsUpdatedBy,omitempty"`
-	AutoExposeSystemEnvs             *GetProjects200JSONResponseBody0AutoExposeSystemEnvs          `json:"autoExposeSystemEnvs,omitempty"`
-	BuildCommand                     *string                                                       `json:"buildCommand,omitempty"`
-	CommandForIgnoringBuildStep      *string                                                       `json:"commandForIgnoringBuildStep,omitempty"`
-	CreatedAt                        *float32                                                      `json:"createdAt,omitempty"`
-	Creator                          *GetProjects200JSONResponseBody_0_Creator                     `json:"creator,omitempty"`
-	CustomerSupportCodeVisibility    *GetProjects200JSONResponseBody0CustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
-
-	// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
-	DeploymentExpiration struct {
-		// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
-		DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
-
-		// ExpirationDays Number of days to keep non-production deployments (mostly preview deployments) before soft deletion.
-		ExpirationDays *float32 `json:"expirationDays,omitempty"`
-
-		// ExpirationDaysCanceled Number of days to keep canceled deployments before soft deletion.
-		ExpirationDaysCanceled *float32 `json:"expirationDaysCanceled,omitempty"`
-
-		// ExpirationDaysErrored Number of days to keep errored deployments before soft deletion.
-		ExpirationDaysErrored *float32 `json:"expirationDaysErrored,omitempty"`
-
-		// ExpirationDaysProduction Number of days to keep production deployments before soft deletion.
-		ExpirationDaysProduction *float32 `json:"expirationDaysProduction,omitempty"`
-	} `json:"deploymentExpiration"`
-	DevCommand       *string                                         `json:"devCommand,omitempty"`
-	DirectoryListing GetProjects200JSONResponseBody0DirectoryListing `json:"directoryListing"`
-	Env              *[]struct {
-		Comment              *string                                           `json:"comment,omitempty"`
-		ConfigurationId      *string                                           `json:"configurationId,omitempty"`
-		ContentHint          *GetProjects200JSONResponseBody_0_Env_ContentHint `json:"contentHint,omitempty"`
-		CreatedAt            *float32                                          `json:"createdAt,omitempty"`
-		CreatedBy            *string                                           `json:"createdBy,omitempty"`
-		CustomEnvironmentIds *[]string                                         `json:"customEnvironmentIds,omitempty"`
-		Decrypted            *GetProjects200JSONResponseBody0EnvDecrypted      `json:"decrypted,omitempty"`
-		EdgeConfigId         *string                                           `json:"edgeConfigId,omitempty"`
-		EdgeConfigTokenId    *string                                           `json:"edgeConfigTokenId,omitempty"`
-		GitBranch            *string                                           `json:"gitBranch,omitempty"`
-		Id                   *string                                           `json:"id,omitempty"`
-
-		// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
-		InternalContentHint *struct {
-			// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
-			EncryptedValue string                                                    `json:"encryptedValue"`
-			Type           GetProjects200JSONResponseBody0EnvInternalContentHintType `json:"type"`
-		} `json:"internalContentHint,omitempty"`
-		Key string `json:"key"`
-
-		// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
-		LegacyValue *string `json:"legacyValue,omitempty"`
-
-		// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
-		SunsetSecretId *string                                      `json:"sunsetSecretId,omitempty"`
-		Target         *GetProjects200JSONResponseBody_0_Env_Target `json:"target,omitempty"`
-		Type           GetProjects200JSONResponseBody0EnvType       `json:"type"`
-		UpdatedAt      *float32                                     `json:"updatedAt,omitempty"`
-		UpdatedBy      *string                                      `json:"updatedBy,omitempty"`
-		Value          string                                       `json:"value"`
-
-		// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
-		Visibility *GetProjects200JSONResponseBody0EnvVisibility `json:"visibility,omitempty"`
-		VsmValue   *string                                       `json:"vsmValue,omitempty"`
-	} `json:"env,omitempty"`
-	Expiration  *GetProjects200JSONResponseBody_0_Expiration `json:"expiration,omitempty"`
-	Framework   *GetProjects200JSONResponseBody0Framework    `json:"framework,omitempty"`
-	GitComments *struct {
-		// OnCommit Whether the Vercel bot should comment on commits
-		OnCommit GetProjects200JSONResponseBody0GitCommentsOnCommit `json:"onCommit"`
-
-		// OnPullRequest Whether the Vercel bot should comment on PRs
-		OnPullRequest GetProjects200JSONResponseBody0GitCommentsOnPullRequest `json:"onPullRequest"`
-	} `json:"gitComments,omitempty"`
-	GitForkProtection  *GetProjects200JSONResponseBody0GitForkProtection `json:"gitForkProtection,omitempty"`
-	GitProviderOptions *struct {
-		// ConsolidatedGitCommitStatus Configuration for consolidated git commit status reporting. When enabled, Vercel will post a single consolidated commit status instead of individual statuses for each deployment.
-		ConsolidatedGitCommitStatus *struct {
-			// Enabled Whether consolidated commit status is enabled.
-			Enabled GetProjects200JSONResponseBody0GitProviderOptionsConsolidatedGitCommitStatusEnabled `json:"enabled"`
-
-			// PropagateFailures Whether to propagate individual deployment failures to the consolidated status.
-			PropagateFailures GetProjects200JSONResponseBody0GitProviderOptionsConsolidatedGitCommitStatusPropagateFailures `json:"propagateFailures"`
-		} `json:"consolidatedGitCommitStatus,omitempty"`
-
-		// CreateDeployments Whether the Vercel bot should automatically create GitHub deployments https://docs.github.com/en/rest/deployments/deployments#about-deployments NOTE: repository-dispatch events should be used instead
-		CreateDeployments GetProjects200JSONResponseBody0GitProviderOptionsCreateDeployments `json:"createDeployments"`
-
-		// DisableRepositoryDispatchEvents Whether the Vercel bot should not automatically create GitHub repository-dispatch events on deployment events. https://vercel.com/docs/git/vercel-for-github#repository-dispatch-events - `true`: disable repository-dispatch events for this project (explicit override of the team setting). - `false`: enable repository-dispatch events for this project (explicit override of the team setting). - absent: inherit from `team.disableRepositoryDispatchEvents`.
-		DisableRepositoryDispatchEvents *GetProjects200JSONResponseBody0GitProviderOptionsDisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents,omitempty"`
-
-		// GitCommitStatus Whether Vercel should post commit statuses for this project. When omitted, commit statuses remain enabled.
-		GitCommitStatus *GetProjects200JSONResponseBody0GitProviderOptionsGitCommitStatus `json:"gitCommitStatus,omitempty"`
-
-		// RequireVerifiedCommits Whether the project requires commits to be signed & verified before deployments will be created. - `true`: require verified commits for this project (explicit override of the team setting). - `false`: do not require verified commits (explicit override of the team setting). - absent: inherit from `team.requireVerifiedCommits`.
-		RequireVerifiedCommits *GetProjects200JSONResponseBody0GitProviderOptionsRequireVerifiedCommits `json:"requireVerifiedCommits,omitempty"`
-	} `json:"gitProviderOptions,omitempty"`
-	HasActiveBranches *GetProjects200JSONResponseBody0HasActiveBranches       `json:"hasActiveBranches,omitempty"`
-	Id                string                                                  `json:"id"`
-	InstallCommand    *string                                                 `json:"installCommand,omitempty"`
-	InternalRoutes    *[]GetProjects200JSONResponseBody_0_InternalRoutes_Item `json:"internalRoutes,omitempty"`
-	IpBuckets         *[]struct {
-		Bucket       string                                           `json:"bucket"`
-		Default      *GetProjects200JSONResponseBody0IpBucketsDefault `json:"default,omitempty"`
-		SupportUntil *float32                                         `json:"supportUntil,omitempty"`
-	} `json:"ipBuckets,omitempty"`
-	LatestDeployments *[]struct {
-		Alias         *[]string                                                         `json:"alias,omitempty"`
-		AliasAssigned *GetProjects200JSONResponseBody_0_LatestDeployments_AliasAssigned `json:"aliasAssigned,omitempty"`
-		AliasError    *struct {
-			Code    string `json:"code"`
-			Message string `json:"message"`
-		} `json:"aliasError,omitempty"`
-		AliasFinal       *string   `json:"aliasFinal,omitempty"`
-		AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-		BranchMatcher    *struct {
-			// Pattern The pattern to match against branch names
-			Pattern string `json:"pattern"`
-
-			// Type The type of matching to perform
-			Type GetProjects200JSONResponseBody0LatestDeploymentsBranchMatcherType `json:"type"`
-		} `json:"branchMatcher,omitempty"`
-		BuildingAt *float32 `json:"buildingAt,omitempty"`
-		Builds     *[]struct {
-			Dest *string `json:"dest,omitempty"`
-			Src  *string `json:"src,omitempty"`
-			Use  string  `json:"use"`
-		} `json:"builds,omitempty"`
-		ChecksConclusion       *GetProjects200JSONResponseBody0LatestDeploymentsChecksConclusion     `json:"checksConclusion,omitempty"`
-		ChecksState            *GetProjects200JSONResponseBody0LatestDeploymentsChecksState          `json:"checksState,omitempty"`
-		ConnectBuildsEnabled   *GetProjects200JSONResponseBody0LatestDeploymentsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-		ConnectConfigurationId *string                                                               `json:"connectConfigurationId,omitempty"`
-		CreatedAt              float32                                                               `json:"createdAt"`
-		CreatedIn              string                                                                `json:"createdIn"`
-		Creator                *struct {
-			Email       string  `json:"email"`
-			GithubLogin *string `json:"githubLogin,omitempty"`
-			GitlabLogin *string `json:"gitlabLogin,omitempty"`
-			Uid         string  `json:"uid"`
-			Username    string  `json:"username"`
-		} `json:"creator"`
-		DeletedAt          *float32                                                `json:"deletedAt,omitempty"`
-		DeploymentHostname string                                                  `json:"deploymentHostname"`
-		Forced             *GetProjects200JSONResponseBody0LatestDeploymentsForced `json:"forced,omitempty"`
-		Id                 string                                                  `json:"id"`
-		Meta               *map[string]string                                      `json:"meta,omitempty"`
-		MonorepoManager    *string                                                 `json:"monorepoManager,omitempty"`
-		Name               string                                                  `json:"name"`
-		OidcTokenClaims    *struct {
-			Aud                 string    `json:"aud"`
-			CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-			DeploymentId        *string   `json:"deployment_id,omitempty"`
-			Environment         string    `json:"environment"`
-			Iss                 string    `json:"iss"`
-			MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-			Owner               string    `json:"owner"`
-			OwnerId             string    `json:"owner_id"`
-			Plan                *string   `json:"plan,omitempty"`
-			Project             string    `json:"project"`
-			ProjectId           string    `json:"project_id"`
-			Scope               string    `json:"scope"`
-			Sub                 string    `json:"sub"`
-		} `json:"oidcTokenClaims,omitempty"`
-		Plan GetProjects200JSONResponseBody0LatestDeploymentsPlan `json:"plan"`
-
-		// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-		//
-		// Example: false
-		PreviewCommentsEnabled *GetProjects200JSONResponseBody0LatestDeploymentsPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-		Private                GetProjects200JSONResponseBody0LatestDeploymentsPrivate                 `json:"private"`
-		ReadyAt                *float32                                                                `json:"readyAt,omitempty"`
-		ReadyState             GetProjects200JSONResponseBody0LatestDeploymentsReadyState              `json:"readyState"`
-		ReadySubstate          *GetProjects200JSONResponseBody0LatestDeploymentsReadySubstate          `json:"readySubstate,omitempty"`
-		RequestedAt            *float32                                                                `json:"requestedAt,omitempty"`
-		Target                 *string                                                                 `json:"target,omitempty"`
-		TeamId                 *string                                                                 `json:"teamId,omitempty"`
-		Type                   GetProjects200JSONResponseBody0LatestDeploymentsType                    `json:"type"`
-		Url                    string                                                                  `json:"url"`
-
-		// UserId Present for user creators; omitted for app/integration/system creators.
-		UserId    *string                                                    `json:"userId,omitempty"`
-		WithCache *GetProjects200JSONResponseBody0LatestDeploymentsWithCache `json:"withCache,omitempty"`
-	} `json:"latestDeployments,omitempty"`
-	Link            *GetProjects200JSONResponseBody_0_Link     `json:"link,omitempty"`
-	Live            *GetProjects200JSONResponseBody0Live       `json:"live,omitempty"`
-	Name            string                                     `json:"name"`
-	NodeVersion     GetProjects200JSONResponseBody0NodeVersion `json:"nodeVersion"`
-	OidcTokenConfig *struct {
-		// Enabled Whether or not to generate OpenID Connect JSON Web Tokens.
-		Enabled *GetProjects200JSONResponseBody0OidcTokenConfigEnabled `json:"enabled,omitempty"`
-
-		// IssuerMode - team: `https://oidc.vercel.com/[team_slug]` - global: `https://oidc.vercel.com`
-		IssuerMode *GetProjects200JSONResponseBody0OidcTokenConfigIssuerMode `json:"issuerMode,omitempty"`
-	} `json:"oidcTokenConfig,omitempty"`
-	OutputDirectory *string `json:"outputDirectory,omitempty"`
-	Passport        *struct {
-		ConnectorId    string                                                `json:"connectorId"`
-		DeploymentType GetProjects200JSONResponseBody0PassportDeploymentType `json:"deploymentType"`
-	} `json:"passport,omitempty"`
-	PasswordProtection *map[string]interface{}                `json:"passwordProtection,omitempty"`
-	Paused             *GetProjects200JSONResponseBody0Paused `json:"paused,omitempty"`
-
-	// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
-	ResourceConfig struct {
-		BuildMachineElasticLastUpdated *float32                                                                `json:"buildMachineElasticLastUpdated,omitempty"`
-		BuildMachineElasticReason      *GetProjects200JSONResponseBody0ResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
-		BuildMachineElasticTransition  *struct {
-			AlgorithmVersion string                                                                              `json:"algorithmVersion"`
-			At               float32                                                                             `json:"at"`
-			Direction        GetProjects200JSONResponseBody0ResourceConfigBuildMachineElasticTransitionDirection `json:"direction"`
-		} `json:"buildMachineElasticTransition,omitempty"`
-		BuildMachineSelection *GetProjects200JSONResponseBody0ResourceConfigBuildMachineSelection `json:"buildMachineSelection,omitempty"`
-		BuildMachineType      *GetProjects200JSONResponseBody0ResourceConfigBuildMachineType      `json:"buildMachineType,omitempty"`
-		BuildQueue            *struct {
-			Configuration *GetProjects200JSONResponseBody0ResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-		} `json:"buildQueue,omitempty"`
-		ElasticBuildMachine        *GetProjects200JSONResponseBody_0_ResourceConfig_ElasticBuildMachine     `json:"elasticBuildMachine,omitempty"`
-		ElasticConcurrencyEnabled  *GetProjects200JSONResponseBody0ResourceConfigElasticConcurrencyEnabled  `json:"elasticConcurrencyEnabled,omitempty"`
-		EnableFunctionsBeta        *GetProjects200JSONResponseBody0ResourceConfigEnableFunctionsBeta        `json:"enableFunctionsBeta,omitempty"`
-		Fluid                      *GetProjects200JSONResponseBody0ResourceConfigFluid                      `json:"fluid,omitempty"`
-		FunctionDefaultMemoryType  *GetProjects200JSONResponseBody0ResourceConfigFunctionDefaultMemoryType  `json:"functionDefaultMemoryType,omitempty"`
-		FunctionDefaultRegions     []string                                                                 `json:"functionDefaultRegions"`
-		FunctionDefaultTimeout     *float32                                                                 `json:"functionDefaultTimeout,omitempty"`
-		FunctionZeroConfigFailover *GetProjects200JSONResponseBody0ResourceConfigFunctionZeroConfigFailover `json:"functionZeroConfigFailover,omitempty"`
-		IsNSNBDisabled             *GetProjects200JSONResponseBody0ResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
-	} `json:"resourceConfig"`
-
-	// RollingRelease Project-level rolling release configuration that defines how deployments should be gradually rolled out
-	RollingRelease *struct {
-		// CanaryResponseHeader Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted.
-		//
-		// Example: false
-		CanaryResponseHeader *GetProjects200JSONResponseBody0RollingReleaseCanaryResponseHeader `json:"canaryResponseHeader,omitempty"`
-
-		// Stages An array of all the stages required during a deployment release. Each stage defines a target percentage and advancement rules. The final stage must always have targetPercentage: 100.
-		Stages *[]struct {
-			// Duration Duration in minutes for automatic advancement to the next stage
-			//
-			// Example: 600
-			Duration *float32 `json:"duration,omitempty"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *GetProjects200JSONResponseBody0RollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			//
-			// Example: false
-			RequireApproval *GetProjects200JSONResponseBody0RollingReleaseStagesRequireApproval `json:"requireApproval,omitempty"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"stages,omitempty"`
-
-		// Target The environment that the release targets, currently only supports production. Adding in case we want to configure with alias groups or custom environments.
-		//
-		// Example: production
-		Target string `json:"target"`
-	} `json:"rollingRelease,omitempty"`
-	RootDirectory *string `json:"rootDirectory,omitempty"`
-	Security      *struct {
-		AttackModeActiveUntil *float32                                                  `json:"attackModeActiveUntil,omitempty"`
-		AttackModeEnabled     *GetProjects200JSONResponseBody0SecurityAttackModeEnabled `json:"attackModeEnabled,omitempty"`
-		AttackModeUpdatedAt   *float32                                                  `json:"attackModeUpdatedAt,omitempty"`
-		BotIdEnabled          *GetProjects200JSONResponseBody0SecurityBotIdEnabled      `json:"botIdEnabled,omitempty"`
-		FirewallBypassIps     *[]string                                                 `json:"firewallBypassIps,omitempty"`
-		FirewallConfigVersion *float32                                                  `json:"firewallConfigVersion,omitempty"`
-		FirewallEnabled       *GetProjects200JSONResponseBody0SecurityFirewallEnabled   `json:"firewallEnabled,omitempty"`
-		FirewallRoutes        *[]struct {
-			Dest   *string                                                      `json:"dest,omitempty"`
-			Handle *GetProjects200JSONResponseBody0SecurityFirewallRoutesHandle `json:"handle,omitempty"`
-			Has    *[]struct {
-				Key   *string                                                             `json:"key,omitempty"`
-				Type  GetProjects200JSONResponseBody0SecurityFirewallRoutesHasType        `json:"type"`
-				Value *GetProjects200JSONResponseBody_0_Security_FirewallRoutes_Has_Value `json:"value,omitempty"`
-			} `json:"has,omitempty"`
-			Missing *[]struct {
-				Key   *string                                                                 `json:"key,omitempty"`
-				Type  GetProjects200JSONResponseBody0SecurityFirewallRoutesMissingType        `json:"type"`
-				Value *GetProjects200JSONResponseBody_0_Security_FirewallRoutes_Missing_Value `json:"value,omitempty"`
-			} `json:"missing,omitempty"`
-			Mitigate *struct {
-				Action GetProjects200JSONResponseBody0SecurityFirewallRoutesMitigateAction `json:"action"`
-				Erl    *struct {
-					Algo   GetProjects200JSONResponseBody0SecurityFirewallRoutesMitigateErlAlgo `json:"algo"`
-					Keys   []string                                                             `json:"keys"`
-					Limit  float32                                                              `json:"limit"`
-					Window float32                                                              `json:"window"`
-				} `json:"erl,omitempty"`
-				LogHeaders *GetProjects200JSONResponseBody_0_Security_FirewallRoutes_Mitigate_LogHeaders `json:"log_headers,omitempty"`
-				RuleId     string                                                                        `json:"rule_id"`
-				Ttl        *float32                                                                      `json:"ttl,omitempty"`
-			} `json:"mitigate,omitempty"`
-			ResponseHas *[]struct {
-				Key   *string                                                                     `json:"key,omitempty"`
-				Type  GetProjects200JSONResponseBody0SecurityFirewallRoutesResponseHasType        `json:"type"`
-				Value *GetProjects200JSONResponseBody_0_Security_FirewallRoutes_ResponseHas_Value `json:"value,omitempty"`
-			} `json:"response_has,omitempty"`
-			ResponseMissing *[]struct {
-				Key   *string                                                                         `json:"key,omitempty"`
-				Type  GetProjects200JSONResponseBody0SecurityFirewallRoutesResponseMissingType        `json:"type"`
-				Value *GetProjects200JSONResponseBody_0_Security_FirewallRoutes_ResponseMissing_Value `json:"value,omitempty"`
-			} `json:"response_missing,omitempty"`
-			Src             *GetProjects200JSONResponseBody_0_Security_FirewallRoutes_Src         `json:"src,omitempty"`
-			Status          *float32                                                              `json:"status,omitempty"`
-			TierRequirement *GetProjects200JSONResponseBody0SecurityFirewallRoutesTierRequirement `json:"tierRequirement,omitempty"`
-			Transforms      *[]struct {
-				Args   string                                                            `json:"args"`
-				Op     GetProjects200JSONResponseBody0SecurityFirewallRoutesTransformsOp `json:"op"`
-				Target struct {
-					Key string `json:"key"`
-				} `json:"target"`
-				Type GetProjects200JSONResponseBody0SecurityFirewallRoutesTransformsType `json:"type"`
-			} `json:"transforms,omitempty"`
-		} `json:"firewallRoutes,omitempty"`
-		FirewallSeawallEnabled *GetProjects200JSONResponseBody0SecurityFirewallSeawallEnabled `json:"firewallSeawallEnabled,omitempty"`
-		FirewallUpdatedAt      *float32                                                       `json:"firewallUpdatedAt,omitempty"`
-		Ja3Enabled             *GetProjects200JSONResponseBody0SecurityJa3Enabled             `json:"ja3Enabled,omitempty"`
-		Ja4Enabled             *GetProjects200JSONResponseBody0SecurityJa4Enabled             `json:"ja4Enabled,omitempty"`
-		LogHeaders             *GetProjects200JSONResponseBody_0_Security_LogHeaders          `json:"log_headers,omitempty"`
-		ManagedRules           *struct {
-			AiBots struct {
-				Action *GetProjects200JSONResponseBody0SecurityManagedRulesAiBotsAction `json:"action,omitempty"`
-				Active GetProjects200JSONResponseBody0SecurityManagedRulesAiBotsActive  `json:"active"`
-			} `json:"ai_bots"`
-			BotFilter struct {
-				Action *GetProjects200JSONResponseBody0SecurityManagedRulesBotFilterAction `json:"action,omitempty"`
-				Active GetProjects200JSONResponseBody0SecurityManagedRulesBotFilterActive  `json:"active"`
-			} `json:"bot_filter"`
-			Owasp struct {
-				Action *GetProjects200JSONResponseBody0SecurityManagedRulesOwaspAction `json:"action,omitempty"`
-				Active GetProjects200JSONResponseBody0SecurityManagedRulesOwaspActive  `json:"active"`
-			} `json:"owasp"`
-			TrafficSources struct {
-				Action *GetProjects200JSONResponseBody0SecurityManagedRulesTrafficSourcesAction `json:"action,omitempty"`
-				Active GetProjects200JSONResponseBody0SecurityManagedRulesTrafficSourcesActive  `json:"active"`
-			} `json:"traffic_sources"`
-			VercelRuleset struct {
-				Action *GetProjects200JSONResponseBody0SecurityManagedRulesVercelRulesetAction `json:"action,omitempty"`
-				Active GetProjects200JSONResponseBody0SecurityManagedRulesVercelRulesetActive  `json:"active"`
-			} `json:"vercel_ruleset"`
-		} `json:"managedRules,omitempty"`
-
-		// PageIntegrityEnabled Whether Page Integrity is enabled for this project. Used by the metadata service to gate DynamoDB lookups against the page-integrity-inventory table.
-		PageIntegrityEnabled *GetProjects200JSONResponseBody0SecurityPageIntegrityEnabled `json:"pageIntegrityEnabled,omitempty"`
-		RequestLogsKey       *[]string                                                    `json:"requestLogsKey,omitempty"`
-		Rulesets             *map[string]struct {
-			Action         GetProjects200JSONResponseBody0SecurityRulesetsAction          `json:"action"`
-			ActionDuration *string                                                        `json:"actionDuration,omitempty"`
-			BypassSystem   *GetProjects200JSONResponseBody0SecurityRulesetsBypassSystem   `json:"bypassSystem,omitempty"`
-			LogHeaders     *GetProjects200JSONResponseBody_0_Security_Rulesets_LogHeaders `json:"logHeaders,omitempty"`
-			RateLimit      *struct {
-				Action *GetProjects200JSONResponseBody0SecurityRulesetsRateLimitAction `json:"action,omitempty"`
-				Algo   GetProjects200JSONResponseBody0SecurityRulesetsRateLimitAlgo    `json:"algo"`
-				Keys   []string                                                        `json:"keys"`
-				Limit  float32                                                         `json:"limit"`
-				Window float32                                                         `json:"window"`
-			} `json:"rateLimit,omitempty"`
-			Redirect *struct {
-				Location  string                                                           `json:"location"`
-				Permanent GetProjects200JSONResponseBody0SecurityRulesetsRedirectPermanent `json:"permanent"`
-			} `json:"redirect,omitempty"`
-		} `json:"rulesets,omitempty"`
-	} `json:"security,omitempty"`
-	ServerlessFunctionRegion             string                                                               `json:"serverlessFunctionRegion"`
-	ServerlessFunctionZeroConfigFailover *GetProjects200JSONResponseBody0ServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
-	SkipGitConnectDuringLink             *GetProjects200JSONResponseBody0SkipGitConnectDuringLink             `json:"skipGitConnectDuringLink,omitempty"`
-	SourceFilesOutsideRootDirectory      *GetProjects200JSONResponseBody0SourceFilesOutsideRootDirectory      `json:"sourceFilesOutsideRootDirectory,omitempty"`
-	SpeedInsights                        *struct {
-		CanceledAt *float32 `json:"canceledAt,omitempty"`
-
-		// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
-		DataReceivedAt *float32                                             `json:"dataReceivedAt,omitempty"`
-		DisabledAt     *float32                                             `json:"disabledAt,omitempty"`
-		EnabledAt      *float32                                             `json:"enabledAt,omitempty"`
-		HasData        *GetProjects200JSONResponseBody0SpeedInsightsHasData `json:"hasData,omitempty"`
-		Id             string                                               `json:"id"`
-		PaidAt         *float32                                             `json:"paidAt,omitempty"`
-	} `json:"speedInsights,omitempty"`
-	SsoProtection *struct {
-		April2026SecurityIncidentMigrationAppliedFrom *GetProjects200JSONResponseBody0SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-		Cve55182MigrationAppliedFrom                  *GetProjects200JSONResponseBody0SsoProtectionCve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-		DeploymentType                                GetProjects200JSONResponseBody0SsoProtectionDeploymentType                                 `json:"deploymentType"`
-	} `json:"ssoProtection,omitempty"`
-	Targets *map[string]*struct {
-		Alias         *[]string                                               `json:"alias,omitempty"`
-		AliasAssigned *GetProjects200JSONResponseBody_0_Targets_AliasAssigned `json:"aliasAssigned,omitempty"`
-		AliasError    *struct {
-			Code    string `json:"code"`
-			Message string `json:"message"`
-		} `json:"aliasError,omitempty"`
-		AliasFinal       *string   `json:"aliasFinal,omitempty"`
-		AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-		BranchMatcher    *struct {
-			// Pattern The pattern to match against branch names
-			Pattern string `json:"pattern"`
-
-			// Type The type of matching to perform
-			Type GetProjects200JSONResponseBody0TargetsBranchMatcherType `json:"type"`
-		} `json:"branchMatcher,omitempty"`
-		BuildingAt *float32 `json:"buildingAt,omitempty"`
-		Builds     *[]struct {
-			Dest *string `json:"dest,omitempty"`
-			Src  *string `json:"src,omitempty"`
-			Use  string  `json:"use"`
-		} `json:"builds,omitempty"`
-		ChecksConclusion       *GetProjects200JSONResponseBody0TargetsChecksConclusion     `json:"checksConclusion,omitempty"`
-		ChecksState            *GetProjects200JSONResponseBody0TargetsChecksState          `json:"checksState,omitempty"`
-		ConnectBuildsEnabled   *GetProjects200JSONResponseBody0TargetsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-		ConnectConfigurationId *string                                                     `json:"connectConfigurationId,omitempty"`
-		CreatedAt              float32                                                     `json:"createdAt"`
-		CreatedIn              string                                                      `json:"createdIn"`
-		Creator                *struct {
-			Email       string  `json:"email"`
-			GithubLogin *string `json:"githubLogin,omitempty"`
-			GitlabLogin *string `json:"gitlabLogin,omitempty"`
-			Uid         string  `json:"uid"`
-			Username    string  `json:"username"`
-		} `json:"creator"`
-		DeletedAt          *float32                                      `json:"deletedAt,omitempty"`
-		DeploymentHostname string                                        `json:"deploymentHostname"`
-		Forced             *GetProjects200JSONResponseBody0TargetsForced `json:"forced,omitempty"`
-		Id                 string                                        `json:"id"`
-		Meta               *map[string]string                            `json:"meta,omitempty"`
-		MonorepoManager    *string                                       `json:"monorepoManager,omitempty"`
-		Name               string                                        `json:"name"`
-		OidcTokenClaims    *struct {
-			Aud                 string    `json:"aud"`
-			CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-			DeploymentId        *string   `json:"deployment_id,omitempty"`
-			Environment         string    `json:"environment"`
-			Iss                 string    `json:"iss"`
-			MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-			Owner               string    `json:"owner"`
-			OwnerId             string    `json:"owner_id"`
-			Plan                *string   `json:"plan,omitempty"`
-			Project             string    `json:"project"`
-			ProjectId           string    `json:"project_id"`
-			Scope               string    `json:"scope"`
-			Sub                 string    `json:"sub"`
-		} `json:"oidcTokenClaims,omitempty"`
-		Plan GetProjects200JSONResponseBody0TargetsPlan `json:"plan"`
-
-		// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-		//
-		// Example: false
-		PreviewCommentsEnabled *GetProjects200JSONResponseBody0TargetsPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-		Private                GetProjects200JSONResponseBody0TargetsPrivate                 `json:"private"`
-		ReadyAt                *float32                                                      `json:"readyAt,omitempty"`
-		ReadyState             GetProjects200JSONResponseBody0TargetsReadyState              `json:"readyState"`
-		ReadySubstate          *GetProjects200JSONResponseBody0TargetsReadySubstate          `json:"readySubstate,omitempty"`
-		RequestedAt            *float32                                                      `json:"requestedAt,omitempty"`
-		Target                 *string                                                       `json:"target,omitempty"`
-		TeamId                 *string                                                       `json:"teamId,omitempty"`
-		Type                   GetProjects200JSONResponseBody0TargetsType                    `json:"type"`
-		Url                    string                                                        `json:"url"`
-
-		// UserId Present for user creators; omitted for app/integration/system creators.
-		UserId    *string                                          `json:"userId,omitempty"`
-		WithCache *GetProjects200JSONResponseBody0TargetsWithCache `json:"withCache,omitempty"`
-	} `json:"targets,omitempty"`
-	Tier                     *GetProjects200JSONResponseBody0Tier `json:"tier,omitempty"`
-	TransferCompletedAt      *float32                             `json:"transferCompletedAt,omitempty"`
-	TransferStartedAt        *float32                             `json:"transferStartedAt,omitempty"`
-	TransferToAccountId      *string                              `json:"transferToAccountId,omitempty"`
-	TransferredFromAccountId *string                              `json:"transferredFromAccountId,omitempty"`
-	TrustedSources           *struct {
-		// EnableVercelCiSameRepository Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
-		EnableVercelCiSameRepository *GetProjects200JSONResponseBody0TrustedSourcesEnableVercelCiSameRepository `json:"enableVercelCiSameRepository,omitempty"`
-		OidcProviders                *map[string][]struct {
-			Claims map[string][]string                                              `json:"claims"`
-			Label  *string                                                          `json:"label,omitempty"`
-			To     GetProjects200JSONResponseBody_0_TrustedSources_OidcProviders_To `json:"to"`
-		} `json:"oidcProviders,omitempty"`
-		Projects *map[string]struct {
-			// CustomAllow Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
-			CustomAllow *[]struct {
-				From GetProjects200JSONResponseBody_0_TrustedSources_Projects_CustomAllow_From `json:"from"`
-				To   GetProjects200JSONResponseBody_0_TrustedSources_Projects_CustomAllow_To   `json:"to"`
-			} `json:"customAllow,omitempty"`
-			Label *string `json:"label,omitempty"`
-		} `json:"projects,omitempty"`
-	} `json:"trustedSources,omitempty"`
-	UpdatedAt    *float32 `json:"updatedAt,omitempty"`
-	WebAnalytics *struct {
-		CanceledAt *float32                                            `json:"canceledAt,omitempty"`
-		DisabledAt *float32                                            `json:"disabledAt,omitempty"`
-		EnabledAt  *float32                                            `json:"enabledAt,omitempty"`
-		HasData    *GetProjects200JSONResponseBody0WebAnalyticsHasData `json:"hasData,omitempty"`
-		Id         string                                              `json:"id"`
-	} `json:"webAnalytics,omitempty"`
-}
-
-// GetProjects200JSONResponseBody0AliasConfiguredBy defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasConfiguredBy string
-
-// GetProjects200JSONResponseBody0AliasDeploymentAliasAssigned0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentAliasAssigned0 = float32
-
-// GetProjects200JSONResponseBody0AliasDeploymentAliasAssigned1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentAliasAssigned1 bool
-
-// GetProjects200JSONResponseBody_0_Alias_Deployment_AliasAssigned defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_Alias_Deployment_AliasAssigned struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0AliasDeploymentBranchMatcherType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentBranchMatcherType string
-
-// GetProjects200JSONResponseBody0AliasDeploymentChecksConclusion defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentChecksConclusion string
-
-// GetProjects200JSONResponseBody0AliasDeploymentChecksState defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentChecksState string
-
-// GetProjects200JSONResponseBody0AliasDeploymentConnectBuildsEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentConnectBuildsEnabled bool
-
-// GetProjects200JSONResponseBody0AliasDeploymentForced defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentForced bool
-
-// GetProjects200JSONResponseBody0AliasDeploymentPlan defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentPlan string
-
-// GetProjects200JSONResponseBody0AliasDeploymentPreviewCommentsEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentPreviewCommentsEnabled bool
-
-// GetProjects200JSONResponseBody0AliasDeploymentPrivate defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentPrivate bool
-
-// GetProjects200JSONResponseBody0AliasDeploymentReadyState defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentReadyState string
-
-// GetProjects200JSONResponseBody0AliasDeploymentReadySubstate defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentReadySubstate string
-
-// GetProjects200JSONResponseBody0AliasDeploymentType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentType string
-
-// GetProjects200JSONResponseBody0AliasDeploymentWithCache defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasDeploymentWithCache bool
-
-// GetProjects200JSONResponseBody0AliasEnvironment defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasEnvironment string
-
-// GetProjects200JSONResponseBody0AliasRedirectStatusCode defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasRedirectStatusCode float32
-
-// GetProjects200JSONResponseBody0AliasTarget defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AliasTarget string
-
-// GetProjects200JSONResponseBody0AppliedCve55182Migration defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AppliedCve55182Migration bool
-
-// GetProjects200JSONResponseBody0AutoAssignCustomDomains defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AutoAssignCustomDomains bool
-
-// GetProjects200JSONResponseBody0AutoExposeSystemEnvs defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0AutoExposeSystemEnvs bool
-
-// GetProjects200JSONResponseBody0Creator0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator0 struct {
-	Type GetProjects200JSONResponseBody0Creator0Type `json:"type"`
-	User struct {
-		Id string `json:"id"`
-	} `json:"user"`
-	Via *GetProjects200JSONResponseBody_0_Creator_0_Via `json:"via"`
-}
-
-// GetProjects200JSONResponseBody0Creator0Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator0Type string
-
-// GetProjects200JSONResponseBody0Creator0Via0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator0Via0 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type GetProjects200JSONResponseBody0Creator0Via0Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0Creator0Via0Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator0Via0Type string
-
-// GetProjects200JSONResponseBody0Creator0Via1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator0Via1 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type GetProjects200JSONResponseBody0Creator0Via1Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0Creator0Via1Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator0Via1Type string
-
-// GetProjects200JSONResponseBody_0_Creator_0_Via defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_Creator_0_Via struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0Creator1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator1 struct {
-	Project struct {
-		Id string `json:"id"`
-	} `json:"project"`
-	Type GetProjects200JSONResponseBody0Creator1Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0Creator1Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator1Type string
-
-// GetProjects200JSONResponseBody0Creator2 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator2 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type GetProjects200JSONResponseBody0Creator2Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0Creator2Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator2Type string
-
-// GetProjects200JSONResponseBody0Creator3 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator3 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type GetProjects200JSONResponseBody0Creator3Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0Creator3Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator3Type string
-
-// GetProjects200JSONResponseBody0Creator4 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator4 struct {
-	Type GetProjects200JSONResponseBody0Creator4Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0Creator4Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Creator4Type string
-
-// GetProjects200JSONResponseBody_0_Creator defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_Creator struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0CustomerSupportCodeVisibility defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0CustomerSupportCodeVisibility bool
-
-// GetProjects200JSONResponseBody0DirectoryListing defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0DirectoryListing bool
-
-// GetProjects200JSONResponseBody0EnvContentHint0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint0 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint0Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint0Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint0Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint1 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint1Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint1Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint1Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint2 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint2 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint2Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint2Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint2Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint3 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint3 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint3Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint3Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint3Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint4 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint4 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint4Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint4Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint4Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint5 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint5 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint5Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint5Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint5Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint6 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint6 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint6Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint6Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint6Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint7 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint7 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint7Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint7Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint7Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint8 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint8 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint8Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint8Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint8Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint9 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint9 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint9Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint9Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint9Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint10 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint10 struct {
-	StoreId string                                              `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint10Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint10Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint10Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint11 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint11 struct {
-	StoreId string                                              `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint11Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint11Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint11Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint12 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint12 struct {
-	StoreId string                                              `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint12Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint12Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint12Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint13 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint13 struct {
-	StoreId string                                              `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint13Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint13Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint13Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint14 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint14 struct {
-	StoreId string                                              `json:"storeId"`
-	Type    GetProjects200JSONResponseBody0EnvContentHint14Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint14Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint14Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint15 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint15 struct {
-	IntegrationConfigurationId string                                              `json:"integrationConfigurationId"`
-	IntegrationId              string                                              `json:"integrationId"`
-	IntegrationProductId       string                                              `json:"integrationProductId"`
-	StoreId                    string                                              `json:"storeId"`
-	Type                       GetProjects200JSONResponseBody0EnvContentHint15Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint15Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint15Type string
-
-// GetProjects200JSONResponseBody0EnvContentHint16 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint16 struct {
-	ProjectId string                                              `json:"projectId"`
-	Type      GetProjects200JSONResponseBody0EnvContentHint16Type `json:"type"`
-}
-
-// GetProjects200JSONResponseBody0EnvContentHint16Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvContentHint16Type string
-
-// GetProjects200JSONResponseBody_0_Env_ContentHint defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_Env_ContentHint struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0EnvDecrypted defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvDecrypted bool
-
-// GetProjects200JSONResponseBody0EnvInternalContentHintType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvInternalContentHintType string
-
-// GetProjects200JSONResponseBody0EnvTarget0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvTarget0 = []string
-
-// GetProjects200JSONResponseBody0EnvTarget1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvTarget1 string
-
-// GetProjects200JSONResponseBody_0_Env_Target defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_Env_Target struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0EnvType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvType string
-
-// GetProjects200JSONResponseBody0EnvVisibility defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0EnvVisibility string
-
-// GetProjects200JSONResponseBody0Expiration0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Expiration0 struct {
-	// ExpiresAt Unix ms timestamp when the project is scheduled to expire.
-	ExpiresAt float32 `json:"expiresAt"`
-}
-
-// GetProjects200JSONResponseBody0Expiration1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Expiration1 struct {
-	// LockedAt Unix ms timestamp when the project was locked.
-	LockedAt float32 `json:"lockedAt"`
-
-	// LockedBy ID of the user, app, or integration that locked the project, or `system`.
-	LockedBy string `json:"lockedBy"`
-}
-
-// GetProjects200JSONResponseBody_0_Expiration defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_Expiration struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0Framework defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Framework string
-
-// GetProjects200JSONResponseBody0GitCommentsOnCommit defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0GitCommentsOnCommit bool
-
-// GetProjects200JSONResponseBody0GitCommentsOnPullRequest defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0GitCommentsOnPullRequest bool
-
-// GetProjects200JSONResponseBody0GitForkProtection defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0GitForkProtection bool
-
-// GetProjects200JSONResponseBody0GitProviderOptionsConsolidatedGitCommitStatusEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0GitProviderOptionsConsolidatedGitCommitStatusEnabled bool
-
-// GetProjects200JSONResponseBody0GitProviderOptionsConsolidatedGitCommitStatusPropagateFailures defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0GitProviderOptionsConsolidatedGitCommitStatusPropagateFailures bool
-
-// GetProjects200JSONResponseBody0GitProviderOptionsCreateDeployments defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0GitProviderOptionsCreateDeployments string
-
-// GetProjects200JSONResponseBody0GitProviderOptionsDisableRepositoryDispatchEvents defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0GitProviderOptionsDisableRepositoryDispatchEvents bool
-
-// GetProjects200JSONResponseBody0GitProviderOptionsGitCommitStatus defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0GitProviderOptionsGitCommitStatus bool
-
-// GetProjects200JSONResponseBody0GitProviderOptionsRequireVerifiedCommits defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0GitProviderOptionsRequireVerifiedCommits bool
-
-// GetProjects200JSONResponseBody0HasActiveBranches defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0HasActiveBranches bool
-
-// GetProjects200JSONResponseBody0InternalRoutes0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0InternalRoutes0 struct {
-	Expiry *float32 `json:"expiry,omitempty"`
-	Src    string   `json:"src"`
-	Status float32  `json:"status"`
-}
-
-// GetProjects200JSONResponseBody0InternalRoutes1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0InternalRoutes1 struct {
-	Has      []GetProjects200JSONResponseBody_0_InternalRoutes_1_Has_Item `json:"has"`
-	Mitigate struct {
-		Action GetProjects200JSONResponseBody0InternalRoutes1MitigateAction `json:"action"`
-	} `json:"mitigate"`
-	Src *string `json:"src,omitempty"`
-}
-
-// GetProjects200JSONResponseBody0InternalRoutes1Has0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0InternalRoutes1Has0 struct {
-	Key   GetProjects200JSONResponseBody0InternalRoutes1Has0Key  `json:"key"`
-	Type  GetProjects200JSONResponseBody0InternalRoutes1Has0Type `json:"type"`
-	Value struct {
-		Eq string `json:"eq"`
-	} `json:"value"`
-}
-
-// GetProjects200JSONResponseBody0InternalRoutes1Has0Key defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0InternalRoutes1Has0Key string
-
-// GetProjects200JSONResponseBody0InternalRoutes1Has0Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0InternalRoutes1Has0Type string
-
-// GetProjects200JSONResponseBody0InternalRoutes1Has1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0InternalRoutes1Has1 struct {
-	Type  GetProjects200JSONResponseBody0InternalRoutes1Has1Type `json:"type"`
-	Value struct {
-		Eq string `json:"eq"`
-	} `json:"value"`
-}
-
-// GetProjects200JSONResponseBody0InternalRoutes1Has1Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0InternalRoutes1Has1Type string
-
-// GetProjects200JSONResponseBody_0_InternalRoutes_1_Has_Item defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_InternalRoutes_1_Has_Item struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0InternalRoutes1MitigateAction defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0InternalRoutes1MitigateAction string
-
-// GetProjects200JSONResponseBody_0_InternalRoutes_Item defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_InternalRoutes_Item struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0IpBucketsDefault defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0IpBucketsDefault bool
-
-// GetProjects200JSONResponseBody0LatestDeploymentsAliasAssigned0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsAliasAssigned0 = float32
-
-// GetProjects200JSONResponseBody0LatestDeploymentsAliasAssigned1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsAliasAssigned1 bool
-
-// GetProjects200JSONResponseBody_0_LatestDeployments_AliasAssigned defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_LatestDeployments_AliasAssigned struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0LatestDeploymentsBranchMatcherType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsBranchMatcherType string
-
-// GetProjects200JSONResponseBody0LatestDeploymentsChecksConclusion defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsChecksConclusion string
-
-// GetProjects200JSONResponseBody0LatestDeploymentsChecksState defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsChecksState string
-
-// GetProjects200JSONResponseBody0LatestDeploymentsConnectBuildsEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsConnectBuildsEnabled bool
-
-// GetProjects200JSONResponseBody0LatestDeploymentsForced defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsForced bool
-
-// GetProjects200JSONResponseBody0LatestDeploymentsPlan defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsPlan string
-
-// GetProjects200JSONResponseBody0LatestDeploymentsPreviewCommentsEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsPreviewCommentsEnabled bool
-
-// GetProjects200JSONResponseBody0LatestDeploymentsPrivate defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsPrivate bool
-
-// GetProjects200JSONResponseBody0LatestDeploymentsReadyState defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsReadyState string
-
-// GetProjects200JSONResponseBody0LatestDeploymentsReadySubstate defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsReadySubstate string
-
-// GetProjects200JSONResponseBody0LatestDeploymentsType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsType string
-
-// GetProjects200JSONResponseBody0LatestDeploymentsWithCache defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0LatestDeploymentsWithCache bool
-
-// GetProjects200JSONResponseBody0Link0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link0 struct {
-	CreatedAt   *float32 `json:"createdAt,omitempty"`
-	DeployHooks []struct {
-		CreatedAt *float32 `json:"createdAt,omitempty"`
-		Id        string   `json:"id"`
-		Name      string   `json:"name"`
-		Ref       string   `json:"ref"`
-		Url       string   `json:"url"`
-	} `json:"deployHooks"`
-	GitCredentialId  string   `json:"gitCredentialId"`
-	Org              string   `json:"org"`
-	ProductionBranch string   `json:"productionBranch"`
-	Repo             *string  `json:"repo,omitempty"`
-	RepoId           *float32 `json:"repoId,omitempty"`
-
-	// RepoOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
-	RepoOwnerId *float32                                        `json:"repoOwnerId,omitempty"`
-	Sourceless  *GetProjects200JSONResponseBody0Link0Sourceless `json:"sourceless,omitempty"`
-	Type        GetProjects200JSONResponseBody0Link0Type        `json:"type"`
-	UpdatedAt   *float32                                        `json:"updatedAt,omitempty"`
-}
-
-// GetProjects200JSONResponseBody0Link0Sourceless defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link0Sourceless bool
-
-// GetProjects200JSONResponseBody0Link0Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link0Type string
-
-// GetProjects200JSONResponseBody0Link1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link1 struct {
-	CreatedAt   *float32 `json:"createdAt,omitempty"`
-	DeployHooks []struct {
-		CreatedAt *float32 `json:"createdAt,omitempty"`
-		Id        string   `json:"id"`
-		Name      string   `json:"name"`
-		Ref       string   `json:"ref"`
-		Url       string   `json:"url"`
-	} `json:"deployHooks"`
-	GitCredentialId  string   `json:"gitCredentialId"`
-	Org              string   `json:"org"`
-	ProductionBranch string   `json:"productionBranch"`
-	Repo             *string  `json:"repo,omitempty"`
-	RepoId           *float32 `json:"repoId,omitempty"`
-
-	// RepoOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
-	RepoOwnerId *float32                                        `json:"repoOwnerId,omitempty"`
-	Sourceless  *GetProjects200JSONResponseBody0Link1Sourceless `json:"sourceless,omitempty"`
-	Type        GetProjects200JSONResponseBody0Link1Type        `json:"type"`
-	UpdatedAt   *float32                                        `json:"updatedAt,omitempty"`
-}
-
-// GetProjects200JSONResponseBody0Link1Sourceless defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link1Sourceless bool
-
-// GetProjects200JSONResponseBody0Link1Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link1Type string
-
-// GetProjects200JSONResponseBody0Link2 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link2 struct {
-	CreatedAt   *float32 `json:"createdAt,omitempty"`
-	DeployHooks []struct {
-		CreatedAt *float32 `json:"createdAt,omitempty"`
-		Id        string   `json:"id"`
-		Name      string   `json:"name"`
-		Ref       string   `json:"ref"`
-		Url       string   `json:"url"`
-	} `json:"deployHooks"`
-	GitCredentialId  string   `json:"gitCredentialId"`
-	Host             string   `json:"host"`
-	Org              string   `json:"org"`
-	ProductionBranch string   `json:"productionBranch"`
-	Repo             *string  `json:"repo,omitempty"`
-	RepoId           *float32 `json:"repoId,omitempty"`
-
-	// RepoOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
-	RepoOwnerId *float32                                        `json:"repoOwnerId,omitempty"`
-	Sourceless  *GetProjects200JSONResponseBody0Link2Sourceless `json:"sourceless,omitempty"`
-	Type        GetProjects200JSONResponseBody0Link2Type        `json:"type"`
-	UpdatedAt   *float32                                        `json:"updatedAt,omitempty"`
-}
-
-// GetProjects200JSONResponseBody0Link2Sourceless defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link2Sourceless bool
-
-// GetProjects200JSONResponseBody0Link2Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link2Type string
-
-// GetProjects200JSONResponseBody0Link3 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link3 struct {
-	CreatedAt   *float32 `json:"createdAt,omitempty"`
-	DeployHooks []struct {
-		CreatedAt *float32 `json:"createdAt,omitempty"`
-		Id        string   `json:"id"`
-		Name      string   `json:"name"`
-		Ref       string   `json:"ref"`
-		Url       string   `json:"url"`
-	} `json:"deployHooks"`
-	GitCredentialId          string `json:"gitCredentialId"`
-	ProductionBranch         string `json:"productionBranch"`
-	ProjectId                string `json:"projectId"`
-	ProjectName              string `json:"projectName"`
-	ProjectNameWithNamespace string `json:"projectNameWithNamespace"`
-	ProjectNamespace         string `json:"projectNamespace"`
-
-	// ProjectOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes. This is the id of the top level group that a namespace belongs to. Gitlab supports group nesting (up to 20 levels).
-	ProjectOwnerId *float32                                        `json:"projectOwnerId,omitempty"`
-	ProjectUrl     string                                          `json:"projectUrl"`
-	Sourceless     *GetProjects200JSONResponseBody0Link3Sourceless `json:"sourceless,omitempty"`
-	Type           GetProjects200JSONResponseBody0Link3Type        `json:"type"`
-	UpdatedAt      *float32                                        `json:"updatedAt,omitempty"`
-}
-
-// GetProjects200JSONResponseBody0Link3Sourceless defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link3Sourceless bool
-
-// GetProjects200JSONResponseBody0Link3Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link3Type string
-
-// GetProjects200JSONResponseBody0Link4 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link4 struct {
-	CreatedAt   *float32 `json:"createdAt,omitempty"`
-	DeployHooks []struct {
-		CreatedAt *float32 `json:"createdAt,omitempty"`
-		Id        string   `json:"id"`
-		Name      string   `json:"name"`
-		Ref       string   `json:"ref"`
-		Url       string   `json:"url"`
-	} `json:"deployHooks"`
-	GitCredentialId  string                                          `json:"gitCredentialId"`
-	Name             string                                          `json:"name"`
-	Owner            string                                          `json:"owner"`
-	ProductionBranch string                                          `json:"productionBranch"`
-	Slug             string                                          `json:"slug"`
-	Sourceless       *GetProjects200JSONResponseBody0Link4Sourceless `json:"sourceless,omitempty"`
-	Type             GetProjects200JSONResponseBody0Link4Type        `json:"type"`
-	UpdatedAt        *float32                                        `json:"updatedAt,omitempty"`
-	Uuid             string                                          `json:"uuid"`
-	WorkspaceUuid    string                                          `json:"workspaceUuid"`
-}
-
-// GetProjects200JSONResponseBody0Link4Sourceless defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link4Sourceless bool
-
-// GetProjects200JSONResponseBody0Link4Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link4Type string
-
-// GetProjects200JSONResponseBody0Link5 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link5 struct {
-	CreatedAt   *float32 `json:"createdAt,omitempty"`
-	DeployHooks []struct {
-		CreatedAt *float32 `json:"createdAt,omitempty"`
-		Id        string   `json:"id"`
-		Name      string   `json:"name"`
-		Ref       string   `json:"ref"`
-		Url       string   `json:"url"`
-	} `json:"deployHooks"`
-	GitCredentialId  string                                          `json:"gitCredentialId"`
-	Org              string                                          `json:"org"`
-	ProductionBranch string                                          `json:"productionBranch"`
-	Repo             string                                          `json:"repo"`
-	RepoId           string                                          `json:"repoId"`
-	Sourceless       *GetProjects200JSONResponseBody0Link5Sourceless `json:"sourceless,omitempty"`
-	Type             GetProjects200JSONResponseBody0Link5Type        `json:"type"`
-	UpdatedAt        *float32                                        `json:"updatedAt,omitempty"`
-}
-
-// GetProjects200JSONResponseBody0Link5Sourceless defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link5Sourceless bool
-
-// GetProjects200JSONResponseBody0Link5Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link5Type string
-
-// GetProjects200JSONResponseBody0Link6 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link6 struct {
-	CreatedAt   *float32 `json:"createdAt,omitempty"`
-	DeployHooks []struct {
-		CreatedAt *float32 `json:"createdAt,omitempty"`
-		Id        string   `json:"id"`
-		Name      string   `json:"name"`
-		Ref       string   `json:"ref"`
-		Url       string   `json:"url"`
-	} `json:"deployHooks"`
-	GitCredentialId  string                                          `json:"gitCredentialId"`
-	Org              string                                          `json:"org"`
-	ProductionBranch string                                          `json:"productionBranch"`
-	Repo             string                                          `json:"repo"`
-	RepoId           string                                          `json:"repoId"`
-	Sourceless       *GetProjects200JSONResponseBody0Link6Sourceless `json:"sourceless,omitempty"`
-	Type             GetProjects200JSONResponseBody0Link6Type        `json:"type"`
-	UpdatedAt        *float32                                        `json:"updatedAt,omitempty"`
-}
-
-// GetProjects200JSONResponseBody0Link6Sourceless defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link6Sourceless bool
-
-// GetProjects200JSONResponseBody0Link6Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link6Type string
-
-// GetProjects200JSONResponseBody0Link7 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link7 struct {
-	CreatedAt   *float32 `json:"createdAt,omitempty"`
-	DeployHooks []struct {
-		CreatedAt *float32 `json:"createdAt,omitempty"`
-		Id        string   `json:"id"`
-		Name      string   `json:"name"`
-		Ref       string   `json:"ref"`
-		Url       string   `json:"url"`
-	} `json:"deployHooks"`
-	GitCredentialId string `json:"gitCredentialId"`
-
-	// Owner Owner (namespace) slug, e.g. `acme`.
-	Owner string `json:"owner"`
-
-	// OwnerId Origin namespace id (`ns_…`) of the owner.
-	OwnerId          string `json:"ownerId"`
-	ProductionBranch string `json:"productionBranch"`
-	Repo             string `json:"repo"`
-
-	// RepoId Origin repository id.
-	RepoId     string                                          `json:"repoId"`
-	Sourceless *GetProjects200JSONResponseBody0Link7Sourceless `json:"sourceless,omitempty"`
-	Type       GetProjects200JSONResponseBody0Link7Type        `json:"type"`
-	UpdatedAt  *float32                                        `json:"updatedAt,omitempty"`
-}
-
-// GetProjects200JSONResponseBody0Link7Sourceless defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link7Sourceless bool
-
-// GetProjects200JSONResponseBody0Link7Type defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Link7Type string
-
-// GetProjects200JSONResponseBody_0_Link defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_Link struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0Live defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Live bool
-
-// GetProjects200JSONResponseBody0NodeVersion defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0NodeVersion string
-
-// GetProjects200JSONResponseBody0OidcTokenConfigEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0OidcTokenConfigEnabled bool
-
-// GetProjects200JSONResponseBody0OidcTokenConfigIssuerMode defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0OidcTokenConfigIssuerMode string
-
-// GetProjects200JSONResponseBody0PassportDeploymentType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0PassportDeploymentType string
-
-// GetProjects200JSONResponseBody0Paused defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0Paused bool
-
-// GetProjects200JSONResponseBody0ResourceConfigBuildMachineElasticReason defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigBuildMachineElasticReason string
-
-// GetProjects200JSONResponseBody0ResourceConfigBuildMachineElasticTransitionDirection defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigBuildMachineElasticTransitionDirection string
-
-// GetProjects200JSONResponseBody0ResourceConfigBuildMachineSelection defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigBuildMachineSelection string
-
-// GetProjects200JSONResponseBody0ResourceConfigBuildMachineType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigBuildMachineType string
-
-// GetProjects200JSONResponseBody0ResourceConfigBuildQueueConfiguration defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigBuildQueueConfiguration string
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0 struct {
-	Cores  GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0Cores  `json:"cores"`
-	Label  GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0Label  `json:"label"`
-	Memory GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0Memory `json:"memory"`
-}
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0Cores defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0Cores float32
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0Label defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0Label string
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0Memory defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine0Memory float32
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1 struct {
-	Cores  GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1Cores  `json:"cores"`
-	Label  GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1Label  `json:"label"`
-	Memory GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1Memory `json:"memory"`
-}
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1Cores defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1Cores float32
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1Label defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1Label string
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1Memory defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine1Memory float32
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2 struct {
-	Cores  GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2Cores  `json:"cores"`
-	Label  GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2Label  `json:"label"`
-	Memory GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2Memory `json:"memory"`
-}
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2Cores defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2Cores float32
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2Label defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2Label string
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2Memory defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine2Memory float32
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3 defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3 struct {
-	Cores  GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3Cores  `json:"cores"`
-	Label  GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3Label  `json:"label"`
-	Memory GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3Memory `json:"memory"`
-}
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3Cores defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3Cores float32
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3Label defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3Label string
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3Memory defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticBuildMachine3Memory float32
-
-// GetProjects200JSONResponseBody_0_ResourceConfig_ElasticBuildMachine defines parameters for GetProjects.
-type GetProjects200JSONResponseBody_0_ResourceConfig_ElasticBuildMachine struct {
-	union json.RawMessage
-}
-
-// GetProjects200JSONResponseBody0ResourceConfigElasticConcurrencyEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigElasticConcurrencyEnabled bool
-
-// GetProjects200JSONResponseBody0ResourceConfigEnableFunctionsBeta defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigEnableFunctionsBeta bool
-
-// GetProjects200JSONResponseBody0ResourceConfigFluid defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigFluid bool
-
-// GetProjects200JSONResponseBody0ResourceConfigFunctionDefaultMemoryType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigFunctionDefaultMemoryType string
-
-// GetProjects200JSONResponseBody0ResourceConfigFunctionZeroConfigFailover defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigFunctionZeroConfigFailover bool
-
-// GetProjects200JSONResponseBody0ResourceConfigIsNSNBDisabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0ResourceConfigIsNSNBDisabled bool
-
-// GetProjects200JSONResponseBody0RollingReleaseCanaryResponseHeader defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0RollingReleaseCanaryResponseHeader bool
-
-// GetProjects200JSONResponseBody0RollingReleaseStagesLinearShift defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0RollingReleaseStagesLinearShift bool
-
-// GetProjects200JSONResponseBody0RollingReleaseStagesRequireApproval defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0RollingReleaseStagesRequireApproval bool
-
-// GetProjects200JSONResponseBody0SecurityAttackModeEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0SecurityAttackModeEnabled bool
-
-// GetProjects200JSONResponseBody0SecurityBotIdEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0SecurityBotIdEnabled bool
-
-// GetProjects200JSONResponseBody0SecurityFirewallEnabled defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0SecurityFirewallEnabled bool
-
-// GetProjects200JSONResponseBody0SecurityFirewallRoutesHandle defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0SecurityFirewallRoutesHandle string
-
-// GetProjects200JSONResponseBody0SecurityFirewallRoutesHasType defines parameters for GetProjects.
-type GetProjects200JSONResponseBody0SecurityFirewallRoutesHasType string

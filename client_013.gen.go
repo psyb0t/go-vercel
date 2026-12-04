@@ -6,10 +6,2460 @@ package vercel
 import (
 	"encoding/json"
 	"fmt"
-	"time"
 
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
+
+// GetDeployment200JSONResponseBody1GitSource8Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource8Type string
+
+// GetDeployment200JSONResponseBody1GitSource9 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource9 struct {
+	CommitMetadata *struct {
+		Author struct {
+			Date  string `json:"date"`
+			Email string `json:"email"`
+			Name  string `json:"name"`
+		} `json:"author"`
+		Committer struct {
+			Date  string `json:"date"`
+			Email string `json:"email"`
+			Name  string `json:"name"`
+		} `json:"committer"`
+		Message string `json:"message"`
+	} `json:"commitMetadata,omitempty"`
+	Org          *string                                         `json:"org,omitempty"`
+	PrId         *float32                                        `json:"prId,omitempty"`
+	Ref          *string                                         `json:"ref,omitempty"`
+	Repo         *string                                         `json:"repo,omitempty"`
+	RepoId       string                                          `json:"repoId"`
+	RepoPushedAt *float32                                        `json:"repoPushedAt,omitempty"`
+	Sha          string                                          `json:"sha"`
+	Type         GetDeployment200JSONResponseBody1GitSource9Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource9Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource9Type string
+
+// GetDeployment200JSONResponseBody1GitSource10 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource10 struct {
+	// Owner Owner (namespace) slug.
+	Owner *string  `json:"owner,omitempty"`
+	PrId  *float32 `json:"prId,omitempty"`
+	Ref   *string  `json:"ref,omitempty"`
+	Repo  *string  `json:"repo,omitempty"`
+
+	// RepoId Origin repository id.
+	RepoId string                                           `json:"repoId"`
+	Sha    *string                                          `json:"sha,omitempty"`
+	Type   GetDeployment200JSONResponseBody1GitSource10Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource10Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource10Type string
+
+// GetDeployment200JSONResponseBody1GitSource11 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource11 struct {
+	// ApiBaseUrl Base URL for repository API calls at the processing primary placement.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for build-container.
+	CloneUrl *string `json:"cloneUrl,omitempty"`
+
+	// EntireCloneUrl Entire remote-helper clone URL.
+	EntireCloneUrl *string `json:"entireCloneUrl,omitempty"`
+
+	// Owner Entire project/repository slug pieces, hydrated from the linked project.
+	Owner *string `json:"owner,omitempty"`
+
+	// Path Entire web/repository path such as `/et/acme/api`.
+	Path *string  `json:"path,omitempty"`
+	PrId *float32 `json:"prId,omitempty"`
+	Ref  *string  `json:"ref,omitempty"`
+	Repo *string  `json:"repo,omitempty"`
+
+	// RepoId Stable Entire repository id.
+	RepoId string                                           `json:"repoId"`
+	Sha    *string                                          `json:"sha,omitempty"`
+	Type   GetDeployment200JSONResponseBody1GitSource11Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource11Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource11Type string
+
+// GetDeployment200JSONResponseBody1GitSource12 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource12 struct {
+	GitUrl string                                           `json:"gitUrl"`
+	Ref    string                                           `json:"ref"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody1GitSource12Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource12Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource12Type string
+
+// GetDeployment200JSONResponseBody1GitSource13 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource13 struct {
+	Org    *string                                          `json:"org,omitempty"`
+	Ref    string                                           `json:"ref"`
+	Repo   *string                                          `json:"repo,omitempty"`
+	RepoId float32                                          `json:"repoId"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody1GitSource13Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource13Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource13Type string
+
+// GetDeployment200JSONResponseBody1GitSource14 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource14 struct {
+	Host   string                                           `json:"host"`
+	Org    *string                                          `json:"org,omitempty"`
+	Ref    string                                           `json:"ref"`
+	Repo   *string                                          `json:"repo,omitempty"`
+	RepoId float32                                          `json:"repoId"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody1GitSource14Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource14Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource14Type string
+
+// GetDeployment200JSONResponseBody1GitSource15 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource15 struct {
+	Org    *string                                          `json:"org,omitempty"`
+	Ref    string                                           `json:"ref"`
+	Repo   *string                                          `json:"repo,omitempty"`
+	RepoId float32                                          `json:"repoId"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody1GitSource15Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource15Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource15Type string
+
+// GetDeployment200JSONResponseBody1GitSource16 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource16 struct {
+	ProjectId float32                                          `json:"projectId"`
+	Ref       string                                           `json:"ref"`
+	Sha       string                                           `json:"sha"`
+	Type      GetDeployment200JSONResponseBody1GitSource16Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource16Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource16Type string
+
+// GetDeployment200JSONResponseBody1GitSource17 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource17 struct {
+	Owner         *string                                          `json:"owner,omitempty"`
+	Ref           string                                           `json:"ref"`
+	RepoUuid      string                                           `json:"repoUuid"`
+	Sha           string                                           `json:"sha"`
+	Slug          *string                                          `json:"slug,omitempty"`
+	Type          GetDeployment200JSONResponseBody1GitSource17Type `json:"type"`
+	WorkspaceUuid string                                           `json:"workspaceUuid"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource17Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource17Type string
+
+// GetDeployment200JSONResponseBody1GitSource18 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource18 struct {
+	CommitMetadata *struct {
+		Author struct {
+			Date  string `json:"date"`
+			Email string `json:"email"`
+			Name  string `json:"name"`
+		} `json:"author"`
+		Committer struct {
+			Date  string `json:"date"`
+			Email string `json:"email"`
+			Name  string `json:"name"`
+		} `json:"committer"`
+		Message string `json:"message"`
+	} `json:"commitMetadata,omitempty"`
+	Org          string                                           `json:"org"`
+	Ref          string                                           `json:"ref"`
+	Repo         string                                           `json:"repo"`
+	RepoId       *string                                          `json:"repoId,omitempty"`
+	RepoPushedAt *float32                                         `json:"repoPushedAt,omitempty"`
+	Sha          string                                           `json:"sha"`
+	Type         GetDeployment200JSONResponseBody1GitSource18Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource18Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource18Type string
+
+// GetDeployment200JSONResponseBody1GitSource19 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource19 struct {
+	Owner  string                                           `json:"owner"`
+	Ref    string                                           `json:"ref"`
+	Repo   string                                           `json:"repo"`
+	RepoId string                                           `json:"repoId"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody1GitSource19Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource19Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource19Type string
+
+// GetDeployment200JSONResponseBody1GitSource20 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource20 struct {
+	ApiBaseUrl     *string                                          `json:"apiBaseUrl,omitempty"`
+	CloneUrl       *string                                          `json:"cloneUrl,omitempty"`
+	EntireCloneUrl *string                                          `json:"entireCloneUrl,omitempty"`
+	Owner          string                                           `json:"owner"`
+	Path           *string                                          `json:"path,omitempty"`
+	Ref            string                                           `json:"ref"`
+	Repo           string                                           `json:"repo"`
+	RepoId         string                                           `json:"repoId"`
+	Sha            string                                           `json:"sha"`
+	Type           GetDeployment200JSONResponseBody1GitSource20Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource20Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource20Type string
+
+// GetDeployment200JSONResponseBody_1_GitSource defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_GitSource struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1ImagesContentDispositionType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ImagesContentDispositionType string
+
+// GetDeployment200JSONResponseBody1ImagesDangerouslyAllowSVG defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ImagesDangerouslyAllowSVG bool
+
+// GetDeployment200JSONResponseBody1ImagesFormats defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ImagesFormats string
+
+// GetDeployment200JSONResponseBody1ImagesRemotePatternsProtocol defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ImagesRemotePatternsProtocol string
+
+// GetDeployment200JSONResponseBody1IntegrationsStatus defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1IntegrationsStatus string
+
+// GetDeployment200JSONResponseBody1IsFirstBranchDeployment defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1IsFirstBranchDeployment bool
+
+// GetDeployment200JSONResponseBody1IsInConcurrentBuildsQueue defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1IsInConcurrentBuildsQueue bool
+
+// GetDeployment200JSONResponseBody1IsInSystemBuildsQueue defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1IsInSystemBuildsQueue bool
+
+// GetDeployment200JSONResponseBody1IsInstantStatic defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1IsInstantStatic bool
+
+// GetDeployment200JSONResponseBody1LambdasReadyState defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1LambdasReadyState string
+
+// GetDeployment200JSONResponseBody1ManualProvisioningState defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ManualProvisioningState string
+
+// GetDeployment200JSONResponseBody1Microfrontends0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Microfrontends0 struct {
+	// DefaultAppProjectName The project name of the default app of this deployment's microfrontends group.
+	DefaultAppProjectName string `json:"defaultAppProjectName"`
+
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI.
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// GroupIds The group of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                      `json:"groupIds"`
+	IsDefaultApp *GetDeployment200JSONResponseBody1Microfrontends0IsDefaultApp `json:"isDefaultApp,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Microfrontends0IsDefaultApp defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Microfrontends0IsDefaultApp bool
+
+// GetDeployment200JSONResponseBody1Microfrontends1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Microfrontends1 struct {
+	// DefaultAppProjectName The project name of the default app of this deployment's microfrontends group.
+	DefaultAppProjectName string `json:"defaultAppProjectName"`
+
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI.
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// GroupIds The group of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                     `json:"groupIds"`
+	IsDefaultApp GetDeployment200JSONResponseBody1Microfrontends1IsDefaultApp `json:"isDefaultApp"`
+
+	// MfeConfigUploadState The result of the microfrontends config upload during deployment creation / build. Only set for default app deployments. The config upload is attempted during deployment create, and then again during the build. If the config is not in the root directory, or the deployment is prebuilt, the config cannot be uploaded during deployment create. The upload during deployment build finds the config even if it's not in the root directory, as it has access to all files. Uploading the config during create is ideal, as then all child deployments are guaranteed to have access to the default app deployment config even if the default app has not yet started building. If the config is not uploaded, the child app will show as building until the config has been uploaded during the default app build. - `success` - The config was uploaded successfully, either when the deployment was created or during the build. - `waiting_on_build` - The config could not be uploaded during deployment create, will be attempted again during the build. - `no_config` - No config was found. Only set once the build has not found the config in any of the deployment's files. - `undefined` - Legacy deployments, or there was an error uploading the config during deployment create.
+	MfeConfigUploadState *GetDeployment200JSONResponseBody1Microfrontends1MfeConfigUploadState `json:"mfeConfigUploadState,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Microfrontends1IsDefaultApp defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Microfrontends1IsDefaultApp bool
+
+// GetDeployment200JSONResponseBody1Microfrontends1MfeConfigUploadState defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Microfrontends1MfeConfigUploadState string
+
+// GetDeployment200JSONResponseBody_1_Microfrontends defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Microfrontends struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1NodeVersion defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1NodeVersion string
+
+// GetDeployment200JSONResponseBody1OomReport defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1OomReport string
+
+// GetDeployment200JSONResponseBody1Plan defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Plan string
+
+// GetDeployment200JSONResponseBody1PlatformOriginType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1PlatformOriginType string
+
+// GetDeployment200JSONResponseBody1Prebuilt defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Prebuilt bool
+
+// GetDeployment200JSONResponseBody1PreviewCommentsEnabled defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1PreviewCommentsEnabled bool
+
+// GetDeployment200JSONResponseBody1ProjectSettingsFramework defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ProjectSettingsFramework string
+
+// GetDeployment200JSONResponseBody1ProjectSettingsNodeVersion defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ProjectSettingsNodeVersion string
+
+// GetDeployment200JSONResponseBody1ProjectSettingsSpeedInsightsHasData defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ProjectSettingsSpeedInsightsHasData bool
+
+// GetDeployment200JSONResponseBody1ProjectSettingsWebAnalyticsHasData defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ProjectSettingsWebAnalyticsHasData bool
+
+// GetDeployment200JSONResponseBody1Public defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Public bool
+
+// GetDeployment200JSONResponseBody1ReadyState defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ReadyState string
+
+// GetDeployment200JSONResponseBody1ReadySubstate defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ReadySubstate string
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0 struct {
+	// Cores Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
+	Cores *float32 `json:"cores,omitempty"`
+
+	// DefaultPurchaseType The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type.
+	DefaultPurchaseType *GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0DefaultPurchaseType `json:"defaultPurchaseType,omitempty"`
+
+	// MachineSelectionType The build ran on an elastic machine. Drives billing.
+	MachineSelectionType GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0MachineSelectionType `json:"machineSelectionType"`
+
+	// Memory Build memory, in MiB. Deployment creation sets the requested value; dispatch replaces it with the memory assigned by routing.
+	Memory *float32 `json:"memory,omitempty"`
+
+	// PurchaseType Machine type purchased for this build. `basic` is the 2vCPU tier, recorded so the build pipeline can detect a basic build without consulting the project.
+	PurchaseType *GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0PurchaseType `json:"purchaseType,omitempty"`
+
+	// SelectionSource The setting which selected the build machine when the deployment was created. Frozen here so later project or team changes do not rewrite its history.
+	SelectionSource *GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0SelectionSource `json:"selectionSource,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0DefaultPurchaseType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0DefaultPurchaseType string
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0MachineSelectionType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0MachineSelectionType string
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0PurchaseType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0PurchaseType string
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0SelectionSource defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0SelectionSource string
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1 struct {
+	// Cores Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
+	Cores *float32 `json:"cores,omitempty"`
+
+	// DefaultPurchaseType The build machine tier included with the customer's plan. For most customers this is standard; enhanced entitlements include enhanced, while `none` means every build is billed at its purchase type.
+	DefaultPurchaseType *GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1DefaultPurchaseType `json:"defaultPurchaseType,omitempty"`
+
+	// MachineSelectionType The build ran on a fixed machine. Drives billing.
+	MachineSelectionType *GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1MachineSelectionType `json:"machineSelectionType,omitempty"`
+
+	// Memory Build memory, in MiB. Deployment creation sets the requested value; dispatch replaces it with the memory assigned by routing.
+	Memory *float32 `json:"memory,omitempty"`
+
+	// PurchaseType Machine type purchased for this build.
+	PurchaseType *GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1PurchaseType `json:"purchaseType,omitempty"`
+
+	// SelectionSource The setting which selected the build machine when the deployment was created. Frozen here so later project or team changes do not rewrite its history.
+	SelectionSource *GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1SelectionSource `json:"selectionSource,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1DefaultPurchaseType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1DefaultPurchaseType string
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1MachineSelectionType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1MachineSelectionType string
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1PurchaseType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1PurchaseType string
+
+// GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1SelectionSource defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1SelectionSource string
+
+// GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Routes0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0 struct {
+	CaseSensitive *GetDeployment200JSONResponseBody1Routes0CaseSensitive   `json:"caseSensitive,omitempty"`
+	Check         *GetDeployment200JSONResponseBody1Routes0Check           `json:"check,omitempty"`
+	Continue      *GetDeployment200JSONResponseBody1Routes0Continue        `json:"continue,omitempty"`
+	Dest          *string                                                  `json:"dest,omitempty"`
+	Destination   *GetDeployment200JSONResponseBody_1_Routes_0_Destination `json:"destination,omitempty"`
+	Env           *[]string                                                `json:"env,omitempty"`
+	Has           *[]GetDeployment200JSONResponseBody_1_Routes_0_Has_Item  `json:"has,omitempty"`
+	Headers       *map[string]string                                       `json:"headers,omitempty"`
+	Important     *GetDeployment200JSONResponseBody1Routes0Important       `json:"important,omitempty"`
+	Locale        *struct {
+		Cookie   *string            `json:"cookie,omitempty"`
+		Redirect *map[string]string `json:"redirect,omitempty"`
+	} `json:"locale,omitempty"`
+	Methods *[]string `json:"methods,omitempty"`
+
+	// Middleware A middleware index in the `middleware` key under the build result
+	Middleware *float32 `json:"middleware,omitempty"`
+
+	// MiddlewarePath A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+	MiddlewarePath *string `json:"middlewarePath,omitempty"`
+
+	// MiddlewareRawSrc The original middleware matchers.
+	MiddlewareRawSrc *[]string                                                   `json:"middlewareRawSrc,omitempty"`
+	Missing          *[]GetDeployment200JSONResponseBody_1_Routes_0_Missing_Item `json:"missing,omitempty"`
+	Mitigate         *struct {
+		Action GetDeployment200JSONResponseBody1Routes0MitigateAction `json:"action"`
+	} `json:"mitigate,omitempty"`
+	Override                  *GetDeployment200JSONResponseBody1Routes0Override                  `json:"override,omitempty"`
+	RespectOriginCacheControl *GetDeployment200JSONResponseBody1Routes0RespectOriginCacheControl `json:"respectOriginCacheControl,omitempty"`
+
+	// Source Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination` may also be a service-targeted object, in which case routing is delegated into the named service's internal route table and the object is preserved as-is (not folded into `dest`).
+	Source     *string                                                        `json:"source,omitempty"`
+	Src        string                                                         `json:"src"`
+	Status     *float32                                                       `json:"status,omitempty"`
+	StatusCode *float32                                                       `json:"statusCode,omitempty"`
+	Transforms *[]GetDeployment200JSONResponseBody_1_Routes_0_Transforms_Item `json:"transforms,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0CaseSensitive defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0CaseSensitive bool
+
+// GetDeployment200JSONResponseBody1Routes0Check defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Check bool
+
+// GetDeployment200JSONResponseBody1Routes0Continue defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Continue bool
+
+// GetDeployment200JSONResponseBody1Routes0Destination0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Destination0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Destination1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Destination1 struct {
+	// Path Routing-only path used to select a route inside the target service.
+	Path    *string `json:"path,omitempty"`
+	Service string  `json:"service"`
+
+	// Type Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
+	Type *GetDeployment200JSONResponseBody1Routes0Destination1Type `json:"type,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Destination1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Destination1Type string
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Destination defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Destination struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Routes0Has0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has0 struct {
+	Type  GetDeployment200JSONResponseBody1Routes0Has0Type        `json:"type"`
+	Value GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value `json:"value"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Has0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has0Type string
+
+// GetDeployment200JSONResponseBody1Routes0Has0Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has0Value0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Has0Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has0Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                      `json:"gt,omitempty"`
+	Gte  *float32                                                      `json:"gte,omitempty"`
+	Inc  *[]string                                                     `json:"inc,omitempty"`
+	Lt   *float32                                                      `json:"lt,omitempty"`
+	Lte  *float32                                                      `json:"lte,omitempty"`
+	Neq  *string                                                       `json:"neq,omitempty"`
+	Ninc *[]string                                                     `json:"ninc,omitempty"`
+	Pre  *string                                                       `json:"pre,omitempty"`
+	Re   *string                                                       `json:"re,omitempty"`
+	Suf  *string                                                       `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Has0Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has0Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Has0Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has0Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Routes0Has1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has1 struct {
+	Key   string                                                   `json:"key"`
+	Type  GetDeployment200JSONResponseBody1Routes0Has1Type         `json:"type"`
+	Value *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value `json:"value,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Has1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has1Type string
+
+// GetDeployment200JSONResponseBody1Routes0Has1Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has1Value0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Has1Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has1Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                      `json:"gt,omitempty"`
+	Gte  *float32                                                      `json:"gte,omitempty"`
+	Inc  *[]string                                                     `json:"inc,omitempty"`
+	Lt   *float32                                                      `json:"lt,omitempty"`
+	Lte  *float32                                                      `json:"lte,omitempty"`
+	Neq  *string                                                       `json:"neq,omitempty"`
+	Ninc *[]string                                                     `json:"ninc,omitempty"`
+	Pre  *string                                                       `json:"pre,omitempty"`
+	Re   *string                                                       `json:"re,omitempty"`
+	Suf  *string                                                       `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Has1Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has1Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Has1Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Has1Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Has_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Has_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Routes0Important defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Important bool
+
+// GetDeployment200JSONResponseBody1Routes0Missing0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing0 struct {
+	Type  GetDeployment200JSONResponseBody1Routes0Missing0Type        `json:"type"`
+	Value GetDeployment200JSONResponseBody_1_Routes_0_Missing_0_Value `json:"value"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Missing0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing0Type string
+
+// GetDeployment200JSONResponseBody1Routes0Missing0Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing0Value0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Missing0Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing0Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Routes_0_Missing_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                          `json:"gt,omitempty"`
+	Gte  *float32                                                          `json:"gte,omitempty"`
+	Inc  *[]string                                                         `json:"inc,omitempty"`
+	Lt   *float32                                                          `json:"lt,omitempty"`
+	Lte  *float32                                                          `json:"lte,omitempty"`
+	Neq  *string                                                           `json:"neq,omitempty"`
+	Ninc *[]string                                                         `json:"ninc,omitempty"`
+	Pre  *string                                                           `json:"pre,omitempty"`
+	Re   *string                                                           `json:"re,omitempty"`
+	Suf  *string                                                           `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Missing0Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing0Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Missing0Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing0Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Missing_0_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Missing_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Missing_0_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Missing_0_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Routes0Missing1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing1 struct {
+	Key   string                                                       `json:"key"`
+	Type  GetDeployment200JSONResponseBody1Routes0Missing1Type         `json:"type"`
+	Value *GetDeployment200JSONResponseBody_1_Routes_0_Missing_1_Value `json:"value,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Missing1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing1Type string
+
+// GetDeployment200JSONResponseBody1Routes0Missing1Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing1Value0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Missing1Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing1Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Routes_0_Missing_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                          `json:"gt,omitempty"`
+	Gte  *float32                                                          `json:"gte,omitempty"`
+	Inc  *[]string                                                         `json:"inc,omitempty"`
+	Lt   *float32                                                          `json:"lt,omitempty"`
+	Lte  *float32                                                          `json:"lte,omitempty"`
+	Neq  *string                                                           `json:"neq,omitempty"`
+	Ninc *[]string                                                         `json:"ninc,omitempty"`
+	Pre  *string                                                           `json:"pre,omitempty"`
+	Re   *string                                                           `json:"re,omitempty"`
+	Suf  *string                                                           `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Missing1Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing1Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Missing1Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Missing1Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Missing_1_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Missing_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Missing_1_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Missing_1_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Missing_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Missing_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Routes0MitigateAction defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0MitigateAction string
+
+// GetDeployment200JSONResponseBody1Routes0Override defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Override bool
+
+// GetDeployment200JSONResponseBody1Routes0RespectOriginCacheControl defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0RespectOriginCacheControl bool
+
+// GetDeployment200JSONResponseBody1Routes0Transforms0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms0 struct {
+	Args   *GetDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Args `json:"args,omitempty"`
+	Env    *[]string                                                      `json:"env,omitempty"`
+	Op     GetDeployment200JSONResponseBody1Routes0Transforms0Op          `json:"op"`
+	Target struct {
+		Key GetDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key `json:"key"`
+	} `json:"target"`
+	Type GetDeployment200JSONResponseBody1Routes0Transforms0Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Transforms0Args0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms0Args0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Transforms0Args1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms0Args1 = []string
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Args defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Args struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Routes0Transforms0Op defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms0Op string
+
+// GetDeployment200JSONResponseBody1Routes0Transforms0TargetKey0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms0TargetKey0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Transforms0TargetKey1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms0TargetKey1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                  `json:"gt,omitempty"`
+	Gte  *float32                                                                  `json:"gte,omitempty"`
+	Inc  *[]string                                                                 `json:"inc,omitempty"`
+	Lt   *float32                                                                  `json:"lt,omitempty"`
+	Lte  *float32                                                                  `json:"lte,omitempty"`
+	Neq  *string                                                                   `json:"neq,omitempty"`
+	Ninc *[]string                                                                 `json:"ninc,omitempty"`
+	Pre  *string                                                                   `json:"pre,omitempty"`
+	Suf  *string                                                                   `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Transforms0TargetKey1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms0TargetKey1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Routes0Transforms0TargetKey1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms0TargetKey1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Routes0Transforms0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms0Type string
+
+// GetDeployment200JSONResponseBody1Routes0Transforms1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms1 struct {
+	Args string    `json:"args"`
+	Env  *[]string `json:"env,omitempty"`
+
+	// Fallback Keep an earlier request.path value. Builders use this for fallback routes.
+	Fallback *GetDeployment200JSONResponseBody1Routes0Transforms1Fallback `json:"fallback,omitempty"`
+	Op       GetDeployment200JSONResponseBody1Routes0Transforms1Op        `json:"op"`
+	Type     GetDeployment200JSONResponseBody1Routes0Transforms1Type      `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Routes0Transforms1Fallback defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms1Fallback bool
+
+// GetDeployment200JSONResponseBody1Routes0Transforms1Op defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms1Op string
+
+// GetDeployment200JSONResponseBody1Routes0Transforms1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes0Transforms1Type string
+
+// GetDeployment200JSONResponseBody_1_Routes_0_Transforms_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_0_Transforms_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Routes1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes1 struct {
+	Dest   *string                                        `json:"dest,omitempty"`
+	Handle GetDeployment200JSONResponseBody1Routes1Handle `json:"handle"`
+	Src    *string                                        `json:"src,omitempty"`
+	Status *float32                                       `json:"status,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Routes1Handle defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes1Handle string
+
+// GetDeployment200JSONResponseBody1Routes2 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes2 struct {
+	Continue   GetDeployment200JSONResponseBody1Routes2Continue   `json:"continue"`
+	Middleware GetDeployment200JSONResponseBody1Routes2Middleware `json:"middleware"`
+	Src        string                                             `json:"src"`
+}
+
+// GetDeployment200JSONResponseBody1Routes2Continue defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes2Continue bool
+
+// GetDeployment200JSONResponseBody1Routes2Middleware defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Routes2Middleware float32
+
+// GetDeployment200JSONResponseBody_1_Routes_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Routes_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1SeatBlockBlockCode defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1SeatBlockBlockCode string
+
+// GetDeployment200JSONResponseBody1SeatBlockGitProvider defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1SeatBlockGitProvider string
+
+// GetDeployment200JSONResponseBody1SeatBlockGitUserId0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1SeatBlockGitUserId0 = string
+
+// GetDeployment200JSONResponseBody1SeatBlockGitUserId1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1SeatBlockGitUserId1 = float32
+
+// GetDeployment200JSONResponseBody_1_SeatBlock_GitUserId defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_SeatBlock_GitUserId struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1SeatBlockIsVerified defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1SeatBlockIsVerified bool
+
+// GetDeployment200JSONResponseBody1Services0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0 struct {
+	BuildCommand *string `json:"buildCommand,omitempty"`
+	Builder      struct {
+		Config *struct {
+			BuildCommand *string `json:"buildCommand,omitempty"`
+
+			// Buildpack Buildpack runtime slug (e.g. "ruby").
+			Buildpack  *string                                                        `json:"buildpack,omitempty"`
+			BunVersion *string                                                        `json:"bunVersion,omitempty"`
+			Bundle     *GetDeployment200JSONResponseBody1Services0BuilderConfigBundle `json:"bundle,omitempty"`
+
+			// Daemon Set when this build produces the named daemon.
+			Daemon *struct {
+				// Bindings Bindings to services in the same deployment.
+				Bindings *[]struct {
+					// Env Environment variable name that will store the generated value
+					Env string `json:"env"`
+
+					// Format Generated value shape, must be `"url"`.
+					Format GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsFormat `json:"format"`
+
+					// Service Target service name from `services`.
+					Service string `json:"service"`
+
+					// Type If present, must be `"service"` for Service-to-Service HTTP bindings.
+					Type *GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsType `json:"type,omitempty"`
+				} `json:"bindings,omitempty"`
+
+				// BuildTarget Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
+				BuildTarget *string   `json:"buildTarget,omitempty"`
+				Command     *[]string `json:"command,omitempty"`
+				Entrypoint  *string   `json:"entrypoint,omitempty"`
+
+				// Image Prebuilt Vercel Container Registry image to run instead of building one.
+				Image *string `json:"image,omitempty"`
+
+				// Instances Instance counts by region.
+				Instances *map[string]float32 `json:"instances,omitempty"`
+
+				// LivenessProbe A Kubernetes-style HTTP liveness probe.
+				LivenessProbe *struct {
+					FailureThreshold *float32 `json:"failureThreshold,omitempty"`
+					HttpGet          struct {
+						Host        *string `json:"host,omitempty"`
+						HttpHeaders *[]struct {
+							Name  string `json:"name"`
+							Value string `json:"value"`
+						} `json:"httpHeaders,omitempty"`
+						Path   *string                                                                                  `json:"path,omitempty"`
+						Port   float32                                                                                  `json:"port"`
+						Scheme *GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonLivenessProbeHttpGetScheme `json:"scheme,omitempty"`
+					} `json:"httpGet"`
+					InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+					PeriodSeconds       *float32 `json:"periodSeconds,omitempty"`
+					SuccessThreshold    *float32 `json:"successThreshold,omitempty"`
+					TimeoutSeconds      *float32 `json:"timeoutSeconds,omitempty"`
+				} `json:"livenessProbe,omitempty"`
+				Name string `json:"name"`
+
+				// Replicas Instance counts by region.
+				Replicas  *map[string]float32 `json:"replicas,omitempty"`
+				Resources *struct {
+					Requests struct {
+						Memory GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonResourcesRequestsMemory `json:"memory"`
+					} `json:"requests"`
+				} `json:"resources,omitempty"`
+				Root                          *string  `json:"root,omitempty"`
+				TerminationGracePeriodSeconds *float32 `json:"terminationGracePeriodSeconds,omitempty"`
+			} `json:"daemon,omitempty"`
+			Debug        *GetDeployment200JSONResponseBody1Services0BuilderConfigDebug              `json:"debug,omitempty"`
+			DevCommand   *string                                                                    `json:"devCommand,omitempty"`
+			ExcludeFiles *GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_ExcludeFiles `json:"excludeFiles,omitempty"`
+			Framework    *string                                                                    `json:"framework,omitempty"`
+			Functions    *map[string]struct {
+				Affinity *struct {
+					Mode GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsAffinityMode `json:"mode"`
+				} `json:"affinity,omitempty"`
+				Architecture            *GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsArchitecture                       `json:"architecture,omitempty"`
+				ExcludeFiles            *string                                                                                             `json:"excludeFiles,omitempty"`
+				ExperimentalTriggers    *[]GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
+				FunctionFailoverRegions *[]string                                                                                           `json:"functionFailoverRegions,omitempty"`
+				IncludeFiles            *string                                                                                             `json:"includeFiles,omitempty"`
+
+				// InstallCommand Overrides how dependencies are installed for this function. An empty string skips the install. Only honored by `@vercel/node`.
+				InstallCommand       *string                                                                               `json:"installCommand,omitempty"`
+				MaxConcurrency       *float32                                                                              `json:"maxConcurrency,omitempty"`
+				MaxDuration          *GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_MaxDuration   `json:"maxDuration,omitempty"`
+				Memory               *float32                                                                              `json:"memory,omitempty"`
+				Perimeter            *string                                                                               `json:"perimeter,omitempty"`
+				Regions              *[]string                                                                             `json:"regions,omitempty"`
+				Runtime              *string                                                                               `json:"runtime,omitempty"`
+				SupportsCancellation *GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsSupportsCancellation `json:"supportsCancellation,omitempty"`
+			} `json:"functions,omitempty"`
+			Helpers           *GetDeployment200JSONResponseBody1Services0BuilderConfigHelpers                 `json:"helpers,omitempty"`
+			Import            *map[string]string                                                              `json:"import,omitempty"`
+			IncludeFiles      *GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_IncludeFiles      `json:"includeFiles,omitempty"`
+			InstallCommand    *string                                                                         `json:"installCommand,omitempty"`
+			Ldsflags          *string                                                                         `json:"ldsflags,omitempty"`
+			MaxLambdaSize     *string                                                                         `json:"maxLambdaSize,omitempty"`
+			Middleware        *GetDeployment200JSONResponseBody1Services0BuilderConfigMiddleware              `json:"middleware,omitempty"`
+			MiddlewareMatcher *GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_MiddlewareMatcher `json:"middlewareMatcher,omitempty"`
+
+			// MiddlewareRuntime Enforced runtime for explicitly configured Routing Middleware.
+			MiddlewareRuntime *GetDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareRuntime `json:"middlewareRuntime,omitempty"`
+			NodeVersion       *string                                                                   `json:"nodeVersion,omitempty"`
+			OutputDirectory   *string                                                                   `json:"outputDirectory,omitempty"`
+			ProjectSettings   *struct {
+				AutoExposeSystemEnvs            *GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsAutoExposeSystemEnvs            `json:"autoExposeSystemEnvs,omitempty"`
+				BuildCommand                    *string                                                                                                `json:"buildCommand,omitempty"`
+				CommandForIgnoringBuildStep     *string                                                                                                `json:"commandForIgnoringBuildStep,omitempty"`
+				CreatedAt                       *float32                                                                                               `json:"createdAt,omitempty"`
+				DevCommand                      *string                                                                                                `json:"devCommand,omitempty"`
+				DirectoryListing                *GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsDirectoryListing                `json:"directoryListing,omitempty"`
+				Framework                       *string                                                                                                `json:"framework,omitempty"`
+				GitForkProtection               *GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsGitForkProtection               `json:"gitForkProtection,omitempty"`
+				InstallCommand                  *string                                                                                                `json:"installCommand,omitempty"`
+				MonorepoManager                 *string                                                                                                `json:"monorepoManager,omitempty"`
+				NodeVersion                     *string                                                                                                `json:"nodeVersion,omitempty"`
+				OutputDirectory                 *string                                                                                                `json:"outputDirectory,omitempty"`
+				RootDirectory                   *string                                                                                                `json:"rootDirectory,omitempty"`
+				SourceFilesOutsideRootDirectory *GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
+				VercelFlags                     *struct {
+					EnabledAt *float32 `json:"enabledAt,omitempty"`
+				} `json:"vercelFlags,omitempty"`
+			} `json:"projectSettings,omitempty"`
+
+			// PublishContainerImages When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+			PublishContainerImages *GetDeployment200JSONResponseBody1Services0BuilderConfigPublishContainerImages `json:"publishContainerImages,omitempty"`
+			Rust                   *string                                                                        `json:"rust,omitempty"`
+
+			// SchedulesEntrypoint Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+			SchedulesEntrypoint *GetDeployment200JSONResponseBody1Services0BuilderConfigSchedulesEntrypoint `json:"schedulesEntrypoint,omitempty"`
+
+			// SchedulesModule Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
+			SchedulesModule *struct {
+				Module string `json:"module"`
+			} `json:"schedulesModule,omitempty"`
+
+			// ServiceName Owning service name; scopes per-function config such as the v2beta consumer.
+			ServiceName *string                                                            `json:"serviceName,omitempty"`
+			ZeroConfig  *GetDeployment200JSONResponseBody1Services0BuilderConfigZeroConfig `json:"zeroConfig,omitempty"`
+		} `json:"config,omitempty"`
+		Src *string `json:"src,omitempty"`
+		Use string  `json:"use"`
+	} `json:"builder"`
+	Entrypoint *string `json:"entrypoint,omitempty"`
+	Env        *map[string]struct {
+		Service string                                            `json:"service"`
+		Type    GetDeployment200JSONResponseBody1Services0EnvType `json:"type"`
+	} `json:"env,omitempty"`
+	Framework         *string                                                      `json:"framework,omitempty"`
+	Group             *string                                                      `json:"group,omitempty"`
+	HandlerFunction   *string                                                      `json:"handlerFunction,omitempty"`
+	InstallCommand    *string                                                      `json:"installCommand,omitempty"`
+	Name              string                                                       `json:"name"`
+	PreDeployCommand  *string                                                      `json:"preDeployCommand,omitempty"`
+	RoutePrefix       *string                                                      `json:"routePrefix,omitempty"`
+	RoutePrefixSource *GetDeployment200JSONResponseBody1Services0RoutePrefixSource `json:"routePrefixSource,omitempty"`
+	Runtime           *string                                                      `json:"runtime,omitempty"`
+	Schedule          *GetDeployment200JSONResponseBody_1_Services_0_Schedule      `json:"schedule,omitempty"`
+	Schema            GetDeployment200JSONResponseBody1Services0Schema             `json:"schema"`
+	Subdomain         *string                                                      `json:"subdomain,omitempty"`
+	Topics            *GetDeployment200JSONResponseBody_1_Services_0_Topics        `json:"topics,omitempty"`
+	Trigger           *GetDeployment200JSONResponseBody1Services0Trigger           `json:"trigger,omitempty"`
+	Type              GetDeployment200JSONResponseBody1Services0Type               `json:"type"`
+	Workspace         string                                                       `json:"workspace"`
+}
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigBundle defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigBundle bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsFormat defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsFormat string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsType string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonLivenessProbeHttpGetScheme defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonLivenessProbeHttpGetScheme string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonResourcesRequestsMemory defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigDaemonResourcesRequestsMemory string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigDebug defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigDebug bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigExcludeFiles0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigExcludeFiles0 = string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigExcludeFiles1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigExcludeFiles1 = []string
+
+// GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_ExcludeFiles defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_ExcludeFiles struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsAffinityMode defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsAffinityMode string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsArchitecture defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsArchitecture string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0 struct {
+	// Consumer Name of the consumer group for this trigger (REQUIRED)
+	Consumer string `json:"consumer"`
+
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v1beta" (REQUIRED)
+	Type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0Type string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1 struct {
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v2beta" (REQUIRED)
+	Type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1Type string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2 struct {
+	// Type Event type - must be "schedule/v1beta" (REQUIRED)
+	Type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2Type string
+
+// GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_ExperimentalTriggers_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_ExperimentalTriggers_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsMaxDuration0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsMaxDuration0 = float32
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsMaxDuration1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsMaxDuration1 string
+
+// GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_MaxDuration defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_MaxDuration struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsSupportsCancellation defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigFunctionsSupportsCancellation bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigHelpers defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigHelpers bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigIncludeFiles0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigIncludeFiles0 = string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigIncludeFiles1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigIncludeFiles1 = []string
+
+// GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_IncludeFiles defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_IncludeFiles struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigMiddleware defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigMiddleware bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareMatcher0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareMatcher0 = string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareMatcher1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareMatcher1 = []string
+
+// GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_MiddlewareMatcher defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_0_Builder_Config_MiddlewareMatcher struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareRuntime defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareRuntime string
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsAutoExposeSystemEnvs defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsAutoExposeSystemEnvs bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsDirectoryListing defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsDirectoryListing bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsGitForkProtection defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsGitForkProtection bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigPublishContainerImages defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigPublishContainerImages bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigSchedulesEntrypoint defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigSchedulesEntrypoint bool
+
+// GetDeployment200JSONResponseBody1Services0BuilderConfigZeroConfig defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0BuilderConfigZeroConfig bool
+
+// GetDeployment200JSONResponseBody1Services0EnvType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0EnvType string
+
+// GetDeployment200JSONResponseBody1Services0RoutePrefixSource defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0RoutePrefixSource string
+
+// GetDeployment200JSONResponseBody1Services0Schedule0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0Schedule0 = string
+
+// GetDeployment200JSONResponseBody1Services0Schedule1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0Schedule1 = []string
+
+// GetDeployment200JSONResponseBody_1_Services_0_Schedule defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_0_Schedule struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services0Schema defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0Schema string
+
+// GetDeployment200JSONResponseBody1Services0Topics0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0Topics0 = []string
+
+// GetDeployment200JSONResponseBody1Services0Topics1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0Topics1 = []struct {
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+	RetryAfterSeconds   *float32 `json:"retryAfterSeconds,omitempty"`
+	Topic               string   `json:"topic"`
+}
+
+// GetDeployment200JSONResponseBody_1_Services_0_Topics defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_0_Topics struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services0Trigger defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0Trigger string
+
+// GetDeployment200JSONResponseBody1Services0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services0Type string
+
+// GetDeployment200JSONResponseBody1Services1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1 struct {
+	// Bindings Caller-side bindings to other services.
+	Bindings *[]struct {
+		// Env Environment variable name that will store the generated value
+		Env string `json:"env"`
+
+		// Format Generated value shape, must be `"url"`.
+		Format GetDeployment200JSONResponseBody1Services1BindingsFormat `json:"format"`
+
+		// Service Target service name from `services`.
+		Service string `json:"service"`
+
+		// Type If present, must be `"service"` for Service-to-Service HTTP bindings.
+		Type *GetDeployment200JSONResponseBody1Services1BindingsType `json:"type,omitempty"`
+	} `json:"bindings,omitempty"`
+	BuildCommand *string `json:"buildCommand,omitempty"`
+
+	// Builder Builder selected by the resolver.
+	Builder struct {
+		Config *struct {
+			BuildCommand *string `json:"buildCommand,omitempty"`
+
+			// Buildpack Buildpack runtime slug (e.g. "ruby").
+			Buildpack  *string                                                        `json:"buildpack,omitempty"`
+			BunVersion *string                                                        `json:"bunVersion,omitempty"`
+			Bundle     *GetDeployment200JSONResponseBody1Services1BuilderConfigBundle `json:"bundle,omitempty"`
+
+			// Daemon Set when this build produces the named daemon.
+			Daemon *struct {
+				// Bindings Bindings to services in the same deployment.
+				Bindings *[]struct {
+					// Env Environment variable name that will store the generated value
+					Env string `json:"env"`
+
+					// Format Generated value shape, must be `"url"`.
+					Format GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsFormat `json:"format"`
+
+					// Service Target service name from `services`.
+					Service string `json:"service"`
+
+					// Type If present, must be `"service"` for Service-to-Service HTTP bindings.
+					Type *GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsType `json:"type,omitempty"`
+				} `json:"bindings,omitempty"`
+
+				// BuildTarget Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
+				BuildTarget *string   `json:"buildTarget,omitempty"`
+				Command     *[]string `json:"command,omitempty"`
+				Entrypoint  *string   `json:"entrypoint,omitempty"`
+
+				// Image Prebuilt Vercel Container Registry image to run instead of building one.
+				Image *string `json:"image,omitempty"`
+
+				// Instances Instance counts by region.
+				Instances *map[string]float32 `json:"instances,omitempty"`
+
+				// LivenessProbe A Kubernetes-style HTTP liveness probe.
+				LivenessProbe *struct {
+					FailureThreshold *float32 `json:"failureThreshold,omitempty"`
+					HttpGet          struct {
+						Host        *string `json:"host,omitempty"`
+						HttpHeaders *[]struct {
+							Name  string `json:"name"`
+							Value string `json:"value"`
+						} `json:"httpHeaders,omitempty"`
+						Path   *string                                                                                  `json:"path,omitempty"`
+						Port   float32                                                                                  `json:"port"`
+						Scheme *GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonLivenessProbeHttpGetScheme `json:"scheme,omitempty"`
+					} `json:"httpGet"`
+					InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+					PeriodSeconds       *float32 `json:"periodSeconds,omitempty"`
+					SuccessThreshold    *float32 `json:"successThreshold,omitempty"`
+					TimeoutSeconds      *float32 `json:"timeoutSeconds,omitempty"`
+				} `json:"livenessProbe,omitempty"`
+				Name string `json:"name"`
+
+				// Replicas Instance counts by region.
+				Replicas  *map[string]float32 `json:"replicas,omitempty"`
+				Resources *struct {
+					Requests struct {
+						Memory GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonResourcesRequestsMemory `json:"memory"`
+					} `json:"requests"`
+				} `json:"resources,omitempty"`
+				Root                          *string  `json:"root,omitempty"`
+				TerminationGracePeriodSeconds *float32 `json:"terminationGracePeriodSeconds,omitempty"`
+			} `json:"daemon,omitempty"`
+			Debug        *GetDeployment200JSONResponseBody1Services1BuilderConfigDebug              `json:"debug,omitempty"`
+			DevCommand   *string                                                                    `json:"devCommand,omitempty"`
+			ExcludeFiles *GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_ExcludeFiles `json:"excludeFiles,omitempty"`
+			Framework    *string                                                                    `json:"framework,omitempty"`
+			Functions    *map[string]struct {
+				Affinity *struct {
+					Mode GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsAffinityMode `json:"mode"`
+				} `json:"affinity,omitempty"`
+				Architecture            *GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsArchitecture                       `json:"architecture,omitempty"`
+				ExcludeFiles            *string                                                                                             `json:"excludeFiles,omitempty"`
+				ExperimentalTriggers    *[]GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
+				FunctionFailoverRegions *[]string                                                                                           `json:"functionFailoverRegions,omitempty"`
+				IncludeFiles            *string                                                                                             `json:"includeFiles,omitempty"`
+
+				// InstallCommand Overrides how dependencies are installed for this function. An empty string skips the install. Only honored by `@vercel/node`.
+				InstallCommand       *string                                                                               `json:"installCommand,omitempty"`
+				MaxConcurrency       *float32                                                                              `json:"maxConcurrency,omitempty"`
+				MaxDuration          *GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_MaxDuration   `json:"maxDuration,omitempty"`
+				Memory               *float32                                                                              `json:"memory,omitempty"`
+				Perimeter            *string                                                                               `json:"perimeter,omitempty"`
+				Regions              *[]string                                                                             `json:"regions,omitempty"`
+				Runtime              *string                                                                               `json:"runtime,omitempty"`
+				SupportsCancellation *GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsSupportsCancellation `json:"supportsCancellation,omitempty"`
+			} `json:"functions,omitempty"`
+			Helpers           *GetDeployment200JSONResponseBody1Services1BuilderConfigHelpers                 `json:"helpers,omitempty"`
+			Import            *map[string]string                                                              `json:"import,omitempty"`
+			IncludeFiles      *GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_IncludeFiles      `json:"includeFiles,omitempty"`
+			InstallCommand    *string                                                                         `json:"installCommand,omitempty"`
+			Ldsflags          *string                                                                         `json:"ldsflags,omitempty"`
+			MaxLambdaSize     *string                                                                         `json:"maxLambdaSize,omitempty"`
+			Middleware        *GetDeployment200JSONResponseBody1Services1BuilderConfigMiddleware              `json:"middleware,omitempty"`
+			MiddlewareMatcher *GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_MiddlewareMatcher `json:"middlewareMatcher,omitempty"`
+
+			// MiddlewareRuntime Enforced runtime for explicitly configured Routing Middleware.
+			MiddlewareRuntime *GetDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareRuntime `json:"middlewareRuntime,omitempty"`
+			NodeVersion       *string                                                                   `json:"nodeVersion,omitempty"`
+			OutputDirectory   *string                                                                   `json:"outputDirectory,omitempty"`
+			ProjectSettings   *struct {
+				AutoExposeSystemEnvs            *GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsAutoExposeSystemEnvs            `json:"autoExposeSystemEnvs,omitempty"`
+				BuildCommand                    *string                                                                                                `json:"buildCommand,omitempty"`
+				CommandForIgnoringBuildStep     *string                                                                                                `json:"commandForIgnoringBuildStep,omitempty"`
+				CreatedAt                       *float32                                                                                               `json:"createdAt,omitempty"`
+				DevCommand                      *string                                                                                                `json:"devCommand,omitempty"`
+				DirectoryListing                *GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsDirectoryListing                `json:"directoryListing,omitempty"`
+				Framework                       *string                                                                                                `json:"framework,omitempty"`
+				GitForkProtection               *GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsGitForkProtection               `json:"gitForkProtection,omitempty"`
+				InstallCommand                  *string                                                                                                `json:"installCommand,omitempty"`
+				MonorepoManager                 *string                                                                                                `json:"monorepoManager,omitempty"`
+				NodeVersion                     *string                                                                                                `json:"nodeVersion,omitempty"`
+				OutputDirectory                 *string                                                                                                `json:"outputDirectory,omitempty"`
+				RootDirectory                   *string                                                                                                `json:"rootDirectory,omitempty"`
+				SourceFilesOutsideRootDirectory *GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
+				VercelFlags                     *struct {
+					EnabledAt *float32 `json:"enabledAt,omitempty"`
+				} `json:"vercelFlags,omitempty"`
+			} `json:"projectSettings,omitempty"`
+
+			// PublishContainerImages When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.
+			PublishContainerImages *GetDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages `json:"publishContainerImages,omitempty"`
+			Rust                   *string                                                                        `json:"rust,omitempty"`
+
+			// SchedulesEntrypoint Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
+			SchedulesEntrypoint *GetDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint `json:"schedulesEntrypoint,omitempty"`
+
+			// SchedulesModule Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
+			SchedulesModule *struct {
+				Module string `json:"module"`
+			} `json:"schedulesModule,omitempty"`
+
+			// ServiceName Owning service name; scopes per-function config such as the v2beta consumer.
+			ServiceName *string                                                            `json:"serviceName,omitempty"`
+			ZeroConfig  *GetDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig `json:"zeroConfig,omitempty"`
+		} `json:"config,omitempty"`
+		Src *string `json:"src,omitempty"`
+		Use string  `json:"use"`
+	} `json:"builder"`
+	CleanUrls *GetDeployment200JSONResponseBody1Services1CleanUrls `json:"cleanUrls,omitempty"`
+
+	// Command Command override for `runtime: "container"` services.
+	Command    *[]string `json:"command,omitempty"`
+	DevCommand *string   `json:"devCommand,omitempty"`
+
+	// Entrypoint Resolved entrypoint, relative to the service root.
+	Entrypoint *string `json:"entrypoint,omitempty"`
+	Framework  *string `json:"framework,omitempty"`
+
+	// Functions Function configuration scoped to this service.
+	Functions *map[string]struct {
+		Affinity *struct {
+			Mode GetDeployment200JSONResponseBody1Services1FunctionsAffinityMode `json:"mode"`
+		} `json:"affinity,omitempty"`
+		Architecture            *GetDeployment200JSONResponseBody1Services1FunctionsArchitecture                     `json:"architecture,omitempty"`
+		ExcludeFiles            *string                                                                              `json:"excludeFiles,omitempty"`
+		ExperimentalTriggers    *[]GetDeployment200JSONResponseBody_1_Services_1_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
+		FunctionFailoverRegions *[]string                                                                            `json:"functionFailoverRegions,omitempty"`
+		IncludeFiles            *string                                                                              `json:"includeFiles,omitempty"`
+
+		// InstallCommand Overrides how dependencies are installed for this function. An empty string skips the install. Only honored by `@vercel/node`.
+		InstallCommand       *string                                                                  `json:"installCommand,omitempty"`
+		MaxConcurrency       *float32                                                                 `json:"maxConcurrency,omitempty"`
+		MaxDuration          *GetDeployment200JSONResponseBody_1_Services_1_Functions_MaxDuration     `json:"maxDuration,omitempty"`
+		Memory               *float32                                                                 `json:"memory,omitempty"`
+		Perimeter            *string                                                                  `json:"perimeter,omitempty"`
+		Regions              *[]string                                                                `json:"regions,omitempty"`
+		Runtime              *string                                                                  `json:"runtime,omitempty"`
+		SupportsCancellation *GetDeployment200JSONResponseBody1Services1FunctionsSupportsCancellation `json:"supportsCancellation,omitempty"`
+	} `json:"functions,omitempty"`
+	Headers *[]struct {
+		Has     *[]GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_Item `json:"has,omitempty"`
+		Headers []struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		} `json:"headers"`
+		Missing *[]GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_Item `json:"missing,omitempty"`
+		Source  string                                                                `json:"source"`
+	} `json:"headers,omitempty"`
+	IgnoreCommand *string `json:"ignoreCommand,omitempty"`
+
+	// Image Prebuilt image the service runs instead of building one.
+	Image           *string `json:"image,omitempty"`
+	InstallCommand  *string `json:"installCommand,omitempty"`
+	Name            string  `json:"name"`
+	OutputDirectory *string `json:"outputDirectory,omitempty"`
+
+	// Proxy Routing Middleware for this service.
+	Proxy *struct {
+		// Entrypoint A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`.
+		Entrypoint string                                                       `json:"entrypoint"`
+		Matcher    *GetDeployment200JSONResponseBody_1_Services_1_Proxy_Matcher `json:"matcher,omitempty"`
+	} `json:"proxy,omitempty"`
+	Redirects *[]struct {
+		Destination string                                                                  `json:"destination"`
+		Env         *[]string                                                               `json:"env,omitempty"`
+		Has         *[]GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_Item     `json:"has,omitempty"`
+		Missing     *[]GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_Item `json:"missing,omitempty"`
+		Permanent   *GetDeployment200JSONResponseBody1Services1RedirectsPermanent           `json:"permanent,omitempty"`
+		Source      string                                                                  `json:"source"`
+		StatusCode  *float32                                                                `json:"statusCode,omitempty"`
+	} `json:"redirects,omitempty"`
+	Rewrites *[]struct {
+		Destination               GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Destination           `json:"destination"`
+		Env                       *[]string                                                                    `json:"env,omitempty"`
+		Has                       *[]GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_Item           `json:"has,omitempty"`
+		Missing                   *[]GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_Item       `json:"missing,omitempty"`
+		RespectOriginCacheControl *GetDeployment200JSONResponseBody1Services1RewritesRespectOriginCacheControl `json:"respectOriginCacheControl,omitempty"`
+		Source                    string                                                                       `json:"source"`
+		StatusCode                *float32                                                                     `json:"statusCode,omitempty"`
+		Transforms                *[]struct {
+			Args string    `json:"args"`
+			Env  *[]string `json:"env,omitempty"`
+
+			// Fallback Keep an earlier request.path value. Builders use this for fallback routes.
+			Fallback *GetDeployment200JSONResponseBody1Services1RewritesTransformsFallback `json:"fallback,omitempty"`
+			Op       GetDeployment200JSONResponseBody1Services1RewritesTransformsOp        `json:"op"`
+			Type     GetDeployment200JSONResponseBody1Services1RewritesTransformsType      `json:"type"`
+		} `json:"transforms,omitempty"`
+	} `json:"rewrites,omitempty"`
+
+	// Root Path to the service root, relative to the project root.
+	Root          string                                                       `json:"root"`
+	Routes        *[]GetDeployment200JSONResponseBody_1_Services_1_Routes_Item `json:"routes,omitempty"`
+	Runtime       *string                                                      `json:"runtime,omitempty"`
+	Schema        GetDeployment200JSONResponseBody1Services1Schema             `json:"schema"`
+	TrailingSlash *GetDeployment200JSONResponseBody1Services1TrailingSlash     `json:"trailingSlash,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1BindingsFormat defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BindingsFormat string
+
+// GetDeployment200JSONResponseBody1Services1BindingsType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BindingsType string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigBundle defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigBundle bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsFormat defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsFormat string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsType string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonLivenessProbeHttpGetScheme defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonLivenessProbeHttpGetScheme string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonResourcesRequestsMemory defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigDaemonResourcesRequestsMemory string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigDebug defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigDebug bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles0 = string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles1 = []string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_ExcludeFiles defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_ExcludeFiles struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsAffinityMode defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsAffinityMode string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsArchitecture defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsArchitecture string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0 struct {
+	// Consumer Name of the consumer group for this trigger (REQUIRED)
+	Consumer string `json:"consumer"`
+
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v1beta" (REQUIRED)
+	Type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0Type string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1 struct {
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v2beta" (REQUIRED)
+	Type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1Type string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2 struct {
+	// Type Event type - must be "schedule/v1beta" (REQUIRED)
+	Type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2Type string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_ExperimentalTriggers_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_ExperimentalTriggers_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration0 = float32
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration1 string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_MaxDuration defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_MaxDuration struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsSupportsCancellation defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigFunctionsSupportsCancellation bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigHelpers defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigHelpers bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles0 = string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles1 = []string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_IncludeFiles defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_IncludeFiles struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigMiddleware defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigMiddleware bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher0 = string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher1 = []string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_MiddlewareMatcher defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Builder_Config_MiddlewareMatcher struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareRuntime defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareRuntime string
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsAutoExposeSystemEnvs defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsAutoExposeSystemEnvs bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsDirectoryListing defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsDirectoryListing bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsGitForkProtection defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsGitForkProtection bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint bool
+
+// GetDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig bool
+
+// GetDeployment200JSONResponseBody1Services1CleanUrls defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1CleanUrls bool
+
+// GetDeployment200JSONResponseBody1Services1FunctionsAffinityMode defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsAffinityMode string
+
+// GetDeployment200JSONResponseBody1Services1FunctionsArchitecture defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsArchitecture string
+
+// GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0 struct {
+	// Consumer Name of the consumer group for this trigger (REQUIRED)
+	Consumer string `json:"consumer"`
+
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v1beta" (REQUIRED)
+	Type GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0Type string
+
+// GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1 struct {
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v2beta" (REQUIRED)
+	Type GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1Type string
+
+// GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2 struct {
+	// Type Event type - must be "schedule/v1beta" (REQUIRED)
+	Type GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2Type string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Functions_ExperimentalTriggers_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Functions_ExperimentalTriggers_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1FunctionsMaxDuration0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsMaxDuration0 = float32
+
+// GetDeployment200JSONResponseBody1Services1FunctionsMaxDuration1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsMaxDuration1 string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Functions_MaxDuration defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Functions_MaxDuration struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1FunctionsSupportsCancellation defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1FunctionsSupportsCancellation bool
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas0 struct {
+	Type  GetDeployment200JSONResponseBody1Services1HeadersHas0Type         `json:"type"`
+	Value GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value `json:"value"`
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas0Type string
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas0Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas0Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas0Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas0Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                `json:"gt,omitempty"`
+	Gte  *float32                                                                `json:"gte,omitempty"`
+	Inc  *[]string                                                               `json:"inc,omitempty"`
+	Lt   *float32                                                                `json:"lt,omitempty"`
+	Lte  *float32                                                                `json:"lte,omitempty"`
+	Neq  *string                                                                 `json:"neq,omitempty"`
+	Ninc *[]string                                                               `json:"ninc,omitempty"`
+	Pre  *string                                                                 `json:"pre,omitempty"`
+	Re   *string                                                                 `json:"re,omitempty"`
+	Suf  *string                                                                 `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas1 struct {
+	Key   string                                                             `json:"key"`
+	Type  GetDeployment200JSONResponseBody1Services1HeadersHas1Type          `json:"type"`
+	Value *GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value `json:"value,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas1Type string
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas1Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas1Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas1Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas1Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                `json:"gt,omitempty"`
+	Gte  *float32                                                                `json:"gte,omitempty"`
+	Inc  *[]string                                                               `json:"inc,omitempty"`
+	Lt   *float32                                                                `json:"lt,omitempty"`
+	Lte  *float32                                                                `json:"lte,omitempty"`
+	Neq  *string                                                                 `json:"neq,omitempty"`
+	Ninc *[]string                                                               `json:"ninc,omitempty"`
+	Pre  *string                                                                 `json:"pre,omitempty"`
+	Re   *string                                                                 `json:"re,omitempty"`
+	Suf  *string                                                                 `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Has_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing0 struct {
+	Type  GetDeployment200JSONResponseBody1Services1HeadersMissing0Type         `json:"type"`
+	Value GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value `json:"value"`
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing0Type string
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing0Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing0Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing0Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing0Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                    `json:"gt,omitempty"`
+	Gte  *float32                                                                    `json:"gte,omitempty"`
+	Inc  *[]string                                                                   `json:"inc,omitempty"`
+	Lt   *float32                                                                    `json:"lt,omitempty"`
+	Lte  *float32                                                                    `json:"lte,omitempty"`
+	Neq  *string                                                                     `json:"neq,omitempty"`
+	Ninc *[]string                                                                   `json:"ninc,omitempty"`
+	Pre  *string                                                                     `json:"pre,omitempty"`
+	Re   *string                                                                     `json:"re,omitempty"`
+	Suf  *string                                                                     `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing1 struct {
+	Key   string                                                                 `json:"key"`
+	Type  GetDeployment200JSONResponseBody1Services1HeadersMissing1Type          `json:"type"`
+	Value *GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value `json:"value,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing1Type string
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing1Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing1Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing1Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing1Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                    `json:"gt,omitempty"`
+	Gte  *float32                                                                    `json:"gte,omitempty"`
+	Inc  *[]string                                                                   `json:"inc,omitempty"`
+	Lt   *float32                                                                    `json:"lt,omitempty"`
+	Lte  *float32                                                                    `json:"lte,omitempty"`
+	Neq  *string                                                                     `json:"neq,omitempty"`
+	Ninc *[]string                                                                   `json:"ninc,omitempty"`
+	Pre  *string                                                                     `json:"pre,omitempty"`
+	Re   *string                                                                     `json:"re,omitempty"`
+	Suf  *string                                                                     `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Headers_Missing_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1ProxyMatcher0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1ProxyMatcher0 = string
+
+// GetDeployment200JSONResponseBody1Services1ProxyMatcher1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1ProxyMatcher1 = []string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Proxy_Matcher defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Proxy_Matcher struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas0 struct {
+	Type  GetDeployment200JSONResponseBody1Services1RedirectsHas0Type         `json:"type"`
+	Value GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value `json:"value"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas0Type string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas0Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas0Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas0Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas0Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                  `json:"gt,omitempty"`
+	Gte  *float32                                                                  `json:"gte,omitempty"`
+	Inc  *[]string                                                                 `json:"inc,omitempty"`
+	Lt   *float32                                                                  `json:"lt,omitempty"`
+	Lte  *float32                                                                  `json:"lte,omitempty"`
+	Neq  *string                                                                   `json:"neq,omitempty"`
+	Ninc *[]string                                                                 `json:"ninc,omitempty"`
+	Pre  *string                                                                   `json:"pre,omitempty"`
+	Re   *string                                                                   `json:"re,omitempty"`
+	Suf  *string                                                                   `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas0Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas0Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas0Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas0Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas1 struct {
+	Key   string                                                               `json:"key"`
+	Type  GetDeployment200JSONResponseBody1Services1RedirectsHas1Type          `json:"type"`
+	Value *GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value `json:"value,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas1Type string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas1Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas1Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas1Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas1Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                  `json:"gt,omitempty"`
+	Gte  *float32                                                                  `json:"gte,omitempty"`
+	Inc  *[]string                                                                 `json:"inc,omitempty"`
+	Lt   *float32                                                                  `json:"lt,omitempty"`
+	Lte  *float32                                                                  `json:"lte,omitempty"`
+	Neq  *string                                                                   `json:"neq,omitempty"`
+	Ninc *[]string                                                                 `json:"ninc,omitempty"`
+	Pre  *string                                                                   `json:"pre,omitempty"`
+	Re   *string                                                                   `json:"re,omitempty"`
+	Suf  *string                                                                   `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas1Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas1Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsHas1Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsHas1Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Has_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing0 struct {
+	Type  GetDeployment200JSONResponseBody1Services1RedirectsMissing0Type         `json:"type"`
+	Value GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value `json:"value"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing0Type string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing0Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing0Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing0Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing0Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                      `json:"gt,omitempty"`
+	Gte  *float32                                                                      `json:"gte,omitempty"`
+	Inc  *[]string                                                                     `json:"inc,omitempty"`
+	Lt   *float32                                                                      `json:"lt,omitempty"`
+	Lte  *float32                                                                      `json:"lte,omitempty"`
+	Neq  *string                                                                       `json:"neq,omitempty"`
+	Ninc *[]string                                                                     `json:"ninc,omitempty"`
+	Pre  *string                                                                       `json:"pre,omitempty"`
+	Re   *string                                                                       `json:"re,omitempty"`
+	Suf  *string                                                                       `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing0Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing0Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing0Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing0Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing1 struct {
+	Key   string                                                                   `json:"key"`
+	Type  GetDeployment200JSONResponseBody1Services1RedirectsMissing1Type          `json:"type"`
+	Value *GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value `json:"value,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing1Type string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing1Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing1Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing1Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing1Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                      `json:"gt,omitempty"`
+	Gte  *float32                                                                      `json:"gte,omitempty"`
+	Inc  *[]string                                                                     `json:"inc,omitempty"`
+	Lt   *float32                                                                      `json:"lt,omitempty"`
+	Lte  *float32                                                                      `json:"lte,omitempty"`
+	Neq  *string                                                                       `json:"neq,omitempty"`
+	Ninc *[]string                                                                     `json:"ninc,omitempty"`
+	Pre  *string                                                                       `json:"pre,omitempty"`
+	Re   *string                                                                       `json:"re,omitempty"`
+	Suf  *string                                                                       `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing1Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing1Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1RedirectsMissing1Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsMissing1Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RedirectsPermanent defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RedirectsPermanent bool
+
+// GetDeployment200JSONResponseBody1Services1RewritesDestination0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesDestination0 = string
+
+// GetDeployment200JSONResponseBody1Services1RewritesDestination1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesDestination1 struct {
+	// Path Routing-only path used to select a route inside the target service.
+	Path    *string `json:"path,omitempty"`
+	Service string  `json:"service"`
+
+	// Type Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
+	Type *GetDeployment200JSONResponseBody1Services1RewritesDestination1Type `json:"type,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesDestination1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesDestination1Type string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Destination defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Destination struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas0 struct {
+	Type  GetDeployment200JSONResponseBody1Services1RewritesHas0Type         `json:"type"`
+	Value GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value `json:"value"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas0Type string
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas0Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas0Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas0Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas0Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                 `json:"gt,omitempty"`
+	Gte  *float32                                                                 `json:"gte,omitempty"`
+	Inc  *[]string                                                                `json:"inc,omitempty"`
+	Lt   *float32                                                                 `json:"lt,omitempty"`
+	Lte  *float32                                                                 `json:"lte,omitempty"`
+	Neq  *string                                                                  `json:"neq,omitempty"`
+	Ninc *[]string                                                                `json:"ninc,omitempty"`
+	Pre  *string                                                                  `json:"pre,omitempty"`
+	Re   *string                                                                  `json:"re,omitempty"`
+	Suf  *string                                                                  `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas0Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas0Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas0Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas0Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas1 struct {
+	Key   string                                                              `json:"key"`
+	Type  GetDeployment200JSONResponseBody1Services1RewritesHas1Type          `json:"type"`
+	Value *GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value `json:"value,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas1Type string
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas1Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas1Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas1Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas1Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                 `json:"gt,omitempty"`
+	Gte  *float32                                                                 `json:"gte,omitempty"`
+	Inc  *[]string                                                                `json:"inc,omitempty"`
+	Lt   *float32                                                                 `json:"lt,omitempty"`
+	Lte  *float32                                                                 `json:"lte,omitempty"`
+	Neq  *string                                                                  `json:"neq,omitempty"`
+	Ninc *[]string                                                                `json:"ninc,omitempty"`
+	Pre  *string                                                                  `json:"pre,omitempty"`
+	Re   *string                                                                  `json:"re,omitempty"`
+	Suf  *string                                                                  `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas1Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas1Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1RewritesHas1Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesHas1Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing0 struct {
+	Type  GetDeployment200JSONResponseBody1Services1RewritesMissing0Type         `json:"type"`
+	Value GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value `json:"value"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing0Type string
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing0Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing0Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing0Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing0Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                     `json:"gt,omitempty"`
+	Gte  *float32                                                                     `json:"gte,omitempty"`
+	Inc  *[]string                                                                    `json:"inc,omitempty"`
+	Lt   *float32                                                                     `json:"lt,omitempty"`
+	Lte  *float32                                                                     `json:"lte,omitempty"`
+	Neq  *string                                                                      `json:"neq,omitempty"`
+	Ninc *[]string                                                                    `json:"ninc,omitempty"`
+	Pre  *string                                                                      `json:"pre,omitempty"`
+	Re   *string                                                                      `json:"re,omitempty"`
+	Suf  *string                                                                      `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing0Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing0Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing0Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing0Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing1 struct {
+	Key   string                                                                  `json:"key"`
+	Type  GetDeployment200JSONResponseBody1Services1RewritesMissing1Type          `json:"type"`
+	Value *GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value `json:"value,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing1Type string
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing1Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing1Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing1Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing1Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                     `json:"gt,omitempty"`
+	Gte  *float32                                                                     `json:"gte,omitempty"`
+	Inc  *[]string                                                                    `json:"inc,omitempty"`
+	Lt   *float32                                                                     `json:"lt,omitempty"`
+	Lte  *float32                                                                     `json:"lte,omitempty"`
+	Neq  *string                                                                      `json:"neq,omitempty"`
+	Ninc *[]string                                                                    `json:"ninc,omitempty"`
+	Pre  *string                                                                      `json:"pre,omitempty"`
+	Re   *string                                                                      `json:"re,omitempty"`
+	Suf  *string                                                                      `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing1Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing1Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1RewritesMissing1Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesMissing1Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_Item struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1RewritesRespectOriginCacheControl defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesRespectOriginCacheControl bool
+
+// GetDeployment200JSONResponseBody1Services1RewritesTransformsFallback defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesTransformsFallback bool
+
+// GetDeployment200JSONResponseBody1Services1RewritesTransformsOp defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesTransformsOp string
+
+// GetDeployment200JSONResponseBody1Services1RewritesTransformsType defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1RewritesTransformsType string
+
+// GetDeployment200JSONResponseBody1Services1Routes0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0 struct {
+	CaseSensitive *GetDeployment200JSONResponseBody1Services1Routes0CaseSensitive     `json:"caseSensitive,omitempty"`
+	Check         *GetDeployment200JSONResponseBody1Services1Routes0Check             `json:"check,omitempty"`
+	Continue      *GetDeployment200JSONResponseBody1Services1Routes0Continue          `json:"continue,omitempty"`
+	Dest          *string                                                             `json:"dest,omitempty"`
+	Destination   *GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Destination `json:"destination,omitempty"`
+	Env           *[]string                                                           `json:"env,omitempty"`
+	Has           *[]GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_Item  `json:"has,omitempty"`
+	Headers       *map[string]string                                                  `json:"headers,omitempty"`
+	Important     *GetDeployment200JSONResponseBody1Services1Routes0Important         `json:"important,omitempty"`
+	Locale        *struct {
+		Cookie   *string            `json:"cookie,omitempty"`
+		Redirect *map[string]string `json:"redirect,omitempty"`
+	} `json:"locale,omitempty"`
+	Methods *[]string `json:"methods,omitempty"`
+
+	// Middleware A middleware index in the `middleware` key under the build result
+	Middleware *float32 `json:"middleware,omitempty"`
+
+	// MiddlewarePath A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+	MiddlewarePath *string `json:"middlewarePath,omitempty"`
+
+	// MiddlewareRawSrc The original middleware matchers.
+	MiddlewareRawSrc *[]string                                                              `json:"middlewareRawSrc,omitempty"`
+	Missing          *[]GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_Item `json:"missing,omitempty"`
+	Mitigate         *struct {
+		Action GetDeployment200JSONResponseBody1Services1Routes0MitigateAction `json:"action"`
+	} `json:"mitigate,omitempty"`
+	Override                  *GetDeployment200JSONResponseBody1Services1Routes0Override                  `json:"override,omitempty"`
+	RespectOriginCacheControl *GetDeployment200JSONResponseBody1Services1Routes0RespectOriginCacheControl `json:"respectOriginCacheControl,omitempty"`
+
+	// Source Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination` may also be a service-targeted object, in which case routing is delegated into the named service's internal route table and the object is preserved as-is (not folded into `dest`).
+	Source     *string                                                                   `json:"source,omitempty"`
+	Src        string                                                                    `json:"src"`
+	Status     *float32                                                                  `json:"status,omitempty"`
+	StatusCode *float32                                                                  `json:"statusCode,omitempty"`
+	Transforms *[]GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_Item `json:"transforms,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1Routes0CaseSensitive defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0CaseSensitive bool
+
+// GetDeployment200JSONResponseBody1Services1Routes0Check defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Check bool
+
+// GetDeployment200JSONResponseBody1Services1Routes0Continue defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Continue bool
+
+// GetDeployment200JSONResponseBody1Services1Routes0Destination0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Destination0 = string
+
+// GetDeployment200JSONResponseBody1Services1Routes0Destination1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Destination1 struct {
+	// Path Routing-only path used to select a route inside the target service.
+	Path    *string `json:"path,omitempty"`
+	Service string  `json:"service"`
+
+	// Type Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
+	Type *GetDeployment200JSONResponseBody1Services1Routes0Destination1Type `json:"type,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1Routes0Destination1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Destination1Type string
+
+// GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Destination defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Destination struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has0 struct {
+	Type  GetDeployment200JSONResponseBody1Services1Routes0Has0Type          `json:"type"`
+	Value GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value `json:"value"`
+}
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has0Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has0Type string
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has0Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has0Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has0Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has0Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                 `json:"gt,omitempty"`
+	Gte  *float32                                                                 `json:"gte,omitempty"`
+	Inc  *[]string                                                                `json:"inc,omitempty"`
+	Lt   *float32                                                                 `json:"lt,omitempty"`
+	Lte  *float32                                                                 `json:"lte,omitempty"`
+	Neq  *string                                                                  `json:"neq,omitempty"`
+	Ninc *[]string                                                                `json:"ninc,omitempty"`
+	Pre  *string                                                                  `json:"pre,omitempty"`
+	Re   *string                                                                  `json:"re,omitempty"`
+	Suf  *string                                                                  `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has0Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has0Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has0Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has0Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has1 struct {
+	Key   string                                                              `json:"key"`
+	Type  GetDeployment200JSONResponseBody1Services1Routes0Has1Type           `json:"type"`
+	Value *GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value `json:"value,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has1Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has1Type string
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has1Value0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has1Value0 = string
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has1Value1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has1Value1 struct {
+	Eq   *GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                 `json:"gt,omitempty"`
+	Gte  *float32                                                                 `json:"gte,omitempty"`
+	Inc  *[]string                                                                `json:"inc,omitempty"`
+	Lt   *float32                                                                 `json:"lt,omitempty"`
+	Lte  *float32                                                                 `json:"lte,omitempty"`
+	Neq  *string                                                                  `json:"neq,omitempty"`
+	Ninc *[]string                                                                `json:"ninc,omitempty"`
+	Pre  *string                                                                  `json:"pre,omitempty"`
+	Re   *string                                                                  `json:"re,omitempty"`
+	Suf  *string                                                                  `json:"suf,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has1Value1Eq0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has1Value1Eq0 = string
+
+// GetDeployment200JSONResponseBody1Services1Routes0Has1Value1Eq1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1Services1Routes0Has1Value1Eq1 = float32
+
+// GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value_1_Eq defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_Item defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_Item struct {
+	union json.RawMessage
+}
 
 // GetDeployment200JSONResponseBody1Services1Routes0Important defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1Services1Routes0Important bool
@@ -793,9 +3243,27 @@ type GetDeployment200JSONResponseBody2GitSource10Type string
 
 // GetDeployment200JSONResponseBody2GitSource11 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody2GitSource11 struct {
-	GitUrl string                                           `json:"gitUrl"`
-	Ref    string                                           `json:"ref"`
-	Sha    string                                           `json:"sha"`
+	// ApiBaseUrl Base URL for repository API calls at the processing primary placement.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for build-container.
+	CloneUrl *string `json:"cloneUrl,omitempty"`
+
+	// EntireCloneUrl Entire remote-helper clone URL.
+	EntireCloneUrl *string `json:"entireCloneUrl,omitempty"`
+
+	// Owner Entire project/repository slug pieces, hydrated from the linked project.
+	Owner *string `json:"owner,omitempty"`
+
+	// Path Entire web/repository path such as `/et/acme/api`.
+	Path *string  `json:"path,omitempty"`
+	PrId *float32 `json:"prId,omitempty"`
+	Ref  *string  `json:"ref,omitempty"`
+	Repo *string  `json:"repo,omitempty"`
+
+	// RepoId Stable Entire repository id.
+	RepoId string                                           `json:"repoId"`
+	Sha    *string                                          `json:"sha,omitempty"`
 	Type   GetDeployment200JSONResponseBody2GitSource11Type `json:"type"`
 }
 
@@ -804,10 +3272,8 @@ type GetDeployment200JSONResponseBody2GitSource11Type string
 
 // GetDeployment200JSONResponseBody2GitSource12 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody2GitSource12 struct {
-	Org    *string                                          `json:"org,omitempty"`
+	GitUrl string                                           `json:"gitUrl"`
 	Ref    string                                           `json:"ref"`
-	Repo   *string                                          `json:"repo,omitempty"`
-	RepoId float32                                          `json:"repoId"`
 	Sha    string                                           `json:"sha"`
 	Type   GetDeployment200JSONResponseBody2GitSource12Type `json:"type"`
 }
@@ -817,7 +3283,6 @@ type GetDeployment200JSONResponseBody2GitSource12Type string
 
 // GetDeployment200JSONResponseBody2GitSource13 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody2GitSource13 struct {
-	Host   string                                           `json:"host"`
 	Org    *string                                          `json:"org,omitempty"`
 	Ref    string                                           `json:"ref"`
 	Repo   *string                                          `json:"repo,omitempty"`
@@ -831,6 +3296,7 @@ type GetDeployment200JSONResponseBody2GitSource13Type string
 
 // GetDeployment200JSONResponseBody2GitSource14 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody2GitSource14 struct {
+	Host   string                                           `json:"host"`
 	Org    *string                                          `json:"org,omitempty"`
 	Ref    string                                           `json:"ref"`
 	Repo   *string                                          `json:"repo,omitempty"`
@@ -844,10 +3310,12 @@ type GetDeployment200JSONResponseBody2GitSource14Type string
 
 // GetDeployment200JSONResponseBody2GitSource15 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody2GitSource15 struct {
-	ProjectId float32                                          `json:"projectId"`
-	Ref       string                                           `json:"ref"`
-	Sha       string                                           `json:"sha"`
-	Type      GetDeployment200JSONResponseBody2GitSource15Type `json:"type"`
+	Org    *string                                          `json:"org,omitempty"`
+	Ref    string                                           `json:"ref"`
+	Repo   *string                                          `json:"repo,omitempty"`
+	RepoId float32                                          `json:"repoId"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody2GitSource15Type `json:"type"`
 }
 
 // GetDeployment200JSONResponseBody2GitSource15Type defines parameters for GetDeployment.
@@ -855,13 +3323,10 @@ type GetDeployment200JSONResponseBody2GitSource15Type string
 
 // GetDeployment200JSONResponseBody2GitSource16 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody2GitSource16 struct {
-	Owner         *string                                          `json:"owner,omitempty"`
-	Ref           string                                           `json:"ref"`
-	RepoUuid      string                                           `json:"repoUuid"`
-	Sha           string                                           `json:"sha"`
-	Slug          *string                                          `json:"slug,omitempty"`
-	Type          GetDeployment200JSONResponseBody2GitSource16Type `json:"type"`
-	WorkspaceUuid string                                           `json:"workspaceUuid"`
+	ProjectId float32                                          `json:"projectId"`
+	Ref       string                                           `json:"ref"`
+	Sha       string                                           `json:"sha"`
+	Type      GetDeployment200JSONResponseBody2GitSource16Type `json:"type"`
 }
 
 // GetDeployment200JSONResponseBody2GitSource16Type defines parameters for GetDeployment.
@@ -869,6 +3334,20 @@ type GetDeployment200JSONResponseBody2GitSource16Type string
 
 // GetDeployment200JSONResponseBody2GitSource17 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody2GitSource17 struct {
+	Owner         *string                                          `json:"owner,omitempty"`
+	Ref           string                                           `json:"ref"`
+	RepoUuid      string                                           `json:"repoUuid"`
+	Sha           string                                           `json:"sha"`
+	Slug          *string                                          `json:"slug,omitempty"`
+	Type          GetDeployment200JSONResponseBody2GitSource17Type `json:"type"`
+	WorkspaceUuid string                                           `json:"workspaceUuid"`
+}
+
+// GetDeployment200JSONResponseBody2GitSource17Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody2GitSource17Type string
+
+// GetDeployment200JSONResponseBody2GitSource18 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody2GitSource18 struct {
 	CommitMetadata *struct {
 		Author struct {
 			Date  string `json:"date"`
@@ -888,24 +3367,41 @@ type GetDeployment200JSONResponseBody2GitSource17 struct {
 	RepoId       *string                                          `json:"repoId,omitempty"`
 	RepoPushedAt *float32                                         `json:"repoPushedAt,omitempty"`
 	Sha          string                                           `json:"sha"`
-	Type         GetDeployment200JSONResponseBody2GitSource17Type `json:"type"`
+	Type         GetDeployment200JSONResponseBody2GitSource18Type `json:"type"`
 }
 
-// GetDeployment200JSONResponseBody2GitSource17Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody2GitSource17Type string
+// GetDeployment200JSONResponseBody2GitSource18Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody2GitSource18Type string
 
-// GetDeployment200JSONResponseBody2GitSource18 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody2GitSource18 struct {
+// GetDeployment200JSONResponseBody2GitSource19 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody2GitSource19 struct {
 	Owner  string                                           `json:"owner"`
 	Ref    string                                           `json:"ref"`
 	Repo   string                                           `json:"repo"`
 	RepoId string                                           `json:"repoId"`
 	Sha    string                                           `json:"sha"`
-	Type   GetDeployment200JSONResponseBody2GitSource18Type `json:"type"`
+	Type   GetDeployment200JSONResponseBody2GitSource19Type `json:"type"`
 }
 
-// GetDeployment200JSONResponseBody2GitSource18Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody2GitSource18Type string
+// GetDeployment200JSONResponseBody2GitSource19Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody2GitSource19Type string
+
+// GetDeployment200JSONResponseBody2GitSource20 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody2GitSource20 struct {
+	ApiBaseUrl     *string                                          `json:"apiBaseUrl,omitempty"`
+	CloneUrl       *string                                          `json:"cloneUrl,omitempty"`
+	EntireCloneUrl *string                                          `json:"entireCloneUrl,omitempty"`
+	Owner          string                                           `json:"owner"`
+	Path           *string                                          `json:"path,omitempty"`
+	Ref            string                                           `json:"ref"`
+	Repo           string                                           `json:"repo"`
+	RepoId         string                                           `json:"repoId"`
+	Sha            string                                           `json:"sha"`
+	Type           GetDeployment200JSONResponseBody2GitSource20Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody2GitSource20Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody2GitSource20Type string
 
 // GetDeployment200JSONResponseBody_2_GitSource defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody_2_GitSource struct {
@@ -3477,6 +5973,9 @@ type CreateSandboxesV2JSONBody struct {
 
 		// Mode Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 		Mode *CreateSandboxesV2JSONBodyMountsMode `json:"mode,omitempty"`
+
+		// Snapshot Named snapshot from the drive to mount as read-only.
+		Snapshot *string `json:"snapshot,omitempty"`
 	} `json:"mounts,omitempty"`
 
 	// Name Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores).
@@ -4583,6 +7082,9 @@ type UpdateSandboxJSONBody struct {
 
 		// Mode Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 		Mode *UpdateSandboxJSONBodyMountsMode `json:"mode,omitempty"`
+
+		// Snapshot Named snapshot from the drive to mount as read-only.
+		Snapshot *string `json:"snapshot,omitempty"`
 	} `json:"mounts,omitempty"`
 
 	// NetworkId The Connect network id for the target Secure Compute private network. Set to null to remove the sandbox from Secure Compute.
@@ -4978,6 +7480,9 @@ type CreateSandboxesByNameForkV2JSONBody struct {
 
 		// Mode Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 		Mode *CreateSandboxesByNameForkV2JSONBodyMountsMode `json:"mode,omitempty"`
+
+		// Snapshot Named snapshot from the drive to mount as read-only.
+		Snapshot *string `json:"snapshot,omitempty"`
 	} `json:"mounts,omitempty"`
 
 	// Name Name for the forked sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores). A random name is generated when omitted.
@@ -5853,6 +8358,17 @@ type ListVercelCiInvocationsParamsConclusion string
 // ListVercelCiInvocationsParamsSource defines parameters for ListVercelCiInvocations.
 type ListVercelCiInvocationsParamsSource string
 
+// ListVercelCiInvocations200JSONResponseBodyInvocationsCancellationMode0 defines parameters for ListVercelCiInvocations.
+type ListVercelCiInvocations200JSONResponseBodyInvocationsCancellationMode0 = string
+
+// ListVercelCiInvocations200JSONResponseBodyInvocationsCancellationMode1 defines parameters for ListVercelCiInvocations.
+type ListVercelCiInvocations200JSONResponseBodyInvocationsCancellationMode1 = string
+
+// ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_Mode defines parameters for ListVercelCiInvocations.
+type ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_Mode struct {
+	union json.RawMessage
+}
+
 // ListVercelCiInvocations200JSONResponseBodyInvocationsCompletedConclusion0 defines parameters for ListVercelCiInvocations.
 type ListVercelCiInvocations200JSONResponseBodyInvocationsCompletedConclusion0 = string
 
@@ -6608,6 +9124,9 @@ type CreateSandboxesV3JSONBody struct {
 
 		// Mode Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 		Mode *CreateSandboxesV3JSONBodyMountsMode `json:"mode,omitempty"`
+
+		// Snapshot Named snapshot from the drive to mount as read-only.
+		Snapshot *string `json:"snapshot,omitempty"`
 	} `json:"mounts,omitempty"`
 
 	// Name Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores).
@@ -7017,6 +9536,9 @@ type CreateSandboxesByNameForkV3JSONBody struct {
 
 		// Mode Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 		Mode *CreateSandboxesByNameForkV3JSONBodyMountsMode `json:"mode,omitempty"`
+
+		// Snapshot Named snapshot from the drive to mount as read-only.
+		Snapshot *string `json:"snapshot,omitempty"`
 	} `json:"mounts,omitempty"`
 
 	// Name Name for the forked sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores). A random name is generated when omitted.
@@ -7735,6 +10257,9 @@ type CreateSandboxesV4JSONBody struct {
 
 		// Mode Mount the drive as read-write, or as a read-only snapshot. One writer is permitted at a time.
 		Mode *CreateSandboxesV4JSONBodyMountsMode `json:"mode,omitempty"`
+
+		// Snapshot Named snapshot from the drive to mount as read-only.
+		Snapshot *string `json:"snapshot,omitempty"`
 	} `json:"mounts,omitempty"`
 
 	// Name Name for the sandbox. Must be unique per project and URL-safe (alphanumeric, hyphens, underscores).
@@ -8621,9 +11146,27 @@ type GetDeployments200JSONResponseBodyDeploymentsGitSource10Type string
 
 // GetDeployments200JSONResponseBodyDeploymentsGitSource11 defines parameters for GetDeployments.
 type GetDeployments200JSONResponseBodyDeploymentsGitSource11 struct {
-	GitUrl string                                                      `json:"gitUrl"`
-	Ref    string                                                      `json:"ref"`
-	Sha    string                                                      `json:"sha"`
+	// ApiBaseUrl Base URL for repository API calls at the processing primary placement.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for build-container.
+	CloneUrl *string `json:"cloneUrl,omitempty"`
+
+	// EntireCloneUrl Entire remote-helper clone URL.
+	EntireCloneUrl *string `json:"entireCloneUrl,omitempty"`
+
+	// Owner Entire project/repository slug pieces, hydrated from the linked project.
+	Owner *string `json:"owner,omitempty"`
+
+	// Path Entire web/repository path such as `/et/acme/api`.
+	Path *string  `json:"path,omitempty"`
+	PrId *float32 `json:"prId,omitempty"`
+	Ref  *string  `json:"ref,omitempty"`
+	Repo *string  `json:"repo,omitempty"`
+
+	// RepoId Stable Entire repository id.
+	RepoId string                                                      `json:"repoId"`
+	Sha    *string                                                     `json:"sha,omitempty"`
 	Type   GetDeployments200JSONResponseBodyDeploymentsGitSource11Type `json:"type"`
 }
 
@@ -8632,10 +11175,8 @@ type GetDeployments200JSONResponseBodyDeploymentsGitSource11Type string
 
 // GetDeployments200JSONResponseBodyDeploymentsGitSource12 defines parameters for GetDeployments.
 type GetDeployments200JSONResponseBodyDeploymentsGitSource12 struct {
-	Org    *string                                                     `json:"org,omitempty"`
+	GitUrl string                                                      `json:"gitUrl"`
 	Ref    string                                                      `json:"ref"`
-	Repo   *string                                                     `json:"repo,omitempty"`
-	RepoId float32                                                     `json:"repoId"`
 	Sha    string                                                      `json:"sha"`
 	Type   GetDeployments200JSONResponseBodyDeploymentsGitSource12Type `json:"type"`
 }
@@ -8645,7 +11186,6 @@ type GetDeployments200JSONResponseBodyDeploymentsGitSource12Type string
 
 // GetDeployments200JSONResponseBodyDeploymentsGitSource13 defines parameters for GetDeployments.
 type GetDeployments200JSONResponseBodyDeploymentsGitSource13 struct {
-	Host   string                                                      `json:"host"`
 	Org    *string                                                     `json:"org,omitempty"`
 	Ref    string                                                      `json:"ref"`
 	Repo   *string                                                     `json:"repo,omitempty"`
@@ -8659,6 +11199,7 @@ type GetDeployments200JSONResponseBodyDeploymentsGitSource13Type string
 
 // GetDeployments200JSONResponseBodyDeploymentsGitSource14 defines parameters for GetDeployments.
 type GetDeployments200JSONResponseBodyDeploymentsGitSource14 struct {
+	Host   string                                                      `json:"host"`
 	Org    *string                                                     `json:"org,omitempty"`
 	Ref    string                                                      `json:"ref"`
 	Repo   *string                                                     `json:"repo,omitempty"`
@@ -8672,10 +11213,12 @@ type GetDeployments200JSONResponseBodyDeploymentsGitSource14Type string
 
 // GetDeployments200JSONResponseBodyDeploymentsGitSource15 defines parameters for GetDeployments.
 type GetDeployments200JSONResponseBodyDeploymentsGitSource15 struct {
-	ProjectId float32                                                     `json:"projectId"`
-	Ref       string                                                      `json:"ref"`
-	Sha       string                                                      `json:"sha"`
-	Type      GetDeployments200JSONResponseBodyDeploymentsGitSource15Type `json:"type"`
+	Org    *string                                                     `json:"org,omitempty"`
+	Ref    string                                                      `json:"ref"`
+	Repo   *string                                                     `json:"repo,omitempty"`
+	RepoId float32                                                     `json:"repoId"`
+	Sha    string                                                      `json:"sha"`
+	Type   GetDeployments200JSONResponseBodyDeploymentsGitSource15Type `json:"type"`
 }
 
 // GetDeployments200JSONResponseBodyDeploymentsGitSource15Type defines parameters for GetDeployments.
@@ -8683,13 +11226,10 @@ type GetDeployments200JSONResponseBodyDeploymentsGitSource15Type string
 
 // GetDeployments200JSONResponseBodyDeploymentsGitSource16 defines parameters for GetDeployments.
 type GetDeployments200JSONResponseBodyDeploymentsGitSource16 struct {
-	Owner         *string                                                     `json:"owner,omitempty"`
-	Ref           string                                                      `json:"ref"`
-	RepoUuid      string                                                      `json:"repoUuid"`
-	Sha           string                                                      `json:"sha"`
-	Slug          *string                                                     `json:"slug,omitempty"`
-	Type          GetDeployments200JSONResponseBodyDeploymentsGitSource16Type `json:"type"`
-	WorkspaceUuid string                                                      `json:"workspaceUuid"`
+	ProjectId float32                                                     `json:"projectId"`
+	Ref       string                                                      `json:"ref"`
+	Sha       string                                                      `json:"sha"`
+	Type      GetDeployments200JSONResponseBodyDeploymentsGitSource16Type `json:"type"`
 }
 
 // GetDeployments200JSONResponseBodyDeploymentsGitSource16Type defines parameters for GetDeployments.
@@ -8697,6 +11237,20 @@ type GetDeployments200JSONResponseBodyDeploymentsGitSource16Type string
 
 // GetDeployments200JSONResponseBodyDeploymentsGitSource17 defines parameters for GetDeployments.
 type GetDeployments200JSONResponseBodyDeploymentsGitSource17 struct {
+	Owner         *string                                                     `json:"owner,omitempty"`
+	Ref           string                                                      `json:"ref"`
+	RepoUuid      string                                                      `json:"repoUuid"`
+	Sha           string                                                      `json:"sha"`
+	Slug          *string                                                     `json:"slug,omitempty"`
+	Type          GetDeployments200JSONResponseBodyDeploymentsGitSource17Type `json:"type"`
+	WorkspaceUuid string                                                      `json:"workspaceUuid"`
+}
+
+// GetDeployments200JSONResponseBodyDeploymentsGitSource17Type defines parameters for GetDeployments.
+type GetDeployments200JSONResponseBodyDeploymentsGitSource17Type string
+
+// GetDeployments200JSONResponseBodyDeploymentsGitSource18 defines parameters for GetDeployments.
+type GetDeployments200JSONResponseBodyDeploymentsGitSource18 struct {
 	CommitMetadata *struct {
 		Author struct {
 			Date  string `json:"date"`
@@ -8716,24 +11270,41 @@ type GetDeployments200JSONResponseBodyDeploymentsGitSource17 struct {
 	RepoId       *string                                                     `json:"repoId,omitempty"`
 	RepoPushedAt *float32                                                    `json:"repoPushedAt,omitempty"`
 	Sha          string                                                      `json:"sha"`
-	Type         GetDeployments200JSONResponseBodyDeploymentsGitSource17Type `json:"type"`
+	Type         GetDeployments200JSONResponseBodyDeploymentsGitSource18Type `json:"type"`
 }
 
-// GetDeployments200JSONResponseBodyDeploymentsGitSource17Type defines parameters for GetDeployments.
-type GetDeployments200JSONResponseBodyDeploymentsGitSource17Type string
+// GetDeployments200JSONResponseBodyDeploymentsGitSource18Type defines parameters for GetDeployments.
+type GetDeployments200JSONResponseBodyDeploymentsGitSource18Type string
 
-// GetDeployments200JSONResponseBodyDeploymentsGitSource18 defines parameters for GetDeployments.
-type GetDeployments200JSONResponseBodyDeploymentsGitSource18 struct {
+// GetDeployments200JSONResponseBodyDeploymentsGitSource19 defines parameters for GetDeployments.
+type GetDeployments200JSONResponseBodyDeploymentsGitSource19 struct {
 	Owner  string                                                      `json:"owner"`
 	Ref    string                                                      `json:"ref"`
 	Repo   string                                                      `json:"repo"`
 	RepoId string                                                      `json:"repoId"`
 	Sha    string                                                      `json:"sha"`
-	Type   GetDeployments200JSONResponseBodyDeploymentsGitSource18Type `json:"type"`
+	Type   GetDeployments200JSONResponseBodyDeploymentsGitSource19Type `json:"type"`
 }
 
-// GetDeployments200JSONResponseBodyDeploymentsGitSource18Type defines parameters for GetDeployments.
-type GetDeployments200JSONResponseBodyDeploymentsGitSource18Type string
+// GetDeployments200JSONResponseBodyDeploymentsGitSource19Type defines parameters for GetDeployments.
+type GetDeployments200JSONResponseBodyDeploymentsGitSource19Type string
+
+// GetDeployments200JSONResponseBodyDeploymentsGitSource20 defines parameters for GetDeployments.
+type GetDeployments200JSONResponseBodyDeploymentsGitSource20 struct {
+	ApiBaseUrl     *string                                                     `json:"apiBaseUrl,omitempty"`
+	CloneUrl       *string                                                     `json:"cloneUrl,omitempty"`
+	EntireCloneUrl *string                                                     `json:"entireCloneUrl,omitempty"`
+	Owner          string                                                      `json:"owner"`
+	Path           *string                                                     `json:"path,omitempty"`
+	Ref            string                                                      `json:"ref"`
+	Repo           string                                                      `json:"repo"`
+	RepoId         string                                                      `json:"repoId"`
+	Sha            string                                                      `json:"sha"`
+	Type           GetDeployments200JSONResponseBodyDeploymentsGitSource20Type `json:"type"`
+}
+
+// GetDeployments200JSONResponseBodyDeploymentsGitSource20Type defines parameters for GetDeployments.
+type GetDeployments200JSONResponseBodyDeploymentsGitSource20Type string
 
 // GetDeployments200JSONResponseBody_Deployments_GitSource defines parameters for GetDeployments.
 type GetDeployments200JSONResponseBody_Deployments_GitSource struct {
@@ -10285,6 +12856,46 @@ type GetProject200JSONResponseBodyLink7Sourceless bool
 // GetProject200JSONResponseBodyLink7Type defines parameters for GetProject.
 type GetProject200JSONResponseBodyLink7Type string
 
+// GetProject200JSONResponseBodyLink8 defines parameters for GetProject.
+type GetProject200JSONResponseBodyLink8 struct {
+	// ApiBaseUrl Entire processing-primary repository API base URL.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for Build Container.
+	CloneUrl    *string  `json:"cloneUrl,omitempty"`
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+
+	// EntireCloneUrl Entire clone URL used by `git-remote-entire`.
+	EntireCloneUrl  *string `json:"entireCloneUrl,omitempty"`
+	GitCredentialId string  `json:"gitCredentialId"`
+	Owner           string  `json:"owner"`
+
+	// OwnerId Entire project id that owns the installation.
+	OwnerId string `json:"ownerId"`
+
+	// Path Entire web/repository path, e.g. `/et/acme/api`.
+	Path             *string                                       `json:"path,omitempty"`
+	ProductionBranch string                                        `json:"productionBranch"`
+	Repo             string                                        `json:"repo"`
+	RepoId           string                                        `json:"repoId"`
+	Sourceless       *GetProject200JSONResponseBodyLink8Sourceless `json:"sourceless,omitempty"`
+	Type             GetProject200JSONResponseBodyLink8Type        `json:"type"`
+	UpdatedAt        *float32                                      `json:"updatedAt,omitempty"`
+}
+
+// GetProject200JSONResponseBodyLink8Sourceless defines parameters for GetProject.
+type GetProject200JSONResponseBodyLink8Sourceless bool
+
+// GetProject200JSONResponseBodyLink8Type defines parameters for GetProject.
+type GetProject200JSONResponseBodyLink8Type string
+
 // GetProject200JSONResponseBody_Link defines parameters for GetProject.
 type GetProject200JSONResponseBody_Link struct {
 	union json.RawMessage
@@ -10973,7 +13584,9 @@ type GetProject200JSONResponseBodyWebAnalyticsHasData bool
 type UpdateProjectJSONBody struct {
 	AutoAssignCustomDomains          *bool   `json:"autoAssignCustomDomains,omitempty"`
 	AutoAssignCustomDomainsUpdatedBy *string `json:"autoAssignCustomDomainsUpdatedBy,omitempty"`
-	AutoExposeSystemEnvs             *bool   `json:"autoExposeSystemEnvs,omitempty"`
+
+	// AutoExposeSystemEnvs Specifies if Vercel adds System Environment Variables to builds and deployments of the project. A new project starts with `true`.
+	AutoExposeSystemEnvs *bool `json:"autoExposeSystemEnvs,omitempty"`
 
 	// BuildCommand The build command for this project. When `null` is used this value will be automatically detected
 	BuildCommand                *string `json:"buildCommand,omitempty"`
@@ -12612,6 +15225,46 @@ type UpdateProject200JSONResponseBodyLink7Sourceless bool
 
 // UpdateProject200JSONResponseBodyLink7Type defines parameters for UpdateProject.
 type UpdateProject200JSONResponseBodyLink7Type string
+
+// UpdateProject200JSONResponseBodyLink8 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink8 struct {
+	// ApiBaseUrl Entire processing-primary repository API base URL.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for Build Container.
+	CloneUrl    *string  `json:"cloneUrl,omitempty"`
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+
+	// EntireCloneUrl Entire clone URL used by `git-remote-entire`.
+	EntireCloneUrl  *string `json:"entireCloneUrl,omitempty"`
+	GitCredentialId string  `json:"gitCredentialId"`
+	Owner           string  `json:"owner"`
+
+	// OwnerId Entire project id that owns the installation.
+	OwnerId string `json:"ownerId"`
+
+	// Path Entire web/repository path, e.g. `/et/acme/api`.
+	Path             *string                                          `json:"path,omitempty"`
+	ProductionBranch string                                           `json:"productionBranch"`
+	Repo             string                                           `json:"repo"`
+	RepoId           string                                           `json:"repoId"`
+	Sourceless       *UpdateProject200JSONResponseBodyLink8Sourceless `json:"sourceless,omitempty"`
+	Type             UpdateProject200JSONResponseBodyLink8Type        `json:"type"`
+	UpdatedAt        *float32                                         `json:"updatedAt,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyLink8Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink8Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink8Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink8Type string
 
 // UpdateProject200JSONResponseBody_Link defines parameters for UpdateProject.
 type UpdateProject200JSONResponseBody_Link struct {
@@ -14707,11 +17360,17 @@ type TestDrainJSONRequestBody TestDrainJSONBody
 // UpdateDrainJSONRequestBody defines body for UpdateDrain for application/json ContentType.
 type UpdateDrainJSONRequestBody UpdateDrainJSONBody
 
+// CreateDriveSnapshotJSONRequestBody defines body for CreateDriveSnapshot for application/json ContentType.
+type CreateDriveSnapshotJSONRequestBody CreateDriveSnapshotJSONBody
+
 // GetOrCreateDriveV1JSONRequestBody defines body for GetOrCreateDriveV1 for application/json ContentType.
 type GetOrCreateDriveV1JSONRequestBody GetOrCreateDriveV1JSONBody
 
 // ForkDriveV1JSONRequestBody defines body for ForkDriveV1 for application/json ContentType.
 type ForkDriveV1JSONRequestBody ForkDriveV1JSONBody
+
+// ForkDriveSnapshotV1JSONRequestBody defines body for ForkDriveSnapshotV1 for application/json ContentType.
+type ForkDriveSnapshotV1JSONRequestBody ForkDriveSnapshotV1JSONBody
 
 // DangerouslyDeleteBySrcImagesJSONRequestBody defines body for DangerouslyDeleteBySrcImages for application/json ContentType.
 type DangerouslyDeleteBySrcImagesJSONRequestBody DangerouslyDeleteBySrcImagesJSONBody
@@ -17645,2402 +20304,6 @@ func (a Team) MarshalJSON() ([]byte, error) {
 	object["updatedAt"], err = json.Marshal(a.UpdatedAt)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling 'updatedAt': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for UserEventPayload129. Returns the specified
-// element and whether it was found
-func (a UserEventPayload129) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for UserEventPayload129
-func (a *UserEventPayload129) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for UserEventPayload129 to handle AdditionalProperties
-func (a *UserEventPayload129) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["metricName"]; found {
-		err = json.Unmarshal(raw, &a.MetricName)
-		if err != nil {
-			return fmt.Errorf("error reading 'metricName': %w", err)
-		}
-		delete(object, "metricName")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for UserEventPayload129 to handle AdditionalProperties
-func (a UserEventPayload129) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["metricName"], err = json.Marshal(a.MetricName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'metricName': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for UserEventPayload283. Returns the specified
-// element and whether it was found
-func (a UserEventPayload283) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for UserEventPayload283
-func (a *UserEventPayload283) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for UserEventPayload283 to handle AdditionalProperties
-func (a *UserEventPayload283) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["justification"]; found {
-		err = json.Unmarshal(raw, &a.Justification)
-		if err != nil {
-			return fmt.Errorf("error reading 'justification': %w", err)
-		}
-		delete(object, "justification")
-	}
-
-	if raw, found := object["pattern"]; found {
-		err = json.Unmarshal(raw, &a.Pattern)
-		if err != nil {
-			return fmt.Errorf("error reading 'pattern': %w", err)
-		}
-		delete(object, "pattern")
-	}
-
-	if raw, found := object["projectId"]; found {
-		err = json.Unmarshal(raw, &a.ProjectId)
-		if err != nil {
-			return fmt.Errorf("error reading 'projectId': %w", err)
-		}
-		delete(object, "projectId")
-	}
-
-	if raw, found := object["projectName"]; found {
-		err = json.Unmarshal(raw, &a.ProjectName)
-		if err != nil {
-			return fmt.Errorf("error reading 'projectName': %w", err)
-		}
-		delete(object, "projectName")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for UserEventPayload283 to handle AdditionalProperties
-func (a UserEventPayload283) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["justification"], err = json.Marshal(a.Justification)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'justification': %w", err)
-	}
-
-	object["pattern"], err = json.Marshal(a.Pattern)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'pattern': %w", err)
-	}
-
-	object["projectId"], err = json.Marshal(a.ProjectId)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'projectId': %w", err)
-	}
-
-	object["projectName"], err = json.Marshal(a.ProjectName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'projectName': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties. Returns the specified
-// element and whether it was found
-func (a AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties) Get(fieldName string) (value time.Time, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties
-func (a *AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties) Set(fieldName string, value time.Time) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]time.Time)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties to handle AdditionalProperties
-func (a *AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["eula"]; found {
-		err = json.Unmarshal(raw, &a.Eula)
-		if err != nil {
-			return fmt.Errorf("error reading 'eula': %w", err)
-		}
-		delete(object, "eula")
-	}
-
-	if raw, found := object["privacy"]; found {
-		err = json.Unmarshal(raw, &a.Privacy)
-		if err != nil {
-			return fmt.Errorf("error reading 'privacy': %w", err)
-		}
-		delete(object, "privacy")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]time.Time)
-		for fieldName, fieldBuf := range object {
-			var fieldVal time.Time
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties to handle AdditionalProperties
-func (a AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["eula"], err = json.Marshal(a.Eula)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'eula': %w", err)
-	}
-
-	object["privacy"], err = json.Marshal(a.Privacy)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'privacy': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item. Returns the specified
-// element and whether it was found
-func (a CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item
-func (a *CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item to handle AdditionalProperties
-func (a *CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item to handle AdditionalProperties
-func (a CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Type != nil {
-		object["type"], err = json.Marshal(a.Type)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'type': %w", err)
-		}
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for CreateConnectorAuthorizationRequestJSONBodySubject0. Returns the specified
-// element and whether it was found
-func (a CreateConnectorAuthorizationRequestJSONBodySubject0) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for CreateConnectorAuthorizationRequestJSONBodySubject0
-func (a *CreateConnectorAuthorizationRequestJSONBodySubject0) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBodySubject0 to handle AdditionalProperties
-func (a *CreateConnectorAuthorizationRequestJSONBodySubject0) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBodySubject0 to handle AdditionalProperties
-func (a CreateConnectorAuthorizationRequestJSONBodySubject0) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for CreateConnectorAuthorizationRequestJSONBodySubject1. Returns the specified
-// element and whether it was found
-func (a CreateConnectorAuthorizationRequestJSONBodySubject1) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for CreateConnectorAuthorizationRequestJSONBodySubject1
-func (a *CreateConnectorAuthorizationRequestJSONBodySubject1) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBodySubject1 to handle AdditionalProperties
-func (a *CreateConnectorAuthorizationRequestJSONBodySubject1) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["id"]; found {
-		err = json.Unmarshal(raw, &a.Id)
-		if err != nil {
-			return fmt.Errorf("error reading 'id': %w", err)
-		}
-		delete(object, "id")
-	}
-
-	if raw, found := object["issuer"]; found {
-		err = json.Unmarshal(raw, &a.Issuer)
-		if err != nil {
-			return fmt.Errorf("error reading 'issuer': %w", err)
-		}
-		delete(object, "issuer")
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBodySubject1 to handle AdditionalProperties
-func (a CreateConnectorAuthorizationRequestJSONBodySubject1) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Id != nil {
-		object["id"], err = json.Marshal(a.Id)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'id': %w", err)
-		}
-	}
-
-	if a.Issuer != nil {
-		object["issuer"], err = json.Marshal(a.Issuer)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'issuer': %w", err)
-		}
-	}
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for CreateConnectorAuthorizationRequestJSONBodySubject2. Returns the specified
-// element and whether it was found
-func (a CreateConnectorAuthorizationRequestJSONBodySubject2) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for CreateConnectorAuthorizationRequestJSONBodySubject2
-func (a *CreateConnectorAuthorizationRequestJSONBodySubject2) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBodySubject2 to handle AdditionalProperties
-func (a *CreateConnectorAuthorizationRequestJSONBodySubject2) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["additionalClaims"]; found {
-		err = json.Unmarshal(raw, &a.AdditionalClaims)
-		if err != nil {
-			return fmt.Errorf("error reading 'additionalClaims': %w", err)
-		}
-		delete(object, "additionalClaims")
-	}
-
-	if raw, found := object["aud"]; found {
-		err = json.Unmarshal(raw, &a.Aud)
-		if err != nil {
-			return fmt.Errorf("error reading 'aud': %w", err)
-		}
-		delete(object, "aud")
-	}
-
-	if raw, found := object["iss"]; found {
-		err = json.Unmarshal(raw, &a.Iss)
-		if err != nil {
-			return fmt.Errorf("error reading 'iss': %w", err)
-		}
-		delete(object, "iss")
-	}
-
-	if raw, found := object["sub"]; found {
-		err = json.Unmarshal(raw, &a.Sub)
-		if err != nil {
-			return fmt.Errorf("error reading 'sub': %w", err)
-		}
-		delete(object, "sub")
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBodySubject2 to handle AdditionalProperties
-func (a CreateConnectorAuthorizationRequestJSONBodySubject2) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.AdditionalClaims != nil {
-		object["additionalClaims"], err = json.Marshal(a.AdditionalClaims)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'additionalClaims': %w", err)
-		}
-	}
-
-	if a.Aud != nil {
-		object["aud"], err = json.Marshal(a.Aud)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'aud': %w", err)
-		}
-	}
-
-	if a.Iss != nil {
-		object["iss"], err = json.Marshal(a.Iss)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'iss': %w", err)
-		}
-	}
-
-	if a.Sub != nil {
-		object["sub"], err = json.Marshal(a.Sub)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'sub': %w", err)
-		}
-	}
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for CreateConnectorAuthorizationRequestJSONBodySubject4. Returns the specified
-// element and whether it was found
-func (a CreateConnectorAuthorizationRequestJSONBodySubject4) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for CreateConnectorAuthorizationRequestJSONBodySubject4
-func (a *CreateConnectorAuthorizationRequestJSONBodySubject4) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBodySubject4 to handle AdditionalProperties
-func (a *CreateConnectorAuthorizationRequestJSONBodySubject4) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for CreateConnectorAuthorizationRequestJSONBodySubject4 to handle AdditionalProperties
-func (a CreateConnectorAuthorizationRequestJSONBodySubject4) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for GetConnectorTokenJSONBody_AuthorizationDetails_Item. Returns the specified
-// element and whether it was found
-func (a GetConnectorTokenJSONBody_AuthorizationDetails_Item) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for GetConnectorTokenJSONBody_AuthorizationDetails_Item
-func (a *GetConnectorTokenJSONBody_AuthorizationDetails_Item) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBody_AuthorizationDetails_Item to handle AdditionalProperties
-func (a *GetConnectorTokenJSONBody_AuthorizationDetails_Item) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBody_AuthorizationDetails_Item to handle AdditionalProperties
-func (a GetConnectorTokenJSONBody_AuthorizationDetails_Item) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Type != nil {
-		object["type"], err = json.Marshal(a.Type)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'type': %w", err)
-		}
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for GetConnectorTokenJSONBodySubject0. Returns the specified
-// element and whether it was found
-func (a GetConnectorTokenJSONBodySubject0) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for GetConnectorTokenJSONBodySubject0
-func (a *GetConnectorTokenJSONBodySubject0) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBodySubject0 to handle AdditionalProperties
-func (a *GetConnectorTokenJSONBodySubject0) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBodySubject0 to handle AdditionalProperties
-func (a GetConnectorTokenJSONBodySubject0) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for GetConnectorTokenJSONBodySubject1. Returns the specified
-// element and whether it was found
-func (a GetConnectorTokenJSONBodySubject1) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for GetConnectorTokenJSONBodySubject1
-func (a *GetConnectorTokenJSONBodySubject1) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBodySubject1 to handle AdditionalProperties
-func (a *GetConnectorTokenJSONBodySubject1) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["id"]; found {
-		err = json.Unmarshal(raw, &a.Id)
-		if err != nil {
-			return fmt.Errorf("error reading 'id': %w", err)
-		}
-		delete(object, "id")
-	}
-
-	if raw, found := object["issuer"]; found {
-		err = json.Unmarshal(raw, &a.Issuer)
-		if err != nil {
-			return fmt.Errorf("error reading 'issuer': %w", err)
-		}
-		delete(object, "issuer")
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBodySubject1 to handle AdditionalProperties
-func (a GetConnectorTokenJSONBodySubject1) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Id != nil {
-		object["id"], err = json.Marshal(a.Id)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'id': %w", err)
-		}
-	}
-
-	if a.Issuer != nil {
-		object["issuer"], err = json.Marshal(a.Issuer)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'issuer': %w", err)
-		}
-	}
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for GetConnectorTokenJSONBodySubject2. Returns the specified
-// element and whether it was found
-func (a GetConnectorTokenJSONBodySubject2) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for GetConnectorTokenJSONBodySubject2
-func (a *GetConnectorTokenJSONBodySubject2) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBodySubject2 to handle AdditionalProperties
-func (a *GetConnectorTokenJSONBodySubject2) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["additionalClaims"]; found {
-		err = json.Unmarshal(raw, &a.AdditionalClaims)
-		if err != nil {
-			return fmt.Errorf("error reading 'additionalClaims': %w", err)
-		}
-		delete(object, "additionalClaims")
-	}
-
-	if raw, found := object["aud"]; found {
-		err = json.Unmarshal(raw, &a.Aud)
-		if err != nil {
-			return fmt.Errorf("error reading 'aud': %w", err)
-		}
-		delete(object, "aud")
-	}
-
-	if raw, found := object["iss"]; found {
-		err = json.Unmarshal(raw, &a.Iss)
-		if err != nil {
-			return fmt.Errorf("error reading 'iss': %w", err)
-		}
-		delete(object, "iss")
-	}
-
-	if raw, found := object["sub"]; found {
-		err = json.Unmarshal(raw, &a.Sub)
-		if err != nil {
-			return fmt.Errorf("error reading 'sub': %w", err)
-		}
-		delete(object, "sub")
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBodySubject2 to handle AdditionalProperties
-func (a GetConnectorTokenJSONBodySubject2) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.AdditionalClaims != nil {
-		object["additionalClaims"], err = json.Marshal(a.AdditionalClaims)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'additionalClaims': %w", err)
-		}
-	}
-
-	if a.Aud != nil {
-		object["aud"], err = json.Marshal(a.Aud)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'aud': %w", err)
-		}
-	}
-
-	if a.Iss != nil {
-		object["iss"], err = json.Marshal(a.Iss)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'iss': %w", err)
-		}
-	}
-
-	if a.Sub != nil {
-		object["sub"], err = json.Marshal(a.Sub)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'sub': %w", err)
-		}
-	}
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for GetConnectorTokenJSONBodySubject4. Returns the specified
-// element and whether it was found
-func (a GetConnectorTokenJSONBodySubject4) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for GetConnectorTokenJSONBodySubject4
-func (a *GetConnectorTokenJSONBodySubject4) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBodySubject4 to handle AdditionalProperties
-func (a *GetConnectorTokenJSONBodySubject4) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for GetConnectorTokenJSONBodySubject4 to handle AdditionalProperties
-func (a GetConnectorTokenJSONBodySubject4) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for UpdateInstallationJSONBody_BillingPlan. Returns the specified
-// element and whether it was found
-func (a UpdateInstallationJSONBody_BillingPlan) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for UpdateInstallationJSONBody_BillingPlan
-func (a *UpdateInstallationJSONBody_BillingPlan) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for UpdateInstallationJSONBody_BillingPlan to handle AdditionalProperties
-func (a *UpdateInstallationJSONBody_BillingPlan) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["cost"]; found {
-		err = json.Unmarshal(raw, &a.Cost)
-		if err != nil {
-			return fmt.Errorf("error reading 'cost': %w", err)
-		}
-		delete(object, "cost")
-	}
-
-	if raw, found := object["description"]; found {
-		err = json.Unmarshal(raw, &a.Description)
-		if err != nil {
-			return fmt.Errorf("error reading 'description': %w", err)
-		}
-		delete(object, "description")
-	}
-
-	if raw, found := object["details"]; found {
-		err = json.Unmarshal(raw, &a.Details)
-		if err != nil {
-			return fmt.Errorf("error reading 'details': %w", err)
-		}
-		delete(object, "details")
-	}
-
-	if raw, found := object["effectiveDate"]; found {
-		err = json.Unmarshal(raw, &a.EffectiveDate)
-		if err != nil {
-			return fmt.Errorf("error reading 'effectiveDate': %w", err)
-		}
-		delete(object, "effectiveDate")
-	}
-
-	if raw, found := object["highlightedDetails"]; found {
-		err = json.Unmarshal(raw, &a.HighlightedDetails)
-		if err != nil {
-			return fmt.Errorf("error reading 'highlightedDetails': %w", err)
-		}
-		delete(object, "highlightedDetails")
-	}
-
-	if raw, found := object["id"]; found {
-		err = json.Unmarshal(raw, &a.Id)
-		if err != nil {
-			return fmt.Errorf("error reading 'id': %w", err)
-		}
-		delete(object, "id")
-	}
-
-	if raw, found := object["name"]; found {
-		err = json.Unmarshal(raw, &a.Name)
-		if err != nil {
-			return fmt.Errorf("error reading 'name': %w", err)
-		}
-		delete(object, "name")
-	}
-
-	if raw, found := object["paymentMethodRequired"]; found {
-		err = json.Unmarshal(raw, &a.PaymentMethodRequired)
-		if err != nil {
-			return fmt.Errorf("error reading 'paymentMethodRequired': %w", err)
-		}
-		delete(object, "paymentMethodRequired")
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for UpdateInstallationJSONBody_BillingPlan to handle AdditionalProperties
-func (a UpdateInstallationJSONBody_BillingPlan) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Cost != nil {
-		object["cost"], err = json.Marshal(a.Cost)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'cost': %w", err)
-		}
-	}
-
-	if a.Description != nil {
-		object["description"], err = json.Marshal(a.Description)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'description': %w", err)
-		}
-	}
-
-	if a.Details != nil {
-		object["details"], err = json.Marshal(a.Details)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'details': %w", err)
-		}
-	}
-
-	if a.EffectiveDate != nil {
-		object["effectiveDate"], err = json.Marshal(a.EffectiveDate)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'effectiveDate': %w", err)
-		}
-	}
-
-	if a.HighlightedDetails != nil {
-		object["highlightedDetails"], err = json.Marshal(a.HighlightedDetails)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'highlightedDetails': %w", err)
-		}
-	}
-
-	object["id"], err = json.Marshal(a.Id)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'id': %w", err)
-	}
-
-	object["name"], err = json.Marshal(a.Name)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'name': %w", err)
-	}
-
-	if a.PaymentMethodRequired != nil {
-		object["paymentMethodRequired"], err = json.Marshal(a.PaymentMethodRequired)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'paymentMethodRequired': %w", err)
-		}
-	}
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for UpdateResourceJSONBody_BillingPlan. Returns the specified
-// element and whether it was found
-func (a UpdateResourceJSONBody_BillingPlan) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for UpdateResourceJSONBody_BillingPlan
-func (a *UpdateResourceJSONBody_BillingPlan) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for UpdateResourceJSONBody_BillingPlan to handle AdditionalProperties
-func (a *UpdateResourceJSONBody_BillingPlan) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["cost"]; found {
-		err = json.Unmarshal(raw, &a.Cost)
-		if err != nil {
-			return fmt.Errorf("error reading 'cost': %w", err)
-		}
-		delete(object, "cost")
-	}
-
-	if raw, found := object["description"]; found {
-		err = json.Unmarshal(raw, &a.Description)
-		if err != nil {
-			return fmt.Errorf("error reading 'description': %w", err)
-		}
-		delete(object, "description")
-	}
-
-	if raw, found := object["details"]; found {
-		err = json.Unmarshal(raw, &a.Details)
-		if err != nil {
-			return fmt.Errorf("error reading 'details': %w", err)
-		}
-		delete(object, "details")
-	}
-
-	if raw, found := object["effectiveDate"]; found {
-		err = json.Unmarshal(raw, &a.EffectiveDate)
-		if err != nil {
-			return fmt.Errorf("error reading 'effectiveDate': %w", err)
-		}
-		delete(object, "effectiveDate")
-	}
-
-	if raw, found := object["highlightedDetails"]; found {
-		err = json.Unmarshal(raw, &a.HighlightedDetails)
-		if err != nil {
-			return fmt.Errorf("error reading 'highlightedDetails': %w", err)
-		}
-		delete(object, "highlightedDetails")
-	}
-
-	if raw, found := object["id"]; found {
-		err = json.Unmarshal(raw, &a.Id)
-		if err != nil {
-			return fmt.Errorf("error reading 'id': %w", err)
-		}
-		delete(object, "id")
-	}
-
-	if raw, found := object["name"]; found {
-		err = json.Unmarshal(raw, &a.Name)
-		if err != nil {
-			return fmt.Errorf("error reading 'name': %w", err)
-		}
-		delete(object, "name")
-	}
-
-	if raw, found := object["paymentMethodRequired"]; found {
-		err = json.Unmarshal(raw, &a.PaymentMethodRequired)
-		if err != nil {
-			return fmt.Errorf("error reading 'paymentMethodRequired': %w", err)
-		}
-		delete(object, "paymentMethodRequired")
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for UpdateResourceJSONBody_BillingPlan to handle AdditionalProperties
-func (a UpdateResourceJSONBody_BillingPlan) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Cost != nil {
-		object["cost"], err = json.Marshal(a.Cost)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'cost': %w", err)
-		}
-	}
-
-	if a.Description != nil {
-		object["description"], err = json.Marshal(a.Description)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'description': %w", err)
-		}
-	}
-
-	if a.Details != nil {
-		object["details"], err = json.Marshal(a.Details)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'details': %w", err)
-		}
-	}
-
-	if a.EffectiveDate != nil {
-		object["effectiveDate"], err = json.Marshal(a.EffectiveDate)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'effectiveDate': %w", err)
-		}
-	}
-
-	if a.HighlightedDetails != nil {
-		object["highlightedDetails"], err = json.Marshal(a.HighlightedDetails)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'highlightedDetails': %w", err)
-		}
-	}
-
-	object["id"], err = json.Marshal(a.Id)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'id': %w", err)
-	}
-
-	object["name"], err = json.Marshal(a.Name)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'name': %w", err)
-	}
-
-	if a.PaymentMethodRequired != nil {
-		object["paymentMethodRequired"], err = json.Marshal(a.PaymentMethodRequired)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'paymentMethodRequired': %w", err)
-		}
-	}
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for ImportResourceJSONBody_BillingPlan. Returns the specified
-// element and whether it was found
-func (a ImportResourceJSONBody_BillingPlan) Get(fieldName string) (value interface{}, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for ImportResourceJSONBody_BillingPlan
-func (a *ImportResourceJSONBody_BillingPlan) Set(fieldName string, value interface{}) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]interface{})
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for ImportResourceJSONBody_BillingPlan to handle AdditionalProperties
-func (a *ImportResourceJSONBody_BillingPlan) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["cost"]; found {
-		err = json.Unmarshal(raw, &a.Cost)
-		if err != nil {
-			return fmt.Errorf("error reading 'cost': %w", err)
-		}
-		delete(object, "cost")
-	}
-
-	if raw, found := object["description"]; found {
-		err = json.Unmarshal(raw, &a.Description)
-		if err != nil {
-			return fmt.Errorf("error reading 'description': %w", err)
-		}
-		delete(object, "description")
-	}
-
-	if raw, found := object["details"]; found {
-		err = json.Unmarshal(raw, &a.Details)
-		if err != nil {
-			return fmt.Errorf("error reading 'details': %w", err)
-		}
-		delete(object, "details")
-	}
-
-	if raw, found := object["effectiveDate"]; found {
-		err = json.Unmarshal(raw, &a.EffectiveDate)
-		if err != nil {
-			return fmt.Errorf("error reading 'effectiveDate': %w", err)
-		}
-		delete(object, "effectiveDate")
-	}
-
-	if raw, found := object["highlightedDetails"]; found {
-		err = json.Unmarshal(raw, &a.HighlightedDetails)
-		if err != nil {
-			return fmt.Errorf("error reading 'highlightedDetails': %w", err)
-		}
-		delete(object, "highlightedDetails")
-	}
-
-	if raw, found := object["id"]; found {
-		err = json.Unmarshal(raw, &a.Id)
-		if err != nil {
-			return fmt.Errorf("error reading 'id': %w", err)
-		}
-		delete(object, "id")
-	}
-
-	if raw, found := object["name"]; found {
-		err = json.Unmarshal(raw, &a.Name)
-		if err != nil {
-			return fmt.Errorf("error reading 'name': %w", err)
-		}
-		delete(object, "name")
-	}
-
-	if raw, found := object["paymentMethodRequired"]; found {
-		err = json.Unmarshal(raw, &a.PaymentMethodRequired)
-		if err != nil {
-			return fmt.Errorf("error reading 'paymentMethodRequired': %w", err)
-		}
-		delete(object, "paymentMethodRequired")
-	}
-
-	if raw, found := object["type"]; found {
-		err = json.Unmarshal(raw, &a.Type)
-		if err != nil {
-			return fmt.Errorf("error reading 'type': %w", err)
-		}
-		delete(object, "type")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]interface{})
-		for fieldName, fieldBuf := range object {
-			var fieldVal interface{}
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for ImportResourceJSONBody_BillingPlan to handle AdditionalProperties
-func (a ImportResourceJSONBody_BillingPlan) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	if a.Cost != nil {
-		object["cost"], err = json.Marshal(a.Cost)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'cost': %w", err)
-		}
-	}
-
-	if a.Description != nil {
-		object["description"], err = json.Marshal(a.Description)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'description': %w", err)
-		}
-	}
-
-	if a.Details != nil {
-		object["details"], err = json.Marshal(a.Details)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'details': %w", err)
-		}
-	}
-
-	if a.EffectiveDate != nil {
-		object["effectiveDate"], err = json.Marshal(a.EffectiveDate)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'effectiveDate': %w", err)
-		}
-	}
-
-	if a.HighlightedDetails != nil {
-		object["highlightedDetails"], err = json.Marshal(a.HighlightedDetails)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'highlightedDetails': %w", err)
-		}
-	}
-
-	object["id"], err = json.Marshal(a.Id)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'id': %w", err)
-	}
-
-	object["name"], err = json.Marshal(a.Name)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'name': %w", err)
-	}
-
-	if a.PaymentMethodRequired != nil {
-		object["paymentMethodRequired"], err = json.Marshal(a.PaymentMethodRequired)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'paymentMethodRequired': %w", err)
-		}
-	}
-
-	object["type"], err = json.Marshal(a.Type)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'type': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for AggregateEvents200JSONResponseBody_Data_1_Item. Returns the specified
-// element and whether it was found
-func (a AggregateEvents200JSONResponseBody_Data_1_Item) Get(fieldName string) (value float32, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for AggregateEvents200JSONResponseBody_Data_1_Item
-func (a *AggregateEvents200JSONResponseBody_Data_1_Item) Set(fieldName string, value float32) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]float32)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for AggregateEvents200JSONResponseBody_Data_1_Item to handle AdditionalProperties
-func (a *AggregateEvents200JSONResponseBody_Data_1_Item) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["botCategory"]; found {
-		err = json.Unmarshal(raw, &a.BotCategory)
-		if err != nil {
-			return fmt.Errorf("error reading 'botCategory': %w", err)
-		}
-		delete(object, "botCategory")
-	}
-
-	if raw, found := object["botName"]; found {
-		err = json.Unmarshal(raw, &a.BotName)
-		if err != nil {
-			return fmt.Errorf("error reading 'botName': %w", err)
-		}
-		delete(object, "botName")
-	}
-
-	if raw, found := object["botStatus"]; found {
-		err = json.Unmarshal(raw, &a.BotStatus)
-		if err != nil {
-			return fmt.Errorf("error reading 'botStatus': %w", err)
-		}
-		delete(object, "botStatus")
-	}
-
-	if raw, found := object["browserName"]; found {
-		err = json.Unmarshal(raw, &a.BrowserName)
-		if err != nil {
-			return fmt.Errorf("error reading 'browserName': %w", err)
-		}
-		delete(object, "browserName")
-	}
-
-	if raw, found := object["country"]; found {
-		err = json.Unmarshal(raw, &a.Country)
-		if err != nil {
-			return fmt.Errorf("error reading 'country': %w", err)
-		}
-		delete(object, "country")
-	}
-
-	if raw, found := object["deviceType"]; found {
-		err = json.Unmarshal(raw, &a.DeviceType)
-		if err != nil {
-			return fmt.Errorf("error reading 'deviceType': %w", err)
-		}
-		delete(object, "deviceType")
-	}
-
-	if raw, found := object["environment"]; found {
-		err = json.Unmarshal(raw, &a.Environment)
-		if err != nil {
-			return fmt.Errorf("error reading 'environment': %w", err)
-		}
-		delete(object, "environment")
-	}
-
-	if raw, found := object["eventData"]; found {
-		err = json.Unmarshal(raw, &a.EventData)
-		if err != nil {
-			return fmt.Errorf("error reading 'eventData': %w", err)
-		}
-		delete(object, "eventData")
-	}
-
-	if raw, found := object["eventName"]; found {
-		err = json.Unmarshal(raw, &a.EventName)
-		if err != nil {
-			return fmt.Errorf("error reading 'eventName': %w", err)
-		}
-		delete(object, "eventName")
-	}
-
-	if raw, found := object["flags"]; found {
-		err = json.Unmarshal(raw, &a.Flags)
-		if err != nil {
-			return fmt.Errorf("error reading 'flags': %w", err)
-		}
-		delete(object, "flags")
-	}
-
-	if raw, found := object["groupId"]; found {
-		err = json.Unmarshal(raw, &a.GroupId)
-		if err != nil {
-			return fmt.Errorf("error reading 'groupId': %w", err)
-		}
-		delete(object, "groupId")
-	}
-
-	if raw, found := object["osName"]; found {
-		err = json.Unmarshal(raw, &a.OsName)
-		if err != nil {
-			return fmt.Errorf("error reading 'osName': %w", err)
-		}
-		delete(object, "osName")
-	}
-
-	if raw, found := object["projectId"]; found {
-		err = json.Unmarshal(raw, &a.ProjectId)
-		if err != nil {
-			return fmt.Errorf("error reading 'projectId': %w", err)
-		}
-		delete(object, "projectId")
-	}
-
-	if raw, found := object["projectName"]; found {
-		err = json.Unmarshal(raw, &a.ProjectName)
-		if err != nil {
-			return fmt.Errorf("error reading 'projectName': %w", err)
-		}
-		delete(object, "projectName")
-	}
-
-	if raw, found := object["referrerHostname"]; found {
-		err = json.Unmarshal(raw, &a.ReferrerHostname)
-		if err != nil {
-			return fmt.Errorf("error reading 'referrerHostname': %w", err)
-		}
-		delete(object, "referrerHostname")
-	}
-
-	if raw, found := object["requestHostname"]; found {
-		err = json.Unmarshal(raw, &a.RequestHostname)
-		if err != nil {
-			return fmt.Errorf("error reading 'requestHostname': %w", err)
-		}
-		delete(object, "requestHostname")
-	}
-
-	if raw, found := object["requestPath"]; found {
-		err = json.Unmarshal(raw, &a.RequestPath)
-		if err != nil {
-			return fmt.Errorf("error reading 'requestPath': %w", err)
-		}
-		delete(object, "requestPath")
-	}
-
-	if raw, found := object["route"]; found {
-		err = json.Unmarshal(raw, &a.Route)
-		if err != nil {
-			return fmt.Errorf("error reading 'route': %w", err)
-		}
-		delete(object, "route")
-	}
-
-	if raw, found := object["userId"]; found {
-		err = json.Unmarshal(raw, &a.UserId)
-		if err != nil {
-			return fmt.Errorf("error reading 'userId': %w", err)
-		}
-		delete(object, "userId")
-	}
-
-	if raw, found := object["utmCampaign"]; found {
-		err = json.Unmarshal(raw, &a.UtmCampaign)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmCampaign': %w", err)
-		}
-		delete(object, "utmCampaign")
-	}
-
-	if raw, found := object["utmContent"]; found {
-		err = json.Unmarshal(raw, &a.UtmContent)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmContent': %w", err)
-		}
-		delete(object, "utmContent")
-	}
-
-	if raw, found := object["utmMedium"]; found {
-		err = json.Unmarshal(raw, &a.UtmMedium)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmMedium': %w", err)
-		}
-		delete(object, "utmMedium")
-	}
-
-	if raw, found := object["utmSource"]; found {
-		err = json.Unmarshal(raw, &a.UtmSource)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmSource': %w", err)
-		}
-		delete(object, "utmSource")
-	}
-
-	if raw, found := object["utmTerm"]; found {
-		err = json.Unmarshal(raw, &a.UtmTerm)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmTerm': %w", err)
-		}
-		delete(object, "utmTerm")
-	}
-
-	if raw, found := object["visitorId"]; found {
-		err = json.Unmarshal(raw, &a.VisitorId)
-		if err != nil {
-			return fmt.Errorf("error reading 'visitorId': %w", err)
-		}
-		delete(object, "visitorId")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]float32)
-		for fieldName, fieldBuf := range object {
-			var fieldVal float32
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for AggregateEvents200JSONResponseBody_Data_1_Item to handle AdditionalProperties
-func (a AggregateEvents200JSONResponseBody_Data_1_Item) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["botCategory"], err = json.Marshal(a.BotCategory)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'botCategory': %w", err)
-	}
-
-	object["botName"], err = json.Marshal(a.BotName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'botName': %w", err)
-	}
-
-	object["botStatus"], err = json.Marshal(a.BotStatus)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'botStatus': %w", err)
-	}
-
-	object["browserName"], err = json.Marshal(a.BrowserName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'browserName': %w", err)
-	}
-
-	object["country"], err = json.Marshal(a.Country)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'country': %w", err)
-	}
-
-	object["deviceType"], err = json.Marshal(a.DeviceType)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'deviceType': %w", err)
-	}
-
-	object["environment"], err = json.Marshal(a.Environment)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'environment': %w", err)
-	}
-
-	object["eventData"], err = json.Marshal(a.EventData)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'eventData': %w", err)
-	}
-
-	object["eventName"], err = json.Marshal(a.EventName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'eventName': %w", err)
-	}
-
-	object["flags"], err = json.Marshal(a.Flags)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'flags': %w", err)
-	}
-
-	object["groupId"], err = json.Marshal(a.GroupId)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'groupId': %w", err)
-	}
-
-	object["osName"], err = json.Marshal(a.OsName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'osName': %w", err)
-	}
-
-	object["projectId"], err = json.Marshal(a.ProjectId)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'projectId': %w", err)
-	}
-
-	object["projectName"], err = json.Marshal(a.ProjectName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'projectName': %w", err)
-	}
-
-	object["referrerHostname"], err = json.Marshal(a.ReferrerHostname)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'referrerHostname': %w", err)
-	}
-
-	object["requestHostname"], err = json.Marshal(a.RequestHostname)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'requestHostname': %w", err)
-	}
-
-	object["requestPath"], err = json.Marshal(a.RequestPath)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'requestPath': %w", err)
-	}
-
-	object["route"], err = json.Marshal(a.Route)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'route': %w", err)
-	}
-
-	object["userId"], err = json.Marshal(a.UserId)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'userId': %w", err)
-	}
-
-	object["utmCampaign"], err = json.Marshal(a.UtmCampaign)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmCampaign': %w", err)
-	}
-
-	object["utmContent"], err = json.Marshal(a.UtmContent)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmContent': %w", err)
-	}
-
-	object["utmMedium"], err = json.Marshal(a.UtmMedium)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmMedium': %w", err)
-	}
-
-	object["utmSource"], err = json.Marshal(a.UtmSource)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmSource': %w", err)
-	}
-
-	object["utmTerm"], err = json.Marshal(a.UtmTerm)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmTerm': %w", err)
-	}
-
-	object["visitorId"], err = json.Marshal(a.VisitorId)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'visitorId': %w", err)
-	}
-
-	for fieldName, field := range a.AdditionalProperties {
-		object[fieldName], err = json.Marshal(field)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
-		}
-	}
-	return json.Marshal(object)
-}
-
-// Getter for additional properties for CountEvents200JSONResponseBodyData0. Returns the specified
-// element and whether it was found
-func (a CountEvents200JSONResponseBodyData0) Get(fieldName string) (value float32, found bool) {
-	if a.AdditionalProperties != nil {
-		value, found = a.AdditionalProperties[fieldName]
-	}
-	return
-}
-
-// Setter for additional properties for CountEvents200JSONResponseBodyData0
-func (a *CountEvents200JSONResponseBodyData0) Set(fieldName string, value float32) {
-	if a.AdditionalProperties == nil {
-		a.AdditionalProperties = make(map[string]float32)
-	}
-	a.AdditionalProperties[fieldName] = value
-}
-
-// Override default JSON handling for CountEvents200JSONResponseBodyData0 to handle AdditionalProperties
-func (a *CountEvents200JSONResponseBodyData0) UnmarshalJSON(b []byte) error {
-	object := make(map[string]json.RawMessage)
-	err := json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["botCategory"]; found {
-		err = json.Unmarshal(raw, &a.BotCategory)
-		if err != nil {
-			return fmt.Errorf("error reading 'botCategory': %w", err)
-		}
-		delete(object, "botCategory")
-	}
-
-	if raw, found := object["botName"]; found {
-		err = json.Unmarshal(raw, &a.BotName)
-		if err != nil {
-			return fmt.Errorf("error reading 'botName': %w", err)
-		}
-		delete(object, "botName")
-	}
-
-	if raw, found := object["botStatus"]; found {
-		err = json.Unmarshal(raw, &a.BotStatus)
-		if err != nil {
-			return fmt.Errorf("error reading 'botStatus': %w", err)
-		}
-		delete(object, "botStatus")
-	}
-
-	if raw, found := object["browserName"]; found {
-		err = json.Unmarshal(raw, &a.BrowserName)
-		if err != nil {
-			return fmt.Errorf("error reading 'browserName': %w", err)
-		}
-		delete(object, "browserName")
-	}
-
-	if raw, found := object["country"]; found {
-		err = json.Unmarshal(raw, &a.Country)
-		if err != nil {
-			return fmt.Errorf("error reading 'country': %w", err)
-		}
-		delete(object, "country")
-	}
-
-	if raw, found := object["deviceType"]; found {
-		err = json.Unmarshal(raw, &a.DeviceType)
-		if err != nil {
-			return fmt.Errorf("error reading 'deviceType': %w", err)
-		}
-		delete(object, "deviceType")
-	}
-
-	if raw, found := object["environment"]; found {
-		err = json.Unmarshal(raw, &a.Environment)
-		if err != nil {
-			return fmt.Errorf("error reading 'environment': %w", err)
-		}
-		delete(object, "environment")
-	}
-
-	if raw, found := object["eventData"]; found {
-		err = json.Unmarshal(raw, &a.EventData)
-		if err != nil {
-			return fmt.Errorf("error reading 'eventData': %w", err)
-		}
-		delete(object, "eventData")
-	}
-
-	if raw, found := object["eventName"]; found {
-		err = json.Unmarshal(raw, &a.EventName)
-		if err != nil {
-			return fmt.Errorf("error reading 'eventName': %w", err)
-		}
-		delete(object, "eventName")
-	}
-
-	if raw, found := object["flags"]; found {
-		err = json.Unmarshal(raw, &a.Flags)
-		if err != nil {
-			return fmt.Errorf("error reading 'flags': %w", err)
-		}
-		delete(object, "flags")
-	}
-
-	if raw, found := object["groupId"]; found {
-		err = json.Unmarshal(raw, &a.GroupId)
-		if err != nil {
-			return fmt.Errorf("error reading 'groupId': %w", err)
-		}
-		delete(object, "groupId")
-	}
-
-	if raw, found := object["osName"]; found {
-		err = json.Unmarshal(raw, &a.OsName)
-		if err != nil {
-			return fmt.Errorf("error reading 'osName': %w", err)
-		}
-		delete(object, "osName")
-	}
-
-	if raw, found := object["projectId"]; found {
-		err = json.Unmarshal(raw, &a.ProjectId)
-		if err != nil {
-			return fmt.Errorf("error reading 'projectId': %w", err)
-		}
-		delete(object, "projectId")
-	}
-
-	if raw, found := object["projectName"]; found {
-		err = json.Unmarshal(raw, &a.ProjectName)
-		if err != nil {
-			return fmt.Errorf("error reading 'projectName': %w", err)
-		}
-		delete(object, "projectName")
-	}
-
-	if raw, found := object["referrerHostname"]; found {
-		err = json.Unmarshal(raw, &a.ReferrerHostname)
-		if err != nil {
-			return fmt.Errorf("error reading 'referrerHostname': %w", err)
-		}
-		delete(object, "referrerHostname")
-	}
-
-	if raw, found := object["requestHostname"]; found {
-		err = json.Unmarshal(raw, &a.RequestHostname)
-		if err != nil {
-			return fmt.Errorf("error reading 'requestHostname': %w", err)
-		}
-		delete(object, "requestHostname")
-	}
-
-	if raw, found := object["requestPath"]; found {
-		err = json.Unmarshal(raw, &a.RequestPath)
-		if err != nil {
-			return fmt.Errorf("error reading 'requestPath': %w", err)
-		}
-		delete(object, "requestPath")
-	}
-
-	if raw, found := object["route"]; found {
-		err = json.Unmarshal(raw, &a.Route)
-		if err != nil {
-			return fmt.Errorf("error reading 'route': %w", err)
-		}
-		delete(object, "route")
-	}
-
-	if raw, found := object["userId"]; found {
-		err = json.Unmarshal(raw, &a.UserId)
-		if err != nil {
-			return fmt.Errorf("error reading 'userId': %w", err)
-		}
-		delete(object, "userId")
-	}
-
-	if raw, found := object["utmCampaign"]; found {
-		err = json.Unmarshal(raw, &a.UtmCampaign)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmCampaign': %w", err)
-		}
-		delete(object, "utmCampaign")
-	}
-
-	if raw, found := object["utmContent"]; found {
-		err = json.Unmarshal(raw, &a.UtmContent)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmContent': %w", err)
-		}
-		delete(object, "utmContent")
-	}
-
-	if raw, found := object["utmMedium"]; found {
-		err = json.Unmarshal(raw, &a.UtmMedium)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmMedium': %w", err)
-		}
-		delete(object, "utmMedium")
-	}
-
-	if raw, found := object["utmSource"]; found {
-		err = json.Unmarshal(raw, &a.UtmSource)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmSource': %w", err)
-		}
-		delete(object, "utmSource")
-	}
-
-	if raw, found := object["utmTerm"]; found {
-		err = json.Unmarshal(raw, &a.UtmTerm)
-		if err != nil {
-			return fmt.Errorf("error reading 'utmTerm': %w", err)
-		}
-		delete(object, "utmTerm")
-	}
-
-	if raw, found := object["visitorId"]; found {
-		err = json.Unmarshal(raw, &a.VisitorId)
-		if err != nil {
-			return fmt.Errorf("error reading 'visitorId': %w", err)
-		}
-		delete(object, "visitorId")
-	}
-
-	if len(object) != 0 {
-		a.AdditionalProperties = make(map[string]float32)
-		for fieldName, fieldBuf := range object {
-			var fieldVal float32
-			err := json.Unmarshal(fieldBuf, &fieldVal)
-			if err != nil {
-				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
-			}
-			a.AdditionalProperties[fieldName] = fieldVal
-		}
-	}
-	return nil
-}
-
-// Override default JSON handling for CountEvents200JSONResponseBodyData0 to handle AdditionalProperties
-func (a CountEvents200JSONResponseBodyData0) MarshalJSON() ([]byte, error) {
-	var err error
-	object := make(map[string]json.RawMessage)
-
-	object["botCategory"], err = json.Marshal(a.BotCategory)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'botCategory': %w", err)
-	}
-
-	object["botName"], err = json.Marshal(a.BotName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'botName': %w", err)
-	}
-
-	object["botStatus"], err = json.Marshal(a.BotStatus)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'botStatus': %w", err)
-	}
-
-	object["browserName"], err = json.Marshal(a.BrowserName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'browserName': %w", err)
-	}
-
-	object["country"], err = json.Marshal(a.Country)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'country': %w", err)
-	}
-
-	object["deviceType"], err = json.Marshal(a.DeviceType)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'deviceType': %w", err)
-	}
-
-	object["environment"], err = json.Marshal(a.Environment)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'environment': %w", err)
-	}
-
-	object["eventData"], err = json.Marshal(a.EventData)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'eventData': %w", err)
-	}
-
-	object["eventName"], err = json.Marshal(a.EventName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'eventName': %w", err)
-	}
-
-	object["flags"], err = json.Marshal(a.Flags)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'flags': %w", err)
-	}
-
-	object["groupId"], err = json.Marshal(a.GroupId)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'groupId': %w", err)
-	}
-
-	object["osName"], err = json.Marshal(a.OsName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'osName': %w", err)
-	}
-
-	object["projectId"], err = json.Marshal(a.ProjectId)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'projectId': %w", err)
-	}
-
-	object["projectName"], err = json.Marshal(a.ProjectName)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'projectName': %w", err)
-	}
-
-	object["referrerHostname"], err = json.Marshal(a.ReferrerHostname)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'referrerHostname': %w", err)
-	}
-
-	object["requestHostname"], err = json.Marshal(a.RequestHostname)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'requestHostname': %w", err)
-	}
-
-	object["requestPath"], err = json.Marshal(a.RequestPath)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'requestPath': %w", err)
-	}
-
-	object["route"], err = json.Marshal(a.Route)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'route': %w", err)
-	}
-
-	object["userId"], err = json.Marshal(a.UserId)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'userId': %w", err)
-	}
-
-	object["utmCampaign"], err = json.Marshal(a.UtmCampaign)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmCampaign': %w", err)
-	}
-
-	object["utmContent"], err = json.Marshal(a.UtmContent)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmContent': %w", err)
-	}
-
-	object["utmMedium"], err = json.Marshal(a.UtmMedium)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmMedium': %w", err)
-	}
-
-	object["utmSource"], err = json.Marshal(a.UtmSource)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmSource': %w", err)
-	}
-
-	object["utmTerm"], err = json.Marshal(a.UtmTerm)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'utmTerm': %w", err)
-	}
-
-	object["visitorId"], err = json.Marshal(a.VisitorId)
-	if err != nil {
-		return nil, fmt.Errorf("error marshaling 'visitorId': %w", err)
 	}
 
 	for fieldName, field := range a.AdditionalProperties {
