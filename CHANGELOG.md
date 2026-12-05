@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.43.0, 2026-12-05
+
+- Breaking: the numbered `UserEventPayload` types (`UserEventPayload10`, `UserEventPayload100` to `UserEventPayload102` and many others) are renumbered and reshaped. Many fields are removed, such as `UserEventPayload10.Action`, `UserEventPayload10.Environment`, `UserEventPayload100.Id`, `UserEventPayload100.Name` and `UserEventPayload101.Domain`. Callers that read these fields must switch to the new types.
+- Breaking: `UserEventPayload10.ProjectId` and `UserEventPayload10.ProjectName` change from `*string` to `string`.
+- Breaking: `UserEvent_Payload` loses `FromUserEventPayload281` and `MergeUserEventPayload281`. `UserEventPayload71` and `UserEventPayload192` lose `Set` and `UnmarshalJSON`.
+- Added `UserEvent_Payload.FromUserEventPayload82`, `FromUserEventPayload570`, `MergeUserEventPayload82` and `MergeUserEventPayload570`, and `Set` and `UnmarshalJSON` on `UserEventPayload121` and `UserEventPayload521`.
+- Added the `UserEventPayload101Provider` type with constants such as `UserEventPayload101ProviderGithub`, `UserEventPayload101ProviderGitlab` and `UserEventPayload101ProviderGoogle`, and the `UserEventPayload101.Provider` field.
+- Added fields such as `UserEventPayload10.Namespace`, `UserEventPayload10.ScheduleId`, `UserEventPayload100.LogDrainUrl` and `UserEventPayload102.ToDeploymentId`.
+- Added the list event constants `ListEventTypeNameMessageboardRestored`, `ListEventTypeNameMessageboardPrivateRestored`, `ListEventTypeReplacedByMessageboardRestored` and `ListEventTypeReplacedByMessageboardPrivateRestored`.
+
 ## v0.42.0, 2026-12-04
 
 - Added drive snapshot endpoints: `CreateDriveSnapshot`, `CreateDriveSnapshotWithBody`, `DeleteDriveSnapshot`, `ForkDriveSnapshotV1`, `ForkDriveSnapshotV1WithBody`, `GetDriveSnapshot` and `ListDriveSnapshots` on `Client` and `ClientInterface`, with the matching `*WithResponse` methods on `ClientWithResponses` and `ClientWithResponsesInterface`. Added the `DriveSnapshot` type, the `CreateDriveSnapshotParams`, `DeleteDriveSnapshotParams`, `GetDriveSnapshotParams` and `ListDriveSnapshotsParams` types, and the matching `*Response` types and sort constants.

@@ -14,6 +14,18 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// MergeUpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0 performs a merge with any union data inside the UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover, using the provided UpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0
+func (t *UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover) MergeUpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0(v UpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err

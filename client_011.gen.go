@@ -10,6 +10,46 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// DeleteProjectAvatar200JSONResponseBodyLink7Sourceless defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyLink7Sourceless bool
+
+// DeleteProjectAvatar200JSONResponseBodyLink7Type defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyLink7Type string
+
+// DeleteProjectAvatar200JSONResponseBodyLink8 defines parameters for DeleteProjectAvatar.
+type DeleteProjectAvatar200JSONResponseBodyLink8 struct {
+	// ApiBaseUrl Entire processing-primary repository API base URL.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for Build Container.
+	CloneUrl    *string  `json:"cloneUrl,omitempty"`
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+
+	// EntireCloneUrl Entire clone URL used by `git-remote-entire`.
+	EntireCloneUrl  *string `json:"entireCloneUrl,omitempty"`
+	GitCredentialId string  `json:"gitCredentialId"`
+	Owner           string  `json:"owner"`
+
+	// OwnerId Entire project id that owns the installation.
+	OwnerId string `json:"ownerId"`
+
+	// Path Entire web/repository path, e.g. `/et/acme/api`.
+	Path             *string                                                `json:"path,omitempty"`
+	ProductionBranch string                                                 `json:"productionBranch"`
+	Repo             string                                                 `json:"repo"`
+	RepoId           string                                                 `json:"repoId"`
+	Sourceless       *DeleteProjectAvatar200JSONResponseBodyLink8Sourceless `json:"sourceless,omitempty"`
+	Type             DeleteProjectAvatar200JSONResponseBodyLink8Type        `json:"type"`
+	UpdatedAt        *float32                                               `json:"updatedAt,omitempty"`
+}
+
 // DeleteProjectAvatar200JSONResponseBodyLink8Sourceless defines parameters for DeleteProjectAvatar.
 type DeleteProjectAvatar200JSONResponseBodyLink8Sourceless bool
 
@@ -19970,44 +20010,3 @@ type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus2 = string
 
 // GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus3 defines parameters for GetVercelCiInvocationTree.
 type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus3 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus4 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus4 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus5 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus5 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus6 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus6 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus7 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus7 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus8 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus8 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus9 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus9 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus10 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus10 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus11 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus11 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus12 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus12 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus13 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus13 = string
-
-// GetVercelCiInvocationTree200JSONResponseBody_Invocation_Status defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Invocation_Status struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind0 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind1 = string

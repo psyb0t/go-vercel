@@ -10,6 +10,32 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// MergeGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0 performs a merge with any union data inside the GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled, using the provided GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0
+func (t *GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled) MergeGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0(v GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1 returns the union data inside the GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled as a GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1
+func (t GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled) AsGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1() (GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1, error) {
+	var body GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1 overwrites any union data inside the GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled as the provided GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1
+func (t *GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled) FromGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1(v GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
 // MergeGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1 performs a merge with any union data inside the GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled, using the provided GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1
 func (t *GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled) MergeGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1(v GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled1) error {
 	b, err := json.Marshal(v)
@@ -19983,29 +20009,5 @@ func (t *UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Outcome) MergeUpdateF
 
 	merged, err := runtime.JSONMerge(t.union, b)
 	t.union = merged
-	return err
-}
-
-func (t UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Outcome) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Outcome) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsUpdateFlagSegment200JSONResponseBody0 returns the union data inside the UpdateFlagSegment200JSONResponseBody as a UpdateFlagSegment200JSONResponseBody0
-func (t UpdateFlagSegment200JSONResponseBody) AsUpdateFlagSegment200JSONResponseBody0() (UpdateFlagSegment200JSONResponseBody0, error) {
-	var body UpdateFlagSegment200JSONResponseBody0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateFlagSegment200JSONResponseBody0 overwrites any union data inside the UpdateFlagSegment200JSONResponseBody as the provided UpdateFlagSegment200JSONResponseBody0
-func (t *UpdateFlagSegment200JSONResponseBody) FromUpdateFlagSegment200JSONResponseBody0(v UpdateFlagSegment200JSONResponseBody0) error {
-	b, err := json.Marshal(v)
-	t.union = b
 	return err
 }

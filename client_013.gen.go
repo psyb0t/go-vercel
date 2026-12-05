@@ -10,6 +10,43 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetDeployment200JSONResponseBody1GitSource6ProjectId0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource6ProjectId0 = string
+
+// GetDeployment200JSONResponseBody1GitSource6ProjectId1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource6ProjectId1 = float32
+
+// GetDeployment200JSONResponseBody_1_GitSource_6_ProjectId defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_GitSource_6_ProjectId struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1GitSource6Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource6Type string
+
+// GetDeployment200JSONResponseBody1GitSource7 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource7 struct {
+	PrId          *float32                                        `json:"prId,omitempty"`
+	Ref           *string                                         `json:"ref,omitempty"`
+	RepoUuid      string                                          `json:"repoUuid"`
+	Sha           *string                                         `json:"sha,omitempty"`
+	Type          GetDeployment200JSONResponseBody1GitSource7Type `json:"type"`
+	WorkspaceUuid *string                                         `json:"workspaceUuid,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource7Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource7Type string
+
+// GetDeployment200JSONResponseBody1GitSource8 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource8 struct {
+	Owner string                                          `json:"owner"`
+	PrId  *float32                                        `json:"prId,omitempty"`
+	Ref   *string                                         `json:"ref,omitempty"`
+	Sha   *string                                         `json:"sha,omitempty"`
+	Slug  string                                          `json:"slug"`
+	Type  GetDeployment200JSONResponseBody1GitSource8Type `json:"type"`
+}
+
 // GetDeployment200JSONResponseBody1GitSource8Type defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1GitSource8Type string
 

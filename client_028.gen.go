@@ -6947,6 +6947,12 @@ func ParseListAiGatewayBudgetsResponse(rsp *http.Response) (*ListAiGatewayBudget
 	case rsp.StatusCode == 500:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
+	case rsp.StatusCode == 504:
+		break // No content-type
+
 	}
 
 	return response, nil

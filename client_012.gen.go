@@ -7,6 +7,47 @@ import (
 	"encoding/json"
 )
 
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus4 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus4 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus5 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus5 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus6 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus6 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus7 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus7 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus8 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus8 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus9 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus9 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus10 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus10 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus11 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus11 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus12 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus12 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus13 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus13 = string
+
+// GetVercelCiInvocationTree200JSONResponseBody_Invocation_Status defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBody_Invocation_Status struct {
+	union json.RawMessage
+}
+
+// GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind0 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind0 = string
+
+// GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind1 defines parameters for GetVercelCiInvocationTree.
+type GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind1 = string
+
 // GetVercelCiInvocationTree200JSONResponseBody_Jobs_Definition_Kind defines parameters for GetVercelCiInvocationTree.
 type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Definition_Kind struct {
 	union json.RawMessage
@@ -19968,41 +20009,4 @@ type GetDeployment200JSONResponseBody1GitSource6 struct {
 	Ref       *string                                                  `json:"ref,omitempty"`
 	Sha       *string                                                  `json:"sha,omitempty"`
 	Type      GetDeployment200JSONResponseBody1GitSource6Type          `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource6ProjectId0 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource6ProjectId0 = string
-
-// GetDeployment200JSONResponseBody1GitSource6ProjectId1 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource6ProjectId1 = float32
-
-// GetDeployment200JSONResponseBody_1_GitSource_6_ProjectId defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody_1_GitSource_6_ProjectId struct {
-	union json.RawMessage
-}
-
-// GetDeployment200JSONResponseBody1GitSource6Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource6Type string
-
-// GetDeployment200JSONResponseBody1GitSource7 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource7 struct {
-	PrId          *float32                                        `json:"prId,omitempty"`
-	Ref           *string                                         `json:"ref,omitempty"`
-	RepoUuid      string                                          `json:"repoUuid"`
-	Sha           *string                                         `json:"sha,omitempty"`
-	Type          GetDeployment200JSONResponseBody1GitSource7Type `json:"type"`
-	WorkspaceUuid *string                                         `json:"workspaceUuid,omitempty"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource7Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource7Type string
-
-// GetDeployment200JSONResponseBody1GitSource8 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource8 struct {
-	Owner string                                          `json:"owner"`
-	PrId  *float32                                        `json:"prId,omitempty"`
-	Ref   *string                                         `json:"ref,omitempty"`
-	Sha   *string                                         `json:"sha,omitempty"`
-	Slug  string                                          `json:"slug"`
-	Type  GetDeployment200JSONResponseBody1GitSource8Type `json:"type"`
 }
