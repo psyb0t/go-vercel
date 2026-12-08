@@ -14,284 +14,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// MergeUpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0 performs a merge with any union data inside the UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover, using the provided UpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0
-func (t *UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover) MergeUpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0(v UpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 returns the union data inside the UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover as a UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0
-func (t UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) AsUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0() (UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0, error) {
-	var body UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 overwrites any union data inside the UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover as the provided UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0
-func (t *UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) FromUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0(v UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 performs a merge with any union data inside the UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover, using the provided UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0
-func (t *UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) MergeUpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0(v UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 returns the union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To as a UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0
-func (t UpdateProjectJSONBody_TrustedSources_OidcProviders_To) AsUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0() (UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0, error) {
-	var body UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To as the provided UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0
-func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) FromUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0(v UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To, using the provided UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0
-func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) MergeUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0(v UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 returns the union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To as a UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1
-func (t UpdateProjectJSONBody_TrustedSources_OidcProviders_To) AsUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1() (UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1, error) {
-	var body UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To as the provided UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1
-func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) FromUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1(v UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_OidcProviders_To, using the provided UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1
-func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) MergeUpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1(v UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpdateProjectJSONBody_TrustedSources_OidcProviders_To) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	if err != nil {
-		return nil, err
-	}
-	object := make(map[string]json.RawMessage)
-	if t.union != nil {
-		err = json.Unmarshal(b, &object)
-		if err != nil {
-			return nil, err
-		}
-	}
-
-	if t.Preset != nil {
-		object["preset"], err = json.Marshal(t.Preset)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'preset': %w", err)
-		}
-	}
-
-	if t.Slugs != nil {
-		object["slugs"], err = json.Marshal(t.Slugs)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'slugs': %w", err)
-		}
-	}
-	b, err = json.Marshal(object)
-	return b, err
-}
-
-func (t *UpdateProjectJSONBody_TrustedSources_OidcProviders_To) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	if err != nil {
-		return err
-	}
-	object := make(map[string]json.RawMessage)
-	err = json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["preset"]; found {
-		err = json.Unmarshal(raw, &t.Preset)
-		if err != nil {
-			return fmt.Errorf("error reading 'preset': %w", err)
-		}
-	}
-
-	if raw, found := object["slugs"]; found {
-		err = json.Unmarshal(raw, &t.Slugs)
-		if err != nil {
-			return fmt.Errorf("error reading 'slugs': %w", err)
-		}
-	}
-
-	return err
-}
-
-// AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 returns the union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From as a UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0
-func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0() (UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0, error) {
-	var body UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From as the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0
-func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From, using the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0
-func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 returns the union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From as a UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1
-func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1() (UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1, error) {
-	var body UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 overwrites any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From as the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1
-func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) FromUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 performs a merge with any union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From, using the provided UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1
-func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) MergeUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1(v UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	if err != nil {
-		return nil, err
-	}
-	object := make(map[string]json.RawMessage)
-	if t.union != nil {
-		err = json.Unmarshal(b, &object)
-		if err != nil {
-			return nil, err
-		}
-	}
-
-	if t.Preset != nil {
-		object["preset"], err = json.Marshal(t.Preset)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'preset': %w", err)
-		}
-	}
-
-	if t.Slugs != nil {
-		object["slugs"], err = json.Marshal(t.Slugs)
-		if err != nil {
-			return nil, fmt.Errorf("error marshaling 'slugs': %w", err)
-		}
-	}
-	b, err = json.Marshal(object)
-	return b, err
-}
-
-func (t *UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	if err != nil {
-		return err
-	}
-	object := make(map[string]json.RawMessage)
-	err = json.Unmarshal(b, &object)
-	if err != nil {
-		return err
-	}
-
-	if raw, found := object["preset"]; found {
-		err = json.Unmarshal(raw, &t.Preset)
-		if err != nil {
-			return fmt.Errorf("error reading 'preset': %w", err)
-		}
-	}
-
-	if raw, found := object["slugs"]; found {
-		err = json.Unmarshal(raw, &t.Slugs)
-		if err != nil {
-			return fmt.Errorf("error reading 'slugs': %w", err)
-		}
-	}
-
-	return err
-}
-
 // AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0 returns the union data inside the UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To as a UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0
 func (t UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To) AsUpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0() (UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0, error) {
 	var body UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0
@@ -2454,6 +2176,32 @@ func (t *UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties)
 
 // MergeUpdateProject200JSONResponseBodyProtectionBypass1 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties, using the provided UpdateProject200JSONResponseBodyProtectionBypass1
 func (t *UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) MergeUpdateProject200JSONResponseBodyProtectionBypass1(v UpdateProject200JSONResponseBodyProtectionBypass1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateProject200JSONResponseBodyProtectionBypass2 returns the union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties as a UpdateProject200JSONResponseBodyProtectionBypass2
+func (t UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) AsUpdateProject200JSONResponseBodyProtectionBypass2() (UpdateProject200JSONResponseBodyProtectionBypass2, error) {
+	var body UpdateProject200JSONResponseBodyProtectionBypass2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateProject200JSONResponseBodyProtectionBypass2 overwrites any union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties as the provided UpdateProject200JSONResponseBodyProtectionBypass2
+func (t *UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) FromUpdateProject200JSONResponseBodyProtectionBypass2(v UpdateProject200JSONResponseBodyProtectionBypass2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateProject200JSONResponseBodyProtectionBypass2 performs a merge with any union data inside the UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties, using the provided UpdateProject200JSONResponseBodyProtectionBypass2
+func (t *UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties) MergeUpdateProject200JSONResponseBodyProtectionBypass2(v UpdateProject200JSONResponseBodyProtectionBypass2) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -20019,6 +19767,250 @@ func (c *Client) GetVercelCiRepositorySettings(ctx context.Context, params *GetV
 // Corresponds with PATCH /v1/vercel-ci/repository-settings (the `UpdateVercelCiRepositorySettings` operationId).
 func (c *Client) UpdateVercelCiRepositorySettingsWithBody(ctx context.Context, params *UpdateVercelCiRepositorySettingsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateVercelCiRepositorySettingsRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateVercelCiRepositorySettings Enable or disable Vercel CI for a connected repository
+//
+// Update Repository Settings.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/vercel-ci/repository-settings (the `UpdateVercelCiRepositorySettings` operationId).
+func (c *Client) UpdateVercelCiRepositorySettings(ctx context.Context, params *UpdateVercelCiRepositorySettingsParams, body UpdateVercelCiRepositorySettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVercelCiRepositorySettingsRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateVercelCiTaskAnalysisWithBody Start an asynchronous Vercel CI task analysis
+//
+// Create task analysis.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/vercel-ci/task-analyses (the `CreateVercelCiTaskAnalysis` operationId).
+func (c *Client) CreateVercelCiTaskAnalysisWithBody(ctx context.Context, params *CreateVercelCiTaskAnalysisParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVercelCiTaskAnalysisRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateVercelCiTaskAnalysis Start an asynchronous Vercel CI task analysis
+//
+// Create task analysis.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/vercel-ci/task-analyses (the `CreateVercelCiTaskAnalysis` operationId).
+func (c *Client) CreateVercelCiTaskAnalysis(ctx context.Context, params *CreateVercelCiTaskAnalysisParams, body CreateVercelCiTaskAnalysisJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVercelCiTaskAnalysisRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetVercelCiTaskAnalysis Get the current status of a Vercel CI task analysis
+//
+// Get task analysis.
+//
+// Corresponds with GET /v1/vercel-ci/task-analyses/{analysisId} (the `GetVercelCiTaskAnalysis` operationId).
+func (c *Client) GetVercelCiTaskAnalysis(ctx context.Context, analysisId string, params *GetVercelCiTaskAnalysisParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVercelCiTaskAnalysisRequest(c.Server, analysisId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateVercelCiTaskConfigurationPullRequestWithBody Create a GitHub pull request that adds Vercel CI tags for the completed analysis
+//
+// Create task configuration pull request.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/vercel-ci/task-analyses/{analysisId}/pull-request (the `CreateVercelCiTaskConfigurationPullRequest` operationId).
+func (c *Client) CreateVercelCiTaskConfigurationPullRequestWithBody(ctx context.Context, analysisId string, params *CreateVercelCiTaskConfigurationPullRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVercelCiTaskConfigurationPullRequestRequestWithBody(c.Server, analysisId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateVercelCiTaskConfigurationPullRequest Create a GitHub pull request that adds Vercel CI tags for the completed analysis
+//
+// Create task configuration pull request.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/vercel-ci/task-analyses/{analysisId}/pull-request (the `CreateVercelCiTaskConfigurationPullRequest` operationId).
+func (c *Client) CreateVercelCiTaskConfigurationPullRequest(ctx context.Context, analysisId string, params *CreateVercelCiTaskConfigurationPullRequestParams, body CreateVercelCiTaskConfigurationPullRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVercelCiTaskConfigurationPullRequestRequest(c.Server, analysisId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListVercelCiTaskAnalysisTasks List discovered tasks for a completed Vercel CI task analysis
+//
+// List task analysis tasks.
+//
+// Corresponds with GET /v1/vercel-ci/task-analyses/{analysisId}/tasks (the `ListVercelCiTaskAnalysisTasks` operationId).
+func (c *Client) ListVercelCiTaskAnalysisTasks(ctx context.Context, analysisId string, params *ListVercelCiTaskAnalysisTasksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListVercelCiTaskAnalysisTasksRequest(c.Server, analysisId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWebhooks Get a list of webhooks
+//
+// Corresponds with GET /v1/webhooks (the `GetWebhooks` operationId).
+func (c *Client) GetWebhooks(ctx context.Context, params *GetWebhooksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWebhooksRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateWebhookWithBody Creates a webhook
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/webhooks (the `CreateWebhook` operationId).
+func (c *Client) CreateWebhookWithBody(ctx context.Context, params *CreateWebhookParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWebhookRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateWebhook Creates a webhook
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/webhooks (the `CreateWebhook` operationId).
+func (c *Client) CreateWebhook(ctx context.Context, params *CreateWebhookParams, body CreateWebhookJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateWebhookRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteWebhook Deletes a webhook
+//
+// Corresponds with DELETE /v1/webhooks/{id} (the `DeleteWebhook` operationId).
+func (c *Client) DeleteWebhook(ctx context.Context, id string, params *DeleteWebhookParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteWebhookRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWebhook Get a webhook
+//
+// Corresponds with GET /v1/webhooks/{id} (the `GetWebhook` operationId).
+func (c *Client) GetWebhook(ctx context.Context, id string, params *GetWebhookParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWebhookRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetProjects Retrieve a list of projects
+//
+// Allows to retrieve the list of projects of the authenticated user or team. The list will be paginated and the provided query parameters allow filtering the returned projects.
+//
+// Corresponds with GET /v10/projects (the `GetProjects` operationId).
+func (c *Client) GetProjects(ctx context.Context, params *GetProjectsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetProjectsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddProjectDomainWithBody Add a domain to a project
+//
+// Add a domain to the project by passing its domain name and by specifying the project by either passing the project `id` or `name` in the URL. If the domain is not yet verified to be used on this project, the request will return `verified = false`, and the domain will need to be verified according to the `verification` challenge via `POST /projects/:idOrName/domains/:domain/verify`. If the domain already exists on the project, the request will fail with a `409` status code.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v10/projects/{idOrName}/domains (the `AddProjectDomain` operationId).
+func (c *Client) AddProjectDomainWithBody(ctx context.Context, idOrName string, params *AddProjectDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddProjectDomainRequestWithBody(c.Server, idOrName, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}

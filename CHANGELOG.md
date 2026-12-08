@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.44.0, 2026-12-08
+
+- Breaking: `UserEventPayload521.Set` and `UserEventPayload521.UnmarshalJSON` are removed. Many other numbered `UserEventPayload` types lose fields such as `ProjectId`, `ProjectName`, `Name`, `Previous` and `Enabled`, with their enum constants.
+- Breaking: `AuthTokenScopes0.Sudo` has a new optional `Email` field, so its anonymous struct type changes. Code that builds or assigns that struct literal must change.
+- Breaking: the `ProtectionBypass1` response types lose `IsEnvVar`, `Note` and the `IsEnvVar` and `ScopeAutomationBypass` constants. This affects `CreateProject200JSONResponseBodyProtectionBypass1`, `DeleteProjectAvatar200JSONResponseBodyProtectionBypass1` and the matching update, get and microfrontends response types.
+- Breaking: the `GetMicrofrontendsInGroup200JSONResponseBodyProjectsEnvContentHint0` to `ContentHint16` types and their `Type` constants are removed, along with the `ProjectsEnvDecrypted` and `ProjectsEnvTarget` types.
+- Added `FromCreateProject200JSONResponseBodyProtectionBypass2` and `MergeCreateProject200JSONResponseBodyProtectionBypass2`, with equivalent `From` and `Merge` methods on the other project response `ProtectionBypass` additional-properties types.
+- Generated client files are regrouped, and `client_030.gen.go` is deleted.
+
 ## v0.43.0, 2026-12-05
 
 - Breaking: the numbered `UserEventPayload` types (`UserEventPayload10`, `UserEventPayload100` to `UserEventPayload102` and many others) are renumbered and reshaped. Many fields are removed, such as `UserEventPayload10.Action`, `UserEventPayload10.Environment`, `UserEventPayload100.Id`, `UserEventPayload100.Name` and `UserEventPayload101.Domain`. Callers that read these fields must switch to the new types.

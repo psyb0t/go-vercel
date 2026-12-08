@@ -5418,6 +5418,32 @@ func (t *UserEvent_Payload) MergeUserEventPayload570(v UserEventPayload570) erro
 	return err
 }
 
+// AsUserEventPayload571 returns the union data inside the UserEvent_Payload as a UserEventPayload571
+func (t UserEvent_Payload) AsUserEventPayload571() (UserEventPayload571, error) {
+	var body UserEventPayload571
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload571 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload571
+func (t *UserEvent_Payload) FromUserEventPayload571(v UserEventPayload571) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload571 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload571
+func (t *UserEvent_Payload) MergeUserEventPayload571(v UserEventPayload571) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t UserEvent_Payload) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -19988,29 +20014,5 @@ func (t *GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Pro
 
 	merged, err := runtime.JSONMerge(t.union, b)
 	t.union = merged
-	return err
-}
-
-func (t GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDescription) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDescription) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0 returns the union data inside the GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled as a GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0
-func (t GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled) AsGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0() (GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0, error) {
-	var body GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0 overwrites any union data inside the GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled as the provided GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0
-func (t *GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_10_UiDisabled) FromGetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0(v GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaProperties10UiDisabled0) error {
-	b, err := json.Marshal(v)
-	t.union = b
 	return err
 }

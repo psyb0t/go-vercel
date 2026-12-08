@@ -5114,6 +5114,7 @@ const (
 	ListEventTypeNameVercelCiRepositorySettingsUpdated                   ListEventTypeName = "vercel-ci-repository-settings-updated"
 	ListEventTypeNameVercelCiResumed                                     ListEventTypeName = "vercel-ci-resumed"
 	ListEventTypeNameVercelCiRunApproved                                 ListEventTypeName = "vercel-ci-run-approved"
+	ListEventTypeNameVercelCiRunCanceled                                 ListEventTypeName = "vercel-ci-run-canceled"
 	ListEventTypeNameVercelCiTaskAnalysisCreated                         ListEventTypeName = "vercel-ci-task-analysis-created"
 	ListEventTypeNameVercelToolbar                                       ListEventTypeName = "vercel-toolbar"
 	ListEventTypeNameVpcPeeringConnectionAccepted                        ListEventTypeName = "vpc-peering-connection-accepted"
@@ -6837,6 +6838,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameVercelCiRunApproved:
 		return true
+	case ListEventTypeNameVercelCiRunCanceled:
+		return true
 	case ListEventTypeNameVercelCiTaskAnalysisCreated:
 		return true
 	case ListEventTypeNameVercelToolbar:
@@ -7724,6 +7727,7 @@ const (
 	ListEventTypeReplacedByVercelCiRepositorySettingsUpdated                   ListEventTypeReplacedBy = "vercel-ci-repository-settings-updated"
 	ListEventTypeReplacedByVercelCiResumed                                     ListEventTypeReplacedBy = "vercel-ci-resumed"
 	ListEventTypeReplacedByVercelCiRunApproved                                 ListEventTypeReplacedBy = "vercel-ci-run-approved"
+	ListEventTypeReplacedByVercelCiRunCanceled                                 ListEventTypeReplacedBy = "vercel-ci-run-canceled"
 	ListEventTypeReplacedByVercelCiTaskAnalysisCreated                         ListEventTypeReplacedBy = "vercel-ci-task-analysis-created"
 	ListEventTypeReplacedByVercelToolbar                                       ListEventTypeReplacedBy = "vercel-toolbar"
 	ListEventTypeReplacedByVpcPeeringConnectionAccepted                        ListEventTypeReplacedBy = "vpc-peering-connection-accepted"
@@ -9447,6 +9451,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByVercelCiRunApproved:
 		return true
+	case ListEventTypeReplacedByVercelCiRunCanceled:
+		return true
 	case ListEventTypeReplacedByVercelCiTaskAnalysisCreated:
 		return true
 	case ListEventTypeReplacedByVercelToolbar:
@@ -11045,13 +11051,16 @@ func (e TeamDeploymentPolicyGitSourcesSources1Provider) Valid() bool {
 
 // Defines values for TeamDeploymentStorageRolloutCohort.
 const (
-	TeamDeploymentStorageRolloutCohortAlreadyMetered TeamDeploymentStorageRolloutCohort = "already_metered"
-	TeamDeploymentStorageRolloutCohortExtreme        TeamDeploymentStorageRolloutCohort = "extreme"
-	TeamDeploymentStorageRolloutCohortHigh           TeamDeploymentStorageRolloutCohort = "high"
-	TeamDeploymentStorageRolloutCohortLow            TeamDeploymentStorageRolloutCohort = "low"
-	TeamDeploymentStorageRolloutCohortMedium         TeamDeploymentStorageRolloutCohort = "medium"
-	TeamDeploymentStorageRolloutCohortMediumPlus     TeamDeploymentStorageRolloutCohort = "medium_plus"
-	TeamDeploymentStorageRolloutCohortMeteredOptIn   TeamDeploymentStorageRolloutCohort = "metered_opt_in"
+	TeamDeploymentStorageRolloutCohortAlreadyMetered         TeamDeploymentStorageRolloutCohort = "already_metered"
+	TeamDeploymentStorageRolloutCohortExtreme                TeamDeploymentStorageRolloutCohort = "extreme"
+	TeamDeploymentStorageRolloutCohortHigh                   TeamDeploymentStorageRolloutCohort = "high"
+	TeamDeploymentStorageRolloutCohortLow                    TeamDeploymentStorageRolloutCohort = "low"
+	TeamDeploymentStorageRolloutCohortMedium                 TeamDeploymentStorageRolloutCohort = "medium"
+	TeamDeploymentStorageRolloutCohortMediumNoBillingHistory TeamDeploymentStorageRolloutCohort = "medium_no_billing_history"
+	TeamDeploymentStorageRolloutCohortMediumPlus             TeamDeploymentStorageRolloutCohort = "medium_plus"
+	TeamDeploymentStorageRolloutCohortMediumUnder50g         TeamDeploymentStorageRolloutCohort = "medium_under_50g"
+	TeamDeploymentStorageRolloutCohortMediumUnder5Percent    TeamDeploymentStorageRolloutCohort = "medium_under_5_percent"
+	TeamDeploymentStorageRolloutCohortMeteredOptIn           TeamDeploymentStorageRolloutCohort = "metered_opt_in"
 )
 
 // Valid indicates whether the value is a known member of the TeamDeploymentStorageRolloutCohort enum.
@@ -11067,7 +11076,13 @@ func (e TeamDeploymentStorageRolloutCohort) Valid() bool {
 		return true
 	case TeamDeploymentStorageRolloutCohortMedium:
 		return true
+	case TeamDeploymentStorageRolloutCohortMediumNoBillingHistory:
+		return true
 	case TeamDeploymentStorageRolloutCohortMediumPlus:
+		return true
+	case TeamDeploymentStorageRolloutCohortMediumUnder50g:
+		return true
+	case TeamDeploymentStorageRolloutCohortMediumUnder5Percent:
 		return true
 	case TeamDeploymentStorageRolloutCohortMeteredOptIn:
 		return true
@@ -19380,6 +19395,7 @@ const (
 	UserEventPayload229ReasonHighPeakDisk        UserEventPayload229Reason = "high-peak-disk"
 	UserEventPayload229ReasonHighPeakMemory      UserEventPayload229Reason = "high-peak-memory"
 	UserEventPayload229ReasonLongBuildDuration   UserEventPayload229Reason = "long-build-duration"
+	UserEventPayload229ReasonLowUtilization      UserEventPayload229Reason = "low-utilization"
 	UserEventPayload229ReasonOomFailure          UserEventPayload229Reason = "oom-failure"
 	UserEventPayload229ReasonPlanChange          UserEventPayload229Reason = "plan-change"
 	UserEventPayload229ReasonProjectTransfer     UserEventPayload229Reason = "project-transfer"
@@ -19403,6 +19419,8 @@ func (e UserEventPayload229Reason) Valid() bool {
 	case UserEventPayload229ReasonHighPeakMemory:
 		return true
 	case UserEventPayload229ReasonLongBuildDuration:
+		return true
+	case UserEventPayload229ReasonLowUtilization:
 		return true
 	case UserEventPayload229ReasonOomFailure:
 		return true

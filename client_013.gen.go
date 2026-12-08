@@ -10,193 +10,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// GetDeployment200JSONResponseBody1GitSource6ProjectId0 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource6ProjectId0 = string
-
-// GetDeployment200JSONResponseBody1GitSource6ProjectId1 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource6ProjectId1 = float32
-
-// GetDeployment200JSONResponseBody_1_GitSource_6_ProjectId defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody_1_GitSource_6_ProjectId struct {
-	union json.RawMessage
-}
-
-// GetDeployment200JSONResponseBody1GitSource6Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource6Type string
-
-// GetDeployment200JSONResponseBody1GitSource7 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource7 struct {
-	PrId          *float32                                        `json:"prId,omitempty"`
-	Ref           *string                                         `json:"ref,omitempty"`
-	RepoUuid      string                                          `json:"repoUuid"`
-	Sha           *string                                         `json:"sha,omitempty"`
-	Type          GetDeployment200JSONResponseBody1GitSource7Type `json:"type"`
-	WorkspaceUuid *string                                         `json:"workspaceUuid,omitempty"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource7Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource7Type string
-
-// GetDeployment200JSONResponseBody1GitSource8 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource8 struct {
-	Owner string                                          `json:"owner"`
-	PrId  *float32                                        `json:"prId,omitempty"`
-	Ref   *string                                         `json:"ref,omitempty"`
-	Sha   *string                                         `json:"sha,omitempty"`
-	Slug  string                                          `json:"slug"`
-	Type  GetDeployment200JSONResponseBody1GitSource8Type `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource8Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource8Type string
-
-// GetDeployment200JSONResponseBody1GitSource9 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource9 struct {
-	CommitMetadata *struct {
-		Author struct {
-			Date  string `json:"date"`
-			Email string `json:"email"`
-			Name  string `json:"name"`
-		} `json:"author"`
-		Committer struct {
-			Date  string `json:"date"`
-			Email string `json:"email"`
-			Name  string `json:"name"`
-		} `json:"committer"`
-		Message string `json:"message"`
-	} `json:"commitMetadata,omitempty"`
-	Org          *string                                         `json:"org,omitempty"`
-	PrId         *float32                                        `json:"prId,omitempty"`
-	Ref          *string                                         `json:"ref,omitempty"`
-	Repo         *string                                         `json:"repo,omitempty"`
-	RepoId       string                                          `json:"repoId"`
-	RepoPushedAt *float32                                        `json:"repoPushedAt,omitempty"`
-	Sha          string                                          `json:"sha"`
-	Type         GetDeployment200JSONResponseBody1GitSource9Type `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource9Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource9Type string
-
-// GetDeployment200JSONResponseBody1GitSource10 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource10 struct {
-	// Owner Owner (namespace) slug.
-	Owner *string  `json:"owner,omitempty"`
-	PrId  *float32 `json:"prId,omitempty"`
-	Ref   *string  `json:"ref,omitempty"`
-	Repo  *string  `json:"repo,omitempty"`
-
-	// RepoId Origin repository id.
-	RepoId string                                           `json:"repoId"`
-	Sha    *string                                          `json:"sha,omitempty"`
-	Type   GetDeployment200JSONResponseBody1GitSource10Type `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource10Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource10Type string
-
-// GetDeployment200JSONResponseBody1GitSource11 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource11 struct {
-	// ApiBaseUrl Base URL for repository API calls at the processing primary placement.
-	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
-
-	// CloneUrl HTTPS clone URL for build-container.
-	CloneUrl *string `json:"cloneUrl,omitempty"`
-
-	// EntireCloneUrl Entire remote-helper clone URL.
-	EntireCloneUrl *string `json:"entireCloneUrl,omitempty"`
-
-	// Owner Entire project/repository slug pieces, hydrated from the linked project.
-	Owner *string `json:"owner,omitempty"`
-
-	// Path Entire web/repository path such as `/et/acme/api`.
-	Path *string  `json:"path,omitempty"`
-	PrId *float32 `json:"prId,omitempty"`
-	Ref  *string  `json:"ref,omitempty"`
-	Repo *string  `json:"repo,omitempty"`
-
-	// RepoId Stable Entire repository id.
-	RepoId string                                           `json:"repoId"`
-	Sha    *string                                          `json:"sha,omitempty"`
-	Type   GetDeployment200JSONResponseBody1GitSource11Type `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource11Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource11Type string
-
-// GetDeployment200JSONResponseBody1GitSource12 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource12 struct {
-	GitUrl string                                           `json:"gitUrl"`
-	Ref    string                                           `json:"ref"`
-	Sha    string                                           `json:"sha"`
-	Type   GetDeployment200JSONResponseBody1GitSource12Type `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource12Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource12Type string
-
-// GetDeployment200JSONResponseBody1GitSource13 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource13 struct {
-	Org    *string                                          `json:"org,omitempty"`
-	Ref    string                                           `json:"ref"`
-	Repo   *string                                          `json:"repo,omitempty"`
-	RepoId float32                                          `json:"repoId"`
-	Sha    string                                           `json:"sha"`
-	Type   GetDeployment200JSONResponseBody1GitSource13Type `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource13Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource13Type string
-
-// GetDeployment200JSONResponseBody1GitSource14 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource14 struct {
-	Host   string                                           `json:"host"`
-	Org    *string                                          `json:"org,omitempty"`
-	Ref    string                                           `json:"ref"`
-	Repo   *string                                          `json:"repo,omitempty"`
-	RepoId float32                                          `json:"repoId"`
-	Sha    string                                           `json:"sha"`
-	Type   GetDeployment200JSONResponseBody1GitSource14Type `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource14Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource14Type string
-
-// GetDeployment200JSONResponseBody1GitSource15 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource15 struct {
-	Org    *string                                          `json:"org,omitempty"`
-	Ref    string                                           `json:"ref"`
-	Repo   *string                                          `json:"repo,omitempty"`
-	RepoId float32                                          `json:"repoId"`
-	Sha    string                                           `json:"sha"`
-	Type   GetDeployment200JSONResponseBody1GitSource15Type `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource15Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource15Type string
-
-// GetDeployment200JSONResponseBody1GitSource16 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource16 struct {
-	ProjectId float32                                          `json:"projectId"`
-	Ref       string                                           `json:"ref"`
-	Sha       string                                           `json:"sha"`
-	Type      GetDeployment200JSONResponseBody1GitSource16Type `json:"type"`
-}
-
-// GetDeployment200JSONResponseBody1GitSource16Type defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource16Type string
-
-// GetDeployment200JSONResponseBody1GitSource17 defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1GitSource17 struct {
-	Owner         *string                                          `json:"owner,omitempty"`
-	Ref           string                                           `json:"ref"`
-	RepoUuid      string                                           `json:"repoUuid"`
-	Sha           string                                           `json:"sha"`
-	Slug          *string                                          `json:"slug,omitempty"`
-	Type          GetDeployment200JSONResponseBody1GitSource17Type `json:"type"`
-	WorkspaceUuid string                                           `json:"workspaceUuid"`
-}
-
 // GetDeployment200JSONResponseBody1GitSource17Type defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1GitSource17Type string
 
@@ -13072,22 +12885,33 @@ type GetProject200JSONResponseBodyProtectionBypass0Scope string
 
 // GetProject200JSONResponseBodyProtectionBypass1 defines parameters for GetProject.
 type GetProject200JSONResponseBodyProtectionBypass1 struct {
+	AppId     string                                              `json:"appId"`
+	CreatedAt float32                                             `json:"createdAt"`
+	CreatedBy string                                              `json:"createdBy"`
+	Scope     GetProject200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+}
+
+// GetProject200JSONResponseBodyProtectionBypass1Scope defines parameters for GetProject.
+type GetProject200JSONResponseBodyProtectionBypass1Scope string
+
+// GetProject200JSONResponseBodyProtectionBypass2 defines parameters for GetProject.
+type GetProject200JSONResponseBodyProtectionBypass2 struct {
 	CreatedAt float32 `json:"createdAt"`
 	CreatedBy string  `json:"createdBy"`
 
 	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
-	IsEnvVar *GetProject200JSONResponseBodyProtectionBypass1IsEnvVar `json:"isEnvVar,omitempty"`
+	IsEnvVar *GetProject200JSONResponseBodyProtectionBypass2IsEnvVar `json:"isEnvVar,omitempty"`
 
 	// Note Optional note about the bypass to be displayed in the UI
 	Note  *string                                             `json:"note,omitempty"`
-	Scope GetProject200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+	Scope GetProject200JSONResponseBodyProtectionBypass2Scope `json:"scope"`
 }
 
-// GetProject200JSONResponseBodyProtectionBypass1IsEnvVar defines parameters for GetProject.
-type GetProject200JSONResponseBodyProtectionBypass1IsEnvVar bool
+// GetProject200JSONResponseBodyProtectionBypass2IsEnvVar defines parameters for GetProject.
+type GetProject200JSONResponseBodyProtectionBypass2IsEnvVar bool
 
-// GetProject200JSONResponseBodyProtectionBypass1Scope defines parameters for GetProject.
-type GetProject200JSONResponseBodyProtectionBypass1Scope string
+// GetProject200JSONResponseBodyProtectionBypass2Scope defines parameters for GetProject.
+type GetProject200JSONResponseBodyProtectionBypass2Scope string
 
 // GetProject200JSONResponseBody_ProtectionBypass_AdditionalProperties defines parameters for GetProject.
 type GetProject200JSONResponseBody_ProtectionBypass_AdditionalProperties struct {
@@ -15442,22 +15266,33 @@ type UpdateProject200JSONResponseBodyProtectionBypass0Scope string
 
 // UpdateProject200JSONResponseBodyProtectionBypass1 defines parameters for UpdateProject.
 type UpdateProject200JSONResponseBodyProtectionBypass1 struct {
+	AppId     string                                                 `json:"appId"`
+	CreatedAt float32                                                `json:"createdAt"`
+	CreatedBy string                                                 `json:"createdBy"`
+	Scope     UpdateProject200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+}
+
+// UpdateProject200JSONResponseBodyProtectionBypass1Scope defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass1Scope string
+
+// UpdateProject200JSONResponseBodyProtectionBypass2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass2 struct {
 	CreatedAt float32 `json:"createdAt"`
 	CreatedBy string  `json:"createdBy"`
 
 	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
-	IsEnvVar *UpdateProject200JSONResponseBodyProtectionBypass1IsEnvVar `json:"isEnvVar,omitempty"`
+	IsEnvVar *UpdateProject200JSONResponseBodyProtectionBypass2IsEnvVar `json:"isEnvVar,omitempty"`
 
 	// Note Optional note about the bypass to be displayed in the UI
 	Note  *string                                                `json:"note,omitempty"`
-	Scope UpdateProject200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+	Scope UpdateProject200JSONResponseBodyProtectionBypass2Scope `json:"scope"`
 }
 
-// UpdateProject200JSONResponseBodyProtectionBypass1IsEnvVar defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyProtectionBypass1IsEnvVar bool
+// UpdateProject200JSONResponseBodyProtectionBypass2IsEnvVar defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass2IsEnvVar bool
 
-// UpdateProject200JSONResponseBodyProtectionBypass1Scope defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyProtectionBypass1Scope string
+// UpdateProject200JSONResponseBodyProtectionBypass2Scope defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass2Scope string
 
 // UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties defines parameters for UpdateProject.
 type UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties struct {

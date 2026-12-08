@@ -7,217 +7,6 @@ import (
 	"encoding/json"
 )
 
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus4 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus4 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus5 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus5 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus6 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus6 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus7 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus7 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus8 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus8 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus9 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus9 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus10 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus10 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus11 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus11 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus12 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus12 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus13 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyInvocationStatus13 = string
-
-// GetVercelCiInvocationTree200JSONResponseBody_Invocation_Status defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Invocation_Status struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind0 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsDefinitionKind1 = string
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Definition_Kind defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Definition_Kind struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion0 struct {
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion1 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion2 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsRunCompletedConclusion2 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Run_Completed_Conclusion defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Run_Completed_Conclusion struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation0 struct {
-	Command string `json:"command"`
-	Kind    string `json:"kind"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1 struct {
-	Kind      string                                                                                `json:"kind"`
-	ProjectId string                                                                                `json:"projectId"`
-	Target    GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation_1_Target `json:"target"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1Target0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1Target0 = string
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1Target1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksDefinitionOperation1Target1 = string
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation_1_Target defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation_1_Target struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Definition_Operation struct {
-	union json.RawMessage
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion0 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion0 struct {
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion1 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion1 struct {
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion2 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion2 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion3 defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBodyJobsTasksRunCompletedConclusion3 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Run_Completed_Conclusion defines parameters for GetVercelCiInvocationTree.
-type GetVercelCiInvocationTree200JSONResponseBody_Jobs_Tasks_Run_Completed_Conclusion struct {
-	union json.RawMessage
-}
-
-// SearchVercelCiLogsParams defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogsParams struct {
-	// Invocation Invocation attempts to search, as "<invocationId>:<attempt>", with or without the `invo1_` prefix (at most 50).
-	Invocation []string `form:"invocation" json:"invocation"`
-
-	// Search Only return log lines containing this text, ignoring case.
-	Search string `form:"search" json:"search"`
-
-	// Level Only return log lines with one of these levels.
-	Level *[]SearchVercelCiLogsParamsLevel `form:"level,omitempty" json:"level,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// SearchVercelCiLogsParamsLevel defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogsParamsLevel string
-
-// SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion0 defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion0 struct {
-	Result string `json:"result"`
-}
-
-// SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion1 defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion1 struct {
-	Result string `json:"result"`
-}
-
-// SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion2 defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion2 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion3 defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBodyInvocationsTasksConclusion3 struct {
-	Reason string `json:"reason"`
-	Result string `json:"result"`
-}
-
-// SearchVercelCiLogs200JSONResponseBody_Invocations_Tasks_Conclusion defines parameters for SearchVercelCiLogs.
-type SearchVercelCiLogs200JSONResponseBody_Invocations_Tasks_Conclusion struct {
-	union json.RawMessage
-}
-
-// GetVercelCiRepositorySettingsParams defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettingsParams struct {
-	Provider       GetVercelCiRepositorySettingsParamsProvider `form:"provider" json:"provider"`
-	OrganizationId string                                      `form:"organizationId" json:"organizationId"`
-	Repository     string                                      `form:"repository" json:"repository"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetVercelCiRepositorySettingsParamsProvider defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettingsParamsProvider string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider0 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider0 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider1 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider1 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider2 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider2 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider3 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider3 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider4 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider4 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBodyProvider5 defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBodyProvider5 = string
-
-// GetVercelCiRepositorySettings200JSONResponseBody_Provider defines parameters for GetVercelCiRepositorySettings.
-type GetVercelCiRepositorySettings200JSONResponseBody_Provider struct {
-	union json.RawMessage
-}
-
 // UpdateVercelCiRepositorySettingsJSONBody defines parameters for UpdateVercelCiRepositorySettings.
 type UpdateVercelCiRepositorySettingsJSONBody struct {
 	CiEnabled bool `json:"ciEnabled"`
@@ -7457,22 +7246,33 @@ type GetProjects200JSONResponseBody2ProjectsProtectionBypass0Scope string
 
 // GetProjects200JSONResponseBody2ProjectsProtectionBypass1 defines parameters for GetProjects.
 type GetProjects200JSONResponseBody2ProjectsProtectionBypass1 struct {
+	AppId     string                                                        `json:"appId"`
+	CreatedAt float32                                                       `json:"createdAt"`
+	CreatedBy string                                                        `json:"createdBy"`
+	Scope     GetProjects200JSONResponseBody2ProjectsProtectionBypass1Scope `json:"scope"`
+}
+
+// GetProjects200JSONResponseBody2ProjectsProtectionBypass1Scope defines parameters for GetProjects.
+type GetProjects200JSONResponseBody2ProjectsProtectionBypass1Scope string
+
+// GetProjects200JSONResponseBody2ProjectsProtectionBypass2 defines parameters for GetProjects.
+type GetProjects200JSONResponseBody2ProjectsProtectionBypass2 struct {
 	CreatedAt float32 `json:"createdAt"`
 	CreatedBy string  `json:"createdBy"`
 
 	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
-	IsEnvVar *GetProjects200JSONResponseBody2ProjectsProtectionBypass1IsEnvVar `json:"isEnvVar,omitempty"`
+	IsEnvVar *GetProjects200JSONResponseBody2ProjectsProtectionBypass2IsEnvVar `json:"isEnvVar,omitempty"`
 
 	// Note Optional note about the bypass to be displayed in the UI
 	Note  *string                                                       `json:"note,omitempty"`
-	Scope GetProjects200JSONResponseBody2ProjectsProtectionBypass1Scope `json:"scope"`
+	Scope GetProjects200JSONResponseBody2ProjectsProtectionBypass2Scope `json:"scope"`
 }
 
-// GetProjects200JSONResponseBody2ProjectsProtectionBypass1IsEnvVar defines parameters for GetProjects.
-type GetProjects200JSONResponseBody2ProjectsProtectionBypass1IsEnvVar bool
+// GetProjects200JSONResponseBody2ProjectsProtectionBypass2IsEnvVar defines parameters for GetProjects.
+type GetProjects200JSONResponseBody2ProjectsProtectionBypass2IsEnvVar bool
 
-// GetProjects200JSONResponseBody2ProjectsProtectionBypass1Scope defines parameters for GetProjects.
-type GetProjects200JSONResponseBody2ProjectsProtectionBypass1Scope string
+// GetProjects200JSONResponseBody2ProjectsProtectionBypass2Scope defines parameters for GetProjects.
+type GetProjects200JSONResponseBody2ProjectsProtectionBypass2Scope string
 
 // GetProjects200JSONResponseBody_2_Projects_ProtectionBypass_AdditionalProperties defines parameters for GetProjects.
 type GetProjects200JSONResponseBody_2_Projects_ProtectionBypass_AdditionalProperties struct {
@@ -10771,22 +10571,33 @@ type CreateProject200JSONResponseBodyProtectionBypass0Scope string
 
 // CreateProject200JSONResponseBodyProtectionBypass1 defines parameters for CreateProject.
 type CreateProject200JSONResponseBodyProtectionBypass1 struct {
+	AppId     string                                                 `json:"appId"`
+	CreatedAt float32                                                `json:"createdAt"`
+	CreatedBy string                                                 `json:"createdBy"`
+	Scope     CreateProject200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+}
+
+// CreateProject200JSONResponseBodyProtectionBypass1Scope defines parameters for CreateProject.
+type CreateProject200JSONResponseBodyProtectionBypass1Scope string
+
+// CreateProject200JSONResponseBodyProtectionBypass2 defines parameters for CreateProject.
+type CreateProject200JSONResponseBodyProtectionBypass2 struct {
 	CreatedAt float32 `json:"createdAt"`
 	CreatedBy string  `json:"createdBy"`
 
 	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
-	IsEnvVar *CreateProject200JSONResponseBodyProtectionBypass1IsEnvVar `json:"isEnvVar,omitempty"`
+	IsEnvVar *CreateProject200JSONResponseBodyProtectionBypass2IsEnvVar `json:"isEnvVar,omitempty"`
 
 	// Note Optional note about the bypass to be displayed in the UI
 	Note  *string                                                `json:"note,omitempty"`
-	Scope CreateProject200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+	Scope CreateProject200JSONResponseBodyProtectionBypass2Scope `json:"scope"`
 }
 
-// CreateProject200JSONResponseBodyProtectionBypass1IsEnvVar defines parameters for CreateProject.
-type CreateProject200JSONResponseBodyProtectionBypass1IsEnvVar bool
+// CreateProject200JSONResponseBodyProtectionBypass2IsEnvVar defines parameters for CreateProject.
+type CreateProject200JSONResponseBodyProtectionBypass2IsEnvVar bool
 
-// CreateProject200JSONResponseBodyProtectionBypass1Scope defines parameters for CreateProject.
-type CreateProject200JSONResponseBodyProtectionBypass1Scope string
+// CreateProject200JSONResponseBodyProtectionBypass2Scope defines parameters for CreateProject.
+type CreateProject200JSONResponseBodyProtectionBypass2Scope string
 
 // CreateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties defines parameters for CreateProject.
 type CreateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties struct {
@@ -20009,4 +19820,191 @@ type GetDeployment200JSONResponseBody1GitSource6 struct {
 	Ref       *string                                                  `json:"ref,omitempty"`
 	Sha       *string                                                  `json:"sha,omitempty"`
 	Type      GetDeployment200JSONResponseBody1GitSource6Type          `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource6ProjectId0 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource6ProjectId0 = string
+
+// GetDeployment200JSONResponseBody1GitSource6ProjectId1 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource6ProjectId1 = float32
+
+// GetDeployment200JSONResponseBody_1_GitSource_6_ProjectId defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody_1_GitSource_6_ProjectId struct {
+	union json.RawMessage
+}
+
+// GetDeployment200JSONResponseBody1GitSource6Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource6Type string
+
+// GetDeployment200JSONResponseBody1GitSource7 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource7 struct {
+	PrId          *float32                                        `json:"prId,omitempty"`
+	Ref           *string                                         `json:"ref,omitempty"`
+	RepoUuid      string                                          `json:"repoUuid"`
+	Sha           *string                                         `json:"sha,omitempty"`
+	Type          GetDeployment200JSONResponseBody1GitSource7Type `json:"type"`
+	WorkspaceUuid *string                                         `json:"workspaceUuid,omitempty"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource7Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource7Type string
+
+// GetDeployment200JSONResponseBody1GitSource8 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource8 struct {
+	Owner string                                          `json:"owner"`
+	PrId  *float32                                        `json:"prId,omitempty"`
+	Ref   *string                                         `json:"ref,omitempty"`
+	Sha   *string                                         `json:"sha,omitempty"`
+	Slug  string                                          `json:"slug"`
+	Type  GetDeployment200JSONResponseBody1GitSource8Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource8Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource8Type string
+
+// GetDeployment200JSONResponseBody1GitSource9 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource9 struct {
+	CommitMetadata *struct {
+		Author struct {
+			Date  string `json:"date"`
+			Email string `json:"email"`
+			Name  string `json:"name"`
+		} `json:"author"`
+		Committer struct {
+			Date  string `json:"date"`
+			Email string `json:"email"`
+			Name  string `json:"name"`
+		} `json:"committer"`
+		Message string `json:"message"`
+	} `json:"commitMetadata,omitempty"`
+	Org          *string                                         `json:"org,omitempty"`
+	PrId         *float32                                        `json:"prId,omitempty"`
+	Ref          *string                                         `json:"ref,omitempty"`
+	Repo         *string                                         `json:"repo,omitempty"`
+	RepoId       string                                          `json:"repoId"`
+	RepoPushedAt *float32                                        `json:"repoPushedAt,omitempty"`
+	Sha          string                                          `json:"sha"`
+	Type         GetDeployment200JSONResponseBody1GitSource9Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource9Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource9Type string
+
+// GetDeployment200JSONResponseBody1GitSource10 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource10 struct {
+	// Owner Owner (namespace) slug.
+	Owner *string  `json:"owner,omitempty"`
+	PrId  *float32 `json:"prId,omitempty"`
+	Ref   *string  `json:"ref,omitempty"`
+	Repo  *string  `json:"repo,omitempty"`
+
+	// RepoId Origin repository id.
+	RepoId string                                           `json:"repoId"`
+	Sha    *string                                          `json:"sha,omitempty"`
+	Type   GetDeployment200JSONResponseBody1GitSource10Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource10Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource10Type string
+
+// GetDeployment200JSONResponseBody1GitSource11 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource11 struct {
+	// ApiBaseUrl Base URL for repository API calls at the processing primary placement.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for build-container.
+	CloneUrl *string `json:"cloneUrl,omitempty"`
+
+	// EntireCloneUrl Entire remote-helper clone URL.
+	EntireCloneUrl *string `json:"entireCloneUrl,omitempty"`
+
+	// Owner Entire project/repository slug pieces, hydrated from the linked project.
+	Owner *string `json:"owner,omitempty"`
+
+	// Path Entire web/repository path such as `/et/acme/api`.
+	Path *string  `json:"path,omitempty"`
+	PrId *float32 `json:"prId,omitempty"`
+	Ref  *string  `json:"ref,omitempty"`
+	Repo *string  `json:"repo,omitempty"`
+
+	// RepoId Stable Entire repository id.
+	RepoId string                                           `json:"repoId"`
+	Sha    *string                                          `json:"sha,omitempty"`
+	Type   GetDeployment200JSONResponseBody1GitSource11Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource11Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource11Type string
+
+// GetDeployment200JSONResponseBody1GitSource12 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource12 struct {
+	GitUrl string                                           `json:"gitUrl"`
+	Ref    string                                           `json:"ref"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody1GitSource12Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource12Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource12Type string
+
+// GetDeployment200JSONResponseBody1GitSource13 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource13 struct {
+	Org    *string                                          `json:"org,omitempty"`
+	Ref    string                                           `json:"ref"`
+	Repo   *string                                          `json:"repo,omitempty"`
+	RepoId float32                                          `json:"repoId"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody1GitSource13Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource13Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource13Type string
+
+// GetDeployment200JSONResponseBody1GitSource14 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource14 struct {
+	Host   string                                           `json:"host"`
+	Org    *string                                          `json:"org,omitempty"`
+	Ref    string                                           `json:"ref"`
+	Repo   *string                                          `json:"repo,omitempty"`
+	RepoId float32                                          `json:"repoId"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody1GitSource14Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource14Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource14Type string
+
+// GetDeployment200JSONResponseBody1GitSource15 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource15 struct {
+	Org    *string                                          `json:"org,omitempty"`
+	Ref    string                                           `json:"ref"`
+	Repo   *string                                          `json:"repo,omitempty"`
+	RepoId float32                                          `json:"repoId"`
+	Sha    string                                           `json:"sha"`
+	Type   GetDeployment200JSONResponseBody1GitSource15Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource15Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource15Type string
+
+// GetDeployment200JSONResponseBody1GitSource16 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource16 struct {
+	ProjectId float32                                          `json:"projectId"`
+	Ref       string                                           `json:"ref"`
+	Sha       string                                           `json:"sha"`
+	Type      GetDeployment200JSONResponseBody1GitSource16Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1GitSource16Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource16Type string
+
+// GetDeployment200JSONResponseBody1GitSource17 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1GitSource17 struct {
+	Owner         *string                                          `json:"owner,omitempty"`
+	Ref           string                                           `json:"ref"`
+	RepoUuid      string                                           `json:"repoUuid"`
+	Sha           string                                           `json:"sha"`
+	Slug          *string                                          `json:"slug,omitempty"`
+	Type          GetDeployment200JSONResponseBody1GitSource17Type `json:"type"`
+	WorkspaceUuid string                                           `json:"workspaceUuid"`
 }
