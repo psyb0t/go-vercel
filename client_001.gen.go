@@ -4305,6 +4305,9 @@ const (
 	ListEventTypeNameAiGatewayApiKeyDeleted                              ListEventTypeName = "ai-gateway-api-key-deleted"
 	ListEventTypeNameAiGatewayApiKeyQuotaUpdated                         ListEventTypeName = "ai-gateway-api-key-quota-updated"
 	ListEventTypeNameAiGatewayAutoReloadUpdated                          ListEventTypeName = "ai-gateway-auto-reload-updated"
+	ListEventTypeNameAiGatewayAutoRouterCreated                          ListEventTypeName = "ai-gateway-auto-router-created"
+	ListEventTypeNameAiGatewayAutoRouterDeleted                          ListEventTypeName = "ai-gateway-auto-router-deleted"
+	ListEventTypeNameAiGatewayAutoRouterUpdated                          ListEventTypeName = "ai-gateway-auto-router-updated"
 	ListEventTypeNameAiGatewayBudgetDefaultUpdated                       ListEventTypeName = "ai-gateway-budget-default-updated"
 	ListEventTypeNameAiGatewayByokCredentialCreated                      ListEventTypeName = "ai-gateway-byok-credential-created"
 	ListEventTypeNameAiGatewayByokCredentialDeleted                      ListEventTypeName = "ai-gateway-byok-credential-deleted"
@@ -4337,6 +4340,11 @@ const (
 	ListEventTypeNameAiGatewayPromptTrainingOptOutToggled                ListEventTypeName = "ai-gateway-prompt-training-opt-out-toggled"
 	ListEventTypeNameAiGatewayProviderAllowlistProvidersUpdated          ListEventTypeName = "ai-gateway-provider-allowlist-providers-updated"
 	ListEventTypeNameAiGatewayProviderAllowlistToggled                   ListEventTypeName = "ai-gateway-provider-allowlist-toggled"
+	ListEventTypeNameAiGatewayRouterArchived                             ListEventTypeName = "ai-gateway-router-archived"
+	ListEventTypeNameAiGatewayRouterCreated                              ListEventTypeName = "ai-gateway-router-created"
+	ListEventTypeNameAiGatewayRouterDeleted                              ListEventTypeName = "ai-gateway-router-deleted"
+	ListEventTypeNameAiGatewayRouterRestored                             ListEventTypeName = "ai-gateway-router-restored"
+	ListEventTypeNameAiGatewayRouterUpdated                              ListEventTypeName = "ai-gateway-router-updated"
 	ListEventTypeNameAiGatewayRuleCreated                                ListEventTypeName = "ai-gateway-rule-created"
 	ListEventTypeNameAiGatewayRuleDeleted                                ListEventTypeName = "ai-gateway-rule-deleted"
 	ListEventTypeNameAiGatewayRuleUpdated                                ListEventTypeName = "ai-gateway-rule-updated"
@@ -5220,6 +5228,12 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameAiGatewayAutoReloadUpdated:
 		return true
+	case ListEventTypeNameAiGatewayAutoRouterCreated:
+		return true
+	case ListEventTypeNameAiGatewayAutoRouterDeleted:
+		return true
+	case ListEventTypeNameAiGatewayAutoRouterUpdated:
+		return true
 	case ListEventTypeNameAiGatewayBudgetDefaultUpdated:
 		return true
 	case ListEventTypeNameAiGatewayByokCredentialCreated:
@@ -5283,6 +5297,16 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameAiGatewayProviderAllowlistProvidersUpdated:
 		return true
 	case ListEventTypeNameAiGatewayProviderAllowlistToggled:
+		return true
+	case ListEventTypeNameAiGatewayRouterArchived:
+		return true
+	case ListEventTypeNameAiGatewayRouterCreated:
+		return true
+	case ListEventTypeNameAiGatewayRouterDeleted:
+		return true
+	case ListEventTypeNameAiGatewayRouterRestored:
+		return true
+	case ListEventTypeNameAiGatewayRouterUpdated:
 		return true
 	case ListEventTypeNameAiGatewayRuleCreated:
 		return true
@@ -6918,6 +6942,9 @@ const (
 	ListEventTypeReplacedByAiGatewayApiKeyDeleted                              ListEventTypeReplacedBy = "ai-gateway-api-key-deleted"
 	ListEventTypeReplacedByAiGatewayApiKeyQuotaUpdated                         ListEventTypeReplacedBy = "ai-gateway-api-key-quota-updated"
 	ListEventTypeReplacedByAiGatewayAutoReloadUpdated                          ListEventTypeReplacedBy = "ai-gateway-auto-reload-updated"
+	ListEventTypeReplacedByAiGatewayAutoRouterCreated                          ListEventTypeReplacedBy = "ai-gateway-auto-router-created"
+	ListEventTypeReplacedByAiGatewayAutoRouterDeleted                          ListEventTypeReplacedBy = "ai-gateway-auto-router-deleted"
+	ListEventTypeReplacedByAiGatewayAutoRouterUpdated                          ListEventTypeReplacedBy = "ai-gateway-auto-router-updated"
 	ListEventTypeReplacedByAiGatewayBudgetDefaultUpdated                       ListEventTypeReplacedBy = "ai-gateway-budget-default-updated"
 	ListEventTypeReplacedByAiGatewayByokCredentialCreated                      ListEventTypeReplacedBy = "ai-gateway-byok-credential-created"
 	ListEventTypeReplacedByAiGatewayByokCredentialDeleted                      ListEventTypeReplacedBy = "ai-gateway-byok-credential-deleted"
@@ -6950,6 +6977,11 @@ const (
 	ListEventTypeReplacedByAiGatewayPromptTrainingOptOutToggled                ListEventTypeReplacedBy = "ai-gateway-prompt-training-opt-out-toggled"
 	ListEventTypeReplacedByAiGatewayProviderAllowlistProvidersUpdated          ListEventTypeReplacedBy = "ai-gateway-provider-allowlist-providers-updated"
 	ListEventTypeReplacedByAiGatewayProviderAllowlistToggled                   ListEventTypeReplacedBy = "ai-gateway-provider-allowlist-toggled"
+	ListEventTypeReplacedByAiGatewayRouterArchived                             ListEventTypeReplacedBy = "ai-gateway-router-archived"
+	ListEventTypeReplacedByAiGatewayRouterCreated                              ListEventTypeReplacedBy = "ai-gateway-router-created"
+	ListEventTypeReplacedByAiGatewayRouterDeleted                              ListEventTypeReplacedBy = "ai-gateway-router-deleted"
+	ListEventTypeReplacedByAiGatewayRouterRestored                             ListEventTypeReplacedBy = "ai-gateway-router-restored"
+	ListEventTypeReplacedByAiGatewayRouterUpdated                              ListEventTypeReplacedBy = "ai-gateway-router-updated"
 	ListEventTypeReplacedByAiGatewayRuleCreated                                ListEventTypeReplacedBy = "ai-gateway-rule-created"
 	ListEventTypeReplacedByAiGatewayRuleDeleted                                ListEventTypeReplacedBy = "ai-gateway-rule-deleted"
 	ListEventTypeReplacedByAiGatewayRuleUpdated                                ListEventTypeReplacedBy = "ai-gateway-rule-updated"
@@ -7833,6 +7865,12 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByAiGatewayAutoReloadUpdated:
 		return true
+	case ListEventTypeReplacedByAiGatewayAutoRouterCreated:
+		return true
+	case ListEventTypeReplacedByAiGatewayAutoRouterDeleted:
+		return true
+	case ListEventTypeReplacedByAiGatewayAutoRouterUpdated:
+		return true
 	case ListEventTypeReplacedByAiGatewayBudgetDefaultUpdated:
 		return true
 	case ListEventTypeReplacedByAiGatewayByokCredentialCreated:
@@ -7896,6 +7934,16 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByAiGatewayProviderAllowlistProvidersUpdated:
 		return true
 	case ListEventTypeReplacedByAiGatewayProviderAllowlistToggled:
+		return true
+	case ListEventTypeReplacedByAiGatewayRouterArchived:
+		return true
+	case ListEventTypeReplacedByAiGatewayRouterCreated:
+		return true
+	case ListEventTypeReplacedByAiGatewayRouterDeleted:
+		return true
+	case ListEventTypeReplacedByAiGatewayRouterRestored:
+		return true
+	case ListEventTypeReplacedByAiGatewayRouterUpdated:
 		return true
 	case ListEventTypeReplacedByAiGatewayRuleCreated:
 		return true
@@ -10167,6 +10215,78 @@ func (e OrganizationTeamListItemSsoMode) Valid() bool {
 	case OrganizationTeamListItemSsoModeOrganization:
 		return true
 	case OrganizationTeamListItemSsoModeTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PerimeterAuthorizedWorkloadsAllProjects.
+const (
+	PerimeterAuthorizedWorkloadsAllProjectsFalse PerimeterAuthorizedWorkloadsAllProjects = false
+	PerimeterAuthorizedWorkloadsAllProjectsTrue  PerimeterAuthorizedWorkloadsAllProjects = true
+)
+
+// Valid indicates whether the value is a known member of the PerimeterAuthorizedWorkloadsAllProjects enum.
+func (e PerimeterAuthorizedWorkloadsAllProjects) Valid() bool {
+	switch e {
+	case PerimeterAuthorizedWorkloadsAllProjectsFalse:
+		return true
+	case PerimeterAuthorizedWorkloadsAllProjectsTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PerimeterAuthorizedWorkloadsWorkloadType.
+const (
+	PerimeterAuthorizedWorkloadsWorkloadTypeBuild    PerimeterAuthorizedWorkloadsWorkloadType = "build"
+	PerimeterAuthorizedWorkloadsWorkloadTypeCi       PerimeterAuthorizedWorkloadsWorkloadType = "ci"
+	PerimeterAuthorizedWorkloadsWorkloadTypeDaemon   PerimeterAuthorizedWorkloadsWorkloadType = "daemon"
+	PerimeterAuthorizedWorkloadsWorkloadTypeFunction PerimeterAuthorizedWorkloadsWorkloadType = "function"
+	PerimeterAuthorizedWorkloadsWorkloadTypeSandbox  PerimeterAuthorizedWorkloadsWorkloadType = "sandbox"
+	PerimeterAuthorizedWorkloadsWorkloadTypeVcr      PerimeterAuthorizedWorkloadsWorkloadType = "vcr"
+)
+
+// Valid indicates whether the value is a known member of the PerimeterAuthorizedWorkloadsWorkloadType enum.
+func (e PerimeterAuthorizedWorkloadsWorkloadType) Valid() bool {
+	switch e {
+	case PerimeterAuthorizedWorkloadsWorkloadTypeBuild:
+		return true
+	case PerimeterAuthorizedWorkloadsWorkloadTypeCi:
+		return true
+	case PerimeterAuthorizedWorkloadsWorkloadTypeDaemon:
+		return true
+	case PerimeterAuthorizedWorkloadsWorkloadTypeFunction:
+		return true
+	case PerimeterAuthorizedWorkloadsWorkloadTypeSandbox:
+		return true
+	case PerimeterAuthorizedWorkloadsWorkloadTypeVcr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PerimeterVersionOperation.
+const (
+	PerimeterVersionOperationCreate   PerimeterVersionOperation = "create"
+	PerimeterVersionOperationPut      PerimeterVersionOperation = "put"
+	PerimeterVersionOperationRename   PerimeterVersionOperation = "rename"
+	PerimeterVersionOperationRollback PerimeterVersionOperation = "rollback"
+)
+
+// Valid indicates whether the value is a known member of the PerimeterVersionOperation enum.
+func (e PerimeterVersionOperation) Valid() bool {
+	switch e {
+	case PerimeterVersionOperationCreate:
+		return true
+	case PerimeterVersionOperationPut:
+		return true
+	case PerimeterVersionOperationRename:
+		return true
+	case PerimeterVersionOperationRollback:
 		return true
 	default:
 		return false
@@ -19881,150 +20001,6 @@ func (e UserEventPayload249Enrolled) Valid() bool {
 	case UserEventPayload249EnrolledFalse:
 		return true
 	case UserEventPayload249EnrolledTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload250Enabled.
-const (
-	UserEventPayload250EnabledDefault UserEventPayload250Enabled = "default"
-	UserEventPayload250EnabledOff     UserEventPayload250Enabled = "off"
-	UserEventPayload250EnabledOn      UserEventPayload250Enabled = "on"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload250Enabled enum.
-func (e UserEventPayload250Enabled) Valid() bool {
-	switch e {
-	case UserEventPayload250EnabledDefault:
-		return true
-	case UserEventPayload250EnabledOff:
-		return true
-	case UserEventPayload250EnabledOn:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload251Enabled.
-const (
-	UserEventPayload251EnabledFalse UserEventPayload251Enabled = false
-	UserEventPayload251EnabledTrue  UserEventPayload251Enabled = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload251Enabled enum.
-func (e UserEventPayload251Enabled) Valid() bool {
-	switch e {
-	case UserEventPayload251EnabledFalse:
-		return true
-	case UserEventPayload251EnabledTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload251Scope.
-const (
-	UserEventPayload251ScopeDashboard UserEventPayload251Scope = "dashboard"
-	UserEventPayload251ScopeLogDrains UserEventPayload251Scope = "log-drains"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload251Scope enum.
-func (e UserEventPayload251Scope) Valid() bool {
-	switch e {
-	case UserEventPayload251ScopeDashboard:
-		return true
-	case UserEventPayload251ScopeLogDrains:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload252Enforced.
-const (
-	UserEventPayload252EnforcedFalse UserEventPayload252Enforced = false
-	UserEventPayload252EnforcedTrue  UserEventPayload252Enforced = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload252Enforced enum.
-func (e UserEventPayload252Enforced) Valid() bool {
-	switch e {
-	case UserEventPayload252EnforcedFalse:
-		return true
-	case UserEventPayload252EnforcedTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload253Next1TeamPermissions.
-const (
-	UserEventPayload253Next1TeamPermissionsAiGatewayBudgetManager      UserEventPayload253Next1TeamPermissions = "AiGatewayBudgetManager"
-	UserEventPayload253Next1TeamPermissionsAiGatewayCredits            UserEventPayload253Next1TeamPermissions = "AiGatewayCredits"
-	UserEventPayload253Next1TeamPermissionsAiGatewaySettings           UserEventPayload253Next1TeamPermissions = "AiGatewaySettings"
-	UserEventPayload253Next1TeamPermissionsAiGatewayTranscriptsManager UserEventPayload253Next1TeamPermissions = "AiGatewayTranscriptsManager"
-	UserEventPayload253Next1TeamPermissionsAiGatewayTranscriptsViewer  UserEventPayload253Next1TeamPermissions = "AiGatewayTranscriptsViewer"
-	UserEventPayload253Next1TeamPermissionsAiGatewayUser               UserEventPayload253Next1TeamPermissions = "AiGatewayUser"
-	UserEventPayload253Next1TeamPermissionsConnectorManager            UserEventPayload253Next1TeamPermissions = "ConnectorManager"
-	UserEventPayload253Next1TeamPermissionsCreateProject               UserEventPayload253Next1TeamPermissions = "CreateProject"
-	UserEventPayload253Next1TeamPermissionsEnvVariableManager          UserEventPayload253Next1TeamPermissions = "EnvVariableManager"
-	UserEventPayload253Next1TeamPermissionsEnvironmentManager          UserEventPayload253Next1TeamPermissions = "EnvironmentManager"
-	UserEventPayload253Next1TeamPermissionsFullProductionDeployment    UserEventPayload253Next1TeamPermissions = "FullProductionDeployment"
-	UserEventPayload253Next1TeamPermissionsIntegrationManager          UserEventPayload253Next1TeamPermissions = "IntegrationManager"
-	UserEventPayload253Next1TeamPermissionsOrgAdmin                    UserEventPayload253Next1TeamPermissions = "OrgAdmin"
-	UserEventPayload253Next1TeamPermissionsOrgViewer                   UserEventPayload253Next1TeamPermissions = "OrgViewer"
-	UserEventPayload253Next1TeamPermissionsUsageViewer                 UserEventPayload253Next1TeamPermissions = "UsageViewer"
-	UserEventPayload253Next1TeamPermissionsV0Builder                   UserEventPayload253Next1TeamPermissions = "V0Builder"
-	UserEventPayload253Next1TeamPermissionsV0Chatter                   UserEventPayload253Next1TeamPermissions = "V0Chatter"
-	UserEventPayload253Next1TeamPermissionsV0Viewer                    UserEventPayload253Next1TeamPermissions = "V0Viewer"
-	UserEventPayload253Next1TeamPermissionsWorkflowDecryptor           UserEventPayload253Next1TeamPermissions = "WorkflowDecryptor"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload253Next1TeamPermissions enum.
-func (e UserEventPayload253Next1TeamPermissions) Valid() bool {
-	switch e {
-	case UserEventPayload253Next1TeamPermissionsAiGatewayBudgetManager:
-		return true
-	case UserEventPayload253Next1TeamPermissionsAiGatewayCredits:
-		return true
-	case UserEventPayload253Next1TeamPermissionsAiGatewaySettings:
-		return true
-	case UserEventPayload253Next1TeamPermissionsAiGatewayTranscriptsManager:
-		return true
-	case UserEventPayload253Next1TeamPermissionsAiGatewayTranscriptsViewer:
-		return true
-	case UserEventPayload253Next1TeamPermissionsAiGatewayUser:
-		return true
-	case UserEventPayload253Next1TeamPermissionsConnectorManager:
-		return true
-	case UserEventPayload253Next1TeamPermissionsCreateProject:
-		return true
-	case UserEventPayload253Next1TeamPermissionsEnvVariableManager:
-		return true
-	case UserEventPayload253Next1TeamPermissionsEnvironmentManager:
-		return true
-	case UserEventPayload253Next1TeamPermissionsFullProductionDeployment:
-		return true
-	case UserEventPayload253Next1TeamPermissionsIntegrationManager:
-		return true
-	case UserEventPayload253Next1TeamPermissionsOrgAdmin:
-		return true
-	case UserEventPayload253Next1TeamPermissionsOrgViewer:
-		return true
-	case UserEventPayload253Next1TeamPermissionsUsageViewer:
-		return true
-	case UserEventPayload253Next1TeamPermissionsV0Builder:
-		return true
-	case UserEventPayload253Next1TeamPermissionsV0Chatter:
-		return true
-	case UserEventPayload253Next1TeamPermissionsV0Viewer:
-		return true
-	case UserEventPayload253Next1TeamPermissionsWorkflowDecryptor:
 		return true
 	default:
 		return false

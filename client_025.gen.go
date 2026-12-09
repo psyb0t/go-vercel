@@ -5,7 +5,6120 @@ package vercel
 
 import (
 	"net/http"
+	"time"
 )
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAccessGroupResponse) GetJSON200() *struct {
+	// AccessGroupId ID of the access group.
+	//
+	// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
+	AccessGroupId string `json:"accessGroupId"`
+
+	// CreatedAt Timestamp in milliseconds when the access group was created.
+	//
+	// Example: 1588720733602
+	CreatedAt    string                                             `json:"createdAt"`
+	Entitlements []UpdateAccessGroup200JSONResponseBodyEntitlements `json:"entitlements"`
+
+	// MembersCount Number of members in the access group.
+	//
+	// Example: 5
+	MembersCount float32 `json:"membersCount"`
+
+	// Name The name of this access group.
+	//
+	// Example: my-access-group
+	Name string `json:"name"`
+
+	// ProjectsCount Number of projects in the access group.
+	//
+	// Example: 2
+	ProjectsCount float32 `json:"projectsCount"`
+
+	// TeamId ID of the team that this access group belongs to.
+	//
+	// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
+	TeamId string `json:"teamId"`
+
+	// TeamPermissions Permissions that the team has in the access group.
+	//
+	// Example: ["CreateProject"]
+	TeamPermissions *[]string `json:"teamPermissions,omitempty"`
+
+	// TeamRoles Roles that the team has in the access group.
+	//
+	// Example: ["DEVELOPER","BILLING"]
+	TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+	// UpdatedAt Timestamp in milliseconds when the access group was last updated.
+	//
+	// Example: 1588720733602
+	UpdatedAt string `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAccessGroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAccessGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAccessGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAccessGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAccessGroupMembersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Members []struct {
+			Avatar    *string                                                  `json:"avatar,omitempty"`
+			CreatedAt *string                                                  `json:"createdAt,omitempty"`
+			Email     string                                                   `json:"email"`
+			Name      *string                                                  `json:"name,omitempty"`
+			TeamRole  ListAccessGroupMembers200JSONResponseBodyMembersTeamRole `json:"teamRole"`
+			Uid       string                                                   `json:"uid"`
+			Username  string                                                   `json:"username"`
+		} `json:"members"`
+		Pagination struct {
+			Count float32 `json:"count"`
+			Next  *string `json:"next"`
+		} `json:"pagination"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAccessGroupMembersResponse) GetJSON200() *struct {
+	Members []struct {
+		Avatar    *string                                                  `json:"avatar,omitempty"`
+		CreatedAt *string                                                  `json:"createdAt,omitempty"`
+		Email     string                                                   `json:"email"`
+		Name      *string                                                  `json:"name,omitempty"`
+		TeamRole  ListAccessGroupMembers200JSONResponseBodyMembersTeamRole `json:"teamRole"`
+		Uid       string                                                   `json:"uid"`
+		Username  string                                                   `json:"username"`
+	} `json:"members"`
+	Pagination struct {
+		Count float32 `json:"count"`
+		Next  *string `json:"next"`
+	} `json:"pagination"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAccessGroupMembersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAccessGroupMembersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAccessGroupMembersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAccessGroupMembersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAccessGroupProjectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Pagination struct {
+			Count float32 `json:"count"`
+			Next  *string `json:"next"`
+		} `json:"pagination"`
+		Projects []struct {
+			CreatedAt string `json:"createdAt"`
+			Project   struct {
+				Framework          *string `json:"framework,omitempty"`
+				LatestDeploymentId *string `json:"latestDeploymentId,omitempty"`
+				Name               *string `json:"name,omitempty"`
+			} `json:"project"`
+			ProjectId string                                                 `json:"projectId"`
+			Role      ListAccessGroupProjects200JSONResponseBodyProjectsRole `json:"role"`
+			UpdatedAt string                                                 `json:"updatedAt"`
+		} `json:"projects"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAccessGroupProjectsResponse) GetJSON200() *struct {
+	Pagination struct {
+		Count float32 `json:"count"`
+		Next  *string `json:"next"`
+	} `json:"pagination"`
+	Projects []struct {
+		CreatedAt string `json:"createdAt"`
+		Project   struct {
+			Framework          *string `json:"framework,omitempty"`
+			LatestDeploymentId *string `json:"latestDeploymentId,omitempty"`
+			Name               *string `json:"name,omitempty"`
+		} `json:"project"`
+		ProjectId string                                                 `json:"projectId"`
+		Role      ListAccessGroupProjects200JSONResponseBodyProjectsRole `json:"role"`
+		UpdatedAt string                                                 `json:"updatedAt"`
+	} `json:"projects"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAccessGroupProjectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAccessGroupProjectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAccessGroupProjectsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAccessGroupProjectsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAiGatewayRoutersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiGatewayRouterList
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAiGatewayRoutersResponse) GetJSON200() *AiGatewayRouterList {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAiGatewayRoutersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAiGatewayRoutersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAiGatewayRoutersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAiGatewayRoutersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BuyCreditsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BuyCredits200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BuyCreditsResponse) GetJSON200() *BuyCredits200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r BuyCreditsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BuyCreditsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BuyCreditsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BuyCreditsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBillingChargesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ListBillingChargesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBillingChargesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBillingChargesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBillingChargesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteRedirectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DeleteRedirects200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteRedirectsResponse) GetJSON200() *DeleteRedirects200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteRedirectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteRedirectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteRedirectsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteRedirectsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetRedirectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetRedirects200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetRedirectsResponse) GetJSON200() *GetRedirects200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetRedirectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetRedirectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetRedirectsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetRedirectsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EditRedirectResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Alias   *string `json:"alias"`
+		Version struct {
+			// Alias The staging link for previewing redirects in this version.
+			Alias     *string `json:"alias,omitempty"`
+			CreatedBy string  `json:"createdBy"`
+
+			// Creator Who created the version. Unset on versions created before it was recorded.
+			Creator *struct {
+				// Id The ID of the creator.
+				Id string `json:"id"`
+
+				// Name The display name of the creator, when available. Only set when listing versions.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the creator.
+				Type string `json:"type"`
+			} `json:"creator,omitempty"`
+
+			// Id The unique identifier for the version.
+			Id string `json:"id"`
+
+			// IsLive Whether this version is currently live in production.
+			IsLive *EditRedirect200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+			IsStaging *EditRedirect200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+			Key          string  `json:"key"`
+			LastModified float32 `json:"lastModified"`
+
+			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+			Name *string `json:"name,omitempty"`
+
+			// RedirectCount The number of redirects in this version.
+			RedirectCount *float32 `json:"redirectCount,omitempty"`
+		} `json:"version"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EditRedirectResponse) GetJSON200() *struct {
+	Alias   *string `json:"alias"`
+	Version struct {
+		// Alias The staging link for previewing redirects in this version.
+		Alias     *string `json:"alias,omitempty"`
+		CreatedBy string  `json:"createdBy"`
+
+		// Creator Who created the version. Unset on versions created before it was recorded.
+		Creator *struct {
+			// Id The ID of the creator.
+			Id string `json:"id"`
+
+			// Name The display name of the creator, when available. Only set when listing versions.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the creator.
+			Type string `json:"type"`
+		} `json:"creator,omitempty"`
+
+		// Id The unique identifier for the version.
+		Id string `json:"id"`
+
+		// IsLive Whether this version is currently live in production.
+		IsLive *EditRedirect200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+		IsStaging *EditRedirect200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+		Key          string  `json:"key"`
+		LastModified float32 `json:"lastModified"`
+
+		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+		Name *string `json:"name,omitempty"`
+
+		// RedirectCount The number of redirects in this version.
+		RedirectCount *float32 `json:"redirectCount,omitempty"`
+	} `json:"version"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r EditRedirectResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EditRedirectResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EditRedirectResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EditRedirectResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StageRedirectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Alias   *string `json:"alias"`
+		Version struct {
+			// Alias The staging link for previewing redirects in this version.
+			Alias     *string `json:"alias,omitempty"`
+			CreatedBy string  `json:"createdBy"`
+
+			// Creator Who created the version. Unset on versions created before it was recorded.
+			Creator *struct {
+				// Id The ID of the creator.
+				Id string `json:"id"`
+
+				// Name The display name of the creator, when available. Only set when listing versions.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the creator.
+				Type string `json:"type"`
+			} `json:"creator,omitempty"`
+
+			// Id The unique identifier for the version.
+			Id string `json:"id"`
+
+			// IsLive Whether this version is currently live in production.
+			IsLive *StageRedirects200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+			IsStaging *StageRedirects200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+			Key          string  `json:"key"`
+			LastModified float32 `json:"lastModified"`
+
+			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+			Name *string `json:"name,omitempty"`
+
+			// RedirectCount The number of redirects in this version.
+			RedirectCount *float32 `json:"redirectCount,omitempty"`
+		} `json:"version"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r StageRedirectsResponse) GetJSON200() *struct {
+	Alias   *string `json:"alias"`
+	Version struct {
+		// Alias The staging link for previewing redirects in this version.
+		Alias     *string `json:"alias,omitempty"`
+		CreatedBy string  `json:"createdBy"`
+
+		// Creator Who created the version. Unset on versions created before it was recorded.
+		Creator *struct {
+			// Id The ID of the creator.
+			Id string `json:"id"`
+
+			// Name The display name of the creator, when available. Only set when listing versions.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the creator.
+			Type string `json:"type"`
+		} `json:"creator,omitempty"`
+
+		// Id The unique identifier for the version.
+		Id string `json:"id"`
+
+		// IsLive Whether this version is currently live in production.
+		IsLive *StageRedirects200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+		IsStaging *StageRedirects200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+		Key          string  `json:"key"`
+		LastModified float32 `json:"lastModified"`
+
+		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+		Name *string `json:"name,omitempty"`
+
+		// RedirectCount The number of redirects in this version.
+		RedirectCount *float32 `json:"redirectCount,omitempty"`
+	} `json:"version"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r StageRedirectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StageRedirectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StageRedirectsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StageRedirectsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RestoreRedirectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		FailedToRestore []string `json:"failedToRestore"`
+		Restored        []string `json:"restored"`
+		Version         struct {
+			// Alias The staging link for previewing redirects in this version.
+			Alias     *string `json:"alias,omitempty"`
+			CreatedBy string  `json:"createdBy"`
+
+			// Creator Who created the version. Unset on versions created before it was recorded.
+			Creator *struct {
+				// Id The ID of the creator.
+				Id string `json:"id"`
+
+				// Name The display name of the creator, when available. Only set when listing versions.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the creator.
+				Type string `json:"type"`
+			} `json:"creator,omitempty"`
+
+			// Id The unique identifier for the version.
+			Id string `json:"id"`
+
+			// IsLive Whether this version is currently live in production.
+			IsLive *RestoreRedirects200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+			IsStaging *RestoreRedirects200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+			Key          string  `json:"key"`
+			LastModified float32 `json:"lastModified"`
+
+			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+			Name *string `json:"name,omitempty"`
+
+			// RedirectCount The number of redirects in this version.
+			RedirectCount *float32 `json:"redirectCount,omitempty"`
+		} `json:"version"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RestoreRedirectsResponse) GetJSON200() *struct {
+	FailedToRestore []string `json:"failedToRestore"`
+	Restored        []string `json:"restored"`
+	Version         struct {
+		// Alias The staging link for previewing redirects in this version.
+		Alias     *string `json:"alias,omitempty"`
+		CreatedBy string  `json:"createdBy"`
+
+		// Creator Who created the version. Unset on versions created before it was recorded.
+		Creator *struct {
+			// Id The ID of the creator.
+			Id string `json:"id"`
+
+			// Name The display name of the creator, when available. Only set when listing versions.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the creator.
+			Type string `json:"type"`
+		} `json:"creator,omitempty"`
+
+		// Id The unique identifier for the version.
+		Id string `json:"id"`
+
+		// IsLive Whether this version is currently live in production.
+		IsLive *RestoreRedirects200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+		IsStaging *RestoreRedirects200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+		Key          string  `json:"key"`
+		LastModified float32 `json:"lastModified"`
+
+		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+		Name *string `json:"name,omitempty"`
+
+		// RedirectCount The number of redirects in this version.
+		RedirectCount *float32 `json:"redirectCount,omitempty"`
+	} `json:"version"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RestoreRedirectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RestoreRedirectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RestoreRedirectsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RestoreRedirectsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetVersionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Versions []struct {
+			// Alias The staging link for previewing redirects in this version.
+			Alias     *string `json:"alias,omitempty"`
+			CreatedBy string  `json:"createdBy"`
+
+			// Creator Who created the version. Unset on versions created before it was recorded.
+			Creator *struct {
+				// Id The ID of the creator.
+				Id string `json:"id"`
+
+				// Name The display name of the creator, when available. Only set when listing versions.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the creator.
+				Type string `json:"type"`
+			} `json:"creator,omitempty"`
+
+			// Id The unique identifier for the version.
+			Id string `json:"id"`
+
+			// IsLive Whether this version is currently live in production.
+			IsLive *GetVersions200JSONResponseBodyVersionsIsLive `json:"isLive,omitempty"`
+
+			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+			IsStaging *GetVersions200JSONResponseBodyVersionsIsStaging `json:"isStaging,omitempty"`
+
+			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+			Key          string  `json:"key"`
+			LastModified float32 `json:"lastModified"`
+
+			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+			Name *string `json:"name,omitempty"`
+
+			// RedirectCount The number of redirects in this version.
+			RedirectCount *float32 `json:"redirectCount,omitempty"`
+		} `json:"versions"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetVersionsResponse) GetJSON200() *struct {
+	Versions []struct {
+		// Alias The staging link for previewing redirects in this version.
+		Alias     *string `json:"alias,omitempty"`
+		CreatedBy string  `json:"createdBy"`
+
+		// Creator Who created the version. Unset on versions created before it was recorded.
+		Creator *struct {
+			// Id The ID of the creator.
+			Id string `json:"id"`
+
+			// Name The display name of the creator, when available. Only set when listing versions.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the creator.
+			Type string `json:"type"`
+		} `json:"creator,omitempty"`
+
+		// Id The unique identifier for the version.
+		Id string `json:"id"`
+
+		// IsLive Whether this version is currently live in production.
+		IsLive *GetVersions200JSONResponseBodyVersionsIsLive `json:"isLive,omitempty"`
+
+		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+		IsStaging *GetVersions200JSONResponseBodyVersionsIsStaging `json:"isStaging,omitempty"`
+
+		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+		Key          string  `json:"key"`
+		LastModified float32 `json:"lastModified"`
+
+		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+		Name *string `json:"name,omitempty"`
+
+		// RedirectCount The number of redirects in this version.
+		RedirectCount *float32 `json:"redirectCount,omitempty"`
+	} `json:"versions"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetVersionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVersionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVersionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVersionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateVersionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Version struct {
+			// Alias The staging link for previewing redirects in this version.
+			Alias     *string `json:"alias,omitempty"`
+			CreatedBy string  `json:"createdBy"`
+
+			// Creator Who created the version. Unset on versions created before it was recorded.
+			Creator *struct {
+				// Id The ID of the creator.
+				Id string `json:"id"`
+
+				// Name The display name of the creator, when available. Only set when listing versions.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the creator.
+				Type string `json:"type"`
+			} `json:"creator,omitempty"`
+
+			// Id The unique identifier for the version.
+			Id string `json:"id"`
+
+			// IsLive Whether this version is currently live in production.
+			IsLive *UpdateVersion200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+			IsStaging *UpdateVersion200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+			Key          string  `json:"key"`
+			LastModified float32 `json:"lastModified"`
+
+			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+			Name *string `json:"name,omitempty"`
+
+			// RedirectCount The number of redirects in this version.
+			RedirectCount *float32 `json:"redirectCount,omitempty"`
+		} `json:"version"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateVersionResponse) GetJSON200() *struct {
+	Version struct {
+		// Alias The staging link for previewing redirects in this version.
+		Alias     *string `json:"alias,omitempty"`
+		CreatedBy string  `json:"createdBy"`
+
+		// Creator Who created the version. Unset on versions created before it was recorded.
+		Creator *struct {
+			// Id The ID of the creator.
+			Id string `json:"id"`
+
+			// Name The display name of the creator, when available. Only set when listing versions.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the creator.
+			Type string `json:"type"`
+		} `json:"creator,omitempty"`
+
+		// Id The unique identifier for the version.
+		Id string `json:"id"`
+
+		// IsLive Whether this version is currently live in production.
+		IsLive *UpdateVersion200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
+		IsStaging *UpdateVersion200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
+		Key          string  `json:"key"`
+		LastModified float32 `json:"lastModified"`
+
+		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
+		Name *string `json:"name,omitempty"`
+
+		// RedirectCount The number of redirects in this version.
+		RedirectCount *float32 `json:"redirectCount,omitempty"`
+	} `json:"version"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateVersionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateVersionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateVersionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateVersionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateConnectorAuthorizationRequestResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Connector struct {
+			// DisplayName Provider-facing display name when the connector type exposes one, falling back to the stored connector name.
+			DisplayName string `json:"displayName"`
+
+			// Id Client id (e.g. `scl_…`).
+			Id string `json:"id"`
+
+			// Name The connector's own name: the operator-given client name, falling back to the client type's name for legacy rows without one.
+			Name string `json:"name"`
+
+			// Service Resolved service id when known (e.g. `salesforce`), following the `stored.service ?? typeDef.service ?? stored.type` convention.
+			Service *string `json:"service,omitempty"`
+
+			// ServiceName Curated display name of the resolved service (e.g. "Salesforce"), present when the service is a known service. Suited for end-user surfaces like "Sign in with {serviceName}".
+			ServiceName *string `json:"serviceName,omitempty"`
+
+			// Type Client type (e.g. `oauth`, `salesforce`).
+			Type string `json:"type"`
+
+			// Uid Client uid (e.g. `salesforce/my-org`).
+			Uid string `json:"uid"`
+		} `json:"connector"`
+		DeviceCode *string `json:"deviceCode,omitempty"`
+		ExpiresAt  float32 `json:"expiresAt"`
+		Request    string  `json:"request"`
+		Url        string  `json:"url"`
+		Verifier   string  `json:"verifier"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateConnectorAuthorizationRequestResponse) GetJSON200() *struct {
+	Connector struct {
+		// DisplayName Provider-facing display name when the connector type exposes one, falling back to the stored connector name.
+		DisplayName string `json:"displayName"`
+
+		// Id Client id (e.g. `scl_…`).
+		Id string `json:"id"`
+
+		// Name The connector's own name: the operator-given client name, falling back to the client type's name for legacy rows without one.
+		Name string `json:"name"`
+
+		// Service Resolved service id when known (e.g. `salesforce`), following the `stored.service ?? typeDef.service ?? stored.type` convention.
+		Service *string `json:"service,omitempty"`
+
+		// ServiceName Curated display name of the resolved service (e.g. "Salesforce"), present when the service is a known service. Suited for end-user surfaces like "Sign in with {serviceName}".
+		ServiceName *string `json:"serviceName,omitempty"`
+
+		// Type Client type (e.g. `oauth`, `salesforce`).
+		Type string `json:"type"`
+
+		// Uid Client uid (e.g. `salesforce/my-org`).
+		Uid string `json:"uid"`
+	} `json:"connector"`
+	DeviceCode *string `json:"deviceCode,omitempty"`
+	ExpiresAt  float32 `json:"expiresAt"`
+	Request    string  `json:"request"`
+	Url        string  `json:"url"`
+	Verifier   string  `json:"verifier"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateConnectorAuthorizationRequestResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateConnectorAuthorizationRequestResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateConnectorAuthorizationRequestResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateConnectorAuthorizationRequestResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateConnectorResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *ConnectConnectorCreateResult
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ConnectError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ConnectError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ConnectError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ConnectError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ConnectError
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ConnectError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ConnectError
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ConnectError
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ConnectError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateConnectorResponse) GetJSON201() *ConnectConnectorCreateResult {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateConnectorResponse) GetJSON400() *ConnectError {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateConnectorResponse) GetJSON401() *ConnectError {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateConnectorResponse) GetJSON403() *ConnectError {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateConnectorResponse) GetJSON404() *ConnectError {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateConnectorResponse) GetJSON409() *ConnectError {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r CreateConnectorResponse) GetJSON410() *ConnectError {
+	return r.JSON410
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateConnectorResponse) GetJSON422() *ConnectError {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CreateConnectorResponse) GetJSON500() *ConnectError {
+	return r.JSON500
+}
+
+// GetJSON502 returns the response for an HTTP 502 `application/json` response
+func (r CreateConnectorResponse) GetJSON502() *ConnectError {
+	return r.JSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateConnectorResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateConnectorResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateConnectorResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateConnectorResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteConnectorResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ConnectError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ConnectError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ConnectError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ConnectError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ConnectError
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ConnectError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ConnectError
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ConnectError
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ConnectError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteConnectorResponse) GetJSON400() *ConnectError {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteConnectorResponse) GetJSON401() *ConnectError {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteConnectorResponse) GetJSON403() *ConnectError {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteConnectorResponse) GetJSON404() *ConnectError {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteConnectorResponse) GetJSON409() *ConnectError {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r DeleteConnectorResponse) GetJSON410() *ConnectError {
+	return r.JSON410
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteConnectorResponse) GetJSON422() *ConnectError {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteConnectorResponse) GetJSON500() *ConnectError {
+	return r.JSON500
+}
+
+// GetJSON502 returns the response for an HTTP 502 `application/json` response
+func (r DeleteConnectorResponse) GetJSON502() *ConnectError {
+	return r.JSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteConnectorResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteConnectorResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteConnectorResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteConnectorResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetConnectorResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConnectConnector
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ConnectError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ConnectError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ConnectError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ConnectError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ConnectError
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ConnectError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ConnectError
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ConnectError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetConnectorResponse) GetJSON200() *ConnectConnector {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetConnectorResponse) GetJSON400() *ConnectError {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetConnectorResponse) GetJSON401() *ConnectError {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetConnectorResponse) GetJSON403() *ConnectError {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetConnectorResponse) GetJSON404() *ConnectError {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetConnectorResponse) GetJSON409() *ConnectError {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r GetConnectorResponse) GetJSON410() *ConnectError {
+	return r.JSON410
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetConnectorResponse) GetJSON422() *ConnectError {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetConnectorResponse) GetJSON500() *ConnectError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetConnectorResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetConnectorResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetConnectorResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetConnectorResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EjectManagedConnectorResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConnectConnector
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EjectManagedConnectorResponse) GetJSON200() *ConnectConnector {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r EjectManagedConnectorResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EjectManagedConnectorResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EjectManagedConnectorResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EjectManagedConnectorResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteConnectorProjectConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ConnectError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ConnectError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ConnectError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ConnectError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ConnectError
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ConnectError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ConnectError
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ConnectError
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteConnectorProjectConnectionResponse) GetJSON400() *ConnectError {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r DeleteConnectorProjectConnectionResponse) GetJSON401() *ConnectError {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r DeleteConnectorProjectConnectionResponse) GetJSON403() *ConnectError {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DeleteConnectorProjectConnectionResponse) GetJSON404() *ConnectError {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteConnectorProjectConnectionResponse) GetJSON409() *ConnectError {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r DeleteConnectorProjectConnectionResponse) GetJSON410() *ConnectError {
+	return r.JSON410
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteConnectorProjectConnectionResponse) GetJSON422() *ConnectError {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r DeleteConnectorProjectConnectionResponse) GetJSON500() *ConnectError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteConnectorProjectConnectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteConnectorProjectConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteConnectorProjectConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteConnectorProjectConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetConnectorProjectConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConnectProjectConnection
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ConnectError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ConnectError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ConnectError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ConnectError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ConnectError
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ConnectError
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ConnectError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetConnectorProjectConnectionResponse) GetJSON200() *ConnectProjectConnection {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetConnectorProjectConnectionResponse) GetJSON400() *ConnectError {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetConnectorProjectConnectionResponse) GetJSON401() *ConnectError {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetConnectorProjectConnectionResponse) GetJSON403() *ConnectError {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetConnectorProjectConnectionResponse) GetJSON404() *ConnectError {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetConnectorProjectConnectionResponse) GetJSON409() *ConnectError {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r GetConnectorProjectConnectionResponse) GetJSON410() *ConnectError {
+	return r.JSON410
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetConnectorProjectConnectionResponse) GetJSON500() *ConnectError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetConnectorProjectConnectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetConnectorProjectConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetConnectorProjectConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetConnectorProjectConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpsertConnectorProjectConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConnectProjectConnection
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ConnectError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ConnectError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ConnectError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ConnectError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ConnectError
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ConnectError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ConnectError
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ConnectError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpsertConnectorProjectConnectionResponse) GetJSON200() *ConnectProjectConnection {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpsertConnectorProjectConnectionResponse) GetJSON400() *ConnectError {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpsertConnectorProjectConnectionResponse) GetJSON401() *ConnectError {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpsertConnectorProjectConnectionResponse) GetJSON403() *ConnectError {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpsertConnectorProjectConnectionResponse) GetJSON404() *ConnectError {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpsertConnectorProjectConnectionResponse) GetJSON409() *ConnectError {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r UpsertConnectorProjectConnectionResponse) GetJSON410() *ConnectError {
+	return r.JSON410
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpsertConnectorProjectConnectionResponse) GetJSON422() *ConnectError {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r UpsertConnectorProjectConnectionResponse) GetJSON500() *ConnectError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpsertConnectorProjectConnectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpsertConnectorProjectConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpsertConnectorProjectConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpsertConnectorProjectConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DisconnectConnectorProjectEnvironmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DisconnectConnectorProjectEnvironmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DisconnectConnectorProjectEnvironmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DisconnectConnectorProjectEnvironmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DisconnectConnectorProjectEnvironmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReplaceConnectorTriggerDestinationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConnectConnector
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ConnectError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ConnectError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ConnectError
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ConnectError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ConnectError
+	// JSON410 the response for an HTTP 410 `application/json` response
+	JSON410 *ConnectError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ConnectError
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ConnectError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReplaceConnectorTriggerDestinationsResponse) GetJSON200() *ConnectConnector {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ReplaceConnectorTriggerDestinationsResponse) GetJSON400() *ConnectError {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ReplaceConnectorTriggerDestinationsResponse) GetJSON401() *ConnectError {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ReplaceConnectorTriggerDestinationsResponse) GetJSON403() *ConnectError {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ReplaceConnectorTriggerDestinationsResponse) GetJSON404() *ConnectError {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ReplaceConnectorTriggerDestinationsResponse) GetJSON409() *ConnectError {
+	return r.JSON409
+}
+
+// GetJSON410 returns the response for an HTTP 410 `application/json` response
+func (r ReplaceConnectorTriggerDestinationsResponse) GetJSON410() *ConnectError {
+	return r.JSON410
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReplaceConnectorTriggerDestinationsResponse) GetJSON422() *ConnectError {
+	return r.JSON422
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ReplaceConnectorTriggerDestinationsResponse) GetJSON500() *ConnectError {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ReplaceConnectorTriggerDestinationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReplaceConnectorTriggerDestinationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReplaceConnectorTriggerDestinationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReplaceConnectorTriggerDestinationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListNetworksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]Network
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListNetworksResponse) GetJSON200() *[]Network {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListNetworksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListNetworksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListNetworksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListNetworksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateNetworkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Network
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateNetworkResponse) GetJSON201() *Network {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateNetworkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateNetworkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateNetworkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateNetworkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteNetworkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteNetworkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteNetworkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteNetworkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteNetworkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReadNetworkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Network
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadNetworkResponse) GetJSON200() *Network {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadNetworkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadNetworkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadNetworkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadNetworkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateNetworkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Network
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateNetworkResponse) GetJSON200() *Network {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateNetworkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateNetworkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateNetworkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateNetworkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetConnectorTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// AuthorizationId Stable id correlating all tokens (including refreshes) back to the original authorization.
+		AuthorizationId *string `json:"authorizationId,omitempty"`
+
+		// Claims Claims extracted from the provider's tokens per the connector's `ForwardedClaims` allow-list. Currently sourced from the OIDC id_token only.
+		Claims    *map[string]interface{} `json:"claims,omitempty"`
+		Connector struct {
+			Id      string  `json:"id"`
+			Service *string `json:"service,omitempty"`
+			Type    string  `json:"type"`
+			Uid     string  `json:"uid"`
+		} `json:"connector"`
+		ExpiresAt       float32 `json:"expiresAt"`
+		ExternalSubject *string `json:"externalSubject,omitempty"`
+		InstallationId  *string `json:"installationId,omitempty"`
+
+		// Metadata Driver-specific metadata (e.g., botUserId for Slack).
+		Metadata *map[string]interface{} `json:"metadata,omitempty"`
+		Name     *string                 `json:"name,omitempty"`
+		TenantId *string                 `json:"tenantId,omitempty"`
+		Token    string                  `json:"token"`
+
+		// TokenGroupId Stable id that groups all tokens with the same parameters across refreshes.
+		TokenGroupId *string `json:"tokenGroupId,omitempty"`
+		TokenId      string  `json:"tokenId"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetConnectorTokenResponse) GetJSON200() *struct {
+	// AuthorizationId Stable id correlating all tokens (including refreshes) back to the original authorization.
+	AuthorizationId *string `json:"authorizationId,omitempty"`
+
+	// Claims Claims extracted from the provider's tokens per the connector's `ForwardedClaims` allow-list. Currently sourced from the OIDC id_token only.
+	Claims    *map[string]interface{} `json:"claims,omitempty"`
+	Connector struct {
+		Id      string  `json:"id"`
+		Service *string `json:"service,omitempty"`
+		Type    string  `json:"type"`
+		Uid     string  `json:"uid"`
+	} `json:"connector"`
+	ExpiresAt       float32 `json:"expiresAt"`
+	ExternalSubject *string `json:"externalSubject,omitempty"`
+	InstallationId  *string `json:"installationId,omitempty"`
+
+	// Metadata Driver-specific metadata (e.g., botUserId for Slack).
+	Metadata *map[string]interface{} `json:"metadata,omitempty"`
+	Name     *string                 `json:"name,omitempty"`
+	TenantId *string                 `json:"tenantId,omitempty"`
+	Token    string                  `json:"token"`
+
+	// TokenGroupId Stable id that groups all tokens with the same parameters across refreshes.
+	TokenGroupId *string `json:"tokenGroupId,omitempty"`
+	TokenId      string  `json:"tokenId"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetConnectorTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetConnectorTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetConnectorTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetConnectorTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAllChecksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Checks []struct {
+			Blocking      GetAllChecks200JSONResponseBodyChecksBlocking    `json:"blocking"`
+			CompletedAt   *float32                                         `json:"completedAt,omitempty"`
+			Conclusion    *GetAllChecks200JSONResponseBodyChecksConclusion `json:"conclusion,omitempty"`
+			CreatedAt     float32                                          `json:"createdAt"`
+			DetailsUrl    *string                                          `json:"detailsUrl,omitempty"`
+			Id            string                                           `json:"id"`
+			IntegrationId string                                           `json:"integrationId"`
+			Name          string                                           `json:"name"`
+			Output        *struct {
+				Metrics *struct {
+					CLS struct {
+						PreviousValue *float32                                                    `json:"previousValue,omitempty"`
+						Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsCLSSource `json:"source"`
+						Value         *float32                                                    `json:"value"`
+					} `json:"CLS"`
+					FCP struct {
+						PreviousValue *float32                                                    `json:"previousValue,omitempty"`
+						Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsFCPSource `json:"source"`
+						Value         *float32                                                    `json:"value"`
+					} `json:"FCP"`
+					LCP struct {
+						PreviousValue *float32                                                    `json:"previousValue,omitempty"`
+						Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsLCPSource `json:"source"`
+						Value         *float32                                                    `json:"value"`
+					} `json:"LCP"`
+					TBT struct {
+						PreviousValue *float32                                                    `json:"previousValue,omitempty"`
+						Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsTBTSource `json:"source"`
+						Value         *float32                                                    `json:"value"`
+					} `json:"TBT"`
+					VirtualExperienceScore *struct {
+						PreviousValue *float32                                                                       `json:"previousValue,omitempty"`
+						Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsVirtualExperienceScoreSource `json:"source"`
+						Value         *float32                                                                       `json:"value"`
+					} `json:"virtualExperienceScore,omitempty"`
+				} `json:"metrics,omitempty"`
+			} `json:"output,omitempty"`
+			Path          *string                                            `json:"path,omitempty"`
+			Rerequestable GetAllChecks200JSONResponseBodyChecksRerequestable `json:"rerequestable"`
+			StartedAt     *float32                                           `json:"startedAt,omitempty"`
+			Status        GetAllChecks200JSONResponseBodyChecksStatus        `json:"status"`
+			UpdatedAt     float32                                            `json:"updatedAt"`
+		} `json:"checks"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAllChecksResponse) GetJSON200() *struct {
+	Checks []struct {
+		Blocking      GetAllChecks200JSONResponseBodyChecksBlocking    `json:"blocking"`
+		CompletedAt   *float32                                         `json:"completedAt,omitempty"`
+		Conclusion    *GetAllChecks200JSONResponseBodyChecksConclusion `json:"conclusion,omitempty"`
+		CreatedAt     float32                                          `json:"createdAt"`
+		DetailsUrl    *string                                          `json:"detailsUrl,omitempty"`
+		Id            string                                           `json:"id"`
+		IntegrationId string                                           `json:"integrationId"`
+		Name          string                                           `json:"name"`
+		Output        *struct {
+			Metrics *struct {
+				CLS struct {
+					PreviousValue *float32                                                    `json:"previousValue,omitempty"`
+					Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsCLSSource `json:"source"`
+					Value         *float32                                                    `json:"value"`
+				} `json:"CLS"`
+				FCP struct {
+					PreviousValue *float32                                                    `json:"previousValue,omitempty"`
+					Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsFCPSource `json:"source"`
+					Value         *float32                                                    `json:"value"`
+				} `json:"FCP"`
+				LCP struct {
+					PreviousValue *float32                                                    `json:"previousValue,omitempty"`
+					Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsLCPSource `json:"source"`
+					Value         *float32                                                    `json:"value"`
+				} `json:"LCP"`
+				TBT struct {
+					PreviousValue *float32                                                    `json:"previousValue,omitempty"`
+					Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsTBTSource `json:"source"`
+					Value         *float32                                                    `json:"value"`
+				} `json:"TBT"`
+				VirtualExperienceScore *struct {
+					PreviousValue *float32                                                                       `json:"previousValue,omitempty"`
+					Source        GetAllChecks200JSONResponseBodyChecksOutputMetricsVirtualExperienceScoreSource `json:"source"`
+					Value         *float32                                                                       `json:"value"`
+				} `json:"virtualExperienceScore,omitempty"`
+			} `json:"metrics,omitempty"`
+		} `json:"output,omitempty"`
+		Path          *string                                            `json:"path,omitempty"`
+		Rerequestable GetAllChecks200JSONResponseBodyChecksRerequestable `json:"rerequestable"`
+		StartedAt     *float32                                           `json:"startedAt,omitempty"`
+		Status        GetAllChecks200JSONResponseBodyChecksStatus        `json:"status"`
+		UpdatedAt     float32                                            `json:"updatedAt"`
+	} `json:"checks"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAllChecksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAllChecksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAllChecksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAllChecksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateCheckResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Blocking    CreateCheck200JSONResponseBodyBlocking `json:"blocking"`
+		CompletedAt *float32                               `json:"completedAt,omitempty"`
+
+		// Conclusion Example: succeeded
+		Conclusion   *CreateCheck200JSONResponseBodyConclusion `json:"conclusion,omitempty"`
+		CreatedAt    float32                                   `json:"createdAt"`
+		DeploymentId string                                    `json:"deploymentId"`
+		DetailsUrl   *string                                   `json:"detailsUrl,omitempty"`
+		ExternalId   *string                                   `json:"externalId,omitempty"`
+
+		// Id Example: chk_1a2b3c4d5e6f7g8h9i0j
+		Id            string `json:"id"`
+		IntegrationId string `json:"integrationId"`
+
+		// Name Example: Performance Check
+		Name   string `json:"name"`
+		Output *struct {
+			Metrics *struct {
+				CLS struct {
+					PreviousValue *float32                                             `json:"previousValue,omitempty"`
+					Source        CreateCheck200JSONResponseBodyOutputMetricsCLSSource `json:"source"`
+					Value         *float32                                             `json:"value"`
+				} `json:"CLS"`
+				FCP struct {
+					PreviousValue *float32                                             `json:"previousValue,omitempty"`
+					Source        CreateCheck200JSONResponseBodyOutputMetricsFCPSource `json:"source"`
+					Value         *float32                                             `json:"value"`
+				} `json:"FCP"`
+				LCP struct {
+					PreviousValue *float32                                             `json:"previousValue,omitempty"`
+					Source        CreateCheck200JSONResponseBodyOutputMetricsLCPSource `json:"source"`
+					Value         *float32                                             `json:"value"`
+				} `json:"LCP"`
+				TBT struct {
+					PreviousValue *float32                                             `json:"previousValue,omitempty"`
+					Source        CreateCheck200JSONResponseBodyOutputMetricsTBTSource `json:"source"`
+					Value         *float32                                             `json:"value"`
+				} `json:"TBT"`
+				VirtualExperienceScore *struct {
+					PreviousValue *float32                                                                `json:"previousValue,omitempty"`
+					Source        CreateCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource `json:"source"`
+					Value         *float32                                                                `json:"value"`
+				} `json:"virtualExperienceScore,omitempty"`
+			} `json:"metrics,omitempty"`
+		} `json:"output,omitempty"`
+
+		// Path Example: /api/users
+		Path          *string                                      `json:"path,omitempty"`
+		Rerequestable *CreateCheck200JSONResponseBodyRerequestable `json:"rerequestable,omitempty"`
+		StartedAt     *float32                                     `json:"startedAt,omitempty"`
+
+		// Status Example: completed
+		Status    CreateCheck200JSONResponseBodyStatus `json:"status"`
+		UpdatedAt float32                              `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateCheckResponse) GetJSON200() *struct {
+	Blocking    CreateCheck200JSONResponseBodyBlocking `json:"blocking"`
+	CompletedAt *float32                               `json:"completedAt,omitempty"`
+
+	// Conclusion Example: succeeded
+	Conclusion   *CreateCheck200JSONResponseBodyConclusion `json:"conclusion,omitempty"`
+	CreatedAt    float32                                   `json:"createdAt"`
+	DeploymentId string                                    `json:"deploymentId"`
+	DetailsUrl   *string                                   `json:"detailsUrl,omitempty"`
+	ExternalId   *string                                   `json:"externalId,omitempty"`
+
+	// Id Example: chk_1a2b3c4d5e6f7g8h9i0j
+	Id            string `json:"id"`
+	IntegrationId string `json:"integrationId"`
+
+	// Name Example: Performance Check
+	Name   string `json:"name"`
+	Output *struct {
+		Metrics *struct {
+			CLS struct {
+				PreviousValue *float32                                             `json:"previousValue,omitempty"`
+				Source        CreateCheck200JSONResponseBodyOutputMetricsCLSSource `json:"source"`
+				Value         *float32                                             `json:"value"`
+			} `json:"CLS"`
+			FCP struct {
+				PreviousValue *float32                                             `json:"previousValue,omitempty"`
+				Source        CreateCheck200JSONResponseBodyOutputMetricsFCPSource `json:"source"`
+				Value         *float32                                             `json:"value"`
+			} `json:"FCP"`
+			LCP struct {
+				PreviousValue *float32                                             `json:"previousValue,omitempty"`
+				Source        CreateCheck200JSONResponseBodyOutputMetricsLCPSource `json:"source"`
+				Value         *float32                                             `json:"value"`
+			} `json:"LCP"`
+			TBT struct {
+				PreviousValue *float32                                             `json:"previousValue,omitempty"`
+				Source        CreateCheck200JSONResponseBodyOutputMetricsTBTSource `json:"source"`
+				Value         *float32                                             `json:"value"`
+			} `json:"TBT"`
+			VirtualExperienceScore *struct {
+				PreviousValue *float32                                                                `json:"previousValue,omitempty"`
+				Source        CreateCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource `json:"source"`
+				Value         *float32                                                                `json:"value"`
+			} `json:"virtualExperienceScore,omitempty"`
+		} `json:"metrics,omitempty"`
+	} `json:"output,omitempty"`
+
+	// Path Example: /api/users
+	Path          *string                                      `json:"path,omitempty"`
+	Rerequestable *CreateCheck200JSONResponseBodyRerequestable `json:"rerequestable,omitempty"`
+	StartedAt     *float32                                     `json:"startedAt,omitempty"`
+
+	// Status Example: completed
+	Status    CreateCheck200JSONResponseBodyStatus `json:"status"`
+	UpdatedAt float32                              `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateCheckResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateCheckResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateCheckResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateCheckResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCheckResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Blocking      GetCheck200JSONResponseBodyBlocking    `json:"blocking"`
+		CompletedAt   *float32                               `json:"completedAt,omitempty"`
+		Conclusion    *GetCheck200JSONResponseBodyConclusion `json:"conclusion,omitempty"`
+		CreatedAt     float32                                `json:"createdAt"`
+		DeploymentId  string                                 `json:"deploymentId"`
+		DetailsUrl    *string                                `json:"detailsUrl,omitempty"`
+		ExternalId    *string                                `json:"externalId,omitempty"`
+		Id            string                                 `json:"id"`
+		IntegrationId string                                 `json:"integrationId"`
+		Name          string                                 `json:"name"`
+		Output        *struct {
+			Metrics *struct {
+				CLS struct {
+					PreviousValue *float32                                          `json:"previousValue,omitempty"`
+					Source        GetCheck200JSONResponseBodyOutputMetricsCLSSource `json:"source"`
+					Value         *float32                                          `json:"value"`
+				} `json:"CLS"`
+				FCP struct {
+					PreviousValue *float32                                          `json:"previousValue,omitempty"`
+					Source        GetCheck200JSONResponseBodyOutputMetricsFCPSource `json:"source"`
+					Value         *float32                                          `json:"value"`
+				} `json:"FCP"`
+				LCP struct {
+					PreviousValue *float32                                          `json:"previousValue,omitempty"`
+					Source        GetCheck200JSONResponseBodyOutputMetricsLCPSource `json:"source"`
+					Value         *float32                                          `json:"value"`
+				} `json:"LCP"`
+				TBT struct {
+					PreviousValue *float32                                          `json:"previousValue,omitempty"`
+					Source        GetCheck200JSONResponseBodyOutputMetricsTBTSource `json:"source"`
+					Value         *float32                                          `json:"value"`
+				} `json:"TBT"`
+				VirtualExperienceScore *struct {
+					PreviousValue *float32                                                             `json:"previousValue,omitempty"`
+					Source        GetCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource `json:"source"`
+					Value         *float32                                                             `json:"value"`
+				} `json:"virtualExperienceScore,omitempty"`
+			} `json:"metrics,omitempty"`
+		} `json:"output,omitempty"`
+		Path          *string                                   `json:"path,omitempty"`
+		Rerequestable *GetCheck200JSONResponseBodyRerequestable `json:"rerequestable,omitempty"`
+		StartedAt     *float32                                  `json:"startedAt,omitempty"`
+		Status        GetCheck200JSONResponseBodyStatus         `json:"status"`
+		UpdatedAt     float32                                   `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCheckResponse) GetJSON200() *struct {
+	Blocking      GetCheck200JSONResponseBodyBlocking    `json:"blocking"`
+	CompletedAt   *float32                               `json:"completedAt,omitempty"`
+	Conclusion    *GetCheck200JSONResponseBodyConclusion `json:"conclusion,omitempty"`
+	CreatedAt     float32                                `json:"createdAt"`
+	DeploymentId  string                                 `json:"deploymentId"`
+	DetailsUrl    *string                                `json:"detailsUrl,omitempty"`
+	ExternalId    *string                                `json:"externalId,omitempty"`
+	Id            string                                 `json:"id"`
+	IntegrationId string                                 `json:"integrationId"`
+	Name          string                                 `json:"name"`
+	Output        *struct {
+		Metrics *struct {
+			CLS struct {
+				PreviousValue *float32                                          `json:"previousValue,omitempty"`
+				Source        GetCheck200JSONResponseBodyOutputMetricsCLSSource `json:"source"`
+				Value         *float32                                          `json:"value"`
+			} `json:"CLS"`
+			FCP struct {
+				PreviousValue *float32                                          `json:"previousValue,omitempty"`
+				Source        GetCheck200JSONResponseBodyOutputMetricsFCPSource `json:"source"`
+				Value         *float32                                          `json:"value"`
+			} `json:"FCP"`
+			LCP struct {
+				PreviousValue *float32                                          `json:"previousValue,omitempty"`
+				Source        GetCheck200JSONResponseBodyOutputMetricsLCPSource `json:"source"`
+				Value         *float32                                          `json:"value"`
+			} `json:"LCP"`
+			TBT struct {
+				PreviousValue *float32                                          `json:"previousValue,omitempty"`
+				Source        GetCheck200JSONResponseBodyOutputMetricsTBTSource `json:"source"`
+				Value         *float32                                          `json:"value"`
+			} `json:"TBT"`
+			VirtualExperienceScore *struct {
+				PreviousValue *float32                                                             `json:"previousValue,omitempty"`
+				Source        GetCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource `json:"source"`
+				Value         *float32                                                             `json:"value"`
+			} `json:"virtualExperienceScore,omitempty"`
+		} `json:"metrics,omitempty"`
+	} `json:"output,omitempty"`
+	Path          *string                                   `json:"path,omitempty"`
+	Rerequestable *GetCheck200JSONResponseBodyRerequestable `json:"rerequestable,omitempty"`
+	StartedAt     *float32                                  `json:"startedAt,omitempty"`
+	Status        GetCheck200JSONResponseBodyStatus         `json:"status"`
+	UpdatedAt     float32                                   `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCheckResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCheckResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCheckResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCheckResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateCheckResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Blocking      UpdateCheck200JSONResponseBodyBlocking    `json:"blocking"`
+		CompletedAt   *float32                                  `json:"completedAt,omitempty"`
+		Conclusion    *UpdateCheck200JSONResponseBodyConclusion `json:"conclusion,omitempty"`
+		CreatedAt     float32                                   `json:"createdAt"`
+		DeploymentId  string                                    `json:"deploymentId"`
+		DetailsUrl    *string                                   `json:"detailsUrl,omitempty"`
+		ExternalId    *string                                   `json:"externalId,omitempty"`
+		Id            string                                    `json:"id"`
+		IntegrationId string                                    `json:"integrationId"`
+		Name          string                                    `json:"name"`
+		Output        *struct {
+			Metrics *struct {
+				CLS struct {
+					PreviousValue *float32                                             `json:"previousValue,omitempty"`
+					Source        UpdateCheck200JSONResponseBodyOutputMetricsCLSSource `json:"source"`
+					Value         *float32                                             `json:"value"`
+				} `json:"CLS"`
+				FCP struct {
+					PreviousValue *float32                                             `json:"previousValue,omitempty"`
+					Source        UpdateCheck200JSONResponseBodyOutputMetricsFCPSource `json:"source"`
+					Value         *float32                                             `json:"value"`
+				} `json:"FCP"`
+				LCP struct {
+					PreviousValue *float32                                             `json:"previousValue,omitempty"`
+					Source        UpdateCheck200JSONResponseBodyOutputMetricsLCPSource `json:"source"`
+					Value         *float32                                             `json:"value"`
+				} `json:"LCP"`
+				TBT struct {
+					PreviousValue *float32                                             `json:"previousValue,omitempty"`
+					Source        UpdateCheck200JSONResponseBodyOutputMetricsTBTSource `json:"source"`
+					Value         *float32                                             `json:"value"`
+				} `json:"TBT"`
+				VirtualExperienceScore *struct {
+					PreviousValue *float32                                                                `json:"previousValue,omitempty"`
+					Source        UpdateCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource `json:"source"`
+					Value         *float32                                                                `json:"value"`
+				} `json:"virtualExperienceScore,omitempty"`
+			} `json:"metrics,omitempty"`
+		} `json:"output,omitempty"`
+		Path          *string                                      `json:"path,omitempty"`
+		Rerequestable *UpdateCheck200JSONResponseBodyRerequestable `json:"rerequestable,omitempty"`
+		StartedAt     *float32                                     `json:"startedAt,omitempty"`
+		Status        UpdateCheck200JSONResponseBodyStatus         `json:"status"`
+		UpdatedAt     float32                                      `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateCheckResponse) GetJSON200() *struct {
+	Blocking      UpdateCheck200JSONResponseBodyBlocking    `json:"blocking"`
+	CompletedAt   *float32                                  `json:"completedAt,omitempty"`
+	Conclusion    *UpdateCheck200JSONResponseBodyConclusion `json:"conclusion,omitempty"`
+	CreatedAt     float32                                   `json:"createdAt"`
+	DeploymentId  string                                    `json:"deploymentId"`
+	DetailsUrl    *string                                   `json:"detailsUrl,omitempty"`
+	ExternalId    *string                                   `json:"externalId,omitempty"`
+	Id            string                                    `json:"id"`
+	IntegrationId string                                    `json:"integrationId"`
+	Name          string                                    `json:"name"`
+	Output        *struct {
+		Metrics *struct {
+			CLS struct {
+				PreviousValue *float32                                             `json:"previousValue,omitempty"`
+				Source        UpdateCheck200JSONResponseBodyOutputMetricsCLSSource `json:"source"`
+				Value         *float32                                             `json:"value"`
+			} `json:"CLS"`
+			FCP struct {
+				PreviousValue *float32                                             `json:"previousValue,omitempty"`
+				Source        UpdateCheck200JSONResponseBodyOutputMetricsFCPSource `json:"source"`
+				Value         *float32                                             `json:"value"`
+			} `json:"FCP"`
+			LCP struct {
+				PreviousValue *float32                                             `json:"previousValue,omitempty"`
+				Source        UpdateCheck200JSONResponseBodyOutputMetricsLCPSource `json:"source"`
+				Value         *float32                                             `json:"value"`
+			} `json:"LCP"`
+			TBT struct {
+				PreviousValue *float32                                             `json:"previousValue,omitempty"`
+				Source        UpdateCheck200JSONResponseBodyOutputMetricsTBTSource `json:"source"`
+				Value         *float32                                             `json:"value"`
+			} `json:"TBT"`
+			VirtualExperienceScore *struct {
+				PreviousValue *float32                                                                `json:"previousValue,omitempty"`
+				Source        UpdateCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource `json:"source"`
+				Value         *float32                                                                `json:"value"`
+			} `json:"virtualExperienceScore,omitempty"`
+		} `json:"metrics,omitempty"`
+	} `json:"output,omitempty"`
+	Path          *string                                      `json:"path,omitempty"`
+	Rerequestable *UpdateCheck200JSONResponseBodyRerequestable `json:"rerequestable,omitempty"`
+	StartedAt     *float32                                     `json:"startedAt,omitempty"`
+	Status        UpdateCheck200JSONResponseBodyStatus         `json:"status"`
+	UpdatedAt     float32                                      `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateCheckResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateCheckResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateCheckResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateCheckResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RerequestCheckResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RerequestCheckResponse) GetJSON200() *map[string]interface{} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RerequestCheckResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RerequestCheckResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RerequestCheckResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RerequestCheckResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDeploymentFeatureFlagsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Flags []struct {
+			DefaultValue *GetDeploymentFeatureFlags200JSONResponseBody_Flags_DefaultValue `json:"defaultValue,omitempty"`
+			Description  *string                                                          `json:"description,omitempty"`
+			Options      *[]struct {
+				Label *string                                                           `json:"label,omitempty"`
+				Value *GetDeploymentFeatureFlags200JSONResponseBody_Flags_Options_Value `json:"value"`
+			} `json:"options,omitempty"`
+			Origin          *GetDeploymentFeatureFlags200JSONResponseBody_Flags_Origin        `json:"origin,omitempty"`
+			ProjectMismatch *GetDeploymentFeatureFlags200JSONResponseBodyFlagsProjectMismatch `json:"projectMismatch,omitempty"`
+			Slug            string                                                            `json:"slug"`
+		} `json:"flags"`
+		Status *struct {
+			CreatedAt    float32 `json:"createdAt"`
+			DeploymentId string  `json:"deploymentId"`
+
+			// FlagCount The number of flag definitions returned by the flags discovery endpoint.
+			FlagCount float32 `json:"flagCount"`
+			ProjectId string  `json:"projectId"`
+
+			// ResponseStatus The HTTP status code from the flags discovery endpoint.
+			ResponseStatus float32 `json:"responseStatus"`
+		} `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDeploymentFeatureFlagsResponse) GetJSON200() *struct {
+	Flags []struct {
+		DefaultValue *GetDeploymentFeatureFlags200JSONResponseBody_Flags_DefaultValue `json:"defaultValue,omitempty"`
+		Description  *string                                                          `json:"description,omitempty"`
+		Options      *[]struct {
+			Label *string                                                           `json:"label,omitempty"`
+			Value *GetDeploymentFeatureFlags200JSONResponseBody_Flags_Options_Value `json:"value"`
+		} `json:"options,omitempty"`
+		Origin          *GetDeploymentFeatureFlags200JSONResponseBody_Flags_Origin        `json:"origin,omitempty"`
+		ProjectMismatch *GetDeploymentFeatureFlags200JSONResponseBodyFlagsProjectMismatch `json:"projectMismatch,omitempty"`
+		Slug            string                                                            `json:"slug"`
+	} `json:"flags"`
+	Status *struct {
+		CreatedAt    float32 `json:"createdAt"`
+		DeploymentId string  `json:"deploymentId"`
+
+		// FlagCount The number of flag definitions returned by the flags discovery endpoint.
+		FlagCount float32 `json:"flagCount"`
+		ProjectId string  `json:"projectId"`
+
+		// ResponseStatus The HTTP status code from the flags discovery endpoint.
+		ResponseStatus float32 `json:"responseStatus"`
+	} `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDeploymentFeatureFlagsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDeploymentFeatureFlagsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDeploymentFeatureFlagsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDeploymentFeatureFlagsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateIntegrationDeploymentActionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateIntegrationDeploymentActionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateIntegrationDeploymentActionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateIntegrationDeploymentActionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateIntegrationDeploymentActionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateRecordResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Comment    *string                                   `json:"comment,omitempty"`
+		CreatedAt  *float32                                  `json:"createdAt,omitempty"`
+		Creator    string                                    `json:"creator"`
+		Domain     string                                    `json:"domain"`
+		Id         string                                    `json:"id"`
+		Name       string                                    `json:"name"`
+		RecordType UpdateRecord200JSONResponseBodyRecordType `json:"recordType"`
+		Ttl        *float32                                  `json:"ttl,omitempty"`
+		Type       UpdateRecord200JSONResponseBodyType       `json:"type"`
+		Value      string                                    `json:"value"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateRecordResponse) GetJSON200() *struct {
+	Comment    *string                                   `json:"comment,omitempty"`
+	CreatedAt  *float32                                  `json:"createdAt,omitempty"`
+	Creator    string                                    `json:"creator"`
+	Domain     string                                    `json:"domain"`
+	Id         string                                    `json:"id"`
+	Name       string                                    `json:"name"`
+	RecordType UpdateRecord200JSONResponseBodyRecordType `json:"recordType"`
+	Ttl        *float32                                  `json:"ttl,omitempty"`
+	Type       UpdateRecord200JSONResponseBodyType       `json:"type"`
+	Value      string                                    `json:"value"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateRecordResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateRecordResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateRecordResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateRecordResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDomainProjectDomainsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+		Pagination     Pagination `json:"pagination"`
+		ProjectDomains []struct {
+			ApexName            string                                                                      `json:"apexName"`
+			CreatedAt           *float32                                                                    `json:"createdAt,omitempty"`
+			CustomEnvironmentId *string                                                                     `json:"customEnvironmentId,omitempty"`
+			GitBranch           *string                                                                     `json:"gitBranch,omitempty"`
+			Name                string                                                                      `json:"name"`
+			ProjectId           string                                                                      `json:"projectId"`
+			Redirect            *string                                                                     `json:"redirect,omitempty"`
+			RedirectStatusCode  *GetDomainProjectDomains200JSONResponseBodyProjectDomainsRedirectStatusCode `json:"redirectStatusCode,omitempty"`
+			UpdatedAt           *float32                                                                    `json:"updatedAt,omitempty"`
+
+			// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
+			Verification *[]struct {
+				Domain string `json:"domain"`
+				Reason string `json:"reason"`
+				Type   string `json:"type"`
+				Value  string `json:"value"`
+			} `json:"verification,omitempty"`
+
+			// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
+			Verified GetDomainProjectDomains200JSONResponseBodyProjectDomainsVerified `json:"verified"`
+		} `json:"projectDomains"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDomainProjectDomainsResponse) GetJSON200() *struct {
+	// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+	Pagination     Pagination `json:"pagination"`
+	ProjectDomains []struct {
+		ApexName            string                                                                      `json:"apexName"`
+		CreatedAt           *float32                                                                    `json:"createdAt,omitempty"`
+		CustomEnvironmentId *string                                                                     `json:"customEnvironmentId,omitempty"`
+		GitBranch           *string                                                                     `json:"gitBranch,omitempty"`
+		Name                string                                                                      `json:"name"`
+		ProjectId           string                                                                      `json:"projectId"`
+		Redirect            *string                                                                     `json:"redirect,omitempty"`
+		RedirectStatusCode  *GetDomainProjectDomains200JSONResponseBodyProjectDomainsRedirectStatusCode `json:"redirectStatusCode,omitempty"`
+		UpdatedAt           *float32                                                                    `json:"updatedAt,omitempty"`
+
+		// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
+		Verification *[]struct {
+			Domain string `json:"domain"`
+			Reason string `json:"reason"`
+			Type   string `json:"type"`
+			Value  string `json:"value"`
+		} `json:"verification,omitempty"`
+
+		// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
+		Verified GetDomainProjectDomains200JSONResponseBodyProjectDomainsVerified `json:"verified"`
+	} `json:"projectDomains"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDomainProjectDomainsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDomainProjectDomainsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDomainProjectDomainsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDomainProjectDomainsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDrainsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Drains GetDrains200JSONResponseBody_Drains `json:"drains"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDrainsResponse) GetJSON200() *struct {
+	Drains GetDrains200JSONResponseBody_Drains `json:"drains"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDrainsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDrainsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDrainsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDrainsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateDrainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CreateDrain200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateDrainResponse) GetJSON200() *CreateDrain200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDrainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDrainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDrainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDrainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TestDrainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TestDrain200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TestDrainResponse) GetJSON200() *TestDrain200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r TestDrainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TestDrainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TestDrainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TestDrainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDrainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDrainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDrainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDrainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDrainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDrainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		CreatedAt float32                              `json:"createdAt"`
+		Delivery  GetDrain200JSONResponseBody_Delivery `json:"delivery"`
+
+		// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+		DeliveryStats *struct {
+			// Attempts Finished deliveries in the window: delivered plus finally failed.
+			Attempts float32 `json:"attempts"`
+
+			// Failures Deliveries that finally failed in the window.
+			Failures float32                                       `json:"failures"`
+			State    GetDrain200JSONResponseBodyDeliveryStatsState `json:"state"`
+
+			// TotalFailedDeliveries Deliveries that finally failed in the window, after any automatic retries.
+			TotalFailedDeliveries float32 `json:"totalFailedDeliveries"`
+
+			// TotalRetriedDeliveries Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome.
+			TotalRetriedDeliveries float32 `json:"totalRetriedDeliveries"`
+
+			// TotalSuccessfulDeliveries Deliveries delivered in the window, on the first try or after automatic retries.
+			TotalSuccessfulDeliveries float32                                        `json:"totalSuccessfulDeliveries"`
+			Window                    GetDrain200JSONResponseBodyDeliveryStatsWindow `json:"window"`
+		} `json:"deliveryStats,omitempty"`
+		DisabledAt     *float32                                   `json:"disabledAt,omitempty"`
+		DisabledBy     *string                                    `json:"disabledBy,omitempty"`
+		DisabledReason *GetDrain200JSONResponseBodyDisabledReason `json:"disabledReason,omitempty"`
+
+		// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+		EnableAutoPause *GetDrain200JSONResponseBodyEnableAutoPause `json:"enableAutoPause,omitempty"`
+		FilterV2        *struct {
+			Filter  GetDrain200JSONResponseBody_FilterV2_Filter `json:"filter"`
+			Version GetDrain200JSONResponseBodyFilterV2Version  `json:"version"`
+		} `json:"filterV2,omitempty"`
+		FirstErrorTimestamp *float32  `json:"firstErrorTimestamp,omitempty"`
+		Id                  string    `json:"id"`
+		Name                string    `json:"name"`
+		OwnerId             string    `json:"ownerId"`
+		ProjectIds          *[]string `json:"projectIds,omitempty"`
+		Sampling            *[]struct {
+			Env         *GetDrain200JSONResponseBodySamplingEnv `json:"env,omitempty"`
+			Rate        float32                                 `json:"rate"`
+			RequestPath *string                                 `json:"requestPath,omitempty"`
+			Type        GetDrain200JSONResponseBodySamplingType `json:"type"`
+		} `json:"sampling,omitempty"`
+		Schemas struct {
+			AiGateway     *map[string]interface{} `json:"ai_gateway,omitempty"`
+			Analytics     *map[string]interface{} `json:"analytics,omitempty"`
+			AuditLog      *map[string]interface{} `json:"audit_log,omitempty"`
+			CdnRequest    *map[string]interface{} `json:"cdn_request,omitempty"`
+			Connect       *map[string]interface{} `json:"connect,omitempty"`
+			Log           *map[string]interface{} `json:"log,omitempty"`
+			SpeedInsights *map[string]interface{} `json:"speed_insights,omitempty"`
+			Trace         *map[string]interface{} `json:"trace,omitempty"`
+		} `json:"schemas"`
+		Source    GetDrain200JSONResponseBody_Source `json:"source"`
+		Status    *GetDrain200JSONResponseBodyStatus `json:"status,omitempty"`
+		TeamId    *string                            `json:"teamId,omitempty"`
+		UpdatedAt float32                            `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDrainResponse) GetJSON200() *struct {
+	CreatedAt float32                              `json:"createdAt"`
+	Delivery  GetDrain200JSONResponseBody_Delivery `json:"delivery"`
+
+	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	DeliveryStats *struct {
+		// Attempts Finished deliveries in the window: delivered plus finally failed.
+		Attempts float32 `json:"attempts"`
+
+		// Failures Deliveries that finally failed in the window.
+		Failures float32                                       `json:"failures"`
+		State    GetDrain200JSONResponseBodyDeliveryStatsState `json:"state"`
+
+		// TotalFailedDeliveries Deliveries that finally failed in the window, after any automatic retries.
+		TotalFailedDeliveries float32 `json:"totalFailedDeliveries"`
+
+		// TotalRetriedDeliveries Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome.
+		TotalRetriedDeliveries float32 `json:"totalRetriedDeliveries"`
+
+		// TotalSuccessfulDeliveries Deliveries delivered in the window, on the first try or after automatic retries.
+		TotalSuccessfulDeliveries float32                                        `json:"totalSuccessfulDeliveries"`
+		Window                    GetDrain200JSONResponseBodyDeliveryStatsWindow `json:"window"`
+	} `json:"deliveryStats,omitempty"`
+	DisabledAt     *float32                                   `json:"disabledAt,omitempty"`
+	DisabledBy     *string                                    `json:"disabledBy,omitempty"`
+	DisabledReason *GetDrain200JSONResponseBodyDisabledReason `json:"disabledReason,omitempty"`
+
+	// EnableAutoPause Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.
+	EnableAutoPause *GetDrain200JSONResponseBodyEnableAutoPause `json:"enableAutoPause,omitempty"`
+	FilterV2        *struct {
+		Filter  GetDrain200JSONResponseBody_FilterV2_Filter `json:"filter"`
+		Version GetDrain200JSONResponseBodyFilterV2Version  `json:"version"`
+	} `json:"filterV2,omitempty"`
+	FirstErrorTimestamp *float32  `json:"firstErrorTimestamp,omitempty"`
+	Id                  string    `json:"id"`
+	Name                string    `json:"name"`
+	OwnerId             string    `json:"ownerId"`
+	ProjectIds          *[]string `json:"projectIds,omitempty"`
+	Sampling            *[]struct {
+		Env         *GetDrain200JSONResponseBodySamplingEnv `json:"env,omitempty"`
+		Rate        float32                                 `json:"rate"`
+		RequestPath *string                                 `json:"requestPath,omitempty"`
+		Type        GetDrain200JSONResponseBodySamplingType `json:"type"`
+	} `json:"sampling,omitempty"`
+	Schemas struct {
+		AiGateway     *map[string]interface{} `json:"ai_gateway,omitempty"`
+		Analytics     *map[string]interface{} `json:"analytics,omitempty"`
+		AuditLog      *map[string]interface{} `json:"audit_log,omitempty"`
+		CdnRequest    *map[string]interface{} `json:"cdn_request,omitempty"`
+		Connect       *map[string]interface{} `json:"connect,omitempty"`
+		Log           *map[string]interface{} `json:"log,omitempty"`
+		SpeedInsights *map[string]interface{} `json:"speed_insights,omitempty"`
+		Trace         *map[string]interface{} `json:"trace,omitempty"`
+	} `json:"schemas"`
+	Source    GetDrain200JSONResponseBody_Source `json:"source"`
+	Status    *GetDrain200JSONResponseBodyStatus `json:"status,omitempty"`
+	TeamId    *string                            `json:"teamId,omitempty"`
+	UpdatedAt float32                            `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDrainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDrainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDrainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDrainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateDrainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UpdateDrain200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateDrainResponse) GetJSON200() *UpdateDrain200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateDrainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateDrainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateDrainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateDrainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDrivesV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Drives     []Drive `json:"drives"`
+		Pagination struct {
+			Count float32 `json:"count"`
+			Next  *string `json:"next"`
+		} `json:"pagination"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDrivesV1Response) GetJSON200() *struct {
+	Drives     []Drive `json:"drives"`
+	Pagination struct {
+		Count float32 `json:"count"`
+		Next  *string `json:"next"`
+	} `json:"pagination"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDrivesV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDrivesV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDrivesV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDrivesV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDriveSnapshotResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Snapshot This object contains information related to a Vercel Sandbox Drive Snapshot.
+		Snapshot DriveSnapshot `json:"snapshot"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteDriveSnapshotResponse) GetJSON200() *struct {
+	// Snapshot This object contains information related to a Vercel Sandbox Drive Snapshot.
+	Snapshot DriveSnapshot `json:"snapshot"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDriveSnapshotResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDriveSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDriveSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDriveSnapshotResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDriveSnapshotsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Pagination struct {
+			Count float32 `json:"count"`
+			Next  *string `json:"next"`
+		} `json:"pagination"`
+		Snapshots []DriveSnapshot `json:"snapshots"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDriveSnapshotsResponse) GetJSON200() *struct {
+	Pagination struct {
+		Count float32 `json:"count"`
+		Next  *string `json:"next"`
+	} `json:"pagination"`
+	Snapshots []DriveSnapshot `json:"snapshots"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDriveSnapshotsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDriveSnapshotsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDriveSnapshotsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDriveSnapshotsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateDriveSnapshotResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		// Snapshot This object contains information related to a Vercel Sandbox Drive Snapshot.
+		Snapshot DriveSnapshot `json:"snapshot"`
+	}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateDriveSnapshotResponse) GetJSON201() *struct {
+	// Snapshot This object contains information related to a Vercel Sandbox Drive Snapshot.
+	Snapshot DriveSnapshot `json:"snapshot"`
+} {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateDriveSnapshotResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDriveSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDriveSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateDriveSnapshotResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDriveSnapshotResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Snapshot This object contains information related to a Vercel Sandbox Drive Snapshot.
+		Snapshot DriveSnapshot `json:"snapshot"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDriveSnapshotResponse) GetJSON200() *struct {
+	// Snapshot This object contains information related to a Vercel Sandbox Drive Snapshot.
+	Snapshot DriveSnapshot `json:"snapshot"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDriveSnapshotResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDriveSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDriveSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDriveSnapshotResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDriveV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Drive This object contains information related to a Vercel Sandbox Drive.
+		Drive Drive `json:"drive"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteDriveV1Response) GetJSON200() *struct {
+	// Drive This object contains information related to a Vercel Sandbox Drive.
+	Drive Drive `json:"drive"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDriveV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDriveV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDriveV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDriveV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDriveV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Drive This object contains information related to a Vercel Sandbox Drive.
+		Drive Drive `json:"drive"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDriveV1Response) GetJSON200() *struct {
+	// Drive This object contains information related to a Vercel Sandbox Drive.
+	Drive Drive `json:"drive"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDriveV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDriveV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDriveV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDriveV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetOrCreateDriveV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Drive This object contains information related to a Vercel Sandbox Drive.
+		Drive Drive `json:"drive"`
+	}
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		// Drive This object contains information related to a Vercel Sandbox Drive.
+		Drive Drive `json:"drive"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetOrCreateDriveV1Response) GetJSON200() *struct {
+	// Drive This object contains information related to a Vercel Sandbox Drive.
+	Drive Drive `json:"drive"`
+} {
+	return r.JSON200
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r GetOrCreateDriveV1Response) GetJSON201() *struct {
+	// Drive This object contains information related to a Vercel Sandbox Drive.
+	Drive Drive `json:"drive"`
+} {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r GetOrCreateDriveV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetOrCreateDriveV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetOrCreateDriveV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetOrCreateDriveV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ForkDriveV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		// Drive This object contains information related to a Vercel Sandbox Drive.
+		Drive Drive `json:"drive"`
+	}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ForkDriveV1Response) GetJSON201() *struct {
+	// Drive This object contains information related to a Vercel Sandbox Drive.
+	Drive Drive `json:"drive"`
+} {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ForkDriveV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ForkDriveV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ForkDriveV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ForkDriveV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ForkDriveSnapshotV1Response struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		// Drive This object contains information related to a Vercel Sandbox Drive.
+		Drive Drive `json:"drive"`
+	}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ForkDriveSnapshotV1Response) GetJSON201() *struct {
+	// Drive This object contains information related to a Vercel Sandbox Drive.
+	Drive Drive `json:"drive"`
+} {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ForkDriveSnapshotV1Response) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ForkDriveSnapshotV1Response) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ForkDriveSnapshotV1Response) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ForkDriveSnapshotV1Response) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DangerouslyDeleteBySrcImagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DangerouslyDeleteBySrcImagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DangerouslyDeleteBySrcImagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DangerouslyDeleteBySrcImagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DangerouslyDeleteBySrcImagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DangerouslyDeleteByTagsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DangerouslyDeleteByTagsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DangerouslyDeleteByTagsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DangerouslyDeleteByTagsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DangerouslyDeleteByTagsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type InvalidateBySrcImagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r InvalidateBySrcImagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InvalidateBySrcImagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InvalidateBySrcImagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InvalidateBySrcImagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type InvalidateByTagsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r InvalidateByTagsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r InvalidateByTagsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InvalidateByTagsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r InvalidateByTagsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteSharedEnvVariableResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Deleted []string `json:"deleted"`
+		Failed  []struct {
+			Error struct {
+				Action    *string                                                         `json:"action,omitempty"`
+				Code      string                                                          `json:"code"`
+				EnvVarId  *string                                                         `json:"envVarId,omitempty"`
+				EnvVarKey *string                                                         `json:"envVarKey,omitempty"`
+				GitBranch *string                                                         `json:"gitBranch,omitempty"`
+				Key       *string                                                         `json:"key,omitempty"`
+				Link      *string                                                         `json:"link,omitempty"`
+				Message   string                                                          `json:"message"`
+				Project   *string                                                         `json:"project,omitempty"`
+				Target    *DeleteSharedEnvVariable200JSONResponseBody_Failed_Error_Target `json:"target,omitempty"`
+				Value     *DeleteSharedEnvVariable200JSONResponseBody_Failed_Error_Value  `json:"value,omitempty"`
+			} `json:"error"`
+		} `json:"failed"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteSharedEnvVariableResponse) GetJSON200() *struct {
+	Deleted []string `json:"deleted"`
+	Failed  []struct {
+		Error struct {
+			Action    *string                                                         `json:"action,omitempty"`
+			Code      string                                                          `json:"code"`
+			EnvVarId  *string                                                         `json:"envVarId,omitempty"`
+			EnvVarKey *string                                                         `json:"envVarKey,omitempty"`
+			GitBranch *string                                                         `json:"gitBranch,omitempty"`
+			Key       *string                                                         `json:"key,omitempty"`
+			Link      *string                                                         `json:"link,omitempty"`
+			Message   string                                                          `json:"message"`
+			Project   *string                                                         `json:"project,omitempty"`
+			Target    *DeleteSharedEnvVariable200JSONResponseBody_Failed_Error_Target `json:"target,omitempty"`
+			Value     *DeleteSharedEnvVariable200JSONResponseBody_Failed_Error_Value  `json:"value,omitempty"`
+		} `json:"error"`
+	} `json:"failed"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteSharedEnvVariableResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteSharedEnvVariableResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteSharedEnvVariableResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteSharedEnvVariableResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListSharedEnvVariableResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data []struct {
+			// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+			ApplyToAllCustomEnvironments *ListSharedEnvVariable200JSONResponseBodyDataApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+
+			// Comment A user provided comment that describes what this Shared Env Var is for.
+			Comment *string `json:"comment,omitempty"`
+
+			// Created The date when the Shared Env Var was created.
+			//
+			// Example: 2021-02-10T13:11:49.180Z
+			Created time.Time `json:"created"`
+
+			// CreatedAt Timestamp for when the Shared Env Var was created.
+			//
+			// Example: 1609492210000
+			CreatedAt *float32 `json:"createdAt,omitempty"`
+
+			// CreatedBy The unique identifier of the user who created the Shared Env Var.
+			//
+			// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+			CreatedBy *string `json:"createdBy,omitempty"`
+
+			// CustomEnvironmentIds The custom environment IDs that this Shared Env Var is scoped to.
+			CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+			// Decrypted whether or not this env variable is decrypted
+			Decrypted ListSharedEnvVariable200JSONResponseBodyDataDecrypted `json:"decrypted"`
+
+			// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
+			//
+			// Example: 1609492210000
+			DeletedAt *float32 `json:"deletedAt,omitempty"`
+
+			// DeletedBy The unique identifier of the user who deleted the Shared Env Var.
+			//
+			// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+			DeletedBy *string `json:"deletedBy,omitempty"`
+
+			// Id The unique identifier of the Shared Env Var.
+			//
+			// Example: env_XCG7t7AIHuO2SBA8667zNUiM
+			Id string `json:"id"`
+
+			// Key The name of the Shared Env Var.
+			//
+			// Example: my-api-key
+			Key string `json:"key"`
+
+			// LastEditedByDisplayName The last editor full name or username.
+			LastEditedByDisplayName *string                                                              `json:"lastEditedByDisplayName,omitempty"`
+			LastEditedByPrincipal   *ListSharedEnvVariable200JSONResponseBody_Data_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+
+			// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
+			//
+			// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+			OwnerId *string `json:"ownerId,omitempty"`
+
+			// ProjectId The unique identifiers of the projects which the Shared Env Var is linked to.
+			//
+			// Example: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE","prj_2WjyKQmM8ZnGcJsPWMrasEFg"]
+			ProjectId      *[]string                                                    `json:"projectId,omitempty"`
+			SecurityIssues []ListSharedEnvVariable200JSONResponseBodyDataSecurityIssues `json:"securityIssues"`
+
+			// Target environments this env variable targets
+			//
+			// Example: production
+			Target *[]ListSharedEnvVariable200JSONResponseBodyDataTarget `json:"target,omitempty"`
+
+			// Type The type of this cosmos doc instance, if blank, assume secret.
+			//
+			// Example: encrypted
+			Type *ListSharedEnvVariable200JSONResponseBodyDataType `json:"type,omitempty"`
+
+			// UpdatedAt Timestamp for when the Shared Env Var was last updated.
+			//
+			// Example: 1609492210000
+			UpdatedAt *float32 `json:"updatedAt,omitempty"`
+
+			// UpdatedBy The unique identifier of the user who last updated the Shared Env Var.
+			//
+			// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+			UpdatedBy *string `json:"updatedBy,omitempty"`
+
+			// Value The value of the Shared Env Var.
+			Value *string `json:"value,omitempty"`
+		} `json:"data"`
+
+		// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+		Pagination Pagination `json:"pagination"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSharedEnvVariableResponse) GetJSON200() *struct {
+	Data []struct {
+		// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+		ApplyToAllCustomEnvironments *ListSharedEnvVariable200JSONResponseBodyDataApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+
+		// Comment A user provided comment that describes what this Shared Env Var is for.
+		Comment *string `json:"comment,omitempty"`
+
+		// Created The date when the Shared Env Var was created.
+		//
+		// Example: 2021-02-10T13:11:49.180Z
+		Created time.Time `json:"created"`
+
+		// CreatedAt Timestamp for when the Shared Env Var was created.
+		//
+		// Example: 1609492210000
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+
+		// CreatedBy The unique identifier of the user who created the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		CreatedBy *string `json:"createdBy,omitempty"`
+
+		// CustomEnvironmentIds The custom environment IDs that this Shared Env Var is scoped to.
+		CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+		// Decrypted whether or not this env variable is decrypted
+		Decrypted ListSharedEnvVariable200JSONResponseBodyDataDecrypted `json:"decrypted"`
+
+		// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
+		//
+		// Example: 1609492210000
+		DeletedAt *float32 `json:"deletedAt,omitempty"`
+
+		// DeletedBy The unique identifier of the user who deleted the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		DeletedBy *string `json:"deletedBy,omitempty"`
+
+		// Id The unique identifier of the Shared Env Var.
+		//
+		// Example: env_XCG7t7AIHuO2SBA8667zNUiM
+		Id string `json:"id"`
+
+		// Key The name of the Shared Env Var.
+		//
+		// Example: my-api-key
+		Key string `json:"key"`
+
+		// LastEditedByDisplayName The last editor full name or username.
+		LastEditedByDisplayName *string                                                              `json:"lastEditedByDisplayName,omitempty"`
+		LastEditedByPrincipal   *ListSharedEnvVariable200JSONResponseBody_Data_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+
+		// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
+		//
+		// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+		OwnerId *string `json:"ownerId,omitempty"`
+
+		// ProjectId The unique identifiers of the projects which the Shared Env Var is linked to.
+		//
+		// Example: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE","prj_2WjyKQmM8ZnGcJsPWMrasEFg"]
+		ProjectId      *[]string                                                    `json:"projectId,omitempty"`
+		SecurityIssues []ListSharedEnvVariable200JSONResponseBodyDataSecurityIssues `json:"securityIssues"`
+
+		// Target environments this env variable targets
+		//
+		// Example: production
+		Target *[]ListSharedEnvVariable200JSONResponseBodyDataTarget `json:"target,omitempty"`
+
+		// Type The type of this cosmos doc instance, if blank, assume secret.
+		//
+		// Example: encrypted
+		Type *ListSharedEnvVariable200JSONResponseBodyDataType `json:"type,omitempty"`
+
+		// UpdatedAt Timestamp for when the Shared Env Var was last updated.
+		//
+		// Example: 1609492210000
+		UpdatedAt *float32 `json:"updatedAt,omitempty"`
+
+		// UpdatedBy The unique identifier of the user who last updated the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		UpdatedBy *string `json:"updatedBy,omitempty"`
+
+		// Value The value of the Shared Env Var.
+		Value *string `json:"value,omitempty"`
+	} `json:"data"`
+
+	// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+	Pagination Pagination `json:"pagination"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSharedEnvVariableResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSharedEnvVariableResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSharedEnvVariableResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSharedEnvVariableResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateSharedEnvVariableResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Failed []struct {
+			Error struct {
+				Action    *string                                                         `json:"action,omitempty"`
+				Code      string                                                          `json:"code"`
+				EnvVarId  *string                                                         `json:"envVarId,omitempty"`
+				EnvVarKey *string                                                         `json:"envVarKey,omitempty"`
+				GitBranch *string                                                         `json:"gitBranch,omitempty"`
+				Key       *string                                                         `json:"key,omitempty"`
+				Link      *string                                                         `json:"link,omitempty"`
+				Message   string                                                          `json:"message"`
+				Project   *string                                                         `json:"project,omitempty"`
+				Target    *UpdateSharedEnvVariable200JSONResponseBody_Failed_Error_Target `json:"target,omitempty"`
+				Value     *UpdateSharedEnvVariable200JSONResponseBody_Failed_Error_Value  `json:"value,omitempty"`
+			} `json:"error"`
+		} `json:"failed"`
+		Updated []struct {
+			// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+			ApplyToAllCustomEnvironments *UpdateSharedEnvVariable200JSONResponseBodyUpdatedApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+
+			// Comment A user provided comment that describes what this Shared Env Var is for.
+			Comment *string `json:"comment,omitempty"`
+
+			// Created The date when the Shared Env Var was created.
+			//
+			// Example: 2021-02-10T13:11:49.180Z
+			Created *time.Time `json:"created,omitempty"`
+
+			// CreatedAt Timestamp for when the Shared Env Var was created.
+			//
+			// Example: 1609492210000
+			CreatedAt *float32 `json:"createdAt,omitempty"`
+
+			// CreatedBy The unique identifier of the user who created the Shared Env Var.
+			//
+			// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+			CreatedBy *string `json:"createdBy,omitempty"`
+
+			// CustomEnvironmentIds The custom environment IDs that this Shared Env Var is scoped to.
+			CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+			// Decrypted whether or not this env variable is decrypted
+			Decrypted *UpdateSharedEnvVariable200JSONResponseBodyUpdatedDecrypted `json:"decrypted,omitempty"`
+
+			// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
+			//
+			// Example: 1609492210000
+			DeletedAt *float32 `json:"deletedAt,omitempty"`
+
+			// DeletedBy The unique identifier of the user who deleted the Shared Env Var.
+			//
+			// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+			DeletedBy *string `json:"deletedBy,omitempty"`
+
+			// Id The unique identifier of the Shared Env Var.
+			//
+			// Example: env_XCG7t7AIHuO2SBA8667zNUiM
+			Id *string `json:"id,omitempty"`
+
+			// Key The name of the Shared Env Var.
+			//
+			// Example: my-api-key
+			Key *string `json:"key,omitempty"`
+
+			// LastEditedByDisplayName The last editor full name or username.
+			LastEditedByDisplayName *string                                                                   `json:"lastEditedByDisplayName,omitempty"`
+			LastEditedByPrincipal   *UpdateSharedEnvVariable200JSONResponseBody_Updated_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+
+			// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
+			//
+			// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+			OwnerId *string `json:"ownerId,omitempty"`
+
+			// ProjectId The unique identifiers of the projects which the Shared Env Var is linked to.
+			//
+			// Example: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE","prj_2WjyKQmM8ZnGcJsPWMrasEFg"]
+			ProjectId *[]string `json:"projectId,omitempty"`
+
+			// Target environments this env variable targets
+			//
+			// Example: production
+			Target *[]UpdateSharedEnvVariable200JSONResponseBodyUpdatedTarget `json:"target,omitempty"`
+
+			// Type The type of this cosmos doc instance, if blank, assume secret.
+			//
+			// Example: encrypted
+			Type *UpdateSharedEnvVariable200JSONResponseBodyUpdatedType `json:"type,omitempty"`
+
+			// UpdatedAt Timestamp for when the Shared Env Var was last updated.
+			//
+			// Example: 1609492210000
+			UpdatedAt *float32 `json:"updatedAt,omitempty"`
+
+			// UpdatedBy The unique identifier of the user who last updated the Shared Env Var.
+			//
+			// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+			UpdatedBy *string `json:"updatedBy,omitempty"`
+
+			// Value The value of the Shared Env Var.
+			Value *string `json:"value,omitempty"`
+		} `json:"updated"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateSharedEnvVariableResponse) GetJSON200() *struct {
+	Failed []struct {
+		Error struct {
+			Action    *string                                                         `json:"action,omitempty"`
+			Code      string                                                          `json:"code"`
+			EnvVarId  *string                                                         `json:"envVarId,omitempty"`
+			EnvVarKey *string                                                         `json:"envVarKey,omitempty"`
+			GitBranch *string                                                         `json:"gitBranch,omitempty"`
+			Key       *string                                                         `json:"key,omitempty"`
+			Link      *string                                                         `json:"link,omitempty"`
+			Message   string                                                          `json:"message"`
+			Project   *string                                                         `json:"project,omitempty"`
+			Target    *UpdateSharedEnvVariable200JSONResponseBody_Failed_Error_Target `json:"target,omitempty"`
+			Value     *UpdateSharedEnvVariable200JSONResponseBody_Failed_Error_Value  `json:"value,omitempty"`
+		} `json:"error"`
+	} `json:"failed"`
+	Updated []struct {
+		// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+		ApplyToAllCustomEnvironments *UpdateSharedEnvVariable200JSONResponseBodyUpdatedApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+
+		// Comment A user provided comment that describes what this Shared Env Var is for.
+		Comment *string `json:"comment,omitempty"`
+
+		// Created The date when the Shared Env Var was created.
+		//
+		// Example: 2021-02-10T13:11:49.180Z
+		Created *time.Time `json:"created,omitempty"`
+
+		// CreatedAt Timestamp for when the Shared Env Var was created.
+		//
+		// Example: 1609492210000
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+
+		// CreatedBy The unique identifier of the user who created the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		CreatedBy *string `json:"createdBy,omitempty"`
+
+		// CustomEnvironmentIds The custom environment IDs that this Shared Env Var is scoped to.
+		CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+		// Decrypted whether or not this env variable is decrypted
+		Decrypted *UpdateSharedEnvVariable200JSONResponseBodyUpdatedDecrypted `json:"decrypted,omitempty"`
+
+		// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
+		//
+		// Example: 1609492210000
+		DeletedAt *float32 `json:"deletedAt,omitempty"`
+
+		// DeletedBy The unique identifier of the user who deleted the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		DeletedBy *string `json:"deletedBy,omitempty"`
+
+		// Id The unique identifier of the Shared Env Var.
+		//
+		// Example: env_XCG7t7AIHuO2SBA8667zNUiM
+		Id *string `json:"id,omitempty"`
+
+		// Key The name of the Shared Env Var.
+		//
+		// Example: my-api-key
+		Key *string `json:"key,omitempty"`
+
+		// LastEditedByDisplayName The last editor full name or username.
+		LastEditedByDisplayName *string                                                                   `json:"lastEditedByDisplayName,omitempty"`
+		LastEditedByPrincipal   *UpdateSharedEnvVariable200JSONResponseBody_Updated_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+
+		// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
+		//
+		// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+		OwnerId *string `json:"ownerId,omitempty"`
+
+		// ProjectId The unique identifiers of the projects which the Shared Env Var is linked to.
+		//
+		// Example: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE","prj_2WjyKQmM8ZnGcJsPWMrasEFg"]
+		ProjectId *[]string `json:"projectId,omitempty"`
+
+		// Target environments this env variable targets
+		//
+		// Example: production
+		Target *[]UpdateSharedEnvVariable200JSONResponseBodyUpdatedTarget `json:"target,omitempty"`
+
+		// Type The type of this cosmos doc instance, if blank, assume secret.
+		//
+		// Example: encrypted
+		Type *UpdateSharedEnvVariable200JSONResponseBodyUpdatedType `json:"type,omitempty"`
+
+		// UpdatedAt Timestamp for when the Shared Env Var was last updated.
+		//
+		// Example: 1609492210000
+		UpdatedAt *float32 `json:"updatedAt,omitempty"`
+
+		// UpdatedBy The unique identifier of the user who last updated the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		UpdatedBy *string `json:"updatedBy,omitempty"`
+
+		// Value The value of the Shared Env Var.
+		Value *string `json:"value,omitempty"`
+	} `json:"updated"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateSharedEnvVariableResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateSharedEnvVariableResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateSharedEnvVariableResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateSharedEnvVariableResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateSharedEnvVariableResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		Created []struct {
+			// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+			ApplyToAllCustomEnvironments *CreateSharedEnvVariable201JSONResponseBodyCreatedApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+
+			// Comment A user provided comment that describes what this Shared Env Var is for.
+			Comment *string `json:"comment,omitempty"`
+
+			// Created The date when the Shared Env Var was created.
+			//
+			// Example: 2021-02-10T13:11:49.180Z
+			Created *time.Time `json:"created,omitempty"`
+
+			// CreatedAt Timestamp for when the Shared Env Var was created.
+			//
+			// Example: 1609492210000
+			CreatedAt *float32 `json:"createdAt,omitempty"`
+
+			// CreatedBy The unique identifier of the user who created the Shared Env Var.
+			//
+			// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+			CreatedBy *string `json:"createdBy,omitempty"`
+
+			// CustomEnvironmentIds The custom environment IDs that this Shared Env Var is scoped to.
+			CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+			// Decrypted whether or not this env variable is decrypted
+			Decrypted *CreateSharedEnvVariable201JSONResponseBodyCreatedDecrypted `json:"decrypted,omitempty"`
+
+			// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
+			//
+			// Example: 1609492210000
+			DeletedAt *float32 `json:"deletedAt,omitempty"`
+
+			// DeletedBy The unique identifier of the user who deleted the Shared Env Var.
+			//
+			// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+			DeletedBy *string `json:"deletedBy,omitempty"`
+
+			// Id The unique identifier of the Shared Env Var.
+			//
+			// Example: env_XCG7t7AIHuO2SBA8667zNUiM
+			Id *string `json:"id,omitempty"`
+
+			// Key The name of the Shared Env Var.
+			//
+			// Example: my-api-key
+			Key *string `json:"key,omitempty"`
+
+			// LastEditedByDisplayName The last editor full name or username.
+			LastEditedByDisplayName *string                                                                   `json:"lastEditedByDisplayName,omitempty"`
+			LastEditedByPrincipal   *CreateSharedEnvVariable201JSONResponseBody_Created_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+
+			// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
+			//
+			// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+			OwnerId *string `json:"ownerId,omitempty"`
+
+			// ProjectId The unique identifiers of the projects which the Shared Env Var is linked to.
+			//
+			// Example: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE","prj_2WjyKQmM8ZnGcJsPWMrasEFg"]
+			ProjectId *[]string `json:"projectId,omitempty"`
+
+			// Target environments this env variable targets
+			//
+			// Example: production
+			Target *[]CreateSharedEnvVariable201JSONResponseBodyCreatedTarget `json:"target,omitempty"`
+
+			// Type The type of this cosmos doc instance, if blank, assume secret.
+			//
+			// Example: encrypted
+			Type *CreateSharedEnvVariable201JSONResponseBodyCreatedType `json:"type,omitempty"`
+
+			// UpdatedAt Timestamp for when the Shared Env Var was last updated.
+			//
+			// Example: 1609492210000
+			UpdatedAt *float32 `json:"updatedAt,omitempty"`
+
+			// UpdatedBy The unique identifier of the user who last updated the Shared Env Var.
+			//
+			// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+			UpdatedBy *string `json:"updatedBy,omitempty"`
+
+			// Value The value of the Shared Env Var.
+			Value *string `json:"value,omitempty"`
+		} `json:"created"`
+		Failed []struct {
+			Error struct {
+				Action    *string                                                         `json:"action,omitempty"`
+				Code      string                                                          `json:"code"`
+				EnvVarId  *string                                                         `json:"envVarId,omitempty"`
+				EnvVarKey *string                                                         `json:"envVarKey,omitempty"`
+				GitBranch *string                                                         `json:"gitBranch,omitempty"`
+				Key       *string                                                         `json:"key,omitempty"`
+				Link      *string                                                         `json:"link,omitempty"`
+				Message   string                                                          `json:"message"`
+				Project   *string                                                         `json:"project,omitempty"`
+				Target    *CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target `json:"target,omitempty"`
+				Value     *CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Value  `json:"value,omitempty"`
+			} `json:"error"`
+		} `json:"failed"`
+	}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateSharedEnvVariableResponse) GetJSON201() *struct {
+	Created []struct {
+		// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+		ApplyToAllCustomEnvironments *CreateSharedEnvVariable201JSONResponseBodyCreatedApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+
+		// Comment A user provided comment that describes what this Shared Env Var is for.
+		Comment *string `json:"comment,omitempty"`
+
+		// Created The date when the Shared Env Var was created.
+		//
+		// Example: 2021-02-10T13:11:49.180Z
+		Created *time.Time `json:"created,omitempty"`
+
+		// CreatedAt Timestamp for when the Shared Env Var was created.
+		//
+		// Example: 1609492210000
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+
+		// CreatedBy The unique identifier of the user who created the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		CreatedBy *string `json:"createdBy,omitempty"`
+
+		// CustomEnvironmentIds The custom environment IDs that this Shared Env Var is scoped to.
+		CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+		// Decrypted whether or not this env variable is decrypted
+		Decrypted *CreateSharedEnvVariable201JSONResponseBodyCreatedDecrypted `json:"decrypted,omitempty"`
+
+		// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
+		//
+		// Example: 1609492210000
+		DeletedAt *float32 `json:"deletedAt,omitempty"`
+
+		// DeletedBy The unique identifier of the user who deleted the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		DeletedBy *string `json:"deletedBy,omitempty"`
+
+		// Id The unique identifier of the Shared Env Var.
+		//
+		// Example: env_XCG7t7AIHuO2SBA8667zNUiM
+		Id *string `json:"id,omitempty"`
+
+		// Key The name of the Shared Env Var.
+		//
+		// Example: my-api-key
+		Key *string `json:"key,omitempty"`
+
+		// LastEditedByDisplayName The last editor full name or username.
+		LastEditedByDisplayName *string                                                                   `json:"lastEditedByDisplayName,omitempty"`
+		LastEditedByPrincipal   *CreateSharedEnvVariable201JSONResponseBody_Created_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+
+		// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
+		//
+		// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+		OwnerId *string `json:"ownerId,omitempty"`
+
+		// ProjectId The unique identifiers of the projects which the Shared Env Var is linked to.
+		//
+		// Example: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE","prj_2WjyKQmM8ZnGcJsPWMrasEFg"]
+		ProjectId *[]string `json:"projectId,omitempty"`
+
+		// Target environments this env variable targets
+		//
+		// Example: production
+		Target *[]CreateSharedEnvVariable201JSONResponseBodyCreatedTarget `json:"target,omitempty"`
+
+		// Type The type of this cosmos doc instance, if blank, assume secret.
+		//
+		// Example: encrypted
+		Type *CreateSharedEnvVariable201JSONResponseBodyCreatedType `json:"type,omitempty"`
+
+		// UpdatedAt Timestamp for when the Shared Env Var was last updated.
+		//
+		// Example: 1609492210000
+		UpdatedAt *float32 `json:"updatedAt,omitempty"`
+
+		// UpdatedBy The unique identifier of the user who last updated the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		UpdatedBy *string `json:"updatedBy,omitempty"`
+
+		// Value The value of the Shared Env Var.
+		Value *string `json:"value,omitempty"`
+	} `json:"created"`
+	Failed []struct {
+		Error struct {
+			Action    *string                                                         `json:"action,omitempty"`
+			Code      string                                                          `json:"code"`
+			EnvVarId  *string                                                         `json:"envVarId,omitempty"`
+			EnvVarKey *string                                                         `json:"envVarKey,omitempty"`
+			GitBranch *string                                                         `json:"gitBranch,omitempty"`
+			Key       *string                                                         `json:"key,omitempty"`
+			Link      *string                                                         `json:"link,omitempty"`
+			Message   string                                                          `json:"message"`
+			Project   *string                                                         `json:"project,omitempty"`
+			Target    *CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target `json:"target,omitempty"`
+			Value     *CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Value  `json:"value,omitempty"`
+		} `json:"error"`
+	} `json:"failed"`
+} {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateSharedEnvVariableResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateSharedEnvVariableResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateSharedEnvVariableResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateSharedEnvVariableResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetSharedEnvVarResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+		ApplyToAllCustomEnvironments *GetSharedEnvVar200JSONResponseBodyApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+
+		// Comment A user provided comment that describes what this Shared Env Var is for.
+		Comment *string `json:"comment,omitempty"`
+
+		// Created The date when the Shared Env Var was created.
+		//
+		// Example: 2021-02-10T13:11:49.180Z
+		Created *time.Time `json:"created,omitempty"`
+
+		// CreatedAt Timestamp for when the Shared Env Var was created.
+		//
+		// Example: 1609492210000
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+
+		// CreatedBy The unique identifier of the user who created the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		CreatedBy *string `json:"createdBy,omitempty"`
+
+		// CustomEnvironmentIds The custom environment IDs that this Shared Env Var is scoped to.
+		CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+		// Decrypted whether or not this env variable is decrypted
+		Decrypted *GetSharedEnvVar200JSONResponseBodyDecrypted `json:"decrypted,omitempty"`
+
+		// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
+		//
+		// Example: 1609492210000
+		DeletedAt *float32 `json:"deletedAt,omitempty"`
+
+		// DeletedBy The unique identifier of the user who deleted the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		DeletedBy *string `json:"deletedBy,omitempty"`
+
+		// Id The unique identifier of the Shared Env Var.
+		//
+		// Example: env_XCG7t7AIHuO2SBA8667zNUiM
+		Id *string `json:"id,omitempty"`
+
+		// Key The name of the Shared Env Var.
+		//
+		// Example: my-api-key
+		Key *string `json:"key,omitempty"`
+
+		// LastEditedByDisplayName The last editor full name or username.
+		LastEditedByDisplayName *string                                                   `json:"lastEditedByDisplayName,omitempty"`
+		LastEditedByPrincipal   *GetSharedEnvVar200JSONResponseBody_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+
+		// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
+		//
+		// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+		OwnerId *string `json:"ownerId,omitempty"`
+
+		// ProjectId The unique identifiers of the projects which the Shared Env Var is linked to.
+		//
+		// Example: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE","prj_2WjyKQmM8ZnGcJsPWMrasEFg"]
+		ProjectId *[]string `json:"projectId,omitempty"`
+
+		// Target environments this env variable targets
+		//
+		// Example: production
+		Target *[]GetSharedEnvVar200JSONResponseBodyTarget `json:"target,omitempty"`
+
+		// Type The type of this cosmos doc instance, if blank, assume secret.
+		//
+		// Example: encrypted
+		Type *GetSharedEnvVar200JSONResponseBodyType `json:"type,omitempty"`
+
+		// UpdatedAt Timestamp for when the Shared Env Var was last updated.
+		//
+		// Example: 1609492210000
+		UpdatedAt *float32 `json:"updatedAt,omitempty"`
+
+		// UpdatedBy The unique identifier of the user who last updated the Shared Env Var.
+		//
+		// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+		UpdatedBy *string `json:"updatedBy,omitempty"`
+
+		// Value The value of the Shared Env Var.
+		Value *string `json:"value,omitempty"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetSharedEnvVarResponse) GetJSON200() *struct {
+	// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+	ApplyToAllCustomEnvironments *GetSharedEnvVar200JSONResponseBodyApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+
+	// Comment A user provided comment that describes what this Shared Env Var is for.
+	Comment *string `json:"comment,omitempty"`
+
+	// Created The date when the Shared Env Var was created.
+	//
+	// Example: 2021-02-10T13:11:49.180Z
+	Created *time.Time `json:"created,omitempty"`
+
+	// CreatedAt Timestamp for when the Shared Env Var was created.
+	//
+	// Example: 1609492210000
+	CreatedAt *float32 `json:"createdAt,omitempty"`
+
+	// CreatedBy The unique identifier of the user who created the Shared Env Var.
+	//
+	// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+	CreatedBy *string `json:"createdBy,omitempty"`
+
+	// CustomEnvironmentIds The custom environment IDs that this Shared Env Var is scoped to.
+	CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+	// Decrypted whether or not this env variable is decrypted
+	Decrypted *GetSharedEnvVar200JSONResponseBodyDecrypted `json:"decrypted,omitempty"`
+
+	// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
+	//
+	// Example: 1609492210000
+	DeletedAt *float32 `json:"deletedAt,omitempty"`
+
+	// DeletedBy The unique identifier of the user who deleted the Shared Env Var.
+	//
+	// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+	DeletedBy *string `json:"deletedBy,omitempty"`
+
+	// Id The unique identifier of the Shared Env Var.
+	//
+	// Example: env_XCG7t7AIHuO2SBA8667zNUiM
+	Id *string `json:"id,omitempty"`
+
+	// Key The name of the Shared Env Var.
+	//
+	// Example: my-api-key
+	Key *string `json:"key,omitempty"`
+
+	// LastEditedByDisplayName The last editor full name or username.
+	LastEditedByDisplayName *string                                                   `json:"lastEditedByDisplayName,omitempty"`
+	LastEditedByPrincipal   *GetSharedEnvVar200JSONResponseBody_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+
+	// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
+	//
+	// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+	OwnerId *string `json:"ownerId,omitempty"`
+
+	// ProjectId The unique identifiers of the projects which the Shared Env Var is linked to.
+	//
+	// Example: ["prj_2WjyKQmM8ZnGcJsPWMrHRHrE","prj_2WjyKQmM8ZnGcJsPWMrasEFg"]
+	ProjectId *[]string `json:"projectId,omitempty"`
+
+	// Target environments this env variable targets
+	//
+	// Example: production
+	Target *[]GetSharedEnvVar200JSONResponseBodyTarget `json:"target,omitempty"`
+
+	// Type The type of this cosmos doc instance, if blank, assume secret.
+	//
+	// Example: encrypted
+	Type *GetSharedEnvVar200JSONResponseBodyType `json:"type,omitempty"`
+
+	// UpdatedAt Timestamp for when the Shared Env Var was last updated.
+	//
+	// Example: 1609492210000
+	UpdatedAt *float32 `json:"updatedAt,omitempty"`
+
+	// UpdatedBy The unique identifier of the user who last updated the Shared Env Var.
+	//
+	// Example: 2qDDuGFTWXBLDNnqZfWPDp1A
+	UpdatedBy *string `json:"updatedBy,omitempty"`
+
+	// Value The value of the Shared Env Var.
+	Value *string `json:"value,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetSharedEnvVarResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetSharedEnvVarResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetSharedEnvVarResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetSharedEnvVarResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UnlinkSharedEnvVariableResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Id string `json:"id"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UnlinkSharedEnvVariableResponse) GetJSON200() *struct {
+	Id string `json:"id"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UnlinkSharedEnvVariableResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UnlinkSharedEnvVariableResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UnlinkSharedEnvVariableResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UnlinkSharedEnvVariableResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListEventTypesResponse2 struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListEventTypesResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListEventTypesResponse2) GetJSON200() *ListEventTypesResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListEventTypesResponse2) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListEventTypesResponse2) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListEventTypesResponse2) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListEventTypesResponse2) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEdgeConfigsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]struct {
+		CreatedAt float32 `json:"createdAt"`
+
+		// CreatedBy The ID of the principal who created the Global Config, optional because it is not always set.
+		CreatedBy   *string `json:"createdBy,omitempty"`
+		Digest      string  `json:"digest"`
+		Id          string  `json:"id"`
+		ItemCount   float32 `json:"itemCount"`
+		OwnerId     string  `json:"ownerId"`
+		SizeInBytes float32 `json:"sizeInBytes"`
+
+		// Slug Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).
+		Slug      string  `json:"slug"`
+		UpdatedAt float32 `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEdgeConfigsResponse) GetJSON200() *[]struct {
+	CreatedAt float32 `json:"createdAt"`
+
+	// CreatedBy The ID of the principal who created the Global Config, optional because it is not always set.
+	CreatedBy   *string `json:"createdBy,omitempty"`
+	Digest      string  `json:"digest"`
+	Id          string  `json:"id"`
+	ItemCount   float32 `json:"itemCount"`
+	OwnerId     string  `json:"ownerId"`
+	SizeInBytes float32 `json:"sizeInBytes"`
+
+	// Slug Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).
+	Slug      string  `json:"slug"`
+	UpdatedAt float32 `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEdgeConfigsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEdgeConfigsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEdgeConfigsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEdgeConfigsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateEdgeConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		CreatedAt float32 `json:"createdAt"`
+
+		// CreatedBy The ID of the principal who created the Global Config, optional because it is not always set.
+		CreatedBy   *string `json:"createdBy,omitempty"`
+		Digest      string  `json:"digest"`
+		Id          string  `json:"id"`
+		ItemCount   float32 `json:"itemCount"`
+		OwnerId     string  `json:"ownerId"`
+		SizeInBytes float32 `json:"sizeInBytes"`
+
+		// Slug Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).
+		Slug      string  `json:"slug"`
+		UpdatedAt float32 `json:"updatedAt"`
+	}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateEdgeConfigResponse) GetJSON201() *struct {
+	CreatedAt float32 `json:"createdAt"`
+
+	// CreatedBy The ID of the principal who created the Global Config, optional because it is not always set.
+	CreatedBy   *string `json:"createdBy,omitempty"`
+	Digest      string  `json:"digest"`
+	Id          string  `json:"id"`
+	ItemCount   float32 `json:"itemCount"`
+	OwnerId     string  `json:"ownerId"`
+	SizeInBytes float32 `json:"sizeInBytes"`
+
+	// Slug Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).
+	Slug      string  `json:"slug"`
+	UpdatedAt float32 `json:"updatedAt"`
+} {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateEdgeConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateEdgeConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateEdgeConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateEdgeConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteEdgeConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteEdgeConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteEdgeConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteEdgeConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteEdgeConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEdgeConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		CreatedAt float32 `json:"createdAt"`
+
+		// CreatedBy The ID of the principal who created the Global Config, optional because it is not always set.
+		CreatedBy   *string `json:"createdBy,omitempty"`
+		Digest      string  `json:"digest"`
+		Id          string  `json:"id"`
+		ItemCount   float32 `json:"itemCount"`
+		OwnerId     string  `json:"ownerId"`
+		SizeInBytes float32 `json:"sizeInBytes"`
+
+		// Slug Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).
+		Slug      string  `json:"slug"`
+		UpdatedAt float32 `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEdgeConfigResponse) GetJSON200() *struct {
+	CreatedAt float32 `json:"createdAt"`
+
+	// CreatedBy The ID of the principal who created the Global Config, optional because it is not always set.
+	CreatedBy   *string `json:"createdBy,omitempty"`
+	Digest      string  `json:"digest"`
+	Id          string  `json:"id"`
+	ItemCount   float32 `json:"itemCount"`
+	OwnerId     string  `json:"ownerId"`
+	SizeInBytes float32 `json:"sizeInBytes"`
+
+	// Slug Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).
+	Slug      string  `json:"slug"`
+	UpdatedAt float32 `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEdgeConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEdgeConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEdgeConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEdgeConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateEdgeConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		CreatedAt float32 `json:"createdAt"`
+
+		// CreatedBy The ID of the principal who created the Global Config, optional because it is not always set.
+		CreatedBy   *string `json:"createdBy,omitempty"`
+		Digest      string  `json:"digest"`
+		Id          string  `json:"id"`
+		ItemCount   float32 `json:"itemCount"`
+		OwnerId     string  `json:"ownerId"`
+		SizeInBytes float32 `json:"sizeInBytes"`
+
+		// Slug Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).
+		Slug      string  `json:"slug"`
+		UpdatedAt float32 `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateEdgeConfigResponse) GetJSON200() *struct {
+	CreatedAt float32 `json:"createdAt"`
+
+	// CreatedBy The ID of the principal who created the Global Config, optional because it is not always set.
+	CreatedBy   *string `json:"createdBy,omitempty"`
+	Digest      string  `json:"digest"`
+	Id          string  `json:"id"`
+	ItemCount   float32 `json:"itemCount"`
+	OwnerId     string  `json:"ownerId"`
+	SizeInBytes float32 `json:"sizeInBytes"`
+
+	// Slug Name for the Global Config Names are not unique. Must start with an alphabetic character and can contain only alphanumeric characters and underscores).
+	Slug      string  `json:"slug"`
+	UpdatedAt float32 `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateEdgeConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateEdgeConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateEdgeConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateEdgeConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEdgeConfigBackupsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Backups []struct {
+			Id           string  `json:"id"`
+			LastModified float32 `json:"lastModified"`
+			Metadata     *struct {
+				ItemsBytes *float32 `json:"itemsBytes,omitempty"`
+				ItemsCount *float32 `json:"itemsCount,omitempty"`
+				UpdatedAt  *string  `json:"updatedAt,omitempty"`
+				UpdatedBy  *string  `json:"updatedBy,omitempty"`
+			} `json:"metadata,omitempty"`
+		} `json:"backups"`
+		Pagination struct {
+			HasNext GetEdgeConfigBackups200JSONResponseBodyPaginationHasNext `json:"hasNext"`
+			Next    *string                                                  `json:"next,omitempty"`
+		} `json:"pagination"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEdgeConfigBackupsResponse) GetJSON200() *struct {
+	Backups []struct {
+		Id           string  `json:"id"`
+		LastModified float32 `json:"lastModified"`
+		Metadata     *struct {
+			ItemsBytes *float32 `json:"itemsBytes,omitempty"`
+			ItemsCount *float32 `json:"itemsCount,omitempty"`
+			UpdatedAt  *string  `json:"updatedAt,omitempty"`
+			UpdatedBy  *string  `json:"updatedBy,omitempty"`
+		} `json:"metadata,omitempty"`
+	} `json:"backups"`
+	Pagination struct {
+		HasNext GetEdgeConfigBackups200JSONResponseBodyPaginationHasNext `json:"hasNext"`
+		Next    *string                                                  `json:"next,omitempty"`
+	} `json:"pagination"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEdgeConfigBackupsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEdgeConfigBackupsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEdgeConfigBackupsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEdgeConfigBackupsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEdgeConfigBackupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetEdgeConfigBackup200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEdgeConfigBackupResponse) GetJSON200() *GetEdgeConfigBackup200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEdgeConfigBackupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEdgeConfigBackupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEdgeConfigBackupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEdgeConfigBackupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RestoreEdgeConfigBackupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Digest         string                                           `json:"digest"`
+		PreviousDigest string                                           `json:"previousDigest"`
+		RestoredFrom   string                                           `json:"restoredFrom"`
+		Status         RestoreEdgeConfigBackup200JSONResponseBodyStatus `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RestoreEdgeConfigBackupResponse) GetJSON200() *struct {
+	Digest         string                                           `json:"digest"`
+	PreviousDigest string                                           `json:"previousDigest"`
+	RestoredFrom   string                                           `json:"restoredFrom"`
+	Status         RestoreEdgeConfigBackup200JSONResponseBodyStatus `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RestoreEdgeConfigBackupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RestoreEdgeConfigBackupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RestoreEdgeConfigBackupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RestoreEdgeConfigBackupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEdgeConfigItemResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GlobalConfigItem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEdgeConfigItemResponse) GetJSON200() *GlobalConfigItem {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEdgeConfigItemResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEdgeConfigItemResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEdgeConfigItemResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEdgeConfigItemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEdgeConfigItemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]GlobalConfigItem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEdgeConfigItemsResponse) GetJSON200() *[]GlobalConfigItem {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEdgeConfigItemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEdgeConfigItemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEdgeConfigItemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEdgeConfigItemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchEdgeConfigItemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Status string `json:"status"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchEdgeConfigItemsResponse) GetJSON200() *struct {
+	Status string `json:"status"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchEdgeConfigItemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchEdgeConfigItemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchEdgeConfigItemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchEdgeConfigItemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteEdgeConfigSchemaResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteEdgeConfigSchemaResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteEdgeConfigSchemaResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteEdgeConfigSchemaResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteEdgeConfigSchemaResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEdgeConfigSchemaResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEdgeConfigSchemaResponse) GetJSON200() *map[string]interface{} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEdgeConfigSchemaResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEdgeConfigSchemaResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEdgeConfigSchemaResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEdgeConfigSchemaResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchEdgeConfigSchemaResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchEdgeConfigSchemaResponse) GetJSON200() *map[string]interface{} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchEdgeConfigSchemaResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchEdgeConfigSchemaResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchEdgeConfigSchemaResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchEdgeConfigSchemaResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type LookupEdgeConfigTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GlobalConfigTokenMetadata
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r LookupEdgeConfigTokenResponse) GetJSON200() *GlobalConfigTokenMetadata {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r LookupEdgeConfigTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r LookupEdgeConfigTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r LookupEdgeConfigTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r LookupEdgeConfigTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateEdgeConfigTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *struct {
+		Id    string `json:"id"`
+		Token string `json:"token"`
+	}
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateEdgeConfigTokenResponse) GetJSON201() *struct {
+	Id    string `json:"id"`
+	Token string `json:"token"`
+} {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateEdgeConfigTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateEdgeConfigTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateEdgeConfigTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateEdgeConfigTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEdgeConfigTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GlobalConfigToken
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEdgeConfigTokenResponse) GetJSON200() *GlobalConfigToken {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEdgeConfigTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEdgeConfigTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEdgeConfigTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEdgeConfigTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteEdgeConfigTokensResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteEdgeConfigTokensResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteEdgeConfigTokensResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteEdgeConfigTokensResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteEdgeConfigTokensResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEdgeConfigTokensResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]GlobalConfigToken
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEdgeConfigTokensResponse) GetJSON200() *[]GlobalConfigToken {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEdgeConfigTokensResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEdgeConfigTokensResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEdgeConfigTokensResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEdgeConfigTokensResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateInstallationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateInstallationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateInstallationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateInstallationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateInstallationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAccountInfoResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Contact The best contact for the integration, which can change as team members and their roles change.
+		Contact *struct {
+			Email string  `json:"email"`
+			Name  *string `json:"name,omitempty"`
+		} `json:"contact"`
+
+		// Contacts Up to 3 contacts for the integration. `contact` comes first, followed by the confirmed owners of the team, longest-standing first. For a personal account, the account owner.
+		Contacts []struct {
+			Email string  `json:"email"`
+			Name  *string `json:"name,omitempty"`
+		} `json:"contacts"`
+
+		// Name The name of the team the installation is tied to.
+		Name *string `json:"name,omitempty"`
+
+		// Url A URL linking to the installation in the Vercel Dashboard.
+		Url string `json:"url"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAccountInfoResponse) GetJSON200() *struct {
+	// Contact The best contact for the integration, which can change as team members and their roles change.
+	Contact *struct {
+		Email string  `json:"email"`
+		Name  *string `json:"name,omitempty"`
+	} `json:"contact"`
+
+	// Contacts Up to 3 contacts for the integration. `contact` comes first, followed by the confirmed owners of the team, longest-standing first. For a personal account, the account owner.
+	Contacts []struct {
+		Email string  `json:"email"`
+		Name  *string `json:"name,omitempty"`
+	} `json:"contacts"`
+
+	// Name The name of the team the installation is tied to.
+	Name *string `json:"name,omitempty"`
+
+	// Url A URL linking to the installation in the Vercel Dashboard.
+	Url string `json:"url"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAccountInfoResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAccountInfoResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAccountInfoResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAccountInfoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SubmitBillingDataResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r SubmitBillingDataResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SubmitBillingDataResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r SubmitBillingDataResponse) StatusCode() int {
@@ -8148,6 +14261,398 @@ func (r PutOrganizationTeamDsyncResponse) ContentType() string {
 	return ""
 }
 
+type ListPerimetersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Pagination struct {
+			Count float32 `json:"count"`
+			Next  *string `json:"next"`
+		} `json:"pagination"`
+		Perimeters []struct {
+			// Metadata Perimeter identity and version metadata.
+			Metadata PerimeterMetadata `json:"metadata"`
+		} `json:"perimeters"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListPerimetersResponse) GetJSON200() *struct {
+	Pagination struct {
+		Count float32 `json:"count"`
+		Next  *string `json:"next"`
+	} `json:"pagination"`
+	Perimeters []struct {
+		// Metadata Perimeter identity and version metadata.
+		Metadata PerimeterMetadata `json:"metadata"`
+	} `json:"perimeters"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListPerimetersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPerimetersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPerimetersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPerimetersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreatePerimeterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Perimeter
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreatePerimeterResponse) GetJSON201() *Perimeter {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r CreatePerimeterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreatePerimeterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreatePerimeterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreatePerimeterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeletePerimeterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeletePerimeterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeletePerimeterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeletePerimeterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeletePerimeterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerimeterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Perimeter
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerimeterResponse) GetJSON200() *Perimeter {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerimeterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerimeterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerimeterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerimeterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutPerimeterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Perimeter
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutPerimeterResponse) GetJSON200() *Perimeter {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r PutPerimeterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutPerimeterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutPerimeterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutPerimeterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RenamePerimeterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Perimeter
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RenamePerimeterResponse) GetJSON200() *Perimeter {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RenamePerimeterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RenamePerimeterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RenamePerimeterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RenamePerimeterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RollbackPerimeterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Perimeter
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RollbackPerimeterResponse) GetJSON200() *Perimeter {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RollbackPerimeterResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RollbackPerimeterResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RollbackPerimeterResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RollbackPerimeterResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListPerimeterVersionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Pagination struct {
+			Count float32 `json:"count"`
+			Next  *string `json:"next"`
+		} `json:"pagination"`
+		Versions []PerimeterVersion `json:"versions"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListPerimeterVersionsResponse) GetJSON200() *struct {
+	Pagination struct {
+		Count float32 `json:"count"`
+		Next  *string `json:"next"`
+	} `json:"pagination"`
+	Versions []PerimeterVersion `json:"versions"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListPerimeterVersionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPerimeterVersionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPerimeterVersionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPerimeterVersionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPerimeterVersionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Perimeter
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPerimeterVersionResponse) GetJSON200() *Perimeter {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPerimeterVersionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPerimeterVersionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPerimeterVersionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPerimeterVersionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetProjectTraceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -13660,8042 +20165,6 @@ type UploadProjectAvatarResponse struct {
 			EnabledAt  *float32                                                   `json:"enabledAt,omitempty"`
 			HasData    *UploadProjectAvatar200JSONResponseBodyWebAnalyticsHasData `json:"hasData,omitempty"`
 			Id         string                                                     `json:"id"`
-		} `json:"webAnalytics,omitempty"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UploadProjectAvatarResponse) GetJSON200() *struct {
-	AccountId string `json:"accountId"`
-	Alias     []struct {
-		ConfiguredBy        *UploadProjectAvatar200JSONResponseBodyAliasConfiguredBy `json:"configuredBy,omitempty"`
-		ConfiguredChangedAt *float32                                                 `json:"configuredChangedAt,omitempty"`
-		CreatedAt           *float32                                                 `json:"createdAt,omitempty"`
-		Deployment          *struct {
-			Alias         *[]string                                                              `json:"alias,omitempty"`
-			AliasAssigned *UploadProjectAvatar200JSONResponseBody_Alias_Deployment_AliasAssigned `json:"aliasAssigned,omitempty"`
-			AliasError    *struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"aliasError,omitempty"`
-			AliasFinal       *string   `json:"aliasFinal,omitempty"`
-			AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-			BranchMatcher    *struct {
-				// Pattern The pattern to match against branch names
-				Pattern string `json:"pattern"`
-
-				// Type The type of matching to perform
-				Type UploadProjectAvatar200JSONResponseBodyAliasDeploymentBranchMatcherType `json:"type"`
-			} `json:"branchMatcher,omitempty"`
-			BuildingAt *float32 `json:"buildingAt,omitempty"`
-			Builds     *[]struct {
-				Dest *string `json:"dest,omitempty"`
-				Src  *string `json:"src,omitempty"`
-				Use  string  `json:"use"`
-			} `json:"builds,omitempty"`
-			ChecksConclusion       *UploadProjectAvatar200JSONResponseBodyAliasDeploymentChecksConclusion     `json:"checksConclusion,omitempty"`
-			ChecksState            *UploadProjectAvatar200JSONResponseBodyAliasDeploymentChecksState          `json:"checksState,omitempty"`
-			ConnectBuildsEnabled   *UploadProjectAvatar200JSONResponseBodyAliasDeploymentConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-			ConnectConfigurationId *string                                                                    `json:"connectConfigurationId,omitempty"`
-			CreatedAt              float32                                                                    `json:"createdAt"`
-			CreatedIn              string                                                                     `json:"createdIn"`
-			Creator                *struct {
-				Email       string  `json:"email"`
-				GithubLogin *string `json:"githubLogin,omitempty"`
-				GitlabLogin *string `json:"gitlabLogin,omitempty"`
-				Uid         string  `json:"uid"`
-				Username    string  `json:"username"`
-			} `json:"creator"`
-			DeletedAt          *float32                                                     `json:"deletedAt,omitempty"`
-			DeploymentHostname string                                                       `json:"deploymentHostname"`
-			Forced             *UploadProjectAvatar200JSONResponseBodyAliasDeploymentForced `json:"forced,omitempty"`
-			Id                 string                                                       `json:"id"`
-			Meta               *map[string]string                                           `json:"meta,omitempty"`
-			MonorepoManager    *string                                                      `json:"monorepoManager,omitempty"`
-			Name               string                                                       `json:"name"`
-			OidcTokenClaims    *struct {
-				Aud                 string    `json:"aud"`
-				CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-				DeploymentId        *string   `json:"deployment_id,omitempty"`
-				Environment         string    `json:"environment"`
-				Iss                 string    `json:"iss"`
-				MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-				Owner               string    `json:"owner"`
-				OwnerId             string    `json:"owner_id"`
-				Plan                *string   `json:"plan,omitempty"`
-				Project             string    `json:"project"`
-				ProjectId           string    `json:"project_id"`
-				Scope               string    `json:"scope"`
-				Sub                 string    `json:"sub"`
-			} `json:"oidcTokenClaims,omitempty"`
-			Plan UploadProjectAvatar200JSONResponseBodyAliasDeploymentPlan `json:"plan"`
-
-			// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-			//
-			// Example: false
-			PreviewCommentsEnabled *UploadProjectAvatar200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-			Private                UploadProjectAvatar200JSONResponseBodyAliasDeploymentPrivate                 `json:"private"`
-			ReadyAt                *float32                                                                     `json:"readyAt,omitempty"`
-			ReadyState             UploadProjectAvatar200JSONResponseBodyAliasDeploymentReadyState              `json:"readyState"`
-			ReadySubstate          *UploadProjectAvatar200JSONResponseBodyAliasDeploymentReadySubstate          `json:"readySubstate,omitempty"`
-			RequestedAt            *float32                                                                     `json:"requestedAt,omitempty"`
-			Target                 *string                                                                      `json:"target,omitempty"`
-			TeamId                 *string                                                                      `json:"teamId,omitempty"`
-			Type                   UploadProjectAvatar200JSONResponseBodyAliasDeploymentType                    `json:"type"`
-			Url                    string                                                                       `json:"url"`
-
-			// UserId Present for user creators; omitted for app/integration/system creators.
-			UserId    *string                                                         `json:"userId,omitempty"`
-			WithCache *UploadProjectAvatar200JSONResponseBodyAliasDeploymentWithCache `json:"withCache,omitempty"`
-		} `json:"deployment"`
-		Domain             string                                                         `json:"domain"`
-		Environment        UploadProjectAvatar200JSONResponseBodyAliasEnvironment         `json:"environment"`
-		GitBranch          *string                                                        `json:"gitBranch,omitempty"`
-		Redirect           *string                                                        `json:"redirect,omitempty"`
-		RedirectStatusCode *UploadProjectAvatar200JSONResponseBodyAliasRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-		Target             UploadProjectAvatar200JSONResponseBodyAliasTarget              `json:"target"`
-	} `json:"alias"`
-	Analytics *struct {
-		CanceledAt          *float32 `json:"canceledAt,omitempty"`
-		DisabledAt          float32  `json:"disabledAt"`
-		EnabledAt           float32  `json:"enabledAt"`
-		Id                  string   `json:"id"`
-		PaidAt              *float32 `json:"paidAt,omitempty"`
-		SampleRatePercent   *float32 `json:"sampleRatePercent,omitempty"`
-		SpendLimitInDollars *float32 `json:"spendLimitInDollars,omitempty"`
-	} `json:"analytics,omitempty"`
-	AppliedCve55182Migration         *UploadProjectAvatar200JSONResponseBodyAppliedCve55182Migration `json:"appliedCve55182Migration,omitempty"`
-	AutoAssignCustomDomains          *UploadProjectAvatar200JSONResponseBodyAutoAssignCustomDomains  `json:"autoAssignCustomDomains,omitempty"`
-	AutoAssignCustomDomainsUpdatedBy *string                                                         `json:"autoAssignCustomDomainsUpdatedBy,omitempty"`
-	AutoExposeSystemEnvs             *UploadProjectAvatar200JSONResponseBodyAutoExposeSystemEnvs     `json:"autoExposeSystemEnvs,omitempty"`
-	Avatar                           *string                                                         `json:"avatar,omitempty"`
-	AvatarDarkMode                   *string                                                         `json:"avatarDarkMode,omitempty"`
-	Blobs                            *struct {
-		// IsDefaultApp Marks the team-level, Vercel-managed default blob project (`vercel-blob-default-project`) that orphan blob stores are scoped to when connected without an explicit project. Set only by internal storage flows and immutable after creation — guards rely on it to protect the connected stores from being lost when the project is deleted or transferred.
-		IsDefaultApp *UploadProjectAvatar200JSONResponseBodyBlobsIsDefaultApp `json:"isDefaultApp,omitempty"`
-	} `json:"blobs,omitempty"`
-	BuildCommand                *string                                                     `json:"buildCommand,omitempty"`
-	CommandForIgnoringBuildStep *string                                                     `json:"commandForIgnoringBuildStep,omitempty"`
-	ConcurrencyBucketName       *string                                                     `json:"concurrencyBucketName,omitempty"`
-	ConnectBuildsEnabled        *UploadProjectAvatar200JSONResponseBodyConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-	ConnectConfigurationId      *string                                                     `json:"connectConfigurationId,omitempty"`
-	ConnectConfigurations       *[]struct {
-		Aws *struct {
-			SecurityGroupId *string  `json:"securityGroupId,omitempty"`
-			SubnetIds       []string `json:"subnetIds"`
-		} `json:"aws,omitempty"`
-		BuildsEnabled          UploadProjectAvatar200JSONResponseBodyConnectConfigurationsBuildsEnabled `json:"buildsEnabled"`
-		ConnectConfigurationId string                                                                   `json:"connectConfigurationId"`
-		CreatedAt              float32                                                                  `json:"createdAt"`
-		Dc                     *string                                                                  `json:"dc,omitempty"`
-		EnvId                  UploadProjectAvatar200JSONResponseBody_ConnectConfigurations_EnvId       `json:"envId"`
-		Passive                UploadProjectAvatar200JSONResponseBodyConnectConfigurationsPassive       `json:"passive"`
-		UpdatedAt              float32                                                                  `json:"updatedAt"`
-	} `json:"connectConfigurations,omitempty"`
-	CreatedAt *float32                                        `json:"createdAt,omitempty"`
-	Creator   *UploadProjectAvatar200JSONResponseBody_Creator `json:"creator,omitempty"`
-	Crons     *struct {
-		Definitions []struct {
-			// Description A human-readable description of what this cron job does.
-			Description *string `json:"description,omitempty"`
-
-			// Host The hostname that should be used.
-			//
-			// Example: vercel.com
-			Host string `json:"host"`
-
-			// HostInferred Whether the host was inferred from the production deployment URL rather than explicitly provided.
-			HostInferred *UploadProjectAvatar200JSONResponseBodyCronsDefinitionsHostInferred `json:"hostInferred,omitempty"`
-
-			// Path The path that should be called for the cronjob.
-			//
-			// Example: /api/crons/sync-something?hello=world
-			Path string `json:"path"`
-
-			// Schedule The cron expression.
-			//
-			// Example: 0 0 * * *
-			Schedule string `json:"schedule"`
-
-			// Source The origin of this definition. 'api' means created via the API. Undefined means it originated from a deployment (vercel.json).
-			Source *UploadProjectAvatar200JSONResponseBodyCronsDefinitionsSource `json:"source,omitempty"`
-		} `json:"definitions"`
-
-		// DeploymentId The ID of the Deployment from which the definitions originated.
-		DeploymentId *string `json:"deploymentId"`
-
-		// DisabledAt The time the feature was disabled for this project.
-		DisabledAt *float32 `json:"disabledAt"`
-
-		// EnabledAt The time the feature was enabled for this project. Note: It enables automatically with the first Deployment that outputs cronjobs.
-		EnabledAt float32 `json:"enabledAt"`
-		UpdatedAt float32 `json:"updatedAt"`
-	} `json:"crons,omitempty"`
-	CustomEnvironments *[]struct {
-		// BranchMatcher Configuration for matching git branches to this environment
-		BranchMatcher *struct {
-			// Pattern The pattern to match against branch names
-			Pattern string `json:"pattern"`
-
-			// Type The type of matching to perform
-			Type UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsBranchMatcherType `json:"type"`
-		} `json:"branchMatcher,omitempty"`
-
-		// CreatedAt Timestamp when the environment was created
-		CreatedAt float32 `json:"createdAt"`
-
-		// CurrentDeploymentAliases List of aliases for the current deployment
-		CurrentDeploymentAliases *[]string `json:"currentDeploymentAliases,omitempty"`
-
-		// Description Optional description of the environment's purpose
-		Description *string `json:"description,omitempty"`
-
-		// Domains List of domains associated with this environment
-		Domains *[]struct {
-			ApexName            string                                                                             `json:"apexName"`
-			CreatedAt           *float32                                                                           `json:"createdAt,omitempty"`
-			CustomEnvironmentId *string                                                                            `json:"customEnvironmentId,omitempty"`
-			GitBranch           *string                                                                            `json:"gitBranch,omitempty"`
-			Name                string                                                                             `json:"name"`
-			ProjectId           string                                                                             `json:"projectId"`
-			Redirect            *string                                                                            `json:"redirect,omitempty"`
-			RedirectStatusCode  *UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsDomainsRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-			UpdatedAt           *float32                                                                           `json:"updatedAt,omitempty"`
-
-			// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
-			Verification *[]struct {
-				Domain string `json:"domain"`
-				Reason string `json:"reason"`
-				Type   string `json:"type"`
-				Value  string `json:"value"`
-			} `json:"verification,omitempty"`
-
-			// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
-			Verified UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsDomainsVerified `json:"verified"`
-		} `json:"domains,omitempty"`
-
-		// Id Unique identifier for the custom environment (format: env_*)
-		Id string `json:"id"`
-
-		// Slug URL-friendly name of the environment
-		Slug string `json:"slug"`
-
-		// Type The type of environment (production, preview, or development)
-		Type UploadProjectAvatar200JSONResponseBodyCustomEnvironmentsType `json:"type"`
-
-		// UpdatedAt Timestamp when the environment was last updated
-		UpdatedAt float32 `json:"updatedAt"`
-	} `json:"customEnvironments,omitempty"`
-	CustomerSupportCodeVisibility *UploadProjectAvatar200JSONResponseBodyCustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
-	DataCache                     *struct {
-		StorageSizeBytes *float32                                                    `json:"storageSizeBytes,omitempty"`
-		Unlimited        *UploadProjectAvatar200JSONResponseBodyDataCacheUnlimited   `json:"unlimited,omitempty"`
-		UserDisabled     UploadProjectAvatar200JSONResponseBodyDataCacheUserDisabled `json:"userDisabled"`
-	} `json:"dataCache,omitempty"`
-
-	// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
-	DefaultResourceConfig struct {
-		BuildMachineElasticLastUpdated *float32                                                                              `json:"buildMachineElasticLastUpdated,omitempty"`
-		BuildMachineElasticReason      *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
-		BuildMachineElasticTransition  *struct {
-			AlgorithmVersion string                                                                                            `json:"algorithmVersion"`
-			At               float32                                                                                           `json:"at"`
-			Direction        UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineElasticTransitionDirection `json:"direction"`
-		} `json:"buildMachineElasticTransition,omitempty"`
-		BuildMachineSelection *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineSelection `json:"buildMachineSelection,omitempty"`
-		BuildMachineType      *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineType      `json:"buildMachineType,omitempty"`
-		BuildQueue            *struct {
-			Configuration *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-		} `json:"buildQueue,omitempty"`
-		ElasticBuildMachine        *UploadProjectAvatar200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine      `json:"elasticBuildMachine,omitempty"`
-		ElasticConcurrencyEnabled  *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigElasticConcurrencyEnabled  `json:"elasticConcurrencyEnabled,omitempty"`
-		EnableFunctionsBeta        *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigEnableFunctionsBeta        `json:"enableFunctionsBeta,omitempty"`
-		Fluid                      *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigFluid                      `json:"fluid,omitempty"`
-		FunctionDefaultMemoryType  *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigFunctionDefaultMemoryType  `json:"functionDefaultMemoryType,omitempty"`
-		FunctionDefaultRegions     []string                                                                               `json:"functionDefaultRegions"`
-		FunctionDefaultTimeout     *float32                                                                               `json:"functionDefaultTimeout,omitempty"`
-		FunctionZeroConfigFailover *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigFunctionZeroConfigFailover `json:"functionZeroConfigFailover,omitempty"`
-		IsNSNBDisabled             *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
-	} `json:"defaultResourceConfig"`
-
-	// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
-	DeploymentExpiration struct {
-		// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
-		DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
-
-		// ExpirationDays Number of days to keep non-production deployments (mostly preview deployments) before soft deletion.
-		ExpirationDays *float32 `json:"expirationDays,omitempty"`
-
-		// ExpirationDaysCanceled Number of days to keep canceled deployments before soft deletion.
-		ExpirationDaysCanceled *float32 `json:"expirationDaysCanceled,omitempty"`
-
-		// ExpirationDaysErrored Number of days to keep errored deployments before soft deletion.
-		ExpirationDaysErrored *float32 `json:"expirationDaysErrored,omitempty"`
-
-		// ExpirationDaysProduction Number of days to keep production deployments before soft deletion.
-		ExpirationDaysProduction *float32 `json:"expirationDaysProduction,omitempty"`
-	} `json:"deploymentExpiration"`
-
-	// DeploymentPolicy Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident.
-	DeploymentPolicy *struct {
-		DeploymentSources *[]struct {
-			Enabled      UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnabled                `json:"enabled"`
-			Environments []UploadProjectAvatar200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item `json:"environments"`
-			Sources      []UploadProjectAvatar200JSONResponseBodyDeploymentPolicyDeploymentSourcesSources              `json:"sources"`
-		} `json:"deploymentSources,omitempty"`
-		GitSources *[]struct {
-			Enabled      UploadProjectAvatar200JSONResponseBodyDeploymentPolicyGitSourcesEnabled                `json:"enabled"`
-			Environments []UploadProjectAvatar200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item `json:"environments"`
-			Sources      []UploadProjectAvatar200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item      `json:"sources"`
-		} `json:"gitSources,omitempty"`
-	} `json:"deploymentPolicy,omitempty"`
-	DevCommand       *string                                                `json:"devCommand,omitempty"`
-	DirectoryListing UploadProjectAvatar200JSONResponseBodyDirectoryListing `json:"directoryListing"`
-	DismissedToasts  *[]struct {
-		Action      UploadProjectAvatar200JSONResponseBodyDismissedToastsAction   `json:"action"`
-		DismissedAt float32                                                       `json:"dismissedAt"`
-		Key         string                                                        `json:"key"`
-		Value       *UploadProjectAvatar200JSONResponseBody_DismissedToasts_Value `json:"value"`
-	} `json:"dismissedToasts,omitempty"`
-	EnableAffectedProjectsDeployments *UploadProjectAvatar200JSONResponseBodyEnableAffectedProjectsDeployments `json:"enableAffectedProjectsDeployments,omitempty"`
-	EnableExternalRewriteCaching      *UploadProjectAvatar200JSONResponseBodyEnableExternalRewriteCaching      `json:"enableExternalRewriteCaching,omitempty"`
-	EnablePreviewFeedback             *UploadProjectAvatar200JSONResponseBodyEnablePreviewFeedback             `json:"enablePreviewFeedback,omitempty"`
-	EnableProductionFeedback          *UploadProjectAvatar200JSONResponseBodyEnableProductionFeedback          `json:"enableProductionFeedback,omitempty"`
-	Env                               *[]struct {
-		Comment              *string                                                 `json:"comment,omitempty"`
-		ConfigurationId      *string                                                 `json:"configurationId,omitempty"`
-		ContentHint          *UploadProjectAvatar200JSONResponseBody_Env_ContentHint `json:"contentHint,omitempty"`
-		CreatedAt            *float32                                                `json:"createdAt,omitempty"`
-		CreatedBy            *string                                                 `json:"createdBy,omitempty"`
-		CustomEnvironmentIds *[]string                                               `json:"customEnvironmentIds,omitempty"`
-		Decrypted            *UploadProjectAvatar200JSONResponseBodyEnvDecrypted     `json:"decrypted,omitempty"`
-		EdgeConfigId         *string                                                 `json:"edgeConfigId,omitempty"`
-		EdgeConfigTokenId    *string                                                 `json:"edgeConfigTokenId,omitempty"`
-		GitBranch            *string                                                 `json:"gitBranch,omitempty"`
-		Id                   *string                                                 `json:"id,omitempty"`
-
-		// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
-		InternalContentHint *struct {
-			// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
-			EncryptedValue string                                                           `json:"encryptedValue"`
-			Type           UploadProjectAvatar200JSONResponseBodyEnvInternalContentHintType `json:"type"`
-		} `json:"internalContentHint,omitempty"`
-		Key string `json:"key"`
-
-		// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
-		LegacyValue *string `json:"legacyValue,omitempty"`
-
-		// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
-		SunsetSecretId *string                                            `json:"sunsetSecretId,omitempty"`
-		Target         *UploadProjectAvatar200JSONResponseBody_Env_Target `json:"target,omitempty"`
-		Type           UploadProjectAvatar200JSONResponseBodyEnvType      `json:"type"`
-		UpdatedAt      *float32                                           `json:"updatedAt,omitempty"`
-		UpdatedBy      *string                                            `json:"updatedBy,omitempty"`
-		Value          string                                             `json:"value"`
-
-		// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
-		Visibility *UploadProjectAvatar200JSONResponseBodyEnvVisibility `json:"visibility,omitempty"`
-		VsmValue   *string                                              `json:"vsmValue,omitempty"`
-	} `json:"env,omitempty"`
-	Expiration *UploadProjectAvatar200JSONResponseBody_Expiration `json:"expiration,omitempty"`
-	Features   *struct {
-		WebAnalytics *UploadProjectAvatar200JSONResponseBodyFeaturesWebAnalytics `json:"webAnalytics,omitempty"`
-	} `json:"features,omitempty"`
-	Framework   *UploadProjectAvatar200JSONResponseBodyFramework `json:"framework,omitempty"`
-	GitComments *struct {
-		// OnCommit Whether the Vercel bot should comment on commits
-		OnCommit UploadProjectAvatar200JSONResponseBodyGitCommentsOnCommit `json:"onCommit"`
-
-		// OnPullRequest Whether the Vercel bot should comment on PRs
-		OnPullRequest UploadProjectAvatar200JSONResponseBodyGitCommentsOnPullRequest `json:"onPullRequest"`
-	} `json:"gitComments,omitempty"`
-	GitForkProtection  *UploadProjectAvatar200JSONResponseBodyGitForkProtection `json:"gitForkProtection,omitempty"`
-	GitLFS             *UploadProjectAvatar200JSONResponseBodyGitLFS            `json:"gitLFS,omitempty"`
-	GitProviderOptions *struct {
-		// ConsolidatedGitCommitStatus Configuration for consolidated git commit status reporting. When enabled, Vercel will post a single consolidated commit status instead of individual statuses for each deployment.
-		ConsolidatedGitCommitStatus *struct {
-			// Enabled Whether consolidated commit status is enabled.
-			Enabled UploadProjectAvatar200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusEnabled `json:"enabled"`
-
-			// PropagateFailures Whether to propagate individual deployment failures to the consolidated status.
-			PropagateFailures UploadProjectAvatar200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusPropagateFailures `json:"propagateFailures"`
-		} `json:"consolidatedGitCommitStatus,omitempty"`
-
-		// CreateDeployments Whether the Vercel bot should automatically create GitHub deployments https://docs.github.com/en/rest/deployments/deployments#about-deployments NOTE: repository-dispatch events should be used instead
-		CreateDeployments UploadProjectAvatar200JSONResponseBodyGitProviderOptionsCreateDeployments `json:"createDeployments"`
-
-		// DisableRepositoryDispatchEvents Whether the Vercel bot should not automatically create GitHub repository-dispatch events on deployment events. https://vercel.com/docs/git/vercel-for-github#repository-dispatch-events - `true`: disable repository-dispatch events for this project (explicit override of the team setting). - `false`: enable repository-dispatch events for this project (explicit override of the team setting). - absent: inherit from `team.disableRepositoryDispatchEvents`.
-		DisableRepositoryDispatchEvents *UploadProjectAvatar200JSONResponseBodyGitProviderOptionsDisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents,omitempty"`
-
-		// GitCommitStatus Whether Vercel should post commit statuses for this project. When omitted, commit statuses remain enabled.
-		GitCommitStatus *UploadProjectAvatar200JSONResponseBodyGitProviderOptionsGitCommitStatus `json:"gitCommitStatus,omitempty"`
-
-		// RequireVerifiedCommits Whether the project requires commits to be signed & verified before deployments will be created. - `true`: require verified commits for this project (explicit override of the team setting). - `false`: do not require verified commits (explicit override of the team setting). - absent: inherit from `team.requireVerifiedCommits`.
-		RequireVerifiedCommits *UploadProjectAvatar200JSONResponseBodyGitProviderOptionsRequireVerifiedCommits `json:"requireVerifiedCommits,omitempty"`
-	} `json:"gitProviderOptions,omitempty"`
-	HasActiveBranches *UploadProjectAvatar200JSONResponseBodyHasActiveBranches      `json:"hasActiveBranches,omitempty"`
-	HasDeployments    *UploadProjectAvatar200JSONResponseBodyHasDeployments         `json:"hasDeployments,omitempty"`
-	Id                string                                                        `json:"id"`
-	InstallCommand    *string                                                       `json:"installCommand,omitempty"`
-	InternalRoutes    *[]UploadProjectAvatar200JSONResponseBody_InternalRoutes_Item `json:"internalRoutes,omitempty"`
-	IpBuckets         *[]struct {
-		Bucket       string                                                  `json:"bucket"`
-		Default      *UploadProjectAvatar200JSONResponseBodyIpBucketsDefault `json:"default,omitempty"`
-		SupportUntil *float32                                                `json:"supportUntil,omitempty"`
-	} `json:"ipBuckets,omitempty"`
-	Jobs *struct {
-		FlagDefinitionsPresent *struct {
-			Targets []string `json:"targets"`
-		} `json:"flag-definitions-present,omitempty"`
-		HealthCheck *struct {
-			Targets []string `json:"targets"`
-		} `json:"health-check,omitempty"`
-		Lint *struct {
-			Targets []string `json:"targets"`
-		} `json:"lint,omitempty"`
-		MfeConfigPresent *struct {
-			Targets []string `json:"targets"`
-		} `json:"mfe-config-present,omitempty"`
-		Typecheck *struct {
-			Targets []string `json:"targets"`
-		} `json:"typecheck,omitempty"`
-	} `json:"jobs,omitempty"`
-
-	// LastAliasRequest The last promote or rollback request for the project and its job status. Only populated by `GET /v9/projects/{idOrName}` when called with `rollbackInfo=true`; `null` in every other response, even if a request exists.
-	LastAliasRequest *struct {
-		FromDeploymentId *string `json:"fromDeploymentId"`
-
-		// FromRollingReleaseId If rolling back from a rolling release, fromDeploymentId captures the "base" of that rolling release, and fromRollingReleaseId captures the "target" of that rolling release.
-		FromRollingReleaseId *string                                                         `json:"fromRollingReleaseId,omitempty"`
-		JobStatus            UploadProjectAvatar200JSONResponseBodyLastAliasRequestJobStatus `json:"jobStatus"`
-		RequestedAt          float32                                                         `json:"requestedAt"`
-		ToDeploymentId       string                                                          `json:"toDeploymentId"`
-		Type                 UploadProjectAvatar200JSONResponseBodyLastAliasRequestType      `json:"type"`
-	} `json:"lastAliasRequest,omitempty"`
-
-	// LastRollbackTarget Legacy mirror of `lastAliasRequest` without `type`, kept for CLI compatibility. Only populated by `GET /v9/projects/{idOrName}` when called with `rollbackInfo=true`; `null` in every other response.
-	LastRollbackTarget *map[string]interface{} `json:"lastRollbackTarget,omitempty"`
-	LatestDeployments  *[]struct {
-		Alias         *[]string                                                               `json:"alias,omitempty"`
-		AliasAssigned *UploadProjectAvatar200JSONResponseBody_LatestDeployments_AliasAssigned `json:"aliasAssigned,omitempty"`
-		AliasError    *struct {
-			Code    string `json:"code"`
-			Message string `json:"message"`
-		} `json:"aliasError,omitempty"`
-		AliasFinal       *string   `json:"aliasFinal,omitempty"`
-		AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-		BranchMatcher    *struct {
-			// Pattern The pattern to match against branch names
-			Pattern string `json:"pattern"`
-
-			// Type The type of matching to perform
-			Type UploadProjectAvatar200JSONResponseBodyLatestDeploymentsBranchMatcherType `json:"type"`
-		} `json:"branchMatcher,omitempty"`
-		BuildingAt *float32 `json:"buildingAt,omitempty"`
-		Builds     *[]struct {
-			Dest *string `json:"dest,omitempty"`
-			Src  *string `json:"src,omitempty"`
-			Use  string  `json:"use"`
-		} `json:"builds,omitempty"`
-		ChecksConclusion       *UploadProjectAvatar200JSONResponseBodyLatestDeploymentsChecksConclusion     `json:"checksConclusion,omitempty"`
-		ChecksState            *UploadProjectAvatar200JSONResponseBodyLatestDeploymentsChecksState          `json:"checksState,omitempty"`
-		ConnectBuildsEnabled   *UploadProjectAvatar200JSONResponseBodyLatestDeploymentsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-		ConnectConfigurationId *string                                                                      `json:"connectConfigurationId,omitempty"`
-		CreatedAt              float32                                                                      `json:"createdAt"`
-		CreatedIn              string                                                                       `json:"createdIn"`
-		Creator                *struct {
-			Email       string  `json:"email"`
-			GithubLogin *string `json:"githubLogin,omitempty"`
-			GitlabLogin *string `json:"gitlabLogin,omitempty"`
-			Uid         string  `json:"uid"`
-			Username    string  `json:"username"`
-		} `json:"creator"`
-		DeletedAt          *float32                                                       `json:"deletedAt,omitempty"`
-		DeploymentHostname string                                                         `json:"deploymentHostname"`
-		Forced             *UploadProjectAvatar200JSONResponseBodyLatestDeploymentsForced `json:"forced,omitempty"`
-		Id                 string                                                         `json:"id"`
-		Meta               *map[string]string                                             `json:"meta,omitempty"`
-		MonorepoManager    *string                                                        `json:"monorepoManager,omitempty"`
-		Name               string                                                         `json:"name"`
-		OidcTokenClaims    *struct {
-			Aud                 string    `json:"aud"`
-			CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-			DeploymentId        *string   `json:"deployment_id,omitempty"`
-			Environment         string    `json:"environment"`
-			Iss                 string    `json:"iss"`
-			MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-			Owner               string    `json:"owner"`
-			OwnerId             string    `json:"owner_id"`
-			Plan                *string   `json:"plan,omitempty"`
-			Project             string    `json:"project"`
-			ProjectId           string    `json:"project_id"`
-			Scope               string    `json:"scope"`
-			Sub                 string    `json:"sub"`
-		} `json:"oidcTokenClaims,omitempty"`
-		Plan UploadProjectAvatar200JSONResponseBodyLatestDeploymentsPlan `json:"plan"`
-
-		// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-		//
-		// Example: false
-		PreviewCommentsEnabled *UploadProjectAvatar200JSONResponseBodyLatestDeploymentsPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-		Private                UploadProjectAvatar200JSONResponseBodyLatestDeploymentsPrivate                 `json:"private"`
-		ReadyAt                *float32                                                                       `json:"readyAt,omitempty"`
-		ReadyState             UploadProjectAvatar200JSONResponseBodyLatestDeploymentsReadyState              `json:"readyState"`
-		ReadySubstate          *UploadProjectAvatar200JSONResponseBodyLatestDeploymentsReadySubstate          `json:"readySubstate,omitempty"`
-		RequestedAt            *float32                                                                       `json:"requestedAt,omitempty"`
-		Target                 *string                                                                        `json:"target,omitempty"`
-		TeamId                 *string                                                                        `json:"teamId,omitempty"`
-		Type                   UploadProjectAvatar200JSONResponseBodyLatestDeploymentsType                    `json:"type"`
-		Url                    string                                                                         `json:"url"`
-
-		// UserId Present for user creators; omitted for app/integration/system creators.
-		UserId    *string                                                           `json:"userId,omitempty"`
-		WithCache *UploadProjectAvatar200JSONResponseBodyLatestDeploymentsWithCache `json:"withCache,omitempty"`
-	} `json:"latestDeployments,omitempty"`
-	Link            *UploadProjectAvatar200JSONResponseBody_Link           `json:"link,omitempty"`
-	Live            *UploadProjectAvatar200JSONResponseBodyLive            `json:"live,omitempty"`
-	Microfrontends  *UploadProjectAvatar200JSONResponseBody_Microfrontends `json:"microfrontends,omitempty"`
-	Name            string                                                 `json:"name"`
-	NodeVersion     UploadProjectAvatar200JSONResponseBodyNodeVersion      `json:"nodeVersion"`
-	OidcTokenConfig *struct {
-		// Enabled Whether or not to generate OpenID Connect JSON Web Tokens.
-		Enabled *UploadProjectAvatar200JSONResponseBodyOidcTokenConfigEnabled `json:"enabled,omitempty"`
-
-		// IssuerMode - team: `https://oidc.vercel.com/[team_slug]` - global: `https://oidc.vercel.com`
-		IssuerMode *UploadProjectAvatar200JSONResponseBodyOidcTokenConfigIssuerMode `json:"issuerMode,omitempty"`
-	} `json:"oidcTokenConfig,omitempty"`
-	OptionsAllowlist *struct {
-		Paths []struct {
-			Value string `json:"value"`
-		} `json:"paths"`
-	} `json:"optionsAllowlist,omitempty"`
-	OutputDirectory               *string `json:"outputDirectory,omitempty"`
-	PassiveConnectConfigurationId *string `json:"passiveConnectConfigurationId,omitempty"`
-	Passport                      *struct {
-		ConnectorId    string                                                       `json:"connectorId"`
-		DeploymentType UploadProjectAvatar200JSONResponseBodyPassportDeploymentType `json:"deploymentType"`
-	} `json:"passport,omitempty"`
-
-	// PasswordProtection Password protection settings returned without the secret password hash.
-	PasswordProtection *struct {
-		DeploymentType UploadProjectAvatar200JSONResponseBodyPasswordProtectionDeploymentType `json:"deploymentType"`
-	} `json:"passwordProtection,omitempty"`
-	Paused *UploadProjectAvatar200JSONResponseBodyPaused `json:"paused,omitempty"`
-
-	// Permissions Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-	Permissions *struct {
-		// Monitoring Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Monitoring *[]ACLAction `json:"Monitoring,omitempty"`
-
-		// NotificationMonitoringAlert Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationMonitoringAlert *[]ACLAction `json:"NotificationMonitoringAlert,omitempty"`
-
-		// AccessGroup Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AccessGroup *[]ACLAction `json:"accessGroup,omitempty"`
-
-		// Agent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Agent *[]ACLAction `json:"agent,omitempty"`
-
-		// AiGatewayApiKey Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayApiKey *[]ACLAction `json:"aiGatewayApiKey,omitempty"`
-
-		// AiGatewayApiKeyBypassAll Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayApiKeyBypassAll *[]ACLAction `json:"aiGatewayApiKeyBypassAll,omitempty"`
-
-		// AiGatewayApiKeyOwnedBySelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayApiKeyOwnedBySelf *[]ACLAction `json:"aiGatewayApiKeyOwnedBySelf,omitempty"`
-
-		// AiGatewayApiKeySpendAttribution Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayApiKeySpendAttribution *[]ACLAction `json:"aiGatewayApiKeySpendAttribution,omitempty"`
-
-		// AiGatewayApiKeyZdrExemption Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayApiKeyZdrExemption *[]ACLAction `json:"aiGatewayApiKeyZdrExemption,omitempty"`
-
-		// AiGatewayBudget Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayBudget *[]ACLAction `json:"aiGatewayBudget,omitempty"`
-
-		// AiGatewayBudgetOwnedBySelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayBudgetOwnedBySelf *[]ACLAction `json:"aiGatewayBudgetOwnedBySelf,omitempty"`
-
-		// AiGatewayByokCredentials Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayByokCredentials *[]ACLAction `json:"aiGatewayByokCredentials,omitempty"`
-
-		// AiGatewayCredits Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayCredits *[]ACLAction `json:"aiGatewayCredits,omitempty"`
-
-		// AiGatewayGuardrails Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayGuardrails *[]ACLAction `json:"aiGatewayGuardrails,omitempty"`
-
-		// AiGatewayPrivateModels Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayPrivateModels *[]ACLAction `json:"aiGatewayPrivateModels,omitempty"`
-
-		// AiGatewayRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayRules *[]ACLAction `json:"aiGatewayRules,omitempty"`
-
-		// AiGatewaySettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewaySettings *[]ACLAction `json:"aiGatewaySettings,omitempty"`
-
-		// AiGatewayTranscripts Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayTranscripts *[]ACLAction `json:"aiGatewayTranscripts,omitempty"`
-
-		// AiGatewayTranscriptsSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayTranscriptsSettings *[]ACLAction `json:"aiGatewayTranscriptsSettings,omitempty"`
-
-		// AiGatewayUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayUsage *[]ACLAction `json:"aiGatewayUsage,omitempty"`
-
-		// AiGatewayVirtualModelConfigs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AiGatewayVirtualModelConfigs *[]ACLAction `json:"aiGatewayVirtualModelConfigs,omitempty"`
-
-		// AlertRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AlertRules *[]ACLAction `json:"alertRules,omitempty"`
-
-		// Alerts Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Alerts *[]ACLAction `json:"alerts,omitempty"`
-
-		// AliasGlobal Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AliasGlobal *[]ACLAction `json:"aliasGlobal,omitempty"`
-
-		// AliasProject Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AliasProject *[]ACLAction `json:"aliasProject,omitempty"`
-
-		// AliasProtectionBypass Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AliasProtectionBypass *[]ACLAction `json:"aliasProtectionBypass,omitempty"`
-
-		// Analytics Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Analytics *[]ACLAction `json:"analytics,omitempty"`
-
-		// AnalyticsSampling Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AnalyticsSampling *[]ACLAction `json:"analyticsSampling,omitempty"`
-
-		// AnalyticsUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AnalyticsUsage *[]ACLAction `json:"analyticsUsage,omitempty"`
-
-		// ApiKey Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ApiKey *[]ACLAction `json:"apiKey,omitempty"`
-
-		// ApiKeyAiGateway Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ApiKeyAiGateway *[]ACLAction `json:"apiKeyAiGateway,omitempty"`
-
-		// ApiKeyOwnedBySelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ApiKeyOwnedBySelf *[]ACLAction `json:"apiKeyOwnedBySelf,omitempty"`
-
-		// AuditLog Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		AuditLog *[]ACLAction `json:"auditLog,omitempty"`
-
-		// Automation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Automation *[]ACLAction `json:"automation,omitempty"`
-
-		// BillingAddress Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BillingAddress *[]ACLAction `json:"billingAddress,omitempty"`
-
-		// BillingInformation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BillingInformation *[]ACLAction `json:"billingInformation,omitempty"`
-
-		// BillingInvoice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BillingInvoice *[]ACLAction `json:"billingInvoice,omitempty"`
-
-		// BillingInvoiceEmailRecipient Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BillingInvoiceEmailRecipient *[]ACLAction `json:"billingInvoiceEmailRecipient,omitempty"`
-
-		// BillingInvoiceLanguage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BillingInvoiceLanguage *[]ACLAction `json:"billingInvoiceLanguage,omitempty"`
-
-		// BillingPlan Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BillingPlan *[]ACLAction `json:"billingPlan,omitempty"`
-
-		// BillingPurchaseOrder Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BillingPurchaseOrder *[]ACLAction `json:"billingPurchaseOrder,omitempty"`
-
-		// BillingRefund Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BillingRefund *[]ACLAction `json:"billingRefund,omitempty"`
-
-		// BillingTaxId Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BillingTaxId *[]ACLAction `json:"billingTaxId,omitempty"`
-
-		// Blob Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Blob *[]ACLAction `json:"blob,omitempty"`
-
-		// BlobStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BlobStoreTokenSet *[]ACLAction `json:"blobStoreTokenSet,omitempty"`
-
-		// Budget Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Budget *[]ACLAction `json:"budget,omitempty"`
-
-		// BuildMachine Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BuildMachine *[]ACLAction `json:"buildMachine,omitempty"`
-
-		// BuildMachineDefault Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BuildMachineDefault *[]ACLAction `json:"buildMachineDefault,omitempty"`
-
-		// BulkRedirects Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		BulkRedirects *[]ACLAction `json:"bulkRedirects,omitempty"`
-
-		// CacheArtifact Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		CacheArtifact *[]ACLAction `json:"cacheArtifact,omitempty"`
-
-		// CacheArtifactUsageEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		CacheArtifactUsageEvent *[]ACLAction `json:"cacheArtifactUsageEvent,omitempty"`
-
-		// CiInvocations Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		CiInvocations *[]ACLAction `json:"ciInvocations,omitempty"`
-
-		// CiLogs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		CiLogs *[]ACLAction `json:"ciLogs,omitempty"`
-
-		// CiRepository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		CiRepository *[]ACLAction `json:"ciRepository,omitempty"`
-
-		// CodeChecks Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		CodeChecks *[]ACLAction `json:"codeChecks,omitempty"`
-
-		// CodeOwners Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		CodeOwners *[]ACLAction `json:"codeOwners,omitempty"`
-
-		// ConcurrentBuilds Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConcurrentBuilds *[]ACLAction `json:"concurrentBuilds,omitempty"`
-
-		// Connect Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Connect *[]ACLAction `json:"connect,omitempty"`
-
-		// ConnectConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConnectConfiguration *[]ACLAction `json:"connectConfiguration,omitempty"`
-
-		// ConnectConfigurationLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConnectConfigurationLink *[]ACLAction `json:"connectConfigurationLink,omitempty"`
-
-		// ConnectLogs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConnectLogs *[]ACLAction `json:"connectLogs,omitempty"`
-
-		// ConnexClient Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConnexClient *[]ACLAction `json:"connexClient,omitempty"`
-
-		// ConnexClientAccess Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConnexClientAccess *[]ACLAction `json:"connexClientAccess,omitempty"`
-
-		// ConnexClientProject Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConnexClientProject *[]ACLAction `json:"connexClientProject,omitempty"`
-
-		// ConnexContact Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConnexContact *[]ACLAction `json:"connexContact,omitempty"`
-
-		// ConnexInstallation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConnexInstallation *[]ACLAction `json:"connexInstallation,omitempty"`
-
-		// ConnexToken Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ConnexToken *[]ACLAction `json:"connexToken,omitempty"`
-
-		// CursorOriginInstallation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		CursorOriginInstallation *[]ACLAction `json:"cursorOriginInstallation,omitempty"`
-
-		// DataCacheBillingSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DataCacheBillingSettings *[]ACLAction `json:"dataCacheBillingSettings,omitempty"`
-
-		// DataCacheNamespace Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DataCacheNamespace *[]ACLAction `json:"dataCacheNamespace,omitempty"`
-
-		// DefaultDeploymentProtection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DefaultDeploymentProtection *[]ACLAction `json:"defaultDeploymentProtection,omitempty"`
-
-		// Deployment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Deployment *[]ACLAction `json:"deployment,omitempty"`
-
-		// DeploymentBuildLogs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentBuildLogs *[]ACLAction `json:"deploymentBuildLogs,omitempty"`
-
-		// DeploymentCheck Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentCheck *[]ACLAction `json:"deploymentCheck,omitempty"`
-
-		// DeploymentCheckPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentCheckPreview *[]ACLAction `json:"deploymentCheckPreview,omitempty"`
-
-		// DeploymentCheckReRunFromProductionBranch Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentCheckReRunFromProductionBranch *[]ACLAction `json:"deploymentCheckReRunFromProductionBranch,omitempty"`
-
-		// DeploymentPolicy Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentPolicy *[]ACLAction `json:"deploymentPolicy,omitempty"`
-
-		// DeploymentPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentPreview *[]ACLAction `json:"deploymentPreview,omitempty"`
-
-		// DeploymentPrivate Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentPrivate *[]ACLAction `json:"deploymentPrivate,omitempty"`
-
-		// DeploymentProductionGit Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentProductionGit *[]ACLAction `json:"deploymentProductionGit,omitempty"`
-
-		// DeploymentPromote Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentPromote *[]ACLAction `json:"deploymentPromote,omitempty"`
-
-		// DeploymentProtectionException Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentProtectionException *[]ACLAction `json:"deploymentProtectionException,omitempty"`
-
-		// DeploymentRollback Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentRollback *[]ACLAction `json:"deploymentRollback,omitempty"`
-
-		// DeploymentV0 Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DeploymentV0 *[]ACLAction `json:"deploymentV0,omitempty"`
-
-		// DesktopDevice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DesktopDevice *[]ACLAction `json:"desktopDevice,omitempty"`
-
-		// Domain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Domain *[]ACLAction `json:"domain,omitempty"`
-
-		// DomainAcceptDelegation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DomainAcceptDelegation *[]ACLAction `json:"domainAcceptDelegation,omitempty"`
-
-		// DomainAuthCodes Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DomainAuthCodes *[]ACLAction `json:"domainAuthCodes,omitempty"`
-
-		// DomainCertificate Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DomainCertificate *[]ACLAction `json:"domainCertificate,omitempty"`
-
-		// DomainCheckConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DomainCheckConfig *[]ACLAction `json:"domainCheckConfig,omitempty"`
-
-		// DomainMove Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DomainMove *[]ACLAction `json:"domainMove,omitempty"`
-
-		// DomainPurchase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DomainPurchase *[]ACLAction `json:"domainPurchase,omitempty"`
-
-		// DomainRecord Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DomainRecord *[]ACLAction `json:"domainRecord,omitempty"`
-
-		// DomainTransferIn Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		DomainTransferIn *[]ACLAction `json:"domainTransferIn,omitempty"`
-
-		// Drain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Drain *[]ACLAction `json:"drain,omitempty"`
-
-		// Drive Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Drive *[]ACLAction `json:"drive,omitempty"`
-
-		// EdgeCacheNamespace Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		EdgeCacheNamespace *[]ACLAction `json:"edgeCacheNamespace,omitempty"`
-
-		// EdgeConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		EdgeConfig *[]ACLAction `json:"edgeConfig,omitempty"`
-
-		// EdgeConfigItem Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		EdgeConfigItem *[]ACLAction `json:"edgeConfigItem,omitempty"`
-
-		// EdgeConfigSchema Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		EdgeConfigSchema *[]ACLAction `json:"edgeConfigSchema,omitempty"`
-
-		// EdgeConfigToken Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		EdgeConfigToken *[]ACLAction `json:"edgeConfigToken,omitempty"`
-
-		// EmaSetup Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		EmaSetup *[]ACLAction `json:"emaSetup,omitempty"`
-
-		// EndpointVerification Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		EndpointVerification *[]ACLAction `json:"endpointVerification,omitempty"`
-
-		// Environments Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Environments *[]ACLAction `json:"environments,omitempty"`
-
-		// Event Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Event *[]ACLAction `json:"event,omitempty"`
-
-		// FileUpload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		FileUpload *[]ACLAction `json:"fileUpload,omitempty"`
-
-		// FlagsExplorerSubscription Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		FlagsExplorerSubscription *[]ACLAction `json:"flagsExplorerSubscription,omitempty"`
-
-		// GitCredentialGrant Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		GitCredentialGrant *[]ACLAction `json:"gitCredentialGrant,omitempty"`
-
-		// GitRepository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		GitRepository *[]ACLAction `json:"gitRepository,omitempty"`
-
-		// GithubUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		GithubUsage *[]ACLAction `json:"githubUsage,omitempty"`
-
-		// ImageOptimizationNewPrice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ImageOptimizationNewPrice *[]ACLAction `json:"imageOptimizationNewPrice,omitempty"`
-
-		// Integration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Integration *[]ACLAction `json:"integration,omitempty"`
-
-		// IntegrationAccount Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationAccount *[]ACLAction `json:"integrationAccount,omitempty"`
-
-		// IntegrationConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationConfiguration *[]ACLAction `json:"integrationConfiguration,omitempty"`
-
-		// IntegrationConfigurationProjects Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationConfigurationProjects *[]ACLAction `json:"integrationConfigurationProjects,omitempty"`
-
-		// IntegrationConfigurationRole Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationConfigurationRole *[]ACLAction `json:"integrationConfigurationRole,omitempty"`
-
-		// IntegrationConfigurationTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationConfigurationTransfer *[]ACLAction `json:"integrationConfigurationTransfer,omitempty"`
-
-		// IntegrationDeploymentAction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationDeploymentAction *[]ACLAction `json:"integrationDeploymentAction,omitempty"`
-
-		// IntegrationEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationEvent *[]ACLAction `json:"integrationEvent,omitempty"`
-
-		// IntegrationLog Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationLog *[]ACLAction `json:"integrationLog,omitempty"`
-
-		// IntegrationPullRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationPullRequest *[]ACLAction `json:"integrationPullRequest,omitempty"`
-
-		// IntegrationResource Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationResource *[]ACLAction `json:"integrationResource,omitempty"`
-
-		// IntegrationResourceData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationResourceData *[]ACLAction `json:"integrationResourceData,omitempty"`
-
-		// IntegrationResourceReplCommand Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationResourceReplCommand *[]ACLAction `json:"integrationResourceReplCommand,omitempty"`
-
-		// IntegrationResourceSecrets Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationResourceSecrets *[]ACLAction `json:"integrationResourceSecrets,omitempty"`
-
-		// IntegrationSSOSession Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationSSOSession *[]ACLAction `json:"integrationSSOSession,omitempty"`
-
-		// IntegrationStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationStoreTokenSet *[]ACLAction `json:"integrationStoreTokenSet,omitempty"`
-
-		// IntegrationStrict Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationStrict *[]ACLAction `json:"integrationStrict,omitempty"`
-
-		// IntegrationVercelConfigurationOverride Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IntegrationVercelConfigurationOverride *[]ACLAction `json:"integrationVercelConfigurationOverride,omitempty"`
-
-		// IpBlocking Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		IpBlocking *[]ACLAction `json:"ipBlocking,omitempty"`
-
-		// Job Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Job *[]ACLAction `json:"job,omitempty"`
-
-		// JobGlobal Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		JobGlobal *[]ACLAction `json:"jobGlobal,omitempty"`
-
-		// KmsIssuer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		KmsIssuer *[]ACLAction `json:"kmsIssuer,omitempty"`
-
-		// KmsProjectGrant Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		KmsProjectGrant *[]ACLAction `json:"kmsProjectGrant,omitempty"`
-
-		// LogDrain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		LogDrain *[]ACLAction `json:"logDrain,omitempty"`
-
-		// Logs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Logs *[]ACLAction `json:"logs,omitempty"`
-
-		// LogsPreset Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		LogsPreset *[]ACLAction `json:"logsPreset,omitempty"`
-
-		// MarketplaceBillingData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MarketplaceBillingData *[]ACLAction `json:"marketplaceBillingData,omitempty"`
-
-		// MarketplaceExperimentationEdgeConfigData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MarketplaceExperimentationEdgeConfigData *[]ACLAction `json:"marketplaceExperimentationEdgeConfigData,omitempty"`
-
-		// MarketplaceExperimentationItem Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MarketplaceExperimentationItem *[]ACLAction `json:"marketplaceExperimentationItem,omitempty"`
-
-		// MarketplaceFlexCommit Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MarketplaceFlexCommit *[]ACLAction `json:"marketplaceFlexCommit,omitempty"`
-
-		// MarketplaceInstallationMember Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MarketplaceInstallationMember *[]ACLAction `json:"marketplaceInstallationMember,omitempty"`
-
-		// MarketplaceInvoice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MarketplaceInvoice *[]ACLAction `json:"marketplaceInvoice,omitempty"`
-
-		// MarketplaceSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MarketplaceSettings *[]ACLAction `json:"marketplaceSettings,omitempty"`
-
-		// Messageboard Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Messageboard *[]ACLAction `json:"messageboard,omitempty"`
-
-		// MessageboardChannel Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MessageboardChannel *[]ACLAction `json:"messageboardChannel,omitempty"`
-
-		// MessageboardMessage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MessageboardMessage *[]ACLAction `json:"messageboardMessage,omitempty"`
-
-		// MessageboardModeration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MessageboardModeration *[]ACLAction `json:"messageboardModeration,omitempty"`
-
-		// MessageboardReaction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MessageboardReaction *[]ACLAction `json:"messageboardReaction,omitempty"`
-
-		// MessageboardTask Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MessageboardTask *[]ACLAction `json:"messageboardTask,omitempty"`
-
-		// MonitoringAlert Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MonitoringAlert *[]ACLAction `json:"monitoringAlert,omitempty"`
-
-		// MonitoringChart Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MonitoringChart *[]ACLAction `json:"monitoringChart,omitempty"`
-
-		// MonitoringQuery Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MonitoringQuery *[]ACLAction `json:"monitoringQuery,omitempty"`
-
-		// MonitoringSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		MonitoringSettings *[]ACLAction `json:"monitoringSettings,omitempty"`
-
-		// NotificationCustomerBudget Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationCustomerBudget *[]ACLAction `json:"notificationCustomerBudget,omitempty"`
-
-		// NotificationDeploymentFailed Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationDeploymentFailed *[]ACLAction `json:"notificationDeploymentFailed,omitempty"`
-
-		// NotificationDomainConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationDomainConfiguration *[]ACLAction `json:"notificationDomainConfiguration,omitempty"`
-
-		// NotificationDomainExpire Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationDomainExpire *[]ACLAction `json:"notificationDomainExpire,omitempty"`
-
-		// NotificationDomainMoved Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationDomainMoved *[]ACLAction `json:"notificationDomainMoved,omitempty"`
-
-		// NotificationDomainPurchase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationDomainPurchase *[]ACLAction `json:"notificationDomainPurchase,omitempty"`
-
-		// NotificationDomainRenewal Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationDomainRenewal *[]ACLAction `json:"notificationDomainRenewal,omitempty"`
-
-		// NotificationDomainTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationDomainTransfer *[]ACLAction `json:"notificationDomainTransfer,omitempty"`
-
-		// NotificationDomainUnverified Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationDomainUnverified *[]ACLAction `json:"notificationDomainUnverified,omitempty"`
-
-		// NotificationPaymentFailed Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationPaymentFailed *[]ACLAction `json:"notificationPaymentFailed,omitempty"`
-
-		// NotificationPreferences Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationPreferences *[]ACLAction `json:"notificationPreferences,omitempty"`
-
-		// NotificationStatementOfReasons Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationStatementOfReasons *[]ACLAction `json:"notificationStatementOfReasons,omitempty"`
-
-		// NotificationUsageAlert Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		NotificationUsageAlert *[]ACLAction `json:"notificationUsageAlert,omitempty"`
-
-		// Oauth2Application Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Oauth2Application *[]ACLAction `json:"oauth2Application,omitempty"`
-
-		// Oauth2Connection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Oauth2Connection *[]ACLAction `json:"oauth2Connection,omitempty"`
-
-		// ObservabilityConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ObservabilityConfiguration *[]ACLAction `json:"observabilityConfiguration,omitempty"`
-
-		// ObservabilityData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ObservabilityData *[]ACLAction `json:"observabilityData,omitempty"`
-
-		// ObservabilityFunnel Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ObservabilityFunnel *[]ACLAction `json:"observabilityFunnel,omitempty"`
-
-		// ObservabilityNotebook Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ObservabilityNotebook *[]ACLAction `json:"observabilityNotebook,omitempty"`
-
-		// OidcFederationPolicy Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OidcFederationPolicy *[]ACLAction `json:"oidcFederationPolicy,omitempty"`
-
-		// OnDemandBuild Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OnDemandBuild *[]ACLAction `json:"onDemandBuild,omitempty"`
-
-		// OnDemandConcurrency Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OnDemandConcurrency *[]ACLAction `json:"onDemandConcurrency,omitempty"`
-
-		// OpenTelemetryEndpoint Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OpenTelemetryEndpoint *[]ACLAction `json:"openTelemetryEndpoint,omitempty"`
-
-		// OptionsAllowlist Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OptionsAllowlist *[]ACLAction `json:"optionsAllowlist,omitempty"`
-
-		// Organization Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Organization *[]ACLAction `json:"organization,omitempty"`
-
-		// OrganizationAdmin Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OrganizationAdmin *[]ACLAction `json:"organizationAdmin,omitempty"`
-
-		// OrganizationDomain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OrganizationDomain *[]ACLAction `json:"organizationDomain,omitempty"`
-
-		// OrganizationMember Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OrganizationMember *[]ACLAction `json:"organizationMember,omitempty"`
-
-		// OrganizationTeam Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OrganizationTeam *[]ACLAction `json:"organizationTeam,omitempty"`
-
-		// OwnEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		OwnEvent *[]ACLAction `json:"ownEvent,omitempty"`
-
-		// PageIntegrity Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PageIntegrity *[]ACLAction `json:"pageIntegrity,omitempty"`
-
-		// PasswordProtection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PasswordProtection *[]ACLAction `json:"passwordProtection,omitempty"`
-
-		// PasswordProtectionInvoiceItem Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PasswordProtectionInvoiceItem *[]ACLAction `json:"passwordProtectionInvoiceItem,omitempty"`
-
-		// PaymentMethod Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PaymentMethod *[]ACLAction `json:"paymentMethod,omitempty"`
-
-		// Perimeter Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Perimeter *[]ACLAction `json:"perimeter,omitempty"`
-
-		// PerimeterLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PerimeterLink *[]ACLAction `json:"perimeterLink,omitempty"`
-
-		// Permissions Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Permissions *[]ACLAction `json:"permissions,omitempty"`
-
-		// Postgres Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Postgres *[]ACLAction `json:"postgres,omitempty"`
-
-		// PostgresStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PostgresStoreTokenSet *[]ACLAction `json:"postgresStoreTokenSet,omitempty"`
-
-		// PreviewDeploymentSuffix Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PreviewDeploymentSuffix *[]ACLAction `json:"previewDeploymentSuffix,omitempty"`
-
-		// PrivateCloudAccount Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PrivateCloudAccount *[]ACLAction `json:"privateCloudAccount,omitempty"`
-
-		// PrivateLinkEndpoint Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PrivateLinkEndpoint *[]ACLAction `json:"privateLinkEndpoint,omitempty"`
-
-		// PrivateNpmUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		PrivateNpmUsage *[]ACLAction `json:"privateNpmUsage,omitempty"`
-
-		// ProTrialOnboarding Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProTrialOnboarding *[]ACLAction `json:"proTrialOnboarding,omitempty"`
-
-		// ProductionAliasProtectionBypass Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProductionAliasProtectionBypass *[]ACLAction `json:"productionAliasProtectionBypass,omitempty"`
-
-		// ProductionShareableLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProductionShareableLink *[]ACLAction `json:"productionShareableLink,omitempty"`
-
-		// Project Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Project *[]ACLAction `json:"project,omitempty"`
-
-		// ProjectAccessGroup Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectAccessGroup *[]ACLAction `json:"projectAccessGroup,omitempty"`
-
-		// ProjectAnalyticsSampling Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectAnalyticsSampling *[]ACLAction `json:"projectAnalyticsSampling,omitempty"`
-
-		// ProjectAnalyticsUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectAnalyticsUsage *[]ACLAction `json:"projectAnalyticsUsage,omitempty"`
-
-		// ProjectCheck Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectCheck *[]ACLAction `json:"projectCheck,omitempty"`
-
-		// ProjectCheckRun Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectCheckRun *[]ACLAction `json:"projectCheckRun,omitempty"`
-
-		// ProjectDeploymentExpiration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectDeploymentExpiration *[]ACLAction `json:"projectDeploymentExpiration,omitempty"`
-
-		// ProjectDeploymentHook Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectDeploymentHook *[]ACLAction `json:"projectDeploymentHook,omitempty"`
-
-		// ProjectDeploymentProtectionStrict Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectDeploymentProtectionStrict *[]ACLAction `json:"projectDeploymentProtectionStrict,omitempty"`
-
-		// ProjectDomain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectDomain *[]ACLAction `json:"projectDomain,omitempty"`
-
-		// ProjectDomainCheckConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectDomainCheckConfig *[]ACLAction `json:"projectDomainCheckConfig,omitempty"`
-
-		// ProjectDomainMove Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectDomainMove *[]ACLAction `json:"projectDomainMove,omitempty"`
-
-		// ProjectDomainVerify Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectDomainVerify *[]ACLAction `json:"projectDomainVerify,omitempty"`
-
-		// ProjectEnvVars Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectEnvVars *[]ACLAction `json:"projectEnvVars,omitempty"`
-
-		// ProjectEnvVarsProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectEnvVarsProduction *[]ACLAction `json:"projectEnvVarsProduction,omitempty"`
-
-		// ProjectEnvVarsUnownedByIntegration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectEnvVarsUnownedByIntegration *[]ACLAction `json:"projectEnvVarsUnownedByIntegration,omitempty"`
-
-		// ProjectEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectEvent *[]ACLAction `json:"projectEvent,omitempty"`
-
-		// ProjectFlags Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectFlags *[]ACLAction `json:"projectFlags,omitempty"`
-
-		// ProjectFlagsOverride Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectFlagsOverride *[]ACLAction `json:"projectFlagsOverride,omitempty"`
-
-		// ProjectFlagsOverrideProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectFlagsOverrideProduction *[]ACLAction `json:"projectFlagsOverrideProduction,omitempty"`
-
-		// ProjectFlagsProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectFlagsProduction *[]ACLAction `json:"projectFlagsProduction,omitempty"`
-
-		// ProjectFlagsSdkKey Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectFlagsSdkKey *[]ACLAction `json:"projectFlagsSdkKey,omitempty"`
-
-		// ProjectFromV0 Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectFromV0 *[]ACLAction `json:"projectFromV0,omitempty"`
-
-		// ProjectId Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectId *[]ACLAction `json:"projectId,omitempty"`
-
-		// ProjectIntegrationConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectIntegrationConfiguration *[]ACLAction `json:"projectIntegrationConfiguration,omitempty"`
-
-		// ProjectLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectLink *[]ACLAction `json:"projectLink,omitempty"`
-
-		// ProjectMember Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectMember *[]ACLAction `json:"projectMember,omitempty"`
-
-		// ProjectMonitoring Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectMonitoring *[]ACLAction `json:"projectMonitoring,omitempty"`
-
-		// ProjectOIDCToken Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectOIDCToken *[]ACLAction `json:"projectOIDCToken,omitempty"`
-
-		// ProjectPermissions Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectPermissions *[]ACLAction `json:"projectPermissions,omitempty"`
-
-		// ProjectProductionBranch Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectProductionBranch *[]ACLAction `json:"projectProductionBranch,omitempty"`
-
-		// ProjectProtectionBypass Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectProtectionBypass *[]ACLAction `json:"projectProtectionBypass,omitempty"`
-
-		// ProjectRollingRelease Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectRollingRelease *[]ACLAction `json:"projectRollingRelease,omitempty"`
-
-		// ProjectRoutes Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectRoutes *[]ACLAction `json:"projectRoutes,omitempty"`
-
-		// ProjectSetting Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectSetting *[]ACLAction `json:"projectSetting,omitempty"`
-
-		// ProjectSupportCase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectSupportCase *[]ACLAction `json:"projectSupportCase,omitempty"`
-
-		// ProjectSupportCaseComment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectSupportCaseComment *[]ACLAction `json:"projectSupportCaseComment,omitempty"`
-
-		// ProjectTier Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectTier *[]ACLAction `json:"projectTier,omitempty"`
-
-		// ProjectTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectTransfer *[]ACLAction `json:"projectTransfer,omitempty"`
-
-		// ProjectTransferIn Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectTransferIn *[]ACLAction `json:"projectTransferIn,omitempty"`
-
-		// ProjectTransferOut Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectTransferOut *[]ACLAction `json:"projectTransferOut,omitempty"`
-
-		// ProjectTransferRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectTransferRequest *[]ACLAction `json:"projectTransferRequest,omitempty"`
-
-		// ProjectUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ProjectUsage *[]ACLAction `json:"projectUsage,omitempty"`
-
-		// RateLimit Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		RateLimit *[]ACLAction `json:"rateLimit,omitempty"`
-
-		// Redis Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Redis *[]ACLAction `json:"redis,omitempty"`
-
-		// RedisStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		RedisStoreTokenSet *[]ACLAction `json:"redisStoreTokenSet,omitempty"`
-
-		// RemoteCaching Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		RemoteCaching *[]ACLAction `json:"remoteCaching,omitempty"`
-
-		// Repository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Repository *[]ACLAction `json:"repository,omitempty"`
-
-		// SamlConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SamlConfig *[]ACLAction `json:"samlConfig,omitempty"`
-
-		// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Schedule *[]ACLAction `json:"schedule,omitempty"`
-
-		// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
-
-		// SeawallConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SeawallConfig *[]ACLAction `json:"seawallConfig,omitempty"`
-
-		// Secret Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Secret *[]ACLAction `json:"secret,omitempty"`
-
-		// SecurityConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SecurityConfig *[]ACLAction `json:"securityConfig,omitempty"`
-
-		// SecurityPlusConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SecurityPlusConfiguration *[]ACLAction `json:"securityPlusConfiguration,omitempty"`
-
-		// SensitiveEnvironmentVariablePolicy Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SensitiveEnvironmentVariablePolicy *[]ACLAction `json:"sensitiveEnvironmentVariablePolicy,omitempty"`
-
-		// Setting Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Setting *[]ACLAction `json:"setting,omitempty"`
-
-		// ShareableLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ShareableLink *[]ACLAction `json:"shareableLink,omitempty"`
-
-		// ShareableLinkStrict Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ShareableLinkStrict *[]ACLAction `json:"shareableLinkStrict,omitempty"`
-
-		// SharedEnvVarConnection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SharedEnvVarConnection *[]ACLAction `json:"sharedEnvVarConnection,omitempty"`
-
-		// SharedEnvVars Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SharedEnvVars *[]ACLAction `json:"sharedEnvVars,omitempty"`
-
-		// SharedEnvVarsProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SharedEnvVarsProduction *[]ACLAction `json:"sharedEnvVarsProduction,omitempty"`
-
-		// SkewProtection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SkewProtection *[]ACLAction `json:"skewProtection,omitempty"`
-
-		// Space Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Space *[]ACLAction `json:"space,omitempty"`
-
-		// SpaceRun Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SpaceRun *[]ACLAction `json:"spaceRun,omitempty"`
-
-		// StoreIsLocked Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		StoreIsLocked *[]ACLAction `json:"storeIsLocked,omitempty"`
-
-		// StoreTokenSetSensitive Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		StoreTokenSetSensitive *[]ACLAction `json:"storeTokenSetSensitive,omitempty"`
-
-		// StoreTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		StoreTransfer *[]ACLAction `json:"storeTransfer,omitempty"`
-
-		// SupportCase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SupportCase *[]ACLAction `json:"supportCase,omitempty"`
-
-		// SupportCaseComment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		SupportCaseComment *[]ACLAction `json:"supportCaseComment,omitempty"`
-
-		// Team Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Team *[]ACLAction `json:"team,omitempty"`
-
-		// TeamAccessRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamAccessRequest *[]ACLAction `json:"teamAccessRequest,omitempty"`
-
-		// TeamFellowMembership Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamFellowMembership *[]ACLAction `json:"teamFellowMembership,omitempty"`
-
-		// TeamGitExclusivity Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamGitExclusivity *[]ACLAction `json:"teamGitExclusivity,omitempty"`
-
-		// TeamInvite Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamInvite *[]ACLAction `json:"teamInvite,omitempty"`
-
-		// TeamInviteCode Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamInviteCode *[]ACLAction `json:"teamInviteCode,omitempty"`
-
-		// TeamInviteLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamInviteLink *[]ACLAction `json:"teamInviteLink,omitempty"`
-
-		// TeamJoin Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamJoin *[]ACLAction `json:"teamJoin,omitempty"`
-
-		// TeamMemberMfaStatus Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamMemberMfaStatus *[]ACLAction `json:"teamMemberMfaStatus,omitempty"`
-
-		// TeamMicrofrontends Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamMicrofrontends *[]ACLAction `json:"teamMicrofrontends,omitempty"`
-
-		// TeamOwnMembership Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamOwnMembership *[]ACLAction `json:"teamOwnMembership,omitempty"`
-
-		// TeamOwnMembershipDisconnectSAML Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamOwnMembershipDisconnectSAML *[]ACLAction `json:"teamOwnMembershipDisconnectSAML,omitempty"`
-
-		// TeamSudo Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamSudo *[]ACLAction `json:"teamSudo,omitempty"`
-
-		// TeamTokenInvalidation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TeamTokenInvalidation *[]ACLAction `json:"teamTokenInvalidation,omitempty"`
-
-		// Token Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Token *[]ACLAction `json:"token,omitempty"`
-
-		// ToolbarComment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		ToolbarComment *[]ACLAction `json:"toolbarComment,omitempty"`
-
-		// TrustedIps Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TrustedIps *[]ACLAction `json:"trustedIps,omitempty"`
-
-		// TrustedSources Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		TrustedSources *[]ACLAction `json:"trustedSources,omitempty"`
-
-		// Usage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Usage *[]ACLAction `json:"usage,omitempty"`
-
-		// UsageCycle Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		UsageCycle *[]ACLAction `json:"usageCycle,omitempty"`
-
-		// User Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		User *[]ACLAction `json:"user,omitempty"`
-
-		// UserConnection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		UserConnection *[]ACLAction `json:"userConnection,omitempty"`
-
-		// UserMfaConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		UserMfaConfiguration *[]ACLAction `json:"userMfaConfiguration,omitempty"`
-
-		// UserPreference Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		UserPreference *[]ACLAction `json:"userPreference,omitempty"`
-
-		// UserSudo Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		UserSudo *[]ACLAction `json:"userSudo,omitempty"`
-
-		// V0Chat Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		V0Chat *[]ACLAction `json:"v0Chat,omitempty"`
-
-		// VcrRepository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		VcrRepository *[]ACLAction `json:"vcrRepository,omitempty"`
-
-		// VercelAppInstallation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		VercelAppInstallation *[]ACLAction `json:"vercelAppInstallation,omitempty"`
-
-		// VercelAppInstallationRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		VercelAppInstallationRequest *[]ACLAction `json:"vercelAppInstallationRequest,omitempty"`
-
-		// VercelAuth Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		VercelAuth *[]ACLAction `json:"vercelAuth,omitempty"`
-
-		// VercelRun Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		VercelRun *[]ACLAction `json:"vercelRun,omitempty"`
-
-		// VpcPeeringConnection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		VpcPeeringConnection *[]ACLAction `json:"vpcPeeringConnection,omitempty"`
-
-		// WebAnalytics Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		WebAnalytics *[]ACLAction `json:"webAnalytics,omitempty"`
-
-		// WebAnalyticsPlan Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		WebAnalyticsPlan *[]ACLAction `json:"webAnalyticsPlan,omitempty"`
-
-		// WebAuthn Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		WebAuthn *[]ACLAction `json:"webAuthn,omitempty"`
-
-		// Webhook Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Webhook *[]ACLAction `json:"webhook,omitempty"`
-
-		// WebhookEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		WebhookEvent *[]ACLAction `json:"webhook-event,omitempty"`
-
-		// WorkflowRunData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		WorkflowRunData *[]ACLAction `json:"workflowRunData,omitempty"`
-	} `json:"permissions,omitempty"`
-	ProductionDeploymentsFastLane *UploadProjectAvatar200JSONResponseBodyProductionDeploymentsFastLane                     `json:"productionDeploymentsFastLane,omitempty"`
-	ProtectedSourcemaps           *UploadProjectAvatar200JSONResponseBodyProtectedSourcemaps                               `json:"protectedSourcemaps,omitempty"`
-	ProtectionBypass              *map[string]UploadProjectAvatar200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
-	ProtectionConfig              *struct {
-		SandboxUrls *struct {
-			InheritDeploymentProtection *UploadProjectAvatar200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection `json:"inheritDeploymentProtection,omitempty"`
-		} `json:"sandboxUrls,omitempty"`
-	} `json:"protectionConfig,omitempty"`
-
-	// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
-	ResourceConfig struct {
-		BuildMachineElasticLastUpdated *float32                                                                       `json:"buildMachineElasticLastUpdated,omitempty"`
-		BuildMachineElasticReason      *UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
-		BuildMachineElasticTransition  *struct {
-			AlgorithmVersion string                                                                                     `json:"algorithmVersion"`
-			At               float32                                                                                    `json:"at"`
-			Direction        UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection `json:"direction"`
-		} `json:"buildMachineElasticTransition,omitempty"`
-		BuildMachineSelection *UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineSelection `json:"buildMachineSelection,omitempty"`
-		BuildMachineType      *UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineType      `json:"buildMachineType,omitempty"`
-		BuildQueue            *struct {
-			Configuration *UploadProjectAvatar200JSONResponseBodyResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-		} `json:"buildQueue,omitempty"`
-		ElasticBuildMachine        *UploadProjectAvatar200JSONResponseBody_ResourceConfig_ElasticBuildMachine      `json:"elasticBuildMachine,omitempty"`
-		ElasticConcurrencyEnabled  *UploadProjectAvatar200JSONResponseBodyResourceConfigElasticConcurrencyEnabled  `json:"elasticConcurrencyEnabled,omitempty"`
-		EnableFunctionsBeta        *UploadProjectAvatar200JSONResponseBodyResourceConfigEnableFunctionsBeta        `json:"enableFunctionsBeta,omitempty"`
-		Fluid                      *UploadProjectAvatar200JSONResponseBodyResourceConfigFluid                      `json:"fluid,omitempty"`
-		FunctionDefaultMemoryType  *UploadProjectAvatar200JSONResponseBodyResourceConfigFunctionDefaultMemoryType  `json:"functionDefaultMemoryType,omitempty"`
-		FunctionDefaultRegions     []string                                                                        `json:"functionDefaultRegions"`
-		FunctionDefaultTimeout     *float32                                                                        `json:"functionDefaultTimeout,omitempty"`
-		FunctionZeroConfigFailover *UploadProjectAvatar200JSONResponseBodyResourceConfigFunctionZeroConfigFailover `json:"functionZeroConfigFailover,omitempty"`
-		IsNSNBDisabled             *UploadProjectAvatar200JSONResponseBodyResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
-	} `json:"resourceConfig"`
-
-	// RollbackDescription Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to details of the rollback.
-	RollbackDescription *struct {
-		// CreatedAt Timestamp of when the rollback was requested.
-		CreatedAt float32 `json:"createdAt"`
-
-		// Description User-supplied explanation of why they rolled back the project. Limited to 250 characters.
-		Description string                                                                `json:"description"`
-		Principal   *UploadProjectAvatar200JSONResponseBody_RollbackDescription_Principal `json:"principal,omitempty"`
-
-		// UserId The ID of the user who rolled back the project, when the principal was a user.
-		UserId *string `json:"userId,omitempty"`
-
-		// Username The username of the user who rolled back the project, when the principal was a user.
-		Username *string `json:"username,omitempty"`
-	} `json:"rollbackDescription,omitempty"`
-
-	// RollingRelease Project-level rolling release configuration that defines how deployments should be gradually rolled out
-	RollingRelease *struct {
-		// CanaryResponseHeader Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted.
-		//
-		// Example: false
-		CanaryResponseHeader *UploadProjectAvatar200JSONResponseBodyRollingReleaseCanaryResponseHeader `json:"canaryResponseHeader,omitempty"`
-
-		// Stages An array of all the stages required during a deployment release. Each stage defines a target percentage and advancement rules. The final stage must always have targetPercentage: 100.
-		Stages *[]struct {
-			// Duration Duration in minutes for automatic advancement to the next stage
-			//
-			// Example: 600
-			Duration *float32 `json:"duration,omitempty"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *UploadProjectAvatar200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			//
-			// Example: false
-			RequireApproval *UploadProjectAvatar200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval,omitempty"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"stages,omitempty"`
-
-		// Target The environment that the release targets, currently only supports production. Adding in case we want to configure with alias groups or custom environments.
-		//
-		// Example: production
-		Target string `json:"target"`
-	} `json:"rollingRelease,omitempty"`
-	RootDirectory *string `json:"rootDirectory,omitempty"`
-	Sandbox       *struct {
-		FailoverRegions *[]UploadProjectAvatar200JSONResponseBodySandboxFailoverRegions `json:"failoverRegions,omitempty"`
-		Region          *UploadProjectAvatar200JSONResponseBodySandboxRegion            `json:"region,omitempty"`
-	} `json:"sandbox,omitempty"`
-	Security *struct {
-		AttackModeActiveUntil  *float32                                                              `json:"attackModeActiveUntil,omitempty"`
-		AttackModeEnabled      *UploadProjectAvatar200JSONResponseBodySecurityAttackModeEnabled      `json:"attackModeEnabled,omitempty"`
-		AttackModeUpdatedAt    *float32                                                              `json:"attackModeUpdatedAt,omitempty"`
-		BotIdEnabled           *UploadProjectAvatar200JSONResponseBodySecurityBotIdEnabled           `json:"botIdEnabled,omitempty"`
-		FirewallBypassIps      *[]string                                                             `json:"firewallBypassIps,omitempty"`
-		FirewallConfigVersion  *float32                                                              `json:"firewallConfigVersion,omitempty"`
-		FirewallEnabled        *UploadProjectAvatar200JSONResponseBodySecurityFirewallEnabled        `json:"firewallEnabled,omitempty"`
-		FirewallSeawallEnabled *UploadProjectAvatar200JSONResponseBodySecurityFirewallSeawallEnabled `json:"firewallSeawallEnabled,omitempty"`
-		FirewallUpdatedAt      *float32                                                              `json:"firewallUpdatedAt,omitempty"`
-		Ja3Enabled             *UploadProjectAvatar200JSONResponseBodySecurityJa3Enabled             `json:"ja3Enabled,omitempty"`
-		Ja4Enabled             *UploadProjectAvatar200JSONResponseBodySecurityJa4Enabled             `json:"ja4Enabled,omitempty"`
-		LogHeaders             *UploadProjectAvatar200JSONResponseBody_Security_LogHeaders           `json:"log_headers,omitempty"`
-		ManagedRules           *struct {
-			AiBots struct {
-				Action *UploadProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsAction `json:"action,omitempty"`
-				Active UploadProjectAvatar200JSONResponseBodySecurityManagedRulesAiBotsActive  `json:"active"`
-			} `json:"ai_bots"`
-			BotFilter struct {
-				Action *UploadProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterAction `json:"action,omitempty"`
-				Active UploadProjectAvatar200JSONResponseBodySecurityManagedRulesBotFilterActive  `json:"active"`
-			} `json:"bot_filter"`
-			Owasp struct {
-				Action *UploadProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspAction `json:"action,omitempty"`
-				Active UploadProjectAvatar200JSONResponseBodySecurityManagedRulesOwaspActive  `json:"active"`
-			} `json:"owasp"`
-			TrafficSources struct {
-				Action *UploadProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesAction `json:"action,omitempty"`
-				Active UploadProjectAvatar200JSONResponseBodySecurityManagedRulesTrafficSourcesActive  `json:"active"`
-			} `json:"traffic_sources"`
-			VercelRuleset struct {
-				Action *UploadProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetAction `json:"action,omitempty"`
-				Active UploadProjectAvatar200JSONResponseBodySecurityManagedRulesVercelRulesetActive  `json:"active"`
-			} `json:"vercel_ruleset"`
-		} `json:"managedRules,omitempty"`
-
-		// PageIntegrityEnabled Whether Page Integrity is enabled for this project. Used by the metadata service to gate DynamoDB lookups against the page-integrity-inventory table.
-		PageIntegrityEnabled *UploadProjectAvatar200JSONResponseBodySecurityPageIntegrityEnabled `json:"pageIntegrityEnabled,omitempty"`
-		Rulesets             *map[string]struct {
-			Action         UploadProjectAvatar200JSONResponseBodySecurityRulesetsAction         `json:"action"`
-			ActionDuration *string                                                              `json:"actionDuration,omitempty"`
-			BypassSystem   *UploadProjectAvatar200JSONResponseBodySecurityRulesetsBypassSystem  `json:"bypassSystem,omitempty"`
-			LogHeaders     *UploadProjectAvatar200JSONResponseBody_Security_Rulesets_LogHeaders `json:"logHeaders,omitempty"`
-			RateLimit      *struct {
-				Action *UploadProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAction `json:"action,omitempty"`
-				Algo   UploadProjectAvatar200JSONResponseBodySecurityRulesetsRateLimitAlgo    `json:"algo"`
-				Keys   []string                                                               `json:"keys"`
-				Limit  float32                                                                `json:"limit"`
-				Window float32                                                                `json:"window"`
-			} `json:"rateLimit,omitempty"`
-			Redirect *struct {
-				Location  string                                                                  `json:"location"`
-				Permanent UploadProjectAvatar200JSONResponseBodySecurityRulesetsRedirectPermanent `json:"permanent"`
-			} `json:"redirect,omitempty"`
-		} `json:"rulesets,omitempty"`
-	} `json:"security,omitempty"`
-	ServerlessFunctionZeroConfigFailover *UploadProjectAvatar200JSONResponseBodyServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
-	Services                             *[]struct {
-		// Framework Framework slug, when the service has one (omitted otherwise).
-		Framework *UploadProjectAvatar200JSONResponseBodyServicesFramework `json:"framework,omitempty"`
-
-		// Runtime Generic runtime, e.g. 'node' | 'python' | 'go' | 'ruby' | 'rust' (Service.runtime). Omitted for static builds.
-		Runtime *string `json:"runtime,omitempty"`
-
-		// ServiceName Service name from the deployment (Service.name).
-		ServiceName string `json:"serviceName"`
-
-		// ServiceType Service kind (Service.type). Omitted for schemas that do not define one.
-		ServiceType *UploadProjectAvatar200JSONResponseBodyServicesServiceType `json:"serviceType,omitempty"`
-	} `json:"services,omitempty"`
-	SkewProtectionAllowedDomains    *[]string                                                              `json:"skewProtectionAllowedDomains,omitempty"`
-	SkewProtectionBoundaryAt        *float32                                                               `json:"skewProtectionBoundaryAt,omitempty"`
-	SkewProtectionMaxAge            *float32                                                               `json:"skewProtectionMaxAge,omitempty"`
-	SkipGitConnectDuringLink        *UploadProjectAvatar200JSONResponseBodySkipGitConnectDuringLink        `json:"skipGitConnectDuringLink,omitempty"`
-	SourceFilesOutsideRootDirectory *UploadProjectAvatar200JSONResponseBodySourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
-	SpeedInsights                   *struct {
-		CanceledAt *float32 `json:"canceledAt,omitempty"`
-
-		// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
-		DataReceivedAt *float32                                                    `json:"dataReceivedAt,omitempty"`
-		DisabledAt     *float32                                                    `json:"disabledAt,omitempty"`
-		EnabledAt      *float32                                                    `json:"enabledAt,omitempty"`
-		HasData        *UploadProjectAvatar200JSONResponseBodySpeedInsightsHasData `json:"hasData,omitempty"`
-		Id             string                                                      `json:"id"`
-		PaidAt         *float32                                                    `json:"paidAt,omitempty"`
-	} `json:"speedInsights,omitempty"`
-	SsoProtection *struct {
-		April2026SecurityIncidentMigrationAppliedFrom *UploadProjectAvatar200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-		Cve55182MigrationAppliedFrom                  *UploadProjectAvatar200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-		DeploymentType                                UploadProjectAvatar200JSONResponseBodySsoProtectionDeploymentType                                 `json:"deploymentType"`
-	} `json:"ssoProtection,omitempty"`
-	StaticIps *struct {
-		Builds  UploadProjectAvatar200JSONResponseBodyStaticIpsBuilds  `json:"builds"`
-		Enabled UploadProjectAvatar200JSONResponseBodyStaticIpsEnabled `json:"enabled"`
-		Regions []string                                               `json:"regions"`
-	} `json:"staticIps,omitempty"`
-	Targets *map[string]*struct {
-		Alias         *[]string                                                     `json:"alias,omitempty"`
-		AliasAssigned *UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned `json:"aliasAssigned,omitempty"`
-		AliasError    *struct {
-			Code    string `json:"code"`
-			Message string `json:"message"`
-		} `json:"aliasError,omitempty"`
-		AliasFinal       *string   `json:"aliasFinal,omitempty"`
-		AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-		BranchMatcher    *struct {
-			// Pattern The pattern to match against branch names
-			Pattern string `json:"pattern"`
-
-			// Type The type of matching to perform
-			Type UploadProjectAvatar200JSONResponseBodyTargetsBranchMatcherType `json:"type"`
-		} `json:"branchMatcher,omitempty"`
-		BuildingAt *float32 `json:"buildingAt,omitempty"`
-		Builds     *[]struct {
-			Dest *string `json:"dest,omitempty"`
-			Src  *string `json:"src,omitempty"`
-			Use  string  `json:"use"`
-		} `json:"builds,omitempty"`
-		ChecksConclusion       *UploadProjectAvatar200JSONResponseBodyTargetsChecksConclusion     `json:"checksConclusion,omitempty"`
-		ChecksState            *UploadProjectAvatar200JSONResponseBodyTargetsChecksState          `json:"checksState,omitempty"`
-		ConnectBuildsEnabled   *UploadProjectAvatar200JSONResponseBodyTargetsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-		ConnectConfigurationId *string                                                            `json:"connectConfigurationId,omitempty"`
-		CreatedAt              float32                                                            `json:"createdAt"`
-		CreatedIn              string                                                             `json:"createdIn"`
-		Creator                *struct {
-			Email       string  `json:"email"`
-			GithubLogin *string `json:"githubLogin,omitempty"`
-			GitlabLogin *string `json:"gitlabLogin,omitempty"`
-			Uid         string  `json:"uid"`
-			Username    string  `json:"username"`
-		} `json:"creator"`
-		DeletedAt          *float32                                             `json:"deletedAt,omitempty"`
-		DeploymentHostname string                                               `json:"deploymentHostname"`
-		Forced             *UploadProjectAvatar200JSONResponseBodyTargetsForced `json:"forced,omitempty"`
-		Id                 string                                               `json:"id"`
-		Meta               *map[string]string                                   `json:"meta,omitempty"`
-		MonorepoManager    *string                                              `json:"monorepoManager,omitempty"`
-		Name               string                                               `json:"name"`
-		OidcTokenClaims    *struct {
-			Aud                 string    `json:"aud"`
-			CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-			DeploymentId        *string   `json:"deployment_id,omitempty"`
-			Environment         string    `json:"environment"`
-			Iss                 string    `json:"iss"`
-			MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-			Owner               string    `json:"owner"`
-			OwnerId             string    `json:"owner_id"`
-			Plan                *string   `json:"plan,omitempty"`
-			Project             string    `json:"project"`
-			ProjectId           string    `json:"project_id"`
-			Scope               string    `json:"scope"`
-			Sub                 string    `json:"sub"`
-		} `json:"oidcTokenClaims,omitempty"`
-		Plan UploadProjectAvatar200JSONResponseBodyTargetsPlan `json:"plan"`
-
-		// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-		//
-		// Example: false
-		PreviewCommentsEnabled *UploadProjectAvatar200JSONResponseBodyTargetsPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-		Private                UploadProjectAvatar200JSONResponseBodyTargetsPrivate                 `json:"private"`
-		ReadyAt                *float32                                                             `json:"readyAt,omitempty"`
-		ReadyState             UploadProjectAvatar200JSONResponseBodyTargetsReadyState              `json:"readyState"`
-		ReadySubstate          *UploadProjectAvatar200JSONResponseBodyTargetsReadySubstate          `json:"readySubstate,omitempty"`
-		RequestedAt            *float32                                                             `json:"requestedAt,omitempty"`
-		Target                 *string                                                              `json:"target,omitempty"`
-		TeamId                 *string                                                              `json:"teamId,omitempty"`
-		Type                   UploadProjectAvatar200JSONResponseBodyTargetsType                    `json:"type"`
-		Url                    string                                                               `json:"url"`
-
-		// UserId Present for user creators; omitted for app/integration/system creators.
-		UserId    *string                                                 `json:"userId,omitempty"`
-		WithCache *UploadProjectAvatar200JSONResponseBodyTargetsWithCache `json:"withCache,omitempty"`
-	} `json:"targets,omitempty"`
-	Tier    *UploadProjectAvatar200JSONResponseBodyTier `json:"tier,omitempty"`
-	Tracing *struct {
-		Domains       *string   `json:"domains,omitempty"`
-		IgnorePaths   *[]string `json:"ignorePaths,omitempty"`
-		SamplingRules *[]struct {
-			// Destination Which tracing destination this rule applies to. `internal` is the hidden Vercel production-tracing drain (internal delivery); `external` is any customer-configured drain. Derived from the owning drain's delivery type when project tracing is computed; absent on configs persisted before this field existed.
-			Destination *UploadProjectAvatar200JSONResponseBodyTracingSamplingRulesDestination `json:"destination,omitempty"`
-			Env         *UploadProjectAvatar200JSONResponseBodyTracingSamplingRulesEnv         `json:"env,omitempty"`
-			Rate        float32                                                                `json:"rate"`
-			RequestPath *string                                                                `json:"requestPath,omitempty"`
-		} `json:"samplingRules,omitempty"`
-	} `json:"tracing,omitempty"`
-	TransferCompletedAt      *float32                                           `json:"transferCompletedAt,omitempty"`
-	TransferStartedAt        *float32                                           `json:"transferStartedAt,omitempty"`
-	TransferToAccountId      *string                                            `json:"transferToAccountId,omitempty"`
-	TransferredFromAccountId *string                                            `json:"transferredFromAccountId,omitempty"`
-	TrustedIps               *UploadProjectAvatar200JSONResponseBody_TrustedIps `json:"trustedIps,omitempty"`
-	TrustedSources           *struct {
-		// EnableVercelCiSameRepository Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
-		EnableVercelCiSameRepository *UploadProjectAvatar200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository `json:"enableVercelCiSameRepository,omitempty"`
-		OidcProviders                *map[string][]struct {
-			Claims map[string][]string                                                    `json:"claims"`
-			Label  *string                                                                `json:"label,omitempty"`
-			To     UploadProjectAvatar200JSONResponseBody_TrustedSources_OidcProviders_To `json:"to"`
-		} `json:"oidcProviders,omitempty"`
-		Projects *map[string]struct {
-			// CustomAllow Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
-			CustomAllow *[]struct {
-				From UploadProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From `json:"from"`
-				To   UploadProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To   `json:"to"`
-			} `json:"customAllow,omitempty"`
-			Label *string `json:"label,omitempty"`
-		} `json:"projects,omitempty"`
-	} `json:"trustedSources,omitempty"`
-	UpdatedAt   *float32 `json:"updatedAt,omitempty"`
-	UsageStatus *struct {
-		// BypassThrottleUntil Timestamp until which throttling is bypassed (project pays list rates for overage).
-		BypassThrottleUntil *float32 `json:"bypassThrottleUntil,omitempty"`
-
-		// ExceededAllowanceUntil Timestamp until which the project has exceeded its CDN allowance.
-		ExceededAllowanceUntil *float32 `json:"exceededAllowanceUntil,omitempty"`
-
-		// Kind Billing mode. Always 'flat' for flat-rate projects.
-		Kind UploadProjectAvatar200JSONResponseBodyUsageStatusKind `json:"kind"`
-
-		// TeamThrottled Synced from `team.billing.usageStatus.throttled`. When `true`, the team has throttled all of its projects regardless of `throttled`. The effective throttle the CDN enforces is `throttled || teamThrottled`.
-		TeamThrottled *UploadProjectAvatar200JSONResponseBodyUsageStatusTeamThrottled `json:"teamThrottled,omitempty"`
-
-		// Throttled Per-project throttle, set explicitly for this project (e.g. via the per-project Flat Rate CDN endpoint).
-		Throttled *UploadProjectAvatar200JSONResponseBodyUsageStatusThrottled `json:"throttled,omitempty"`
-	} `json:"usageStatus,omitempty"`
-	V0          *UploadProjectAvatar200JSONResponseBodyV0        `json:"v0,omitempty"`
-	V0Created   *UploadProjectAvatar200JSONResponseBodyV0Created `json:"v0Created,omitempty"`
-	VercelFlags *struct {
-		// EnabledAt When Flags were enabled for the project, taken from the Flags settings row's `createdAt`. Recorded by `@api/api-feature-flags` on flags sync.
-		EnabledAt *float32 `json:"enabledAt,omitempty"`
-	} `json:"vercelFlags,omitempty"`
-	WebAnalytics *struct {
-		CanceledAt *float32                                                   `json:"canceledAt,omitempty"`
-		DisabledAt *float32                                                   `json:"disabledAt,omitempty"`
-		EnabledAt  *float32                                                   `json:"enabledAt,omitempty"`
-		HasData    *UploadProjectAvatar200JSONResponseBodyWebAnalyticsHasData `json:"hasData,omitempty"`
-		Id         string                                                     `json:"id"`
-	} `json:"webAnalytics,omitempty"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r UploadProjectAvatarResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UploadProjectAvatarResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UploadProjectAvatarResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UploadProjectAvatarResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetProjectBoxesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Daemons []struct {
-			Config struct {
-				Command             *[]string                                                              `json:"command,omitempty"`
-				ConfiguredInstances *GetProjectBoxes200JSONResponseBody_Daemons_Config_ConfiguredInstances `json:"configuredInstances,omitempty"`
-				Image               struct {
-					Requested string `json:"requested"`
-					Resolved  string `json:"resolved"`
-				} `json:"image"`
-				Instances     GetProjectBoxes200JSONResponseBody_Daemons_Config_Instances `json:"instances"`
-				LivenessProbe *struct {
-					FailureThreshold *float32 `json:"failureThreshold,omitempty"`
-					HttpGet          struct {
-						Host        *string `json:"host,omitempty"`
-						HttpHeaders *[]struct {
-							Name  string `json:"name"`
-							Value string `json:"value"`
-						} `json:"httpHeaders,omitempty"`
-						Path   string                                                                    `json:"path"`
-						Port   float32                                                                   `json:"port"`
-						Scheme GetProjectBoxes200JSONResponseBodyDaemonsConfigLivenessProbeHttpGetScheme `json:"scheme"`
-					} `json:"httpGet"`
-					InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-					PeriodSeconds       *float32 `json:"periodSeconds,omitempty"`
-					SuccessThreshold    *float32 `json:"successThreshold,omitempty"`
-					TimeoutSeconds      *float32 `json:"timeoutSeconds,omitempty"`
-				} `json:"livenessProbe,omitempty"`
-				Resources struct {
-					Requests struct {
-						Memory string `json:"memory"`
-					} `json:"requests"`
-				} `json:"resources"`
-				TerminationGracePeriodSeconds *float32 `json:"terminationGracePeriodSeconds,omitempty"`
-			} `json:"config"`
-			CreatedAt string `json:"createdAt"`
-
-			// DeploymentId The deployment whose daemons this configuration comes from. Absent for daemons managed through the daemons API.
-			DeploymentId *string `json:"deploymentId,omitempty"`
-			Instances    struct {
-				Desired float32 `json:"desired"`
-				Items   []struct {
-					Alive         *GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsAlive `json:"alive,omitempty"`
-					Id            string                                                        `json:"id"`
-					Image         *string                                                       `json:"image,omitempty"`
-					LastCheckedAt *string                                                       `json:"lastCheckedAt,omitempty"`
-					MemoryMiB     *float32                                                      `json:"memoryMiB,omitempty"`
-
-					// Process Quick restarts of the user container in a row. Absent when there are none.
-					Process *struct {
-						CrashLooping GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsProcessCrashLooping `json:"crashLooping"`
-						LastExitCode *float32                                                                   `json:"lastExitCode,omitempty"`
-						Restarts     float32                                                                    `json:"restarts"`
-					} `json:"process,omitempty"`
-					Region    string  `json:"region"`
-					StartedAt string  `json:"startedAt"`
-					StoppedAt *string `json:"stoppedAt,omitempty"`
-				} `json:"items"`
-				Ready float32 `json:"ready"`
-				Total float32 `json:"total"`
-			} `json:"instances"`
-			Name      string                                           `json:"name"`
-			Scope     GetProjectBoxes200JSONResponseBody_Daemons_Scope `json:"scope"`
-			Status    GetProjectBoxes200JSONResponseBodyDaemonsStatus  `json:"status"`
-			UpdatedAt string                                           `json:"updatedAt"`
-		} `json:"daemons"`
-		Pagination struct {
-			Count float32 `json:"count"`
-			Next  *string `json:"next,omitempty"`
-		} `json:"pagination"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetProjectBoxesResponse) GetJSON200() *struct {
-	Daemons []struct {
-		Config struct {
-			Command             *[]string                                                              `json:"command,omitempty"`
-			ConfiguredInstances *GetProjectBoxes200JSONResponseBody_Daemons_Config_ConfiguredInstances `json:"configuredInstances,omitempty"`
-			Image               struct {
-				Requested string `json:"requested"`
-				Resolved  string `json:"resolved"`
-			} `json:"image"`
-			Instances     GetProjectBoxes200JSONResponseBody_Daemons_Config_Instances `json:"instances"`
-			LivenessProbe *struct {
-				FailureThreshold *float32 `json:"failureThreshold,omitempty"`
-				HttpGet          struct {
-					Host        *string `json:"host,omitempty"`
-					HttpHeaders *[]struct {
-						Name  string `json:"name"`
-						Value string `json:"value"`
-					} `json:"httpHeaders,omitempty"`
-					Path   string                                                                    `json:"path"`
-					Port   float32                                                                   `json:"port"`
-					Scheme GetProjectBoxes200JSONResponseBodyDaemonsConfigLivenessProbeHttpGetScheme `json:"scheme"`
-				} `json:"httpGet"`
-				InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-				PeriodSeconds       *float32 `json:"periodSeconds,omitempty"`
-				SuccessThreshold    *float32 `json:"successThreshold,omitempty"`
-				TimeoutSeconds      *float32 `json:"timeoutSeconds,omitempty"`
-			} `json:"livenessProbe,omitempty"`
-			Resources struct {
-				Requests struct {
-					Memory string `json:"memory"`
-				} `json:"requests"`
-			} `json:"resources"`
-			TerminationGracePeriodSeconds *float32 `json:"terminationGracePeriodSeconds,omitempty"`
-		} `json:"config"`
-		CreatedAt string `json:"createdAt"`
-
-		// DeploymentId The deployment whose daemons this configuration comes from. Absent for daemons managed through the daemons API.
-		DeploymentId *string `json:"deploymentId,omitempty"`
-		Instances    struct {
-			Desired float32 `json:"desired"`
-			Items   []struct {
-				Alive         *GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsAlive `json:"alive,omitempty"`
-				Id            string                                                        `json:"id"`
-				Image         *string                                                       `json:"image,omitempty"`
-				LastCheckedAt *string                                                       `json:"lastCheckedAt,omitempty"`
-				MemoryMiB     *float32                                                      `json:"memoryMiB,omitempty"`
-
-				// Process Quick restarts of the user container in a row. Absent when there are none.
-				Process *struct {
-					CrashLooping GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsProcessCrashLooping `json:"crashLooping"`
-					LastExitCode *float32                                                                   `json:"lastExitCode,omitempty"`
-					Restarts     float32                                                                    `json:"restarts"`
-				} `json:"process,omitempty"`
-				Region    string  `json:"region"`
-				StartedAt string  `json:"startedAt"`
-				StoppedAt *string `json:"stoppedAt,omitempty"`
-			} `json:"items"`
-			Ready float32 `json:"ready"`
-			Total float32 `json:"total"`
-		} `json:"instances"`
-		Name      string                                           `json:"name"`
-		Scope     GetProjectBoxes200JSONResponseBody_Daemons_Scope `json:"scope"`
-		Status    GetProjectBoxes200JSONResponseBodyDaemonsStatus  `json:"status"`
-		UpdatedAt string                                           `json:"updatedAt"`
-	} `json:"daemons"`
-	Pagination struct {
-		Count float32 `json:"count"`
-		Next  *string `json:"next,omitempty"`
-	} `json:"pagination"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetProjectBoxesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetProjectBoxesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetProjectBoxesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetProjectBoxesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PutProjectDaemonInstancesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Ok PutProjectDaemonInstances200JSONResponseBodyOk `json:"ok"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r PutProjectDaemonInstancesResponse) GetJSON200() *struct {
-	Ok PutProjectDaemonInstances200JSONResponseBodyOk `json:"ok"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r PutProjectDaemonInstancesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PutProjectDaemonInstancesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PutProjectDaemonInstancesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PutProjectDaemonInstancesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RestartProjectDaemonInstanceResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON202 the response for an HTTP 202 `application/json` response
-	JSON202 *struct {
-		Ok RestartProjectDaemonInstance202JSONResponseBodyOk `json:"ok"`
-	}
-}
-
-// GetJSON202 returns the response for an HTTP 202 `application/json` response
-func (r RestartProjectDaemonInstanceResponse) GetJSON202() *struct {
-	Ok RestartProjectDaemonInstance202JSONResponseBodyOk `json:"ok"`
-} {
-	return r.JSON202
-}
-
-// GetBody returns the raw response body bytes
-func (r RestartProjectDaemonInstanceResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RestartProjectDaemonInstanceResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RestartProjectDaemonInstanceResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RestartProjectDaemonInstanceResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type MoveProjectDomainResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		ApexName            string                                                  `json:"apexName"`
-		CreatedAt           *float32                                                `json:"createdAt,omitempty"`
-		CustomEnvironmentId *string                                                 `json:"customEnvironmentId,omitempty"`
-		GitBranch           *string                                                 `json:"gitBranch,omitempty"`
-		Name                string                                                  `json:"name"`
-		ProjectId           string                                                  `json:"projectId"`
-		Redirect            *string                                                 `json:"redirect,omitempty"`
-		RedirectStatusCode  *MoveProjectDomain200JSONResponseBodyRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-		UpdatedAt           *float32                                                `json:"updatedAt,omitempty"`
-
-		// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
-		Verification *[]struct {
-			Domain string `json:"domain"`
-			Reason string `json:"reason"`
-			Type   string `json:"type"`
-			Value  string `json:"value"`
-		} `json:"verification,omitempty"`
-
-		// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
-		Verified MoveProjectDomain200JSONResponseBodyVerified `json:"verified"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r MoveProjectDomainResponse) GetJSON200() *struct {
-	ApexName            string                                                  `json:"apexName"`
-	CreatedAt           *float32                                                `json:"createdAt,omitempty"`
-	CustomEnvironmentId *string                                                 `json:"customEnvironmentId,omitempty"`
-	GitBranch           *string                                                 `json:"gitBranch,omitempty"`
-	Name                string                                                  `json:"name"`
-	ProjectId           string                                                  `json:"projectId"`
-	Redirect            *string                                                 `json:"redirect,omitempty"`
-	RedirectStatusCode  *MoveProjectDomain200JSONResponseBodyRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-	UpdatedAt           *float32                                                `json:"updatedAt,omitempty"`
-
-	// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
-	Verification *[]struct {
-		Domain string `json:"domain"`
-		Reason string `json:"reason"`
-		Type   string `json:"type"`
-		Value  string `json:"value"`
-	} `json:"verification,omitempty"`
-
-	// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
-	Verified MoveProjectDomain200JSONResponseBodyVerified `json:"verified"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r MoveProjectDomainResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r MoveProjectDomainResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r MoveProjectDomainResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r MoveProjectDomainResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type BatchRemoveProjectEnvResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Deleted float32  `json:"deleted"`
-		Ids     []string `json:"ids"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r BatchRemoveProjectEnvResponse) GetJSON200() *struct {
-	Deleted float32  `json:"deleted"`
-	Ids     []string `json:"ids"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r BatchRemoveProjectEnvResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r BatchRemoveProjectEnvResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r BatchRemoveProjectEnvResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r BatchRemoveProjectEnvResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetProjectEnvResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetProjectEnv200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetProjectEnvResponse) GetJSON200() *GetProjectEnv200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetProjectEnvResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetProjectEnvResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetProjectEnvResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetProjectEnvResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetProjectMembersResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetProjectMembers200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetProjectMembersResponse) GetJSON200() *GetProjectMembers200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetProjectMembersResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetProjectMembersResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetProjectMembersResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetProjectMembersResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AddProjectMemberResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Id string `json:"id"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r AddProjectMemberResponse) GetJSON200() *struct {
-	Id string `json:"id"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r AddProjectMemberResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AddProjectMemberResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AddProjectMemberResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AddProjectMemberResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RemoveProjectMemberResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Id string `json:"id"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RemoveProjectMemberResponse) GetJSON200() *struct {
-	Id string `json:"id"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r RemoveProjectMemberResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RemoveProjectMemberResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RemoveProjectMemberResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RemoveProjectMemberResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateProjectProtectionBypassResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		ProtectionBypass *map[string]UpdateProjectProtectionBypass200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateProjectProtectionBypassResponse) GetJSON200() *struct {
-	ProtectionBypass *map[string]UpdateProjectProtectionBypass200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateProjectProtectionBypassResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateProjectProtectionBypassResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateProjectProtectionBypassResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateProjectProtectionBypassResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetRollingReleaseResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-		RollingRelease *struct {
-			// ActiveStage The currently active stage, null if the rollout is aborted
-			//
-			// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-			ActiveStage *struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"activeStage"`
-
-			// AdvancementType The advancement type of the rolling release
-			//
-			// Example: manual-approval
-			AdvancementType GetRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-			// CanaryDeployment The canary deployment being rolled out
-			//
-			// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-			CanaryDeployment *struct {
-				// CreatedAt A number containing the date when the deployment was created in milliseconds
-				//
-				// Example: 1540257589405
-				CreatedAt float32 `json:"createdAt"`
-
-				// Id A string holding the unique ID of the deployment
-				//
-				// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-				Id string `json:"id"`
-
-				// Name The name of the project associated with the deployment at the time that the deployment was created
-				//
-				// Example: my-project
-				Name string `json:"name"`
-
-				// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-				//
-				// Example: READY
-				ReadyState   GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-				ReadyStateAt *float32                                                                     `json:"readyStateAt,omitempty"`
-
-				// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-				//
-				// Example: cli
-				Source *GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-				// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-				Target *GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-				// Url A string with the unique URL of the deployment
-				//
-				// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-				Url string `json:"url"`
-			} `json:"canaryDeployment"`
-
-			// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-			CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-			// CurrentDeployment The current deployment receiving production traffic
-			//
-			// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-			CurrentDeployment *struct {
-				// CreatedAt A number containing the date when the deployment was created in milliseconds
-				//
-				// Example: 1540257589405
-				CreatedAt float32 `json:"createdAt"`
-
-				// Id A string holding the unique ID of the deployment
-				//
-				// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-				Id string `json:"id"`
-
-				// Name The name of the project associated with the deployment at the time that the deployment was created
-				//
-				// Example: my-project
-				Name string `json:"name"`
-
-				// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-				//
-				// Example: READY
-				ReadyState   GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-				ReadyStateAt *float32                                                                      `json:"readyStateAt,omitempty"`
-
-				// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-				//
-				// Example: cli
-				Source *GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-				// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-				Target *GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-				// Url A string with the unique URL of the deployment
-				//
-				// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-				Url string `json:"url"`
-			} `json:"currentDeployment"`
-
-			// NextStage The next stage to be activated, null if not in ACTIVE state
-			//
-			// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-			NextStage *struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"nextStage"`
-
-			// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-			//
-			// Example: dpl_ghi789
-			QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-			// Stages All stages configured for this rolling release
-			//
-			// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-			Stages []struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"stages"`
-
-			// StartedAt Unix timestamp in milliseconds when the rolling release started
-			//
-			// Example: 1716210500000
-			StartedAt float32 `json:"startedAt"`
-
-			// State The current state of the rolling release
-			//
-			// Example: ACTIVE
-			State GetRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
-
-			// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-			Substate *GetRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-			// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-			//
-			// Example: 1716210600000
-			UpdatedAt float32 `json:"updatedAt"`
-		} `json:"rollingRelease"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetRollingReleaseResponse) GetJSON200() *struct {
-	// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-	RollingRelease *struct {
-		// ActiveStage The currently active stage, null if the rollout is aborted
-		//
-		// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-		ActiveStage *struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"activeStage"`
-
-		// AdvancementType The advancement type of the rolling release
-		//
-		// Example: manual-approval
-		AdvancementType GetRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-		// CanaryDeployment The canary deployment being rolled out
-		//
-		// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-		CanaryDeployment *struct {
-			// CreatedAt A number containing the date when the deployment was created in milliseconds
-			//
-			// Example: 1540257589405
-			CreatedAt float32 `json:"createdAt"`
-
-			// Id A string holding the unique ID of the deployment
-			//
-			// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-			Id string `json:"id"`
-
-			// Name The name of the project associated with the deployment at the time that the deployment was created
-			//
-			// Example: my-project
-			Name string `json:"name"`
-
-			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-			//
-			// Example: READY
-			ReadyState   GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-			ReadyStateAt *float32                                                                     `json:"readyStateAt,omitempty"`
-
-			// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-			//
-			// Example: cli
-			Source *GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-			// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-			Target *GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-			// Url A string with the unique URL of the deployment
-			//
-			// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-			Url string `json:"url"`
-		} `json:"canaryDeployment"`
-
-		// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-		CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-		// CurrentDeployment The current deployment receiving production traffic
-		//
-		// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-		CurrentDeployment *struct {
-			// CreatedAt A number containing the date when the deployment was created in milliseconds
-			//
-			// Example: 1540257589405
-			CreatedAt float32 `json:"createdAt"`
-
-			// Id A string holding the unique ID of the deployment
-			//
-			// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-			Id string `json:"id"`
-
-			// Name The name of the project associated with the deployment at the time that the deployment was created
-			//
-			// Example: my-project
-			Name string `json:"name"`
-
-			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-			//
-			// Example: READY
-			ReadyState   GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-			ReadyStateAt *float32                                                                      `json:"readyStateAt,omitempty"`
-
-			// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-			//
-			// Example: cli
-			Source *GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-			// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-			Target *GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-			// Url A string with the unique URL of the deployment
-			//
-			// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-			Url string `json:"url"`
-		} `json:"currentDeployment"`
-
-		// NextStage The next stage to be activated, null if not in ACTIVE state
-		//
-		// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-		NextStage *struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"nextStage"`
-
-		// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-		//
-		// Example: dpl_ghi789
-		QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-		// Stages All stages configured for this rolling release
-		//
-		// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-		Stages []struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"stages"`
-
-		// StartedAt Unix timestamp in milliseconds when the rolling release started
-		//
-		// Example: 1716210500000
-		StartedAt float32 `json:"startedAt"`
-
-		// State The current state of the rolling release
-		//
-		// Example: ACTIVE
-		State GetRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
-
-		// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-		Substate *GetRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-		// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-		//
-		// Example: 1716210600000
-		UpdatedAt float32 `json:"updatedAt"`
-	} `json:"rollingRelease"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetRollingReleaseResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetRollingReleaseResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetRollingReleaseResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetRollingReleaseResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ApproveRollingReleaseStageResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-		RollingRelease *struct {
-			// ActiveStage The currently active stage, null if the rollout is aborted
-			//
-			// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-			ActiveStage *struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"activeStage"`
-
-			// AdvancementType The advancement type of the rolling release
-			//
-			// Example: manual-approval
-			AdvancementType ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-			// CanaryDeployment The canary deployment being rolled out
-			//
-			// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-			CanaryDeployment *struct {
-				// CreatedAt A number containing the date when the deployment was created in milliseconds
-				//
-				// Example: 1540257589405
-				CreatedAt float32 `json:"createdAt"`
-
-				// Id A string holding the unique ID of the deployment
-				//
-				// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-				Id string `json:"id"`
-
-				// Name The name of the project associated with the deployment at the time that the deployment was created
-				//
-				// Example: my-project
-				Name string `json:"name"`
-
-				// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-				//
-				// Example: READY
-				ReadyState   ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-				ReadyStateAt *float32                                                                              `json:"readyStateAt,omitempty"`
-
-				// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-				//
-				// Example: cli
-				Source *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-				// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-				Target *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-				// Url A string with the unique URL of the deployment
-				//
-				// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-				Url string `json:"url"`
-			} `json:"canaryDeployment"`
-
-			// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-			CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-			// CurrentDeployment The current deployment receiving production traffic
-			//
-			// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-			CurrentDeployment *struct {
-				// CreatedAt A number containing the date when the deployment was created in milliseconds
-				//
-				// Example: 1540257589405
-				CreatedAt float32 `json:"createdAt"`
-
-				// Id A string holding the unique ID of the deployment
-				//
-				// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-				Id string `json:"id"`
-
-				// Name The name of the project associated with the deployment at the time that the deployment was created
-				//
-				// Example: my-project
-				Name string `json:"name"`
-
-				// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-				//
-				// Example: READY
-				ReadyState   ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-				ReadyStateAt *float32                                                                               `json:"readyStateAt,omitempty"`
-
-				// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-				//
-				// Example: cli
-				Source *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-				// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-				Target *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-				// Url A string with the unique URL of the deployment
-				//
-				// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-				Url string `json:"url"`
-			} `json:"currentDeployment"`
-
-			// NextStage The next stage to be activated, null if not in ACTIVE state
-			//
-			// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-			NextStage *struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"nextStage"`
-
-			// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-			//
-			// Example: dpl_ghi789
-			QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-			// Stages All stages configured for this rolling release
-			//
-			// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-			Stages []struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"stages"`
-
-			// StartedAt Unix timestamp in milliseconds when the rolling release started
-			//
-			// Example: 1716210500000
-			StartedAt float32 `json:"startedAt"`
-
-			// State The current state of the rolling release
-			//
-			// Example: ACTIVE
-			State ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseState `json:"state"`
-
-			// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-			Substate *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-			// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-			//
-			// Example: 1716210600000
-			UpdatedAt float32 `json:"updatedAt"`
-		} `json:"rollingRelease"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ApproveRollingReleaseStageResponse) GetJSON200() *struct {
-	// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-	RollingRelease *struct {
-		// ActiveStage The currently active stage, null if the rollout is aborted
-		//
-		// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-		ActiveStage *struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"activeStage"`
-
-		// AdvancementType The advancement type of the rolling release
-		//
-		// Example: manual-approval
-		AdvancementType ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-		// CanaryDeployment The canary deployment being rolled out
-		//
-		// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-		CanaryDeployment *struct {
-			// CreatedAt A number containing the date when the deployment was created in milliseconds
-			//
-			// Example: 1540257589405
-			CreatedAt float32 `json:"createdAt"`
-
-			// Id A string holding the unique ID of the deployment
-			//
-			// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-			Id string `json:"id"`
-
-			// Name The name of the project associated with the deployment at the time that the deployment was created
-			//
-			// Example: my-project
-			Name string `json:"name"`
-
-			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-			//
-			// Example: READY
-			ReadyState   ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-			ReadyStateAt *float32                                                                              `json:"readyStateAt,omitempty"`
-
-			// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-			//
-			// Example: cli
-			Source *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-			// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-			Target *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-			// Url A string with the unique URL of the deployment
-			//
-			// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-			Url string `json:"url"`
-		} `json:"canaryDeployment"`
-
-		// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-		CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-		// CurrentDeployment The current deployment receiving production traffic
-		//
-		// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-		CurrentDeployment *struct {
-			// CreatedAt A number containing the date when the deployment was created in milliseconds
-			//
-			// Example: 1540257589405
-			CreatedAt float32 `json:"createdAt"`
-
-			// Id A string holding the unique ID of the deployment
-			//
-			// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-			Id string `json:"id"`
-
-			// Name The name of the project associated with the deployment at the time that the deployment was created
-			//
-			// Example: my-project
-			Name string `json:"name"`
-
-			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-			//
-			// Example: READY
-			ReadyState   ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-			ReadyStateAt *float32                                                                               `json:"readyStateAt,omitempty"`
-
-			// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-			//
-			// Example: cli
-			Source *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-			// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-			Target *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-			// Url A string with the unique URL of the deployment
-			//
-			// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-			Url string `json:"url"`
-		} `json:"currentDeployment"`
-
-		// NextStage The next stage to be activated, null if not in ACTIVE state
-		//
-		// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-		NextStage *struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"nextStage"`
-
-		// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-		//
-		// Example: dpl_ghi789
-		QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-		// Stages All stages configured for this rolling release
-		//
-		// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-		Stages []struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"stages"`
-
-		// StartedAt Unix timestamp in milliseconds when the rolling release started
-		//
-		// Example: 1716210500000
-		StartedAt float32 `json:"startedAt"`
-
-		// State The current state of the rolling release
-		//
-		// Example: ACTIVE
-		State ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseState `json:"state"`
-
-		// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-		Substate *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-		// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-		//
-		// Example: 1716210600000
-		UpdatedAt float32 `json:"updatedAt"`
-	} `json:"rollingRelease"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ApproveRollingReleaseStageResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ApproveRollingReleaseStageResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ApproveRollingReleaseStageResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ApproveRollingReleaseStageResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetRollingReleaseBillingStatusResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetRollingReleaseBillingStatus200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetRollingReleaseBillingStatusResponse) GetJSON200() *GetRollingReleaseBillingStatus200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetRollingReleaseBillingStatusResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetRollingReleaseBillingStatusResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetRollingReleaseBillingStatusResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetRollingReleaseBillingStatusResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CompleteRollingReleaseResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-		RollingRelease *struct {
-			// ActiveStage The currently active stage, null if the rollout is aborted
-			//
-			// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-			ActiveStage *struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"activeStage"`
-
-			// AdvancementType The advancement type of the rolling release
-			//
-			// Example: manual-approval
-			AdvancementType CompleteRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-			// CanaryDeployment The canary deployment being rolled out
-			//
-			// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-			CanaryDeployment *struct {
-				// CreatedAt A number containing the date when the deployment was created in milliseconds
-				//
-				// Example: 1540257589405
-				CreatedAt float32 `json:"createdAt"`
-
-				// Id A string holding the unique ID of the deployment
-				//
-				// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-				Id string `json:"id"`
-
-				// Name The name of the project associated with the deployment at the time that the deployment was created
-				//
-				// Example: my-project
-				Name string `json:"name"`
-
-				// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-				//
-				// Example: READY
-				ReadyState   CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-				ReadyStateAt *float32                                                                          `json:"readyStateAt,omitempty"`
-
-				// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-				//
-				// Example: cli
-				Source *CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-				// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-				Target *CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-				// Url A string with the unique URL of the deployment
-				//
-				// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-				Url string `json:"url"`
-			} `json:"canaryDeployment"`
-
-			// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-			CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-			// CurrentDeployment The current deployment receiving production traffic
-			//
-			// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-			CurrentDeployment *struct {
-				// CreatedAt A number containing the date when the deployment was created in milliseconds
-				//
-				// Example: 1540257589405
-				CreatedAt float32 `json:"createdAt"`
-
-				// Id A string holding the unique ID of the deployment
-				//
-				// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-				Id string `json:"id"`
-
-				// Name The name of the project associated with the deployment at the time that the deployment was created
-				//
-				// Example: my-project
-				Name string `json:"name"`
-
-				// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-				//
-				// Example: READY
-				ReadyState   CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-				ReadyStateAt *float32                                                                           `json:"readyStateAt,omitempty"`
-
-				// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-				//
-				// Example: cli
-				Source *CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-				// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-				Target *CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-				// Url A string with the unique URL of the deployment
-				//
-				// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-				Url string `json:"url"`
-			} `json:"currentDeployment"`
-
-			// NextStage The next stage to be activated, null if not in ACTIVE state
-			//
-			// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-			NextStage *struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"nextStage"`
-
-			// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-			//
-			// Example: dpl_ghi789
-			QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-			// Stages All stages configured for this rolling release
-			//
-			// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-			Stages []struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"stages"`
-
-			// StartedAt Unix timestamp in milliseconds when the rolling release started
-			//
-			// Example: 1716210500000
-			StartedAt float32 `json:"startedAt"`
-
-			// State The current state of the rolling release
-			//
-			// Example: ACTIVE
-			State CompleteRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
-
-			// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-			Substate *CompleteRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-			// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-			//
-			// Example: 1716210600000
-			UpdatedAt float32 `json:"updatedAt"`
-		} `json:"rollingRelease"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CompleteRollingReleaseResponse) GetJSON200() *struct {
-	// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-	RollingRelease *struct {
-		// ActiveStage The currently active stage, null if the rollout is aborted
-		//
-		// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-		ActiveStage *struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"activeStage"`
-
-		// AdvancementType The advancement type of the rolling release
-		//
-		// Example: manual-approval
-		AdvancementType CompleteRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-		// CanaryDeployment The canary deployment being rolled out
-		//
-		// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-		CanaryDeployment *struct {
-			// CreatedAt A number containing the date when the deployment was created in milliseconds
-			//
-			// Example: 1540257589405
-			CreatedAt float32 `json:"createdAt"`
-
-			// Id A string holding the unique ID of the deployment
-			//
-			// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-			Id string `json:"id"`
-
-			// Name The name of the project associated with the deployment at the time that the deployment was created
-			//
-			// Example: my-project
-			Name string `json:"name"`
-
-			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-			//
-			// Example: READY
-			ReadyState   CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-			ReadyStateAt *float32                                                                          `json:"readyStateAt,omitempty"`
-
-			// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-			//
-			// Example: cli
-			Source *CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-			// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-			Target *CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-			// Url A string with the unique URL of the deployment
-			//
-			// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-			Url string `json:"url"`
-		} `json:"canaryDeployment"`
-
-		// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-		CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-		// CurrentDeployment The current deployment receiving production traffic
-		//
-		// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-		CurrentDeployment *struct {
-			// CreatedAt A number containing the date when the deployment was created in milliseconds
-			//
-			// Example: 1540257589405
-			CreatedAt float32 `json:"createdAt"`
-
-			// Id A string holding the unique ID of the deployment
-			//
-			// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-			Id string `json:"id"`
-
-			// Name The name of the project associated with the deployment at the time that the deployment was created
-			//
-			// Example: my-project
-			Name string `json:"name"`
-
-			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-			//
-			// Example: READY
-			ReadyState   CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-			ReadyStateAt *float32                                                                           `json:"readyStateAt,omitempty"`
-
-			// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-			//
-			// Example: cli
-			Source *CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-			// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-			Target *CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-			// Url A string with the unique URL of the deployment
-			//
-			// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-			Url string `json:"url"`
-		} `json:"currentDeployment"`
-
-		// NextStage The next stage to be activated, null if not in ACTIVE state
-		//
-		// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-		NextStage *struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"nextStage"`
-
-		// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-		//
-		// Example: dpl_ghi789
-		QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-		// Stages All stages configured for this rolling release
-		//
-		// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-		Stages []struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"stages"`
-
-		// StartedAt Unix timestamp in milliseconds when the rolling release started
-		//
-		// Example: 1716210500000
-		StartedAt float32 `json:"startedAt"`
-
-		// State The current state of the rolling release
-		//
-		// Example: ACTIVE
-		State CompleteRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
-
-		// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-		Substate *CompleteRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-		// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-		//
-		// Example: 1716210600000
-		UpdatedAt float32 `json:"updatedAt"`
-	} `json:"rollingRelease"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r CompleteRollingReleaseResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CompleteRollingReleaseResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CompleteRollingReleaseResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CompleteRollingReleaseResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteRollingReleaseConfigResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		RollingRelease interface{} `json:"rollingRelease"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DeleteRollingReleaseConfigResponse) GetJSON200() *struct {
-	RollingRelease interface{} `json:"rollingRelease"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteRollingReleaseConfigResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteRollingReleaseConfigResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteRollingReleaseConfigResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteRollingReleaseConfigResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetRollingReleaseConfigResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// RollingRelease Project-level rolling release configuration that defines how deployments should be gradually rolled out
-		RollingRelease *struct {
-			// CanaryResponseHeader Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted.
-			//
-			// Example: false
-			CanaryResponseHeader *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseCanaryResponseHeader `json:"canaryResponseHeader,omitempty"`
-
-			// Stages An array of all the stages required during a deployment release. Each stage defines a target percentage and advancement rules. The final stage must always have targetPercentage: 100.
-			Stages *[]struct {
-				// Duration Duration in minutes for automatic advancement to the next stage
-				//
-				// Example: 600
-				Duration *float32 `json:"duration,omitempty"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				//
-				// Example: false
-				RequireApproval *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval,omitempty"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"stages,omitempty"`
-
-			// Target The environment that the release targets, currently only supports production. Adding in case we want to configure with alias groups or custom environments.
-			//
-			// Example: production
-			Target string `json:"target"`
-		} `json:"rollingRelease"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetRollingReleaseConfigResponse) GetJSON200() *struct {
-	// RollingRelease Project-level rolling release configuration that defines how deployments should be gradually rolled out
-	RollingRelease *struct {
-		// CanaryResponseHeader Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted.
-		//
-		// Example: false
-		CanaryResponseHeader *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseCanaryResponseHeader `json:"canaryResponseHeader,omitempty"`
-
-		// Stages An array of all the stages required during a deployment release. Each stage defines a target percentage and advancement rules. The final stage must always have targetPercentage: 100.
-		Stages *[]struct {
-			// Duration Duration in minutes for automatic advancement to the next stage
-			//
-			// Example: 600
-			Duration *float32 `json:"duration,omitempty"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			//
-			// Example: false
-			RequireApproval *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval,omitempty"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"stages,omitempty"`
-
-		// Target The environment that the release targets, currently only supports production. Adding in case we want to configure with alias groups or custom environments.
-		//
-		// Example: production
-		Target string `json:"target"`
-	} `json:"rollingRelease"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetRollingReleaseConfigResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetRollingReleaseConfigResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetRollingReleaseConfigResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetRollingReleaseConfigResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateRollingReleaseConfigResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *UpdateRollingReleaseConfig200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateRollingReleaseConfigResponse) GetJSON200() *UpdateRollingReleaseConfig200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateRollingReleaseConfigResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateRollingReleaseConfigResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateRollingReleaseConfigResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateRollingReleaseConfigResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type StartRollingReleaseResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-		RollingRelease *struct {
-			// ActiveStage The currently active stage, null if the rollout is aborted
-			//
-			// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-			ActiveStage *struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"activeStage"`
-
-			// AdvancementType The advancement type of the rolling release
-			//
-			// Example: manual-approval
-			AdvancementType StartRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-			// CanaryDeployment The canary deployment being rolled out
-			//
-			// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-			CanaryDeployment *struct {
-				// CreatedAt A number containing the date when the deployment was created in milliseconds
-				//
-				// Example: 1540257589405
-				CreatedAt float32 `json:"createdAt"`
-
-				// Id A string holding the unique ID of the deployment
-				//
-				// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-				Id string `json:"id"`
-
-				// Name The name of the project associated with the deployment at the time that the deployment was created
-				//
-				// Example: my-project
-				Name string `json:"name"`
-
-				// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-				//
-				// Example: READY
-				ReadyState   StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-				ReadyStateAt *float32                                                                       `json:"readyStateAt,omitempty"`
-
-				// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-				//
-				// Example: cli
-				Source *StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-				// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-				Target *StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-				// Url A string with the unique URL of the deployment
-				//
-				// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-				Url string `json:"url"`
-			} `json:"canaryDeployment"`
-
-			// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-			CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-			// CurrentDeployment The current deployment receiving production traffic
-			//
-			// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-			CurrentDeployment *struct {
-				// CreatedAt A number containing the date when the deployment was created in milliseconds
-				//
-				// Example: 1540257589405
-				CreatedAt float32 `json:"createdAt"`
-
-				// Id A string holding the unique ID of the deployment
-				//
-				// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-				Id string `json:"id"`
-
-				// Name The name of the project associated with the deployment at the time that the deployment was created
-				//
-				// Example: my-project
-				Name string `json:"name"`
-
-				// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-				//
-				// Example: READY
-				ReadyState   StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-				ReadyStateAt *float32                                                                        `json:"readyStateAt,omitempty"`
-
-				// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-				//
-				// Example: cli
-				Source *StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-				// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-				Target *StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-				// Url A string with the unique URL of the deployment
-				//
-				// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-				Url string `json:"url"`
-			} `json:"currentDeployment"`
-
-			// NextStage The next stage to be activated, null if not in ACTIVE state
-			//
-			// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-			NextStage *struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"nextStage"`
-
-			// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-			//
-			// Example: dpl_ghi789
-			QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-			// Stages All stages configured for this rolling release
-			//
-			// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-			Stages []struct {
-				// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-				Duration *float32 `json:"duration"`
-
-				// Index The zero-based index of the stage
-				//
-				// Example: 0
-				Index float32 `json:"index"`
-
-				// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-				//
-				// Example: false
-				IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"stages"`
-
-			// StartedAt Unix timestamp in milliseconds when the rolling release started
-			//
-			// Example: 1716210500000
-			StartedAt float32 `json:"startedAt"`
-
-			// State The current state of the rolling release
-			//
-			// Example: ACTIVE
-			State StartRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
-
-			// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-			Substate *StartRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-			// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-			//
-			// Example: 1716210600000
-			UpdatedAt float32 `json:"updatedAt"`
-		} `json:"rollingRelease"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r StartRollingReleaseResponse) GetJSON200() *struct {
-	// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-	RollingRelease *struct {
-		// ActiveStage The currently active stage, null if the rollout is aborted
-		//
-		// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-		ActiveStage *struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"activeStage"`
-
-		// AdvancementType The advancement type of the rolling release
-		//
-		// Example: manual-approval
-		AdvancementType StartRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-		// CanaryDeployment The canary deployment being rolled out
-		//
-		// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-		CanaryDeployment *struct {
-			// CreatedAt A number containing the date when the deployment was created in milliseconds
-			//
-			// Example: 1540257589405
-			CreatedAt float32 `json:"createdAt"`
-
-			// Id A string holding the unique ID of the deployment
-			//
-			// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-			Id string `json:"id"`
-
-			// Name The name of the project associated with the deployment at the time that the deployment was created
-			//
-			// Example: my-project
-			Name string `json:"name"`
-
-			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-			//
-			// Example: READY
-			ReadyState   StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-			ReadyStateAt *float32                                                                       `json:"readyStateAt,omitempty"`
-
-			// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-			//
-			// Example: cli
-			Source *StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-			// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-			Target *StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-			// Url A string with the unique URL of the deployment
-			//
-			// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-			Url string `json:"url"`
-		} `json:"canaryDeployment"`
-
-		// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-		CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-		// CurrentDeployment The current deployment receiving production traffic
-		//
-		// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-		CurrentDeployment *struct {
-			// CreatedAt A number containing the date when the deployment was created in milliseconds
-			//
-			// Example: 1540257589405
-			CreatedAt float32 `json:"createdAt"`
-
-			// Id A string holding the unique ID of the deployment
-			//
-			// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-			Id string `json:"id"`
-
-			// Name The name of the project associated with the deployment at the time that the deployment was created
-			//
-			// Example: my-project
-			Name string `json:"name"`
-
-			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-			//
-			// Example: READY
-			ReadyState   StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-			ReadyStateAt *float32                                                                        `json:"readyStateAt,omitempty"`
-
-			// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-			//
-			// Example: cli
-			Source *StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-			// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-			Target *StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-			// Url A string with the unique URL of the deployment
-			//
-			// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-			Url string `json:"url"`
-		} `json:"currentDeployment"`
-
-		// NextStage The next stage to be activated, null if not in ACTIVE state
-		//
-		// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-		NextStage *struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"nextStage"`
-
-		// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-		//
-		// Example: dpl_ghi789
-		QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-		// Stages All stages configured for this rolling release
-		//
-		// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-		Stages []struct {
-			// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-			Duration *float32 `json:"duration"`
-
-			// Index The zero-based index of the stage
-			//
-			// Example: 0
-			Index float32 `json:"index"`
-
-			// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-			//
-			// Example: false
-			IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-			// LinearShift Whether to linearly shift traffic over the duration of this stage
-			//
-			// Example: false
-			LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-			// RequireApproval Whether or not this stage requires manual approval to proceed
-			RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-			// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-			//
-			// Example: 25
-			TargetPercentage float32 `json:"targetPercentage"`
-		} `json:"stages"`
-
-		// StartedAt Unix timestamp in milliseconds when the rolling release started
-		//
-		// Example: 1716210500000
-		StartedAt float32 `json:"startedAt"`
-
-		// State The current state of the rolling release
-		//
-		// Example: ACTIVE
-		State StartRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
-
-		// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-		Substate *StartRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-		// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-		//
-		// Example: 1716210600000
-		UpdatedAt float32 `json:"updatedAt"`
-	} `json:"rollingRelease"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r StartRollingReleaseResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r StartRollingReleaseResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r StartRollingReleaseResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r StartRollingReleaseResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateStaticIpsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]struct {
-		Aws *struct {
-			SecurityGroupId *string  `json:"securityGroupId,omitempty"`
-			SubnetIds       []string `json:"subnetIds"`
-		} `json:"aws,omitempty"`
-		BuildsEnabled          UpdateStaticIps200JSONResponseBodyBuildsEnabled `json:"buildsEnabled"`
-		ConnectConfigurationId string                                          `json:"connectConfigurationId"`
-		CreatedAt              float32                                         `json:"createdAt"`
-		Dc                     *string                                         `json:"dc,omitempty"`
-		EnvId                  UpdateStaticIps200JSONResponseBody_EnvId        `json:"envId"`
-		Passive                UpdateStaticIps200JSONResponseBodyPassive       `json:"passive"`
-		UpdatedAt              float32                                         `json:"updatedAt"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateStaticIpsResponse) GetJSON200() *[]struct {
-	Aws *struct {
-		SecurityGroupId *string  `json:"securityGroupId,omitempty"`
-		SubnetIds       []string `json:"subnetIds"`
-	} `json:"aws,omitempty"`
-	BuildsEnabled          UpdateStaticIps200JSONResponseBodyBuildsEnabled `json:"buildsEnabled"`
-	ConnectConfigurationId string                                          `json:"connectConfigurationId"`
-	CreatedAt              float32                                         `json:"createdAt"`
-	Dc                     *string                                         `json:"dc,omitempty"`
-	EnvId                  UpdateStaticIps200JSONResponseBody_EnvId        `json:"envId"`
-	Passive                UpdateStaticIps200JSONResponseBodyPassive       `json:"passive"`
-	UpdatedAt              float32                                         `json:"updatedAt"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateStaticIpsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateStaticIpsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateStaticIpsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateStaticIpsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetProjectTokenResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Token string `json:"token"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetProjectTokenResponse) GetJSON200() *struct {
-	Token string `json:"token"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetProjectTokenResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetProjectTokenResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetProjectTokenResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetProjectTokenResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetFlagsProjectConnectionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetFlagsProjectConnections200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetFlagsProjectConnectionsResponse) GetJSON200() *GetFlagsProjectConnections200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetFlagsProjectConnectionsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetFlagsProjectConnectionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetFlagsProjectConnectionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetFlagsProjectConnectionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateFlagsProjectConnectionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		ConsumerProjectId   string  `json:"consumerProjectId"`
-		ConsumerProjectName string  `json:"consumerProjectName"`
-		CreatedAt           float32 `json:"createdAt"`
-		CreatedBy           string  `json:"createdBy"`
-		SourceProjectId     string  `json:"sourceProjectId"`
-		SourceProjectName   string  `json:"sourceProjectName"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateFlagsProjectConnectionResponse) GetJSON200() *struct {
-	ConsumerProjectId   string  `json:"consumerProjectId"`
-	ConsumerProjectName string  `json:"consumerProjectName"`
-	CreatedAt           float32 `json:"createdAt"`
-	CreatedBy           string  `json:"createdBy"`
-	SourceProjectId     string  `json:"sourceProjectId"`
-	SourceProjectName   string  `json:"sourceProjectName"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateFlagsProjectConnectionResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateFlagsProjectConnectionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateFlagsProjectConnectionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateFlagsProjectConnectionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteFlagsProjectConnectionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteFlagsProjectConnectionResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteFlagsProjectConnectionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteFlagsProjectConnectionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteFlagsProjectConnectionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListFlagsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Data       []Flag `json:"data"`
-		Pagination struct {
-			Next *string `json:"next"`
-		} `json:"pagination"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListFlagsResponse) GetJSON200() *struct {
-	Data       []Flag `json:"data"`
-	Pagination struct {
-		Next *string `json:"next"`
-	} `json:"pagination"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ListFlagsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListFlagsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListFlagsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListFlagsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateFlagResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *struct {
-		CreatedAt    float32 `json:"createdAt"`
-		CreatedBy    string  `json:"createdBy"`
-		Description  *string `json:"description,omitempty"`
-		Environments map[string]struct {
-			Active        CreateFlag201JSONResponseBodyEnvironmentsActive        `json:"active"`
-			Fallthrough   CreateFlag201JSONResponseBody_Environments_Fallthrough `json:"fallthrough"`
-			PausedOutcome struct {
-				Type      CreateFlag201JSONResponseBodyEnvironmentsPausedOutcomeType `json:"type"`
-				VariantId string                                                     `json:"variantId"`
-			} `json:"pausedOutcome"`
-			Reuse *struct {
-				Active      CreateFlag201JSONResponseBodyEnvironmentsReuseActive `json:"active"`
-				Environment string                                               `json:"environment"`
-			} `json:"reuse,omitempty"`
-			Revision *float32 `json:"revision,omitempty"`
-			Rules    []struct {
-				Conditions []struct {
-					Cmp        CreateFlag201JSONResponseBodyEnvironmentsRulesConditionsCmp `json:"cmp"`
-					CmpOptions *struct {
-						IgnoreCase *CreateFlag201JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-					} `json:"cmpOptions,omitempty"`
-					Lhs CreateFlag201JSONResponseBody_Environments_Rules_Conditions_Lhs  `json:"lhs"`
-					Rhs *CreateFlag201JSONResponseBody_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-				} `json:"conditions"`
-				Id      string                                                   `json:"id"`
-				Outcome CreateFlag201JSONResponseBody_Environments_Rules_Outcome `json:"outcome"`
-			} `json:"rules"`
-			Targets *map[string]map[string]map[string][]struct {
-				Note  *string `json:"note,omitempty"`
-				Value string  `json:"value"`
-			} `json:"targets,omitempty"`
-		} `json:"environments"`
-		Id               string                                         `json:"id"`
-		Kind             CreateFlag201JSONResponseBodyKind              `json:"kind"`
-		MaintainerIds    *[]string                                      `json:"maintainerIds,omitempty"`
-		OwnerId          string                                         `json:"ownerId"`
-		Permanent        *CreateFlag201JSONResponseBodyPermanent        `json:"permanent,omitempty"`
-		ProjectId        string                                         `json:"projectId"`
-		Revision         float32                                        `json:"revision"`
-		Seed             float32                                        `json:"seed"`
-		SeenInProduction *CreateFlag201JSONResponseBodySeenInProduction `json:"seenInProduction,omitempty"`
-		Slug             string                                         `json:"slug"`
-		State            CreateFlag201JSONResponseBodyState             `json:"state"`
-		Tags             *[]string                                      `json:"tags,omitempty"`
-		TypeName         CreateFlag201JSONResponseBodyTypeName          `json:"typeName"`
-		UpdatedAt        float32                                        `json:"updatedAt"`
-		UpdatedBy        *string                                        `json:"updatedBy,omitempty"`
-		Variants         []struct {
-			Description *string                                       `json:"description,omitempty"`
-			Id          string                                        `json:"id"`
-			Label       *string                                       `json:"label,omitempty"`
-			Value       *CreateFlag201JSONResponseBody_Variants_Value `json:"value"`
-		} `json:"variants"`
-	}
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateFlagResponse) GetJSON201() *struct {
-	CreatedAt    float32 `json:"createdAt"`
-	CreatedBy    string  `json:"createdBy"`
-	Description  *string `json:"description,omitempty"`
-	Environments map[string]struct {
-		Active        CreateFlag201JSONResponseBodyEnvironmentsActive        `json:"active"`
-		Fallthrough   CreateFlag201JSONResponseBody_Environments_Fallthrough `json:"fallthrough"`
-		PausedOutcome struct {
-			Type      CreateFlag201JSONResponseBodyEnvironmentsPausedOutcomeType `json:"type"`
-			VariantId string                                                     `json:"variantId"`
-		} `json:"pausedOutcome"`
-		Reuse *struct {
-			Active      CreateFlag201JSONResponseBodyEnvironmentsReuseActive `json:"active"`
-			Environment string                                               `json:"environment"`
-		} `json:"reuse,omitempty"`
-		Revision *float32 `json:"revision,omitempty"`
-		Rules    []struct {
-			Conditions []struct {
-				Cmp        CreateFlag201JSONResponseBodyEnvironmentsRulesConditionsCmp `json:"cmp"`
-				CmpOptions *struct {
-					IgnoreCase *CreateFlag201JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-				} `json:"cmpOptions,omitempty"`
-				Lhs CreateFlag201JSONResponseBody_Environments_Rules_Conditions_Lhs  `json:"lhs"`
-				Rhs *CreateFlag201JSONResponseBody_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-			} `json:"conditions"`
-			Id      string                                                   `json:"id"`
-			Outcome CreateFlag201JSONResponseBody_Environments_Rules_Outcome `json:"outcome"`
-		} `json:"rules"`
-		Targets *map[string]map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"targets,omitempty"`
-	} `json:"environments"`
-	Id               string                                         `json:"id"`
-	Kind             CreateFlag201JSONResponseBodyKind              `json:"kind"`
-	MaintainerIds    *[]string                                      `json:"maintainerIds,omitempty"`
-	OwnerId          string                                         `json:"ownerId"`
-	Permanent        *CreateFlag201JSONResponseBodyPermanent        `json:"permanent,omitempty"`
-	ProjectId        string                                         `json:"projectId"`
-	Revision         float32                                        `json:"revision"`
-	Seed             float32                                        `json:"seed"`
-	SeenInProduction *CreateFlag201JSONResponseBodySeenInProduction `json:"seenInProduction,omitempty"`
-	Slug             string                                         `json:"slug"`
-	State            CreateFlag201JSONResponseBodyState             `json:"state"`
-	Tags             *[]string                                      `json:"tags,omitempty"`
-	TypeName         CreateFlag201JSONResponseBodyTypeName          `json:"typeName"`
-	UpdatedAt        float32                                        `json:"updatedAt"`
-	UpdatedBy        *string                                        `json:"updatedBy,omitempty"`
-	Variants         []struct {
-		Description *string                                       `json:"description,omitempty"`
-		Id          string                                        `json:"id"`
-		Label       *string                                       `json:"label,omitempty"`
-		Value       *CreateFlag201JSONResponseBody_Variants_Value `json:"value"`
-	} `json:"variants"`
-} {
-	return r.JSON201
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateFlagResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateFlagResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateFlagResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateFlagResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteFlagResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteFlagResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteFlagResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteFlagResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteFlagResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetFlagResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Flag
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetFlagResponse) GetJSON200() *Flag {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetFlagResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetFlagResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetFlagResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetFlagResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateFlagResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		CreatedAt    float32 `json:"createdAt"`
-		CreatedBy    string  `json:"createdBy"`
-		Description  *string `json:"description,omitempty"`
-		Environments map[string]struct {
-			Active        UpdateFlag200JSONResponseBodyEnvironmentsActive        `json:"active"`
-			Fallthrough   UpdateFlag200JSONResponseBody_Environments_Fallthrough `json:"fallthrough"`
-			PausedOutcome struct {
-				Type      UpdateFlag200JSONResponseBodyEnvironmentsPausedOutcomeType `json:"type"`
-				VariantId string                                                     `json:"variantId"`
-			} `json:"pausedOutcome"`
-			Reuse *struct {
-				Active      UpdateFlag200JSONResponseBodyEnvironmentsReuseActive `json:"active"`
-				Environment string                                               `json:"environment"`
-			} `json:"reuse,omitempty"`
-			Revision *float32 `json:"revision,omitempty"`
-			Rules    []struct {
-				Conditions []struct {
-					Cmp        UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmp `json:"cmp"`
-					CmpOptions *struct {
-						IgnoreCase *UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-					} `json:"cmpOptions,omitempty"`
-					Lhs UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Lhs  `json:"lhs"`
-					Rhs *UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-				} `json:"conditions"`
-				Id      string                                                   `json:"id"`
-				Outcome UpdateFlag200JSONResponseBody_Environments_Rules_Outcome `json:"outcome"`
-			} `json:"rules"`
-			Targets *map[string]map[string]map[string][]struct {
-				Note  *string `json:"note,omitempty"`
-				Value string  `json:"value"`
-			} `json:"targets,omitempty"`
-		} `json:"environments"`
-		Id               string                                         `json:"id"`
-		Kind             UpdateFlag200JSONResponseBodyKind              `json:"kind"`
-		MaintainerIds    *[]string                                      `json:"maintainerIds,omitempty"`
-		OwnerId          string                                         `json:"ownerId"`
-		Permanent        *UpdateFlag200JSONResponseBodyPermanent        `json:"permanent,omitempty"`
-		ProjectId        string                                         `json:"projectId"`
-		Revision         float32                                        `json:"revision"`
-		Seed             float32                                        `json:"seed"`
-		SeenInProduction *UpdateFlag200JSONResponseBodySeenInProduction `json:"seenInProduction,omitempty"`
-		Slug             string                                         `json:"slug"`
-		State            UpdateFlag200JSONResponseBodyState             `json:"state"`
-		Tags             *[]string                                      `json:"tags,omitempty"`
-		TypeName         UpdateFlag200JSONResponseBodyTypeName          `json:"typeName"`
-		UpdatedAt        float32                                        `json:"updatedAt"`
-		UpdatedBy        *string                                        `json:"updatedBy,omitempty"`
-		Variants         []struct {
-			Description *string                                       `json:"description,omitempty"`
-			Id          string                                        `json:"id"`
-			Label       *string                                       `json:"label,omitempty"`
-			Value       *UpdateFlag200JSONResponseBody_Variants_Value `json:"value"`
-		} `json:"variants"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateFlagResponse) GetJSON200() *struct {
-	CreatedAt    float32 `json:"createdAt"`
-	CreatedBy    string  `json:"createdBy"`
-	Description  *string `json:"description,omitempty"`
-	Environments map[string]struct {
-		Active        UpdateFlag200JSONResponseBodyEnvironmentsActive        `json:"active"`
-		Fallthrough   UpdateFlag200JSONResponseBody_Environments_Fallthrough `json:"fallthrough"`
-		PausedOutcome struct {
-			Type      UpdateFlag200JSONResponseBodyEnvironmentsPausedOutcomeType `json:"type"`
-			VariantId string                                                     `json:"variantId"`
-		} `json:"pausedOutcome"`
-		Reuse *struct {
-			Active      UpdateFlag200JSONResponseBodyEnvironmentsReuseActive `json:"active"`
-			Environment string                                               `json:"environment"`
-		} `json:"reuse,omitempty"`
-		Revision *float32 `json:"revision,omitempty"`
-		Rules    []struct {
-			Conditions []struct {
-				Cmp        UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmp `json:"cmp"`
-				CmpOptions *struct {
-					IgnoreCase *UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-				} `json:"cmpOptions,omitempty"`
-				Lhs UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Lhs  `json:"lhs"`
-				Rhs *UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-			} `json:"conditions"`
-			Id      string                                                   `json:"id"`
-			Outcome UpdateFlag200JSONResponseBody_Environments_Rules_Outcome `json:"outcome"`
-		} `json:"rules"`
-		Targets *map[string]map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"targets,omitempty"`
-	} `json:"environments"`
-	Id               string                                         `json:"id"`
-	Kind             UpdateFlag200JSONResponseBodyKind              `json:"kind"`
-	MaintainerIds    *[]string                                      `json:"maintainerIds,omitempty"`
-	OwnerId          string                                         `json:"ownerId"`
-	Permanent        *UpdateFlag200JSONResponseBodyPermanent        `json:"permanent,omitempty"`
-	ProjectId        string                                         `json:"projectId"`
-	Revision         float32                                        `json:"revision"`
-	Seed             float32                                        `json:"seed"`
-	SeenInProduction *UpdateFlag200JSONResponseBodySeenInProduction `json:"seenInProduction,omitempty"`
-	Slug             string                                         `json:"slug"`
-	State            UpdateFlag200JSONResponseBodyState             `json:"state"`
-	Tags             *[]string                                      `json:"tags,omitempty"`
-	TypeName         UpdateFlag200JSONResponseBodyTypeName          `json:"typeName"`
-	UpdatedAt        float32                                        `json:"updatedAt"`
-	UpdatedBy        *string                                        `json:"updatedBy,omitempty"`
-	Variants         []struct {
-		Description *string                                       `json:"description,omitempty"`
-		Id          string                                        `json:"id"`
-		Label       *string                                       `json:"label,omitempty"`
-		Value       *UpdateFlag200JSONResponseBody_Variants_Value `json:"value"`
-	} `json:"variants"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateFlagResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateFlagResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateFlagResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateFlagResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListFlagVersionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Pagination map[string]interface{} `json:"pagination"`
-		Versions   []struct {
-			ChangedEnvironments []string `json:"changedEnvironments"`
-			CreatedAt           float32  `json:"createdAt"`
-			CreatedBy           *string  `json:"createdBy,omitempty"`
-			Data                struct {
-				Description  *string `json:"description,omitempty"`
-				Environments map[string]struct {
-					Active        ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsActive          `json:"active"`
-					Fallthrough   ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Fallthrough `json:"fallthrough"`
-					PausedOutcome struct {
-						Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsPausedOutcomeType `json:"type"`
-						VariantId string                                                                       `json:"variantId"`
-					} `json:"pausedOutcome"`
-					Reuse *struct {
-						Active      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsReuseActive `json:"active"`
-						Environment string                                                                 `json:"environment"`
-					} `json:"reuse,omitempty"`
-					Revision *float32 `json:"revision,omitempty"`
-					Rules    []struct {
-						Conditions []struct {
-							Cmp        ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmp `json:"cmp"`
-							CmpOptions *struct {
-								IgnoreCase *ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-							} `json:"cmpOptions,omitempty"`
-							Lhs ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Lhs  `json:"lhs"`
-							Rhs *ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-						} `json:"conditions"`
-						Id      string                                                                       `json:"id"`
-						Outcome ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Outcome `json:"outcome"`
-					} `json:"rules"`
-					Targets *map[string]map[string]map[string][]struct {
-						Note  *string `json:"note,omitempty"`
-						Value string  `json:"value"`
-					} `json:"targets,omitempty"`
-				} `json:"environments"`
-				MaintainerIds *[]string                                                 `json:"maintainerIds,omitempty"`
-				Permanent     *ListFlagVersions200JSONResponseBodyVersionsDataPermanent `json:"permanent,omitempty"`
-				Seed          float32                                                   `json:"seed"`
-				State         ListFlagVersions200JSONResponseBodyVersionsDataState      `json:"state"`
-				Tags          *[]string                                                 `json:"tags,omitempty"`
-				Variants      []struct {
-					Description *string                                                           `json:"description,omitempty"`
-					Id          string                                                            `json:"id"`
-					Label       *string                                                           `json:"label,omitempty"`
-					Value       *ListFlagVersions200JSONResponseBody_Versions_Data_Variants_Value `json:"value"`
-				} `json:"variants"`
-			} `json:"data"`
-			FlagId   string  `json:"flagId"`
-			Id       string  `json:"id"`
-			Message  *string `json:"message,omitempty"`
-			Metadata *struct {
-				Creator *struct {
-					Id   string `json:"id"`
-					Name string `json:"name"`
-				} `json:"creator,omitempty"`
-			} `json:"metadata,omitempty"`
-			Revision float32 `json:"revision"`
-		} `json:"versions"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListFlagVersionsResponse) GetJSON200() *struct {
-	Pagination map[string]interface{} `json:"pagination"`
-	Versions   []struct {
-		ChangedEnvironments []string `json:"changedEnvironments"`
-		CreatedAt           float32  `json:"createdAt"`
-		CreatedBy           *string  `json:"createdBy,omitempty"`
-		Data                struct {
-			Description  *string `json:"description,omitempty"`
-			Environments map[string]struct {
-				Active        ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsActive          `json:"active"`
-				Fallthrough   ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Fallthrough `json:"fallthrough"`
-				PausedOutcome struct {
-					Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsPausedOutcomeType `json:"type"`
-					VariantId string                                                                       `json:"variantId"`
-				} `json:"pausedOutcome"`
-				Reuse *struct {
-					Active      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsReuseActive `json:"active"`
-					Environment string                                                                 `json:"environment"`
-				} `json:"reuse,omitempty"`
-				Revision *float32 `json:"revision,omitempty"`
-				Rules    []struct {
-					Conditions []struct {
-						Cmp        ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmp `json:"cmp"`
-						CmpOptions *struct {
-							IgnoreCase *ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-						} `json:"cmpOptions,omitempty"`
-						Lhs ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Lhs  `json:"lhs"`
-						Rhs *ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-					} `json:"conditions"`
-					Id      string                                                                       `json:"id"`
-					Outcome ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Outcome `json:"outcome"`
-				} `json:"rules"`
-				Targets *map[string]map[string]map[string][]struct {
-					Note  *string `json:"note,omitempty"`
-					Value string  `json:"value"`
-				} `json:"targets,omitempty"`
-			} `json:"environments"`
-			MaintainerIds *[]string                                                 `json:"maintainerIds,omitempty"`
-			Permanent     *ListFlagVersions200JSONResponseBodyVersionsDataPermanent `json:"permanent,omitempty"`
-			Seed          float32                                                   `json:"seed"`
-			State         ListFlagVersions200JSONResponseBodyVersionsDataState      `json:"state"`
-			Tags          *[]string                                                 `json:"tags,omitempty"`
-			Variants      []struct {
-				Description *string                                                           `json:"description,omitempty"`
-				Id          string                                                            `json:"id"`
-				Label       *string                                                           `json:"label,omitempty"`
-				Value       *ListFlagVersions200JSONResponseBody_Versions_Data_Variants_Value `json:"value"`
-			} `json:"variants"`
-		} `json:"data"`
-		FlagId   string  `json:"flagId"`
-		Id       string  `json:"id"`
-		Message  *string `json:"message,omitempty"`
-		Metadata *struct {
-			Creator *struct {
-				Id   string `json:"id"`
-				Name string `json:"name"`
-			} `json:"creator,omitempty"`
-		} `json:"metadata,omitempty"`
-		Revision float32 `json:"revision"`
-	} `json:"versions"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ListFlagVersionsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListFlagVersionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListFlagVersionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListFlagVersionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListFlagLabelsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Data []struct {
-			AttributeKey string `json:"attributeKey"`
-			EntityKind   string `json:"entityKind"`
-			Label        string `json:"label"`
-			Value        string `json:"value"`
-		} `json:"data"`
-		Pagination struct {
-			Next *string `json:"next"`
-		} `json:"pagination"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListFlagLabelsResponse) GetJSON200() *struct {
-	Data []struct {
-		AttributeKey string `json:"attributeKey"`
-		EntityKind   string `json:"entityKind"`
-		Label        string `json:"label"`
-		Value        string `json:"value"`
-	} `json:"data"`
-	Pagination struct {
-		Next *string `json:"next"`
-	} `json:"pagination"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ListFlagLabelsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListFlagLabelsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListFlagLabelsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListFlagLabelsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListFlagLabelCountsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Data []struct {
-			AttributeKey string  `json:"attributeKey"`
-			Count        float32 `json:"count"`
-			EntityKind   string  `json:"entityKind"`
-		} `json:"data"`
-		Pagination struct {
-			Next *string `json:"next"`
-		} `json:"pagination"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListFlagLabelCountsResponse) GetJSON200() *struct {
-	Data []struct {
-		AttributeKey string  `json:"attributeKey"`
-		Count        float32 `json:"count"`
-		EntityKind   string  `json:"entityKind"`
-	} `json:"data"`
-	Pagination struct {
-		Next *string `json:"next"`
-	} `json:"pagination"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ListFlagLabelCountsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListFlagLabelCountsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListFlagLabelCountsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListFlagLabelCountsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type LookupFlagLabelsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Data []struct {
-			AttributeKey string `json:"attributeKey"`
-			EntityKind   string `json:"entityKind"`
-			Label        string `json:"label"`
-			Value        string `json:"value"`
-		} `json:"data"`
-		Missing []struct {
-			AttributeKey string `json:"attributeKey"`
-			EntityKind   string `json:"entityKind"`
-			Value        string `json:"value"`
-		} `json:"missing"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r LookupFlagLabelsResponse) GetJSON200() *struct {
-	Data []struct {
-		AttributeKey string `json:"attributeKey"`
-		EntityKind   string `json:"entityKind"`
-		Label        string `json:"label"`
-		Value        string `json:"value"`
-	} `json:"data"`
-	Missing []struct {
-		AttributeKey string `json:"attributeKey"`
-		EntityKind   string `json:"entityKind"`
-		Value        string `json:"value"`
-	} `json:"missing"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r LookupFlagLabelsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r LookupFlagLabelsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r LookupFlagLabelsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r LookupFlagLabelsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type SignFlagOverridesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		ExpiresIn float32 `json:"expiresIn"`
-		Token     string  `json:"token"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r SignFlagOverridesResponse) GetJSON200() *struct {
-	ExpiresIn float32 `json:"expiresIn"`
-	Token     string  `json:"token"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r SignFlagOverridesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r SignFlagOverridesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r SignFlagOverridesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r SignFlagOverridesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetSdkKeysResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Data []struct {
-			CreatedAt   float32  `json:"createdAt"`
-			CreatedBy   string   `json:"createdBy"`
-			DeletedAt   *float32 `json:"deletedAt,omitempty"`
-			Environment string   `json:"environment"`
-			HashKey     string   `json:"hashKey"`
-			Label       *string  `json:"label,omitempty"`
-
-			// PartialKeyValue Partially-masked representation of the SDK key value, safe to display in UIs. The value is the `vf_<type>_` prefix followed by the first 3 characters of the secret portion and a fixed 8-character `*` mask (e.g. `vf_server_abc********`).
-			PartialKeyValue string                                `json:"partialKeyValue"`
-			ProjectId       string                                `json:"projectId"`
-			Type            GetSdkKeys200JSONResponseBodyDataType `json:"type"`
-			UpdatedAt       float32                               `json:"updatedAt"`
-		} `json:"data"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetSdkKeysResponse) GetJSON200() *struct {
-	Data []struct {
-		CreatedAt   float32  `json:"createdAt"`
-		CreatedBy   string   `json:"createdBy"`
-		DeletedAt   *float32 `json:"deletedAt,omitempty"`
-		Environment string   `json:"environment"`
-		HashKey     string   `json:"hashKey"`
-		Label       *string  `json:"label,omitempty"`
-
-		// PartialKeyValue Partially-masked representation of the SDK key value, safe to display in UIs. The value is the `vf_<type>_` prefix followed by the first 3 characters of the secret portion and a fixed 8-character `*` mask (e.g. `vf_server_abc********`).
-		PartialKeyValue string                                `json:"partialKeyValue"`
-		ProjectId       string                                `json:"projectId"`
-		Type            GetSdkKeys200JSONResponseBodyDataType `json:"type"`
-		UpdatedAt       float32                               `json:"updatedAt"`
-	} `json:"data"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetSdkKeysResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetSdkKeysResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetSdkKeysResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetSdkKeysResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateSdkKeyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *FlagsSdkKeyWithSecrets
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateSdkKeyResponse) GetJSON200() *FlagsSdkKeyWithSecrets {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateSdkKeyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateSdkKeyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateSdkKeyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateSdkKeyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteSdkKeyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteSdkKeyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteSdkKeyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteSdkKeyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteSdkKeyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListFlagSegmentsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Data []Segment `json:"data"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListFlagSegmentsResponse) GetJSON200() *struct {
-	Data []Segment `json:"data"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ListFlagSegmentsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListFlagSegmentsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListFlagSegmentsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListFlagSegmentsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateFlagSegmentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *struct {
-		CreatedAt float32 `json:"createdAt"`
-		CreatedBy *string `json:"createdBy,omitempty"`
-		Data      struct {
-			Exclude *map[string]map[string][]struct {
-				Note  *string `json:"note,omitempty"`
-				Value string  `json:"value"`
-			} `json:"exclude,omitempty"`
-			Include *map[string]map[string][]struct {
-				Note  *string `json:"note,omitempty"`
-				Value string  `json:"value"`
-			} `json:"include,omitempty"`
-			Rules *[]struct {
-				Conditions []struct {
-					Cmp        CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmp `json:"cmp"`
-					CmpOptions *struct {
-						IgnoreCase *CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-					} `json:"cmpOptions,omitempty"`
-					Lhs CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Lhs  `json:"lhs"`
-					Rhs *CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-				} `json:"conditions"`
-				Id      string                                                  `json:"id"`
-				Outcome CreateFlagSegment201JSONResponseBody_Data_Rules_Outcome `json:"outcome"`
-			} `json:"rules,omitempty"`
-		} `json:"data"`
-		Description    *string                                      `json:"description,omitempty"`
-		Hint           string                                       `json:"hint"`
-		Id             string                                       `json:"id"`
-		Label          string                                       `json:"label"`
-		ProjectId      string                                       `json:"projectId"`
-		Slug           string                                       `json:"slug"`
-		TypeName       CreateFlagSegment201JSONResponseBodyTypeName `json:"typeName"`
-		UpdatedAt      float32                                      `json:"updatedAt"`
-		UsedByFlags    *[]string                                    `json:"usedByFlags,omitempty"`
-		UsedBySegments *[]string                                    `json:"usedBySegments,omitempty"`
-	}
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateFlagSegmentResponse) GetJSON201() *struct {
-	CreatedAt float32 `json:"createdAt"`
-	CreatedBy *string `json:"createdBy,omitempty"`
-	Data      struct {
-		Exclude *map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"exclude,omitempty"`
-		Include *map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"include,omitempty"`
-		Rules *[]struct {
-			Conditions []struct {
-				Cmp        CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmp `json:"cmp"`
-				CmpOptions *struct {
-					IgnoreCase *CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-				} `json:"cmpOptions,omitempty"`
-				Lhs CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Lhs  `json:"lhs"`
-				Rhs *CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-			} `json:"conditions"`
-			Id      string                                                  `json:"id"`
-			Outcome CreateFlagSegment201JSONResponseBody_Data_Rules_Outcome `json:"outcome"`
-		} `json:"rules,omitempty"`
-	} `json:"data"`
-	Description    *string                                      `json:"description,omitempty"`
-	Hint           string                                       `json:"hint"`
-	Id             string                                       `json:"id"`
-	Label          string                                       `json:"label"`
-	ProjectId      string                                       `json:"projectId"`
-	Slug           string                                       `json:"slug"`
-	TypeName       CreateFlagSegment201JSONResponseBodyTypeName `json:"typeName"`
-	UpdatedAt      float32                                      `json:"updatedAt"`
-	UsedByFlags    *[]string                                    `json:"usedByFlags,omitempty"`
-	UsedBySegments *[]string                                    `json:"usedBySegments,omitempty"`
-} {
-	return r.JSON201
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateFlagSegmentResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateFlagSegmentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateFlagSegmentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateFlagSegmentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteFlagSegmentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteFlagSegmentResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteFlagSegmentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteFlagSegmentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteFlagSegmentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetFlagSegmentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Segment
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetFlagSegmentResponse) GetJSON200() *Segment {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetFlagSegmentResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetFlagSegmentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetFlagSegmentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetFlagSegmentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateFlagSegmentResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *UpdateFlagSegment200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateFlagSegmentResponse) GetJSON200() *UpdateFlagSegment200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateFlagSegmentResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateFlagSegmentResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateFlagSegmentResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateFlagSegmentResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetFlagSettingsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		CreatedAt *float32                                  `json:"createdAt,omitempty"`
-		Enabled   GetFlagSettings200JSONResponseBodyEnabled `json:"enabled"`
-		Entities  []struct {
-			Attributes []struct {
-				Key    string `json:"key"`
-				Labels *[]struct {
-					Label string `json:"label"`
-					Value string `json:"value"`
-				} `json:"labels,omitempty"`
-				Type string `json:"type"`
-			} `json:"attributes"`
-			Kind  string `json:"kind"`
-			Label string `json:"label"`
-		} `json:"entities"`
-		Environments []string `json:"environments"`
-		Metadata     struct {
-			ActiveFlagCount   float32  `json:"activeFlagCount"`
-			ArchivedFlagCount float32  `json:"archivedFlagCount"`
-			ConfigUpdatedAt   *float32 `json:"configUpdatedAt,omitempty"`
-			PackRevision      *float32 `json:"packRevision,omitempty"`
-			PackSizeInBytes   float32  `json:"packSizeInBytes"`
-			SegmentCount      float32  `json:"segmentCount"`
-		} `json:"metadata"`
-		OwnerId   *string                                    `json:"ownerId,omitempty"`
-		ProjectId string                                     `json:"projectId"`
-		TypeName  GetFlagSettings200JSONResponseBodyTypeName `json:"typeName"`
-		UpdatedAt *float32                                   `json:"updatedAt,omitempty"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetFlagSettingsResponse) GetJSON200() *struct {
-	CreatedAt *float32                                  `json:"createdAt,omitempty"`
-	Enabled   GetFlagSettings200JSONResponseBodyEnabled `json:"enabled"`
-	Entities  []struct {
-		Attributes []struct {
-			Key    string `json:"key"`
-			Labels *[]struct {
-				Label string `json:"label"`
-				Value string `json:"value"`
-			} `json:"labels,omitempty"`
-			Type string `json:"type"`
-		} `json:"attributes"`
-		Kind  string `json:"kind"`
-		Label string `json:"label"`
-	} `json:"entities"`
-	Environments []string `json:"environments"`
-	Metadata     struct {
-		ActiveFlagCount   float32  `json:"activeFlagCount"`
-		ArchivedFlagCount float32  `json:"archivedFlagCount"`
-		ConfigUpdatedAt   *float32 `json:"configUpdatedAt,omitempty"`
-		PackRevision      *float32 `json:"packRevision,omitempty"`
-		PackSizeInBytes   float32  `json:"packSizeInBytes"`
-		SegmentCount      float32  `json:"segmentCount"`
-	} `json:"metadata"`
-	OwnerId   *string                                    `json:"ownerId,omitempty"`
-	ProjectId string                                     `json:"projectId"`
-	TypeName  GetFlagSettings200JSONResponseBodyTypeName `json:"typeName"`
-	UpdatedAt *float32                                   `json:"updatedAt,omitempty"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetFlagSettingsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetFlagSettingsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetFlagSettingsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetFlagSettingsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateFlagSettingsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		CreatedAt *float32                                     `json:"createdAt,omitempty"`
-		Enabled   UpdateFlagSettings200JSONResponseBodyEnabled `json:"enabled"`
-		Entities  []struct {
-			Attributes []struct {
-				Key    string `json:"key"`
-				Labels *[]struct {
-					Label string `json:"label"`
-					Value string `json:"value"`
-				} `json:"labels,omitempty"`
-				Type string `json:"type"`
-			} `json:"attributes"`
-			Kind  string `json:"kind"`
-			Label string `json:"label"`
-		} `json:"entities"`
-		Environments []string `json:"environments"`
-		Metadata     struct {
-			ActiveFlagCount   float32  `json:"activeFlagCount"`
-			ArchivedFlagCount float32  `json:"archivedFlagCount"`
-			ConfigUpdatedAt   *float32 `json:"configUpdatedAt,omitempty"`
-			PackRevision      *float32 `json:"packRevision,omitempty"`
-			PackSizeInBytes   float32  `json:"packSizeInBytes"`
-			SegmentCount      float32  `json:"segmentCount"`
-		} `json:"metadata"`
-		OwnerId   *string                                       `json:"ownerId,omitempty"`
-		ProjectId string                                        `json:"projectId"`
-		TypeName  UpdateFlagSettings200JSONResponseBodyTypeName `json:"typeName"`
-		UpdatedAt *float32                                      `json:"updatedAt,omitempty"`
-	}
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *struct {
-		CreatedAt *float32                                     `json:"createdAt,omitempty"`
-		Enabled   UpdateFlagSettings201JSONResponseBodyEnabled `json:"enabled"`
-		Entities  []struct {
-			Attributes []struct {
-				Key    string `json:"key"`
-				Labels *[]struct {
-					Label string `json:"label"`
-					Value string `json:"value"`
-				} `json:"labels,omitempty"`
-				Type string `json:"type"`
-			} `json:"attributes"`
-			Kind  string `json:"kind"`
-			Label string `json:"label"`
-		} `json:"entities"`
-		Environments []string `json:"environments"`
-		Metadata     struct {
-			ActiveFlagCount   float32  `json:"activeFlagCount"`
-			ArchivedFlagCount float32  `json:"archivedFlagCount"`
-			ConfigUpdatedAt   *float32 `json:"configUpdatedAt,omitempty"`
-			PackRevision      *float32 `json:"packRevision,omitempty"`
-			PackSizeInBytes   float32  `json:"packSizeInBytes"`
-			SegmentCount      float32  `json:"segmentCount"`
-		} `json:"metadata"`
-		OwnerId   *string                                       `json:"ownerId,omitempty"`
-		ProjectId string                                        `json:"projectId"`
-		TypeName  UpdateFlagSettings201JSONResponseBodyTypeName `json:"typeName"`
-		UpdatedAt *float32                                      `json:"updatedAt,omitempty"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateFlagSettingsResponse) GetJSON200() *struct {
-	CreatedAt *float32                                     `json:"createdAt,omitempty"`
-	Enabled   UpdateFlagSettings200JSONResponseBodyEnabled `json:"enabled"`
-	Entities  []struct {
-		Attributes []struct {
-			Key    string `json:"key"`
-			Labels *[]struct {
-				Label string `json:"label"`
-				Value string `json:"value"`
-			} `json:"labels,omitempty"`
-			Type string `json:"type"`
-		} `json:"attributes"`
-		Kind  string `json:"kind"`
-		Label string `json:"label"`
-	} `json:"entities"`
-	Environments []string `json:"environments"`
-	Metadata     struct {
-		ActiveFlagCount   float32  `json:"activeFlagCount"`
-		ArchivedFlagCount float32  `json:"archivedFlagCount"`
-		ConfigUpdatedAt   *float32 `json:"configUpdatedAt,omitempty"`
-		PackRevision      *float32 `json:"packRevision,omitempty"`
-		PackSizeInBytes   float32  `json:"packSizeInBytes"`
-		SegmentCount      float32  `json:"segmentCount"`
-	} `json:"metadata"`
-	OwnerId   *string                                       `json:"ownerId,omitempty"`
-	ProjectId string                                        `json:"projectId"`
-	TypeName  UpdateFlagSettings200JSONResponseBodyTypeName `json:"typeName"`
-	UpdatedAt *float32                                      `json:"updatedAt,omitempty"`
-} {
-	return r.JSON200
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r UpdateFlagSettingsResponse) GetJSON201() *struct {
-	CreatedAt *float32                                     `json:"createdAt,omitempty"`
-	Enabled   UpdateFlagSettings201JSONResponseBodyEnabled `json:"enabled"`
-	Entities  []struct {
-		Attributes []struct {
-			Key    string `json:"key"`
-			Labels *[]struct {
-				Label string `json:"label"`
-				Value string `json:"value"`
-			} `json:"labels,omitempty"`
-			Type string `json:"type"`
-		} `json:"attributes"`
-		Kind  string `json:"kind"`
-		Label string `json:"label"`
-	} `json:"entities"`
-	Environments []string `json:"environments"`
-	Metadata     struct {
-		ActiveFlagCount   float32  `json:"activeFlagCount"`
-		ArchivedFlagCount float32  `json:"archivedFlagCount"`
-		ConfigUpdatedAt   *float32 `json:"configUpdatedAt,omitempty"`
-		PackRevision      *float32 `json:"packRevision,omitempty"`
-		PackSizeInBytes   float32  `json:"packSizeInBytes"`
-		SegmentCount      float32  `json:"segmentCount"`
-	} `json:"metadata"`
-	OwnerId   *string                                       `json:"ownerId,omitempty"`
-	ProjectId string                                        `json:"projectId"`
-	TypeName  UpdateFlagSettings201JSONResponseBodyTypeName `json:"typeName"`
-	UpdatedAt *float32                                      `json:"updatedAt,omitempty"`
-} {
-	return r.JSON201
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateFlagSettingsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateFlagSettingsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateFlagSettingsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateFlagSettingsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetRuntimeLogsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// ApplicationstreamJSON200 the response for an HTTP 200 `application/stream+json` response
-	ApplicationstreamJSON200 *struct {
-		Domain             string                                                                 `json:"domain"`
-		Level              GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodyLevel            `json:"level"`
-		Message            string                                                                 `json:"message"`
-		MessageTruncated   GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodyMessageTruncated `json:"messageTruncated"`
-		RequestMethod      string                                                                 `json:"requestMethod"`
-		RequestPath        string                                                                 `json:"requestPath"`
-		ResponseStatusCode float32                                                                `json:"responseStatusCode"`
-		RowId              string                                                                 `json:"rowId"`
-		Source             GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodySource           `json:"source"`
-		TimestampInMs      float32                                                                `json:"timestampInMs"`
-	}
-}
-
-// GetApplicationstreamJSON200 returns the response for an HTTP 200 `application/stream+json` response
-func (r GetRuntimeLogsResponse) GetApplicationstreamJSON200() *struct {
-	Domain             string                                                                 `json:"domain"`
-	Level              GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodyLevel            `json:"level"`
-	Message            string                                                                 `json:"message"`
-	MessageTruncated   GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodyMessageTruncated `json:"messageTruncated"`
-	RequestMethod      string                                                                 `json:"requestMethod"`
-	RequestPath        string                                                                 `json:"requestPath"`
-	ResponseStatusCode float32                                                                `json:"responseStatusCode"`
-	RowId              string                                                                 `json:"rowId"`
-	Source             GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodySource           `json:"source"`
-	TimestampInMs      float32                                                                `json:"timestampInMs"`
-} {
-	return r.ApplicationstreamJSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetRuntimeLogsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetRuntimeLogsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetRuntimeLogsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetRuntimeLogsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateMicrofrontendsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		AccountId string `json:"accountId"`
-		Alias     []struct {
-			ConfiguredBy        *UpdateMicrofrontends200JSONResponseBodyAliasConfiguredBy `json:"configuredBy,omitempty"`
-			ConfiguredChangedAt *float32                                                  `json:"configuredChangedAt,omitempty"`
-			CreatedAt           *float32                                                  `json:"createdAt,omitempty"`
-			Deployment          *struct {
-				Alias         *[]string                                                               `json:"alias,omitempty"`
-				AliasAssigned *UpdateMicrofrontends200JSONResponseBody_Alias_Deployment_AliasAssigned `json:"aliasAssigned,omitempty"`
-				AliasError    *struct {
-					Code    string `json:"code"`
-					Message string `json:"message"`
-				} `json:"aliasError,omitempty"`
-				AliasFinal       *string   `json:"aliasFinal,omitempty"`
-				AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-				BranchMatcher    *struct {
-					// Pattern The pattern to match against branch names
-					Pattern string `json:"pattern"`
-
-					// Type The type of matching to perform
-					Type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentBranchMatcherType `json:"type"`
-				} `json:"branchMatcher,omitempty"`
-				BuildingAt *float32 `json:"buildingAt,omitempty"`
-				Builds     *[]struct {
-					Dest *string `json:"dest,omitempty"`
-					Src  *string `json:"src,omitempty"`
-					Use  string  `json:"use"`
-				} `json:"builds,omitempty"`
-				ChecksConclusion       *UpdateMicrofrontends200JSONResponseBodyAliasDeploymentChecksConclusion     `json:"checksConclusion,omitempty"`
-				ChecksState            *UpdateMicrofrontends200JSONResponseBodyAliasDeploymentChecksState          `json:"checksState,omitempty"`
-				ConnectBuildsEnabled   *UpdateMicrofrontends200JSONResponseBodyAliasDeploymentConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-				ConnectConfigurationId *string                                                                     `json:"connectConfigurationId,omitempty"`
-				CreatedAt              float32                                                                     `json:"createdAt"`
-				CreatedIn              string                                                                      `json:"createdIn"`
-				Creator                *struct {
-					Email       string  `json:"email"`
-					GithubLogin *string `json:"githubLogin,omitempty"`
-					GitlabLogin *string `json:"gitlabLogin,omitempty"`
-					Uid         string  `json:"uid"`
-					Username    string  `json:"username"`
-				} `json:"creator"`
-				DeletedAt          *float32                                                      `json:"deletedAt,omitempty"`
-				DeploymentHostname string                                                        `json:"deploymentHostname"`
-				Forced             *UpdateMicrofrontends200JSONResponseBodyAliasDeploymentForced `json:"forced,omitempty"`
-				Id                 string                                                        `json:"id"`
-				Meta               *map[string]string                                            `json:"meta,omitempty"`
-				MonorepoManager    *string                                                       `json:"monorepoManager,omitempty"`
-				Name               string                                                        `json:"name"`
-				OidcTokenClaims    *struct {
-					Aud                 string    `json:"aud"`
-					CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-					DeploymentId        *string   `json:"deployment_id,omitempty"`
-					Environment         string    `json:"environment"`
-					Iss                 string    `json:"iss"`
-					MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-					Owner               string    `json:"owner"`
-					OwnerId             string    `json:"owner_id"`
-					Plan                *string   `json:"plan,omitempty"`
-					Project             string    `json:"project"`
-					ProjectId           string    `json:"project_id"`
-					Scope               string    `json:"scope"`
-					Sub                 string    `json:"sub"`
-				} `json:"oidcTokenClaims,omitempty"`
-				Plan UpdateMicrofrontends200JSONResponseBodyAliasDeploymentPlan `json:"plan"`
-
-				// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-				//
-				// Example: false
-				PreviewCommentsEnabled *UpdateMicrofrontends200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-				Private                UpdateMicrofrontends200JSONResponseBodyAliasDeploymentPrivate                 `json:"private"`
-				ReadyAt                *float32                                                                      `json:"readyAt,omitempty"`
-				ReadyState             UpdateMicrofrontends200JSONResponseBodyAliasDeploymentReadyState              `json:"readyState"`
-				ReadySubstate          *UpdateMicrofrontends200JSONResponseBodyAliasDeploymentReadySubstate          `json:"readySubstate,omitempty"`
-				RequestedAt            *float32                                                                      `json:"requestedAt,omitempty"`
-				Target                 *string                                                                       `json:"target,omitempty"`
-				TeamId                 *string                                                                       `json:"teamId,omitempty"`
-				Type                   UpdateMicrofrontends200JSONResponseBodyAliasDeploymentType                    `json:"type"`
-				Url                    string                                                                        `json:"url"`
-
-				// UserId Present for user creators; omitted for app/integration/system creators.
-				UserId    *string                                                          `json:"userId,omitempty"`
-				WithCache *UpdateMicrofrontends200JSONResponseBodyAliasDeploymentWithCache `json:"withCache,omitempty"`
-			} `json:"deployment"`
-			Domain             string                                                          `json:"domain"`
-			Environment        UpdateMicrofrontends200JSONResponseBodyAliasEnvironment         `json:"environment"`
-			GitBranch          *string                                                         `json:"gitBranch,omitempty"`
-			Redirect           *string                                                         `json:"redirect,omitempty"`
-			RedirectStatusCode *UpdateMicrofrontends200JSONResponseBodyAliasRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-			Target             UpdateMicrofrontends200JSONResponseBodyAliasTarget              `json:"target"`
-		} `json:"alias"`
-		Analytics *struct {
-			CanceledAt          *float32 `json:"canceledAt,omitempty"`
-			DisabledAt          float32  `json:"disabledAt"`
-			EnabledAt           float32  `json:"enabledAt"`
-			Id                  string   `json:"id"`
-			PaidAt              *float32 `json:"paidAt,omitempty"`
-			SampleRatePercent   *float32 `json:"sampleRatePercent,omitempty"`
-			SpendLimitInDollars *float32 `json:"spendLimitInDollars,omitempty"`
-		} `json:"analytics,omitempty"`
-		AppliedCve55182Migration         *UpdateMicrofrontends200JSONResponseBodyAppliedCve55182Migration `json:"appliedCve55182Migration,omitempty"`
-		AutoAssignCustomDomains          *UpdateMicrofrontends200JSONResponseBodyAutoAssignCustomDomains  `json:"autoAssignCustomDomains,omitempty"`
-		AutoAssignCustomDomainsUpdatedBy *string                                                          `json:"autoAssignCustomDomainsUpdatedBy,omitempty"`
-		AutoExposeSystemEnvs             *UpdateMicrofrontends200JSONResponseBodyAutoExposeSystemEnvs     `json:"autoExposeSystemEnvs,omitempty"`
-		Avatar                           *string                                                          `json:"avatar,omitempty"`
-		AvatarDarkMode                   *string                                                          `json:"avatarDarkMode,omitempty"`
-		Blobs                            *struct {
-			// IsDefaultApp Marks the team-level, Vercel-managed default blob project (`vercel-blob-default-project`) that orphan blob stores are scoped to when connected without an explicit project. Set only by internal storage flows and immutable after creation — guards rely on it to protect the connected stores from being lost when the project is deleted or transferred.
-			IsDefaultApp *UpdateMicrofrontends200JSONResponseBodyBlobsIsDefaultApp `json:"isDefaultApp,omitempty"`
-		} `json:"blobs,omitempty"`
-		BuildCommand                *string                                                      `json:"buildCommand,omitempty"`
-		CommandForIgnoringBuildStep *string                                                      `json:"commandForIgnoringBuildStep,omitempty"`
-		ConcurrencyBucketName       *string                                                      `json:"concurrencyBucketName,omitempty"`
-		ConnectBuildsEnabled        *UpdateMicrofrontends200JSONResponseBodyConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-		ConnectConfigurationId      *string                                                      `json:"connectConfigurationId,omitempty"`
-		ConnectConfigurations       *[]struct {
-			Aws *struct {
-				SecurityGroupId *string  `json:"securityGroupId,omitempty"`
-				SubnetIds       []string `json:"subnetIds"`
-			} `json:"aws,omitempty"`
-			BuildsEnabled          UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsBuildsEnabled `json:"buildsEnabled"`
-			ConnectConfigurationId string                                                                    `json:"connectConfigurationId"`
-			CreatedAt              float32                                                                   `json:"createdAt"`
-			Dc                     *string                                                                   `json:"dc,omitempty"`
-			EnvId                  UpdateMicrofrontends200JSONResponseBody_ConnectConfigurations_EnvId       `json:"envId"`
-			Passive                UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsPassive       `json:"passive"`
-			UpdatedAt              float32                                                                   `json:"updatedAt"`
-		} `json:"connectConfigurations,omitempty"`
-		CreatedAt *float32                                         `json:"createdAt,omitempty"`
-		Creator   *UpdateMicrofrontends200JSONResponseBody_Creator `json:"creator,omitempty"`
-		Crons     *struct {
-			Definitions []struct {
-				// Description A human-readable description of what this cron job does.
-				Description *string `json:"description,omitempty"`
-
-				// Host The hostname that should be used.
-				//
-				// Example: vercel.com
-				Host string `json:"host"`
-
-				// HostInferred Whether the host was inferred from the production deployment URL rather than explicitly provided.
-				HostInferred *UpdateMicrofrontends200JSONResponseBodyCronsDefinitionsHostInferred `json:"hostInferred,omitempty"`
-
-				// Path The path that should be called for the cronjob.
-				//
-				// Example: /api/crons/sync-something?hello=world
-				Path string `json:"path"`
-
-				// Schedule The cron expression.
-				//
-				// Example: 0 0 * * *
-				Schedule string `json:"schedule"`
-
-				// Source The origin of this definition. 'api' means created via the API. Undefined means it originated from a deployment (vercel.json).
-				Source *UpdateMicrofrontends200JSONResponseBodyCronsDefinitionsSource `json:"source,omitempty"`
-			} `json:"definitions"`
-
-			// DeploymentId The ID of the Deployment from which the definitions originated.
-			DeploymentId *string `json:"deploymentId"`
-
-			// DisabledAt The time the feature was disabled for this project.
-			DisabledAt *float32 `json:"disabledAt"`
-
-			// EnabledAt The time the feature was enabled for this project. Note: It enables automatically with the first Deployment that outputs cronjobs.
-			EnabledAt float32 `json:"enabledAt"`
-			UpdatedAt float32 `json:"updatedAt"`
-		} `json:"crons,omitempty"`
-		CustomEnvironments *[]struct {
-			// BranchMatcher Configuration for matching git branches to this environment
-			BranchMatcher *struct {
-				// Pattern The pattern to match against branch names
-				Pattern string `json:"pattern"`
-
-				// Type The type of matching to perform
-				Type UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsBranchMatcherType `json:"type"`
-			} `json:"branchMatcher,omitempty"`
-
-			// CreatedAt Timestamp when the environment was created
-			CreatedAt float32 `json:"createdAt"`
-
-			// CurrentDeploymentAliases List of aliases for the current deployment
-			CurrentDeploymentAliases *[]string `json:"currentDeploymentAliases,omitempty"`
-
-			// Description Optional description of the environment's purpose
-			Description *string `json:"description,omitempty"`
-
-			// Domains List of domains associated with this environment
-			Domains *[]struct {
-				ApexName            string                                                                              `json:"apexName"`
-				CreatedAt           *float32                                                                            `json:"createdAt,omitempty"`
-				CustomEnvironmentId *string                                                                             `json:"customEnvironmentId,omitempty"`
-				GitBranch           *string                                                                             `json:"gitBranch,omitempty"`
-				Name                string                                                                              `json:"name"`
-				ProjectId           string                                                                              `json:"projectId"`
-				Redirect            *string                                                                             `json:"redirect,omitempty"`
-				RedirectStatusCode  *UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsDomainsRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-				UpdatedAt           *float32                                                                            `json:"updatedAt,omitempty"`
-
-				// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
-				Verification *[]struct {
-					Domain string `json:"domain"`
-					Reason string `json:"reason"`
-					Type   string `json:"type"`
-					Value  string `json:"value"`
-				} `json:"verification,omitempty"`
-
-				// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
-				Verified UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsDomainsVerified `json:"verified"`
-			} `json:"domains,omitempty"`
-
-			// Id Unique identifier for the custom environment (format: env_*)
-			Id string `json:"id"`
-
-			// Slug URL-friendly name of the environment
-			Slug string `json:"slug"`
-
-			// Type The type of environment (production, preview, or development)
-			Type UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsType `json:"type"`
-
-			// UpdatedAt Timestamp when the environment was last updated
-			UpdatedAt float32 `json:"updatedAt"`
-		} `json:"customEnvironments,omitempty"`
-		CustomerSupportCodeVisibility *UpdateMicrofrontends200JSONResponseBodyCustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
-		DataCache                     *struct {
-			StorageSizeBytes *float32                                                     `json:"storageSizeBytes,omitempty"`
-			Unlimited        *UpdateMicrofrontends200JSONResponseBodyDataCacheUnlimited   `json:"unlimited,omitempty"`
-			UserDisabled     UpdateMicrofrontends200JSONResponseBodyDataCacheUserDisabled `json:"userDisabled"`
-		} `json:"dataCache,omitempty"`
-
-		// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
-		DefaultResourceConfig struct {
-			BuildMachineElasticLastUpdated *float32                                                                               `json:"buildMachineElasticLastUpdated,omitempty"`
-			BuildMachineElasticReason      *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
-			BuildMachineElasticTransition  *struct {
-				AlgorithmVersion string                                                                                             `json:"algorithmVersion"`
-				At               float32                                                                                            `json:"at"`
-				Direction        UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineElasticTransitionDirection `json:"direction"`
-			} `json:"buildMachineElasticTransition,omitempty"`
-			BuildMachineSelection *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineSelection `json:"buildMachineSelection,omitempty"`
-			BuildMachineType      *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineType      `json:"buildMachineType,omitempty"`
-			BuildQueue            *struct {
-				Configuration *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-			} `json:"buildQueue,omitempty"`
-			ElasticBuildMachine        *UpdateMicrofrontends200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine      `json:"elasticBuildMachine,omitempty"`
-			ElasticConcurrencyEnabled  *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigElasticConcurrencyEnabled  `json:"elasticConcurrencyEnabled,omitempty"`
-			EnableFunctionsBeta        *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigEnableFunctionsBeta        `json:"enableFunctionsBeta,omitempty"`
-			Fluid                      *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigFluid                      `json:"fluid,omitempty"`
-			FunctionDefaultMemoryType  *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigFunctionDefaultMemoryType  `json:"functionDefaultMemoryType,omitempty"`
-			FunctionDefaultRegions     []string                                                                                `json:"functionDefaultRegions"`
-			FunctionDefaultTimeout     *float32                                                                                `json:"functionDefaultTimeout,omitempty"`
-			FunctionZeroConfigFailover *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigFunctionZeroConfigFailover `json:"functionZeroConfigFailover,omitempty"`
-			IsNSNBDisabled             *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
-		} `json:"defaultResourceConfig"`
-
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
-		DeploymentExpiration struct {
-			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
-			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
-
-			// ExpirationDays Number of days to keep non-production deployments (mostly preview deployments) before soft deletion.
-			ExpirationDays *float32 `json:"expirationDays,omitempty"`
-
-			// ExpirationDaysCanceled Number of days to keep canceled deployments before soft deletion.
-			ExpirationDaysCanceled *float32 `json:"expirationDaysCanceled,omitempty"`
-
-			// ExpirationDaysErrored Number of days to keep errored deployments before soft deletion.
-			ExpirationDaysErrored *float32 `json:"expirationDaysErrored,omitempty"`
-
-			// ExpirationDaysProduction Number of days to keep production deployments before soft deletion.
-			ExpirationDaysProduction *float32 `json:"expirationDaysProduction,omitempty"`
-		} `json:"deploymentExpiration"`
-
-		// DeploymentPolicy Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident.
-		DeploymentPolicy *struct {
-			DeploymentSources *[]struct {
-				Enabled      UpdateMicrofrontends200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnabled                `json:"enabled"`
-				Environments []UpdateMicrofrontends200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item `json:"environments"`
-				Sources      []UpdateMicrofrontends200JSONResponseBodyDeploymentPolicyDeploymentSourcesSources              `json:"sources"`
-			} `json:"deploymentSources,omitempty"`
-			GitSources *[]struct {
-				Enabled      UpdateMicrofrontends200JSONResponseBodyDeploymentPolicyGitSourcesEnabled                `json:"enabled"`
-				Environments []UpdateMicrofrontends200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item `json:"environments"`
-				Sources      []UpdateMicrofrontends200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item      `json:"sources"`
-			} `json:"gitSources,omitempty"`
-		} `json:"deploymentPolicy,omitempty"`
-		DevCommand       *string                                                 `json:"devCommand,omitempty"`
-		DirectoryListing UpdateMicrofrontends200JSONResponseBodyDirectoryListing `json:"directoryListing"`
-		DismissedToasts  *[]struct {
-			Action      UpdateMicrofrontends200JSONResponseBodyDismissedToastsAction   `json:"action"`
-			DismissedAt float32                                                        `json:"dismissedAt"`
-			Key         string                                                         `json:"key"`
-			Value       *UpdateMicrofrontends200JSONResponseBody_DismissedToasts_Value `json:"value"`
-		} `json:"dismissedToasts,omitempty"`
-		EnableAffectedProjectsDeployments *UpdateMicrofrontends200JSONResponseBodyEnableAffectedProjectsDeployments `json:"enableAffectedProjectsDeployments,omitempty"`
-		EnableExternalRewriteCaching      *UpdateMicrofrontends200JSONResponseBodyEnableExternalRewriteCaching      `json:"enableExternalRewriteCaching,omitempty"`
-		EnablePreviewFeedback             *UpdateMicrofrontends200JSONResponseBodyEnablePreviewFeedback             `json:"enablePreviewFeedback,omitempty"`
-		EnableProductionFeedback          *UpdateMicrofrontends200JSONResponseBodyEnableProductionFeedback          `json:"enableProductionFeedback,omitempty"`
-		Env                               *[]struct {
-			Comment              *string                                                  `json:"comment,omitempty"`
-			ConfigurationId      *string                                                  `json:"configurationId,omitempty"`
-			ContentHint          *UpdateMicrofrontends200JSONResponseBody_Env_ContentHint `json:"contentHint,omitempty"`
-			CreatedAt            *float32                                                 `json:"createdAt,omitempty"`
-			CreatedBy            *string                                                  `json:"createdBy,omitempty"`
-			CustomEnvironmentIds *[]string                                                `json:"customEnvironmentIds,omitempty"`
-			Decrypted            *UpdateMicrofrontends200JSONResponseBodyEnvDecrypted     `json:"decrypted,omitempty"`
-			EdgeConfigId         *string                                                  `json:"edgeConfigId,omitempty"`
-			EdgeConfigTokenId    *string                                                  `json:"edgeConfigTokenId,omitempty"`
-			GitBranch            *string                                                  `json:"gitBranch,omitempty"`
-			Id                   *string                                                  `json:"id,omitempty"`
-
-			// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
-			InternalContentHint *struct {
-				// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
-				EncryptedValue string                                                            `json:"encryptedValue"`
-				Type           UpdateMicrofrontends200JSONResponseBodyEnvInternalContentHintType `json:"type"`
-			} `json:"internalContentHint,omitempty"`
-			Key string `json:"key"`
-
-			// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
-			LegacyValue *string `json:"legacyValue,omitempty"`
-
-			// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
-			SunsetSecretId *string                                             `json:"sunsetSecretId,omitempty"`
-			Target         *UpdateMicrofrontends200JSONResponseBody_Env_Target `json:"target,omitempty"`
-			Type           UpdateMicrofrontends200JSONResponseBodyEnvType      `json:"type"`
-			UpdatedAt      *float32                                            `json:"updatedAt,omitempty"`
-			UpdatedBy      *string                                             `json:"updatedBy,omitempty"`
-			Value          string                                              `json:"value"`
-
-			// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
-			Visibility *UpdateMicrofrontends200JSONResponseBodyEnvVisibility `json:"visibility,omitempty"`
-			VsmValue   *string                                               `json:"vsmValue,omitempty"`
-		} `json:"env,omitempty"`
-		Expiration *UpdateMicrofrontends200JSONResponseBody_Expiration `json:"expiration,omitempty"`
-		Features   *struct {
-			WebAnalytics *UpdateMicrofrontends200JSONResponseBodyFeaturesWebAnalytics `json:"webAnalytics,omitempty"`
-		} `json:"features,omitempty"`
-		Framework   *UpdateMicrofrontends200JSONResponseBodyFramework `json:"framework,omitempty"`
-		GitComments *struct {
-			// OnCommit Whether the Vercel bot should comment on commits
-			OnCommit UpdateMicrofrontends200JSONResponseBodyGitCommentsOnCommit `json:"onCommit"`
-
-			// OnPullRequest Whether the Vercel bot should comment on PRs
-			OnPullRequest UpdateMicrofrontends200JSONResponseBodyGitCommentsOnPullRequest `json:"onPullRequest"`
-		} `json:"gitComments,omitempty"`
-		GitForkProtection  *UpdateMicrofrontends200JSONResponseBodyGitForkProtection `json:"gitForkProtection,omitempty"`
-		GitLFS             *UpdateMicrofrontends200JSONResponseBodyGitLFS            `json:"gitLFS,omitempty"`
-		GitProviderOptions *struct {
-			// ConsolidatedGitCommitStatus Configuration for consolidated git commit status reporting. When enabled, Vercel will post a single consolidated commit status instead of individual statuses for each deployment.
-			ConsolidatedGitCommitStatus *struct {
-				// Enabled Whether consolidated commit status is enabled.
-				Enabled UpdateMicrofrontends200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusEnabled `json:"enabled"`
-
-				// PropagateFailures Whether to propagate individual deployment failures to the consolidated status.
-				PropagateFailures UpdateMicrofrontends200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusPropagateFailures `json:"propagateFailures"`
-			} `json:"consolidatedGitCommitStatus,omitempty"`
-
-			// CreateDeployments Whether the Vercel bot should automatically create GitHub deployments https://docs.github.com/en/rest/deployments/deployments#about-deployments NOTE: repository-dispatch events should be used instead
-			CreateDeployments UpdateMicrofrontends200JSONResponseBodyGitProviderOptionsCreateDeployments `json:"createDeployments"`
-
-			// DisableRepositoryDispatchEvents Whether the Vercel bot should not automatically create GitHub repository-dispatch events on deployment events. https://vercel.com/docs/git/vercel-for-github#repository-dispatch-events - `true`: disable repository-dispatch events for this project (explicit override of the team setting). - `false`: enable repository-dispatch events for this project (explicit override of the team setting). - absent: inherit from `team.disableRepositoryDispatchEvents`.
-			DisableRepositoryDispatchEvents *UpdateMicrofrontends200JSONResponseBodyGitProviderOptionsDisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents,omitempty"`
-
-			// GitCommitStatus Whether Vercel should post commit statuses for this project. When omitted, commit statuses remain enabled.
-			GitCommitStatus *UpdateMicrofrontends200JSONResponseBodyGitProviderOptionsGitCommitStatus `json:"gitCommitStatus,omitempty"`
-
-			// RequireVerifiedCommits Whether the project requires commits to be signed & verified before deployments will be created. - `true`: require verified commits for this project (explicit override of the team setting). - `false`: do not require verified commits (explicit override of the team setting). - absent: inherit from `team.requireVerifiedCommits`.
-			RequireVerifiedCommits *UpdateMicrofrontends200JSONResponseBodyGitProviderOptionsRequireVerifiedCommits `json:"requireVerifiedCommits,omitempty"`
-		} `json:"gitProviderOptions,omitempty"`
-		HasActiveBranches *UpdateMicrofrontends200JSONResponseBodyHasActiveBranches      `json:"hasActiveBranches,omitempty"`
-		HasDeployments    *UpdateMicrofrontends200JSONResponseBodyHasDeployments         `json:"hasDeployments,omitempty"`
-		Id                string                                                         `json:"id"`
-		InstallCommand    *string                                                        `json:"installCommand,omitempty"`
-		InternalRoutes    *[]UpdateMicrofrontends200JSONResponseBody_InternalRoutes_Item `json:"internalRoutes,omitempty"`
-		IpBuckets         *[]struct {
-			Bucket       string                                                   `json:"bucket"`
-			Default      *UpdateMicrofrontends200JSONResponseBodyIpBucketsDefault `json:"default,omitempty"`
-			SupportUntil *float32                                                 `json:"supportUntil,omitempty"`
-		} `json:"ipBuckets,omitempty"`
-		Jobs *struct {
-			FlagDefinitionsPresent *struct {
-				Targets []string `json:"targets"`
-			} `json:"flag-definitions-present,omitempty"`
-			HealthCheck *struct {
-				Targets []string `json:"targets"`
-			} `json:"health-check,omitempty"`
-			Lint *struct {
-				Targets []string `json:"targets"`
-			} `json:"lint,omitempty"`
-			MfeConfigPresent *struct {
-				Targets []string `json:"targets"`
-			} `json:"mfe-config-present,omitempty"`
-			Typecheck *struct {
-				Targets []string `json:"targets"`
-			} `json:"typecheck,omitempty"`
-		} `json:"jobs,omitempty"`
-
-		// LastAliasRequest The last promote or rollback request for the project and its job status. Only populated by `GET /v9/projects/{idOrName}` when called with `rollbackInfo=true`; `null` in every other response, even if a request exists.
-		LastAliasRequest *struct {
-			FromDeploymentId *string `json:"fromDeploymentId"`
-
-			// FromRollingReleaseId If rolling back from a rolling release, fromDeploymentId captures the "base" of that rolling release, and fromRollingReleaseId captures the "target" of that rolling release.
-			FromRollingReleaseId *string                                                          `json:"fromRollingReleaseId,omitempty"`
-			JobStatus            UpdateMicrofrontends200JSONResponseBodyLastAliasRequestJobStatus `json:"jobStatus"`
-			RequestedAt          float32                                                          `json:"requestedAt"`
-			ToDeploymentId       string                                                           `json:"toDeploymentId"`
-			Type                 UpdateMicrofrontends200JSONResponseBodyLastAliasRequestType      `json:"type"`
-		} `json:"lastAliasRequest,omitempty"`
-
-		// LastRollbackTarget Legacy mirror of `lastAliasRequest` without `type`, kept for CLI compatibility. Only populated by `GET /v9/projects/{idOrName}` when called with `rollbackInfo=true`; `null` in every other response.
-		LastRollbackTarget *map[string]interface{} `json:"lastRollbackTarget,omitempty"`
-		LatestDeployments  *[]struct {
-			Alias         *[]string                                                                `json:"alias,omitempty"`
-			AliasAssigned *UpdateMicrofrontends200JSONResponseBody_LatestDeployments_AliasAssigned `json:"aliasAssigned,omitempty"`
-			AliasError    *struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"aliasError,omitempty"`
-			AliasFinal       *string   `json:"aliasFinal,omitempty"`
-			AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-			BranchMatcher    *struct {
-				// Pattern The pattern to match against branch names
-				Pattern string `json:"pattern"`
-
-				// Type The type of matching to perform
-				Type UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsBranchMatcherType `json:"type"`
-			} `json:"branchMatcher,omitempty"`
-			BuildingAt *float32 `json:"buildingAt,omitempty"`
-			Builds     *[]struct {
-				Dest *string `json:"dest,omitempty"`
-				Src  *string `json:"src,omitempty"`
-				Use  string  `json:"use"`
-			} `json:"builds,omitempty"`
-			ChecksConclusion       *UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsChecksConclusion     `json:"checksConclusion,omitempty"`
-			ChecksState            *UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsChecksState          `json:"checksState,omitempty"`
-			ConnectBuildsEnabled   *UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-			ConnectConfigurationId *string                                                                       `json:"connectConfigurationId,omitempty"`
-			CreatedAt              float32                                                                       `json:"createdAt"`
-			CreatedIn              string                                                                        `json:"createdIn"`
-			Creator                *struct {
-				Email       string  `json:"email"`
-				GithubLogin *string `json:"githubLogin,omitempty"`
-				GitlabLogin *string `json:"gitlabLogin,omitempty"`
-				Uid         string  `json:"uid"`
-				Username    string  `json:"username"`
-			} `json:"creator"`
-			DeletedAt          *float32                                                        `json:"deletedAt,omitempty"`
-			DeploymentHostname string                                                          `json:"deploymentHostname"`
-			Forced             *UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsForced `json:"forced,omitempty"`
-			Id                 string                                                          `json:"id"`
-			Meta               *map[string]string                                              `json:"meta,omitempty"`
-			MonorepoManager    *string                                                         `json:"monorepoManager,omitempty"`
-			Name               string                                                          `json:"name"`
-			OidcTokenClaims    *struct {
-				Aud                 string    `json:"aud"`
-				CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-				DeploymentId        *string   `json:"deployment_id,omitempty"`
-				Environment         string    `json:"environment"`
-				Iss                 string    `json:"iss"`
-				MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-				Owner               string    `json:"owner"`
-				OwnerId             string    `json:"owner_id"`
-				Plan                *string   `json:"plan,omitempty"`
-				Project             string    `json:"project"`
-				ProjectId           string    `json:"project_id"`
-				Scope               string    `json:"scope"`
-				Sub                 string    `json:"sub"`
-			} `json:"oidcTokenClaims,omitempty"`
-			Plan UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsPlan `json:"plan"`
-
-			// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-			//
-			// Example: false
-			PreviewCommentsEnabled *UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-			Private                UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsPrivate                 `json:"private"`
-			ReadyAt                *float32                                                                        `json:"readyAt,omitempty"`
-			ReadyState             UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsReadyState              `json:"readyState"`
-			ReadySubstate          *UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsReadySubstate          `json:"readySubstate,omitempty"`
-			RequestedAt            *float32                                                                        `json:"requestedAt,omitempty"`
-			Target                 *string                                                                         `json:"target,omitempty"`
-			TeamId                 *string                                                                         `json:"teamId,omitempty"`
-			Type                   UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsType                    `json:"type"`
-			Url                    string                                                                          `json:"url"`
-
-			// UserId Present for user creators; omitted for app/integration/system creators.
-			UserId    *string                                                            `json:"userId,omitempty"`
-			WithCache *UpdateMicrofrontends200JSONResponseBodyLatestDeploymentsWithCache `json:"withCache,omitempty"`
-		} `json:"latestDeployments,omitempty"`
-		Link            *UpdateMicrofrontends200JSONResponseBody_Link           `json:"link,omitempty"`
-		Live            *UpdateMicrofrontends200JSONResponseBodyLive            `json:"live,omitempty"`
-		Microfrontends  *UpdateMicrofrontends200JSONResponseBody_Microfrontends `json:"microfrontends,omitempty"`
-		Name            string                                                  `json:"name"`
-		NodeVersion     UpdateMicrofrontends200JSONResponseBodyNodeVersion      `json:"nodeVersion"`
-		OidcTokenConfig *struct {
-			// Enabled Whether or not to generate OpenID Connect JSON Web Tokens.
-			Enabled *UpdateMicrofrontends200JSONResponseBodyOidcTokenConfigEnabled `json:"enabled,omitempty"`
-
-			// IssuerMode - team: `https://oidc.vercel.com/[team_slug]` - global: `https://oidc.vercel.com`
-			IssuerMode *UpdateMicrofrontends200JSONResponseBodyOidcTokenConfigIssuerMode `json:"issuerMode,omitempty"`
-		} `json:"oidcTokenConfig,omitempty"`
-		OptionsAllowlist *struct {
-			Paths []struct {
-				Value string `json:"value"`
-			} `json:"paths"`
-		} `json:"optionsAllowlist,omitempty"`
-		OutputDirectory               *string `json:"outputDirectory,omitempty"`
-		PassiveConnectConfigurationId *string `json:"passiveConnectConfigurationId,omitempty"`
-		Passport                      *struct {
-			ConnectorId    string                                                        `json:"connectorId"`
-			DeploymentType UpdateMicrofrontends200JSONResponseBodyPassportDeploymentType `json:"deploymentType"`
-		} `json:"passport,omitempty"`
-
-		// PasswordProtection Password protection settings returned without the secret password hash.
-		PasswordProtection *struct {
-			DeploymentType UpdateMicrofrontends200JSONResponseBodyPasswordProtectionDeploymentType `json:"deploymentType"`
-		} `json:"passwordProtection,omitempty"`
-		Paused *UpdateMicrofrontends200JSONResponseBodyPaused `json:"paused,omitempty"`
-
-		// Permissions Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-		Permissions *struct {
-			// Monitoring Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Monitoring *[]ACLAction `json:"Monitoring,omitempty"`
-
-			// NotificationMonitoringAlert Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationMonitoringAlert *[]ACLAction `json:"NotificationMonitoringAlert,omitempty"`
-
-			// AccessGroup Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AccessGroup *[]ACLAction `json:"accessGroup,omitempty"`
-
-			// Agent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Agent *[]ACLAction `json:"agent,omitempty"`
-
-			// AiGatewayApiKey Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayApiKey *[]ACLAction `json:"aiGatewayApiKey,omitempty"`
-
-			// AiGatewayApiKeyBypassAll Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayApiKeyBypassAll *[]ACLAction `json:"aiGatewayApiKeyBypassAll,omitempty"`
-
-			// AiGatewayApiKeyOwnedBySelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayApiKeyOwnedBySelf *[]ACLAction `json:"aiGatewayApiKeyOwnedBySelf,omitempty"`
-
-			// AiGatewayApiKeySpendAttribution Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayApiKeySpendAttribution *[]ACLAction `json:"aiGatewayApiKeySpendAttribution,omitempty"`
-
-			// AiGatewayApiKeyZdrExemption Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayApiKeyZdrExemption *[]ACLAction `json:"aiGatewayApiKeyZdrExemption,omitempty"`
-
-			// AiGatewayBudget Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayBudget *[]ACLAction `json:"aiGatewayBudget,omitempty"`
-
-			// AiGatewayBudgetOwnedBySelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayBudgetOwnedBySelf *[]ACLAction `json:"aiGatewayBudgetOwnedBySelf,omitempty"`
-
-			// AiGatewayByokCredentials Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayByokCredentials *[]ACLAction `json:"aiGatewayByokCredentials,omitempty"`
-
-			// AiGatewayCredits Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayCredits *[]ACLAction `json:"aiGatewayCredits,omitempty"`
-
-			// AiGatewayGuardrails Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayGuardrails *[]ACLAction `json:"aiGatewayGuardrails,omitempty"`
-
-			// AiGatewayPrivateModels Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayPrivateModels *[]ACLAction `json:"aiGatewayPrivateModels,omitempty"`
-
-			// AiGatewayRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayRules *[]ACLAction `json:"aiGatewayRules,omitempty"`
-
-			// AiGatewaySettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewaySettings *[]ACLAction `json:"aiGatewaySettings,omitempty"`
-
-			// AiGatewayTranscripts Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayTranscripts *[]ACLAction `json:"aiGatewayTranscripts,omitempty"`
-
-			// AiGatewayTranscriptsSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayTranscriptsSettings *[]ACLAction `json:"aiGatewayTranscriptsSettings,omitempty"`
-
-			// AiGatewayUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayUsage *[]ACLAction `json:"aiGatewayUsage,omitempty"`
-
-			// AiGatewayVirtualModelConfigs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AiGatewayVirtualModelConfigs *[]ACLAction `json:"aiGatewayVirtualModelConfigs,omitempty"`
-
-			// AlertRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AlertRules *[]ACLAction `json:"alertRules,omitempty"`
-
-			// Alerts Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Alerts *[]ACLAction `json:"alerts,omitempty"`
-
-			// AliasGlobal Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AliasGlobal *[]ACLAction `json:"aliasGlobal,omitempty"`
-
-			// AliasProject Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AliasProject *[]ACLAction `json:"aliasProject,omitempty"`
-
-			// AliasProtectionBypass Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AliasProtectionBypass *[]ACLAction `json:"aliasProtectionBypass,omitempty"`
-
-			// Analytics Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Analytics *[]ACLAction `json:"analytics,omitempty"`
-
-			// AnalyticsSampling Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AnalyticsSampling *[]ACLAction `json:"analyticsSampling,omitempty"`
-
-			// AnalyticsUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AnalyticsUsage *[]ACLAction `json:"analyticsUsage,omitempty"`
-
-			// ApiKey Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ApiKey *[]ACLAction `json:"apiKey,omitempty"`
-
-			// ApiKeyAiGateway Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ApiKeyAiGateway *[]ACLAction `json:"apiKeyAiGateway,omitempty"`
-
-			// ApiKeyOwnedBySelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ApiKeyOwnedBySelf *[]ACLAction `json:"apiKeyOwnedBySelf,omitempty"`
-
-			// AuditLog Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			AuditLog *[]ACLAction `json:"auditLog,omitempty"`
-
-			// Automation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Automation *[]ACLAction `json:"automation,omitempty"`
-
-			// BillingAddress Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BillingAddress *[]ACLAction `json:"billingAddress,omitempty"`
-
-			// BillingInformation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BillingInformation *[]ACLAction `json:"billingInformation,omitempty"`
-
-			// BillingInvoice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BillingInvoice *[]ACLAction `json:"billingInvoice,omitempty"`
-
-			// BillingInvoiceEmailRecipient Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BillingInvoiceEmailRecipient *[]ACLAction `json:"billingInvoiceEmailRecipient,omitempty"`
-
-			// BillingInvoiceLanguage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BillingInvoiceLanguage *[]ACLAction `json:"billingInvoiceLanguage,omitempty"`
-
-			// BillingPlan Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BillingPlan *[]ACLAction `json:"billingPlan,omitempty"`
-
-			// BillingPurchaseOrder Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BillingPurchaseOrder *[]ACLAction `json:"billingPurchaseOrder,omitempty"`
-
-			// BillingRefund Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BillingRefund *[]ACLAction `json:"billingRefund,omitempty"`
-
-			// BillingTaxId Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BillingTaxId *[]ACLAction `json:"billingTaxId,omitempty"`
-
-			// Blob Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Blob *[]ACLAction `json:"blob,omitempty"`
-
-			// BlobStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BlobStoreTokenSet *[]ACLAction `json:"blobStoreTokenSet,omitempty"`
-
-			// Budget Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Budget *[]ACLAction `json:"budget,omitempty"`
-
-			// BuildMachine Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BuildMachine *[]ACLAction `json:"buildMachine,omitempty"`
-
-			// BuildMachineDefault Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BuildMachineDefault *[]ACLAction `json:"buildMachineDefault,omitempty"`
-
-			// BulkRedirects Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			BulkRedirects *[]ACLAction `json:"bulkRedirects,omitempty"`
-
-			// CacheArtifact Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			CacheArtifact *[]ACLAction `json:"cacheArtifact,omitempty"`
-
-			// CacheArtifactUsageEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			CacheArtifactUsageEvent *[]ACLAction `json:"cacheArtifactUsageEvent,omitempty"`
-
-			// CiInvocations Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			CiInvocations *[]ACLAction `json:"ciInvocations,omitempty"`
-
-			// CiLogs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			CiLogs *[]ACLAction `json:"ciLogs,omitempty"`
-
-			// CiRepository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			CiRepository *[]ACLAction `json:"ciRepository,omitempty"`
-
-			// CodeChecks Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			CodeChecks *[]ACLAction `json:"codeChecks,omitempty"`
-
-			// CodeOwners Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			CodeOwners *[]ACLAction `json:"codeOwners,omitempty"`
-
-			// ConcurrentBuilds Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConcurrentBuilds *[]ACLAction `json:"concurrentBuilds,omitempty"`
-
-			// Connect Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Connect *[]ACLAction `json:"connect,omitempty"`
-
-			// ConnectConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConnectConfiguration *[]ACLAction `json:"connectConfiguration,omitempty"`
-
-			// ConnectConfigurationLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConnectConfigurationLink *[]ACLAction `json:"connectConfigurationLink,omitempty"`
-
-			// ConnectLogs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConnectLogs *[]ACLAction `json:"connectLogs,omitempty"`
-
-			// ConnexClient Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConnexClient *[]ACLAction `json:"connexClient,omitempty"`
-
-			// ConnexClientAccess Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConnexClientAccess *[]ACLAction `json:"connexClientAccess,omitempty"`
-
-			// ConnexClientProject Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConnexClientProject *[]ACLAction `json:"connexClientProject,omitempty"`
-
-			// ConnexContact Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConnexContact *[]ACLAction `json:"connexContact,omitempty"`
-
-			// ConnexInstallation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConnexInstallation *[]ACLAction `json:"connexInstallation,omitempty"`
-
-			// ConnexToken Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ConnexToken *[]ACLAction `json:"connexToken,omitempty"`
-
-			// CursorOriginInstallation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			CursorOriginInstallation *[]ACLAction `json:"cursorOriginInstallation,omitempty"`
-
-			// DataCacheBillingSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DataCacheBillingSettings *[]ACLAction `json:"dataCacheBillingSettings,omitempty"`
-
-			// DataCacheNamespace Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DataCacheNamespace *[]ACLAction `json:"dataCacheNamespace,omitempty"`
-
-			// DefaultDeploymentProtection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DefaultDeploymentProtection *[]ACLAction `json:"defaultDeploymentProtection,omitempty"`
-
-			// Deployment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Deployment *[]ACLAction `json:"deployment,omitempty"`
-
-			// DeploymentBuildLogs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentBuildLogs *[]ACLAction `json:"deploymentBuildLogs,omitempty"`
-
-			// DeploymentCheck Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentCheck *[]ACLAction `json:"deploymentCheck,omitempty"`
-
-			// DeploymentCheckPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentCheckPreview *[]ACLAction `json:"deploymentCheckPreview,omitempty"`
-
-			// DeploymentCheckReRunFromProductionBranch Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentCheckReRunFromProductionBranch *[]ACLAction `json:"deploymentCheckReRunFromProductionBranch,omitempty"`
-
-			// DeploymentPolicy Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentPolicy *[]ACLAction `json:"deploymentPolicy,omitempty"`
-
-			// DeploymentPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentPreview *[]ACLAction `json:"deploymentPreview,omitempty"`
-
-			// DeploymentPrivate Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentPrivate *[]ACLAction `json:"deploymentPrivate,omitempty"`
-
-			// DeploymentProductionGit Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentProductionGit *[]ACLAction `json:"deploymentProductionGit,omitempty"`
-
-			// DeploymentPromote Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentPromote *[]ACLAction `json:"deploymentPromote,omitempty"`
-
-			// DeploymentProtectionException Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentProtectionException *[]ACLAction `json:"deploymentProtectionException,omitempty"`
-
-			// DeploymentRollback Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentRollback *[]ACLAction `json:"deploymentRollback,omitempty"`
-
-			// DeploymentV0 Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DeploymentV0 *[]ACLAction `json:"deploymentV0,omitempty"`
-
-			// DesktopDevice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DesktopDevice *[]ACLAction `json:"desktopDevice,omitempty"`
-
-			// Domain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Domain *[]ACLAction `json:"domain,omitempty"`
-
-			// DomainAcceptDelegation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DomainAcceptDelegation *[]ACLAction `json:"domainAcceptDelegation,omitempty"`
-
-			// DomainAuthCodes Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DomainAuthCodes *[]ACLAction `json:"domainAuthCodes,omitempty"`
-
-			// DomainCertificate Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DomainCertificate *[]ACLAction `json:"domainCertificate,omitempty"`
-
-			// DomainCheckConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DomainCheckConfig *[]ACLAction `json:"domainCheckConfig,omitempty"`
-
-			// DomainMove Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DomainMove *[]ACLAction `json:"domainMove,omitempty"`
-
-			// DomainPurchase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DomainPurchase *[]ACLAction `json:"domainPurchase,omitempty"`
-
-			// DomainRecord Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DomainRecord *[]ACLAction `json:"domainRecord,omitempty"`
-
-			// DomainTransferIn Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			DomainTransferIn *[]ACLAction `json:"domainTransferIn,omitempty"`
-
-			// Drain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Drain *[]ACLAction `json:"drain,omitempty"`
-
-			// Drive Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Drive *[]ACLAction `json:"drive,omitempty"`
-
-			// EdgeCacheNamespace Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			EdgeCacheNamespace *[]ACLAction `json:"edgeCacheNamespace,omitempty"`
-
-			// EdgeConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			EdgeConfig *[]ACLAction `json:"edgeConfig,omitempty"`
-
-			// EdgeConfigItem Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			EdgeConfigItem *[]ACLAction `json:"edgeConfigItem,omitempty"`
-
-			// EdgeConfigSchema Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			EdgeConfigSchema *[]ACLAction `json:"edgeConfigSchema,omitempty"`
-
-			// EdgeConfigToken Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			EdgeConfigToken *[]ACLAction `json:"edgeConfigToken,omitempty"`
-
-			// EmaSetup Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			EmaSetup *[]ACLAction `json:"emaSetup,omitempty"`
-
-			// EndpointVerification Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			EndpointVerification *[]ACLAction `json:"endpointVerification,omitempty"`
-
-			// Environments Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Environments *[]ACLAction `json:"environments,omitempty"`
-
-			// Event Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Event *[]ACLAction `json:"event,omitempty"`
-
-			// FileUpload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			FileUpload *[]ACLAction `json:"fileUpload,omitempty"`
-
-			// FlagsExplorerSubscription Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			FlagsExplorerSubscription *[]ACLAction `json:"flagsExplorerSubscription,omitempty"`
-
-			// GitCredentialGrant Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			GitCredentialGrant *[]ACLAction `json:"gitCredentialGrant,omitempty"`
-
-			// GitRepository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			GitRepository *[]ACLAction `json:"gitRepository,omitempty"`
-
-			// GithubUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			GithubUsage *[]ACLAction `json:"githubUsage,omitempty"`
-
-			// ImageOptimizationNewPrice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ImageOptimizationNewPrice *[]ACLAction `json:"imageOptimizationNewPrice,omitempty"`
-
-			// Integration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Integration *[]ACLAction `json:"integration,omitempty"`
-
-			// IntegrationAccount Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationAccount *[]ACLAction `json:"integrationAccount,omitempty"`
-
-			// IntegrationConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationConfiguration *[]ACLAction `json:"integrationConfiguration,omitempty"`
-
-			// IntegrationConfigurationProjects Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationConfigurationProjects *[]ACLAction `json:"integrationConfigurationProjects,omitempty"`
-
-			// IntegrationConfigurationRole Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationConfigurationRole *[]ACLAction `json:"integrationConfigurationRole,omitempty"`
-
-			// IntegrationConfigurationTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationConfigurationTransfer *[]ACLAction `json:"integrationConfigurationTransfer,omitempty"`
-
-			// IntegrationDeploymentAction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationDeploymentAction *[]ACLAction `json:"integrationDeploymentAction,omitempty"`
-
-			// IntegrationEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationEvent *[]ACLAction `json:"integrationEvent,omitempty"`
-
-			// IntegrationLog Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationLog *[]ACLAction `json:"integrationLog,omitempty"`
-
-			// IntegrationPullRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationPullRequest *[]ACLAction `json:"integrationPullRequest,omitempty"`
-
-			// IntegrationResource Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationResource *[]ACLAction `json:"integrationResource,omitempty"`
-
-			// IntegrationResourceData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationResourceData *[]ACLAction `json:"integrationResourceData,omitempty"`
-
-			// IntegrationResourceReplCommand Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationResourceReplCommand *[]ACLAction `json:"integrationResourceReplCommand,omitempty"`
-
-			// IntegrationResourceSecrets Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationResourceSecrets *[]ACLAction `json:"integrationResourceSecrets,omitempty"`
-
-			// IntegrationSSOSession Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationSSOSession *[]ACLAction `json:"integrationSSOSession,omitempty"`
-
-			// IntegrationStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationStoreTokenSet *[]ACLAction `json:"integrationStoreTokenSet,omitempty"`
-
-			// IntegrationStrict Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationStrict *[]ACLAction `json:"integrationStrict,omitempty"`
-
-			// IntegrationVercelConfigurationOverride Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IntegrationVercelConfigurationOverride *[]ACLAction `json:"integrationVercelConfigurationOverride,omitempty"`
-
-			// IpBlocking Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			IpBlocking *[]ACLAction `json:"ipBlocking,omitempty"`
-
-			// Job Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Job *[]ACLAction `json:"job,omitempty"`
-
-			// JobGlobal Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			JobGlobal *[]ACLAction `json:"jobGlobal,omitempty"`
-
-			// KmsIssuer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			KmsIssuer *[]ACLAction `json:"kmsIssuer,omitempty"`
-
-			// KmsProjectGrant Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			KmsProjectGrant *[]ACLAction `json:"kmsProjectGrant,omitempty"`
-
-			// LogDrain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			LogDrain *[]ACLAction `json:"logDrain,omitempty"`
-
-			// Logs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Logs *[]ACLAction `json:"logs,omitempty"`
-
-			// LogsPreset Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			LogsPreset *[]ACLAction `json:"logsPreset,omitempty"`
-
-			// MarketplaceBillingData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MarketplaceBillingData *[]ACLAction `json:"marketplaceBillingData,omitempty"`
-
-			// MarketplaceExperimentationEdgeConfigData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MarketplaceExperimentationEdgeConfigData *[]ACLAction `json:"marketplaceExperimentationEdgeConfigData,omitempty"`
-
-			// MarketplaceExperimentationItem Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MarketplaceExperimentationItem *[]ACLAction `json:"marketplaceExperimentationItem,omitempty"`
-
-			// MarketplaceFlexCommit Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MarketplaceFlexCommit *[]ACLAction `json:"marketplaceFlexCommit,omitempty"`
-
-			// MarketplaceInstallationMember Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MarketplaceInstallationMember *[]ACLAction `json:"marketplaceInstallationMember,omitempty"`
-
-			// MarketplaceInvoice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MarketplaceInvoice *[]ACLAction `json:"marketplaceInvoice,omitempty"`
-
-			// MarketplaceSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MarketplaceSettings *[]ACLAction `json:"marketplaceSettings,omitempty"`
-
-			// Messageboard Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Messageboard *[]ACLAction `json:"messageboard,omitempty"`
-
-			// MessageboardChannel Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MessageboardChannel *[]ACLAction `json:"messageboardChannel,omitempty"`
-
-			// MessageboardMessage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MessageboardMessage *[]ACLAction `json:"messageboardMessage,omitempty"`
-
-			// MessageboardModeration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MessageboardModeration *[]ACLAction `json:"messageboardModeration,omitempty"`
-
-			// MessageboardReaction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MessageboardReaction *[]ACLAction `json:"messageboardReaction,omitempty"`
-
-			// MessageboardTask Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MessageboardTask *[]ACLAction `json:"messageboardTask,omitempty"`
-
-			// MonitoringAlert Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MonitoringAlert *[]ACLAction `json:"monitoringAlert,omitempty"`
-
-			// MonitoringChart Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MonitoringChart *[]ACLAction `json:"monitoringChart,omitempty"`
-
-			// MonitoringQuery Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MonitoringQuery *[]ACLAction `json:"monitoringQuery,omitempty"`
-
-			// MonitoringSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			MonitoringSettings *[]ACLAction `json:"monitoringSettings,omitempty"`
-
-			// NotificationCustomerBudget Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationCustomerBudget *[]ACLAction `json:"notificationCustomerBudget,omitempty"`
-
-			// NotificationDeploymentFailed Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationDeploymentFailed *[]ACLAction `json:"notificationDeploymentFailed,omitempty"`
-
-			// NotificationDomainConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationDomainConfiguration *[]ACLAction `json:"notificationDomainConfiguration,omitempty"`
-
-			// NotificationDomainExpire Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationDomainExpire *[]ACLAction `json:"notificationDomainExpire,omitempty"`
-
-			// NotificationDomainMoved Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationDomainMoved *[]ACLAction `json:"notificationDomainMoved,omitempty"`
-
-			// NotificationDomainPurchase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationDomainPurchase *[]ACLAction `json:"notificationDomainPurchase,omitempty"`
-
-			// NotificationDomainRenewal Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationDomainRenewal *[]ACLAction `json:"notificationDomainRenewal,omitempty"`
-
-			// NotificationDomainTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationDomainTransfer *[]ACLAction `json:"notificationDomainTransfer,omitempty"`
-
-			// NotificationDomainUnverified Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationDomainUnverified *[]ACLAction `json:"notificationDomainUnverified,omitempty"`
-
-			// NotificationPaymentFailed Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationPaymentFailed *[]ACLAction `json:"notificationPaymentFailed,omitempty"`
-
-			// NotificationPreferences Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationPreferences *[]ACLAction `json:"notificationPreferences,omitempty"`
-
-			// NotificationStatementOfReasons Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationStatementOfReasons *[]ACLAction `json:"notificationStatementOfReasons,omitempty"`
-
-			// NotificationUsageAlert Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			NotificationUsageAlert *[]ACLAction `json:"notificationUsageAlert,omitempty"`
-
-			// Oauth2Application Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Oauth2Application *[]ACLAction `json:"oauth2Application,omitempty"`
-
-			// Oauth2Connection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Oauth2Connection *[]ACLAction `json:"oauth2Connection,omitempty"`
-
-			// ObservabilityConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ObservabilityConfiguration *[]ACLAction `json:"observabilityConfiguration,omitempty"`
-
-			// ObservabilityData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ObservabilityData *[]ACLAction `json:"observabilityData,omitempty"`
-
-			// ObservabilityFunnel Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ObservabilityFunnel *[]ACLAction `json:"observabilityFunnel,omitempty"`
-
-			// ObservabilityNotebook Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ObservabilityNotebook *[]ACLAction `json:"observabilityNotebook,omitempty"`
-
-			// OidcFederationPolicy Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OidcFederationPolicy *[]ACLAction `json:"oidcFederationPolicy,omitempty"`
-
-			// OnDemandBuild Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OnDemandBuild *[]ACLAction `json:"onDemandBuild,omitempty"`
-
-			// OnDemandConcurrency Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OnDemandConcurrency *[]ACLAction `json:"onDemandConcurrency,omitempty"`
-
-			// OpenTelemetryEndpoint Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OpenTelemetryEndpoint *[]ACLAction `json:"openTelemetryEndpoint,omitempty"`
-
-			// OptionsAllowlist Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OptionsAllowlist *[]ACLAction `json:"optionsAllowlist,omitempty"`
-
-			// Organization Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Organization *[]ACLAction `json:"organization,omitempty"`
-
-			// OrganizationAdmin Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OrganizationAdmin *[]ACLAction `json:"organizationAdmin,omitempty"`
-
-			// OrganizationDomain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OrganizationDomain *[]ACLAction `json:"organizationDomain,omitempty"`
-
-			// OrganizationMember Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OrganizationMember *[]ACLAction `json:"organizationMember,omitempty"`
-
-			// OrganizationTeam Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OrganizationTeam *[]ACLAction `json:"organizationTeam,omitempty"`
-
-			// OwnEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			OwnEvent *[]ACLAction `json:"ownEvent,omitempty"`
-
-			// PageIntegrity Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PageIntegrity *[]ACLAction `json:"pageIntegrity,omitempty"`
-
-			// PasswordProtection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PasswordProtection *[]ACLAction `json:"passwordProtection,omitempty"`
-
-			// PasswordProtectionInvoiceItem Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PasswordProtectionInvoiceItem *[]ACLAction `json:"passwordProtectionInvoiceItem,omitempty"`
-
-			// PaymentMethod Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PaymentMethod *[]ACLAction `json:"paymentMethod,omitempty"`
-
-			// Perimeter Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Perimeter *[]ACLAction `json:"perimeter,omitempty"`
-
-			// PerimeterLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PerimeterLink *[]ACLAction `json:"perimeterLink,omitempty"`
-
-			// Permissions Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Permissions *[]ACLAction `json:"permissions,omitempty"`
-
-			// Postgres Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Postgres *[]ACLAction `json:"postgres,omitempty"`
-
-			// PostgresStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PostgresStoreTokenSet *[]ACLAction `json:"postgresStoreTokenSet,omitempty"`
-
-			// PreviewDeploymentSuffix Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PreviewDeploymentSuffix *[]ACLAction `json:"previewDeploymentSuffix,omitempty"`
-
-			// PrivateCloudAccount Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PrivateCloudAccount *[]ACLAction `json:"privateCloudAccount,omitempty"`
-
-			// PrivateLinkEndpoint Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PrivateLinkEndpoint *[]ACLAction `json:"privateLinkEndpoint,omitempty"`
-
-			// PrivateNpmUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			PrivateNpmUsage *[]ACLAction `json:"privateNpmUsage,omitempty"`
-
-			// ProTrialOnboarding Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProTrialOnboarding *[]ACLAction `json:"proTrialOnboarding,omitempty"`
-
-			// ProductionAliasProtectionBypass Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProductionAliasProtectionBypass *[]ACLAction `json:"productionAliasProtectionBypass,omitempty"`
-
-			// ProductionShareableLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProductionShareableLink *[]ACLAction `json:"productionShareableLink,omitempty"`
-
-			// Project Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Project *[]ACLAction `json:"project,omitempty"`
-
-			// ProjectAccessGroup Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectAccessGroup *[]ACLAction `json:"projectAccessGroup,omitempty"`
-
-			// ProjectAnalyticsSampling Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectAnalyticsSampling *[]ACLAction `json:"projectAnalyticsSampling,omitempty"`
-
-			// ProjectAnalyticsUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectAnalyticsUsage *[]ACLAction `json:"projectAnalyticsUsage,omitempty"`
-
-			// ProjectCheck Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectCheck *[]ACLAction `json:"projectCheck,omitempty"`
-
-			// ProjectCheckRun Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectCheckRun *[]ACLAction `json:"projectCheckRun,omitempty"`
-
-			// ProjectDeploymentExpiration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectDeploymentExpiration *[]ACLAction `json:"projectDeploymentExpiration,omitempty"`
-
-			// ProjectDeploymentHook Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectDeploymentHook *[]ACLAction `json:"projectDeploymentHook,omitempty"`
-
-			// ProjectDeploymentProtectionStrict Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectDeploymentProtectionStrict *[]ACLAction `json:"projectDeploymentProtectionStrict,omitempty"`
-
-			// ProjectDomain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectDomain *[]ACLAction `json:"projectDomain,omitempty"`
-
-			// ProjectDomainCheckConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectDomainCheckConfig *[]ACLAction `json:"projectDomainCheckConfig,omitempty"`
-
-			// ProjectDomainMove Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectDomainMove *[]ACLAction `json:"projectDomainMove,omitempty"`
-
-			// ProjectDomainVerify Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectDomainVerify *[]ACLAction `json:"projectDomainVerify,omitempty"`
-
-			// ProjectEnvVars Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectEnvVars *[]ACLAction `json:"projectEnvVars,omitempty"`
-
-			// ProjectEnvVarsProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectEnvVarsProduction *[]ACLAction `json:"projectEnvVarsProduction,omitempty"`
-
-			// ProjectEnvVarsUnownedByIntegration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectEnvVarsUnownedByIntegration *[]ACLAction `json:"projectEnvVarsUnownedByIntegration,omitempty"`
-
-			// ProjectEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectEvent *[]ACLAction `json:"projectEvent,omitempty"`
-
-			// ProjectFlags Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectFlags *[]ACLAction `json:"projectFlags,omitempty"`
-
-			// ProjectFlagsOverride Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectFlagsOverride *[]ACLAction `json:"projectFlagsOverride,omitempty"`
-
-			// ProjectFlagsOverrideProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectFlagsOverrideProduction *[]ACLAction `json:"projectFlagsOverrideProduction,omitempty"`
-
-			// ProjectFlagsProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectFlagsProduction *[]ACLAction `json:"projectFlagsProduction,omitempty"`
-
-			// ProjectFlagsSdkKey Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectFlagsSdkKey *[]ACLAction `json:"projectFlagsSdkKey,omitempty"`
-
-			// ProjectFromV0 Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectFromV0 *[]ACLAction `json:"projectFromV0,omitempty"`
-
-			// ProjectId Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectId *[]ACLAction `json:"projectId,omitempty"`
-
-			// ProjectIntegrationConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectIntegrationConfiguration *[]ACLAction `json:"projectIntegrationConfiguration,omitempty"`
-
-			// ProjectLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectLink *[]ACLAction `json:"projectLink,omitempty"`
-
-			// ProjectMember Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectMember *[]ACLAction `json:"projectMember,omitempty"`
-
-			// ProjectMonitoring Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectMonitoring *[]ACLAction `json:"projectMonitoring,omitempty"`
-
-			// ProjectOIDCToken Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectOIDCToken *[]ACLAction `json:"projectOIDCToken,omitempty"`
-
-			// ProjectPermissions Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectPermissions *[]ACLAction `json:"projectPermissions,omitempty"`
-
-			// ProjectProductionBranch Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectProductionBranch *[]ACLAction `json:"projectProductionBranch,omitempty"`
-
-			// ProjectProtectionBypass Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectProtectionBypass *[]ACLAction `json:"projectProtectionBypass,omitempty"`
-
-			// ProjectRollingRelease Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectRollingRelease *[]ACLAction `json:"projectRollingRelease,omitempty"`
-
-			// ProjectRoutes Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectRoutes *[]ACLAction `json:"projectRoutes,omitempty"`
-
-			// ProjectSetting Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectSetting *[]ACLAction `json:"projectSetting,omitempty"`
-
-			// ProjectSupportCase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectSupportCase *[]ACLAction `json:"projectSupportCase,omitempty"`
-
-			// ProjectSupportCaseComment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectSupportCaseComment *[]ACLAction `json:"projectSupportCaseComment,omitempty"`
-
-			// ProjectTier Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectTier *[]ACLAction `json:"projectTier,omitempty"`
-
-			// ProjectTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectTransfer *[]ACLAction `json:"projectTransfer,omitempty"`
-
-			// ProjectTransferIn Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectTransferIn *[]ACLAction `json:"projectTransferIn,omitempty"`
-
-			// ProjectTransferOut Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectTransferOut *[]ACLAction `json:"projectTransferOut,omitempty"`
-
-			// ProjectTransferRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectTransferRequest *[]ACLAction `json:"projectTransferRequest,omitempty"`
-
-			// ProjectUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ProjectUsage *[]ACLAction `json:"projectUsage,omitempty"`
-
-			// RateLimit Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			RateLimit *[]ACLAction `json:"rateLimit,omitempty"`
-
-			// Redis Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Redis *[]ACLAction `json:"redis,omitempty"`
-
-			// RedisStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			RedisStoreTokenSet *[]ACLAction `json:"redisStoreTokenSet,omitempty"`
-
-			// RemoteCaching Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			RemoteCaching *[]ACLAction `json:"remoteCaching,omitempty"`
-
-			// Repository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Repository *[]ACLAction `json:"repository,omitempty"`
-
-			// SamlConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SamlConfig *[]ACLAction `json:"samlConfig,omitempty"`
-
-			// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Schedule *[]ACLAction `json:"schedule,omitempty"`
-
-			// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
-
-			// SeawallConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SeawallConfig *[]ACLAction `json:"seawallConfig,omitempty"`
-
-			// Secret Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Secret *[]ACLAction `json:"secret,omitempty"`
-
-			// SecurityConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SecurityConfig *[]ACLAction `json:"securityConfig,omitempty"`
-
-			// SecurityPlusConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SecurityPlusConfiguration *[]ACLAction `json:"securityPlusConfiguration,omitempty"`
-
-			// SensitiveEnvironmentVariablePolicy Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SensitiveEnvironmentVariablePolicy *[]ACLAction `json:"sensitiveEnvironmentVariablePolicy,omitempty"`
-
-			// Setting Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Setting *[]ACLAction `json:"setting,omitempty"`
-
-			// ShareableLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ShareableLink *[]ACLAction `json:"shareableLink,omitempty"`
-
-			// ShareableLinkStrict Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ShareableLinkStrict *[]ACLAction `json:"shareableLinkStrict,omitempty"`
-
-			// SharedEnvVarConnection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SharedEnvVarConnection *[]ACLAction `json:"sharedEnvVarConnection,omitempty"`
-
-			// SharedEnvVars Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SharedEnvVars *[]ACLAction `json:"sharedEnvVars,omitempty"`
-
-			// SharedEnvVarsProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SharedEnvVarsProduction *[]ACLAction `json:"sharedEnvVarsProduction,omitempty"`
-
-			// SkewProtection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SkewProtection *[]ACLAction `json:"skewProtection,omitempty"`
-
-			// Space Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Space *[]ACLAction `json:"space,omitempty"`
-
-			// SpaceRun Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SpaceRun *[]ACLAction `json:"spaceRun,omitempty"`
-
-			// StoreIsLocked Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			StoreIsLocked *[]ACLAction `json:"storeIsLocked,omitempty"`
-
-			// StoreTokenSetSensitive Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			StoreTokenSetSensitive *[]ACLAction `json:"storeTokenSetSensitive,omitempty"`
-
-			// StoreTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			StoreTransfer *[]ACLAction `json:"storeTransfer,omitempty"`
-
-			// SupportCase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SupportCase *[]ACLAction `json:"supportCase,omitempty"`
-
-			// SupportCaseComment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			SupportCaseComment *[]ACLAction `json:"supportCaseComment,omitempty"`
-
-			// Team Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Team *[]ACLAction `json:"team,omitempty"`
-
-			// TeamAccessRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamAccessRequest *[]ACLAction `json:"teamAccessRequest,omitempty"`
-
-			// TeamFellowMembership Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamFellowMembership *[]ACLAction `json:"teamFellowMembership,omitempty"`
-
-			// TeamGitExclusivity Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamGitExclusivity *[]ACLAction `json:"teamGitExclusivity,omitempty"`
-
-			// TeamInvite Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamInvite *[]ACLAction `json:"teamInvite,omitempty"`
-
-			// TeamInviteCode Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamInviteCode *[]ACLAction `json:"teamInviteCode,omitempty"`
-
-			// TeamInviteLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamInviteLink *[]ACLAction `json:"teamInviteLink,omitempty"`
-
-			// TeamJoin Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamJoin *[]ACLAction `json:"teamJoin,omitempty"`
-
-			// TeamMemberMfaStatus Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamMemberMfaStatus *[]ACLAction `json:"teamMemberMfaStatus,omitempty"`
-
-			// TeamMicrofrontends Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamMicrofrontends *[]ACLAction `json:"teamMicrofrontends,omitempty"`
-
-			// TeamOwnMembership Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamOwnMembership *[]ACLAction `json:"teamOwnMembership,omitempty"`
-
-			// TeamOwnMembershipDisconnectSAML Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamOwnMembershipDisconnectSAML *[]ACLAction `json:"teamOwnMembershipDisconnectSAML,omitempty"`
-
-			// TeamSudo Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamSudo *[]ACLAction `json:"teamSudo,omitempty"`
-
-			// TeamTokenInvalidation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TeamTokenInvalidation *[]ACLAction `json:"teamTokenInvalidation,omitempty"`
-
-			// Token Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Token *[]ACLAction `json:"token,omitempty"`
-
-			// ToolbarComment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			ToolbarComment *[]ACLAction `json:"toolbarComment,omitempty"`
-
-			// TrustedIps Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TrustedIps *[]ACLAction `json:"trustedIps,omitempty"`
-
-			// TrustedSources Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			TrustedSources *[]ACLAction `json:"trustedSources,omitempty"`
-
-			// Usage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Usage *[]ACLAction `json:"usage,omitempty"`
-
-			// UsageCycle Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			UsageCycle *[]ACLAction `json:"usageCycle,omitempty"`
-
-			// User Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			User *[]ACLAction `json:"user,omitempty"`
-
-			// UserConnection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			UserConnection *[]ACLAction `json:"userConnection,omitempty"`
-
-			// UserMfaConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			UserMfaConfiguration *[]ACLAction `json:"userMfaConfiguration,omitempty"`
-
-			// UserPreference Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			UserPreference *[]ACLAction `json:"userPreference,omitempty"`
-
-			// UserSudo Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			UserSudo *[]ACLAction `json:"userSudo,omitempty"`
-
-			// V0Chat Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			V0Chat *[]ACLAction `json:"v0Chat,omitempty"`
-
-			// VcrRepository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			VcrRepository *[]ACLAction `json:"vcrRepository,omitempty"`
-
-			// VercelAppInstallation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			VercelAppInstallation *[]ACLAction `json:"vercelAppInstallation,omitempty"`
-
-			// VercelAppInstallationRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			VercelAppInstallationRequest *[]ACLAction `json:"vercelAppInstallationRequest,omitempty"`
-
-			// VercelAuth Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			VercelAuth *[]ACLAction `json:"vercelAuth,omitempty"`
-
-			// VercelRun Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			VercelRun *[]ACLAction `json:"vercelRun,omitempty"`
-
-			// VpcPeeringConnection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			VpcPeeringConnection *[]ACLAction `json:"vpcPeeringConnection,omitempty"`
-
-			// WebAnalytics Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			WebAnalytics *[]ACLAction `json:"webAnalytics,omitempty"`
-
-			// WebAnalyticsPlan Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			WebAnalyticsPlan *[]ACLAction `json:"webAnalyticsPlan,omitempty"`
-
-			// WebAuthn Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			WebAuthn *[]ACLAction `json:"webAuthn,omitempty"`
-
-			// Webhook Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Webhook *[]ACLAction `json:"webhook,omitempty"`
-
-			// WebhookEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			WebhookEvent *[]ACLAction `json:"webhook-event,omitempty"`
-
-			// WorkflowRunData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			WorkflowRunData *[]ACLAction `json:"workflowRunData,omitempty"`
-		} `json:"permissions,omitempty"`
-		ProductionDeploymentsFastLane *UpdateMicrofrontends200JSONResponseBodyProductionDeploymentsFastLane                     `json:"productionDeploymentsFastLane,omitempty"`
-		ProtectedSourcemaps           *UpdateMicrofrontends200JSONResponseBodyProtectedSourcemaps                               `json:"protectedSourcemaps,omitempty"`
-		ProtectionBypass              *map[string]UpdateMicrofrontends200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
-		ProtectionConfig              *struct {
-			SandboxUrls *struct {
-				InheritDeploymentProtection *UpdateMicrofrontends200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection `json:"inheritDeploymentProtection,omitempty"`
-			} `json:"sandboxUrls,omitempty"`
-		} `json:"protectionConfig,omitempty"`
-
-		// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
-		ResourceConfig struct {
-			BuildMachineElasticLastUpdated *float32                                                                        `json:"buildMachineElasticLastUpdated,omitempty"`
-			BuildMachineElasticReason      *UpdateMicrofrontends200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
-			BuildMachineElasticTransition  *struct {
-				AlgorithmVersion string                                                                                      `json:"algorithmVersion"`
-				At               float32                                                                                     `json:"at"`
-				Direction        UpdateMicrofrontends200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection `json:"direction"`
-			} `json:"buildMachineElasticTransition,omitempty"`
-			BuildMachineSelection *UpdateMicrofrontends200JSONResponseBodyResourceConfigBuildMachineSelection `json:"buildMachineSelection,omitempty"`
-			BuildMachineType      *UpdateMicrofrontends200JSONResponseBodyResourceConfigBuildMachineType      `json:"buildMachineType,omitempty"`
-			BuildQueue            *struct {
-				Configuration *UpdateMicrofrontends200JSONResponseBodyResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-			} `json:"buildQueue,omitempty"`
-			ElasticBuildMachine        *UpdateMicrofrontends200JSONResponseBody_ResourceConfig_ElasticBuildMachine      `json:"elasticBuildMachine,omitempty"`
-			ElasticConcurrencyEnabled  *UpdateMicrofrontends200JSONResponseBodyResourceConfigElasticConcurrencyEnabled  `json:"elasticConcurrencyEnabled,omitempty"`
-			EnableFunctionsBeta        *UpdateMicrofrontends200JSONResponseBodyResourceConfigEnableFunctionsBeta        `json:"enableFunctionsBeta,omitempty"`
-			Fluid                      *UpdateMicrofrontends200JSONResponseBodyResourceConfigFluid                      `json:"fluid,omitempty"`
-			FunctionDefaultMemoryType  *UpdateMicrofrontends200JSONResponseBodyResourceConfigFunctionDefaultMemoryType  `json:"functionDefaultMemoryType,omitempty"`
-			FunctionDefaultRegions     []string                                                                         `json:"functionDefaultRegions"`
-			FunctionDefaultTimeout     *float32                                                                         `json:"functionDefaultTimeout,omitempty"`
-			FunctionZeroConfigFailover *UpdateMicrofrontends200JSONResponseBodyResourceConfigFunctionZeroConfigFailover `json:"functionZeroConfigFailover,omitempty"`
-			IsNSNBDisabled             *UpdateMicrofrontends200JSONResponseBodyResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
-		} `json:"resourceConfig"`
-
-		// RollbackDescription Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to details of the rollback.
-		RollbackDescription *struct {
-			// CreatedAt Timestamp of when the rollback was requested.
-			CreatedAt float32 `json:"createdAt"`
-
-			// Description User-supplied explanation of why they rolled back the project. Limited to 250 characters.
-			Description string                                                                 `json:"description"`
-			Principal   *UpdateMicrofrontends200JSONResponseBody_RollbackDescription_Principal `json:"principal,omitempty"`
-
-			// UserId The ID of the user who rolled back the project, when the principal was a user.
-			UserId *string `json:"userId,omitempty"`
-
-			// Username The username of the user who rolled back the project, when the principal was a user.
-			Username *string `json:"username,omitempty"`
-		} `json:"rollbackDescription,omitempty"`
-
-		// RollingRelease Project-level rolling release configuration that defines how deployments should be gradually rolled out
-		RollingRelease *struct {
-			// CanaryResponseHeader Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted.
-			//
-			// Example: false
-			CanaryResponseHeader *UpdateMicrofrontends200JSONResponseBodyRollingReleaseCanaryResponseHeader `json:"canaryResponseHeader,omitempty"`
-
-			// Stages An array of all the stages required during a deployment release. Each stage defines a target percentage and advancement rules. The final stage must always have targetPercentage: 100.
-			Stages *[]struct {
-				// Duration Duration in minutes for automatic advancement to the next stage
-				//
-				// Example: 600
-				Duration *float32 `json:"duration,omitempty"`
-
-				// LinearShift Whether to linearly shift traffic over the duration of this stage
-				//
-				// Example: false
-				LinearShift *UpdateMicrofrontends200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-				// RequireApproval Whether or not this stage requires manual approval to proceed
-				//
-				// Example: false
-				RequireApproval *UpdateMicrofrontends200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval,omitempty"`
-
-				// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-				//
-				// Example: 25
-				TargetPercentage float32 `json:"targetPercentage"`
-			} `json:"stages,omitempty"`
-
-			// Target The environment that the release targets, currently only supports production. Adding in case we want to configure with alias groups or custom environments.
-			//
-			// Example: production
-			Target string `json:"target"`
-		} `json:"rollingRelease,omitempty"`
-		RootDirectory *string `json:"rootDirectory,omitempty"`
-		Sandbox       *struct {
-			FailoverRegions *[]UpdateMicrofrontends200JSONResponseBodySandboxFailoverRegions `json:"failoverRegions,omitempty"`
-			Region          *UpdateMicrofrontends200JSONResponseBodySandboxRegion            `json:"region,omitempty"`
-		} `json:"sandbox,omitempty"`
-		Security *struct {
-			AttackModeActiveUntil  *float32                                                               `json:"attackModeActiveUntil,omitempty"`
-			AttackModeEnabled      *UpdateMicrofrontends200JSONResponseBodySecurityAttackModeEnabled      `json:"attackModeEnabled,omitempty"`
-			AttackModeUpdatedAt    *float32                                                               `json:"attackModeUpdatedAt,omitempty"`
-			BotIdEnabled           *UpdateMicrofrontends200JSONResponseBodySecurityBotIdEnabled           `json:"botIdEnabled,omitempty"`
-			FirewallBypassIps      *[]string                                                              `json:"firewallBypassIps,omitempty"`
-			FirewallConfigVersion  *float32                                                               `json:"firewallConfigVersion,omitempty"`
-			FirewallEnabled        *UpdateMicrofrontends200JSONResponseBodySecurityFirewallEnabled        `json:"firewallEnabled,omitempty"`
-			FirewallSeawallEnabled *UpdateMicrofrontends200JSONResponseBodySecurityFirewallSeawallEnabled `json:"firewallSeawallEnabled,omitempty"`
-			FirewallUpdatedAt      *float32                                                               `json:"firewallUpdatedAt,omitempty"`
-			Ja3Enabled             *UpdateMicrofrontends200JSONResponseBodySecurityJa3Enabled             `json:"ja3Enabled,omitempty"`
-			Ja4Enabled             *UpdateMicrofrontends200JSONResponseBodySecurityJa4Enabled             `json:"ja4Enabled,omitempty"`
-			LogHeaders             *UpdateMicrofrontends200JSONResponseBody_Security_LogHeaders           `json:"log_headers,omitempty"`
-			ManagedRules           *struct {
-				AiBots struct {
-					Action *UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesAiBotsAction `json:"action,omitempty"`
-					Active UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesAiBotsActive  `json:"active"`
-				} `json:"ai_bots"`
-				BotFilter struct {
-					Action *UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesBotFilterAction `json:"action,omitempty"`
-					Active UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesBotFilterActive  `json:"active"`
-				} `json:"bot_filter"`
-				Owasp struct {
-					Action *UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesOwaspAction `json:"action,omitempty"`
-					Active UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesOwaspActive  `json:"active"`
-				} `json:"owasp"`
-				TrafficSources struct {
-					Action *UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesTrafficSourcesAction `json:"action,omitempty"`
-					Active UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesTrafficSourcesActive  `json:"active"`
-				} `json:"traffic_sources"`
-				VercelRuleset struct {
-					Action *UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesVercelRulesetAction `json:"action,omitempty"`
-					Active UpdateMicrofrontends200JSONResponseBodySecurityManagedRulesVercelRulesetActive  `json:"active"`
-				} `json:"vercel_ruleset"`
-			} `json:"managedRules,omitempty"`
-
-			// PageIntegrityEnabled Whether Page Integrity is enabled for this project. Used by the metadata service to gate DynamoDB lookups against the page-integrity-inventory table.
-			PageIntegrityEnabled *UpdateMicrofrontends200JSONResponseBodySecurityPageIntegrityEnabled `json:"pageIntegrityEnabled,omitempty"`
-			Rulesets             *map[string]struct {
-				Action         UpdateMicrofrontends200JSONResponseBodySecurityRulesetsAction         `json:"action"`
-				ActionDuration *string                                                               `json:"actionDuration,omitempty"`
-				BypassSystem   *UpdateMicrofrontends200JSONResponseBodySecurityRulesetsBypassSystem  `json:"bypassSystem,omitempty"`
-				LogHeaders     *UpdateMicrofrontends200JSONResponseBody_Security_Rulesets_LogHeaders `json:"logHeaders,omitempty"`
-				RateLimit      *struct {
-					Action *UpdateMicrofrontends200JSONResponseBodySecurityRulesetsRateLimitAction `json:"action,omitempty"`
-					Algo   UpdateMicrofrontends200JSONResponseBodySecurityRulesetsRateLimitAlgo    `json:"algo"`
-					Keys   []string                                                                `json:"keys"`
-					Limit  float32                                                                 `json:"limit"`
-					Window float32                                                                 `json:"window"`
-				} `json:"rateLimit,omitempty"`
-				Redirect *struct {
-					Location  string                                                                   `json:"location"`
-					Permanent UpdateMicrofrontends200JSONResponseBodySecurityRulesetsRedirectPermanent `json:"permanent"`
-				} `json:"redirect,omitempty"`
-			} `json:"rulesets,omitempty"`
-		} `json:"security,omitempty"`
-		ServerlessFunctionZeroConfigFailover *UpdateMicrofrontends200JSONResponseBodyServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
-		Services                             *[]struct {
-			// Framework Framework slug, when the service has one (omitted otherwise).
-			Framework *UpdateMicrofrontends200JSONResponseBodyServicesFramework `json:"framework,omitempty"`
-
-			// Runtime Generic runtime, e.g. 'node' | 'python' | 'go' | 'ruby' | 'rust' (Service.runtime). Omitted for static builds.
-			Runtime *string `json:"runtime,omitempty"`
-
-			// ServiceName Service name from the deployment (Service.name).
-			ServiceName string `json:"serviceName"`
-
-			// ServiceType Service kind (Service.type). Omitted for schemas that do not define one.
-			ServiceType *UpdateMicrofrontends200JSONResponseBodyServicesServiceType `json:"serviceType,omitempty"`
-		} `json:"services,omitempty"`
-		SkewProtectionAllowedDomains    *[]string                                                               `json:"skewProtectionAllowedDomains,omitempty"`
-		SkewProtectionBoundaryAt        *float32                                                                `json:"skewProtectionBoundaryAt,omitempty"`
-		SkewProtectionMaxAge            *float32                                                                `json:"skewProtectionMaxAge,omitempty"`
-		SkipGitConnectDuringLink        *UpdateMicrofrontends200JSONResponseBodySkipGitConnectDuringLink        `json:"skipGitConnectDuringLink,omitempty"`
-		SourceFilesOutsideRootDirectory *UpdateMicrofrontends200JSONResponseBodySourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
-		SpeedInsights                   *struct {
-			CanceledAt *float32 `json:"canceledAt,omitempty"`
-
-			// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
-			DataReceivedAt *float32                                                     `json:"dataReceivedAt,omitempty"`
-			DisabledAt     *float32                                                     `json:"disabledAt,omitempty"`
-			EnabledAt      *float32                                                     `json:"enabledAt,omitempty"`
-			HasData        *UpdateMicrofrontends200JSONResponseBodySpeedInsightsHasData `json:"hasData,omitempty"`
-			Id             string                                                       `json:"id"`
-			PaidAt         *float32                                                     `json:"paidAt,omitempty"`
-		} `json:"speedInsights,omitempty"`
-		SsoProtection *struct {
-			April2026SecurityIncidentMigrationAppliedFrom *UpdateMicrofrontends200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-			Cve55182MigrationAppliedFrom                  *UpdateMicrofrontends200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-			DeploymentType                                UpdateMicrofrontends200JSONResponseBodySsoProtectionDeploymentType                                 `json:"deploymentType"`
-		} `json:"ssoProtection,omitempty"`
-		StaticIps *struct {
-			Builds  UpdateMicrofrontends200JSONResponseBodyStaticIpsBuilds  `json:"builds"`
-			Enabled UpdateMicrofrontends200JSONResponseBodyStaticIpsEnabled `json:"enabled"`
-			Regions []string                                                `json:"regions"`
-		} `json:"staticIps,omitempty"`
-		Targets *map[string]*struct {
-			Alias         *[]string                                                      `json:"alias,omitempty"`
-			AliasAssigned *UpdateMicrofrontends200JSONResponseBody_Targets_AliasAssigned `json:"aliasAssigned,omitempty"`
-			AliasError    *struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"aliasError,omitempty"`
-			AliasFinal       *string   `json:"aliasFinal,omitempty"`
-			AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-			BranchMatcher    *struct {
-				// Pattern The pattern to match against branch names
-				Pattern string `json:"pattern"`
-
-				// Type The type of matching to perform
-				Type UpdateMicrofrontends200JSONResponseBodyTargetsBranchMatcherType `json:"type"`
-			} `json:"branchMatcher,omitempty"`
-			BuildingAt *float32 `json:"buildingAt,omitempty"`
-			Builds     *[]struct {
-				Dest *string `json:"dest,omitempty"`
-				Src  *string `json:"src,omitempty"`
-				Use  string  `json:"use"`
-			} `json:"builds,omitempty"`
-			ChecksConclusion       *UpdateMicrofrontends200JSONResponseBodyTargetsChecksConclusion     `json:"checksConclusion,omitempty"`
-			ChecksState            *UpdateMicrofrontends200JSONResponseBodyTargetsChecksState          `json:"checksState,omitempty"`
-			ConnectBuildsEnabled   *UpdateMicrofrontends200JSONResponseBodyTargetsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-			ConnectConfigurationId *string                                                             `json:"connectConfigurationId,omitempty"`
-			CreatedAt              float32                                                             `json:"createdAt"`
-			CreatedIn              string                                                              `json:"createdIn"`
-			Creator                *struct {
-				Email       string  `json:"email"`
-				GithubLogin *string `json:"githubLogin,omitempty"`
-				GitlabLogin *string `json:"gitlabLogin,omitempty"`
-				Uid         string  `json:"uid"`
-				Username    string  `json:"username"`
-			} `json:"creator"`
-			DeletedAt          *float32                                              `json:"deletedAt,omitempty"`
-			DeploymentHostname string                                                `json:"deploymentHostname"`
-			Forced             *UpdateMicrofrontends200JSONResponseBodyTargetsForced `json:"forced,omitempty"`
-			Id                 string                                                `json:"id"`
-			Meta               *map[string]string                                    `json:"meta,omitempty"`
-			MonorepoManager    *string                                               `json:"monorepoManager,omitempty"`
-			Name               string                                                `json:"name"`
-			OidcTokenClaims    *struct {
-				Aud                 string    `json:"aud"`
-				CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-				DeploymentId        *string   `json:"deployment_id,omitempty"`
-				Environment         string    `json:"environment"`
-				Iss                 string    `json:"iss"`
-				MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-				Owner               string    `json:"owner"`
-				OwnerId             string    `json:"owner_id"`
-				Plan                *string   `json:"plan,omitempty"`
-				Project             string    `json:"project"`
-				ProjectId           string    `json:"project_id"`
-				Scope               string    `json:"scope"`
-				Sub                 string    `json:"sub"`
-			} `json:"oidcTokenClaims,omitempty"`
-			Plan UpdateMicrofrontends200JSONResponseBodyTargetsPlan `json:"plan"`
-
-			// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-			//
-			// Example: false
-			PreviewCommentsEnabled *UpdateMicrofrontends200JSONResponseBodyTargetsPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-			Private                UpdateMicrofrontends200JSONResponseBodyTargetsPrivate                 `json:"private"`
-			ReadyAt                *float32                                                              `json:"readyAt,omitempty"`
-			ReadyState             UpdateMicrofrontends200JSONResponseBodyTargetsReadyState              `json:"readyState"`
-			ReadySubstate          *UpdateMicrofrontends200JSONResponseBodyTargetsReadySubstate          `json:"readySubstate,omitempty"`
-			RequestedAt            *float32                                                              `json:"requestedAt,omitempty"`
-			Target                 *string                                                               `json:"target,omitempty"`
-			TeamId                 *string                                                               `json:"teamId,omitempty"`
-			Type                   UpdateMicrofrontends200JSONResponseBodyTargetsType                    `json:"type"`
-			Url                    string                                                                `json:"url"`
-
-			// UserId Present for user creators; omitted for app/integration/system creators.
-			UserId    *string                                                  `json:"userId,omitempty"`
-			WithCache *UpdateMicrofrontends200JSONResponseBodyTargetsWithCache `json:"withCache,omitempty"`
-		} `json:"targets,omitempty"`
-		Tier    *UpdateMicrofrontends200JSONResponseBodyTier `json:"tier,omitempty"`
-		Tracing *struct {
-			Domains       *string   `json:"domains,omitempty"`
-			IgnorePaths   *[]string `json:"ignorePaths,omitempty"`
-			SamplingRules *[]struct {
-				// Destination Which tracing destination this rule applies to. `internal` is the hidden Vercel production-tracing drain (internal delivery); `external` is any customer-configured drain. Derived from the owning drain's delivery type when project tracing is computed; absent on configs persisted before this field existed.
-				Destination *UpdateMicrofrontends200JSONResponseBodyTracingSamplingRulesDestination `json:"destination,omitempty"`
-				Env         *UpdateMicrofrontends200JSONResponseBodyTracingSamplingRulesEnv         `json:"env,omitempty"`
-				Rate        float32                                                                 `json:"rate"`
-				RequestPath *string                                                                 `json:"requestPath,omitempty"`
-			} `json:"samplingRules,omitempty"`
-		} `json:"tracing,omitempty"`
-		TransferCompletedAt      *float32                                            `json:"transferCompletedAt,omitempty"`
-		TransferStartedAt        *float32                                            `json:"transferStartedAt,omitempty"`
-		TransferToAccountId      *string                                             `json:"transferToAccountId,omitempty"`
-		TransferredFromAccountId *string                                             `json:"transferredFromAccountId,omitempty"`
-		TrustedIps               *UpdateMicrofrontends200JSONResponseBody_TrustedIps `json:"trustedIps,omitempty"`
-		TrustedSources           *struct {
-			// EnableVercelCiSameRepository Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
-			EnableVercelCiSameRepository *UpdateMicrofrontends200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository `json:"enableVercelCiSameRepository,omitempty"`
-			OidcProviders                *map[string][]struct {
-				Claims map[string][]string                                                     `json:"claims"`
-				Label  *string                                                                 `json:"label,omitempty"`
-				To     UpdateMicrofrontends200JSONResponseBody_TrustedSources_OidcProviders_To `json:"to"`
-			} `json:"oidcProviders,omitempty"`
-			Projects *map[string]struct {
-				// CustomAllow Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
-				CustomAllow *[]struct {
-					From UpdateMicrofrontends200JSONResponseBody_TrustedSources_Projects_CustomAllow_From `json:"from"`
-					To   UpdateMicrofrontends200JSONResponseBody_TrustedSources_Projects_CustomAllow_To   `json:"to"`
-				} `json:"customAllow,omitempty"`
-				Label *string `json:"label,omitempty"`
-			} `json:"projects,omitempty"`
-		} `json:"trustedSources,omitempty"`
-		UpdatedAt   *float32 `json:"updatedAt,omitempty"`
-		UsageStatus *struct {
-			// BypassThrottleUntil Timestamp until which throttling is bypassed (project pays list rates for overage).
-			BypassThrottleUntil *float32 `json:"bypassThrottleUntil,omitempty"`
-
-			// ExceededAllowanceUntil Timestamp until which the project has exceeded its CDN allowance.
-			ExceededAllowanceUntil *float32 `json:"exceededAllowanceUntil,omitempty"`
-
-			// Kind Billing mode. Always 'flat' for flat-rate projects.
-			Kind UpdateMicrofrontends200JSONResponseBodyUsageStatusKind `json:"kind"`
-
-			// TeamThrottled Synced from `team.billing.usageStatus.throttled`. When `true`, the team has throttled all of its projects regardless of `throttled`. The effective throttle the CDN enforces is `throttled || teamThrottled`.
-			TeamThrottled *UpdateMicrofrontends200JSONResponseBodyUsageStatusTeamThrottled `json:"teamThrottled,omitempty"`
-
-			// Throttled Per-project throttle, set explicitly for this project (e.g. via the per-project Flat Rate CDN endpoint).
-			Throttled *UpdateMicrofrontends200JSONResponseBodyUsageStatusThrottled `json:"throttled,omitempty"`
-		} `json:"usageStatus,omitempty"`
-		V0          *UpdateMicrofrontends200JSONResponseBodyV0        `json:"v0,omitempty"`
-		V0Created   *UpdateMicrofrontends200JSONResponseBodyV0Created `json:"v0Created,omitempty"`
-		VercelFlags *struct {
-			// EnabledAt When Flags were enabled for the project, taken from the Flags settings row's `createdAt`. Recorded by `@api/api-feature-flags` on flags sync.
-			EnabledAt *float32 `json:"enabledAt,omitempty"`
-		} `json:"vercelFlags,omitempty"`
-		WebAnalytics *struct {
-			CanceledAt *float32                                                    `json:"canceledAt,omitempty"`
-			DisabledAt *float32                                                    `json:"disabledAt,omitempty"`
-			EnabledAt  *float32                                                    `json:"enabledAt,omitempty"`
-			HasData    *UpdateMicrofrontends200JSONResponseBodyWebAnalyticsHasData `json:"hasData,omitempty"`
-			Id         string                                                      `json:"id"`
 		} `json:"webAnalytics,omitempty"`
 	}
 }

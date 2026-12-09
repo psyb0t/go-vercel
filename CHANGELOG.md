@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.45.0, 2026-12-09
+
+- Breaking: `UserEventPayload522.Set` and `UserEventPayload522.UnmarshalJSON` are removed. Many other numbered `UserEventPayload` types lose fields and enum constants, for example `UserEventPayload311.Budget`, `UserEventPayload311.Change`, `UserEventPayload311.ScopeType`, `UserEventPayload312.Credential` and `UserEventPayload313.Changes`.
+- Breaking: the element struct of `AggregateEvents200JSONResponseBodyData0` has a new optional `IsBot` field, so its anonymous struct type changes. The same kind of change applies to `AggregatePageviews200JSONResponseBodyData0`, and the `From`, `Merge` and `As` methods on the matching `_Data` types take the new type.
+- Added the perimeter API: `CreatePerimeter`, `DeletePerimeter`, `GetPerimeter`, `GetPerimeterVersion`, `ListPerimeters`, `ListPerimeterVersions`, `PutPerimeter`, `RenamePerimeter` and `RollbackPerimeter`, with `WithBody` variants and `WithResponse` forms on `ClientInterface` and `ClientWithResponsesInterface`, plus their request and response types.
+- Added AI gateway event constants such as `UserEventTypeAiGatewayRouterCreated`, `UserEventTypeAiGatewayAutoRouterUpdated` and the matching `ListEventTypeName` and `ListEventTypeReplacedBy` constants.
+- Generated client files are regrouped, and `client_030.gen.go` is added.
+
 ## v0.44.0, 2026-12-08
 
 - Breaking: `UserEventPayload521.Set` and `UserEventPayload521.UnmarshalJSON` are removed. Many other numbered `UserEventPayload` types lose fields such as `ProjectId`, `ProjectName`, `Name`, `Previous` and `Enabled`, with their enum constants.
