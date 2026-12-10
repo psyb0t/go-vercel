@@ -4035,6 +4035,7 @@ const (
 	InvitedTeamMemberTeamPermissionsAiGatewayTranscriptsViewer  InvitedTeamMemberTeamPermissions = "AiGatewayTranscriptsViewer"
 	InvitedTeamMemberTeamPermissionsAiGatewayUser               InvitedTeamMemberTeamPermissions = "AiGatewayUser"
 	InvitedTeamMemberTeamPermissionsConnectorManager            InvitedTeamMemberTeamPermissions = "ConnectorManager"
+	InvitedTeamMemberTeamPermissionsConnectorProjectDeveloper   InvitedTeamMemberTeamPermissions = "ConnectorProjectDeveloper"
 	InvitedTeamMemberTeamPermissionsCreateProject               InvitedTeamMemberTeamPermissions = "CreateProject"
 	InvitedTeamMemberTeamPermissionsEnvVariableManager          InvitedTeamMemberTeamPermissions = "EnvVariableManager"
 	InvitedTeamMemberTeamPermissionsEnvironmentManager          InvitedTeamMemberTeamPermissions = "EnvironmentManager"
@@ -4065,6 +4066,8 @@ func (e InvitedTeamMemberTeamPermissions) Valid() bool {
 	case InvitedTeamMemberTeamPermissionsAiGatewayUser:
 		return true
 	case InvitedTeamMemberTeamPermissionsConnectorManager:
+		return true
+	case InvitedTeamMemberTeamPermissionsConnectorProjectDeveloper:
 		return true
 	case InvitedTeamMemberTeamPermissionsCreateProject:
 		return true
@@ -4320,6 +4323,7 @@ const (
 	ListEventTypeNameAiGatewayInferenceHooksEndpointUpdated              ListEventTypeName = "ai-gateway-inference-hooks-endpoint-updated"
 	ListEventTypeNameAiGatewayInferenceHooksHeadersCleared               ListEventTypeName = "ai-gateway-inference-hooks-headers-cleared"
 	ListEventTypeNameAiGatewayInferenceHooksHeadersUpdated               ListEventTypeName = "ai-gateway-inference-hooks-headers-updated"
+	ListEventTypeNameAiGatewayInferenceHooksOptionChanged                ListEventTypeName = "ai-gateway-inference-hooks-option-changed"
 	ListEventTypeNameAiGatewayInferenceHooksPreviousSigningSecretRetired ListEventTypeName = "ai-gateway-inference-hooks-previous-signing-secret-retired"
 	ListEventTypeNameAiGatewayInferenceHooksRemoved                      ListEventTypeName = "ai-gateway-inference-hooks-removed"
 	ListEventTypeNameAiGatewayInferenceHooksSettingsUpdated              ListEventTypeName = "ai-gateway-inference-hooks-settings-updated"
@@ -4331,6 +4335,7 @@ const (
 	ListEventTypeNameAiGatewayModelAllowlistModelsUpdated                ListEventTypeName = "ai-gateway-model-allowlist-models-updated"
 	ListEventTypeNameAiGatewayModelAllowlistToggled                      ListEventTypeName = "ai-gateway-model-allowlist-toggled"
 	ListEventTypeNameAiGatewayModelCatalogAlertSettingsUpdated           ListEventTypeName = "ai-gateway-model-catalog-alert-settings-updated"
+	ListEventTypeNameAiGatewayPolicyOverrideUpdated                      ListEventTypeName = "ai-gateway-policy-override-updated"
 	ListEventTypeNameAiGatewayPrivateModelCreated                        ListEventTypeName = "ai-gateway-private-model-created"
 	ListEventTypeNameAiGatewayPrivateModelDeleted                        ListEventTypeName = "ai-gateway-private-model-deleted"
 	ListEventTypeNameAiGatewayPrivateModelUpdated                        ListEventTypeName = "ai-gateway-private-model-updated"
@@ -4622,6 +4627,9 @@ const (
 	ListEventTypeNameIntegrationResourceRedisCommandExecuted             ListEventTypeName = "integration-resource-redis-command-executed"
 	ListEventTypeNameIntegrationResourceSqlQueryExecuted                 ListEventTypeName = "integration-resource-sql-query-executed"
 	ListEventTypeNameIntegrationResourceTokenMinted                      ListEventTypeName = "integration-resource-token-minted"
+	ListEventTypeNameIntegrationResourceTokenRotationPolicyUpdated       ListEventTypeName = "integration-resource-token-rotation-policy-updated"
+	ListEventTypeNameIntegrationResourceTokenSigningKeyActivated         ListEventTypeName = "integration-resource-token-signing-key-activated"
+	ListEventTypeNameIntegrationResourceTokenSigningKeyRotated           ListEventTypeName = "integration-resource-token-signing-key-rotated"
 	ListEventTypeNameIntegrationScopeChanged                             ListEventTypeName = "integration-scope-changed"
 	ListEventTypeNameIntegrationSecretRotated                            ListEventTypeName = "integration-secret-rotated"
 	ListEventTypeNameInvoiceModified                                     ListEventTypeName = "invoice-modified"
@@ -4911,6 +4919,7 @@ const (
 	ListEventTypeNameSamlConnectionCreated                               ListEventTypeName = "saml-connection-created"
 	ListEventTypeNameSamlConnectionDeleted                               ListEventTypeName = "saml-connection-deleted"
 	ListEventTypeNameSamlIdpMaterialDeleted                              ListEventTypeName = "saml-idp-material-deleted"
+	ListEventTypeNameSamlIdpMaterialPendingSet                           ListEventTypeName = "saml-idp-material-pending-set"
 	ListEventTypeNameSamlIdpMaterialSet                                  ListEventTypeName = "saml-idp-material-set"
 	ListEventTypeNameSamlIdpMaterialSystemDeleted                        ListEventTypeName = "saml-idp-material-system-deleted"
 	ListEventTypeNameSamlIdpMaterialSystemSet                            ListEventTypeName = "saml-idp-material-system-set"
@@ -5102,6 +5111,8 @@ const (
 	ListEventTypeNameVcrRepositoryPermissionsCleared                     ListEventTypeName = "vcr-repository-permissions-cleared"
 	ListEventTypeNameVcrRepositoryVisibilityChanged                      ListEventTypeName = "vcr-repository-visibility-changed"
 	ListEventTypeNameVercelAgentElevatedPermissionsApproved              ListEventTypeName = "vercel-agent-elevated-permissions-approved"
+	ListEventTypeNameVercelAgentElevatedPermissionsClosed                ListEventTypeName = "vercel-agent-elevated-permissions-closed"
+	ListEventTypeNameVercelAgentElevatedPermissionsDenied                ListEventTypeName = "vercel-agent-elevated-permissions-denied"
 	ListEventTypeNameVercelAgentElevatedPermissionsRequested             ListEventTypeName = "vercel-agent-elevated-permissions-requested"
 	ListEventTypeNameVercelAgentSecurityFindingClosed                    ListEventTypeName = "vercel-agent-security-finding-closed"
 	ListEventTypeNameVercelAgentSecurityFindingCreated                   ListEventTypeName = "vercel-agent-security-finding-created"
@@ -5258,6 +5269,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameAiGatewayInferenceHooksHeadersUpdated:
 		return true
+	case ListEventTypeNameAiGatewayInferenceHooksOptionChanged:
+		return true
 	case ListEventTypeNameAiGatewayInferenceHooksPreviousSigningSecretRetired:
 		return true
 	case ListEventTypeNameAiGatewayInferenceHooksRemoved:
@@ -5279,6 +5292,8 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameAiGatewayModelAllowlistToggled:
 		return true
 	case ListEventTypeNameAiGatewayModelCatalogAlertSettingsUpdated:
+		return true
+	case ListEventTypeNameAiGatewayPolicyOverrideUpdated:
 		return true
 	case ListEventTypeNameAiGatewayPrivateModelCreated:
 		return true
@@ -5862,6 +5877,12 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameIntegrationResourceTokenMinted:
 		return true
+	case ListEventTypeNameIntegrationResourceTokenRotationPolicyUpdated:
+		return true
+	case ListEventTypeNameIntegrationResourceTokenSigningKeyActivated:
+		return true
+	case ListEventTypeNameIntegrationResourceTokenSigningKeyRotated:
+		return true
 	case ListEventTypeNameIntegrationScopeChanged:
 		return true
 	case ListEventTypeNameIntegrationSecretRotated:
@@ -6440,6 +6461,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameSamlIdpMaterialDeleted:
 		return true
+	case ListEventTypeNameSamlIdpMaterialPendingSet:
+		return true
 	case ListEventTypeNameSamlIdpMaterialSet:
 		return true
 	case ListEventTypeNameSamlIdpMaterialSystemDeleted:
@@ -6822,6 +6845,10 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameVercelAgentElevatedPermissionsApproved:
 		return true
+	case ListEventTypeNameVercelAgentElevatedPermissionsClosed:
+		return true
+	case ListEventTypeNameVercelAgentElevatedPermissionsDenied:
+		return true
 	case ListEventTypeNameVercelAgentElevatedPermissionsRequested:
 		return true
 	case ListEventTypeNameVercelAgentSecurityFindingClosed:
@@ -6957,6 +6984,7 @@ const (
 	ListEventTypeReplacedByAiGatewayInferenceHooksEndpointUpdated              ListEventTypeReplacedBy = "ai-gateway-inference-hooks-endpoint-updated"
 	ListEventTypeReplacedByAiGatewayInferenceHooksHeadersCleared               ListEventTypeReplacedBy = "ai-gateway-inference-hooks-headers-cleared"
 	ListEventTypeReplacedByAiGatewayInferenceHooksHeadersUpdated               ListEventTypeReplacedBy = "ai-gateway-inference-hooks-headers-updated"
+	ListEventTypeReplacedByAiGatewayInferenceHooksOptionChanged                ListEventTypeReplacedBy = "ai-gateway-inference-hooks-option-changed"
 	ListEventTypeReplacedByAiGatewayInferenceHooksPreviousSigningSecretRetired ListEventTypeReplacedBy = "ai-gateway-inference-hooks-previous-signing-secret-retired"
 	ListEventTypeReplacedByAiGatewayInferenceHooksRemoved                      ListEventTypeReplacedBy = "ai-gateway-inference-hooks-removed"
 	ListEventTypeReplacedByAiGatewayInferenceHooksSettingsUpdated              ListEventTypeReplacedBy = "ai-gateway-inference-hooks-settings-updated"
@@ -6968,6 +6996,7 @@ const (
 	ListEventTypeReplacedByAiGatewayModelAllowlistModelsUpdated                ListEventTypeReplacedBy = "ai-gateway-model-allowlist-models-updated"
 	ListEventTypeReplacedByAiGatewayModelAllowlistToggled                      ListEventTypeReplacedBy = "ai-gateway-model-allowlist-toggled"
 	ListEventTypeReplacedByAiGatewayModelCatalogAlertSettingsUpdated           ListEventTypeReplacedBy = "ai-gateway-model-catalog-alert-settings-updated"
+	ListEventTypeReplacedByAiGatewayPolicyOverrideUpdated                      ListEventTypeReplacedBy = "ai-gateway-policy-override-updated"
 	ListEventTypeReplacedByAiGatewayPrivateModelCreated                        ListEventTypeReplacedBy = "ai-gateway-private-model-created"
 	ListEventTypeReplacedByAiGatewayPrivateModelDeleted                        ListEventTypeReplacedBy = "ai-gateway-private-model-deleted"
 	ListEventTypeReplacedByAiGatewayPrivateModelUpdated                        ListEventTypeReplacedBy = "ai-gateway-private-model-updated"
@@ -7259,6 +7288,9 @@ const (
 	ListEventTypeReplacedByIntegrationResourceRedisCommandExecuted             ListEventTypeReplacedBy = "integration-resource-redis-command-executed"
 	ListEventTypeReplacedByIntegrationResourceSqlQueryExecuted                 ListEventTypeReplacedBy = "integration-resource-sql-query-executed"
 	ListEventTypeReplacedByIntegrationResourceTokenMinted                      ListEventTypeReplacedBy = "integration-resource-token-minted"
+	ListEventTypeReplacedByIntegrationResourceTokenRotationPolicyUpdated       ListEventTypeReplacedBy = "integration-resource-token-rotation-policy-updated"
+	ListEventTypeReplacedByIntegrationResourceTokenSigningKeyActivated         ListEventTypeReplacedBy = "integration-resource-token-signing-key-activated"
+	ListEventTypeReplacedByIntegrationResourceTokenSigningKeyRotated           ListEventTypeReplacedBy = "integration-resource-token-signing-key-rotated"
 	ListEventTypeReplacedByIntegrationScopeChanged                             ListEventTypeReplacedBy = "integration-scope-changed"
 	ListEventTypeReplacedByIntegrationSecretRotated                            ListEventTypeReplacedBy = "integration-secret-rotated"
 	ListEventTypeReplacedByInvoiceModified                                     ListEventTypeReplacedBy = "invoice-modified"
@@ -7548,6 +7580,7 @@ const (
 	ListEventTypeReplacedBySamlConnectionCreated                               ListEventTypeReplacedBy = "saml-connection-created"
 	ListEventTypeReplacedBySamlConnectionDeleted                               ListEventTypeReplacedBy = "saml-connection-deleted"
 	ListEventTypeReplacedBySamlIdpMaterialDeleted                              ListEventTypeReplacedBy = "saml-idp-material-deleted"
+	ListEventTypeReplacedBySamlIdpMaterialPendingSet                           ListEventTypeReplacedBy = "saml-idp-material-pending-set"
 	ListEventTypeReplacedBySamlIdpMaterialSet                                  ListEventTypeReplacedBy = "saml-idp-material-set"
 	ListEventTypeReplacedBySamlIdpMaterialSystemDeleted                        ListEventTypeReplacedBy = "saml-idp-material-system-deleted"
 	ListEventTypeReplacedBySamlIdpMaterialSystemSet                            ListEventTypeReplacedBy = "saml-idp-material-system-set"
@@ -7739,6 +7772,8 @@ const (
 	ListEventTypeReplacedByVcrRepositoryPermissionsCleared                     ListEventTypeReplacedBy = "vcr-repository-permissions-cleared"
 	ListEventTypeReplacedByVcrRepositoryVisibilityChanged                      ListEventTypeReplacedBy = "vcr-repository-visibility-changed"
 	ListEventTypeReplacedByVercelAgentElevatedPermissionsApproved              ListEventTypeReplacedBy = "vercel-agent-elevated-permissions-approved"
+	ListEventTypeReplacedByVercelAgentElevatedPermissionsClosed                ListEventTypeReplacedBy = "vercel-agent-elevated-permissions-closed"
+	ListEventTypeReplacedByVercelAgentElevatedPermissionsDenied                ListEventTypeReplacedBy = "vercel-agent-elevated-permissions-denied"
 	ListEventTypeReplacedByVercelAgentElevatedPermissionsRequested             ListEventTypeReplacedBy = "vercel-agent-elevated-permissions-requested"
 	ListEventTypeReplacedByVercelAgentSecurityFindingClosed                    ListEventTypeReplacedBy = "vercel-agent-security-finding-closed"
 	ListEventTypeReplacedByVercelAgentSecurityFindingCreated                   ListEventTypeReplacedBy = "vercel-agent-security-finding-created"
@@ -7895,6 +7930,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByAiGatewayInferenceHooksHeadersUpdated:
 		return true
+	case ListEventTypeReplacedByAiGatewayInferenceHooksOptionChanged:
+		return true
 	case ListEventTypeReplacedByAiGatewayInferenceHooksPreviousSigningSecretRetired:
 		return true
 	case ListEventTypeReplacedByAiGatewayInferenceHooksRemoved:
@@ -7916,6 +7953,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByAiGatewayModelAllowlistToggled:
 		return true
 	case ListEventTypeReplacedByAiGatewayModelCatalogAlertSettingsUpdated:
+		return true
+	case ListEventTypeReplacedByAiGatewayPolicyOverrideUpdated:
 		return true
 	case ListEventTypeReplacedByAiGatewayPrivateModelCreated:
 		return true
@@ -8499,6 +8538,12 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByIntegrationResourceTokenMinted:
 		return true
+	case ListEventTypeReplacedByIntegrationResourceTokenRotationPolicyUpdated:
+		return true
+	case ListEventTypeReplacedByIntegrationResourceTokenSigningKeyActivated:
+		return true
+	case ListEventTypeReplacedByIntegrationResourceTokenSigningKeyRotated:
+		return true
 	case ListEventTypeReplacedByIntegrationScopeChanged:
 		return true
 	case ListEventTypeReplacedByIntegrationSecretRotated:
@@ -9077,6 +9122,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedBySamlIdpMaterialDeleted:
 		return true
+	case ListEventTypeReplacedBySamlIdpMaterialPendingSet:
+		return true
 	case ListEventTypeReplacedBySamlIdpMaterialSet:
 		return true
 	case ListEventTypeReplacedBySamlIdpMaterialSystemDeleted:
@@ -9459,6 +9506,10 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByVercelAgentElevatedPermissionsApproved:
 		return true
+	case ListEventTypeReplacedByVercelAgentElevatedPermissionsClosed:
+		return true
+	case ListEventTypeReplacedByVercelAgentElevatedPermissionsDenied:
+		return true
 	case ListEventTypeReplacedByVercelAgentElevatedPermissionsRequested:
 		return true
 	case ListEventTypeReplacedByVercelAgentSecurityFindingClosed:
@@ -9678,6 +9729,36 @@ func (e NamedSandboxArchitecture) Valid() bool {
 	case NamedSandboxArchitectureAmd64:
 		return true
 	case NamedSandboxArchitectureArm64:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NamedSandboxCredentialsAiGateway.
+const (
+	NamedSandboxCredentialsAiGatewayTrue NamedSandboxCredentialsAiGateway = true
+)
+
+// Valid indicates whether the value is a known member of the NamedSandboxCredentialsAiGateway enum.
+func (e NamedSandboxCredentialsAiGateway) Valid() bool {
+	switch e {
+	case NamedSandboxCredentialsAiGatewayTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NamedSandboxCredentialsNpm.
+const (
+	NamedSandboxCredentialsNpmTrue NamedSandboxCredentialsNpm = true
+)
+
+// Valid indicates whether the value is a known member of the NamedSandboxCredentialsNpm enum.
+func (e NamedSandboxCredentialsNpm) Valid() bool {
+	switch e {
+	case NamedSandboxCredentialsNpmTrue:
 		return true
 	default:
 		return false
@@ -10197,6 +10278,60 @@ func (e OrganizationTeamListItemDsyncMode) Valid() bool {
 	case OrganizationTeamListItemDsyncModeOrganization:
 		return true
 	case OrganizationTeamListItemDsyncModeTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OrganizationTeamListItemRequiresAuthentication.
+const (
+	OrganizationTeamListItemRequiresAuthenticationFalse OrganizationTeamListItemRequiresAuthentication = false
+	OrganizationTeamListItemRequiresAuthenticationTrue  OrganizationTeamListItemRequiresAuthentication = true
+)
+
+// Valid indicates whether the value is a known member of the OrganizationTeamListItemRequiresAuthentication enum.
+func (e OrganizationTeamListItemRequiresAuthentication) Valid() bool {
+	switch e {
+	case OrganizationTeamListItemRequiresAuthenticationFalse:
+		return true
+	case OrganizationTeamListItemRequiresAuthenticationTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OrganizationTeamListItemSamlDirectorySyncState.
+const (
+	OrganizationTeamListItemSamlDirectorySyncStateACTIVE OrganizationTeamListItemSamlDirectorySyncState = "ACTIVE"
+	OrganizationTeamListItemSamlDirectorySyncStateSETUP  OrganizationTeamListItemSamlDirectorySyncState = "SETUP"
+)
+
+// Valid indicates whether the value is a known member of the OrganizationTeamListItemSamlDirectorySyncState enum.
+func (e OrganizationTeamListItemSamlDirectorySyncState) Valid() bool {
+	switch e {
+	case OrganizationTeamListItemSamlDirectorySyncStateACTIVE:
+		return true
+	case OrganizationTeamListItemSamlDirectorySyncStateSETUP:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OrganizationTeamListItemSamlEnforced.
+const (
+	OrganizationTeamListItemSamlEnforcedFalse OrganizationTeamListItemSamlEnforced = false
+	OrganizationTeamListItemSamlEnforcedTrue  OrganizationTeamListItemSamlEnforced = true
+)
+
+// Valid indicates whether the value is a known member of the OrganizationTeamListItemSamlEnforced enum.
+func (e OrganizationTeamListItemSamlEnforced) Valid() bool {
+	switch e {
+	case OrganizationTeamListItemSamlEnforcedFalse:
+		return true
+	case OrganizationTeamListItemSamlEnforcedTrue:
 		return true
 	default:
 		return false
@@ -10878,6 +11013,7 @@ const (
 	TeamDefaultRolesTeamPermissionsAiGatewayTranscriptsViewer  TeamDefaultRolesTeamPermissions = "AiGatewayTranscriptsViewer"
 	TeamDefaultRolesTeamPermissionsAiGatewayUser               TeamDefaultRolesTeamPermissions = "AiGatewayUser"
 	TeamDefaultRolesTeamPermissionsConnectorManager            TeamDefaultRolesTeamPermissions = "ConnectorManager"
+	TeamDefaultRolesTeamPermissionsConnectorProjectDeveloper   TeamDefaultRolesTeamPermissions = "ConnectorProjectDeveloper"
 	TeamDefaultRolesTeamPermissionsCreateProject               TeamDefaultRolesTeamPermissions = "CreateProject"
 	TeamDefaultRolesTeamPermissionsEnvVariableManager          TeamDefaultRolesTeamPermissions = "EnvVariableManager"
 	TeamDefaultRolesTeamPermissionsEnvironmentManager          TeamDefaultRolesTeamPermissions = "EnvironmentManager"
@@ -10908,6 +11044,8 @@ func (e TeamDefaultRolesTeamPermissions) Valid() bool {
 	case TeamDefaultRolesTeamPermissionsAiGatewayUser:
 		return true
 	case TeamDefaultRolesTeamPermissionsConnectorManager:
+		return true
+	case TeamDefaultRolesTeamPermissionsConnectorProjectDeveloper:
 		return true
 	case TeamDefaultRolesTeamPermissionsCreateProject:
 		return true
@@ -11592,6 +11730,7 @@ const (
 	TeamMembershipTeamPermissionsAiGatewayTranscriptsViewer  TeamMembershipTeamPermissions = "AiGatewayTranscriptsViewer"
 	TeamMembershipTeamPermissionsAiGatewayUser               TeamMembershipTeamPermissions = "AiGatewayUser"
 	TeamMembershipTeamPermissionsConnectorManager            TeamMembershipTeamPermissions = "ConnectorManager"
+	TeamMembershipTeamPermissionsConnectorProjectDeveloper   TeamMembershipTeamPermissions = "ConnectorProjectDeveloper"
 	TeamMembershipTeamPermissionsCreateProject               TeamMembershipTeamPermissions = "CreateProject"
 	TeamMembershipTeamPermissionsEnvVariableManager          TeamMembershipTeamPermissions = "EnvVariableManager"
 	TeamMembershipTeamPermissionsEnvironmentManager          TeamMembershipTeamPermissions = "EnvironmentManager"
@@ -11622,6 +11761,8 @@ func (e TeamMembershipTeamPermissions) Valid() bool {
 	case TeamMembershipTeamPermissionsAiGatewayUser:
 		return true
 	case TeamMembershipTeamPermissionsConnectorManager:
+		return true
+	case TeamMembershipTeamPermissionsConnectorProjectDeveloper:
 		return true
 	case TeamMembershipTeamPermissionsCreateProject:
 		return true
@@ -11910,6 +12051,7 @@ const (
 	TeamSamlRoles1TeamPermissionsAiGatewayTranscriptsViewer  TeamSamlRoles1TeamPermissions = "AiGatewayTranscriptsViewer"
 	TeamSamlRoles1TeamPermissionsAiGatewayUser               TeamSamlRoles1TeamPermissions = "AiGatewayUser"
 	TeamSamlRoles1TeamPermissionsConnectorManager            TeamSamlRoles1TeamPermissions = "ConnectorManager"
+	TeamSamlRoles1TeamPermissionsConnectorProjectDeveloper   TeamSamlRoles1TeamPermissions = "ConnectorProjectDeveloper"
 	TeamSamlRoles1TeamPermissionsCreateProject               TeamSamlRoles1TeamPermissions = "CreateProject"
 	TeamSamlRoles1TeamPermissionsEnvVariableManager          TeamSamlRoles1TeamPermissions = "EnvVariableManager"
 	TeamSamlRoles1TeamPermissionsEnvironmentManager          TeamSamlRoles1TeamPermissions = "EnvironmentManager"
@@ -11940,6 +12082,8 @@ func (e TeamSamlRoles1TeamPermissions) Valid() bool {
 	case TeamSamlRoles1TeamPermissionsAiGatewayUser:
 		return true
 	case TeamSamlRoles1TeamPermissionsConnectorManager:
+		return true
+	case TeamSamlRoles1TeamPermissionsConnectorProjectDeveloper:
 		return true
 	case TeamSamlRoles1TeamPermissionsCreateProject:
 		return true
@@ -12342,6 +12486,7 @@ const (
 	TeamLimitedMembershipTeamPermissionsAiGatewayTranscriptsViewer  TeamLimitedMembershipTeamPermissions = "AiGatewayTranscriptsViewer"
 	TeamLimitedMembershipTeamPermissionsAiGatewayUser               TeamLimitedMembershipTeamPermissions = "AiGatewayUser"
 	TeamLimitedMembershipTeamPermissionsConnectorManager            TeamLimitedMembershipTeamPermissions = "ConnectorManager"
+	TeamLimitedMembershipTeamPermissionsConnectorProjectDeveloper   TeamLimitedMembershipTeamPermissions = "ConnectorProjectDeveloper"
 	TeamLimitedMembershipTeamPermissionsCreateProject               TeamLimitedMembershipTeamPermissions = "CreateProject"
 	TeamLimitedMembershipTeamPermissionsEnvVariableManager          TeamLimitedMembershipTeamPermissions = "EnvVariableManager"
 	TeamLimitedMembershipTeamPermissionsEnvironmentManager          TeamLimitedMembershipTeamPermissions = "EnvironmentManager"
@@ -12372,6 +12517,8 @@ func (e TeamLimitedMembershipTeamPermissions) Valid() bool {
 	case TeamLimitedMembershipTeamPermissionsAiGatewayUser:
 		return true
 	case TeamLimitedMembershipTeamPermissionsConnectorManager:
+		return true
+	case TeamLimitedMembershipTeamPermissionsConnectorProjectDeveloper:
 		return true
 	case TeamLimitedMembershipTeamPermissionsCreateProject:
 		return true
@@ -15699,6 +15846,90 @@ const (
 func (e UserEventPayload59Job10Type) Valid() bool {
 	switch e {
 	case UserEventPayload59Job10TypeEntirePush:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload59Job11Eventful.
+const (
+	UserEventPayload59Job11EventfulFalse UserEventPayload59Job11Eventful = false
+	UserEventPayload59Job11EventfulTrue  UserEventPayload59Job11Eventful = true
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload59Job11Eventful enum.
+func (e UserEventPayload59Job11Eventful) Valid() bool {
+	switch e {
+	case UserEventPayload59Job11EventfulFalse:
+		return true
+	case UserEventPayload59Job11EventfulTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload59Job11GitCommentsOnCommit.
+const (
+	UserEventPayload59Job11GitCommentsOnCommitFalse UserEventPayload59Job11GitCommentsOnCommit = false
+	UserEventPayload59Job11GitCommentsOnCommitTrue  UserEventPayload59Job11GitCommentsOnCommit = true
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload59Job11GitCommentsOnCommit enum.
+func (e UserEventPayload59Job11GitCommentsOnCommit) Valid() bool {
+	switch e {
+	case UserEventPayload59Job11GitCommentsOnCommitFalse:
+		return true
+	case UserEventPayload59Job11GitCommentsOnCommitTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload59Job11GitCommentsOnPullRequest.
+const (
+	UserEventPayload59Job11GitCommentsOnPullRequestFalse UserEventPayload59Job11GitCommentsOnPullRequest = false
+	UserEventPayload59Job11GitCommentsOnPullRequestTrue  UserEventPayload59Job11GitCommentsOnPullRequest = true
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload59Job11GitCommentsOnPullRequest enum.
+func (e UserEventPayload59Job11GitCommentsOnPullRequest) Valid() bool {
+	switch e {
+	case UserEventPayload59Job11GitCommentsOnPullRequestFalse:
+		return true
+	case UserEventPayload59Job11GitCommentsOnPullRequestTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload59Job11Provider.
+const (
+	UserEventPayload59Job11ProviderEntire UserEventPayload59Job11Provider = "entire"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload59Job11Provider enum.
+func (e UserEventPayload59Job11Provider) Valid() bool {
+	switch e {
+	case UserEventPayload59Job11ProviderEntire:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload59Job11Type.
+const (
+	UserEventPayload59Job11TypeEntireNowComment UserEventPayload59Job11Type = "entire-now-comment"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload59Job11Type enum.
+func (e UserEventPayload59Job11Type) Valid() bool {
+	switch e {
+	case UserEventPayload59Job11TypeEntireNowComment:
 		return true
 	default:
 		return false
@@ -19767,240 +19998,6 @@ func (e UserEventPayload236PreviousPlan) Valid() bool {
 	case UserEventPayload236PreviousPlanHobby:
 		return true
 	case UserEventPayload236PreviousPlanPro:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload236Role.
-const (
-	UserEventPayload236RoleBILLING       UserEventPayload236Role = "BILLING"
-	UserEventPayload236RoleCONTRIBUTOR   UserEventPayload236Role = "CONTRIBUTOR"
-	UserEventPayload236RoleDEVELOPER     UserEventPayload236Role = "DEVELOPER"
-	UserEventPayload236RoleMEMBER        UserEventPayload236Role = "MEMBER"
-	UserEventPayload236RoleOWNER         UserEventPayload236Role = "OWNER"
-	UserEventPayload236RoleSECURITY      UserEventPayload236Role = "SECURITY"
-	UserEventPayload236RoleVIEWER        UserEventPayload236Role = "VIEWER"
-	UserEventPayload236RoleVIEWERFORPLUS UserEventPayload236Role = "VIEWER_FOR_PLUS"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload236Role enum.
-func (e UserEventPayload236Role) Valid() bool {
-	switch e {
-	case UserEventPayload236RoleBILLING:
-		return true
-	case UserEventPayload236RoleCONTRIBUTOR:
-		return true
-	case UserEventPayload236RoleDEVELOPER:
-		return true
-	case UserEventPayload236RoleMEMBER:
-		return true
-	case UserEventPayload236RoleOWNER:
-		return true
-	case UserEventPayload236RoleSECURITY:
-		return true
-	case UserEventPayload236RoleVIEWER:
-		return true
-	case UserEventPayload236RoleVIEWERFORPLUS:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload240Source.
-const (
-	UserEventPayload240SourceAccountUpdate               UserEventPayload240Source = "account-update"
-	UserEventPayload240SourceBitbucket                   UserEventPayload240Source = "bitbucket"
-	UserEventPayload240SourceDsync                       UserEventPayload240Source = "dsync"
-	UserEventPayload240SourceFeedback                    UserEventPayload240Source = "feedback"
-	UserEventPayload240SourceGithub                      UserEventPayload240Source = "github"
-	UserEventPayload240SourceGitlab                      UserEventPayload240Source = "gitlab"
-	UserEventPayload240SourceImport                      UserEventPayload240Source = "import"
-	UserEventPayload240SourceLink                        UserEventPayload240Source = "link"
-	UserEventPayload240SourceMail                        UserEventPayload240Source = "mail"
-	UserEventPayload240SourceNsnbAutoApprove             UserEventPayload240Source = "nsnb-auto-approve"
-	UserEventPayload240SourceNsnbHobbyUpgrade            UserEventPayload240Source = "nsnb-hobby-upgrade"
-	UserEventPayload240SourceNsnbInvite                  UserEventPayload240Source = "nsnb-invite"
-	UserEventPayload240SourceNsnbRedeploy                UserEventPayload240Source = "nsnb-redeploy"
-	UserEventPayload240SourceNsnbRedeployAttributionCard UserEventPayload240Source = "nsnb-redeploy-attribution-card"
-	UserEventPayload240SourceNsnbRequestAccess           UserEventPayload240Source = "nsnb-request-access"
-	UserEventPayload240SourceNsnbViewerUpgrade           UserEventPayload240Source = "nsnb-viewer-upgrade"
-	UserEventPayload240SourceOrgAdminSync                UserEventPayload240Source = "org-admin-sync"
-	UserEventPayload240SourceOrganizationTeams           UserEventPayload240Source = "organization-teams"
-	UserEventPayload240SourceSaml                        UserEventPayload240Source = "saml"
-	UserEventPayload240SourceTeams                       UserEventPayload240Source = "teams"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload240Source enum.
-func (e UserEventPayload240Source) Valid() bool {
-	switch e {
-	case UserEventPayload240SourceAccountUpdate:
-		return true
-	case UserEventPayload240SourceBitbucket:
-		return true
-	case UserEventPayload240SourceDsync:
-		return true
-	case UserEventPayload240SourceFeedback:
-		return true
-	case UserEventPayload240SourceGithub:
-		return true
-	case UserEventPayload240SourceGitlab:
-		return true
-	case UserEventPayload240SourceImport:
-		return true
-	case UserEventPayload240SourceLink:
-		return true
-	case UserEventPayload240SourceMail:
-		return true
-	case UserEventPayload240SourceNsnbAutoApprove:
-		return true
-	case UserEventPayload240SourceNsnbHobbyUpgrade:
-		return true
-	case UserEventPayload240SourceNsnbInvite:
-		return true
-	case UserEventPayload240SourceNsnbRedeploy:
-		return true
-	case UserEventPayload240SourceNsnbRedeployAttributionCard:
-		return true
-	case UserEventPayload240SourceNsnbRequestAccess:
-		return true
-	case UserEventPayload240SourceNsnbViewerUpgrade:
-		return true
-	case UserEventPayload240SourceOrgAdminSync:
-		return true
-	case UserEventPayload240SourceOrganizationTeams:
-		return true
-	case UserEventPayload240SourceSaml:
-		return true
-	case UserEventPayload240SourceTeams:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload242Plan.
-const (
-	UserEventPayload242PlanEnterprise UserEventPayload242Plan = "enterprise"
-	UserEventPayload242PlanHobby      UserEventPayload242Plan = "hobby"
-	UserEventPayload242PlanPro        UserEventPayload242Plan = "pro"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload242Plan enum.
-func (e UserEventPayload242Plan) Valid() bool {
-	switch e {
-	case UserEventPayload242PlanEnterprise:
-		return true
-	case UserEventPayload242PlanHobby:
-		return true
-	case UserEventPayload242PlanPro:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload243ConvertedFromTrial.
-const (
-	UserEventPayload243ConvertedFromTrialFalse UserEventPayload243ConvertedFromTrial = false
-	UserEventPayload243ConvertedFromTrialTrue  UserEventPayload243ConvertedFromTrial = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload243ConvertedFromTrial enum.
-func (e UserEventPayload243ConvertedFromTrial) Valid() bool {
-	switch e {
-	case UserEventPayload243ConvertedFromTrialFalse:
-		return true
-	case UserEventPayload243ConvertedFromTrialTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload243Plan.
-const (
-	UserEventPayload243PlanEnterprise UserEventPayload243Plan = "enterprise"
-	UserEventPayload243PlanHobby      UserEventPayload243Plan = "hobby"
-	UserEventPayload243PlanPro        UserEventPayload243Plan = "pro"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload243Plan enum.
-func (e UserEventPayload243Plan) Valid() bool {
-	switch e {
-	case UserEventPayload243PlanEnterprise:
-		return true
-	case UserEventPayload243PlanHobby:
-		return true
-	case UserEventPayload243PlanPro:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload246ActorType.
-const (
-	UserEventPayload246ActorTypeAdmin UserEventPayload246ActorType = "admin"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload246ActorType enum.
-func (e UserEventPayload246ActorType) Valid() bool {
-	switch e {
-	case UserEventPayload246ActorTypeAdmin:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload247RemoteCachingEnabled.
-const (
-	UserEventPayload247RemoteCachingEnabledFalse UserEventPayload247RemoteCachingEnabled = false
-	UserEventPayload247RemoteCachingEnabledTrue  UserEventPayload247RemoteCachingEnabled = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload247RemoteCachingEnabled enum.
-func (e UserEventPayload247RemoteCachingEnabled) Valid() bool {
-	switch e {
-	case UserEventPayload247RemoteCachingEnabledFalse:
-		return true
-	case UserEventPayload247RemoteCachingEnabledTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload249ActorType.
-const (
-	UserEventPayload249ActorTypeAdmin UserEventPayload249ActorType = "admin"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload249ActorType enum.
-func (e UserEventPayload249ActorType) Valid() bool {
-	switch e {
-	case UserEventPayload249ActorTypeAdmin:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload249Enrolled.
-const (
-	UserEventPayload249EnrolledFalse UserEventPayload249Enrolled = false
-	UserEventPayload249EnrolledTrue  UserEventPayload249Enrolled = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload249Enrolled enum.
-func (e UserEventPayload249Enrolled) Valid() bool {
-	switch e {
-	case UserEventPayload249EnrolledFalse:
-		return true
-	case UserEventPayload249EnrolledTrue:
 		return true
 	default:
 		return false

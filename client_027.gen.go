@@ -4911,10 +4911,8 @@ type CancelDeploymentResponse struct {
 			Affinity *struct {
 				Mode CancelDeployment200JSONResponseBodyFunctionsAffinityMode `json:"mode"`
 			} `json:"affinity,omitempty"`
-			Architecture *CancelDeployment200JSONResponseBodyFunctionsArchitecture `json:"architecture,omitempty"`
-			ExcludeFiles *string                                                   `json:"excludeFiles,omitempty"`
-
-			// ExperimentalTriggers Deprecated alias of `triggers`.
+			Architecture            *CancelDeployment200JSONResponseBodyFunctionsArchitecture                  `json:"architecture,omitempty"`
+			ExcludeFiles            *string                                                                    `json:"excludeFiles,omitempty"`
 			ExperimentalTriggers    *[]CancelDeployment200JSONResponseBody_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
 			FunctionFailoverRegions *[]string                                                                  `json:"functionFailoverRegions,omitempty"`
 			IncludeFiles            *string                                                                    `json:"includeFiles,omitempty"`
@@ -5415,10 +5413,8 @@ func (r CancelDeploymentResponse) GetJSON200() *struct {
 		Affinity *struct {
 			Mode CancelDeployment200JSONResponseBodyFunctionsAffinityMode `json:"mode"`
 		} `json:"affinity,omitempty"`
-		Architecture *CancelDeployment200JSONResponseBodyFunctionsArchitecture `json:"architecture,omitempty"`
-		ExcludeFiles *string                                                   `json:"excludeFiles,omitempty"`
-
-		// ExperimentalTriggers Deprecated alias of `triggers`.
+		Architecture            *CancelDeployment200JSONResponseBodyFunctionsArchitecture                  `json:"architecture,omitempty"`
+		ExcludeFiles            *string                                                                    `json:"excludeFiles,omitempty"`
 		ExperimentalTriggers    *[]CancelDeployment200JSONResponseBody_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
 		FunctionFailoverRegions *[]string                                                                  `json:"functionFailoverRegions,omitempty"`
 		IncludeFiles            *string                                                                    `json:"includeFiles,omitempty"`

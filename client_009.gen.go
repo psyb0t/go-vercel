@@ -8,6 +8,431 @@ import (
 	"time"
 )
 
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyFramework enum.
+func (e UpdateProjectJSONBodyFramework) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyFrameworkActixWeb:
+		return true
+	case UpdateProjectJSONBodyFrameworkAngular:
+		return true
+	case UpdateProjectJSONBodyFrameworkAsh:
+		return true
+	case UpdateProjectJSONBodyFrameworkAstro:
+		return true
+	case UpdateProjectJSONBodyFrameworkAxum:
+		return true
+	case UpdateProjectJSONBodyFrameworkBlitzjs:
+		return true
+	case UpdateProjectJSONBodyFrameworkBrunch:
+		return true
+	case UpdateProjectJSONBodyFrameworkBun:
+		return true
+	case UpdateProjectJSONBodyFrameworkContainer:
+		return true
+	case UpdateProjectJSONBodyFrameworkCreateReactApp:
+		return true
+	case UpdateProjectJSONBodyFrameworkDjango:
+		return true
+	case UpdateProjectJSONBodyFrameworkDocusaurus:
+		return true
+	case UpdateProjectJSONBodyFrameworkDocusaurus2:
+		return true
+	case UpdateProjectJSONBodyFrameworkDojo:
+		return true
+	case UpdateProjectJSONBodyFrameworkEleventy:
+		return true
+	case UpdateProjectJSONBodyFrameworkElysia:
+		return true
+	case UpdateProjectJSONBodyFrameworkEmber:
+		return true
+	case UpdateProjectJSONBodyFrameworkEve:
+		return true
+	case UpdateProjectJSONBodyFrameworkExpress:
+		return true
+	case UpdateProjectJSONBodyFrameworkFactoryEve:
+		return true
+	case UpdateProjectJSONBodyFrameworkFastapi:
+		return true
+	case UpdateProjectJSONBodyFrameworkFasthtml:
+		return true
+	case UpdateProjectJSONBodyFrameworkFastify:
+		return true
+	case UpdateProjectJSONBodyFrameworkFlask:
+		return true
+	case UpdateProjectJSONBodyFrameworkGatsby:
+		return true
+	case UpdateProjectJSONBodyFrameworkGo:
+		return true
+	case UpdateProjectJSONBodyFrameworkGridsome:
+		return true
+	case UpdateProjectJSONBodyFrameworkH3:
+		return true
+	case UpdateProjectJSONBodyFrameworkHexo:
+		return true
+	case UpdateProjectJSONBodyFrameworkHono:
+		return true
+	case UpdateProjectJSONBodyFrameworkHugo:
+		return true
+	case UpdateProjectJSONBodyFrameworkHydrogen:
+		return true
+	case UpdateProjectJSONBodyFrameworkIonicAngular:
+		return true
+	case UpdateProjectJSONBodyFrameworkIonicReact:
+		return true
+	case UpdateProjectJSONBodyFrameworkJekyll:
+		return true
+	case UpdateProjectJSONBodyFrameworkKoa:
+		return true
+	case UpdateProjectJSONBodyFrameworkMastra:
+		return true
+	case UpdateProjectJSONBodyFrameworkMiddleman:
+		return true
+	case UpdateProjectJSONBodyFrameworkNestjs:
+		return true
+	case UpdateProjectJSONBodyFrameworkNextjs:
+		return true
+	case UpdateProjectJSONBodyFrameworkNitro:
+		return true
+	case UpdateProjectJSONBodyFrameworkNode:
+		return true
+	case UpdateProjectJSONBodyFrameworkNuxtjs:
+		return true
+	case UpdateProjectJSONBodyFrameworkParcel:
+		return true
+	case UpdateProjectJSONBodyFrameworkPolymer:
+		return true
+	case UpdateProjectJSONBodyFrameworkPreact:
+		return true
+	case UpdateProjectJSONBodyFrameworkPython:
+		return true
+	case UpdateProjectJSONBodyFrameworkReactRouter:
+		return true
+	case UpdateProjectJSONBodyFrameworkRedwoodjs:
+		return true
+	case UpdateProjectJSONBodyFrameworkRemix:
+		return true
+	case UpdateProjectJSONBodyFrameworkRuby:
+		return true
+	case UpdateProjectJSONBodyFrameworkRust:
+		return true
+	case UpdateProjectJSONBodyFrameworkSaber:
+		return true
+	case UpdateProjectJSONBodyFrameworkSanity:
+		return true
+	case UpdateProjectJSONBodyFrameworkSanityV2:
+		return true
+	case UpdateProjectJSONBodyFrameworkSapper:
+		return true
+	case UpdateProjectJSONBodyFrameworkScully:
+		return true
+	case UpdateProjectJSONBodyFrameworkServices:
+		return true
+	case UpdateProjectJSONBodyFrameworkSolidstart:
+		return true
+	case UpdateProjectJSONBodyFrameworkSolidstart1:
+		return true
+	case UpdateProjectJSONBodyFrameworkStencil:
+		return true
+	case UpdateProjectJSONBodyFrameworkStorybook:
+		return true
+	case UpdateProjectJSONBodyFrameworkSvelte:
+		return true
+	case UpdateProjectJSONBodyFrameworkSveltekit:
+		return true
+	case UpdateProjectJSONBodyFrameworkSveltekit1:
+		return true
+	case UpdateProjectJSONBodyFrameworkTanstackStart:
+		return true
+	case UpdateProjectJSONBodyFrameworkTanstackStartLovable:
+		return true
+	case UpdateProjectJSONBodyFrameworkUmijs:
+		return true
+	case UpdateProjectJSONBodyFrameworkVite:
+		return true
+	case UpdateProjectJSONBodyFrameworkVitepress:
+		return true
+	case UpdateProjectJSONBodyFrameworkVue:
+		return true
+	case UpdateProjectJSONBodyFrameworkVuepress:
+		return true
+	case UpdateProjectJSONBodyFrameworkXmcp:
+		return true
+	case UpdateProjectJSONBodyFrameworkZola:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyGitProviderOptionsCreateDeployments.
+const (
+	UpdateProjectJSONBodyGitProviderOptionsCreateDeploymentsDisabled UpdateProjectJSONBodyGitProviderOptionsCreateDeployments = "disabled"
+	UpdateProjectJSONBodyGitProviderOptionsCreateDeploymentsEnabled  UpdateProjectJSONBodyGitProviderOptionsCreateDeployments = "enabled"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyGitProviderOptionsCreateDeployments enum.
+func (e UpdateProjectJSONBodyGitProviderOptionsCreateDeployments) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyGitProviderOptionsCreateDeploymentsDisabled:
+		return true
+	case UpdateProjectJSONBodyGitProviderOptionsCreateDeploymentsEnabled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyNodeVersion.
+const (
+	UpdateProjectJSONBodyNodeVersionN10X UpdateProjectJSONBodyNodeVersion = "10.x"
+	UpdateProjectJSONBodyNodeVersionN12X UpdateProjectJSONBodyNodeVersion = "12.x"
+	UpdateProjectJSONBodyNodeVersionN14X UpdateProjectJSONBodyNodeVersion = "14.x"
+	UpdateProjectJSONBodyNodeVersionN16X UpdateProjectJSONBodyNodeVersion = "16.x"
+	UpdateProjectJSONBodyNodeVersionN18X UpdateProjectJSONBodyNodeVersion = "18.x"
+	UpdateProjectJSONBodyNodeVersionN20X UpdateProjectJSONBodyNodeVersion = "20.x"
+	UpdateProjectJSONBodyNodeVersionN22X UpdateProjectJSONBodyNodeVersion = "22.x"
+	UpdateProjectJSONBodyNodeVersionN24X UpdateProjectJSONBodyNodeVersion = "24.x"
+	UpdateProjectJSONBodyNodeVersionN26X UpdateProjectJSONBodyNodeVersion = "26.x"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyNodeVersion enum.
+func (e UpdateProjectJSONBodyNodeVersion) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyNodeVersionN10X:
+		return true
+	case UpdateProjectJSONBodyNodeVersionN12X:
+		return true
+	case UpdateProjectJSONBodyNodeVersionN14X:
+		return true
+	case UpdateProjectJSONBodyNodeVersionN16X:
+		return true
+	case UpdateProjectJSONBodyNodeVersionN18X:
+		return true
+	case UpdateProjectJSONBodyNodeVersionN20X:
+		return true
+	case UpdateProjectJSONBodyNodeVersionN22X:
+		return true
+	case UpdateProjectJSONBodyNodeVersionN24X:
+		return true
+	case UpdateProjectJSONBodyNodeVersionN26X:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyOidcTokenConfigIssuerMode.
+const (
+	UpdateProjectJSONBodyOidcTokenConfigIssuerModeGlobal UpdateProjectJSONBodyOidcTokenConfigIssuerMode = "global"
+	UpdateProjectJSONBodyOidcTokenConfigIssuerModeTeam   UpdateProjectJSONBodyOidcTokenConfigIssuerMode = "team"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyOidcTokenConfigIssuerMode enum.
+func (e UpdateProjectJSONBodyOidcTokenConfigIssuerMode) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyOidcTokenConfigIssuerModeGlobal:
+		return true
+	case UpdateProjectJSONBodyOidcTokenConfigIssuerModeTeam:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyPassportDeploymentType.
+const (
+	UpdateProjectJSONBodyPassportDeploymentTypeAll                              UpdateProjectJSONBodyPassportDeploymentType = "all"
+	UpdateProjectJSONBodyPassportDeploymentTypeAllExceptCustomDomains           UpdateProjectJSONBodyPassportDeploymentType = "all_except_custom_domains"
+	UpdateProjectJSONBodyPassportDeploymentTypePreview                          UpdateProjectJSONBodyPassportDeploymentType = "preview"
+	UpdateProjectJSONBodyPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews UpdateProjectJSONBodyPassportDeploymentType = "prod_deployment_urls_and_all_previews"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyPassportDeploymentType enum.
+func (e UpdateProjectJSONBodyPassportDeploymentType) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyPassportDeploymentTypeAll:
+		return true
+	case UpdateProjectJSONBodyPassportDeploymentTypeAllExceptCustomDomains:
+		return true
+	case UpdateProjectJSONBodyPassportDeploymentTypePreview:
+		return true
+	case UpdateProjectJSONBodyPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyPasswordProtectionDeploymentType.
+const (
+	UpdateProjectJSONBodyPasswordProtectionDeploymentTypeAll                              UpdateProjectJSONBodyPasswordProtectionDeploymentType = "all"
+	UpdateProjectJSONBodyPasswordProtectionDeploymentTypeAllExceptCustomDomains           UpdateProjectJSONBodyPasswordProtectionDeploymentType = "all_except_custom_domains"
+	UpdateProjectJSONBodyPasswordProtectionDeploymentTypePreview                          UpdateProjectJSONBodyPasswordProtectionDeploymentType = "preview"
+	UpdateProjectJSONBodyPasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UpdateProjectJSONBodyPasswordProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyPasswordProtectionDeploymentType enum.
+func (e UpdateProjectJSONBodyPasswordProtectionDeploymentType) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyPasswordProtectionDeploymentTypeAll:
+		return true
+	case UpdateProjectJSONBodyPasswordProtectionDeploymentTypeAllExceptCustomDomains:
+		return true
+	case UpdateProjectJSONBodyPasswordProtectionDeploymentTypePreview:
+		return true
+	case UpdateProjectJSONBodyPasswordProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection.
+const (
+	UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirectionDowngrade UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection = "downgrade"
+	UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirectionUpgrade   UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection = "upgrade"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection enum.
+func (e UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirectionDowngrade:
+		return true
+	case UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirectionUpgrade:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyResourceConfigBuildMachineSelection.
+const (
+	UpdateProjectJSONBodyResourceConfigBuildMachineSelectionElastic UpdateProjectJSONBodyResourceConfigBuildMachineSelection = "elastic"
+	UpdateProjectJSONBodyResourceConfigBuildMachineSelectionFixed   UpdateProjectJSONBodyResourceConfigBuildMachineSelection = "fixed"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyResourceConfigBuildMachineSelection enum.
+func (e UpdateProjectJSONBodyResourceConfigBuildMachineSelection) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyResourceConfigBuildMachineSelectionElastic:
+		return true
+	case UpdateProjectJSONBodyResourceConfigBuildMachineSelectionFixed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration.
+const (
+	UpdateProjectJSONBodyResourceConfigBuildQueueConfigurationSKIPNAMESPACEQUEUE    UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration = "SKIP_NAMESPACE_QUEUE"
+	UpdateProjectJSONBodyResourceConfigBuildQueueConfigurationWAITFORNAMESPACEQUEUE UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration = "WAIT_FOR_NAMESPACE_QUEUE"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration enum.
+func (e UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyResourceConfigBuildQueueConfigurationSKIPNAMESPACEQUEUE:
+		return true
+	case UpdateProjectJSONBodyResourceConfigBuildQueueConfigurationWAITFORNAMESPACEQUEUE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodySsoProtectionDeploymentType.
+const (
+	UpdateProjectJSONBodySsoProtectionDeploymentTypeAll                              UpdateProjectJSONBodySsoProtectionDeploymentType = "all"
+	UpdateProjectJSONBodySsoProtectionDeploymentTypeAllExceptCustomDomains           UpdateProjectJSONBodySsoProtectionDeploymentType = "all_except_custom_domains"
+	UpdateProjectJSONBodySsoProtectionDeploymentTypePreview                          UpdateProjectJSONBodySsoProtectionDeploymentType = "preview"
+	UpdateProjectJSONBodySsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews UpdateProjectJSONBodySsoProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodySsoProtectionDeploymentType enum.
+func (e UpdateProjectJSONBodySsoProtectionDeploymentType) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodySsoProtectionDeploymentTypeAll:
+		return true
+	case UpdateProjectJSONBodySsoProtectionDeploymentTypeAllExceptCustomDomains:
+		return true
+	case UpdateProjectJSONBodySsoProtectionDeploymentTypePreview:
+		return true
+	case UpdateProjectJSONBodySsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyTracingSamplingRulesDestination.
+const (
+	UpdateProjectJSONBodyTracingSamplingRulesDestinationExternal UpdateProjectJSONBodyTracingSamplingRulesDestination = "external"
+	UpdateProjectJSONBodyTracingSamplingRulesDestinationInternal UpdateProjectJSONBodyTracingSamplingRulesDestination = "internal"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyTracingSamplingRulesDestination enum.
+func (e UpdateProjectJSONBodyTracingSamplingRulesDestination) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyTracingSamplingRulesDestinationExternal:
+		return true
+	case UpdateProjectJSONBodyTracingSamplingRulesDestinationInternal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyTracingSamplingRulesEnv.
+const (
+	UpdateProjectJSONBodyTracingSamplingRulesEnvPreview    UpdateProjectJSONBodyTracingSamplingRulesEnv = "preview"
+	UpdateProjectJSONBodyTracingSamplingRulesEnvProduction UpdateProjectJSONBodyTracingSamplingRulesEnv = "production"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyTracingSamplingRulesEnv enum.
+func (e UpdateProjectJSONBodyTracingSamplingRulesEnv) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyTracingSamplingRulesEnvPreview:
+		return true
+	case UpdateProjectJSONBodyTracingSamplingRulesEnvProduction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyTrustedIpsDeploymentType.
+const (
+	UpdateProjectJSONBodyTrustedIpsDeploymentTypeAll                              UpdateProjectJSONBodyTrustedIpsDeploymentType = "all"
+	UpdateProjectJSONBodyTrustedIpsDeploymentTypeAllExceptCustomDomains           UpdateProjectJSONBodyTrustedIpsDeploymentType = "all_except_custom_domains"
+	UpdateProjectJSONBodyTrustedIpsDeploymentTypePreview                          UpdateProjectJSONBodyTrustedIpsDeploymentType = "preview"
+	UpdateProjectJSONBodyTrustedIpsDeploymentTypeProdDeploymentUrlsAndAllPreviews UpdateProjectJSONBodyTrustedIpsDeploymentType = "prod_deployment_urls_and_all_previews"
+	UpdateProjectJSONBodyTrustedIpsDeploymentTypeProduction                       UpdateProjectJSONBodyTrustedIpsDeploymentType = "production"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyTrustedIpsDeploymentType enum.
+func (e UpdateProjectJSONBodyTrustedIpsDeploymentType) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyTrustedIpsDeploymentTypeAll:
+		return true
+	case UpdateProjectJSONBodyTrustedIpsDeploymentTypeAllExceptCustomDomains:
+		return true
+	case UpdateProjectJSONBodyTrustedIpsDeploymentTypePreview:
+		return true
+	case UpdateProjectJSONBodyTrustedIpsDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+		return true
+	case UpdateProjectJSONBodyTrustedIpsDeploymentTypeProduction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset.
+const (
+	UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPresetAllCustom UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset = "all-custom"
+)
+
 // Valid indicates whether the value is a known member of the UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset enum.
 func (e UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset) Valid() bool {
 	switch e {
@@ -12364,6 +12789,17 @@ type NamedSandbox struct {
 	// Example: 1750344501629
 	CreatedAt float32 `json:"createdAt"`
 
+	// Credentials The Vercel managed credentials the sandbox has configured. Absent when it has none.
+	//
+	// Example: {"npm":true}
+	Credentials *struct {
+		// AiGateway The sandbox can call AI Gateway models.
+		AiGateway *NamedSandboxCredentialsAiGateway `json:"aiGateway,omitempty"`
+
+		// Npm The sandbox can install the team's private npm packages.
+		Npm *NamedSandboxCredentialsNpm `json:"npm,omitempty"`
+	} `json:"credentials,omitempty"`
+
 	// CurrentSessionId Current session ID the sandbox is pointing to.
 	CurrentSessionId string `json:"currentSessionId"`
 
@@ -12518,6 +12954,12 @@ type NamedSandbox struct {
 
 // NamedSandboxArchitecture CPU architecture of the sandbox. This value does not change.
 type NamedSandboxArchitecture string
+
+// NamedSandboxCredentialsAiGateway The sandbox can call AI Gateway models.
+type NamedSandboxCredentialsAiGateway bool
+
+// NamedSandboxCredentialsNpm The sandbox can install the team's private npm packages.
+type NamedSandboxCredentialsNpm bool
 
 // NamedSandboxFailoverRegions The regions the sandbox fails over to. Empty when it does not fail over.
 //
@@ -12774,6 +13216,36 @@ type OrganizationTeamListItem struct {
 	// OrganizationId The ID of the organization the team belongs to.
 	OrganizationId string `json:"organizationId"`
 
+	// RequiresAuthentication Whether the caller would need to authenticate again when opening this child team. Omitted unless requested by an OrgAdmin and the status is known.
+	RequiresAuthentication *OrganizationTeamListItemRequiresAuthentication `json:"requiresAuthentication,omitempty"`
+
+	// Saml The team's own SAML Single Sign-On configuration. Absent when the team has none. A team can keep its own configuration while `ssoMode` or `dsyncMode` is `organization`.
+	Saml *struct {
+		// Connection The team's own Single Sign-On connection, if it has one.
+		Connection *struct {
+			// State Current state of the connection, for example `active`.
+			State string `json:"state"`
+
+			// Type The Identity Provider type, for example `OktaSAML`.
+			Type string `json:"type"`
+		} `json:"connection,omitempty"`
+
+		// Directory The team's own Directory Sync directory, if it has one.
+		Directory *struct {
+			// State Current state of the directory, for example `active`.
+			State string `json:"state"`
+
+			// SyncState Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`.
+			SyncState *OrganizationTeamListItemSamlDirectorySyncState `json:"syncState,omitempty"`
+
+			// Type The directory provider type, for example `okta scim v2.0`.
+			Type string `json:"type"`
+		} `json:"directory,omitempty"`
+
+		// Enforced Whether the team's own configuration requires members to sign in with SAML.
+		Enforced OrganizationTeamListItemSamlEnforced `json:"enforced"`
+	} `json:"saml,omitempty"`
+
 	// Slug The Team's slug, unique across Vercel.
 	Slug    string                          `json:"slug"`
 	SsoMode OrganizationTeamListItemSsoMode `json:"ssoMode"`
@@ -12790,6 +13262,15 @@ type OrganizationTeamListItemBillingPlan string
 
 // OrganizationTeamListItemDsyncMode Whether the organization's Directory Sync manages the team's memberships.
 type OrganizationTeamListItemDsyncMode string
+
+// OrganizationTeamListItemRequiresAuthentication Whether the caller would need to authenticate again when opening this child team. Omitted unless requested by an OrgAdmin and the status is known.
+type OrganizationTeamListItemRequiresAuthentication bool
+
+// OrganizationTeamListItemSamlDirectorySyncState Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`.
+type OrganizationTeamListItemSamlDirectorySyncState string
+
+// OrganizationTeamListItemSamlEnforced Whether the team's own configuration requires members to sign in with SAML.
+type OrganizationTeamListItemSamlEnforced bool
 
 // OrganizationTeamListItemSsoMode defines model for OrganizationTeamListItem.SsoMode.
 type OrganizationTeamListItemSsoMode string
@@ -16366,11 +16847,12 @@ type UserEventPayload59Job10 struct {
 	// GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
 	GitHashtagVercel *[]UserEventPayload59Job10GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
 	HeadInfo         struct {
-		Owner  string `json:"owner"`
-		Ref    string `json:"ref"`
-		Repo   string `json:"repo"`
-		RepoId string `json:"repoId"`
-		Sha    string `json:"sha"`
+		Owner   string  `json:"owner"`
+		OwnerId *string `json:"ownerId,omitempty"`
+		Ref     string  `json:"ref"`
+		Repo    string  `json:"repo"`
+		RepoId  string  `json:"repoId"`
+		Sha     string  `json:"sha"`
 	} `json:"headInfo"`
 
 	// InstallationId Entire plugin installation id (`ins_…`) used to resolve the credential.
@@ -16451,6 +16933,54 @@ type UserEventPayload59Job10Provider string
 
 // UserEventPayload59Job10Type defines model for UserEvent.Payload.59.Job.10.Type.
 type UserEventPayload59Job10Type string
+
+// UserEventPayload59Job11 defines model for UserEvent.Payload.59.Job.11.
+type UserEventPayload59Job11 struct {
+	CreatedAt   *float32                         `json:"createdAt,omitempty"`
+	CustomEnvId interface{}                      `json:"customEnvId,omitempty"`
+	Eventful    *UserEventPayload59Job11Eventful `json:"eventful,omitempty"`
+	GitComments *struct {
+		OnCommit      UserEventPayload59Job11GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload59Job11GitCommentsOnPullRequest `json:"onPullRequest"`
+	} `json:"gitComments,omitempty"`
+	HeadInfo struct {
+		Owner   string `json:"owner"`
+		OwnerId string `json:"ownerId"`
+		Ref     string `json:"ref"`
+		Repo    string `json:"repo"`
+		RepoId  string `json:"repoId"`
+		Sha     string `json:"sha"`
+	} `json:"headInfo"`
+
+	// InstallationId Entire plugin installation id (`ins_…`) used to resolve the credential.
+	InstallationId  string  `json:"installationId"`
+	LinkedProjectId *string `json:"linkedProjectId,omitempty"`
+	Owner           string  `json:"owner"`
+
+	// OwnerId Entire project id that owns the installation.
+	OwnerId   string                          `json:"ownerId"`
+	PrId      float32                         `json:"prId"`
+	ProjectId interface{}                     `json:"projectId"`
+	Provider  UserEventPayload59Job11Provider `json:"provider"`
+	Repo      string                          `json:"repo"`
+	RepoId    string                          `json:"repoId"`
+	Type      UserEventPayload59Job11Type     `json:"type"`
+}
+
+// UserEventPayload59Job11Eventful defines model for UserEvent.Payload.59.Job.11.Eventful.
+type UserEventPayload59Job11Eventful bool
+
+// UserEventPayload59Job11GitCommentsOnCommit defines model for UserEvent.Payload.59.Job.11.GitComments.OnCommit.
+type UserEventPayload59Job11GitCommentsOnCommit bool
+
+// UserEventPayload59Job11GitCommentsOnPullRequest defines model for UserEvent.Payload.59.Job.11.GitComments.OnPullRequest.
+type UserEventPayload59Job11GitCommentsOnPullRequest bool
+
+// UserEventPayload59Job11Provider defines model for UserEvent.Payload.59.Job.11.Provider.
+type UserEventPayload59Job11Provider string
+
+// UserEventPayload59Job11Type defines model for UserEvent.Payload.59.Job.11.Type.
+type UserEventPayload59Job11Type string
 
 // UserEvent_Payload_59_Job defines model for UserEvent.Payload.59.Job.
 type UserEvent_Payload_59_Job struct {
@@ -19485,527 +20015,3 @@ type UserEventPayload236 struct {
 	Reason *string                  `json:"reason,omitempty"`
 	Role   *UserEventPayload236Role `json:"role,omitempty"`
 }
-
-// UserEventPayload236Automated Whether the removal was system-initiated rather than human-initiated.
-type UserEventPayload236Automated bool
-
-// UserEventPayload236NewPlan defines model for UserEvent.Payload.236.NewPlan.
-type UserEventPayload236NewPlan string
-
-// UserEventPayload236PreviousPlan defines model for UserEvent.Payload.236.PreviousPlan.
-type UserEventPayload236PreviousPlan string
-
-// UserEventPayload236Role defines model for UserEvent.Payload.236.Role.
-type UserEventPayload236Role string
-
-// UserEventPayload237 The payload of the event, if requested.
-type UserEventPayload237 struct {
-	Entitlement string `json:"entitlement"`
-	User        struct {
-		Id       string `json:"id"`
-		Username string `json:"username"`
-	} `json:"user"`
-}
-
-// UserEventPayload238 The payload of the event, if requested.
-type UserEventPayload238 struct {
-	Entitlement        string  `json:"entitlement"`
-	PreviousCanceledAt *string `json:"previousCanceledAt,omitempty"`
-	User               struct {
-		Id       string `json:"id"`
-		Username string `json:"username"`
-	} `json:"user"`
-}
-
-// UserEventPayload239 The payload of the event, if requested.
-type UserEventPayload239 struct {
-	Entitlements *[]string `json:"entitlements,omitempty"`
-	InvitedBy    *struct {
-		Email  string  `json:"email"`
-		Name   *string `json:"name,omitempty"`
-		UserId *string `json:"userId,omitempty"`
-	} `json:"invitedBy,omitempty"`
-	Origin          *string   `json:"origin,omitempty"`
-	Role            *string   `json:"role,omitempty"`
-	TeamPermissions *[]string `json:"teamPermissions,omitempty"`
-	TeamRoles       *[]string `json:"teamRoles,omitempty"`
-	TeamSlug        *string   `json:"teamSlug,omitempty"`
-	Uid             *string   `json:"uid,omitempty"`
-	UpdatedUid      *string   `json:"updatedUid,omitempty"`
-	UpdatedUser     *struct {
-		Email    string `json:"email"`
-		Username string `json:"username"`
-	} `json:"updatedUser,omitempty"`
-}
-
-// UserEventPayload240 The payload of the event, if requested.
-type UserEventPayload240 struct {
-	BitbucketUsername *string                    `json:"bitbucketUsername,omitempty"`
-	GitUsername       *string                    `json:"gitUsername,omitempty"`
-	GithubUsername    *string                    `json:"githubUsername,omitempty"`
-	GitlabUsername    *string                    `json:"gitlabUsername,omitempty"`
-	RequestedTeamName string                     `json:"requestedTeamName"`
-	RequestedTeamSlug *string                    `json:"requestedTeamSlug,omitempty"`
-	RequestedUserName *string                    `json:"requestedUserName,omitempty"`
-	Source            *UserEventPayload240Source `json:"source,omitempty"`
-}
-
-// UserEventPayload240Source defines model for UserEvent.Payload.240.Source.
-type UserEventPayload240Source string
-
-// UserEventPayload241 The payload of the event, if requested.
-type UserEventPayload241 struct {
-	NextConcurrentBuilds     float32 `json:"nextConcurrentBuilds"`
-	PreviousConcurrentBuilds float32 `json:"previousConcurrentBuilds"`
-}
-
-// UserEventPayload242 The payload of the event, if requested.
-type UserEventPayload242 struct {
-	Plan  UserEventPayload242Plan `json:"plan"`
-	Trial *struct {
-		End   float32 `json:"end"`
-		Start float32 `json:"start"`
-	} `json:"trial,omitempty"`
-}
-
-// UserEventPayload242Plan defines model for UserEvent.Payload.242.Plan.
-type UserEventPayload242Plan string
-
-// UserEventPayload243 The payload of the event, if requested.
-type UserEventPayload243 struct {
-	ConvertedFromTrial UserEventPayload243ConvertedFromTrial `json:"convertedFromTrial"`
-	InvoiceId          string                                `json:"invoiceId"`
-	Plan               UserEventPayload243Plan               `json:"plan"`
-}
-
-// UserEventPayload243ConvertedFromTrial defines model for UserEvent.Payload.243.ConvertedFromTrial.
-type UserEventPayload243ConvertedFromTrial bool
-
-// UserEventPayload243Plan defines model for UserEvent.Payload.243.Plan.
-type UserEventPayload243Plan string
-
-// UserEventPayload244 The payload of the event, if requested.
-type UserEventPayload244 struct {
-	InviteCode *string `json:"inviteCode,omitempty"`
-}
-
-// UserEventPayload245 The payload of the event, if requested.
-type UserEventPayload245 struct {
-	Name *string `json:"name,omitempty"`
-}
-
-// UserEventPayload246 The payload of the event, if requested.
-type UserEventPayload246 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload246ActorType `json:"actorType"`
-	Name      *string                      `json:"name,omitempty"`
-}
-
-// UserEventPayload246ActorType defines model for UserEvent.Payload.246.ActorType.
-type UserEventPayload246ActorType string
-
-// UserEventPayload247 The payload of the event, if requested.
-type UserEventPayload247 struct {
-	// RemoteCaching Represents configuration for remote caching
-	RemoteCaching *struct {
-		Enabled *UserEventPayload247RemoteCachingEnabled `json:"enabled,omitempty"`
-	} `json:"remoteCaching,omitempty"`
-}
-
-// UserEventPayload247RemoteCachingEnabled defines model for UserEvent.Payload.247.RemoteCaching.Enabled.
-type UserEventPayload247RemoteCachingEnabled bool
-
-// UserEventPayload248 The payload of the event, if requested.
-type UserEventPayload248 struct {
-	DeletedCount float32 `json:"deletedCount"`
-}
-
-// UserEventPayload249 The payload of the event, if requested.
-type UserEventPayload249 struct {
-	ActorName *string                       `json:"actorName,omitempty"`
-	ActorType *UserEventPayload249ActorType `json:"actorType,omitempty"`
-	Enrolled  *UserEventPayload249Enrolled  `json:"enrolled,omitempty"`
-}
-
-// UserEventPayload249ActorType defines model for UserEvent.Payload.249.ActorType.
-type UserEventPayload249ActorType string
-
-// UserEventPayload249Enrolled defines model for UserEvent.Payload.249.Enrolled.
-type UserEventPayload249Enrolled bool
-
-// UserEventPayload250 The payload of the event, if requested.
-type UserEventPayload250 struct {
-	Enabled UserEventPayload250Enabled `json:"enabled"`
-}
-
-// UserEventPayload250Enabled defines model for UserEvent.Payload.250.Enabled.
-type UserEventPayload250Enabled string
-
-// UserEventPayload251 The payload of the event, if requested.
-type UserEventPayload251 struct {
-	Enabled UserEventPayload251Enabled `json:"enabled"`
-	Scope   UserEventPayload251Scope   `json:"scope"`
-}
-
-// UserEventPayload251Enabled defines model for UserEvent.Payload.251.Enabled.
-type UserEventPayload251Enabled bool
-
-// UserEventPayload251Scope defines model for UserEvent.Payload.251.Scope.
-type UserEventPayload251Scope string
-
-// UserEventPayload252 The payload of the event, if requested.
-type UserEventPayload252 struct {
-	Enforced UserEventPayload252Enforced `json:"enforced"`
-}
-
-// UserEventPayload252Enforced defines model for UserEvent.Payload.252.Enforced.
-type UserEventPayload252Enforced bool
-
-// UserEventPayload253 The payload of the event, if requested.
-type UserEventPayload253 struct {
-	Next     *map[string]UserEvent_Payload_253_Next_AdditionalProperties     `json:"next,omitempty"`
-	Previous *map[string]UserEvent_Payload_253_Previous_AdditionalProperties `json:"previous,omitempty"`
-}
-
-// UserEventPayload253Next0 defines model for UserEvent.Payload.253.Next.0.
-type UserEventPayload253Next0 struct {
-	AccessGroupId string `json:"accessGroupId"`
-}
-
-// UserEventPayload253Next1 defines model for UserEvent.Payload.253.Next.1.
-type UserEventPayload253Next1 struct {
-	TeamPermissions *[]UserEventPayload253Next1TeamPermissions `json:"teamPermissions,omitempty"`
-	TeamRoles       []UserEventPayload253Next1TeamRoles        `json:"teamRoles"`
-}
-
-// UserEventPayload253Next1TeamPermissions defines model for UserEvent.Payload.253.Next.1.TeamPermissions.
-type UserEventPayload253Next1TeamPermissions string
-
-// UserEventPayload253Next1TeamRoles defines model for UserEvent.Payload.253.Next.1.TeamRoles.
-type UserEventPayload253Next1TeamRoles string
-
-// UserEventPayload253Next2 defines model for UserEvent.Payload.253.Next.2.
-type UserEventPayload253Next2 string
-
-// UserEvent_Payload_253_Next_AdditionalProperties defines model for UserEvent.payload.253.next.AdditionalProperties.
-type UserEvent_Payload_253_Next_AdditionalProperties struct {
-	union json.RawMessage
-}
-
-// UserEventPayload253Previous0 defines model for UserEvent.Payload.253.Previous.0.
-type UserEventPayload253Previous0 struct {
-	AccessGroupId string `json:"accessGroupId"`
-}
-
-// UserEventPayload253Previous1 defines model for UserEvent.Payload.253.Previous.1.
-type UserEventPayload253Previous1 struct {
-	TeamPermissions *[]UserEventPayload253Previous1TeamPermissions `json:"teamPermissions,omitempty"`
-	TeamRoles       []UserEventPayload253Previous1TeamRoles        `json:"teamRoles"`
-}
-
-// UserEventPayload253Previous1TeamPermissions defines model for UserEvent.Payload.253.Previous.1.TeamPermissions.
-type UserEventPayload253Previous1TeamPermissions string
-
-// UserEventPayload253Previous1TeamRoles defines model for UserEvent.Payload.253.Previous.1.TeamRoles.
-type UserEventPayload253Previous1TeamRoles string
-
-// UserEventPayload253Previous2 defines model for UserEvent.Payload.253.Previous.2.
-type UserEventPayload253Previous2 string
-
-// UserEvent_Payload_253_Previous_AdditionalProperties defines model for UserEvent.payload.253.previous.AdditionalProperties.
-type UserEvent_Payload_253_Previous_AdditionalProperties struct {
-	union json.RawMessage
-}
-
-// UserEventPayload254 The payload of the event, if requested.
-type UserEventPayload254 struct {
-	Domain string   `json:"domain"`
-	Ips    []string `json:"ips"`
-}
-
-// UserEventPayload255 The payload of the event, if requested.
-type UserEventPayload255 struct {
-	TokenTypes []string `json:"tokenTypes"`
-}
-
-// UserEventPayload256 The payload of the event, if requested.
-type UserEventPayload256 struct {
-	ExportId string `json:"exportId"`
-	Filters  *struct {
-		AlertGroupId *string   `json:"alertGroupId,omitempty"`
-		ProjectIds   *[]string `json:"projectIds,omitempty"`
-		Types        *[]string `json:"types,omitempty"`
-	} `json:"filters,omitempty"`
-	Format string  `json:"format"`
-	From   float32 `json:"from"`
-	To     float32 `json:"to"`
-}
-
-// UserEventPayload257 The payload of the event, if requested.
-type UserEventPayload257 struct {
-	FileId string `json:"fileId"`
-}
-
-// UserEventPayload258 The payload of the event, if requested.
-type UserEventPayload258 struct {
-	Slug *string `json:"slug,omitempty"`
-}
-
-// UserEventPayload259 The payload of the event, if requested.
-type UserEventPayload259 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload259ActorType `json:"actorType"`
-	Slug      *string                      `json:"slug,omitempty"`
-}
-
-// UserEventPayload259ActorType defines model for UserEvent.Payload.259.ActorType.
-type UserEventPayload259ActorType string
-
-// UserEventPayload260 The payload of the event, if requested.
-type UserEventPayload260 struct {
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-	Sampling    *[]struct {
-		Env         *UserEventPayload260SamplingEnv `json:"env,omitempty"`
-		Rate        float32                         `json:"rate"`
-		RequestPath *string                         `json:"requestPath,omitempty"`
-		Type        UserEventPayload260SamplingType `json:"type"`
-	} `json:"sampling,omitempty"`
-}
-
-// UserEventPayload260SamplingEnv defines model for UserEvent.Payload.260.Sampling.Env.
-type UserEventPayload260SamplingEnv string
-
-// UserEventPayload260SamplingType defines model for UserEvent.Payload.260.Sampling.Type.
-type UserEventPayload260SamplingType string
-
-// UserEventPayload261 The payload of the event, if requested.
-type UserEventPayload261 struct {
-	Reason UserEventPayload261Reason `json:"reason"`
-}
-
-// UserEventPayload261Reason defines model for UserEvent.Payload.261.Reason.
-type UserEventPayload261Reason string
-
-// UserEventPayload262 The payload of the event, if requested.
-type UserEventPayload262 struct {
-	ActorId *string `json:"actorId,omitempty"`
-
-	// ActorName Human-readable admin who performed the removal.
-	ActorName     *string                       `json:"actorName,omitempty"`
-	ActorType     *UserEventPayload262ActorType `json:"actorType,omitempty"`
-	Reason        *string                       `json:"reason,omitempty"`
-	RecoveryCodes float32                       `json:"recoveryCodes"`
-	Totp          UserEventPayload262Totp       `json:"totp"`
-}
-
-// UserEventPayload262ActorType defines model for UserEvent.Payload.262.ActorType.
-type UserEventPayload262ActorType string
-
-// UserEventPayload262Totp defines model for UserEvent.Payload.262.Totp.
-type UserEventPayload262Totp bool
-
-// UserEventPayload263 The payload of the event, if requested.
-type UserEventPayload263 struct {
-	DeletedAt *float32 `json:"deletedAt,omitempty"`
-	Username  string   `json:"username"`
-}
-
-// UserEventPayload264 The payload of the event, if requested.
-type UserEventPayload264 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload264ActorType `json:"actorType"`
-	DeletedAt *float32                     `json:"deletedAt,omitempty"`
-	Username  string                       `json:"username"`
-}
-
-// UserEventPayload264ActorType defines model for UserEvent.Payload.264.ActorType.
-type UserEventPayload264ActorType string
-
-// UserEventPayload265 The payload of the event, if requested.
-type UserEventPayload265 struct {
-	Username string `json:"username"`
-}
-
-// UserEventPayload266 The payload of the event, if requested.
-type UserEventPayload266 struct {
-	TeamName string `json:"teamName"`
-}
-
-// UserEventPayload267 The payload of the event, if requested.
-type UserEventPayload267 struct {
-	TeamId   string `json:"teamId"`
-	TeamName string `json:"teamName"`
-}
-
-// UserEventPayload268 The payload of the event, if requested.
-type UserEventPayload268 struct {
-	ActorId   string                       `json:"actorId"`
-	ActorType UserEventPayload268ActorType `json:"actorType"`
-	Reason    *string                      `json:"reason,omitempty"`
-}
-
-// UserEventPayload268ActorType defines model for UserEvent.Payload.268.ActorType.
-type UserEventPayload268ActorType string
-
-// UserEventPayload269 The payload of the event, if requested.
-type UserEventPayload269 struct {
-	ActorId   string                       `json:"actorId"`
-	ActorType UserEventPayload269ActorType `json:"actorType"`
-}
-
-// UserEventPayload269ActorType defines model for UserEvent.Payload.269.ActorType.
-type UserEventPayload269ActorType string
-
-// UserEventPayload270 The payload of the event, if requested.
-type UserEventPayload270 struct {
-	ActorId   string                       `json:"actorId"`
-	ActorType UserEventPayload270ActorType `json:"actorType"`
-	Enabled   UserEventPayload270Enabled   `json:"enabled"`
-}
-
-// UserEventPayload270ActorType defines model for UserEvent.Payload.270.ActorType.
-type UserEventPayload270ActorType string
-
-// UserEventPayload270Enabled defines model for UserEvent.Payload.270.Enabled.
-type UserEventPayload270Enabled bool
-
-// UserEventPayload271 The payload of the event, if requested.
-type UserEventPayload271 struct {
-	ActorId            string                                `json:"actorId"`
-	ActorType          UserEventPayload271ActorType          `json:"actorType"`
-	AutoBlockPrevented UserEventPayload271AutoBlockPrevented `json:"autoBlockPrevented"`
-	PreventUntil       *float32                              `json:"preventUntil,omitempty"`
-	Reason             *string                               `json:"reason,omitempty"`
-}
-
-// UserEventPayload271ActorType defines model for UserEvent.Payload.271.ActorType.
-type UserEventPayload271ActorType string
-
-// UserEventPayload271AutoBlockPrevented defines model for UserEvent.Payload.271.AutoBlockPrevented.
-type UserEventPayload271AutoBlockPrevented bool
-
-// UserEventPayload272 The payload of the event, if requested.
-type UserEventPayload272 struct {
-	Email     string `json:"email"`
-	PrevEmail string `json:"prevEmail"`
-}
-
-// UserEventPayload273 The payload of the event, if requested.
-type UserEventPayload273 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload273ActorType `json:"actorType"`
-	Email     string                       `json:"email"`
-	PrevEmail string                       `json:"prevEmail"`
-}
-
-// UserEventPayload273ActorType defines model for UserEvent.Payload.273.ActorType.
-type UserEventPayload273ActorType string
-
-// UserEventPayload274 The payload of the event, if requested.
-type UserEventPayload274 struct {
-	Decision struct {
-		Authoritative     UserEventPayload274DecisionAuthoritative     `json:"authoritative"`
-		Basis             UserEventPayload274DecisionBasis             `json:"basis"`
-		EmailDomain       string                                       `json:"emailDomain"`
-		EmailVerified     UserEventPayload274DecisionEmailVerified     `json:"emailVerified"`
-		HostedDomainMatch UserEventPayload274DecisionHostedDomainMatch `json:"hostedDomainMatch"`
-		MxOutcome         UserEventPayload274DecisionMxOutcome         `json:"mxOutcome"`
-	} `json:"decision"`
-	Outcome           UserEventPayload274Outcome  `json:"outcome"`
-	Provider          UserEventPayload274Provider `json:"provider"`
-	ProviderSubjectId string                      `json:"providerSubjectId"`
-}
-
-// UserEventPayload274DecisionAuthoritative defines model for UserEvent.Payload.274.Decision.Authoritative.
-type UserEventPayload274DecisionAuthoritative bool
-
-// UserEventPayload274DecisionBasis defines model for UserEvent.Payload.274.Decision.Basis.
-type UserEventPayload274DecisionBasis string
-
-// UserEventPayload274DecisionEmailVerified defines model for UserEvent.Payload.274.Decision.EmailVerified.
-type UserEventPayload274DecisionEmailVerified bool
-
-// UserEventPayload274DecisionHostedDomainMatch defines model for UserEvent.Payload.274.Decision.HostedDomainMatch.
-type UserEventPayload274DecisionHostedDomainMatch bool
-
-// UserEventPayload274DecisionMxOutcome defines model for UserEvent.Payload.274.Decision.MxOutcome.
-type UserEventPayload274DecisionMxOutcome string
-
-// UserEventPayload274Outcome defines model for UserEvent.Payload.274.Outcome.
-type UserEventPayload274Outcome string
-
-// UserEventPayload274Provider defines model for UserEvent.Payload.274.Provider.
-type UserEventPayload274Provider string
-
-// UserEventPayload275 The payload of the event, if requested.
-type UserEventPayload275 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload275ActorType `json:"actorType"`
-	Username  string                       `json:"username"`
-}
-
-// UserEventPayload275ActorType defines model for UserEvent.Payload.275.ActorType.
-type UserEventPayload275ActorType string
-
-// UserEventPayload276 The payload of the event, if requested.
-type UserEventPayload276 struct {
-	CiEnabled      UserEventPayload276CiEnabled `json:"ciEnabled"`
-	OrganizationId string                       `json:"organizationId"`
-	Repository     string                       `json:"repository"`
-}
-
-// UserEventPayload276CiEnabled defines model for UserEvent.Payload.276.CiEnabled.
-type UserEventPayload276CiEnabled bool
-
-// UserEventPayload277 The payload of the event, if requested.
-type UserEventPayload277 struct {
-	// BlockedUntil When the pause would have ended on its own, in epoch milliseconds.
-	BlockedUntil float32 `json:"blockedUntil"`
-}
-
-// UserEventPayload278 The payload of the event, if requested.
-type UserEventPayload278 struct {
-	Cadence    UserEventPayload278Cadence `json:"cadence"`
-	ProjectIds []string                   `json:"projectIds"`
-	Scope      *UserEventPayload278Scope  `json:"scope,omitempty"`
-	Team       struct {
-		Id   string  `json:"id"`
-		Name *string `json:"name,omitempty"`
-	} `json:"team"`
-}
-
-// UserEventPayload278Cadence defines model for UserEvent.Payload.278.Cadence.
-type UserEventPayload278Cadence string
-
-// UserEventPayload278Scope defines model for UserEvent.Payload.278.Scope.
-type UserEventPayload278Scope string
-
-// UserEventPayload279 The payload of the event, if requested.
-type UserEventPayload279 struct {
-	Next struct {
-		Enabled    UserEventPayload279NextEnabled `json:"enabled"`
-		IssuerUrls []string                       `json:"issuerUrls"`
-	} `json:"next"`
-	Previous struct {
-		Enabled    UserEventPayload279PreviousEnabled `json:"enabled"`
-		IssuerUrls []string                           `json:"issuerUrls"`
-	} `json:"previous"`
-	Scope UserEventPayload279Scope `json:"scope"`
-}
-
-// UserEventPayload279NextEnabled defines model for UserEvent.Payload.279.Next.Enabled.
-type UserEventPayload279NextEnabled bool
-
-// UserEventPayload279PreviousEnabled defines model for UserEvent.Payload.279.Previous.Enabled.
-type UserEventPayload279PreviousEnabled bool

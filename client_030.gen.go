@@ -3507,10 +3507,8 @@ func ParseCancelDeploymentResponse(rsp *http.Response) (*CancelDeploymentRespons
 				Affinity *struct {
 					Mode CancelDeployment200JSONResponseBodyFunctionsAffinityMode `json:"mode"`
 				} `json:"affinity,omitempty"`
-				Architecture *CancelDeployment200JSONResponseBodyFunctionsArchitecture `json:"architecture,omitempty"`
-				ExcludeFiles *string                                                   `json:"excludeFiles,omitempty"`
-
-				// ExperimentalTriggers Deprecated alias of `triggers`.
+				Architecture            *CancelDeployment200JSONResponseBodyFunctionsArchitecture                  `json:"architecture,omitempty"`
+				ExcludeFiles            *string                                                                    `json:"excludeFiles,omitempty"`
 				ExperimentalTriggers    *[]CancelDeployment200JSONResponseBody_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
 				FunctionFailoverRegions *[]string                                                                  `json:"functionFailoverRegions,omitempty"`
 				IncludeFiles            *string                                                                    `json:"includeFiles,omitempty"`
@@ -6942,6 +6940,9 @@ func ParseDeleteSandboxResponse(rsp *http.Response) (*DeleteSandboxResponse, err
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 504:
 		break // No content-type
 
 	}

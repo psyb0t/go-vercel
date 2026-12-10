@@ -8,6 +8,862 @@ import (
 	"time"
 )
 
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateSpeedInsightsToggleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateStorageStoresBlobResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Store *struct {
+			Access         *CreateStorageStoresBlob200JSONResponseBodyStoreAccess        `json:"access,omitempty"`
+			Count          float32                                                       `json:"count"`
+			IsTokenExpired CreateStorageStoresBlob200JSONResponseBodyStoreIsTokenExpired `json:"isTokenExpired"`
+
+			// Kind A project-default store is a private blob store that is lazily created per-project, uses OIDC auth instead of read-write tokens, and cannot be modified through standard store mutation APIs. Undefined for legacy stores.
+			Kind          *CreateStorageStoresBlob200JSONResponseBodyStoreKind `json:"kind,omitempty"`
+			ProjectFilter *struct {
+				Git *struct {
+					Owners    *[]string                                                                    `json:"owners,omitempty"`
+					Providers CreateStorageStoresBlob200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
+					Repos     *[]string                                                                    `json:"repos,omitempty"`
+				} `json:"git,omitempty"`
+			} `json:"projectFilter,omitempty"`
+
+			// ProjectId The project this store is scoped to. Set for project-default stores and user-created stores with enforced project association.
+			ProjectId        *string `json:"projectId,omitempty"`
+			ProjectsMetadata []struct {
+				Deployments *struct {
+					Actions []struct {
+						Environments []string `json:"environments"`
+						Slug         string   `json:"slug"`
+					} `json:"actions"`
+					Required CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
+				} `json:"deployments,omitempty"`
+				EnvVarPrefix         *string                                                                              `json:"envVarPrefix"`
+				EnvironmentVariables []string                                                                             `json:"environmentVariables"`
+				Environments         []string                                                                             `json:"environments"`
+				Framework            *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
+				Id                   string                                                                               `json:"id"`
+				LatestDeployment     *string                                                                              `json:"latestDeployment,omitempty"`
+				MakeEnvVarsSensitive *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
+				Name                 string                                                                               `json:"name"`
+				ProjectId            string                                                                               `json:"projectId"`
+				SecretsOutdated      *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
+			} `json:"projectsMetadata"`
+			Region                 CreateStorageStoresBlob200JSONResponseBodyStoreRegion             `json:"region"`
+			Size                   float32                                                           `json:"size"`
+			Status                 *CreateStorageStoresBlob200JSONResponseBodyStoreStatus            `json:"status"`
+			TotalConnectedProjects *float32                                                          `json:"totalConnectedProjects,omitempty"`
+			UsageQuotaExceeded     CreateStorageStoresBlob200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
+		} `json:"store"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateStorageStoresBlobResponse) GetJSON200() *struct {
+	Store *struct {
+		Access         *CreateStorageStoresBlob200JSONResponseBodyStoreAccess        `json:"access,omitempty"`
+		Count          float32                                                       `json:"count"`
+		IsTokenExpired CreateStorageStoresBlob200JSONResponseBodyStoreIsTokenExpired `json:"isTokenExpired"`
+
+		// Kind A project-default store is a private blob store that is lazily created per-project, uses OIDC auth instead of read-write tokens, and cannot be modified through standard store mutation APIs. Undefined for legacy stores.
+		Kind          *CreateStorageStoresBlob200JSONResponseBodyStoreKind `json:"kind,omitempty"`
+		ProjectFilter *struct {
+			Git *struct {
+				Owners    *[]string                                                                    `json:"owners,omitempty"`
+				Providers CreateStorageStoresBlob200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
+				Repos     *[]string                                                                    `json:"repos,omitempty"`
+			} `json:"git,omitempty"`
+		} `json:"projectFilter,omitempty"`
+
+		// ProjectId The project this store is scoped to. Set for project-default stores and user-created stores with enforced project association.
+		ProjectId        *string `json:"projectId,omitempty"`
+		ProjectsMetadata []struct {
+			Deployments *struct {
+				Actions []struct {
+					Environments []string `json:"environments"`
+					Slug         string   `json:"slug"`
+				} `json:"actions"`
+				Required CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
+			} `json:"deployments,omitempty"`
+			EnvVarPrefix         *string                                                                              `json:"envVarPrefix"`
+			EnvironmentVariables []string                                                                             `json:"environmentVariables"`
+			Environments         []string                                                                             `json:"environments"`
+			Framework            *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
+			Id                   string                                                                               `json:"id"`
+			LatestDeployment     *string                                                                              `json:"latestDeployment,omitempty"`
+			MakeEnvVarsSensitive *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
+			Name                 string                                                                               `json:"name"`
+			ProjectId            string                                                                               `json:"projectId"`
+			SecretsOutdated      *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
+		} `json:"projectsMetadata"`
+		Region                 CreateStorageStoresBlob200JSONResponseBodyStoreRegion             `json:"region"`
+		Size                   float32                                                           `json:"size"`
+		Status                 *CreateStorageStoresBlob200JSONResponseBodyStoreStatus            `json:"status"`
+		TotalConnectedProjects *float32                                                          `json:"totalConnectedProjects,omitempty"`
+		UsageQuotaExceeded     CreateStorageStoresBlob200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
+	} `json:"store"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateStorageStoresBlobResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateStorageStoresBlobResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateStorageStoresBlobResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateStorageStoresBlobResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteStorageStoresBlobByIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Id string `json:"id"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteStorageStoresBlobByIdResponse) GetJSON200() *struct {
+	Id string `json:"id"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteStorageStoresBlobByIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteStorageStoresBlobByIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteStorageStoresBlobByIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteStorageStoresBlobByIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetStorageStoresByIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Store struct {
+			ProjectFilter *struct {
+				Git *struct {
+					Owners    *[]string                                                                 `json:"owners,omitempty"`
+					Providers GetStorageStoresById200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
+					Repos     *[]string                                                                 `json:"repos,omitempty"`
+				} `json:"git,omitempty"`
+			} `json:"projectFilter,omitempty"`
+			ProjectsMetadata []struct {
+				Deployments *struct {
+					Actions []struct {
+						Environments []string `json:"environments"`
+						Slug         string   `json:"slug"`
+					} `json:"actions"`
+					Required GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
+				} `json:"deployments,omitempty"`
+				EnvVarPrefix         *string                                                                           `json:"envVarPrefix"`
+				EnvironmentVariables []string                                                                          `json:"environmentVariables"`
+				Environments         []string                                                                          `json:"environments"`
+				Framework            *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
+				Id                   string                                                                            `json:"id"`
+				LatestDeployment     *string                                                                           `json:"latestDeployment,omitempty"`
+				MakeEnvVarsSensitive *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
+				Name                 string                                                                            `json:"name"`
+				ProjectId            string                                                                            `json:"projectId"`
+				SecretsOutdated      *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
+			} `json:"projectsMetadata"`
+			Status                 *GetStorageStoresById200JSONResponseBodyStoreStatus            `json:"status"`
+			TotalConnectedProjects *float32                                                       `json:"totalConnectedProjects,omitempty"`
+			UsageQuotaExceeded     GetStorageStoresById200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
+		} `json:"store"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetStorageStoresByIdResponse) GetJSON200() *struct {
+	Store struct {
+		ProjectFilter *struct {
+			Git *struct {
+				Owners    *[]string                                                                 `json:"owners,omitempty"`
+				Providers GetStorageStoresById200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
+				Repos     *[]string                                                                 `json:"repos,omitempty"`
+			} `json:"git,omitempty"`
+		} `json:"projectFilter,omitempty"`
+		ProjectsMetadata []struct {
+			Deployments *struct {
+				Actions []struct {
+					Environments []string `json:"environments"`
+					Slug         string   `json:"slug"`
+				} `json:"actions"`
+				Required GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
+			} `json:"deployments,omitempty"`
+			EnvVarPrefix         *string                                                                           `json:"envVarPrefix"`
+			EnvironmentVariables []string                                                                          `json:"environmentVariables"`
+			Environments         []string                                                                          `json:"environments"`
+			Framework            *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
+			Id                   string                                                                            `json:"id"`
+			LatestDeployment     *string                                                                           `json:"latestDeployment,omitempty"`
+			MakeEnvVarsSensitive *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
+			Name                 string                                                                            `json:"name"`
+			ProjectId            string                                                                            `json:"projectId"`
+			SecretsOutdated      *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
+		} `json:"projectsMetadata"`
+		Status                 *GetStorageStoresById200JSONResponseBodyStoreStatus            `json:"status"`
+		TotalConnectedProjects *float32                                                       `json:"totalConnectedProjects,omitempty"`
+		UsageQuotaExceeded     GetStorageStoresById200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
+	} `json:"store"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetStorageStoresByIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetStorageStoresByIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetStorageStoresByIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetStorageStoresByIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAccessGroupsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListAccessGroups200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAccessGroupsResponse) GetJSON200() *ListAccessGroups200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAccessGroupsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAccessGroupsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAccessGroupsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAccessGroupsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAccessGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// AccessGroupId ID of the access group.
+		//
+		// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
+		AccessGroupId string `json:"accessGroupId"`
+
+		// CreatedAt Timestamp in milliseconds when the access group was created.
+		//
+		// Example: 1588720733602
+		CreatedAt    string                                             `json:"createdAt"`
+		Entitlements []CreateAccessGroup200JSONResponseBodyEntitlements `json:"entitlements"`
+		MembersCount float32                                            `json:"membersCount"`
+
+		// Name The name of this access group.
+		//
+		// Example: my-access-group
+		Name          string  `json:"name"`
+		ProjectsCount float32 `json:"projectsCount"`
+
+		// TeamId ID of the team that this access group belongs to.
+		//
+		// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
+		TeamId string `json:"teamId"`
+
+		// TeamPermissions Permissions that the team has in the access group.
+		//
+		// Example: ["CreateProject"]
+		TeamPermissions *[]string `json:"teamPermissions,omitempty"`
+
+		// TeamRoles Roles that the team has in the access group.
+		//
+		// Example: ["DEVELOPER","BILLING"]
+		TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+		// UpdatedAt Timestamp in milliseconds when the access group was last updated.
+		//
+		// Example: 1588720733602
+		UpdatedAt string `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateAccessGroupResponse) GetJSON200() *struct {
+	// AccessGroupId ID of the access group.
+	//
+	// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
+	AccessGroupId string `json:"accessGroupId"`
+
+	// CreatedAt Timestamp in milliseconds when the access group was created.
+	//
+	// Example: 1588720733602
+	CreatedAt    string                                             `json:"createdAt"`
+	Entitlements []CreateAccessGroup200JSONResponseBodyEntitlements `json:"entitlements"`
+	MembersCount float32                                            `json:"membersCount"`
+
+	// Name The name of this access group.
+	//
+	// Example: my-access-group
+	Name          string  `json:"name"`
+	ProjectsCount float32 `json:"projectsCount"`
+
+	// TeamId ID of the team that this access group belongs to.
+	//
+	// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
+	TeamId string `json:"teamId"`
+
+	// TeamPermissions Permissions that the team has in the access group.
+	//
+	// Example: ["CreateProject"]
+	TeamPermissions *[]string `json:"teamPermissions,omitempty"`
+
+	// TeamRoles Roles that the team has in the access group.
+	//
+	// Example: ["DEVELOPER","BILLING"]
+	TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+	// UpdatedAt Timestamp in milliseconds when the access group was last updated.
+	//
+	// Example: 1588720733602
+	UpdatedAt string `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAccessGroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAccessGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAccessGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAccessGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAccessGroupProjectResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		AccessGroupId string                                          `json:"accessGroupId"`
+		CreatedAt     string                                          `json:"createdAt"`
+		ProjectId     string                                          `json:"projectId"`
+		Role          CreateAccessGroupProject200JSONResponseBodyRole `json:"role"`
+		TeamId        string                                          `json:"teamId"`
+		UpdatedAt     string                                          `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateAccessGroupProjectResponse) GetJSON200() *struct {
+	AccessGroupId string                                          `json:"accessGroupId"`
+	CreatedAt     string                                          `json:"createdAt"`
+	ProjectId     string                                          `json:"projectId"`
+	Role          CreateAccessGroupProject200JSONResponseBodyRole `json:"role"`
+	TeamId        string                                          `json:"teamId"`
+	UpdatedAt     string                                          `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAccessGroupProjectResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAccessGroupProjectResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAccessGroupProjectResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAccessGroupProjectResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAccessGroupProjectResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAccessGroupProjectResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAccessGroupProjectResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAccessGroupProjectResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAccessGroupProjectResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReadAccessGroupProjectResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		AccessGroupId string                                        `json:"accessGroupId"`
+		CreatedAt     string                                        `json:"createdAt"`
+		ProjectId     string                                        `json:"projectId"`
+		Role          ReadAccessGroupProject200JSONResponseBodyRole `json:"role"`
+		TeamId        string                                        `json:"teamId"`
+		UpdatedAt     string                                        `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadAccessGroupProjectResponse) GetJSON200() *struct {
+	AccessGroupId string                                        `json:"accessGroupId"`
+	CreatedAt     string                                        `json:"createdAt"`
+	ProjectId     string                                        `json:"projectId"`
+	Role          ReadAccessGroupProject200JSONResponseBodyRole `json:"role"`
+	TeamId        string                                        `json:"teamId"`
+	UpdatedAt     string                                        `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadAccessGroupProjectResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadAccessGroupProjectResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadAccessGroupProjectResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadAccessGroupProjectResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAccessGroupProjectResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		AccessGroupId string                                          `json:"accessGroupId"`
+		CreatedAt     string                                          `json:"createdAt"`
+		ProjectId     string                                          `json:"projectId"`
+		Role          UpdateAccessGroupProject200JSONResponseBodyRole `json:"role"`
+		TeamId        string                                          `json:"teamId"`
+		UpdatedAt     string                                          `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAccessGroupProjectResponse) GetJSON200() *struct {
+	AccessGroupId string                                          `json:"accessGroupId"`
+	CreatedAt     string                                          `json:"createdAt"`
+	ProjectId     string                                          `json:"projectId"`
+	Role          UpdateAccessGroupProject200JSONResponseBodyRole `json:"role"`
+	TeamId        string                                          `json:"teamId"`
+	UpdatedAt     string                                          `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAccessGroupProjectResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAccessGroupProjectResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAccessGroupProjectResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAccessGroupProjectResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAccessGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAccessGroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAccessGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAccessGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAccessGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReadAccessGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// AccessGroupId ID of the access group.
+		//
+		// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
+		AccessGroupId string `json:"accessGroupId"`
+
+		// CreatedAt Timestamp in milliseconds when the access group was created.
+		//
+		// Example: 1588720733602
+		CreatedAt      string                                            `json:"createdAt"`
+		Entitlements   *[]ReadAccessGroup200JSONResponseBodyEntitlements `json:"entitlements,omitempty"`
+		IsDsyncManaged ReadAccessGroup200JSONResponseBodyIsDsyncManaged  `json:"isDsyncManaged"`
+
+		// MembersCount Number of members in the access group.
+		//
+		// Example: 5
+		MembersCount float32 `json:"membersCount"`
+
+		// Name The name of this access group.
+		//
+		// Example: my-access-group
+		Name string `json:"name"`
+
+		// ProjectsCount Number of projects in the access group.
+		//
+		// Example: 2
+		ProjectsCount float32 `json:"projectsCount"`
+
+		// TeamId ID of the team that this access group belongs to.
+		//
+		// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
+		TeamId          string                                               `json:"teamId"`
+		TeamPermissions *[]ReadAccessGroup200JSONResponseBodyTeamPermissions `json:"teamPermissions,omitempty"`
+
+		// TeamRoles Roles that the team has in the access group.
+		//
+		// Example: ["DEVELOPER","BILLING"]
+		TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+		// UpdatedAt Timestamp in milliseconds when the access group was last updated.
+		//
+		// Example: 1588720733602
+		UpdatedAt string `json:"updatedAt"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReadAccessGroupResponse) GetJSON200() *struct {
+	// AccessGroupId ID of the access group.
+	//
+	// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
+	AccessGroupId string `json:"accessGroupId"`
+
+	// CreatedAt Timestamp in milliseconds when the access group was created.
+	//
+	// Example: 1588720733602
+	CreatedAt      string                                            `json:"createdAt"`
+	Entitlements   *[]ReadAccessGroup200JSONResponseBodyEntitlements `json:"entitlements,omitempty"`
+	IsDsyncManaged ReadAccessGroup200JSONResponseBodyIsDsyncManaged  `json:"isDsyncManaged"`
+
+	// MembersCount Number of members in the access group.
+	//
+	// Example: 5
+	MembersCount float32 `json:"membersCount"`
+
+	// Name The name of this access group.
+	//
+	// Example: my-access-group
+	Name string `json:"name"`
+
+	// ProjectsCount Number of projects in the access group.
+	//
+	// Example: 2
+	ProjectsCount float32 `json:"projectsCount"`
+
+	// TeamId ID of the team that this access group belongs to.
+	//
+	// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
+	TeamId          string                                               `json:"teamId"`
+	TeamPermissions *[]ReadAccessGroup200JSONResponseBodyTeamPermissions `json:"teamPermissions,omitempty"`
+
+	// TeamRoles Roles that the team has in the access group.
+	//
+	// Example: ["DEVELOPER","BILLING"]
+	TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+	// UpdatedAt Timestamp in milliseconds when the access group was last updated.
+	//
+	// Example: 1588720733602
+	UpdatedAt string `json:"updatedAt"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ReadAccessGroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadAccessGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadAccessGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReadAccessGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAccessGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// AccessGroupId ID of the access group.
+		//
+		// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
+		AccessGroupId string `json:"accessGroupId"`
+
+		// CreatedAt Timestamp in milliseconds when the access group was created.
+		//
+		// Example: 1588720733602
+		CreatedAt    string                                             `json:"createdAt"`
+		Entitlements []UpdateAccessGroup200JSONResponseBodyEntitlements `json:"entitlements"`
+
+		// MembersCount Number of members in the access group.
+		//
+		// Example: 5
+		MembersCount float32 `json:"membersCount"`
+
+		// Name The name of this access group.
+		//
+		// Example: my-access-group
+		Name string `json:"name"`
+
+		// ProjectsCount Number of projects in the access group.
+		//
+		// Example: 2
+		ProjectsCount float32 `json:"projectsCount"`
+
+		// TeamId ID of the team that this access group belongs to.
+		//
+		// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
+		TeamId string `json:"teamId"`
+
+		// TeamPermissions Permissions that the team has in the access group.
+		//
+		// Example: ["CreateProject"]
+		TeamPermissions *[]string `json:"teamPermissions,omitempty"`
+
+		// TeamRoles Roles that the team has in the access group.
+		//
+		// Example: ["DEVELOPER","BILLING"]
+		TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+		// UpdatedAt Timestamp in milliseconds when the access group was last updated.
+		//
+		// Example: 1588720733602
+		UpdatedAt string `json:"updatedAt"`
+	}
+}
+
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateAccessGroupResponse) GetJSON200() *struct {
 	// AccessGroupId ID of the access group.

@@ -2,6 +2,18 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.46.0, 2026-12-10
+
+- Breaking: `UserEventPayload526.Set` and `UserEventPayload526.UnmarshalJSON` are removed. Many other numbered `UserEventPayload` types lose fields and enum constants, for example `UserEventPayload323.Mode`, `UserEventPayload323.FailureMode`, `UserEventPayload332.ChangedFields` and `UserEventPayload335.Budget`.
+- Breaking: `UserEventPayload328` and `UserEventPayload329` lose `PrivateModel` and are no longer comparable.
+- Breaking: the `CreateWebhookJSONBodyEventsBudgetReached` constant is removed.
+- Added `Credentials` to `CreateSandboxesV2JSONBody`, `CreateSandboxesV3JSONBody` and `CreateSandboxesV4JSONBody`, and to the matching request body types.
+- Added `GetDeploymentsParams.Ids`.
+- Added queue trigger types such as `GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers3`, with `From`, `Merge` and `As` methods on the matching `ExperimentalTriggers_Item` types for the get, create and cancel deployment responses.
+- Added the `ConnectorProjectDeveloper` team permission, for example `InvitedTeamMemberTeamPermissionsConnectorProjectDeveloper` and `UpdateTeamMemberJSONBodyTeamPermissionsConnectorProjectDeveloper`.
+- Added event type constants such as `ListEventTypeNameAiGatewayPolicyOverrideUpdated`, `ListEventTypeNameSamlIdpMaterialPendingSet` and `ListEventTypeNameIntegrationResourceTokenSigningKeyRotated`, with matching `ListEventTypeReplacedBy` constants.
+- Generated client files are regrouped, and `client_025.gen.go` is added.
+
 ## v0.45.0, 2026-12-09
 
 - Breaking: `UserEventPayload522.Set` and `UserEventPayload522.UnmarshalJSON` are removed. Many other numbered `UserEventPayload` types lose fields and enum constants, for example `UserEventPayload311.Budget`, `UserEventPayload311.Change`, `UserEventPayload311.ScopeType`, `UserEventPayload312.Credential` and `UserEventPayload313.Changes`.

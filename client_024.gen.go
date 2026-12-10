@@ -16,6 +16,841 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// NewRequestPromoteRequest constructs an http.Request for the RequestPromote method
+func NewRequestPromoteRequest(server string, projectId string, deploymentId string, params *RequestPromoteParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "deploymentId", deploymentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v10/projects/%s/promote/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateProjectRequest calls the generic CreateProject builder with application/json body
+func NewCreateProjectRequest(server string, params *CreateProjectParams, body CreateProjectJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateProjectRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateProjectRequestWithBody constructs an http.Request for the CreateProject method, with any body, and a specified content type
+func NewCreateProjectRequestWithBody(server string, params *CreateProjectParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v11/projects")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCancelDeploymentRequest constructs an http.Request for the CancelDeployment method
+func NewCancelDeploymentRequest(server string, id string, params *CancelDeploymentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v12/deployments/%s/cancel", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateDeploymentRequest calls the generic CreateDeployment builder with application/json body
+func NewCreateDeploymentRequest(server string, params *CreateDeploymentParams, body CreateDeploymentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDeploymentRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateDeploymentRequestWithBody constructs an http.Request for the CreateDeployment method, with any body, and a specified content type
+func NewCreateDeploymentRequestWithBody(server string, params *CreateDeploymentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v13/deployments")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "forceNew", params.ForceNew, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "skipAutoDetectionConfirmation", params.SkipAutoDetectionConfirmation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetDeploymentRequest constructs an http.Request for the GetDeployment method
+func NewGetDeploymentRequest(server string, idOrUrl string, params *GetDeploymentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "idOrUrl", idOrUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v13/deployments/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WithGitRepoInfo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withGitRepoInfo", *params.WithGitRepoInfo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteDeploymentRequest constructs an http.Request for the DeleteDeployment method
+func NewDeleteDeploymentRequest(server string, id string, params *DeleteDeploymentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v13/deployments/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Url != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "url", *params.Url, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetRootRequest constructs an http.Request for the GetRoot method
+func NewGetRootRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteAliasRequest constructs an http.Request for the DeleteAlias method
+func NewDeleteAliasRequest(server string, aliasId struct {
+	union json.RawMessage
+}, params *DeleteAliasParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "aliasId", aliasId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/aliases/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListConnectorsRequest constructs an http.Request for the ListConnectors method
+func NewListConnectorsRequest(server string, params *ListConnectorsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/connect/connectors")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Type != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Service != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "service", *params.Service, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateConnectorRequest calls the generic UpdateConnector builder with application/json body
+func NewUpdateConnectorRequest(server string, connector string, params *UpdateConnectorParams, body UpdateConnectorJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateConnectorRequestWithBody(server, connector, params, "application/json", bodyReader)
+}
+
+// NewUpdateConnectorRequestWithBody constructs an http.Request for the UpdateConnector method, with any body, and a specified content type
+func NewUpdateConnectorRequestWithBody(server string, connector string, params *UpdateConnectorParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "connector", connector, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/connect/connectors/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListConnectorProjectConnectionsRequest constructs an http.Request for the ListConnectorProjectConnections method
 func NewListConnectorProjectConnectionsRequest(server string, connector string, params *ListConnectorProjectConnectionsParams) (*http.Request, error) {
 	var err error
@@ -8279,6 +9114,18 @@ func NewGetDeploymentsRequest(server string, params *GetDeploymentsParams) (*htt
 
 		}
 
+		if params.Ids != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ids", *params.Ids, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Target != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "target", *params.Target, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -11622,7 +12469,7 @@ type ClientWithResponsesInterface interface {
 
 	// AcceptProjectTransferRequestWithBodyWithResponse Accept project transfer request
 	//
-	// Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+	// Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. <br/> Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -11631,7 +12478,7 @@ type ClientWithResponsesInterface interface {
 
 	// AcceptProjectTransferRequestWithResponse Accept project transfer request
 	//
-	// Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+	// Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. <br/> Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16686,7 +17533,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteSandboxWithResponse Delete a sandbox
 	//
-	// Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata. When the config item is already missing, the returned sandbox uses stored metadata and defaults; config fields may be stale.
+	// Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -19172,860 +20019,4 @@ func (r CreateSpeedInsightsToggleResponse) StatusCode() int {
 		return r.HTTPResponse.StatusCode
 	}
 	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateSpeedInsightsToggleResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateStorageStoresBlobResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Store *struct {
-			Access         *CreateStorageStoresBlob200JSONResponseBodyStoreAccess        `json:"access,omitempty"`
-			Count          float32                                                       `json:"count"`
-			IsTokenExpired CreateStorageStoresBlob200JSONResponseBodyStoreIsTokenExpired `json:"isTokenExpired"`
-
-			// Kind A project-default store is a private blob store that is lazily created per-project, uses OIDC auth instead of read-write tokens, and cannot be modified through standard store mutation APIs. Undefined for legacy stores.
-			Kind          *CreateStorageStoresBlob200JSONResponseBodyStoreKind `json:"kind,omitempty"`
-			ProjectFilter *struct {
-				Git *struct {
-					Owners    *[]string                                                                    `json:"owners,omitempty"`
-					Providers CreateStorageStoresBlob200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
-					Repos     *[]string                                                                    `json:"repos,omitempty"`
-				} `json:"git,omitempty"`
-			} `json:"projectFilter,omitempty"`
-
-			// ProjectId The project this store is scoped to. Set for project-default stores and user-created stores with enforced project association.
-			ProjectId        *string `json:"projectId,omitempty"`
-			ProjectsMetadata []struct {
-				Deployments *struct {
-					Actions []struct {
-						Environments []string `json:"environments"`
-						Slug         string   `json:"slug"`
-					} `json:"actions"`
-					Required CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
-				} `json:"deployments,omitempty"`
-				EnvVarPrefix         *string                                                                              `json:"envVarPrefix"`
-				EnvironmentVariables []string                                                                             `json:"environmentVariables"`
-				Environments         []string                                                                             `json:"environments"`
-				Framework            *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
-				Id                   string                                                                               `json:"id"`
-				LatestDeployment     *string                                                                              `json:"latestDeployment,omitempty"`
-				MakeEnvVarsSensitive *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
-				Name                 string                                                                               `json:"name"`
-				ProjectId            string                                                                               `json:"projectId"`
-				SecretsOutdated      *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
-			} `json:"projectsMetadata"`
-			Region                 CreateStorageStoresBlob200JSONResponseBodyStoreRegion             `json:"region"`
-			Size                   float32                                                           `json:"size"`
-			Status                 *CreateStorageStoresBlob200JSONResponseBodyStoreStatus            `json:"status"`
-			TotalConnectedProjects *float32                                                          `json:"totalConnectedProjects,omitempty"`
-			UsageQuotaExceeded     CreateStorageStoresBlob200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
-		} `json:"store"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateStorageStoresBlobResponse) GetJSON200() *struct {
-	Store *struct {
-		Access         *CreateStorageStoresBlob200JSONResponseBodyStoreAccess        `json:"access,omitempty"`
-		Count          float32                                                       `json:"count"`
-		IsTokenExpired CreateStorageStoresBlob200JSONResponseBodyStoreIsTokenExpired `json:"isTokenExpired"`
-
-		// Kind A project-default store is a private blob store that is lazily created per-project, uses OIDC auth instead of read-write tokens, and cannot be modified through standard store mutation APIs. Undefined for legacy stores.
-		Kind          *CreateStorageStoresBlob200JSONResponseBodyStoreKind `json:"kind,omitempty"`
-		ProjectFilter *struct {
-			Git *struct {
-				Owners    *[]string                                                                    `json:"owners,omitempty"`
-				Providers CreateStorageStoresBlob200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
-				Repos     *[]string                                                                    `json:"repos,omitempty"`
-			} `json:"git,omitempty"`
-		} `json:"projectFilter,omitempty"`
-
-		// ProjectId The project this store is scoped to. Set for project-default stores and user-created stores with enforced project association.
-		ProjectId        *string `json:"projectId,omitempty"`
-		ProjectsMetadata []struct {
-			Deployments *struct {
-				Actions []struct {
-					Environments []string `json:"environments"`
-					Slug         string   `json:"slug"`
-				} `json:"actions"`
-				Required CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
-			} `json:"deployments,omitempty"`
-			EnvVarPrefix         *string                                                                              `json:"envVarPrefix"`
-			EnvironmentVariables []string                                                                             `json:"environmentVariables"`
-			Environments         []string                                                                             `json:"environments"`
-			Framework            *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
-			Id                   string                                                                               `json:"id"`
-			LatestDeployment     *string                                                                              `json:"latestDeployment,omitempty"`
-			MakeEnvVarsSensitive *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
-			Name                 string                                                                               `json:"name"`
-			ProjectId            string                                                                               `json:"projectId"`
-			SecretsOutdated      *CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
-		} `json:"projectsMetadata"`
-		Region                 CreateStorageStoresBlob200JSONResponseBodyStoreRegion             `json:"region"`
-		Size                   float32                                                           `json:"size"`
-		Status                 *CreateStorageStoresBlob200JSONResponseBodyStoreStatus            `json:"status"`
-		TotalConnectedProjects *float32                                                          `json:"totalConnectedProjects,omitempty"`
-		UsageQuotaExceeded     CreateStorageStoresBlob200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
-	} `json:"store"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateStorageStoresBlobResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateStorageStoresBlobResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateStorageStoresBlobResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateStorageStoresBlobResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteStorageStoresBlobByIdResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Id string `json:"id"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DeleteStorageStoresBlobByIdResponse) GetJSON200() *struct {
-	Id string `json:"id"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteStorageStoresBlobByIdResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteStorageStoresBlobByIdResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteStorageStoresBlobByIdResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteStorageStoresBlobByIdResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetStorageStoresByIdResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Store struct {
-			ProjectFilter *struct {
-				Git *struct {
-					Owners    *[]string                                                                 `json:"owners,omitempty"`
-					Providers GetStorageStoresById200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
-					Repos     *[]string                                                                 `json:"repos,omitempty"`
-				} `json:"git,omitempty"`
-			} `json:"projectFilter,omitempty"`
-			ProjectsMetadata []struct {
-				Deployments *struct {
-					Actions []struct {
-						Environments []string `json:"environments"`
-						Slug         string   `json:"slug"`
-					} `json:"actions"`
-					Required GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
-				} `json:"deployments,omitempty"`
-				EnvVarPrefix         *string                                                                           `json:"envVarPrefix"`
-				EnvironmentVariables []string                                                                          `json:"environmentVariables"`
-				Environments         []string                                                                          `json:"environments"`
-				Framework            *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
-				Id                   string                                                                            `json:"id"`
-				LatestDeployment     *string                                                                           `json:"latestDeployment,omitempty"`
-				MakeEnvVarsSensitive *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
-				Name                 string                                                                            `json:"name"`
-				ProjectId            string                                                                            `json:"projectId"`
-				SecretsOutdated      *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
-			} `json:"projectsMetadata"`
-			Status                 *GetStorageStoresById200JSONResponseBodyStoreStatus            `json:"status"`
-			TotalConnectedProjects *float32                                                       `json:"totalConnectedProjects,omitempty"`
-			UsageQuotaExceeded     GetStorageStoresById200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
-		} `json:"store"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetStorageStoresByIdResponse) GetJSON200() *struct {
-	Store struct {
-		ProjectFilter *struct {
-			Git *struct {
-				Owners    *[]string                                                                 `json:"owners,omitempty"`
-				Providers GetStorageStoresById200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
-				Repos     *[]string                                                                 `json:"repos,omitempty"`
-			} `json:"git,omitempty"`
-		} `json:"projectFilter,omitempty"`
-		ProjectsMetadata []struct {
-			Deployments *struct {
-				Actions []struct {
-					Environments []string `json:"environments"`
-					Slug         string   `json:"slug"`
-				} `json:"actions"`
-				Required GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
-			} `json:"deployments,omitempty"`
-			EnvVarPrefix         *string                                                                           `json:"envVarPrefix"`
-			EnvironmentVariables []string                                                                          `json:"environmentVariables"`
-			Environments         []string                                                                          `json:"environments"`
-			Framework            *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
-			Id                   string                                                                            `json:"id"`
-			LatestDeployment     *string                                                                           `json:"latestDeployment,omitempty"`
-			MakeEnvVarsSensitive *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
-			Name                 string                                                                            `json:"name"`
-			ProjectId            string                                                                            `json:"projectId"`
-			SecretsOutdated      *GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
-		} `json:"projectsMetadata"`
-		Status                 *GetStorageStoresById200JSONResponseBodyStoreStatus            `json:"status"`
-		TotalConnectedProjects *float32                                                       `json:"totalConnectedProjects,omitempty"`
-		UsageQuotaExceeded     GetStorageStoresById200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
-	} `json:"store"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetStorageStoresByIdResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetStorageStoresByIdResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetStorageStoresByIdResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetStorageStoresByIdResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListAccessGroupsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ListAccessGroups200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListAccessGroupsResponse) GetJSON200() *ListAccessGroups200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ListAccessGroupsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListAccessGroupsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListAccessGroupsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListAccessGroupsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateAccessGroupResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// AccessGroupId ID of the access group.
-		//
-		// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
-		AccessGroupId string `json:"accessGroupId"`
-
-		// CreatedAt Timestamp in milliseconds when the access group was created.
-		//
-		// Example: 1588720733602
-		CreatedAt    string                                             `json:"createdAt"`
-		Entitlements []CreateAccessGroup200JSONResponseBodyEntitlements `json:"entitlements"`
-		MembersCount float32                                            `json:"membersCount"`
-
-		// Name The name of this access group.
-		//
-		// Example: my-access-group
-		Name          string  `json:"name"`
-		ProjectsCount float32 `json:"projectsCount"`
-
-		// TeamId ID of the team that this access group belongs to.
-		//
-		// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
-		TeamId string `json:"teamId"`
-
-		// TeamPermissions Permissions that the team has in the access group.
-		//
-		// Example: ["CreateProject"]
-		TeamPermissions *[]string `json:"teamPermissions,omitempty"`
-
-		// TeamRoles Roles that the team has in the access group.
-		//
-		// Example: ["DEVELOPER","BILLING"]
-		TeamRoles *[]string `json:"teamRoles,omitempty"`
-
-		// UpdatedAt Timestamp in milliseconds when the access group was last updated.
-		//
-		// Example: 1588720733602
-		UpdatedAt string `json:"updatedAt"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateAccessGroupResponse) GetJSON200() *struct {
-	// AccessGroupId ID of the access group.
-	//
-	// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
-	AccessGroupId string `json:"accessGroupId"`
-
-	// CreatedAt Timestamp in milliseconds when the access group was created.
-	//
-	// Example: 1588720733602
-	CreatedAt    string                                             `json:"createdAt"`
-	Entitlements []CreateAccessGroup200JSONResponseBodyEntitlements `json:"entitlements"`
-	MembersCount float32                                            `json:"membersCount"`
-
-	// Name The name of this access group.
-	//
-	// Example: my-access-group
-	Name          string  `json:"name"`
-	ProjectsCount float32 `json:"projectsCount"`
-
-	// TeamId ID of the team that this access group belongs to.
-	//
-	// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
-	TeamId string `json:"teamId"`
-
-	// TeamPermissions Permissions that the team has in the access group.
-	//
-	// Example: ["CreateProject"]
-	TeamPermissions *[]string `json:"teamPermissions,omitempty"`
-
-	// TeamRoles Roles that the team has in the access group.
-	//
-	// Example: ["DEVELOPER","BILLING"]
-	TeamRoles *[]string `json:"teamRoles,omitempty"`
-
-	// UpdatedAt Timestamp in milliseconds when the access group was last updated.
-	//
-	// Example: 1588720733602
-	UpdatedAt string `json:"updatedAt"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateAccessGroupResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateAccessGroupResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateAccessGroupResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateAccessGroupResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateAccessGroupProjectResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		AccessGroupId string                                          `json:"accessGroupId"`
-		CreatedAt     string                                          `json:"createdAt"`
-		ProjectId     string                                          `json:"projectId"`
-		Role          CreateAccessGroupProject200JSONResponseBodyRole `json:"role"`
-		TeamId        string                                          `json:"teamId"`
-		UpdatedAt     string                                          `json:"updatedAt"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateAccessGroupProjectResponse) GetJSON200() *struct {
-	AccessGroupId string                                          `json:"accessGroupId"`
-	CreatedAt     string                                          `json:"createdAt"`
-	ProjectId     string                                          `json:"projectId"`
-	Role          CreateAccessGroupProject200JSONResponseBodyRole `json:"role"`
-	TeamId        string                                          `json:"teamId"`
-	UpdatedAt     string                                          `json:"updatedAt"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateAccessGroupProjectResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateAccessGroupProjectResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateAccessGroupProjectResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateAccessGroupProjectResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteAccessGroupProjectResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteAccessGroupProjectResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteAccessGroupProjectResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteAccessGroupProjectResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteAccessGroupProjectResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ReadAccessGroupProjectResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		AccessGroupId string                                        `json:"accessGroupId"`
-		CreatedAt     string                                        `json:"createdAt"`
-		ProjectId     string                                        `json:"projectId"`
-		Role          ReadAccessGroupProject200JSONResponseBodyRole `json:"role"`
-		TeamId        string                                        `json:"teamId"`
-		UpdatedAt     string                                        `json:"updatedAt"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ReadAccessGroupProjectResponse) GetJSON200() *struct {
-	AccessGroupId string                                        `json:"accessGroupId"`
-	CreatedAt     string                                        `json:"createdAt"`
-	ProjectId     string                                        `json:"projectId"`
-	Role          ReadAccessGroupProject200JSONResponseBodyRole `json:"role"`
-	TeamId        string                                        `json:"teamId"`
-	UpdatedAt     string                                        `json:"updatedAt"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ReadAccessGroupProjectResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ReadAccessGroupProjectResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ReadAccessGroupProjectResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ReadAccessGroupProjectResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateAccessGroupProjectResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		AccessGroupId string                                          `json:"accessGroupId"`
-		CreatedAt     string                                          `json:"createdAt"`
-		ProjectId     string                                          `json:"projectId"`
-		Role          UpdateAccessGroupProject200JSONResponseBodyRole `json:"role"`
-		TeamId        string                                          `json:"teamId"`
-		UpdatedAt     string                                          `json:"updatedAt"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateAccessGroupProjectResponse) GetJSON200() *struct {
-	AccessGroupId string                                          `json:"accessGroupId"`
-	CreatedAt     string                                          `json:"createdAt"`
-	ProjectId     string                                          `json:"projectId"`
-	Role          UpdateAccessGroupProject200JSONResponseBodyRole `json:"role"`
-	TeamId        string                                          `json:"teamId"`
-	UpdatedAt     string                                          `json:"updatedAt"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateAccessGroupProjectResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateAccessGroupProjectResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateAccessGroupProjectResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateAccessGroupProjectResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteAccessGroupResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteAccessGroupResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteAccessGroupResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteAccessGroupResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteAccessGroupResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ReadAccessGroupResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// AccessGroupId ID of the access group.
-		//
-		// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
-		AccessGroupId string `json:"accessGroupId"`
-
-		// CreatedAt Timestamp in milliseconds when the access group was created.
-		//
-		// Example: 1588720733602
-		CreatedAt      string                                            `json:"createdAt"`
-		Entitlements   *[]ReadAccessGroup200JSONResponseBodyEntitlements `json:"entitlements,omitempty"`
-		IsDsyncManaged ReadAccessGroup200JSONResponseBodyIsDsyncManaged  `json:"isDsyncManaged"`
-
-		// MembersCount Number of members in the access group.
-		//
-		// Example: 5
-		MembersCount float32 `json:"membersCount"`
-
-		// Name The name of this access group.
-		//
-		// Example: my-access-group
-		Name string `json:"name"`
-
-		// ProjectsCount Number of projects in the access group.
-		//
-		// Example: 2
-		ProjectsCount float32 `json:"projectsCount"`
-
-		// TeamId ID of the team that this access group belongs to.
-		//
-		// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
-		TeamId          string                                               `json:"teamId"`
-		TeamPermissions *[]ReadAccessGroup200JSONResponseBodyTeamPermissions `json:"teamPermissions,omitempty"`
-
-		// TeamRoles Roles that the team has in the access group.
-		//
-		// Example: ["DEVELOPER","BILLING"]
-		TeamRoles *[]string `json:"teamRoles,omitempty"`
-
-		// UpdatedAt Timestamp in milliseconds when the access group was last updated.
-		//
-		// Example: 1588720733602
-		UpdatedAt string `json:"updatedAt"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ReadAccessGroupResponse) GetJSON200() *struct {
-	// AccessGroupId ID of the access group.
-	//
-	// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
-	AccessGroupId string `json:"accessGroupId"`
-
-	// CreatedAt Timestamp in milliseconds when the access group was created.
-	//
-	// Example: 1588720733602
-	CreatedAt      string                                            `json:"createdAt"`
-	Entitlements   *[]ReadAccessGroup200JSONResponseBodyEntitlements `json:"entitlements,omitempty"`
-	IsDsyncManaged ReadAccessGroup200JSONResponseBodyIsDsyncManaged  `json:"isDsyncManaged"`
-
-	// MembersCount Number of members in the access group.
-	//
-	// Example: 5
-	MembersCount float32 `json:"membersCount"`
-
-	// Name The name of this access group.
-	//
-	// Example: my-access-group
-	Name string `json:"name"`
-
-	// ProjectsCount Number of projects in the access group.
-	//
-	// Example: 2
-	ProjectsCount float32 `json:"projectsCount"`
-
-	// TeamId ID of the team that this access group belongs to.
-	//
-	// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
-	TeamId          string                                               `json:"teamId"`
-	TeamPermissions *[]ReadAccessGroup200JSONResponseBodyTeamPermissions `json:"teamPermissions,omitempty"`
-
-	// TeamRoles Roles that the team has in the access group.
-	//
-	// Example: ["DEVELOPER","BILLING"]
-	TeamRoles *[]string `json:"teamRoles,omitempty"`
-
-	// UpdatedAt Timestamp in milliseconds when the access group was last updated.
-	//
-	// Example: 1588720733602
-	UpdatedAt string `json:"updatedAt"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ReadAccessGroupResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ReadAccessGroupResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ReadAccessGroupResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ReadAccessGroupResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateAccessGroupResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// AccessGroupId ID of the access group.
-		//
-		// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
-		AccessGroupId string `json:"accessGroupId"`
-
-		// CreatedAt Timestamp in milliseconds when the access group was created.
-		//
-		// Example: 1588720733602
-		CreatedAt    string                                             `json:"createdAt"`
-		Entitlements []UpdateAccessGroup200JSONResponseBodyEntitlements `json:"entitlements"`
-
-		// MembersCount Number of members in the access group.
-		//
-		// Example: 5
-		MembersCount float32 `json:"membersCount"`
-
-		// Name The name of this access group.
-		//
-		// Example: my-access-group
-		Name string `json:"name"`
-
-		// ProjectsCount Number of projects in the access group.
-		//
-		// Example: 2
-		ProjectsCount float32 `json:"projectsCount"`
-
-		// TeamId ID of the team that this access group belongs to.
-		//
-		// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
-		TeamId string `json:"teamId"`
-
-		// TeamPermissions Permissions that the team has in the access group.
-		//
-		// Example: ["CreateProject"]
-		TeamPermissions *[]string `json:"teamPermissions,omitempty"`
-
-		// TeamRoles Roles that the team has in the access group.
-		//
-		// Example: ["DEVELOPER","BILLING"]
-		TeamRoles *[]string `json:"teamRoles,omitempty"`
-
-		// UpdatedAt Timestamp in milliseconds when the access group was last updated.
-		//
-		// Example: 1588720733602
-		UpdatedAt string `json:"updatedAt"`
-	}
 }

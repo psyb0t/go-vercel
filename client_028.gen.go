@@ -1894,7 +1894,7 @@ func (c *ClientWithResponses) ReplaceDomainsByDomainRecordsWithResponse(ctx cont
 
 // AcceptProjectTransferRequestWithBodyWithResponse Accept project transfer request
 //
-// Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+// Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. <br/> Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -1909,7 +1909,7 @@ func (c *ClientWithResponses) AcceptProjectTransferRequestWithBodyWithResponse(c
 
 // AcceptProjectTransferRequestWithResponse Accept project transfer request
 //
-// Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+// Accept a project transfer request initated by another team. <br/> The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. <br/> Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10343,7 +10343,7 @@ func (c *ClientWithResponses) GetSessionSnapshotWithResponse(ctx context.Context
 
 // DeleteSandboxWithResponse Delete a sandbox
 //
-// Deletes a sandbox by name. If sandboxes are currently running, they will be stopped first. This operation deletes all sandbox entities with the given name and the named sandbox metadata. When the config item is already missing, the returned sandbox uses stored metadata and defaults; config fields may be stale.
+// Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -15282,6 +15282,9 @@ func ParseDeleteConnectorProjectConnectionResponse(rsp *http.Response) (*DeleteC
 		response.JSON500 = &dest
 
 	case rsp.StatusCode == 501:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	case rsp.StatusCode == 504:

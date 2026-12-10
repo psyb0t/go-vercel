@@ -9,6 +9,583 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// CreateDeployment200JSONResponseBody1Services1BindingsFormat defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BindingsFormat string
+
+// CreateDeployment200JSONResponseBody1Services1BindingsType defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BindingsType string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigBundle defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigBundle bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsFormat defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsFormat string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsType defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsType string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonLivenessProbeHttpGetScheme defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonLivenessProbeHttpGetScheme string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonResourcesRequestsMemory defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonResourcesRequestsMemory string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigDebug defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigDebug bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles0 = string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles1 = []string
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_ExcludeFiles defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_ExcludeFiles struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsAffinityMode defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsAffinityMode string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsArchitecture defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsArchitecture string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0 struct {
+	// Consumer Name of the consumer group for this trigger (REQUIRED)
+	Consumer string `json:"consumer"`
+
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v1beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0Type string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1 struct {
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v2beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1Type string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2 struct {
+	// Type Event type - must be "schedule/v1beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2Type string
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_ExperimentalTriggers_Item defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_ExperimentalTriggers_Item struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration0 = float32
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration1 string
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_MaxDuration defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_MaxDuration struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsSupportsCancellation defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsSupportsCancellation bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0 struct {
+	// Consumer Name of the consumer group for this trigger (REQUIRED)
+	Consumer string `json:"consumer"`
+
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v1beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0Type string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1 struct {
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v2beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1Type string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2 struct {
+	// Type Event type - must be "schedule/v1beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2Type string
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_Triggers_Item defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_Triggers_Item struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigHelpers defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigHelpers bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles0 = string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles1 = []string
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_IncludeFiles defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_IncludeFiles struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddleware defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddleware bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher0 = string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher1 = []string
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_MiddlewareMatcher defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_MiddlewareMatcher struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareRuntime defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareRuntime string
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsAutoExposeSystemEnvs defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsAutoExposeSystemEnvs bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsDirectoryListing defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsDirectoryListing bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsGitForkProtection defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsGitForkProtection bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint bool
+
+// CreateDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig bool
+
+// CreateDeployment200JSONResponseBody1Services1CleanUrls defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1CleanUrls bool
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsAffinityMode defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsAffinityMode string
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsArchitecture defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsArchitecture string
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0 struct {
+	// Consumer Name of the consumer group for this trigger (REQUIRED)
+	Consumer string `json:"consumer"`
+
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v1beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0Type string
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1 struct {
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v2beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1Type string
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2 struct {
+	// Type Event type - must be "schedule/v1beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2Type string
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Functions_ExperimentalTriggers_Item defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Functions_ExperimentalTriggers_Item struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsMaxDuration0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsMaxDuration0 = float32
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsMaxDuration1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsMaxDuration1 string
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Functions_MaxDuration defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Functions_MaxDuration struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsSupportsCancellation defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsSupportsCancellation bool
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0 struct {
+	// Consumer Name of the consumer group for this trigger (REQUIRED)
+	Consumer string `json:"consumer"`
+
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v1beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0Type string
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1 struct {
+	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
+	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+
+	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
+
+	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
+	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
+
+	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
+	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
+
+	// Topic Name of the queue topic to consume from (REQUIRED)
+	Topic string `json:"topic"`
+
+	// Type Event type - must be "queue/v2beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1Type string
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2 struct {
+	// Type Event type - must be "schedule/v1beta" (REQUIRED)
+	Type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2Type `json:"type"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2Type string
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Functions_Triggers_Item defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Functions_Triggers_Item struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas0 struct {
+	Type  CreateDeployment200JSONResponseBody1Services1HeadersHas0Type         `json:"type"`
+	Value CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value `json:"value"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas0Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas0Type string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas0Value0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas0Value0 = string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1 struct {
+	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                   `json:"gt,omitempty"`
+	Gte  *float32                                                                   `json:"gte,omitempty"`
+	Inc  *[]string                                                                  `json:"inc,omitempty"`
+	Lt   *float32                                                                   `json:"lt,omitempty"`
+	Lte  *float32                                                                   `json:"lte,omitempty"`
+	Neq  *string                                                                    `json:"neq,omitempty"`
+	Ninc *[]string                                                                  `json:"ninc,omitempty"`
+	Pre  *string                                                                    `json:"pre,omitempty"`
+	Re   *string                                                                    `json:"re,omitempty"`
+	Suf  *string                                                                    `json:"suf,omitempty"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq0 = string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq1 = float32
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value_1_Eq defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas1 struct {
+	Key   string                                                                `json:"key"`
+	Type  CreateDeployment200JSONResponseBody1Services1HeadersHas1Type          `json:"type"`
+	Value *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value `json:"value,omitempty"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas1Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas1Type string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas1Value0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas1Value0 = string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1 struct {
+	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                   `json:"gt,omitempty"`
+	Gte  *float32                                                                   `json:"gte,omitempty"`
+	Inc  *[]string                                                                  `json:"inc,omitempty"`
+	Lt   *float32                                                                   `json:"lt,omitempty"`
+	Lte  *float32                                                                   `json:"lte,omitempty"`
+	Neq  *string                                                                    `json:"neq,omitempty"`
+	Ninc *[]string                                                                  `json:"ninc,omitempty"`
+	Pre  *string                                                                    `json:"pre,omitempty"`
+	Re   *string                                                                    `json:"re,omitempty"`
+	Suf  *string                                                                    `json:"suf,omitempty"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq0 = string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq1 = float32
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value_1_Eq defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_Item defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_Item struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing0 struct {
+	Type  CreateDeployment200JSONResponseBody1Services1HeadersMissing0Type         `json:"type"`
+	Value CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value `json:"value"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Type string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value0 = string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1 struct {
+	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                       `json:"gt,omitempty"`
+	Gte  *float32                                                                       `json:"gte,omitempty"`
+	Inc  *[]string                                                                      `json:"inc,omitempty"`
+	Lt   *float32                                                                       `json:"lt,omitempty"`
+	Lte  *float32                                                                       `json:"lte,omitempty"`
+	Neq  *string                                                                        `json:"neq,omitempty"`
+	Ninc *[]string                                                                      `json:"ninc,omitempty"`
+	Pre  *string                                                                        `json:"pre,omitempty"`
+	Re   *string                                                                        `json:"re,omitempty"`
+	Suf  *string                                                                        `json:"suf,omitempty"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq0 = string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq1 = float32
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value_1_Eq defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing1 struct {
+	Key   string                                                                    `json:"key"`
+	Type  CreateDeployment200JSONResponseBody1Services1HeadersMissing1Type          `json:"type"`
+	Value *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value `json:"value,omitempty"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Type defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Type string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value0 = string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1 struct {
+	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                       `json:"gt,omitempty"`
+	Gte  *float32                                                                       `json:"gte,omitempty"`
+	Inc  *[]string                                                                      `json:"inc,omitempty"`
+	Lt   *float32                                                                       `json:"lt,omitempty"`
+	Lte  *float32                                                                       `json:"lte,omitempty"`
+	Neq  *string                                                                        `json:"neq,omitempty"`
+	Ninc *[]string                                                                      `json:"ninc,omitempty"`
+	Pre  *string                                                                        `json:"pre,omitempty"`
+	Re   *string                                                                        `json:"re,omitempty"`
+	Suf  *string                                                                        `json:"suf,omitempty"`
+}
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq0 = string
+
+// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq1 = float32
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value_1_Eq defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_Item defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_Item struct {
+	union json.RawMessage
+}
+
+// CreateDeployment200JSONResponseBody1Services1ProxyMatcher0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1Services1ProxyMatcher0 = string
+
 // CreateDeployment200JSONResponseBody1Services1ProxyMatcher1 defines parameters for CreateDeployment.
 type CreateDeployment200JSONResponseBody1Services1ProxyMatcher1 = []string
 
@@ -1102,10 +1679,8 @@ type GetDeployment200JSONResponseBody1 struct {
 		Affinity *struct {
 			Mode GetDeployment200JSONResponseBody1FunctionsAffinityMode `json:"mode"`
 		} `json:"affinity,omitempty"`
-		Architecture *GetDeployment200JSONResponseBody1FunctionsArchitecture `json:"architecture,omitempty"`
-		ExcludeFiles *string                                                 `json:"excludeFiles,omitempty"`
-
-		// ExperimentalTriggers Deprecated alias of `triggers`.
+		Architecture            *GetDeployment200JSONResponseBody1FunctionsArchitecture                   `json:"architecture,omitempty"`
+		ExcludeFiles            *string                                                                   `json:"excludeFiles,omitempty"`
 		ExperimentalTriggers    *[]GetDeployment200JSONResponseBody_1_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
 		FunctionFailoverRegions *[]string                                                                 `json:"functionFailoverRegions,omitempty"`
 		IncludeFiles            *string                                                                   `json:"includeFiles,omitempty"`
@@ -1609,26 +2184,13 @@ type GetDeployment200JSONResponseBody1FunctionsArchitecture string
 
 // GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers0 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers0 struct {
-	// Consumer Name of the consumer group for this trigger (REQUIRED)
-	Consumer string `json:"consumer"`
-
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v1beta" (REQUIRED)
-	Type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers0Type `json:"type"`
+	Consumer            string                                                              `json:"consumer"`
+	InitialDelaySeconds *float32                                                            `json:"initialDelaySeconds,omitempty"`
+	MaxConcurrency      *float32                                                            `json:"maxConcurrency,omitempty"`
+	MaxDeliveries       *float32                                                            `json:"maxDeliveries,omitempty"`
+	RetryAfterSeconds   *float32                                                            `json:"retryAfterSeconds,omitempty"`
+	Topic               string                                                              `json:"topic"`
+	Type                GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers0Type `json:"type"`
 }
 
 // GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers0Type defines parameters for GetDeployment.
@@ -1636,23 +2198,12 @@ type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers0Type string
 
 // GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers1 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers1 struct {
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v2beta" (REQUIRED)
-	Type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers1Type `json:"type"`
+	InitialDelaySeconds *float32                                                            `json:"initialDelaySeconds,omitempty"`
+	MaxConcurrency      *float32                                                            `json:"maxConcurrency,omitempty"`
+	MaxDeliveries       *float32                                                            `json:"maxDeliveries,omitempty"`
+	RetryAfterSeconds   *float32                                                            `json:"retryAfterSeconds,omitempty"`
+	Topic               string                                                              `json:"topic"`
+	Type                GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers1Type `json:"type"`
 }
 
 // GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers1Type defines parameters for GetDeployment.
@@ -1660,12 +2211,19 @@ type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers1Type string
 
 // GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers2 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers2 struct {
-	// Type Event type - must be "schedule/v1beta" (REQUIRED)
 	Type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers2Type `json:"type"`
 }
 
 // GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers2Type defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers2Type string
+
+// GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers3 defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers3 struct {
+	Type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers3Type `json:"type"`
+}
+
+// GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers3Type defines parameters for GetDeployment.
+type GetDeployment200JSONResponseBody1FunctionsExperimentalTriggers3Type string
 
 // GetDeployment200JSONResponseBody_1_Functions_ExperimentalTriggers_Item defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody_1_Functions_ExperimentalTriggers_Item struct {
@@ -8182,6 +8740,15 @@ type CreateSandboxesV2JSONBody struct {
 	// Architecture Example: arm64
 	Architecture *CreateSandboxesV2JSONBodyArchitecture `json:"architecture,omitempty"`
 
+	// Credentials Managed credentials to provision for the sandbox.
+	Credentials *struct {
+		// AiGateway The sandbox can call AI Gateway models.
+		AiGateway interface{} `json:"aiGateway,omitempty"`
+
+		// Npm The sandbox can install the team's private npm packages.
+		Npm interface{} `json:"npm,omitempty"`
+	} `json:"credentials,omitempty"`
+
 	// Env Default environment variables for the sandbox. These are inherited by all commands unless overridden.
 	//
 	// Example: {"HELLO":"world","NODE_ENV":"production"}
@@ -11333,6 +11900,15 @@ type CreateSandboxesV3JSONBody struct {
 	// Architecture Example: arm64
 	Architecture *CreateSandboxesV3JSONBodyArchitecture `json:"architecture,omitempty"`
 
+	// Credentials Managed credentials to provision for the sandbox.
+	Credentials *struct {
+		// AiGateway The sandbox can call AI Gateway models.
+		AiGateway interface{} `json:"aiGateway,omitempty"`
+
+		// Npm The sandbox can install the team's private npm packages.
+		Npm interface{} `json:"npm,omitempty"`
+	} `json:"credentials,omitempty"`
+
 	// Env Default environment variables for the sandbox. These are inherited by all commands unless overridden.
 	//
 	// Example: {"HELLO":"world","NODE_ENV":"production"}
@@ -12475,6 +13051,15 @@ type CreateSandboxesV4JSONBody struct {
 	// Architecture Example: arm64
 	Architecture *CreateSandboxesV4JSONBodyArchitecture `json:"architecture,omitempty"`
 
+	// Credentials Managed credentials to provision for the sandbox.
+	Credentials *struct {
+		// AiGateway The sandbox can call AI Gateway models.
+		AiGateway interface{} `json:"aiGateway,omitempty"`
+
+		// Npm The sandbox can install the team's private npm packages.
+		Npm interface{} `json:"npm,omitempty"`
+	} `json:"credentials,omitempty"`
+
 	// Env Default environment variables for the sandbox. These are inherited by all commands unless overridden.
 	//
 	// Example: {"HELLO":"world","NODE_ENV":"production"}
@@ -13108,6 +13693,9 @@ type GetDeploymentsParams struct {
 
 	// ProjectIds Filter deployments from the given project IDs. Cannot be used when projectId is specified.
 	ProjectIds *[]string `form:"projectIds,omitempty" json:"projectIds,omitempty"`
+
+	// Ids Filter deployments by ID. Repeat the parameter for multiple IDs. The response contains only deployments that the token can list. Set `limit` to the number of IDs to get all of them in one page.
+	Ids *[]string `form:"ids,omitempty" json:"ids,omitempty"`
 
 	// Target Filter deployments based on the environment.
 	Target *string `form:"target,omitempty" json:"target,omitempty"`
@@ -19420,593 +20008,3 @@ type EditProjectEnv200JSONResponseBodyContentHint12 struct {
 	StoreId string                                             `json:"storeId"`
 	Type    EditProjectEnv200JSONResponseBodyContentHint12Type `json:"type"`
 }
-
-// EditProjectEnv200JSONResponseBodyContentHint12Type defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyContentHint12Type string
-
-// EditProjectEnv200JSONResponseBodyContentHint13 defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyContentHint13 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    EditProjectEnv200JSONResponseBodyContentHint13Type `json:"type"`
-}
-
-// EditProjectEnv200JSONResponseBodyContentHint13Type defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyContentHint13Type string
-
-// EditProjectEnv200JSONResponseBodyContentHint14 defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyContentHint14 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    EditProjectEnv200JSONResponseBodyContentHint14Type `json:"type"`
-}
-
-// EditProjectEnv200JSONResponseBodyContentHint14Type defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyContentHint14Type string
-
-// EditProjectEnv200JSONResponseBodyContentHint15 defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyContentHint15 struct {
-	IntegrationConfigurationId string                                             `json:"integrationConfigurationId"`
-	IntegrationId              string                                             `json:"integrationId"`
-	IntegrationProductId       string                                             `json:"integrationProductId"`
-	StoreId                    string                                             `json:"storeId"`
-	Type                       EditProjectEnv200JSONResponseBodyContentHint15Type `json:"type"`
-}
-
-// EditProjectEnv200JSONResponseBodyContentHint15Type defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyContentHint15Type string
-
-// EditProjectEnv200JSONResponseBodyContentHint16 defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyContentHint16 struct {
-	ProjectId string                                             `json:"projectId"`
-	Type      EditProjectEnv200JSONResponseBodyContentHint16Type `json:"type"`
-}
-
-// EditProjectEnv200JSONResponseBodyContentHint16Type defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyContentHint16Type string
-
-// EditProjectEnv200JSONResponseBody_ContentHint defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBody_ContentHint struct {
-	union json.RawMessage
-}
-
-// EditProjectEnv200JSONResponseBodyDecrypted defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyDecrypted bool
-
-// EditProjectEnv200JSONResponseBodyInternalContentHintType defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyInternalContentHintType string
-
-// EditProjectEnv200JSONResponseBodyTarget0 defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyTarget0 = []string
-
-// EditProjectEnv200JSONResponseBodyTarget1 defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyTarget1 string
-
-// EditProjectEnv200JSONResponseBody_Target defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBody_Target struct {
-	union json.RawMessage
-}
-
-// EditProjectEnv200JSONResponseBodyType defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyType string
-
-// EditProjectEnv200JSONResponseBodyVisibility defines parameters for EditProjectEnv.
-type EditProjectEnv200JSONResponseBodyVisibility string
-
-// CreateWebInsightsToggleJSONBody defines parameters for CreateWebInsightsToggle.
-type CreateWebInsightsToggleJSONBody struct {
-	Value bool `json:"value"`
-}
-
-// CreateWebInsightsToggleParams defines parameters for CreateWebInsightsToggle.
-type CreateWebInsightsToggleParams struct {
-	ProjectId string `form:"projectId" json:"projectId"`
-}
-
-// CreateWebInsightsToggle200JSONResponseBodyValue defines parameters for CreateWebInsightsToggle.
-type CreateWebInsightsToggle200JSONResponseBodyValue bool
-
-// UpsertAiGatewayBudgetJSONRequestBody defines body for UpsertAiGatewayBudget for application/json ContentType.
-type UpsertAiGatewayBudgetJSONRequestBody UpsertAiGatewayBudgetJSONBody
-
-// UpsertAiGatewayBudgetDefaultJSONRequestBody defines body for UpsertAiGatewayBudgetDefault for application/json ContentType.
-type UpsertAiGatewayBudgetDefaultJSONRequestBody UpsertAiGatewayBudgetDefaultJSONBody
-
-// CreateAiGatewayByokCredentialJSONRequestBody defines body for CreateAiGatewayByokCredential for application/json ContentType.
-type CreateAiGatewayByokCredentialJSONRequestBody CreateAiGatewayByokCredentialJSONBody
-
-// UpdateAiGatewayByokCredentialJSONRequestBody defines body for UpdateAiGatewayByokCredential for application/json ContentType.
-type UpdateAiGatewayByokCredentialJSONRequestBody UpdateAiGatewayByokCredentialJSONBody
-
-// UpdateAiGatewayRuleJSONRequestBody defines body for UpdateAiGatewayRule for application/json ContentType.
-type UpdateAiGatewayRuleJSONRequestBody UpdateAiGatewayRuleJSONBody
-
-// CreateAiGatewayRuleJSONRequestBody defines body for CreateAiGatewayRule for application/json ContentType.
-type CreateAiGatewayRuleJSONRequestBody CreateAiGatewayRuleJSONBody
-
-// UpdateAiGatewayVirtualModelConfigJSONRequestBody defines body for UpdateAiGatewayVirtualModelConfig for application/json ContentType.
-type UpdateAiGatewayVirtualModelConfigJSONRequestBody UpdateAiGatewayVirtualModelConfigJSONBody
-
-// CreateAiGatewayVirtualModelConfigJSONRequestBody defines body for CreateAiGatewayVirtualModelConfig for application/json ContentType.
-type CreateAiGatewayVirtualModelConfigJSONRequestBody CreateAiGatewayVirtualModelConfigJSONBody
-
-// UpdateAiGatewayVirtualModelConfigBySlugJSONRequestBody defines body for UpdateAiGatewayVirtualModelConfigBySlug for application/json ContentType.
-type UpdateAiGatewayVirtualModelConfigBySlugJSONRequestBody UpdateAiGatewayVirtualModelConfigBySlugJSONBody
-
-// PatchUrlProtectionBypassJSONRequestBody defines body for PatchUrlProtectionBypass for application/json ContentType.
-type PatchUrlProtectionBypassJSONRequestBody PatchUrlProtectionBypassJSONBody
-
-// CreateApiKeysJSONRequestBody defines body for CreateApiKeys for application/json ContentType.
-type CreateApiKeysJSONRequestBody CreateApiKeysJSONBody
-
-// UpdateApiKeyQuotaJSONRequestBody defines body for UpdateApiKeyQuota for application/json ContentType.
-type UpdateApiKeyQuotaJSONRequestBody UpdateApiKeyQuotaJSONBody
-
-// AcceptProjectTransferRequestJSONRequestBody defines body for AcceptProjectTransferRequest for application/json ContentType.
-type AcceptProjectTransferRequestJSONRequestBody AcceptProjectTransferRequestJSONBody
-
-// CreateProjectTransferRequestJSONRequestBody defines body for CreateProjectTransferRequest for application/json ContentType.
-type CreateProjectTransferRequestJSONRequestBody CreateProjectTransferRequestJSONBody
-
-// CreateSpeedInsightsToggleJSONRequestBody defines body for CreateSpeedInsightsToggle for application/json ContentType.
-type CreateSpeedInsightsToggleJSONRequestBody CreateSpeedInsightsToggleJSONBody
-
-// CreateStorageStoresBlobJSONRequestBody defines body for CreateStorageStoresBlob for application/json ContentType.
-type CreateStorageStoresBlobJSONRequestBody CreateStorageStoresBlobJSONBody
-
-// CreateAccessGroupJSONRequestBody defines body for CreateAccessGroup for application/json ContentType.
-type CreateAccessGroupJSONRequestBody CreateAccessGroupJSONBody
-
-// CreateAccessGroupProjectJSONRequestBody defines body for CreateAccessGroupProject for application/json ContentType.
-type CreateAccessGroupProjectJSONRequestBody CreateAccessGroupProjectJSONBody
-
-// UpdateAccessGroupProjectJSONRequestBody defines body for UpdateAccessGroupProject for application/json ContentType.
-type UpdateAccessGroupProjectJSONRequestBody UpdateAccessGroupProjectJSONBody
-
-// UpdateAccessGroupJSONRequestBody defines body for UpdateAccessGroup for application/json ContentType.
-type UpdateAccessGroupJSONRequestBody UpdateAccessGroupJSONBody
-
-// BuyCreditsJSONRequestBody defines body for BuyCredits for application/json ContentType.
-type BuyCreditsJSONRequestBody BuyCreditsJSONBody
-
-// DeleteRedirectsJSONRequestBody defines body for DeleteRedirects for application/json ContentType.
-type DeleteRedirectsJSONRequestBody DeleteRedirectsJSONBody
-
-// EditRedirectJSONRequestBody defines body for EditRedirect for application/json ContentType.
-type EditRedirectJSONRequestBody EditRedirectJSONBody
-
-// StageRedirectsJSONRequestBody defines body for StageRedirects for application/json ContentType.
-type StageRedirectsJSONRequestBody StageRedirectsJSONBody
-
-// RestoreRedirectsJSONRequestBody defines body for RestoreRedirects for application/json ContentType.
-type RestoreRedirectsJSONRequestBody RestoreRedirectsJSONBody
-
-// UpdateVersionJSONRequestBody defines body for UpdateVersion for application/json ContentType.
-type UpdateVersionJSONRequestBody UpdateVersionJSONBody
-
-// CreateConnectorAuthorizationRequestJSONRequestBody defines body for CreateConnectorAuthorizationRequest for application/json ContentType.
-type CreateConnectorAuthorizationRequestJSONRequestBody CreateConnectorAuthorizationRequestJSONBody
-
-// CreateConnectorJSONRequestBody defines body for CreateConnector for application/json ContentType.
-type CreateConnectorJSONRequestBody = ConnectCreateConnectorRequest
-
-// UpsertConnectorProjectConnectionJSONRequestBody defines body for UpsertConnectorProjectConnection for application/json ContentType.
-type UpsertConnectorProjectConnectionJSONRequestBody = ConnectUpsertProjectConnectionRequest
-
-// ReplaceConnectorTriggerDestinationsJSONRequestBody defines body for ReplaceConnectorTriggerDestinations for application/json ContentType.
-type ReplaceConnectorTriggerDestinationsJSONRequestBody = ConnectReplaceTriggerDestinationsRequest
-
-// CreateNetworkJSONRequestBody defines body for CreateNetwork for application/json ContentType.
-type CreateNetworkJSONRequestBody CreateNetworkJSONBody
-
-// UpdateNetworkJSONRequestBody defines body for UpdateNetwork for application/json ContentType.
-type UpdateNetworkJSONRequestBody UpdateNetworkJSONBody
-
-// GetConnectorTokenJSONRequestBody defines body for GetConnectorToken for application/json ContentType.
-type GetConnectorTokenJSONRequestBody GetConnectorTokenJSONBody
-
-// CreateCheckJSONRequestBody defines body for CreateCheck for application/json ContentType.
-//
-// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-type CreateCheckJSONRequestBody CreateCheckJSONBody
-
-// UpdateCheckJSONRequestBody defines body for UpdateCheck for application/json ContentType.
-//
-// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-type UpdateCheckJSONRequestBody UpdateCheckJSONBody
-
-// UpdateIntegrationDeploymentActionJSONRequestBody defines body for UpdateIntegrationDeploymentAction for application/json ContentType.
-type UpdateIntegrationDeploymentActionJSONRequestBody UpdateIntegrationDeploymentActionJSONBody
-
-// UpdateRecordJSONRequestBody defines body for UpdateRecord for application/json ContentType.
-type UpdateRecordJSONRequestBody UpdateRecordJSONBody
-
-// CreateDrainJSONRequestBody defines body for CreateDrain for application/json ContentType.
-type CreateDrainJSONRequestBody CreateDrainJSONBody
-
-// TestDrainJSONRequestBody defines body for TestDrain for application/json ContentType.
-type TestDrainJSONRequestBody TestDrainJSONBody
-
-// UpdateDrainJSONRequestBody defines body for UpdateDrain for application/json ContentType.
-type UpdateDrainJSONRequestBody UpdateDrainJSONBody
-
-// CreateDriveSnapshotJSONRequestBody defines body for CreateDriveSnapshot for application/json ContentType.
-type CreateDriveSnapshotJSONRequestBody CreateDriveSnapshotJSONBody
-
-// GetOrCreateDriveV1JSONRequestBody defines body for GetOrCreateDriveV1 for application/json ContentType.
-type GetOrCreateDriveV1JSONRequestBody GetOrCreateDriveV1JSONBody
-
-// ForkDriveV1JSONRequestBody defines body for ForkDriveV1 for application/json ContentType.
-type ForkDriveV1JSONRequestBody ForkDriveV1JSONBody
-
-// ForkDriveSnapshotV1JSONRequestBody defines body for ForkDriveSnapshotV1 for application/json ContentType.
-type ForkDriveSnapshotV1JSONRequestBody ForkDriveSnapshotV1JSONBody
-
-// DangerouslyDeleteBySrcImagesJSONRequestBody defines body for DangerouslyDeleteBySrcImages for application/json ContentType.
-type DangerouslyDeleteBySrcImagesJSONRequestBody DangerouslyDeleteBySrcImagesJSONBody
-
-// DangerouslyDeleteByTagsJSONRequestBody defines body for DangerouslyDeleteByTags for application/json ContentType.
-type DangerouslyDeleteByTagsJSONRequestBody DangerouslyDeleteByTagsJSONBody
-
-// InvalidateBySrcImagesJSONRequestBody defines body for InvalidateBySrcImages for application/json ContentType.
-type InvalidateBySrcImagesJSONRequestBody InvalidateBySrcImagesJSONBody
-
-// InvalidateByTagsJSONRequestBody defines body for InvalidateByTags for application/json ContentType.
-type InvalidateByTagsJSONRequestBody InvalidateByTagsJSONBody
-
-// DeleteSharedEnvVariableJSONRequestBody defines body for DeleteSharedEnvVariable for application/json ContentType.
-type DeleteSharedEnvVariableJSONRequestBody DeleteSharedEnvVariableJSONBody
-
-// UpdateSharedEnvVariableJSONRequestBody defines body for UpdateSharedEnvVariable for application/json ContentType.
-type UpdateSharedEnvVariableJSONRequestBody UpdateSharedEnvVariableJSONBody
-
-// CreateSharedEnvVariableJSONRequestBody defines body for CreateSharedEnvVariable for application/json ContentType.
-type CreateSharedEnvVariableJSONRequestBody CreateSharedEnvVariableJSONBody
-
-// CreateEdgeConfigJSONRequestBody defines body for CreateEdgeConfig for application/json ContentType.
-type CreateEdgeConfigJSONRequestBody CreateEdgeConfigJSONBody
-
-// UpdateEdgeConfigJSONRequestBody defines body for UpdateEdgeConfig for application/json ContentType.
-type UpdateEdgeConfigJSONRequestBody UpdateEdgeConfigJSONBody
-
-// PatchEdgeConfigItemsJSONRequestBody defines body for PatchEdgeConfigItems for application/json ContentType.
-type PatchEdgeConfigItemsJSONRequestBody PatchEdgeConfigItemsJSONBody
-
-// PatchEdgeConfigSchemaJSONRequestBody defines body for PatchEdgeConfigSchema for application/json ContentType.
-type PatchEdgeConfigSchemaJSONRequestBody PatchEdgeConfigSchemaJSONBody
-
-// CreateEdgeConfigTokenJSONRequestBody defines body for CreateEdgeConfigToken for application/json ContentType.
-type CreateEdgeConfigTokenJSONRequestBody CreateEdgeConfigTokenJSONBody
-
-// DeleteEdgeConfigTokensJSONRequestBody defines body for DeleteEdgeConfigTokens for application/json ContentType.
-type DeleteEdgeConfigTokensJSONRequestBody DeleteEdgeConfigTokensJSONBody
-
-// UpdateInstallationJSONRequestBody defines body for UpdateInstallation for application/json ContentType.
-type UpdateInstallationJSONRequestBody UpdateInstallationJSONBody
-
-// SubmitBillingDataJSONRequestBody defines body for SubmitBillingData for application/json ContentType.
-type SubmitBillingDataJSONRequestBody SubmitBillingDataJSONBody
-
-// SubmitPrepaymentBalancesJSONRequestBody defines body for SubmitPrepaymentBalances for application/json ContentType.
-type SubmitPrepaymentBalancesJSONRequestBody SubmitPrepaymentBalancesJSONBody
-
-// SubmitInvoiceJSONRequestBody defines body for SubmitInvoice for application/json ContentType.
-type SubmitInvoiceJSONRequestBody SubmitInvoiceJSONBody
-
-// UpdateInvoiceJSONRequestBody defines body for UpdateInvoice for application/json ContentType.
-type UpdateInvoiceJSONRequestBody UpdateInvoiceJSONBody
-
-// RevokeInstallationCredentialJSONRequestBody defines body for RevokeInstallationCredential for application/json ContentType.
-type RevokeInstallationCredentialJSONRequestBody RevokeInstallationCredentialJSONBody
-
-// RotateInstallationCredentialJSONRequestBody defines body for RotateInstallationCredential for application/json ContentType.
-type RotateInstallationCredentialJSONRequestBody RotateInstallationCredentialJSONBody
-
-// CreateEventJSONRequestBody defines body for CreateEvent for application/json ContentType.
-type CreateEventJSONRequestBody CreateEventJSONBody
-
-// UpdateResourceSecretsJSONRequestBody defines body for UpdateResourceSecrets for application/json ContentType.
-//
-// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-type UpdateResourceSecretsJSONRequestBody UpdateResourceSecretsJSONBody
-
-// UpdateResourceJSONRequestBody defines body for UpdateResource for application/json ContentType.
-type UpdateResourceJSONRequestBody UpdateResourceJSONBody
-
-// ImportResourceJSONRequestBody defines body for ImportResource for application/json ContentType.
-type ImportResourceJSONRequestBody ImportResourceJSONBody
-
-// ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigJSONRequestBody defines body for ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig for application/json ContentType.
-type ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigJSONRequestBody ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigJSONBody
-
-// CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsJSONRequestBody defines body for CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems for application/json ContentType.
-type CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsJSONRequestBody CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsJSONBody
-
-// UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdJSONRequestBody defines body for UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId for application/json ContentType.
-type UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdJSONRequestBody UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdJSONBody
-
-// UpdateResourceSecretsByIdJSONRequestBody defines body for UpdateResourceSecretsById for application/json ContentType.
-type UpdateResourceSecretsByIdJSONRequestBody UpdateResourceSecretsByIdJSONBody
-
-// ResolveConfigurationJSONRequestBody defines body for ResolveConfiguration for application/json ContentType.
-type ResolveConfigurationJSONRequestBody ResolveConfigurationJSONBody
-
-// ConnectIntegrationResourceToProjectJSONRequestBody defines body for ConnectIntegrationResourceToProject for application/json ContentType.
-type ConnectIntegrationResourceToProjectJSONRequestBody ConnectIntegrationResourceToProjectJSONBody
-
-// ExchangeSsoTokenJSONRequestBody defines body for ExchangeSsoToken for application/json ContentType.
-type ExchangeSsoTokenJSONRequestBody ExchangeSsoTokenJSONBody
-
-// CreateKmsIssuerJSONRequestBody defines body for CreateKmsIssuer for application/json ContentType.
-type CreateKmsIssuerJSONRequestBody CreateKmsIssuerJSONBody
-
-// UpdateKmsIssuerJSONRequestBody defines body for UpdateKmsIssuer for application/json ContentType.
-type UpdateKmsIssuerJSONRequestBody UpdateKmsIssuerJSONBody
-
-// CreateKmsSigningKeyJSONRequestBody defines body for CreateKmsSigningKey for application/json ContentType.
-type CreateKmsSigningKeyJSONRequestBody CreateKmsSigningKeyJSONBody
-
-// ActivateKmsSigningKeyJSONRequestBody defines body for ActivateKmsSigningKey for application/json ContentType.
-type ActivateKmsSigningKeyJSONRequestBody ActivateKmsSigningKeyJSONBody
-
-// CreateKmsIssuerPolicyJSONRequestBody defines body for CreateKmsIssuerPolicy for application/json ContentType.
-type CreateKmsIssuerPolicyJSONRequestBody CreateKmsIssuerPolicyJSONBody
-
-// UpdateKmsIssuerPolicyJSONRequestBody defines body for UpdateKmsIssuerPolicy for application/json ContentType.
-type UpdateKmsIssuerPolicyJSONRequestBody UpdateKmsIssuerPolicyJSONBody
-
-// SignKmsMessageJSONRequestBody defines body for SignKmsMessage for application/json ContentType.
-type SignKmsMessageJSONRequestBody SignKmsMessageJSONBody
-
-// SignKmsTokenJSONRequestBody defines body for SignKmsToken for application/json ContentType.
-type SignKmsTokenJSONRequestBody SignKmsTokenJSONBody
-
-// CreateConfigurableLogDrainJSONRequestBody defines body for CreateConfigurableLogDrain for application/json ContentType.
-type CreateConfigurableLogDrainJSONRequestBody CreateConfigurableLogDrainJSONBody
-
-// CreateMicrofrontendsGroupWithApplicationsJSONRequestBody defines body for CreateMicrofrontendsGroupWithApplications for application/json ContentType.
-type CreateMicrofrontendsGroupWithApplicationsJSONRequestBody CreateMicrofrontendsGroupWithApplicationsJSONBody
-
-// CreatePrivateLinkEndpointJSONRequestBody defines body for CreatePrivateLinkEndpoint for application/json ContentType.
-type CreatePrivateLinkEndpointJSONRequestBody CreatePrivateLinkEndpointJSONBody
-
-// UpdatePrivateLinkEndpointJSONRequestBody defines body for UpdatePrivateLinkEndpoint for application/json ContentType.
-type UpdatePrivateLinkEndpointJSONRequestBody UpdatePrivateLinkEndpointJSONBody
-
-// UpdateObservabilityConfigurationProjectJSONRequestBody defines body for UpdateObservabilityConfigurationProject for application/json ContentType.
-type UpdateObservabilityConfigurationProjectJSONRequestBody UpdateObservabilityConfigurationProjectJSONBody
-
-// CreateOrganizationJSONRequestBody defines body for CreateOrganization for application/json ContentType.
-type CreateOrganizationJSONRequestBody CreateOrganizationJSONBody
-
-// UpdateOrganizationJSONRequestBody defines body for UpdateOrganization for application/json ContentType.
-type UpdateOrganizationJSONRequestBody UpdateOrganizationJSONBody
-
-// PutOrganizationDsyncGroupJSONRequestBody defines body for PutOrganizationDsyncGroup for application/json ContentType.
-type PutOrganizationDsyncGroupJSONRequestBody PutOrganizationDsyncGroupJSONBody
-
-// AddOrganizationTeamJSONRequestBody defines body for AddOrganizationTeam for application/json ContentType.
-type AddOrganizationTeamJSONRequestBody AddOrganizationTeamJSONBody
-
-// PutOrganizationTeamDsyncJSONRequestBody defines body for PutOrganizationTeamDsync for application/json ContentType.
-type PutOrganizationTeamDsyncJSONRequestBody PutOrganizationTeamDsyncJSONBody
-
-// CreatePerimeterJSONRequestBody defines body for CreatePerimeter for application/json ContentType.
-type CreatePerimeterJSONRequestBody CreatePerimeterJSONBody
-
-// PutPerimeterJSONRequestBody defines body for PutPerimeter for application/json ContentType.
-type PutPerimeterJSONRequestBody PutPerimeterJSONBody
-
-// RenamePerimeterJSONRequestBody defines body for RenamePerimeter for application/json ContentType.
-type RenamePerimeterJSONRequestBody RenamePerimeterJSONBody
-
-// RollbackPerimeterJSONRequestBody defines body for RollbackPerimeter for application/json ContentType.
-type RollbackPerimeterJSONRequestBody RollbackPerimeterJSONBody
-
-// CreateTraceSessionJSONRequestBody defines body for CreateTraceSession for application/json ContentType.
-type CreateTraceSessionJSONRequestBody CreateTraceSessionJSONBody
-
-// PutProjectDaemonInstancesJSONRequestBody defines body for PutProjectDaemonInstances for application/json ContentType.
-type PutProjectDaemonInstancesJSONRequestBody PutProjectDaemonInstancesJSONBody
-
-// MoveProjectDomainJSONRequestBody defines body for MoveProjectDomain for application/json ContentType.
-type MoveProjectDomainJSONRequestBody MoveProjectDomainJSONBody
-
-// BatchRemoveProjectEnvJSONRequestBody defines body for BatchRemoveProjectEnv for application/json ContentType.
-type BatchRemoveProjectEnvJSONRequestBody BatchRemoveProjectEnvJSONBody
-
-// AddProjectMemberJSONRequestBody defines body for AddProjectMember for application/json ContentType.
-type AddProjectMemberJSONRequestBody AddProjectMemberJSONBody
-
-// UpdateProjectProtectionBypassJSONRequestBody defines body for UpdateProjectProtectionBypass for application/json ContentType.
-type UpdateProjectProtectionBypassJSONRequestBody UpdateProjectProtectionBypassJSONBody
-
-// ApproveRollingReleaseStageJSONRequestBody defines body for ApproveRollingReleaseStage for application/json ContentType.
-type ApproveRollingReleaseStageJSONRequestBody ApproveRollingReleaseStageJSONBody
-
-// CompleteRollingReleaseJSONRequestBody defines body for CompleteRollingRelease for application/json ContentType.
-type CompleteRollingReleaseJSONRequestBody CompleteRollingReleaseJSONBody
-
-// StartRollingReleaseJSONRequestBody defines body for StartRollingRelease for application/json ContentType.
-type StartRollingReleaseJSONRequestBody StartRollingReleaseJSONBody
-
-// UpdateStaticIpsJSONRequestBody defines body for UpdateStaticIps for application/json ContentType.
-type UpdateStaticIpsJSONRequestBody UpdateStaticIpsJSONBody
-
-// GetProjectTokenJSONRequestBody defines body for GetProjectToken for application/json ContentType.
-type GetProjectTokenJSONRequestBody GetProjectTokenJSONBody
-
-// CreateFlagsProjectConnectionJSONRequestBody defines body for CreateFlagsProjectConnection for application/json ContentType.
-type CreateFlagsProjectConnectionJSONRequestBody CreateFlagsProjectConnectionJSONBody
-
-// CreateFlagJSONRequestBody defines body for CreateFlag for application/json ContentType.
-type CreateFlagJSONRequestBody CreateFlagJSONBody
-
-// UpdateFlagJSONRequestBody defines body for UpdateFlag for application/json ContentType.
-type UpdateFlagJSONRequestBody UpdateFlagJSONBody
-
-// LookupFlagLabelsJSONRequestBody defines body for LookupFlagLabels for application/json ContentType.
-type LookupFlagLabelsJSONRequestBody LookupFlagLabelsJSONBody
-
-// SignFlagOverridesJSONRequestBody defines body for SignFlagOverrides for application/json ContentType.
-type SignFlagOverridesJSONRequestBody SignFlagOverridesJSONBody
-
-// CreateSdkKeyJSONRequestBody defines body for CreateSdkKey for application/json ContentType.
-type CreateSdkKeyJSONRequestBody CreateSdkKeyJSONBody
-
-// CreateFlagSegmentJSONRequestBody defines body for CreateFlagSegment for application/json ContentType.
-type CreateFlagSegmentJSONRequestBody CreateFlagSegmentJSONBody
-
-// UpdateFlagSegmentJSONRequestBody defines body for UpdateFlagSegment for application/json ContentType.
-type UpdateFlagSegmentJSONRequestBody UpdateFlagSegmentJSONBody
-
-// UpdateFlagSettingsJSONRequestBody defines body for UpdateFlagSettings for application/json ContentType.
-type UpdateFlagSettingsJSONRequestBody UpdateFlagSettingsJSONBody
-
-// UpdateMicrofrontendsJSONRequestBody defines body for UpdateMicrofrontends for application/json ContentType.
-type UpdateMicrofrontendsJSONRequestBody UpdateMicrofrontendsJSONBody
-
-// UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionJSONRequestBody defines body for UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription for application/json ContentType.
-type UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionJSONRequestBody UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionJSONBody
-
-// DeleteRoutesJSONRequestBody defines body for DeleteRoutes for application/json ContentType.
-type DeleteRoutesJSONRequestBody DeleteRoutesJSONBody
-
-// AddRouteJSONRequestBody defines body for AddRoute for application/json ContentType.
-type AddRouteJSONRequestBody AddRouteJSONBody
-
-// StageRoutesJSONRequestBody defines body for StageRoutes for application/json ContentType.
-type StageRoutesJSONRequestBody StageRoutesJSONBody
-
-// GenerateRouteJSONRequestBody defines body for GenerateRoute for application/json ContentType.
-type GenerateRouteJSONRequestBody GenerateRouteJSONBody
-
-// UpdateRouteVersionsJSONRequestBody defines body for UpdateRouteVersions for application/json ContentType.
-type UpdateRouteVersionsJSONRequestBody UpdateRouteVersionsJSONBody
-
-// EditRouteJSONRequestBody defines body for EditRoute for application/json ContentType.
-type EditRouteJSONRequestBody EditRouteJSONBody
-
-// GetBulkAvailabilityJSONRequestBody defines body for GetBulkAvailability for application/json ContentType.
-type GetBulkAvailabilityJSONRequestBody GetBulkAvailabilityJSONBody
-
-// BuyDomainsJSONRequestBody defines body for BuyDomains for application/json ContentType.
-type BuyDomainsJSONRequestBody BuyDomainsJSONBody
-
-// GetBulkPriceJSONRequestBody defines body for GetBulkPrice for application/json ContentType.
-type GetBulkPriceJSONRequestBody GetBulkPriceJSONBody
-
-// SearchDomainsJSONRequestBody defines body for SearchDomains for application/json ContentType.
-type SearchDomainsJSONRequestBody SearchDomainsJSONBody
-
-// UpdateDomainAutoRenewJSONRequestBody defines body for UpdateDomainAutoRenew for application/json ContentType.
-type UpdateDomainAutoRenewJSONRequestBody UpdateDomainAutoRenewJSONBody
-
-// BuySingleDomainJSONRequestBody defines body for BuySingleDomain for application/json ContentType.
-type BuySingleDomainJSONRequestBody BuySingleDomainJSONBody
-
-// UpdateDomainNameserversJSONRequestBody defines body for UpdateDomainNameservers for application/json ContentType.
-type UpdateDomainNameserversJSONRequestBody UpdateDomainNameserversJSONBody
-
-// RenewDomainJSONRequestBody defines body for RenewDomain for application/json ContentType.
-type RenewDomainJSONRequestBody RenewDomainJSONBody
-
-// TransferInDomainJSONRequestBody defines body for TransferInDomain for application/json ContentType.
-type TransferInDomainJSONRequestBody TransferInDomainJSONBody
-
-// UpdateAttackChallengeModeJSONRequestBody defines body for UpdateAttackChallengeMode for application/json ContentType.
-type UpdateAttackChallengeModeJSONRequestBody UpdateAttackChallengeModeJSONBody
-
-// RemoveBypassIpJSONRequestBody defines body for RemoveBypassIp for application/json ContentType.
-type RemoveBypassIpJSONRequestBody RemoveBypassIpJSONBody
-
-// AddBypassIpJSONRequestBody defines body for AddBypassIp for application/json ContentType.
-type AddBypassIpJSONRequestBody AddBypassIpJSONBody
-
-// UpdateFirewallConfigJSONRequestBody defines body for UpdateFirewallConfig for application/json ContentType.
-type UpdateFirewallConfigJSONRequestBody UpdateFirewallConfigJSONBody
-
-// PutFirewallConfigJSONRequestBody defines body for PutFirewallConfig for application/json ContentType.
-type PutFirewallConfigJSONRequestBody PutFirewallConfigJSONBody
-
-// CreateIntegrationStoreDirectJSONRequestBody defines body for CreateIntegrationStoreDirect for application/json ContentType.
-type CreateIntegrationStoreDirectJSONRequestBody CreateIntegrationStoreDirectJSONBody
-
-// CreateTeamJSONRequestBody defines body for CreateTeam for application/json ContentType.
-type CreateTeamJSONRequestBody CreateTeamJSONBody
-
-// DeleteTeamJSONRequestBody defines body for DeleteTeam for application/json ContentType.
-type DeleteTeamJSONRequestBody DeleteTeamJSONBody
-
-// PostTeamDsyncRolesJSONRequestBody defines body for PostTeamDsyncRoles for application/json ContentType.
-type PostTeamDsyncRolesJSONRequestBody PostTeamDsyncRolesJSONBody
-
-// JoinTeamJSONRequestBody defines body for JoinTeam for application/json ContentType.
-type JoinTeamJSONRequestBody JoinTeamJSONBody
-
-// UpdateTeamMemberJSONRequestBody defines body for UpdateTeamMember for application/json ContentType.
-type UpdateTeamMemberJSONRequestBody UpdateTeamMemberJSONBody
-
-// UpdateMicrofrontendsGroupJSONRequestBody defines body for UpdateMicrofrontendsGroup for application/json ContentType.
-type UpdateMicrofrontendsGroupJSONRequestBody UpdateMicrofrontendsGroupJSONBody
-
-// RequestAccessToTeamJSONRequestBody defines body for RequestAccessToTeam for application/json ContentType.
-type RequestAccessToTeamJSONRequestBody RequestAccessToTeamJSONBody
-
-// RequestDeleteJSONRequestBody defines body for RequestDelete for application/json ContentType.
-type RequestDeleteJSONRequestBody RequestDeleteJSONBody
-
-// CreateRepositoryJSONRequestBody defines body for CreateRepository for application/json ContentType.
-type CreateRepositoryJSONRequestBody CreateRepositoryJSONBody
-
-// RemoveRepositoryPermissionJSONRequestBody defines body for RemoveRepositoryPermission for application/json ContentType.
-type RemoveRepositoryPermissionJSONRequestBody RemoveRepositoryPermissionJSONBody
-
-// AddRepositoryPermissionJSONRequestBody defines body for AddRepositoryPermission for application/json ContentType.
-type AddRepositoryPermissionJSONRequestBody AddRepositoryPermissionJSONBody
-
-// UpdateVercelCiRepositorySettingsJSONRequestBody defines body for UpdateVercelCiRepositorySettings for application/json ContentType.
-type UpdateVercelCiRepositorySettingsJSONRequestBody UpdateVercelCiRepositorySettingsJSONBody
-
-// CreateVercelCiTaskAnalysisJSONRequestBody defines body for CreateVercelCiTaskAnalysis for application/json ContentType.
-type CreateVercelCiTaskAnalysisJSONRequestBody CreateVercelCiTaskAnalysisJSONBody
-
-// CreateVercelCiTaskConfigurationPullRequestJSONRequestBody defines body for CreateVercelCiTaskConfigurationPullRequest for application/json ContentType.
-type CreateVercelCiTaskConfigurationPullRequestJSONRequestBody CreateVercelCiTaskConfigurationPullRequestJSONBody
-
-// CreateWebhookJSONRequestBody defines body for CreateWebhook for application/json ContentType.
-type CreateWebhookJSONRequestBody CreateWebhookJSONBody
-
-// AddProjectDomainJSONRequestBody defines body for AddProjectDomain for application/json ContentType.
-type AddProjectDomainJSONRequestBody AddProjectDomainJSONBody
-
-// CreateProjectEnvJSONRequestBody defines body for CreateProjectEnv for application/json ContentType.
-type CreateProjectEnvJSONRequestBody CreateProjectEnvJSONBody
-
-// CreateProjectJSONRequestBody defines body for CreateProject for application/json ContentType.
-type CreateProjectJSONRequestBody CreateProjectJSONBody
-
-// CreateDeploymentJSONRequestBody defines body for CreateDeployment for application/json ContentType.
-type CreateDeploymentJSONRequestBody CreateDeploymentJSONBody
-
-// UpdateConnectorJSONRequestBody defines body for UpdateConnector for application/json ContentType.
-type UpdateConnectorJSONRequestBody = ConnectUpdateConnectorRequest
-
-// CreateDeploymentCheckRunJSONRequestBody defines body for CreateDeploymentCheckRun for application/json ContentType.
-type CreateDeploymentCheckRunJSONRequestBody CreateDeploymentCheckRunJSONBody
-
-// UpdateDeploymentCheckRunJSONRequestBody defines body for UpdateDeploymentCheckRun for application/json ContentType.
-type UpdateDeploymentCheckRunJSONRequestBody UpdateDeploymentCheckRunJSONBody
-
-// AssignAliasJSONRequestBody defines body for AssignAlias for application/json ContentType.
-type AssignAliasJSONRequestBody AssignAliasJSONBody
-
-// CreateRecordJSONRequestBody defines body for CreateRecord for application/json ContentType.
-type CreateRecordJSONRequestBody CreateRecordJSONBody
-
-// CreateLogDrainJSONRequestBody defines body for CreateLogDrain for application/json ContentType.
-type CreateLogDrainJSONRequestBody CreateLogDrainJSONBody
-
-// CreateObservabilityQueryJSONRequestBody defines body for CreateObservabilityQuery for application/json ContentType.
-type CreateObservabilityQueryJSONRequestBody CreateObservabilityQueryJSONBody
-
-// CreateProjectCheckJSONRequestBody defines body for CreateProjectCheck for application/json ContentType.
-type CreateProjectCheckJSONRequestBody CreateProjectCheckJSONBody
