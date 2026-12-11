@@ -4034,6 +4034,7 @@ const (
 	InvitedTeamMemberTeamPermissionsAiGatewayTranscriptsManager InvitedTeamMemberTeamPermissions = "AiGatewayTranscriptsManager"
 	InvitedTeamMemberTeamPermissionsAiGatewayTranscriptsViewer  InvitedTeamMemberTeamPermissions = "AiGatewayTranscriptsViewer"
 	InvitedTeamMemberTeamPermissionsAiGatewayUser               InvitedTeamMemberTeamPermissions = "AiGatewayUser"
+	InvitedTeamMemberTeamPermissionsAiTranscriptsFromTeamViewer InvitedTeamMemberTeamPermissions = "AiTranscriptsFromTeamViewer"
 	InvitedTeamMemberTeamPermissionsConnectorManager            InvitedTeamMemberTeamPermissions = "ConnectorManager"
 	InvitedTeamMemberTeamPermissionsConnectorProjectDeveloper   InvitedTeamMemberTeamPermissions = "ConnectorProjectDeveloper"
 	InvitedTeamMemberTeamPermissionsCreateProject               InvitedTeamMemberTeamPermissions = "CreateProject"
@@ -4064,6 +4065,8 @@ func (e InvitedTeamMemberTeamPermissions) Valid() bool {
 	case InvitedTeamMemberTeamPermissionsAiGatewayTranscriptsViewer:
 		return true
 	case InvitedTeamMemberTeamPermissionsAiGatewayUser:
+		return true
+	case InvitedTeamMemberTeamPermissionsAiTranscriptsFromTeamViewer:
 		return true
 	case InvitedTeamMemberTeamPermissionsConnectorManager:
 		return true
@@ -4299,6 +4302,7 @@ const (
 	ListEventTypeNameAiAgentUsageBillingConsent                          ListEventTypeName = "ai-agent-usage-billing-consent"
 	ListEventTypeNameAiAlertInvestigation                                ListEventTypeName = "ai-alert-investigation"
 	ListEventTypeNameAiCodeReview                                        ListEventTypeName = "ai-code-review"
+	ListEventTypeNameAiCodeReviewScope                                   ListEventTypeName = "ai-code-review-scope"
 	ListEventTypeNameAiGatewayAccessPolicyCreated                        ListEventTypeName = "ai-gateway-access-policy-created"
 	ListEventTypeNameAiGatewayAccessPolicyDeleted                        ListEventTypeName = "ai-gateway-access-policy-deleted"
 	ListEventTypeNameAiGatewayAccessPolicyMemberAdded                    ListEventTypeName = "ai-gateway-access-policy-member-added"
@@ -4398,6 +4402,7 @@ const (
 	ListEventTypeNameAliasUserScopedAccessRequested                      ListEventTypeName = "alias-user-scoped-access-requested"
 	ListEventTypeNameAliasUserScopedAccessRevoked                        ListEventTypeName = "alias-user-scoped-access-revoked"
 	ListEventTypeNameAliasesAssigned                                     ListEventTypeName = "aliases-assigned"
+	ListEventTypeNameApiKeyUpdated                                       ListEventTypeName = "api-key-updated"
 	ListEventTypeNameAttackModeDisabled                                  ListEventTypeName = "attack-mode-disabled"
 	ListEventTypeNameAttackModeEnabled                                   ListEventTypeName = "attack-mode-enabled"
 	ListEventTypeNameAuditLogExportDownloaded                            ListEventTypeName = "audit-log-export-downloaded"
@@ -5221,6 +5226,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameAiCodeReview:
 		return true
+	case ListEventTypeNameAiCodeReviewScope:
+		return true
 	case ListEventTypeNameAiGatewayAccessPolicyCreated:
 		return true
 	case ListEventTypeNameAiGatewayAccessPolicyDeleted:
@@ -5418,6 +5425,8 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameAliasUserScopedAccessRevoked:
 		return true
 	case ListEventTypeNameAliasesAssigned:
+		return true
+	case ListEventTypeNameApiKeyUpdated:
 		return true
 	case ListEventTypeNameAttackModeDisabled:
 		return true
@@ -6960,6 +6969,7 @@ const (
 	ListEventTypeReplacedByAiAgentUsageBillingConsent                          ListEventTypeReplacedBy = "ai-agent-usage-billing-consent"
 	ListEventTypeReplacedByAiAlertInvestigation                                ListEventTypeReplacedBy = "ai-alert-investigation"
 	ListEventTypeReplacedByAiCodeReview                                        ListEventTypeReplacedBy = "ai-code-review"
+	ListEventTypeReplacedByAiCodeReviewScope                                   ListEventTypeReplacedBy = "ai-code-review-scope"
 	ListEventTypeReplacedByAiGatewayAccessPolicyCreated                        ListEventTypeReplacedBy = "ai-gateway-access-policy-created"
 	ListEventTypeReplacedByAiGatewayAccessPolicyDeleted                        ListEventTypeReplacedBy = "ai-gateway-access-policy-deleted"
 	ListEventTypeReplacedByAiGatewayAccessPolicyMemberAdded                    ListEventTypeReplacedBy = "ai-gateway-access-policy-member-added"
@@ -7059,6 +7069,7 @@ const (
 	ListEventTypeReplacedByAliasUserScopedAccessRequested                      ListEventTypeReplacedBy = "alias-user-scoped-access-requested"
 	ListEventTypeReplacedByAliasUserScopedAccessRevoked                        ListEventTypeReplacedBy = "alias-user-scoped-access-revoked"
 	ListEventTypeReplacedByAliasesAssigned                                     ListEventTypeReplacedBy = "aliases-assigned"
+	ListEventTypeReplacedByApiKeyUpdated                                       ListEventTypeReplacedBy = "api-key-updated"
 	ListEventTypeReplacedByAttackModeDisabled                                  ListEventTypeReplacedBy = "attack-mode-disabled"
 	ListEventTypeReplacedByAttackModeEnabled                                   ListEventTypeReplacedBy = "attack-mode-enabled"
 	ListEventTypeReplacedByAuditLogExportDownloaded                            ListEventTypeReplacedBy = "audit-log-export-downloaded"
@@ -7882,6 +7893,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByAiCodeReview:
 		return true
+	case ListEventTypeReplacedByAiCodeReviewScope:
+		return true
 	case ListEventTypeReplacedByAiGatewayAccessPolicyCreated:
 		return true
 	case ListEventTypeReplacedByAiGatewayAccessPolicyDeleted:
@@ -8079,6 +8092,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByAliasUserScopedAccessRevoked:
 		return true
 	case ListEventTypeReplacedByAliasesAssigned:
+		return true
+	case ListEventTypeReplacedByApiKeyUpdated:
 		return true
 	case ListEventTypeReplacedByAttackModeDisabled:
 		return true
@@ -11012,6 +11027,7 @@ const (
 	TeamDefaultRolesTeamPermissionsAiGatewayTranscriptsManager TeamDefaultRolesTeamPermissions = "AiGatewayTranscriptsManager"
 	TeamDefaultRolesTeamPermissionsAiGatewayTranscriptsViewer  TeamDefaultRolesTeamPermissions = "AiGatewayTranscriptsViewer"
 	TeamDefaultRolesTeamPermissionsAiGatewayUser               TeamDefaultRolesTeamPermissions = "AiGatewayUser"
+	TeamDefaultRolesTeamPermissionsAiTranscriptsFromTeamViewer TeamDefaultRolesTeamPermissions = "AiTranscriptsFromTeamViewer"
 	TeamDefaultRolesTeamPermissionsConnectorManager            TeamDefaultRolesTeamPermissions = "ConnectorManager"
 	TeamDefaultRolesTeamPermissionsConnectorProjectDeveloper   TeamDefaultRolesTeamPermissions = "ConnectorProjectDeveloper"
 	TeamDefaultRolesTeamPermissionsCreateProject               TeamDefaultRolesTeamPermissions = "CreateProject"
@@ -11042,6 +11058,8 @@ func (e TeamDefaultRolesTeamPermissions) Valid() bool {
 	case TeamDefaultRolesTeamPermissionsAiGatewayTranscriptsViewer:
 		return true
 	case TeamDefaultRolesTeamPermissionsAiGatewayUser:
+		return true
+	case TeamDefaultRolesTeamPermissionsAiTranscriptsFromTeamViewer:
 		return true
 	case TeamDefaultRolesTeamPermissionsConnectorManager:
 		return true
@@ -11729,6 +11747,7 @@ const (
 	TeamMembershipTeamPermissionsAiGatewayTranscriptsManager TeamMembershipTeamPermissions = "AiGatewayTranscriptsManager"
 	TeamMembershipTeamPermissionsAiGatewayTranscriptsViewer  TeamMembershipTeamPermissions = "AiGatewayTranscriptsViewer"
 	TeamMembershipTeamPermissionsAiGatewayUser               TeamMembershipTeamPermissions = "AiGatewayUser"
+	TeamMembershipTeamPermissionsAiTranscriptsFromTeamViewer TeamMembershipTeamPermissions = "AiTranscriptsFromTeamViewer"
 	TeamMembershipTeamPermissionsConnectorManager            TeamMembershipTeamPermissions = "ConnectorManager"
 	TeamMembershipTeamPermissionsConnectorProjectDeveloper   TeamMembershipTeamPermissions = "ConnectorProjectDeveloper"
 	TeamMembershipTeamPermissionsCreateProject               TeamMembershipTeamPermissions = "CreateProject"
@@ -11759,6 +11778,8 @@ func (e TeamMembershipTeamPermissions) Valid() bool {
 	case TeamMembershipTeamPermissionsAiGatewayTranscriptsViewer:
 		return true
 	case TeamMembershipTeamPermissionsAiGatewayUser:
+		return true
+	case TeamMembershipTeamPermissionsAiTranscriptsFromTeamViewer:
 		return true
 	case TeamMembershipTeamPermissionsConnectorManager:
 		return true
@@ -12050,6 +12071,7 @@ const (
 	TeamSamlRoles1TeamPermissionsAiGatewayTranscriptsManager TeamSamlRoles1TeamPermissions = "AiGatewayTranscriptsManager"
 	TeamSamlRoles1TeamPermissionsAiGatewayTranscriptsViewer  TeamSamlRoles1TeamPermissions = "AiGatewayTranscriptsViewer"
 	TeamSamlRoles1TeamPermissionsAiGatewayUser               TeamSamlRoles1TeamPermissions = "AiGatewayUser"
+	TeamSamlRoles1TeamPermissionsAiTranscriptsFromTeamViewer TeamSamlRoles1TeamPermissions = "AiTranscriptsFromTeamViewer"
 	TeamSamlRoles1TeamPermissionsConnectorManager            TeamSamlRoles1TeamPermissions = "ConnectorManager"
 	TeamSamlRoles1TeamPermissionsConnectorProjectDeveloper   TeamSamlRoles1TeamPermissions = "ConnectorProjectDeveloper"
 	TeamSamlRoles1TeamPermissionsCreateProject               TeamSamlRoles1TeamPermissions = "CreateProject"
@@ -12080,6 +12102,8 @@ func (e TeamSamlRoles1TeamPermissions) Valid() bool {
 	case TeamSamlRoles1TeamPermissionsAiGatewayTranscriptsViewer:
 		return true
 	case TeamSamlRoles1TeamPermissionsAiGatewayUser:
+		return true
+	case TeamSamlRoles1TeamPermissionsAiTranscriptsFromTeamViewer:
 		return true
 	case TeamSamlRoles1TeamPermissionsConnectorManager:
 		return true
@@ -12485,6 +12509,7 @@ const (
 	TeamLimitedMembershipTeamPermissionsAiGatewayTranscriptsManager TeamLimitedMembershipTeamPermissions = "AiGatewayTranscriptsManager"
 	TeamLimitedMembershipTeamPermissionsAiGatewayTranscriptsViewer  TeamLimitedMembershipTeamPermissions = "AiGatewayTranscriptsViewer"
 	TeamLimitedMembershipTeamPermissionsAiGatewayUser               TeamLimitedMembershipTeamPermissions = "AiGatewayUser"
+	TeamLimitedMembershipTeamPermissionsAiTranscriptsFromTeamViewer TeamLimitedMembershipTeamPermissions = "AiTranscriptsFromTeamViewer"
 	TeamLimitedMembershipTeamPermissionsConnectorManager            TeamLimitedMembershipTeamPermissions = "ConnectorManager"
 	TeamLimitedMembershipTeamPermissionsConnectorProjectDeveloper   TeamLimitedMembershipTeamPermissions = "ConnectorProjectDeveloper"
 	TeamLimitedMembershipTeamPermissionsCreateProject               TeamLimitedMembershipTeamPermissions = "CreateProject"
@@ -12515,6 +12540,8 @@ func (e TeamLimitedMembershipTeamPermissions) Valid() bool {
 	case TeamLimitedMembershipTeamPermissionsAiGatewayTranscriptsViewer:
 		return true
 	case TeamLimitedMembershipTeamPermissionsAiGatewayUser:
+		return true
+	case TeamLimitedMembershipTeamPermissionsAiTranscriptsFromTeamViewer:
 		return true
 	case TeamLimitedMembershipTeamPermissionsConnectorManager:
 		return true
@@ -19977,27 +20004,6 @@ func (e UserEventPayload236NewPlan) Valid() bool {
 	case UserEventPayload236NewPlanHobby:
 		return true
 	case UserEventPayload236NewPlanPro:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload236PreviousPlan.
-const (
-	UserEventPayload236PreviousPlanEnterprise UserEventPayload236PreviousPlan = "enterprise"
-	UserEventPayload236PreviousPlanHobby      UserEventPayload236PreviousPlan = "hobby"
-	UserEventPayload236PreviousPlanPro        UserEventPayload236PreviousPlan = "pro"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload236PreviousPlan enum.
-func (e UserEventPayload236PreviousPlan) Valid() bool {
-	switch e {
-	case UserEventPayload236PreviousPlanEnterprise:
-		return true
-	case UserEventPayload236PreviousPlanHobby:
-		return true
-	case UserEventPayload236PreviousPlanPro:
 		return true
 	default:
 		return false

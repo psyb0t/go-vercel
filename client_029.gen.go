@@ -10,6 +10,1843 @@ import (
 	"strings"
 )
 
+// ParseGetEdgeConfigBackupsResponse parses an HTTP response from a GetEdgeConfigBackupsWithResponse call
+func ParseGetEdgeConfigBackupsResponse(rsp *http.Response) (*GetEdgeConfigBackupsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEdgeConfigBackupsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Backups []struct {
+				Id           string  `json:"id"`
+				LastModified float32 `json:"lastModified"`
+				Metadata     *struct {
+					ItemsBytes *float32 `json:"itemsBytes,omitempty"`
+					ItemsCount *float32 `json:"itemsCount,omitempty"`
+					UpdatedAt  *string  `json:"updatedAt,omitempty"`
+					UpdatedBy  *string  `json:"updatedBy,omitempty"`
+				} `json:"metadata,omitempty"`
+			} `json:"backups"`
+			Pagination struct {
+				HasNext GetEdgeConfigBackups200JSONResponseBodyPaginationHasNext `json:"hasNext"`
+				Next    *string                                                  `json:"next,omitempty"`
+			} `json:"pagination"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEdgeConfigBackupResponse parses an HTTP response from a GetEdgeConfigBackupWithResponse call
+func ParseGetEdgeConfigBackupResponse(rsp *http.Response) (*GetEdgeConfigBackupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEdgeConfigBackupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetEdgeConfigBackup200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseRestoreEdgeConfigBackupResponse parses an HTTP response from a RestoreEdgeConfigBackupWithResponse call
+func ParseRestoreEdgeConfigBackupResponse(rsp *http.Response) (*RestoreEdgeConfigBackupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RestoreEdgeConfigBackupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Digest         string                                           `json:"digest"`
+			PreviousDigest string                                           `json:"previousDigest"`
+			RestoredFrom   string                                           `json:"restoredFrom"`
+			Status         RestoreEdgeConfigBackup200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 412:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEdgeConfigItemResponse parses an HTTP response from a GetEdgeConfigItemWithResponse call
+func ParseGetEdgeConfigItemResponse(rsp *http.Response) (*GetEdgeConfigItemResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEdgeConfigItemResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GlobalConfigItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEdgeConfigItemsResponse parses an HTTP response from a GetEdgeConfigItemsWithResponse call
+func ParseGetEdgeConfigItemsResponse(rsp *http.Response) (*GetEdgeConfigItemsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEdgeConfigItemsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []GlobalConfigItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchEdgeConfigItemsResponse parses an HTTP response from a PatchEdgeConfigItemsWithResponse call
+func ParsePatchEdgeConfigItemsResponse(rsp *http.Response) (*PatchEdgeConfigItemsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchEdgeConfigItemsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Status string `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 412:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteEdgeConfigSchemaResponse parses an HTTP response from a DeleteEdgeConfigSchemaWithResponse call
+func ParseDeleteEdgeConfigSchemaResponse(rsp *http.Response) (*DeleteEdgeConfigSchemaResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteEdgeConfigSchemaResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetEdgeConfigSchemaResponse parses an HTTP response from a GetEdgeConfigSchemaWithResponse call
+func ParseGetEdgeConfigSchemaResponse(rsp *http.Response) (*GetEdgeConfigSchemaResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEdgeConfigSchemaResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchEdgeConfigSchemaResponse parses an HTTP response from a PatchEdgeConfigSchemaWithResponse call
+func ParsePatchEdgeConfigSchemaResponse(rsp *http.Response) (*PatchEdgeConfigSchemaResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchEdgeConfigSchemaResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseLookupEdgeConfigTokenResponse parses an HTTP response from a LookupEdgeConfigTokenWithResponse call
+func ParseLookupEdgeConfigTokenResponse(rsp *http.Response) (*LookupEdgeConfigTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &LookupEdgeConfigTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GlobalConfigTokenMetadata
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateEdgeConfigTokenResponse parses an HTTP response from a CreateEdgeConfigTokenWithResponse call
+func ParseCreateEdgeConfigTokenResponse(rsp *http.Response) (*CreateEdgeConfigTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateEdgeConfigTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest struct {
+			Id    string `json:"id"`
+			Token string `json:"token"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEdgeConfigTokenResponse parses an HTTP response from a GetEdgeConfigTokenWithResponse call
+func ParseGetEdgeConfigTokenResponse(rsp *http.Response) (*GetEdgeConfigTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEdgeConfigTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GlobalConfigToken
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteEdgeConfigTokensResponse parses an HTTP response from a DeleteEdgeConfigTokensWithResponse call
+func ParseDeleteEdgeConfigTokensResponse(rsp *http.Response) (*DeleteEdgeConfigTokensResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteEdgeConfigTokensResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetEdgeConfigTokensResponse parses an HTTP response from a GetEdgeConfigTokensWithResponse call
+func ParseGetEdgeConfigTokensResponse(rsp *http.Response) (*GetEdgeConfigTokensResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEdgeConfigTokensResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []GlobalConfigToken
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateInstallationResponse parses an HTTP response from a UpdateInstallationWithResponse call
+func ParseUpdateInstallationResponse(rsp *http.Response) (*UpdateInstallationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateInstallationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetAccountInfoResponse parses an HTTP response from a GetAccountInfoWithResponse call
+func ParseGetAccountInfoResponse(rsp *http.Response) (*GetAccountInfoResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAccountInfoResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Contact The best contact for the integration, which can change as team members and their roles change.
+			Contact *struct {
+				Email string  `json:"email"`
+				Name  *string `json:"name,omitempty"`
+			} `json:"contact"`
+
+			// Contacts Up to 3 contacts for the integration. `contact` comes first, followed by the confirmed owners of the team, longest-standing first. For a personal account, the account owner.
+			Contacts []struct {
+				Email string  `json:"email"`
+				Name  *string `json:"name,omitempty"`
+			} `json:"contacts"`
+
+			// Name The name of the team the installation is tied to.
+			Name *string `json:"name,omitempty"`
+
+			// Url A URL linking to the installation in the Vercel Dashboard.
+			Url string `json:"url"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseSubmitBillingDataResponse parses an HTTP response from a SubmitBillingDataWithResponse call
+func ParseSubmitBillingDataResponse(rsp *http.Response) (*SubmitBillingDataResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubmitBillingDataResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseSubmitPrepaymentBalancesResponse parses an HTTP response from a SubmitPrepaymentBalancesWithResponse call
+func ParseSubmitPrepaymentBalancesResponse(rsp *http.Response) (*SubmitPrepaymentBalancesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubmitPrepaymentBalancesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseFinalizeInstallationResponse parses an HTTP response from a FinalizeInstallationWithResponse call
+func ParseFinalizeInstallationResponse(rsp *http.Response) (*FinalizeInstallationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FinalizeInstallationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseSubmitInvoiceResponse parses an HTTP response from a SubmitInvoiceWithResponse call
+func ParseSubmitInvoiceResponse(rsp *http.Response) (*SubmitInvoiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SubmitInvoiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			InvoiceId        *string                               `json:"invoiceId,omitempty"`
+			Test             *SubmitInvoice200JSONResponseBodyTest `json:"test,omitempty"`
+			ValidationErrors *[]string                             `json:"validationErrors,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetInvoiceResponse parses an HTTP response from a GetInvoiceWithResponse call
+func ParseGetInvoiceResponse(rsp *http.Response) (*GetInvoiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInvoiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Created System creation date. ISO 8601 timestamp.
+			Created string `json:"created"`
+
+			// Discounts Invoice discounts.
+			Discounts *[]struct {
+				// Amount Discount amount. A dollar-based decimal string.
+				Amount string `json:"amount"`
+
+				// BillingPlanId Partner's billing plan ID.
+				BillingPlanId string `json:"billingPlanId"`
+
+				// Details Additional discount details.
+				Details *string `json:"details,omitempty"`
+
+				// End Start and end are only needed if different from the period's start/end. ISO 8601 timestamp.
+				End *string `json:"end,omitempty"`
+
+				// Name Discount name.
+				Name string `json:"name"`
+
+				// ResourceId Partner's resource ID. If not specified, indicates installation-wide discount.
+				ResourceId *string `json:"resourceId,omitempty"`
+
+				// Start Start and end are only needed if different from the period's start/end. ISO 8601 timestamp.
+				Start *string `json:"start,omitempty"`
+			} `json:"discounts,omitempty"`
+
+			// ExternalId Partner-supplied Invoice ID, if applicable.
+			ExternalId *string `json:"externalId,omitempty"`
+
+			// InvoiceDate Invoice date. ISO 8601 timestamp.
+			InvoiceDate string `json:"invoiceDate"`
+
+			// InvoiceId Vercel Marketplace Invoice ID.
+			InvoiceId string `json:"invoiceId"`
+
+			// InvoiceNumber User-readable invoice number.
+			InvoiceNumber *string `json:"invoiceNumber,omitempty"`
+
+			// Items Invoice items.
+			Items []struct {
+				// BillingPlanId Partner's billing plan ID.
+				BillingPlanId string `json:"billingPlanId"`
+
+				// Details Additional item details.
+				Details *string `json:"details,omitempty"`
+
+				// End Start and end are only needed if different from the period's start/end. ISO 8601 timestamp.
+				End *string `json:"end,omitempty"`
+
+				// Name Invoice item name.
+				Name string `json:"name"`
+
+				// Price Item price. A dollar-based decimal string.
+				Price string `json:"price"`
+
+				// Quantity Item quantity.
+				Quantity float32 `json:"quantity"`
+
+				// ResourceId Partner's resource ID. If not specified, indicates installation-wide item.
+				ResourceId *string `json:"resourceId,omitempty"`
+
+				// Start Start and end are only needed if different from the period's start/end. ISO 8601 timestamp.
+				Start *string `json:"start,omitempty"`
+
+				// Total Item total. A dollar-based decimal string.
+				Total string `json:"total"`
+
+				// Units Units for item's quantity.
+				Units string `json:"units"`
+			} `json:"items"`
+
+			// Memo Additional memo for the invoice.
+			Memo *string `json:"memo,omitempty"`
+
+			// OutstandingTotal Amount still owed on the invoice, per the payment processor. Can be positive even for states "refunded" or "refund_requested", since a refund does not settle an unpaid remainder. A dollar-based decimal string. Absent when no payment data is available yet.
+			OutstandingTotal *string `json:"outstandingTotal,omitempty"`
+
+			// PaidAt Moment the invoice was paid. ISO 8601 timestamp.
+			PaidAt *string `json:"paidAt,omitempty"`
+
+			// PaidTotal Total amount paid and retained: payments received minus refunds applied. A dollar-based decimal string. Absent when no payment data is available yet.
+			PaidTotal *string `json:"paidTotal,omitempty"`
+
+			// PendingRefundTotal Requested refund amount not yet applied by the payment processor: "refundTotal" minus "refundedTotal". A dollar-based decimal string. Only present when a refund was requested or applied.
+			PendingRefundTotal *string `json:"pendingRefundTotal,omitempty"`
+
+			// Period Subscription period for this billing cycle. ISO 8601 timestamps.
+			Period struct {
+				End   string `json:"end"`
+				Start string `json:"start"`
+			} `json:"period"`
+
+			// RefundReason The reason for refund. Only present when a refund has been requested.
+			RefundReason *string `json:"refundReason,omitempty"`
+
+			// RefundTotal Total refund amount requested. Only present when a refund has been requested. A dollar-based decimal string.
+			RefundTotal *string `json:"refundTotal,omitempty"`
+
+			// RefundedAt Most recent moment the invoice was refunded. ISO 8601 timestamp.
+			RefundedAt *string `json:"refundedAt,omitempty"`
+
+			// RefundedTotal Total refund amount applied by the payment processor, on the same pre-tax basis as "refundTotal". Counts both money returned and debt cancelled on unpaid invoices. May be lower than "refundTotal", which is the requested amount. A dollar-based decimal string. Only present when a refund was requested or applied.
+			RefundedTotal *string `json:"refundedTotal,omitempty"`
+
+			// State Invoice state. Reports the payment state of the invoice; refund progress is reported separately via "refundedTotal" and "pendingRefundTotal". The states "refunded" and "refund_requested" only appear when the payment state cannot be determined.
+			State GetInvoice200JSONResponseBodyState `json:"state"`
+
+			// Test Whether the invoice is in the testmode (no real transaction created).
+			Test *GetInvoice200JSONResponseBodyTest `json:"test,omitempty"`
+
+			// Total Invoice total amount. A dollar-based decimal string.
+			Total string `json:"total"`
+
+			// Updated System update date. ISO 8601 timestamp.
+			Updated string `json:"updated"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 429:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateInvoiceResponse parses an HTTP response from a UpdateInvoiceWithResponse call
+func ParseUpdateInvoiceResponse(rsp *http.Response) (*UpdateInvoiceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateInvoiceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseRevokeInstallationCredentialResponse parses an HTTP response from a RevokeInstallationCredentialWithResponse call
+func ParseRevokeInstallationCredentialResponse(rsp *http.Response) (*RevokeInstallationCredentialResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeInstallationCredentialResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			AlreadyRevoked RevokeInstallationCredential200JSONResponseBodyAlreadyRevoked `json:"already_revoked"`
+			Revoked        RevokeInstallationCredential200JSONResponseBodyRevoked        `json:"revoked"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseRotateInstallationCredentialResponse parses an HTTP response from a RotateInstallationCredentialWithResponse call
+func ParseRotateInstallationCredentialResponse(rsp *http.Response) (*RotateInstallationCredentialResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RotateInstallationCredentialResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			AccessToken string                                                   `json:"access_token"`
+			ExpiresIn   float32                                                  `json:"expires_in"`
+			Scope       string                                                   `json:"scope"`
+			TokenType   RotateInstallationCredential200JSONResponseBodyTokenType `json:"token_type"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateEventResponse parses an HTTP response from a CreateEventWithResponse call
+func ParseCreateEventResponse(rsp *http.Response) (*CreateEventResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateEventResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetMemberResponse parses an HTTP response from a GetMemberWithResponse call
+func ParseGetMemberResponse(rsp *http.Response) (*GetMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			GlobalUserId *string `json:"globalUserId,omitempty"`
+			Id           string  `json:"id"`
+
+			// Role "The `ADMIN` role, by default, is provided to users capable of installing integrations, while the `USER` role can be granted to Vercel users with the Vercel `Billing` or Vercel `Viewer` role, which are considered to be Read-Only roles."
+			Role      GetMember200JSONResponseBodyRole `json:"role"`
+			UserEmail *string                          `json:"userEmail,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateResourceSecretsResponse parses an HTTP response from a UpdateResourceSecretsWithResponse call
+func ParseUpdateResourceSecretsResponse(rsp *http.Response) (*UpdateResourceSecretsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateResourceSecretsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetIntegrationResourcesResponse parses an HTTP response from a GetIntegrationResourcesWithResponse call
+func ParseGetIntegrationResourcesResponse(rsp *http.Response) (*GetIntegrationResourcesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetIntegrationResourcesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Resources []struct {
+				// BillingPlanId The ID of the billing plan the resource is subscribed to, if applicable
+				BillingPlanId *string `json:"billingPlanId,omitempty"`
+
+				// InternalId The ID assigned by Vercel for the given resource
+				InternalId string `json:"internalId"`
+
+				// Metadata The configured metadata for the resource as defined by its product's Metadata Schema
+				Metadata *map[string]GetIntegrationResources200JSONResponseBody_Resources_Metadata_AdditionalProperties `json:"metadata,omitempty"`
+
+				// Name The name of the resource as it is recorded in Vercel
+				Name string `json:"name"`
+
+				// Notification The notification, if set, displayed to the user when viewing the resource in Vercel
+				Notification *struct {
+					Href    *string                                                              `json:"href,omitempty"`
+					Level   GetIntegrationResources200JSONResponseBodyResourcesNotificationLevel `json:"level"`
+					Message *string                                                              `json:"message,omitempty"`
+					Title   string                                                               `json:"title"`
+				} `json:"notification,omitempty"`
+
+				// PartnerId The ID provided by the partner for the given resource
+				PartnerId string `json:"partnerId"`
+
+				// ProductId The ID of the product the resource is derived from
+				ProductId string `json:"productId"`
+
+				// ProtocolSettings Any settings provided for the resource to support its product's protocols
+				ProtocolSettings *struct {
+					Authentication *struct {
+						AppUrls *[]struct {
+							Target GetIntegrationResources200JSONResponseBodyResourcesProtocolSettingsAuthenticationAppUrlsTarget `json:"target"`
+							Url    string                                                                                         `json:"url"`
+						} `json:"appUrls,omitempty"`
+					} `json:"authentication,omitempty"`
+					Experimentation *struct {
+						EdgeConfigId               *string                                                                                                       `json:"edgeConfigId,omitempty"`
+						EdgeConfigSyncingEnabled   *GetIntegrationResources200JSONResponseBodyResourcesProtocolSettingsExperimentationEdgeConfigSyncingEnabled   `json:"edgeConfigSyncingEnabled,omitempty"`
+						EdgeConfigTokenId          *string                                                                                                       `json:"edgeConfigTokenId,omitempty"`
+						GlobalConfigId             *string                                                                                                       `json:"globalConfigId,omitempty"`
+						GlobalConfigSyncingEnabled *GetIntegrationResources200JSONResponseBodyResourcesProtocolSettingsExperimentationGlobalConfigSyncingEnabled `json:"globalConfigSyncingEnabled,omitempty"`
+					} `json:"experimentation,omitempty"`
+				} `json:"protocolSettings,omitempty"`
+
+				// Status The current status of the resource
+				Status *GetIntegrationResources200JSONResponseBodyResourcesStatus `json:"status,omitempty"`
+			} `json:"resources"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteIntegrationResourceResponse parses an HTTP response from a DeleteIntegrationResourceWithResponse call
+func ParseDeleteIntegrationResourceResponse(rsp *http.Response) (*DeleteIntegrationResourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteIntegrationResourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetIntegrationResourceResponse parses an HTTP response from a GetIntegrationResourceWithResponse call
+func ParseGetIntegrationResourceResponse(rsp *http.Response) (*GetIntegrationResourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetIntegrationResourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// BillingPlanId The ID of the billing plan the resource is subscribed to, if applicable
+			BillingPlanId *string `json:"billingPlanId,omitempty"`
+
+			// CredentialTypes The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
+			CredentialTypes []GetIntegrationResource200JSONResponseBodyCredentialTypes `json:"credentialTypes"`
+
+			// CredentialTypesSource Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own.
+			CredentialTypesSource GetIntegrationResource200JSONResponseBodyCredentialTypesSource `json:"credentialTypesSource"`
+
+			// CustomClaims The roles and claim rules Vercel resolves into the resource tokens it mints for this resource
+			CustomClaims *struct {
+				ClaimRules *[]struct {
+					Claims map[string]*GetIntegrationResource200JSONResponseBody_CustomClaims_ClaimRules_Claims_AdditionalProperties `json:"claims"`
+					When   *struct {
+						Environment *[]string `json:"environment,omitempty"`
+						Role        *[]string `json:"role,omitempty"`
+					} `json:"when,omitempty"`
+				} `json:"claimRules,omitempty"`
+				DefaultRole *string   `json:"defaultRole,omitempty"`
+				Roles       *[]string `json:"roles,omitempty"`
+			} `json:"customClaims,omitempty"`
+
+			// Id The ID provided by the 3rd party provider for the given resource
+			Id string `json:"id"`
+
+			// InternalId The ID assigned by Vercel for the given resource
+			InternalId string `json:"internalId"`
+
+			// Metadata The configured metadata for the resource as defined by its product's Metadata Schema
+			Metadata *map[string]GetIntegrationResource200JSONResponseBody_Metadata_AdditionalProperties `json:"metadata,omitempty"`
+
+			// Name The name of the resource as it is recorded in Vercel
+			Name string `json:"name"`
+
+			// Notification The notification, if set, displayed to the user when viewing the resource in Vercel
+			Notification *struct {
+				Href    *string                                                    `json:"href,omitempty"`
+				Level   GetIntegrationResource200JSONResponseBodyNotificationLevel `json:"level"`
+				Message *string                                                    `json:"message,omitempty"`
+				Title   string                                                     `json:"title"`
+			} `json:"notification,omitempty"`
+
+			// ProductId The ID of the product the resource is derived from
+			ProductId string `json:"productId"`
+
+			// ProtocolSettings Any settings provided for the resource to support its product's protocols
+			ProtocolSettings *struct {
+				Authentication *struct {
+					AppUrls *[]struct {
+						Target GetIntegrationResource200JSONResponseBodyProtocolSettingsAuthenticationAppUrlsTarget `json:"target"`
+						Url    string                                                                               `json:"url"`
+					} `json:"appUrls,omitempty"`
+				} `json:"authentication,omitempty"`
+				Experimentation *struct {
+					EdgeConfigId   *string `json:"edgeConfigId,omitempty"`
+					GlobalConfigId *string `json:"globalConfigId,omitempty"`
+				} `json:"experimentation,omitempty"`
+			} `json:"protocolSettings,omitempty"`
+
+			// Status The current status of the resource
+			Status *GetIntegrationResource200JSONResponseBodyStatus `json:"status,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateResourceResponse parses an HTTP response from a UpdateResourceWithResponse call
+func ParseUpdateResourceResponse(rsp *http.Response) (*UpdateResourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateResourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Name string `json:"name"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseImportResourceResponse parses an HTTP response from a ImportResourceWithResponse call
+func ParseImportResourceResponse(rsp *http.Response) (*ImportResourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ImportResourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Name string `json:"name"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse parses an HTTP response from a GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithResponse call
+func ParseGetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse(rsp *http.Response) (*GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Digest    string                                                                                                                  `json:"digest"`
+			Items     map[string]*GlobalConfigItemValue                                                                                       `json:"items"`
+			Purpose   *GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig200JSONResponseBodyPurpose `json:"purpose,omitempty"`
+			UpdatedAt float32                                                                                                                 `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 304:
+		break // No content-type
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseHeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse parses an HTTP response from a HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithResponse call
+func ParseHeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse(rsp *http.Response) (*HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Digest    string                                                                                                                   `json:"digest"`
+			Items     map[string]*GlobalConfigItemValue                                                                                        `json:"items"`
+			Purpose   *HeadInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig200JSONResponseBodyPurpose `json:"purpose,omitempty"`
+			UpdatedAt float32                                                                                                                  `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 304:
+		break // No content-type
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse parses an HTTP response from a ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigWithResponse call
+func ParseReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse(rsp *http.Response) (*ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Digest    string                                                                                                                      `json:"digest"`
+			Items     map[string]*GlobalConfigItemValue                                                                                           `json:"items"`
+			Purpose   *ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig200JSONResponseBodyPurpose `json:"purpose,omitempty"`
+			UpdatedAt float32                                                                                                                     `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 412:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsResponse parses an HTTP response from a CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsWithResponse call
+func ParseCreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsResponse(rsp *http.Response) (*CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseDeleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse parses an HTTP response from a DeleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithResponse call
+func ParseDeleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse(rsp *http.Response) (*DeleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseUpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse parses an HTTP response from a UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdWithResponse call
+func ParseUpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse(rsp *http.Response) (*UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseUpdateResourceSecretsByIdResponse parses an HTTP response from a UpdateResourceSecretsByIdWithResponse call
+func ParseUpdateResourceSecretsByIdResponse(rsp *http.Response) (*UpdateResourceSecretsByIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateResourceSecretsByIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseResolveConfigurationResponse parses an HTTP response from a ResolveConfigurationWithResponse call
+func ParseResolveConfigurationResponse(rsp *http.Response) (*ResolveConfigurationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResolveConfigurationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			InstallationId string `json:"installationId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteConfigurationResponse parses an HTTP response from a DeleteConfigurationWithResponse call
+func ParseDeleteConfigurationResponse(rsp *http.Response) (*DeleteConfigurationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteConfigurationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetConfigurationResponse parses an HTTP response from a GetConfigurationWithResponse call
+func ParseGetConfigurationResponse(rsp *http.Response) (*GetConfigurationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetConfigurationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetConfiguration200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetConfigurationProductsResponse parses an HTTP response from a GetConfigurationProductsWithResponse call
+func ParseGetConfigurationProductsResponse(rsp *http.Response) (*GetConfigurationProductsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetConfigurationProductsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Configuration struct {
+				Id string `json:"id"`
+			} `json:"configuration"`
+			Integration struct {
+				Id   string `json:"id"`
+				Name string `json:"name"`
+				Slug string `json:"slug"`
+			} `json:"integration"`
+			Products []struct {
+				Id             string `json:"id"`
+				MetadataSchema struct {
+					Properties map[string]GetConfigurationProducts200JSONResponseBody_Products_MetadataSchema_Properties_AdditionalProperties `json:"properties"`
+					Required   *[]string                                                                                                      `json:"required,omitempty"`
+					Type       GetConfigurationProducts200JSONResponseBodyProductsMetadataSchemaType                                          `json:"type"`
+					UiOrder    *[]string                                                                                                      `json:"ui:order,omitempty"`
+				} `json:"metadataSchema"`
+				Name            string                                                              `json:"name"`
+				PrimaryProtocol *GetConfigurationProducts200JSONResponseBodyProductsPrimaryProtocol `json:"primaryProtocol,omitempty"`
+				Protocols       struct {
+					Ai *struct {
+						Status GetConfigurationProducts200JSONResponseBodyProductsProtocolsAiStatus `json:"status"`
+					} `json:"ai,omitempty"`
+					Authentication *struct {
+						// AppUrlRegistrationSupport The partner accepts Vercel-managed app URLs via `protocolSettings.authentication.appUrls` on provision-resource and update-resource, and reconciles them into its trusted-origin / redirect-URL allowlist. When absent, consumers surface the URL for a one-time manual registration instead.
+						AppUrlRegistrationSupport *GetConfigurationProducts200JSONResponseBodyProductsProtocolsAuthenticationAppUrlRegistrationSupport `json:"appUrlRegistrationSupport,omitempty"`
+						Status                    GetConfigurationProducts200JSONResponseBodyProductsProtocolsAuthenticationStatus                     `json:"status"`
+					} `json:"authentication,omitempty"`
+					Checks *struct {
+						Status GetConfigurationProducts200JSONResponseBodyProductsProtocolsChecksStatus `json:"status"`
+					} `json:"checks,omitempty"`
+					Experimentation *struct {
+						EdgeConfigSyncingSupport *GetConfigurationProducts200JSONResponseBodyProductsProtocolsExperimentationEdgeConfigSyncingSupport `json:"edgeConfigSyncingSupport,omitempty"`
+						Status                   GetConfigurationProducts200JSONResponseBodyProductsProtocolsExperimentationStatus                    `json:"status"`
+					} `json:"experimentation,omitempty"`
+					LogDrain *struct {
+						Endpoint string                                                                     `json:"endpoint"`
+						Format   GetConfigurationProducts200JSONResponseBodyProductsProtocolsLogDrainFormat `json:"format"`
+						Headers  *map[string]string                                                         `json:"headers,omitempty"`
+						Status   GetConfigurationProducts200JSONResponseBodyProductsProtocolsLogDrainStatus `json:"status"`
+					} `json:"logDrain,omitempty"`
+					Messaging *struct {
+						Status GetConfigurationProducts200JSONResponseBodyProductsProtocolsMessagingStatus `json:"status"`
+					} `json:"messaging,omitempty"`
+					Observability *struct {
+						Status GetConfigurationProducts200JSONResponseBodyProductsProtocolsObservabilityStatus `json:"status"`
+					} `json:"observability,omitempty"`
+					Other *struct {
+						Status GetConfigurationProducts200JSONResponseBodyProductsProtocolsOtherStatus `json:"status"`
+					} `json:"other,omitempty"`
+					Storage *struct {
+						Repl *struct {
+							Enabled              GetConfigurationProducts200JSONResponseBodyProductsProtocolsStorageReplEnabled              `json:"enabled"`
+							SupportsReadOnlyMode GetConfigurationProducts200JSONResponseBodyProductsProtocolsStorageReplSupportsReadOnlyMode `json:"supportsReadOnlyMode"`
+							WelcomeMessage       *string                                                                                     `json:"welcomeMessage,omitempty"`
+						} `json:"repl,omitempty"`
+						Status GetConfigurationProducts200JSONResponseBodyProductsProtocolsStorageStatus `json:"status"`
+					} `json:"storage,omitempty"`
+					TraceDrain *struct {
+						Endpoint string                                                                       `json:"endpoint"`
+						Format   GetConfigurationProducts200JSONResponseBodyProductsProtocolsTraceDrainFormat `json:"format"`
+						Headers  *map[string]string                                                           `json:"headers,omitempty"`
+						Status   GetConfigurationProducts200JSONResponseBodyProductsProtocolsTraceDrainStatus `json:"status"`
+					} `json:"traceDrain,omitempty"`
+					Video *struct {
+						Status GetConfigurationProducts200JSONResponseBodyProductsProtocolsVideoStatus `json:"status"`
+					} `json:"video,omitempty"`
+					Workflow *struct {
+						Status GetConfigurationProducts200JSONResponseBodyProductsProtocolsWorkflowStatus `json:"status"`
+					} `json:"workflow,omitempty"`
+				} `json:"protocols"`
+				Slug string `json:"slug"`
+			} `json:"products"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseGetConfigurationsResponse parses an HTTP response from a GetConfigurationsWithResponse call
 func ParseGetConfigurationsResponse(rsp *http.Response) (*GetConfigurationsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -1993,6 +3830,12 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 					// AiGatewayVirtualModelConfigs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					AiGatewayVirtualModelConfigs *[]ACLAction `json:"aiGatewayVirtualModelConfigs,omitempty"`
 
+					// AiTranscriptsFromSelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					AiTranscriptsFromSelf *[]ACLAction `json:"aiTranscriptsFromSelf,omitempty"`
+
+					// AiTranscriptsFromTeam Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					AiTranscriptsFromTeam *[]ACLAction `json:"aiTranscriptsFromTeam,omitempty"`
+
 					// AlertRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					AlertRules *[]ACLAction `json:"alertRules,omitempty"`
 
@@ -2854,6 +4697,8 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 					// WorkflowRunData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					WorkflowRunData *[]ACLAction `json:"workflowRunData,omitempty"`
 				} `json:"permissions,omitempty"`
+				PreviewDeploymentSuffix       *string                                                                                                `json:"previewDeploymentSuffix,omitempty"`
+				PreviewDeploymentsDisabled    *GetMicrofrontendsInGroup200JSONResponseBodyProjectsPreviewDeploymentsDisabled                         `json:"previewDeploymentsDisabled,omitempty"`
 				ProductionDeploymentsFastLane *GetMicrofrontendsInGroup200JSONResponseBodyProjectsProductionDeploymentsFastLane                      `json:"productionDeploymentsFastLane,omitempty"`
 				ProtectedSourcemaps           *GetMicrofrontendsInGroup200JSONResponseBodyProjectsProtectedSourcemaps                                `json:"protectedSourcemaps,omitempty"`
 				ProtectionBypass              *map[string]GetMicrofrontendsInGroup200JSONResponseBody_Projects_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
@@ -2945,10 +4790,14 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 					Region          *GetMicrofrontendsInGroup200JSONResponseBodyProjectsSandboxRegion            `json:"region,omitempty"`
 				} `json:"sandbox,omitempty"`
 				Security *struct {
-					AttackModeActiveUntil  *float32                                                                           `json:"attackModeActiveUntil,omitempty"`
-					AttackModeEnabled      *GetMicrofrontendsInGroup200JSONResponseBodyProjectsSecurityAttackModeEnabled      `json:"attackModeEnabled,omitempty"`
-					AttackModeUpdatedAt    *float32                                                                           `json:"attackModeUpdatedAt,omitempty"`
-					BotIdEnabled           *GetMicrofrontendsInGroup200JSONResponseBodyProjectsSecurityBotIdEnabled           `json:"botIdEnabled,omitempty"`
+					AttackModeActiveUntil *float32                                                                      `json:"attackModeActiveUntil,omitempty"`
+					AttackModeEnabled     *GetMicrofrontendsInGroup200JSONResponseBodyProjectsSecurityAttackModeEnabled `json:"attackModeEnabled,omitempty"`
+					AttackModeUpdatedAt   *float32                                                                      `json:"attackModeUpdatedAt,omitempty"`
+					BotIdEnabled          *GetMicrofrontendsInGroup200JSONResponseBodyProjectsSecurityBotIdEnabled      `json:"botIdEnabled,omitempty"`
+					BotIdRoutes           *[]struct {
+						Method string `json:"method"`
+						Path   string `json:"path"`
+					} `json:"botIdRoutes,omitempty"`
 					FirewallBypassIps      *[]string                                                                          `json:"firewallBypassIps,omitempty"`
 					FirewallConfigVersion  *float32                                                                           `json:"firewallConfigVersion,omitempty"`
 					FirewallEnabled        *GetMicrofrontendsInGroup200JSONResponseBodyProjectsSecurityFirewallEnabled        `json:"firewallEnabled,omitempty"`
@@ -3000,6 +4849,7 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 						} `json:"redirect,omitempty"`
 					} `json:"rulesets,omitempty"`
 				} `json:"security,omitempty"`
+				ServerlessFunctionRegion             *string                                                                                  `json:"serverlessFunctionRegion,omitempty"`
 				ServerlessFunctionZeroConfigFailover *GetMicrofrontendsInGroup200JSONResponseBodyProjectsServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
 				Services                             *[]struct {
 					// Framework Framework slug, when the service has one (omitted otherwise).
@@ -5268,6 +7118,12 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 				// AiGatewayVirtualModelConfigs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				AiGatewayVirtualModelConfigs *[]ACLAction `json:"aiGatewayVirtualModelConfigs,omitempty"`
 
+				// AiTranscriptsFromSelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				AiTranscriptsFromSelf *[]ACLAction `json:"aiTranscriptsFromSelf,omitempty"`
+
+				// AiTranscriptsFromTeam Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				AiTranscriptsFromTeam *[]ACLAction `json:"aiTranscriptsFromTeam,omitempty"`
+
 				// AlertRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				AlertRules *[]ACLAction `json:"alertRules,omitempty"`
 
@@ -6129,6 +7985,8 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 				// WorkflowRunData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				WorkflowRunData *[]ACLAction `json:"workflowRunData,omitempty"`
 			} `json:"permissions,omitempty"`
+			PreviewDeploymentSuffix       *string                                                                                  `json:"previewDeploymentSuffix,omitempty"`
+			PreviewDeploymentsDisabled    *DeleteProjectAvatar200JSONResponseBodyPreviewDeploymentsDisabled                        `json:"previewDeploymentsDisabled,omitempty"`
 			ProductionDeploymentsFastLane *DeleteProjectAvatar200JSONResponseBodyProductionDeploymentsFastLane                     `json:"productionDeploymentsFastLane,omitempty"`
 			ProtectedSourcemaps           *DeleteProjectAvatar200JSONResponseBodyProtectedSourcemaps                               `json:"protectedSourcemaps,omitempty"`
 			ProtectionBypass              *map[string]DeleteProjectAvatar200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
@@ -6220,10 +8078,14 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 				Region          *DeleteProjectAvatar200JSONResponseBodySandboxRegion            `json:"region,omitempty"`
 			} `json:"sandbox,omitempty"`
 			Security *struct {
-				AttackModeActiveUntil  *float32                                                              `json:"attackModeActiveUntil,omitempty"`
-				AttackModeEnabled      *DeleteProjectAvatar200JSONResponseBodySecurityAttackModeEnabled      `json:"attackModeEnabled,omitempty"`
-				AttackModeUpdatedAt    *float32                                                              `json:"attackModeUpdatedAt,omitempty"`
-				BotIdEnabled           *DeleteProjectAvatar200JSONResponseBodySecurityBotIdEnabled           `json:"botIdEnabled,omitempty"`
+				AttackModeActiveUntil *float32                                                         `json:"attackModeActiveUntil,omitempty"`
+				AttackModeEnabled     *DeleteProjectAvatar200JSONResponseBodySecurityAttackModeEnabled `json:"attackModeEnabled,omitempty"`
+				AttackModeUpdatedAt   *float32                                                         `json:"attackModeUpdatedAt,omitempty"`
+				BotIdEnabled          *DeleteProjectAvatar200JSONResponseBodySecurityBotIdEnabled      `json:"botIdEnabled,omitempty"`
+				BotIdRoutes           *[]struct {
+					Method string `json:"method"`
+					Path   string `json:"path"`
+				} `json:"botIdRoutes,omitempty"`
 				FirewallBypassIps      *[]string                                                             `json:"firewallBypassIps,omitempty"`
 				FirewallConfigVersion  *float32                                                              `json:"firewallConfigVersion,omitempty"`
 				FirewallEnabled        *DeleteProjectAvatar200JSONResponseBodySecurityFirewallEnabled        `json:"firewallEnabled,omitempty"`
@@ -6275,6 +8137,7 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 					} `json:"redirect,omitempty"`
 				} `json:"rulesets,omitempty"`
 			} `json:"security,omitempty"`
+			ServerlessFunctionRegion             *string                                                                     `json:"serverlessFunctionRegion,omitempty"`
 			ServerlessFunctionZeroConfigFailover *DeleteProjectAvatar200JSONResponseBodyServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
 			Services                             *[]struct {
 				// Framework Framework slug, when the service has one (omitted otherwise).
@@ -7079,6 +8942,12 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 				// AiGatewayVirtualModelConfigs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				AiGatewayVirtualModelConfigs *[]ACLAction `json:"aiGatewayVirtualModelConfigs,omitempty"`
 
+				// AiTranscriptsFromSelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				AiTranscriptsFromSelf *[]ACLAction `json:"aiTranscriptsFromSelf,omitempty"`
+
+				// AiTranscriptsFromTeam Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				AiTranscriptsFromTeam *[]ACLAction `json:"aiTranscriptsFromTeam,omitempty"`
+
 				// AlertRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				AlertRules *[]ACLAction `json:"alertRules,omitempty"`
 
@@ -7940,6 +9809,8 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 				// WorkflowRunData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				WorkflowRunData *[]ACLAction `json:"workflowRunData,omitempty"`
 			} `json:"permissions,omitempty"`
+			PreviewDeploymentSuffix       *string                                                                                  `json:"previewDeploymentSuffix,omitempty"`
+			PreviewDeploymentsDisabled    *UploadProjectAvatar200JSONResponseBodyPreviewDeploymentsDisabled                        `json:"previewDeploymentsDisabled,omitempty"`
 			ProductionDeploymentsFastLane *UploadProjectAvatar200JSONResponseBodyProductionDeploymentsFastLane                     `json:"productionDeploymentsFastLane,omitempty"`
 			ProtectedSourcemaps           *UploadProjectAvatar200JSONResponseBodyProtectedSourcemaps                               `json:"protectedSourcemaps,omitempty"`
 			ProtectionBypass              *map[string]UploadProjectAvatar200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
@@ -8031,10 +9902,14 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 				Region          *UploadProjectAvatar200JSONResponseBodySandboxRegion            `json:"region,omitempty"`
 			} `json:"sandbox,omitempty"`
 			Security *struct {
-				AttackModeActiveUntil  *float32                                                              `json:"attackModeActiveUntil,omitempty"`
-				AttackModeEnabled      *UploadProjectAvatar200JSONResponseBodySecurityAttackModeEnabled      `json:"attackModeEnabled,omitempty"`
-				AttackModeUpdatedAt    *float32                                                              `json:"attackModeUpdatedAt,omitempty"`
-				BotIdEnabled           *UploadProjectAvatar200JSONResponseBodySecurityBotIdEnabled           `json:"botIdEnabled,omitempty"`
+				AttackModeActiveUntil *float32                                                         `json:"attackModeActiveUntil,omitempty"`
+				AttackModeEnabled     *UploadProjectAvatar200JSONResponseBodySecurityAttackModeEnabled `json:"attackModeEnabled,omitempty"`
+				AttackModeUpdatedAt   *float32                                                         `json:"attackModeUpdatedAt,omitempty"`
+				BotIdEnabled          *UploadProjectAvatar200JSONResponseBodySecurityBotIdEnabled      `json:"botIdEnabled,omitempty"`
+				BotIdRoutes           *[]struct {
+					Method string `json:"method"`
+					Path   string `json:"path"`
+				} `json:"botIdRoutes,omitempty"`
 				FirewallBypassIps      *[]string                                                             `json:"firewallBypassIps,omitempty"`
 				FirewallConfigVersion  *float32                                                              `json:"firewallConfigVersion,omitempty"`
 				FirewallEnabled        *UploadProjectAvatar200JSONResponseBodySecurityFirewallEnabled        `json:"firewallEnabled,omitempty"`
@@ -8086,6 +9961,7 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 					} `json:"redirect,omitempty"`
 				} `json:"rulesets,omitempty"`
 			} `json:"security,omitempty"`
+			ServerlessFunctionRegion             *string                                                                     `json:"serverlessFunctionRegion,omitempty"`
 			ServerlessFunctionZeroConfigFailover *UploadProjectAvatar200JSONResponseBodyServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
 			Services                             *[]struct {
 				// Framework Framework slug, when the service has one (omitted otherwise).
@@ -12081,6 +13957,12 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 				// AiGatewayVirtualModelConfigs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				AiGatewayVirtualModelConfigs *[]ACLAction `json:"aiGatewayVirtualModelConfigs,omitempty"`
 
+				// AiTranscriptsFromSelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				AiTranscriptsFromSelf *[]ACLAction `json:"aiTranscriptsFromSelf,omitempty"`
+
+				// AiTranscriptsFromTeam Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				AiTranscriptsFromTeam *[]ACLAction `json:"aiTranscriptsFromTeam,omitempty"`
+
 				// AlertRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				AlertRules *[]ACLAction `json:"alertRules,omitempty"`
 
@@ -12942,6 +14824,8 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 				// WorkflowRunData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				WorkflowRunData *[]ACLAction `json:"workflowRunData,omitempty"`
 			} `json:"permissions,omitempty"`
+			PreviewDeploymentSuffix       *string                                                                                   `json:"previewDeploymentSuffix,omitempty"`
+			PreviewDeploymentsDisabled    *UpdateMicrofrontends200JSONResponseBodyPreviewDeploymentsDisabled                        `json:"previewDeploymentsDisabled,omitempty"`
 			ProductionDeploymentsFastLane *UpdateMicrofrontends200JSONResponseBodyProductionDeploymentsFastLane                     `json:"productionDeploymentsFastLane,omitempty"`
 			ProtectedSourcemaps           *UpdateMicrofrontends200JSONResponseBodyProtectedSourcemaps                               `json:"protectedSourcemaps,omitempty"`
 			ProtectionBypass              *map[string]UpdateMicrofrontends200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
@@ -13033,10 +14917,14 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 				Region          *UpdateMicrofrontends200JSONResponseBodySandboxRegion            `json:"region,omitempty"`
 			} `json:"sandbox,omitempty"`
 			Security *struct {
-				AttackModeActiveUntil  *float32                                                               `json:"attackModeActiveUntil,omitempty"`
-				AttackModeEnabled      *UpdateMicrofrontends200JSONResponseBodySecurityAttackModeEnabled      `json:"attackModeEnabled,omitempty"`
-				AttackModeUpdatedAt    *float32                                                               `json:"attackModeUpdatedAt,omitempty"`
-				BotIdEnabled           *UpdateMicrofrontends200JSONResponseBodySecurityBotIdEnabled           `json:"botIdEnabled,omitempty"`
+				AttackModeActiveUntil *float32                                                          `json:"attackModeActiveUntil,omitempty"`
+				AttackModeEnabled     *UpdateMicrofrontends200JSONResponseBodySecurityAttackModeEnabled `json:"attackModeEnabled,omitempty"`
+				AttackModeUpdatedAt   *float32                                                          `json:"attackModeUpdatedAt,omitempty"`
+				BotIdEnabled          *UpdateMicrofrontends200JSONResponseBodySecurityBotIdEnabled      `json:"botIdEnabled,omitempty"`
+				BotIdRoutes           *[]struct {
+					Method string `json:"method"`
+					Path   string `json:"path"`
+				} `json:"botIdRoutes,omitempty"`
 				FirewallBypassIps      *[]string                                                              `json:"firewallBypassIps,omitempty"`
 				FirewallConfigVersion  *float32                                                               `json:"firewallConfigVersion,omitempty"`
 				FirewallEnabled        *UpdateMicrofrontends200JSONResponseBodySecurityFirewallEnabled        `json:"firewallEnabled,omitempty"`
@@ -13088,6 +14976,7 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 					} `json:"redirect,omitempty"`
 				} `json:"rulesets,omitempty"`
 			} `json:"security,omitempty"`
+			ServerlessFunctionRegion             *string                                                                      `json:"serverlessFunctionRegion,omitempty"`
 			ServerlessFunctionZeroConfigFailover *UpdateMicrofrontends200JSONResponseBodyServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
 			Services                             *[]struct {
 				// Framework Framework slug, when the service has one (omitted otherwise).
@@ -15879,7 +17768,12 @@ func ParseGetSecurityFirewallConfigResponse(rsp *http.Response) (*GetSecurityFir
 		var dest struct {
 			Active *struct {
 				BotIdEnabled *GetSecurityFirewallConfig200JSONResponseBodyActiveBotIdEnabled `json:"botIdEnabled,omitempty"`
-				Changes      []struct {
+				BotIdRoutes  *[]struct {
+					Id     string                                                              `json:"id"`
+					Method GetSecurityFirewallConfig200JSONResponseBodyActiveBotIdRoutesMethod `json:"method"`
+					Path   string                                                              `json:"path"`
+				} `json:"botIdRoutes,omitempty"`
+				Changes []struct {
 					// Creator Who made the change. Unset on changes recorded without a creator.
 					Creator *struct {
 						// Id The principal's ID; for an integration, its configuration ID.
@@ -16007,7 +17901,12 @@ func ParseGetSecurityFirewallConfigResponse(rsp *http.Response) (*GetSecurityFir
 			} `json:"active"`
 			Draft *struct {
 				BotIdEnabled *GetSecurityFirewallConfig200JSONResponseBodyDraftBotIdEnabled `json:"botIdEnabled,omitempty"`
-				Changes      []struct {
+				BotIdRoutes  *[]struct {
+					Id     string                                                             `json:"id"`
+					Method GetSecurityFirewallConfig200JSONResponseBodyDraftBotIdRoutesMethod `json:"method"`
+					Path   string                                                             `json:"path"`
+				} `json:"botIdRoutes,omitempty"`
+				Changes []struct {
 					// Creator Who made the change. Unset on changes recorded without a creator.
 					Creator *struct {
 						// Id The principal's ID; for an integration, its configuration ID.
@@ -16135,7 +18034,12 @@ func ParseGetSecurityFirewallConfigResponse(rsp *http.Response) (*GetSecurityFir
 			} `json:"draft"`
 			Versions []struct {
 				BotIdEnabled *GetSecurityFirewallConfig200JSONResponseBodyVersionsBotIdEnabled `json:"botIdEnabled,omitempty"`
-				Changes      []struct {
+				BotIdRoutes  *[]struct {
+					Id     string                                                                `json:"id"`
+					Method GetSecurityFirewallConfig200JSONResponseBodyVersionsBotIdRoutesMethod `json:"method"`
+					Path   string                                                                `json:"path"`
+				} `json:"botIdRoutes,omitempty"`
+				Changes []struct {
 					// Creator Who made the change. Unset on changes recorded without a creator.
 					Creator *struct {
 						// Id The principal's ID; for an integration, its configuration ID.
@@ -16352,7 +18256,12 @@ func ParsePutFirewallConfigResponse(rsp *http.Response) (*PutFirewallConfigRespo
 		var dest struct {
 			Active struct {
 				BotIdEnabled *PutFirewallConfig200JSONResponseBodyActiveBotIdEnabled `json:"botIdEnabled,omitempty"`
-				Changes      []struct {
+				BotIdRoutes  *[]struct {
+					Id     string                                                      `json:"id"`
+					Method PutFirewallConfig200JSONResponseBodyActiveBotIdRoutesMethod `json:"method"`
+					Path   string                                                      `json:"path"`
+				} `json:"botIdRoutes,omitempty"`
+				Changes []struct {
 					// Creator Who made the change. Unset on changes recorded without a creator.
 					Creator *struct {
 						// Id The principal's ID; for an integration, its configuration ID.
@@ -16674,7 +18583,12 @@ func ParseGetFirewallConfigResponse(rsp *http.Response) (*GetFirewallConfigRespo
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
 			BotIdEnabled *GetFirewallConfig200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
-			Changes      []struct {
+			BotIdRoutes  *[]struct {
+				Id     string                                                `json:"id"`
+				Method GetFirewallConfig200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+				Path   string                                                `json:"path"`
+			} `json:"botIdRoutes,omitempty"`
+			Changes []struct {
 				// Creator Who made the change. Unset on changes recorded without a creator.
 				Creator *struct {
 					// Id The principal's ID; for an integration, its configuration ID.
@@ -16865,7 +18779,12 @@ func ParseCreateSecurityFirewallConfigByConfigVersionActivateResponse(rsp *http.
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
 			BotIdEnabled *CreateSecurityFirewallConfigByConfigVersionActivate200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
-			Changes      []struct {
+			BotIdRoutes  *[]struct {
+				Id     string                                                                                  `json:"id"`
+				Method CreateSecurityFirewallConfigByConfigVersionActivate200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+				Path   string                                                                                  `json:"path"`
+			} `json:"botIdRoutes,omitempty"`
+			Changes []struct {
 				// Creator Who made the change. Unset on changes recorded without a creator.
 				Creator *struct {
 					// Id The principal's ID; for an integration, its configuration ID.
@@ -18145,1895 +20064,6 @@ func ParseGetTeamAccessRequestResponse(rsp *http.Response) (*GetTeamAccessReques
 
 	case rsp.StatusCode == 410:
 		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseRequestDeleteResponse parses an HTTP response from a RequestDeleteWithResponse call
-func ParseRequestDeleteResponse(rsp *http.Response) (*RequestDeleteResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RequestDeleteResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest struct {
-			// Email Email address of the User who has initiated deletion.
-			Email string `json:"email"`
-
-			// Id Unique identifier of the User who has initiated deletion.
-			Id string `json:"id"`
-
-			// Message User deletion progress status.
-			//
-			// Example: Verification email sent
-			Message string `json:"message"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListRepositoriesResponse parses an HTTP response from a ListRepositoriesWithResponse call
-func ParseListRepositoriesResponse(rsp *http.Response) (*ListRepositoriesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListRepositoriesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest VcrRepositoryList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateRepositoryResponse parses an HTTP response from a CreateRepositoryWithResponse call
-func ParseCreateRepositoryResponse(rsp *http.Response) (*CreateRepositoryResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateRepositoryResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Repository A Vercel Container Registry repository.
-			Repository VcrRepository `json:"repository"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteRepositoryResponse parses an HTTP response from a DeleteRepositoryWithResponse call
-func ParseDeleteRepositoryResponse(rsp *http.Response) (*DeleteRepositoryResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteRepositoryResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetRepositoryResponse parses an HTTP response from a GetRepositoryWithResponse call
-func ParseGetRepositoryResponse(rsp *http.Response) (*GetRepositoryResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetRepositoryResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Repository A Vercel Container Registry repository.
-			Repository VcrRepository `json:"repository"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListRepositoryImagesResponse parses an HTTP response from a ListRepositoryImagesWithResponse call
-func ParseListRepositoryImagesResponse(rsp *http.Response) (*ListRepositoryImagesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListRepositoryImagesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest VcrImageList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetRepositoryImageResponse parses an HTTP response from a GetRepositoryImageWithResponse call
-func ParseGetRepositoryImageResponse(rsp *http.Response) (*GetRepositoryImageResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetRepositoryImageResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Image A single image with its tags, status and resolved Dockerfile layer history.
-			Image VcrImageDetail `json:"image"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteRepositoryImageResponse parses an HTTP response from a DeleteRepositoryImageWithResponse call
-func ParseDeleteRepositoryImageResponse(rsp *http.Response) (*DeleteRepositoryImageResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteRepositoryImageResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseRemoveRepositoryPermissionResponse parses an HTTP response from a RemoveRepositoryPermissionWithResponse call
-func ParseRemoveRepositoryPermissionResponse(rsp *http.Response) (*RemoveRepositoryPermissionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RemoveRepositoryPermissionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 204:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON204 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListRepositoryPermissionsResponse parses an HTTP response from a ListRepositoryPermissionsWithResponse call
-func ParseListRepositoryPermissionsResponse(rsp *http.Response) (*ListRepositoryPermissionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListRepositoryPermissionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest VcrRepositoryPermissionList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseAddRepositoryPermissionResponse parses an HTTP response from a AddRepositoryPermissionWithResponse call
-func ParseAddRepositoryPermissionResponse(rsp *http.Response) (*AddRepositoryPermissionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AddRepositoryPermissionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Permission A team's access grant to a Vercel Container Registry repository.
-			Permission VcrRepositoryPermission `json:"permission"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseClearRepositoryPermissionsResponse parses an HTTP response from a ClearRepositoryPermissionsWithResponse call
-func ParseClearRepositoryPermissionsResponse(rsp *http.Response) (*ClearRepositoryPermissionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ClearRepositoryPermissionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 204:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON204 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListRepositoryTagsResponse parses an HTTP response from a ListRepositoryTagsWithResponse call
-func ParseListRepositoryTagsResponse(rsp *http.Response) (*ListRepositoryTagsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListRepositoryTagsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			NextCursor *string `json:"nextCursor,omitempty"`
-			Tags       []struct {
-				Arch           *string                                          `json:"arch,omitempty"`
-				CreatedAt      string                                           `json:"createdAt"`
-				ImageId        string                                           `json:"imageId"`
-				Kind           ListRepositoryTags200JSONResponseBodyTagsKind    `json:"kind"`
-				ManifestDigest string                                           `json:"manifestDigest"`
-				Platform       *string                                          `json:"platform,omitempty"`
-				PushedBy       *string                                          `json:"pushedBy,omitempty"`
-				SizeInBytes    float32                                          `json:"sizeInBytes"`
-				Status         *ListRepositoryTags200JSONResponseBodyTagsStatus `json:"status"`
-				Tag            string                                           `json:"tag"`
-				UpdatedAt      string                                           `json:"updatedAt"`
-			} `json:"tags"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetRepositoryTagResponse parses an HTTP response from a GetRepositoryTagWithResponse call
-func ParseGetRepositoryTagResponse(rsp *http.Response) (*GetRepositoryTagResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetRepositoryTagResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Tag A tag pointing at an image in a Vercel Container Registry repository, enriched with the backing image's metadata and VHS-readiness status.
-			Tag VcrTag `json:"tag"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListVercelCiInvocationAttemptsResponse parses an HTTP response from a ListVercelCiInvocationAttemptsWithResponse call
-func ParseListVercelCiInvocationAttemptsResponse(rsp *http.Response) (*ListVercelCiInvocationAttemptsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListVercelCiInvocationAttemptsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Attempts []struct {
-				Attempt             float32 `json:"attempt"`
-				BootstrappingFailed *struct {
-					Reason string `json:"reason"`
-				} `json:"bootstrappingFailed,omitempty"`
-				BootstrappingStarted *struct {
-					StartedAt float32 `json:"startedAt"`
-				} `json:"bootstrappingStarted,omitempty"`
-
-				// Cancellation Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
-				Cancellation *struct {
-					// Mode "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
-					Mode ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Cancellation_Mode `json:"mode"`
-
-					// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
-					RaisedToStop *struct {
-						RaisedAt float32 `json:"raisedAt"`
-						RaisedBy struct {
-							UserId string `json:"userId"`
-						} `json:"raisedBy"`
-					} `json:"raisedToStop,omitempty"`
-					RequestedAt float32 `json:"requestedAt"`
-					RequestedBy struct {
-						UserId string `json:"userId"`
-					} `json:"requestedBy"`
-				} `json:"cancellation,omitempty"`
-				CommitSha string `json:"commitSha"`
-				Completed *struct {
-					CompletedAt float32                                                                          `json:"completedAt"`
-					Conclusion  *ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Completed_Conclusion `json:"conclusion,omitempty"`
-				} `json:"completed,omitempty"`
-				CreatedAt             float32 `json:"createdAt"`
-				InvocationId          string  `json:"invocationId"`
-				JobDefinitionsCreated *struct {
-					Names       []string                                                                                 `json:"names"`
-					ScheduledAt *float32                                                                                 `json:"scheduledAt,omitempty"`
-					Source      *ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_JobDefinitionsCreated_Source `json:"source,omitempty"`
-				} `json:"jobDefinitionsCreated,omitempty"`
-				Ref           string `json:"ref"`
-				RepositoryKey string `json:"repositoryKey"`
-
-				// RunConclusion The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
-				RunConclusion *struct {
-					Result ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_RunConclusion_Result `json:"result"`
-				} `json:"runConclusion,omitempty"`
-				SandboxNamed *struct {
-					ReadyAt          *float32 `json:"readyAt,omitempty"`
-					SandboxName      string   `json:"sandboxName"`
-					WorkingDirectory string   `json:"workingDirectory"`
-				} `json:"sandboxNamed,omitempty"`
-				SandboxSnapshotted *struct {
-					SandboxSnapshotId string   `json:"sandboxSnapshotId"`
-					SnapshottedAt     *float32 `json:"snapshottedAt,omitempty"`
-					WorkingDirectory  string   `json:"workingDirectory"`
-				} `json:"sandboxSnapshotted,omitempty"`
-
-				// SetupConclusion The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished.
-				SetupConclusion *struct {
-					Result ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_SetupConclusion_Result `json:"result"`
-				} `json:"setupConclusion,omitempty"`
-				Skipped *struct {
-					Reason string `json:"reason"`
-				} `json:"skipped,omitempty"`
-				Source ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Source `json:"source"`
-				Status ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Status `json:"status"`
-				TeamId string                                                            `json:"teamId"`
-			} `json:"attempts"`
-			Repositories map[string]interface{} `json:"repositories"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetVercelCiInvocationResponse parses an HTTP response from a GetVercelCiInvocationWithResponse call
-func ParseGetVercelCiInvocationResponse(rsp *http.Response) (*GetVercelCiInvocationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetVercelCiInvocationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Invocation struct {
-				Attempt             float32 `json:"attempt"`
-				BootstrappingFailed *struct {
-					Reason string `json:"reason"`
-				} `json:"bootstrappingFailed,omitempty"`
-				BootstrappingStarted *struct {
-					StartedAt float32 `json:"startedAt"`
-				} `json:"bootstrappingStarted,omitempty"`
-
-				// Cancellation Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
-				Cancellation *struct {
-					// Mode "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
-					Mode GetVercelCiInvocation200JSONResponseBody_Invocation_Cancellation_Mode `json:"mode"`
-
-					// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
-					RaisedToStop *struct {
-						RaisedAt float32 `json:"raisedAt"`
-						RaisedBy struct {
-							UserId string `json:"userId"`
-						} `json:"raisedBy"`
-					} `json:"raisedToStop,omitempty"`
-					RequestedAt float32 `json:"requestedAt"`
-					RequestedBy struct {
-						UserId string `json:"userId"`
-					} `json:"requestedBy"`
-				} `json:"cancellation,omitempty"`
-				CommitSha string `json:"commitSha"`
-				Completed *struct {
-					CompletedAt float32                                                                   `json:"completedAt"`
-					Conclusion  *GetVercelCiInvocation200JSONResponseBody_Invocation_Completed_Conclusion `json:"conclusion,omitempty"`
-				} `json:"completed,omitempty"`
-				CreatedAt             float32 `json:"createdAt"`
-				InvocationId          string  `json:"invocationId"`
-				JobDefinitionsCreated *struct {
-					Names       []string                                                                          `json:"names"`
-					ScheduledAt *float32                                                                          `json:"scheduledAt,omitempty"`
-					Source      *GetVercelCiInvocation200JSONResponseBody_Invocation_JobDefinitionsCreated_Source `json:"source,omitempty"`
-				} `json:"jobDefinitionsCreated,omitempty"`
-				Ref           string `json:"ref"`
-				RepositoryKey string `json:"repositoryKey"`
-
-				// RunConclusion The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
-				RunConclusion *struct {
-					Result GetVercelCiInvocation200JSONResponseBody_Invocation_RunConclusion_Result `json:"result"`
-				} `json:"runConclusion,omitempty"`
-				SandboxNamed *struct {
-					ReadyAt          *float32 `json:"readyAt,omitempty"`
-					SandboxName      string   `json:"sandboxName"`
-					WorkingDirectory string   `json:"workingDirectory"`
-				} `json:"sandboxNamed,omitempty"`
-				SandboxSnapshotted *struct {
-					SandboxSnapshotId string   `json:"sandboxSnapshotId"`
-					SnapshottedAt     *float32 `json:"snapshottedAt,omitempty"`
-					WorkingDirectory  string   `json:"workingDirectory"`
-				} `json:"sandboxSnapshotted,omitempty"`
-
-				// SetupConclusion The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished.
-				SetupConclusion *struct {
-					Result GetVercelCiInvocation200JSONResponseBody_Invocation_SetupConclusion_Result `json:"result"`
-				} `json:"setupConclusion,omitempty"`
-				Skipped *struct {
-					Reason string `json:"reason"`
-				} `json:"skipped,omitempty"`
-				Source GetVercelCiInvocation200JSONResponseBody_Invocation_Source `json:"source"`
-				Status GetVercelCiInvocation200JSONResponseBody_Invocation_Status `json:"status"`
-				TeamId string                                                     `json:"teamId"`
-			} `json:"invocation"`
-			Repositories map[string]interface{} `json:"repositories"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListVercelCiJobDefinitionsResponse parses an HTTP response from a ListVercelCiJobDefinitionsWithResponse call
-func ParseListVercelCiJobDefinitionsResponse(rsp *http.Response) (*ListVercelCiJobDefinitionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListVercelCiJobDefinitionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			JobDefinitions []struct {
-				Command           string                                                            `json:"command"`
-				CreatedAt         float32                                                           `json:"createdAt"`
-				InvocationAttempt float32                                                           `json:"invocationAttempt"`
-				InvocationId      string                                                            `json:"invocationId"`
-				JobDefinitionId   string                                                            `json:"jobDefinitionId"`
-				Kind              ListVercelCiJobDefinitions200JSONResponseBody_JobDefinitions_Kind `json:"kind"`
-				Name              string                                                            `json:"name"`
-			} `json:"jobDefinitions"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetVercelCiJobDefinitionResponse parses an HTTP response from a GetVercelCiJobDefinitionWithResponse call
-func ParseGetVercelCiJobDefinitionResponse(rsp *http.Response) (*GetVercelCiJobDefinitionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetVercelCiJobDefinitionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			JobDefinition struct {
-				Command           string                                                         `json:"command"`
-				CreatedAt         float32                                                        `json:"createdAt"`
-				InvocationAttempt float32                                                        `json:"invocationAttempt"`
-				InvocationId      string                                                         `json:"invocationId"`
-				JobDefinitionId   string                                                         `json:"jobDefinitionId"`
-				Kind              GetVercelCiJobDefinition200JSONResponseBody_JobDefinition_Kind `json:"kind"`
-				Name              string                                                         `json:"name"`
-			} `json:"jobDefinition"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListVercelCiJobRunsResponse parses an HTTP response from a ListVercelCiJobRunsWithResponse call
-func ParseListVercelCiJobRunsResponse(rsp *http.Response) (*ListVercelCiJobRunsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListVercelCiJobRunsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			JobRuns []struct {
-				Attempt   float32 `json:"attempt"`
-				Completed *struct {
-					CompletedAt float32                                                             `json:"completedAt"`
-					Conclusion  ListVercelCiJobRuns200JSONResponseBody_JobRuns_Completed_Conclusion `json:"conclusion"`
-				} `json:"completed,omitempty"`
-				CreatedAt         float32 `json:"createdAt"`
-				InvocationAttempt float32 `json:"invocationAttempt"`
-				InvocationId      string  `json:"invocationId"`
-				JobDefinitionId   string  `json:"jobDefinitionId"`
-				Started           *struct {
-					StartedAt float32 `json:"startedAt"`
-				} `json:"started,omitempty"`
-			} `json:"jobRuns"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetVercelCiJobRunResponse parses an HTTP response from a GetVercelCiJobRunWithResponse call
-func ParseGetVercelCiJobRunResponse(rsp *http.Response) (*GetVercelCiJobRunResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetVercelCiJobRunResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			JobRun struct {
-				Attempt   float32 `json:"attempt"`
-				Completed *struct {
-					CompletedAt float32                                                          `json:"completedAt"`
-					Conclusion  GetVercelCiJobRun200JSONResponseBody_JobRun_Completed_Conclusion `json:"conclusion"`
-				} `json:"completed,omitempty"`
-				CreatedAt         float32 `json:"createdAt"`
-				InvocationAttempt float32 `json:"invocationAttempt"`
-				InvocationId      string  `json:"invocationId"`
-				JobDefinitionId   string  `json:"jobDefinitionId"`
-				Started           *struct {
-					StartedAt float32 `json:"startedAt"`
-				} `json:"started,omitempty"`
-			} `json:"jobRun"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetVercelCiJobRunLogsResponse parses an HTTP response from a GetVercelCiJobRunLogsWithResponse call
-func ParseGetVercelCiJobRunLogsResponse(rsp *http.Response) (*GetVercelCiJobRunLogsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetVercelCiJobRunLogsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Lines []struct {
-				Level     string  `json:"level"`
-				Message   string  `json:"message"`
-				Timestamp float32 `json:"timestamp"`
-			} `json:"lines"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListVercelCiTaskDefinitionsResponse parses an HTTP response from a ListVercelCiTaskDefinitionsWithResponse call
-func ParseListVercelCiTaskDefinitionsResponse(rsp *http.Response) (*ListVercelCiTaskDefinitionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListVercelCiTaskDefinitionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			TaskDefinitions []struct {
-				CreatedAt                   float32                                                                  `json:"createdAt"`
-				DependencyTaskDefinitionIds []string                                                                 `json:"dependencyTaskDefinitionIds"`
-				InvocationAttempt           float32                                                                  `json:"invocationAttempt"`
-				InvocationId                string                                                                   `json:"invocationId"`
-				JobDefinitionId             string                                                                   `json:"jobDefinitionId"`
-				JobRunAttempt               float32                                                                  `json:"jobRunAttempt"`
-				Name                        string                                                                   `json:"name"`
-				Operation                   ListVercelCiTaskDefinitions200JSONResponseBody_TaskDefinitions_Operation `json:"operation"`
-				PackageDirectory            *string                                                                  `json:"packageDirectory,omitempty"`
-				TaskDefinitionId            string                                                                   `json:"taskDefinitionId"`
-			} `json:"taskDefinitions"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetVercelCiTaskRunLogsResponse parses an HTTP response from a GetVercelCiTaskRunLogsWithResponse call
-func ParseGetVercelCiTaskRunLogsResponse(rsp *http.Response) (*GetVercelCiTaskRunLogsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetVercelCiTaskRunLogsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Lines []struct {
-				Level     string  `json:"level"`
-				Message   string  `json:"message"`
-				Timestamp float32 `json:"timestamp"`
-			} `json:"lines"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListVercelCiTaskRunsResponse parses an HTTP response from a ListVercelCiTaskRunsWithResponse call
-func ParseListVercelCiTaskRunsResponse(rsp *http.Response) (*ListVercelCiTaskRunsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListVercelCiTaskRunsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			TaskRuns []struct {
-				Attempt   float32 `json:"attempt"`
-				Completed *struct {
-					CompletedAt float32                                                               `json:"completedAt"`
-					Conclusion  ListVercelCiTaskRuns200JSONResponseBody_TaskRuns_Completed_Conclusion `json:"conclusion"`
-				} `json:"completed,omitempty"`
-				CreatedAt         float32 `json:"createdAt"`
-				DeploymentBinding *struct {
-					DeploymentCreatedAt float32 `json:"deploymentCreatedAt"`
-					DeploymentId        string  `json:"deploymentId"`
-					EventAt             float32 `json:"eventAt"`
-					ReadyState          *string `json:"readyState,omitempty"`
-				} `json:"deploymentBinding,omitempty"`
-				InvocationAttempt float32 `json:"invocationAttempt"`
-				InvocationId      string  `json:"invocationId"`
-				JobDefinitionId   string  `json:"jobDefinitionId"`
-				JobRunAttempt     float32 `json:"jobRunAttempt"`
-				Started           *struct {
-					StartedAt float32 `json:"startedAt"`
-				} `json:"started,omitempty"`
-				TaskDefinitionId string `json:"taskDefinitionId"`
-			} `json:"taskRuns"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetVercelCiInvocationLogsResponse parses an HTTP response from a GetVercelCiInvocationLogsWithResponse call
-func ParseGetVercelCiInvocationLogsResponse(rsp *http.Response) (*GetVercelCiInvocationLogsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetVercelCiInvocationLogsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Lines []struct {
-				Level     string  `json:"level"`
-				Message   string  `json:"message"`
-				Timestamp float32 `json:"timestamp"`
-			} `json:"lines"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRetryVercelCiInvocationResponse parses an HTTP response from a RetryVercelCiInvocationWithResponse call
-func ParseRetryVercelCiInvocationResponse(rsp *http.Response) (*RetryVercelCiInvocationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RetryVercelCiInvocationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Attempt      float32 `json:"attempt"`
-			InvocationId string  `json:"invocationId"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
 
 	}
 

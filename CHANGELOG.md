@@ -2,6 +2,18 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.47.0, 2026-12-11
+
+- Breaking: `UserEventPayload532.Set` and `UserEventPayload532.UnmarshalJSON` are removed, and `UserEventPayload533.Set` and `UserEventPayload533.UnmarshalJSON` are added. Many numbered `UserEventPayload` types lose fields and enum constants, for example `UserEventPayload387.AppId`, `UserEventPayload387.Permissions` and all `UserEventPayload387Permissions*` constants.
+- Breaking: `UserEvent_Payload_410_Factors`, `UserEvent_Payload_489_ProjectIds` and `UserEvent_Payload_515_Data` are removed.
+- Breaking: `UpdateFirewallConfigJSONBody22Value0`, `UpdateFirewallConfigJSONBody22Value1`, `UpdateFirewallConfigJSONBody22Value2` and `UpdateFirewallConfigJSONBody_22_Value` are removed, and `UpdateFirewallConfigJSONBody22.Value` changes type.
+- Breaking: the `JSON200` field and `GetJSON200` method change type on `CreateProjectResponse`, `GetProjectResponse`, `UpdateProjectResponse`, `GetFirewallConfigResponse`, `PutFirewallConfigResponse`, `GetMicrofrontendsInGroupResponse` and the avatar responses. `GetProjects200JSONResponseBody0` and `GetProjects200JSONResponseBody1.Projects` also change.
+- Added `Auth` to the drain delivery response types, for example `CreateDrain200JSONResponseBody0Delivery0.Auth`, with OIDC `jwt-bearer` and `token-exchange` variants.
+- Added queue trigger types such as `GetDeployment200JSONResponseBody1FunctionsTriggers3`, with `From`, `Merge` and `As` methods on the matching `Triggers_Item` types for the get, create and cancel deployment responses.
+- Added `UpdateFirewallConfigJSONBody23`, `UpdateFirewallConfigJSONBody24` and `UpdateFirewallConfigJSONBody25`, and `UserEventPayload583` and `UserEventPayload584`, with `From` and `Merge` methods.
+- Added the `AiTranscriptsFromTeamViewer` team permission, for example `InvitedTeamMemberTeamPermissionsAiTranscriptsFromTeamViewer`.
+- Raised the minimum Go version in `go.mod` to 1.26.12 and moved the `Dockerfile.dev` base image to `golang:1.26.12-trixie`, which fixes GO-2026-7049, GO-2026-7051 and GO-2026-7052 in the standard library.
+
 ## v0.46.0, 2026-12-10
 
 - Breaking: `UserEventPayload526.Set` and `UserEventPayload526.UnmarshalJSON` are removed. Many other numbered `UserEventPayload` types lose fields and enum constants, for example `UserEventPayload323.Mode`, `UserEventPayload323.FailureMode`, `UserEventPayload332.ChangedFields` and `UserEventPayload335.Budget`.

@@ -11,6 +11,2775 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0 struct {
+	Cores  UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Cores  `json:"cores"`
+	Label  UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Label  `json:"label"`
+	Memory UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Memory `json:"memory"`
+}
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Cores defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Cores float32
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Label defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Label string
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Memory defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine0Memory float32
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1 struct {
+	Cores  UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Cores  `json:"cores"`
+	Label  UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Label  `json:"label"`
+	Memory UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Memory `json:"memory"`
+}
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Cores defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Cores float32
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Label defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Label string
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Memory defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine1Memory float32
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2 struct {
+	Cores  UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Cores  `json:"cores"`
+	Label  UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Label  `json:"label"`
+	Memory UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Memory `json:"memory"`
+}
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Cores defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Cores float32
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Label defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Label string
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Memory defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine2Memory float32
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3 struct {
+	Cores  UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Cores  `json:"cores"`
+	Label  UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Label  `json:"label"`
+	Memory UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Memory `json:"memory"`
+}
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Cores defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Cores float32
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Label defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Label string
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Memory defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticBuildMachine3Memory float32
+
+// UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigElasticConcurrencyEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigElasticConcurrencyEnabled bool
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigEnableFunctionsBeta defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigEnableFunctionsBeta bool
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigFluid defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigFluid bool
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigFunctionDefaultMemoryType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigFunctionDefaultMemoryType string
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigFunctionZeroConfigFailover defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigFunctionZeroConfigFailover bool
+
+// UpdateProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled bool
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnabled bool
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0 struct {
+	Target UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Target `json:"target"`
+	Type   UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Type   `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Target defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Target string
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments0Type string
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1 struct {
+	EnvironmentId string                                                                             `json:"environmentId"`
+	Type          UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnvironments1Type string
+
+// UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesSources defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesSources string
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnabled bool
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0 struct {
+	Target UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Target `json:"target"`
+	Type   UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Type   `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Target defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Target string
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments0Type string
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1 struct {
+	EnvironmentId string                                                                      `json:"environmentId"`
+	Type          UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesEnvironments1Type string
+
+// UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0 struct {
+	Org      string                                                                     `json:"org"`
+	Provider UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0Provider `json:"provider"`
+	Repo     *string                                                                    `json:"repo,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0Provider defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources0Provider string
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1 struct {
+	Namespace string                                                                     `json:"namespace"`
+	Project   *string                                                                    `json:"project,omitempty"`
+	Provider  UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1Provider `json:"provider"`
+}
+
+// UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1Provider defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDeploymentPolicyGitSourcesSources1Provider string
+
+// UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyDirectoryListing defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDirectoryListing bool
+
+// UpdateProject200JSONResponseBodyDismissedToastsAction defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsAction string
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue0 = string
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue1 = float32
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue2 struct {
+	CurrentValue  UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue  `json:"currentValue"`
+	PreviousValue UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue `json:"previousValue"`
+}
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue0 = string
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue1 = float32
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue2CurrentValue2 bool
+
+// UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_DismissedToasts_Value_2_CurrentValue struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue0 = string
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue1 = float32
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue2PreviousValue2 bool
+
+// UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_DismissedToasts_Value_2_PreviousValue struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyDismissedToastsValue3 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyDismissedToastsValue3 bool
+
+// UpdateProject200JSONResponseBody_DismissedToasts_Value defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_DismissedToasts_Value struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyEnableAffectedProjectsDeployments defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnableAffectedProjectsDeployments bool
+
+// UpdateProject200JSONResponseBodyEnableExternalRewriteCaching defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnableExternalRewriteCaching bool
+
+// UpdateProject200JSONResponseBodyEnablePreviewFeedback defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnablePreviewFeedback bool
+
+// UpdateProject200JSONResponseBodyEnableProductionFeedback defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnableProductionFeedback bool
+
+// UpdateProject200JSONResponseBodyEnvContentHint0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint0 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint0Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint0Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint0Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint1 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint1Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint1Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint1Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint2 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint2Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint2Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint2Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint3 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint3 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint3Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint3Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint3Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint4 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint4 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint4Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint4Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint4Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint5 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint5 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint5Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint5Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint5Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint6 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint6 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint6Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint6Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint6Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint7 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint7 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint7Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint7Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint7Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint8 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint8 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint8Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint8Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint8Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint9 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint9 struct {
+	StoreId string                                              `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint9Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint9Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint9Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint10 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint10 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint10Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint10Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint10Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint11 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint11 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint11Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint11Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint11Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint12 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint12 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint12Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint12Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint12Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint13 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint13 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint13Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint13Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint13Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint14 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint14 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    UpdateProject200JSONResponseBodyEnvContentHint14Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint14Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint14Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint15 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint15 struct {
+	IntegrationConfigurationId string                                               `json:"integrationConfigurationId"`
+	IntegrationId              string                                               `json:"integrationId"`
+	IntegrationProductId       string                                               `json:"integrationProductId"`
+	StoreId                    string                                               `json:"storeId"`
+	Type                       UpdateProject200JSONResponseBodyEnvContentHint15Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint15Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint15Type string
+
+// UpdateProject200JSONResponseBodyEnvContentHint16 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint16 struct {
+	ProjectId string                                               `json:"projectId"`
+	Type      UpdateProject200JSONResponseBodyEnvContentHint16Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyEnvContentHint16Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvContentHint16Type string
+
+// UpdateProject200JSONResponseBody_Env_ContentHint defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_Env_ContentHint struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyEnvDecrypted defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvDecrypted bool
+
+// UpdateProject200JSONResponseBodyEnvInternalContentHintType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvInternalContentHintType string
+
+// UpdateProject200JSONResponseBodyEnvTarget0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvTarget0 = []string
+
+// UpdateProject200JSONResponseBodyEnvTarget1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvTarget1 string
+
+// UpdateProject200JSONResponseBody_Env_Target defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_Env_Target struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyEnvType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvType string
+
+// UpdateProject200JSONResponseBodyEnvVisibility defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyEnvVisibility string
+
+// UpdateProject200JSONResponseBodyExpiration0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyExpiration0 struct {
+	// ExpiresAt Unix ms timestamp when the project is scheduled to expire.
+	ExpiresAt float32 `json:"expiresAt"`
+}
+
+// UpdateProject200JSONResponseBodyExpiration1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyExpiration1 struct {
+	// LockedAt Unix ms timestamp when the project was locked.
+	LockedAt float32 `json:"lockedAt"`
+
+	// LockedBy ID of the user, app, or integration that locked the project, or `system`.
+	LockedBy string `json:"lockedBy"`
+}
+
+// UpdateProject200JSONResponseBody_Expiration defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_Expiration struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyFeaturesWebAnalytics defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyFeaturesWebAnalytics bool
+
+// UpdateProject200JSONResponseBodyFramework defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyFramework string
+
+// UpdateProject200JSONResponseBodyGitCommentsOnCommit defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitCommentsOnCommit bool
+
+// UpdateProject200JSONResponseBodyGitCommentsOnPullRequest defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitCommentsOnPullRequest bool
+
+// UpdateProject200JSONResponseBodyGitForkProtection defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitForkProtection bool
+
+// UpdateProject200JSONResponseBodyGitLFS defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitLFS bool
+
+// UpdateProject200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusEnabled bool
+
+// UpdateProject200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusPropagateFailures defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusPropagateFailures bool
+
+// UpdateProject200JSONResponseBodyGitProviderOptionsCreateDeployments defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitProviderOptionsCreateDeployments string
+
+// UpdateProject200JSONResponseBodyGitProviderOptionsDisableRepositoryDispatchEvents defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitProviderOptionsDisableRepositoryDispatchEvents bool
+
+// UpdateProject200JSONResponseBodyGitProviderOptionsGitCommitStatus defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitProviderOptionsGitCommitStatus bool
+
+// UpdateProject200JSONResponseBodyGitProviderOptionsRequireVerifiedCommits defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyGitProviderOptionsRequireVerifiedCommits bool
+
+// UpdateProject200JSONResponseBodyHasActiveBranches defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyHasActiveBranches bool
+
+// UpdateProject200JSONResponseBodyHasDeployments defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyHasDeployments bool
+
+// UpdateProject200JSONResponseBodyInternalRoutes0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyInternalRoutes0 struct {
+	Expiry *float32 `json:"expiry,omitempty"`
+	Src    string   `json:"src"`
+	Status float32  `json:"status"`
+}
+
+// UpdateProject200JSONResponseBodyInternalRoutes1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyInternalRoutes1 struct {
+	Has      []UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item `json:"has"`
+	Mitigate struct {
+		Action UpdateProject200JSONResponseBodyInternalRoutes1MitigateAction `json:"action"`
+	} `json:"mitigate"`
+	Src *string `json:"src,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyInternalRoutes1Has0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyInternalRoutes1Has0 struct {
+	Key   UpdateProject200JSONResponseBodyInternalRoutes1Has0Key  `json:"key"`
+	Type  UpdateProject200JSONResponseBodyInternalRoutes1Has0Type `json:"type"`
+	Value struct {
+		Eq string `json:"eq"`
+	} `json:"value"`
+}
+
+// UpdateProject200JSONResponseBodyInternalRoutes1Has0Key defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyInternalRoutes1Has0Key string
+
+// UpdateProject200JSONResponseBodyInternalRoutes1Has0Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyInternalRoutes1Has0Type string
+
+// UpdateProject200JSONResponseBodyInternalRoutes1Has1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyInternalRoutes1Has1 struct {
+	Type  UpdateProject200JSONResponseBodyInternalRoutes1Has1Type `json:"type"`
+	Value struct {
+		Eq string `json:"eq"`
+	} `json:"value"`
+}
+
+// UpdateProject200JSONResponseBodyInternalRoutes1Has1Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyInternalRoutes1Has1Type string
+
+// UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_InternalRoutes_1_Has_Item struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyInternalRoutes1MitigateAction defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyInternalRoutes1MitigateAction string
+
+// UpdateProject200JSONResponseBody_InternalRoutes_Item defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_InternalRoutes_Item struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyIpBucketsDefault defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyIpBucketsDefault bool
+
+// UpdateProject200JSONResponseBodyLastAliasRequestJobStatus defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLastAliasRequestJobStatus string
+
+// UpdateProject200JSONResponseBodyLastAliasRequestType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLastAliasRequestType string
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned0 = float32
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsAliasAssigned1 bool
+
+// UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_LatestDeployments_AliasAssigned struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsBranchMatcherType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsBranchMatcherType string
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsChecksConclusion defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsChecksConclusion string
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsChecksState defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsChecksState string
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsConnectBuildsEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsConnectBuildsEnabled bool
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsForced defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsForced bool
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsPlan defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsPlan string
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsPreviewCommentsEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsPreviewCommentsEnabled bool
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsPrivate defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsPrivate bool
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsReadyState defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsReadyState string
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsReadySubstate defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsReadySubstate string
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsType string
+
+// UpdateProject200JSONResponseBodyLatestDeploymentsWithCache defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLatestDeploymentsWithCache bool
+
+// UpdateProject200JSONResponseBodyLink0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink0 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string   `json:"gitCredentialId"`
+	Org              string   `json:"org"`
+	ProductionBranch string   `json:"productionBranch"`
+	Repo             *string  `json:"repo,omitempty"`
+	RepoId           *float32 `json:"repoId,omitempty"`
+
+	// RepoOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+	RepoOwnerId *float32                                         `json:"repoOwnerId,omitempty"`
+	Sourceless  *UpdateProject200JSONResponseBodyLink0Sourceless `json:"sourceless,omitempty"`
+	Type        UpdateProject200JSONResponseBodyLink0Type        `json:"type"`
+	UpdatedAt   *float32                                         `json:"updatedAt,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyLink0Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink0Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink0Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink0Type string
+
+// UpdateProject200JSONResponseBodyLink1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink1 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string   `json:"gitCredentialId"`
+	Org              string   `json:"org"`
+	ProductionBranch string   `json:"productionBranch"`
+	Repo             *string  `json:"repo,omitempty"`
+	RepoId           *float32 `json:"repoId,omitempty"`
+
+	// RepoOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+	RepoOwnerId *float32                                         `json:"repoOwnerId,omitempty"`
+	Sourceless  *UpdateProject200JSONResponseBodyLink1Sourceless `json:"sourceless,omitempty"`
+	Type        UpdateProject200JSONResponseBodyLink1Type        `json:"type"`
+	UpdatedAt   *float32                                         `json:"updatedAt,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyLink1Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink1Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink1Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink1Type string
+
+// UpdateProject200JSONResponseBodyLink2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink2 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string   `json:"gitCredentialId"`
+	Host             string   `json:"host"`
+	Org              string   `json:"org"`
+	ProductionBranch string   `json:"productionBranch"`
+	Repo             *string  `json:"repo,omitempty"`
+	RepoId           *float32 `json:"repoId,omitempty"`
+
+	// RepoOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes.
+	RepoOwnerId *float32                                         `json:"repoOwnerId,omitempty"`
+	Sourceless  *UpdateProject200JSONResponseBodyLink2Sourceless `json:"sourceless,omitempty"`
+	Type        UpdateProject200JSONResponseBodyLink2Type        `json:"type"`
+	UpdatedAt   *float32                                         `json:"updatedAt,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyLink2Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink2Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink2Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink2Type string
+
+// UpdateProject200JSONResponseBodyLink3 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink3 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId          string `json:"gitCredentialId"`
+	ProductionBranch         string `json:"productionBranch"`
+	ProjectId                string `json:"projectId"`
+	ProjectName              string `json:"projectName"`
+	ProjectNameWithNamespace string `json:"projectNameWithNamespace"`
+	ProjectNamespace         string `json:"projectNamespace"`
+
+	// ProjectOwnerId A new field, should be included in all new project links, is being added just in time when a deployment is created. This is needed for Protected Git scopes. This is the id of the top level group that a namespace belongs to. Gitlab supports group nesting (up to 20 levels).
+	ProjectOwnerId *float32                                         `json:"projectOwnerId,omitempty"`
+	ProjectUrl     string                                           `json:"projectUrl"`
+	Sourceless     *UpdateProject200JSONResponseBodyLink3Sourceless `json:"sourceless,omitempty"`
+	Type           UpdateProject200JSONResponseBodyLink3Type        `json:"type"`
+	UpdatedAt      *float32                                         `json:"updatedAt,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyLink3Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink3Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink3Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink3Type string
+
+// UpdateProject200JSONResponseBodyLink4 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink4 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string                                           `json:"gitCredentialId"`
+	Name             string                                           `json:"name"`
+	Owner            string                                           `json:"owner"`
+	ProductionBranch string                                           `json:"productionBranch"`
+	Slug             string                                           `json:"slug"`
+	Sourceless       *UpdateProject200JSONResponseBodyLink4Sourceless `json:"sourceless,omitempty"`
+	Type             UpdateProject200JSONResponseBodyLink4Type        `json:"type"`
+	UpdatedAt        *float32                                         `json:"updatedAt,omitempty"`
+	Uuid             string                                           `json:"uuid"`
+	WorkspaceUuid    string                                           `json:"workspaceUuid"`
+}
+
+// UpdateProject200JSONResponseBodyLink4Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink4Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink4Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink4Type string
+
+// UpdateProject200JSONResponseBodyLink5 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink5 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string                                           `json:"gitCredentialId"`
+	Org              string                                           `json:"org"`
+	ProductionBranch string                                           `json:"productionBranch"`
+	Repo             string                                           `json:"repo"`
+	RepoId           string                                           `json:"repoId"`
+	Sourceless       *UpdateProject200JSONResponseBodyLink5Sourceless `json:"sourceless,omitempty"`
+	Type             UpdateProject200JSONResponseBodyLink5Type        `json:"type"`
+	UpdatedAt        *float32                                         `json:"updatedAt,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyLink5Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink5Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink5Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink5Type string
+
+// UpdateProject200JSONResponseBodyLink6 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink6 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId  string                                           `json:"gitCredentialId"`
+	Org              string                                           `json:"org"`
+	ProductionBranch string                                           `json:"productionBranch"`
+	Repo             string                                           `json:"repo"`
+	RepoId           string                                           `json:"repoId"`
+	Sourceless       *UpdateProject200JSONResponseBodyLink6Sourceless `json:"sourceless,omitempty"`
+	Type             UpdateProject200JSONResponseBodyLink6Type        `json:"type"`
+	UpdatedAt        *float32                                         `json:"updatedAt,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyLink6Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink6Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink6Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink6Type string
+
+// UpdateProject200JSONResponseBodyLink7 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink7 struct {
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+	GitCredentialId string `json:"gitCredentialId"`
+
+	// Owner Owner (namespace) slug, e.g. `acme`.
+	Owner string `json:"owner"`
+
+	// OwnerId Origin namespace id (`ns_…`) of the owner.
+	OwnerId          string `json:"ownerId"`
+	ProductionBranch string `json:"productionBranch"`
+	Repo             string `json:"repo"`
+
+	// RepoId Origin repository id.
+	RepoId     string                                           `json:"repoId"`
+	Sourceless *UpdateProject200JSONResponseBodyLink7Sourceless `json:"sourceless,omitempty"`
+	Type       UpdateProject200JSONResponseBodyLink7Type        `json:"type"`
+	UpdatedAt  *float32                                         `json:"updatedAt,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyLink7Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink7Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink7Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink7Type string
+
+// UpdateProject200JSONResponseBodyLink8 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink8 struct {
+	// ApiBaseUrl Entire processing-primary repository API base URL.
+	ApiBaseUrl *string `json:"apiBaseUrl,omitempty"`
+
+	// CloneUrl HTTPS clone URL for Build Container.
+	CloneUrl    *string  `json:"cloneUrl,omitempty"`
+	CreatedAt   *float32 `json:"createdAt,omitempty"`
+	DeployHooks []struct {
+		CreatedAt *float32 `json:"createdAt,omitempty"`
+		Id        string   `json:"id"`
+		Name      string   `json:"name"`
+		Ref       string   `json:"ref"`
+		Url       string   `json:"url"`
+	} `json:"deployHooks"`
+
+	// EntireCloneUrl Entire clone URL used by `git-remote-entire`.
+	EntireCloneUrl  *string `json:"entireCloneUrl,omitempty"`
+	GitCredentialId string  `json:"gitCredentialId"`
+	Owner           string  `json:"owner"`
+
+	// OwnerId Entire project id that owns the installation.
+	OwnerId string `json:"ownerId"`
+
+	// Path Entire web/repository path, e.g. `/et/acme/api`.
+	Path             *string                                          `json:"path,omitempty"`
+	ProductionBranch string                                           `json:"productionBranch"`
+	Repo             string                                           `json:"repo"`
+	RepoId           string                                           `json:"repoId"`
+	Sourceless       *UpdateProject200JSONResponseBodyLink8Sourceless `json:"sourceless,omitempty"`
+	Type             UpdateProject200JSONResponseBodyLink8Type        `json:"type"`
+	UpdatedAt        *float32                                         `json:"updatedAt,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyLink8Sourceless defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink8Sourceless bool
+
+// UpdateProject200JSONResponseBodyLink8Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLink8Type string
+
+// UpdateProject200JSONResponseBody_Link defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_Link struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyLive defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyLive bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends0 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UpdateProject200JSONResponseBodyMicrofrontends0Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UpdateProject200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                    `json:"groupIds"`
+	IsDefaultApp UpdateProject200JSONResponseBodyMicrofrontends0IsDefaultApp `json:"isDefaultApp"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UpdateProject200JSONResponseBodyMicrofrontends0Enabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends0Enabled bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends0FreeProjectForLegacyLimits bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends0IsDefaultApp defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends0IsDefaultApp bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends1 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+	DoNotInheritDefaultAppManagedRules *UpdateProject200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules `json:"doNotInheritDefaultAppManagedRules,omitempty"`
+
+	// DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+	DoNotRouteWithMicrofrontendsRouting *UpdateProject200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting `json:"doNotRouteWithMicrofrontendsRouting,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UpdateProject200JSONResponseBodyMicrofrontends1Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UpdateProject200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                     `json:"groupIds"`
+	IsDefaultApp *UpdateProject200JSONResponseBodyMicrofrontends1IsDefaultApp `json:"isDefaultApp,omitempty"`
+
+	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
+	RouteObservabilityToThisProject *UpdateProject200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UpdateProject200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends1DoNotInheritDefaultAppManagedRules bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends1DoNotRouteWithMicrofrontendsRouting bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends1Enabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends1Enabled bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends1IsDefaultApp defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends1IsDefaultApp bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends2 struct {
+	Enabled                    UpdateProject200JSONResponseBodyMicrofrontends2Enabled                     `json:"enabled"`
+	FreeProjectForLegacyLimits *UpdateProject200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+	GroupIds                   []interface{}                                                              `json:"groupIds"`
+	UpdatedAt                  float32                                                                    `json:"updatedAt"`
+}
+
+// UpdateProject200JSONResponseBodyMicrofrontends2Enabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends2Enabled bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends2FreeProjectForLegacyLimits bool
+
+// UpdateProject200JSONResponseBody_Microfrontends defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_Microfrontends struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyNodeVersion defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyNodeVersion string
+
+// UpdateProject200JSONResponseBodyOidcTokenConfigEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyOidcTokenConfigEnabled bool
+
+// UpdateProject200JSONResponseBodyOidcTokenConfigIssuerMode defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyOidcTokenConfigIssuerMode string
+
+// UpdateProject200JSONResponseBodyPassportDeploymentType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyPassportDeploymentType string
+
+// UpdateProject200JSONResponseBodyPasswordProtectionDeploymentType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyPasswordProtectionDeploymentType string
+
+// UpdateProject200JSONResponseBodyPaused defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyPaused bool
+
+// UpdateProject200JSONResponseBodyPreviewDeploymentsDisabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyPreviewDeploymentsDisabled bool
+
+// UpdateProject200JSONResponseBodyProductionDeploymentsFastLane defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProductionDeploymentsFastLane bool
+
+// UpdateProject200JSONResponseBodyProtectedSourcemaps defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectedSourcemaps bool
+
+// UpdateProject200JSONResponseBodyProtectionBypass0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass0 struct {
+	ConfigurationId string                                                 `json:"configurationId"`
+	CreatedAt       float32                                                `json:"createdAt"`
+	CreatedBy       string                                                 `json:"createdBy"`
+	IntegrationId   string                                                 `json:"integrationId"`
+	Scope           UpdateProject200JSONResponseBodyProtectionBypass0Scope `json:"scope"`
+}
+
+// UpdateProject200JSONResponseBodyProtectionBypass0Scope defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass0Scope string
+
+// UpdateProject200JSONResponseBodyProtectionBypass1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass1 struct {
+	AppId     string                                                 `json:"appId"`
+	CreatedAt float32                                                `json:"createdAt"`
+	CreatedBy string                                                 `json:"createdBy"`
+	Scope     UpdateProject200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+}
+
+// UpdateProject200JSONResponseBodyProtectionBypass1Scope defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass1Scope string
+
+// UpdateProject200JSONResponseBodyProtectionBypass2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass2 struct {
+	CreatedAt float32 `json:"createdAt"`
+	CreatedBy string  `json:"createdBy"`
+
+	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
+	IsEnvVar *UpdateProject200JSONResponseBodyProtectionBypass2IsEnvVar `json:"isEnvVar,omitempty"`
+
+	// Note Optional note about the bypass to be displayed in the UI
+	Note  *string                                                `json:"note,omitempty"`
+	Scope UpdateProject200JSONResponseBodyProtectionBypass2Scope `json:"scope"`
+}
+
+// UpdateProject200JSONResponseBodyProtectionBypass2IsEnvVar defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass2IsEnvVar bool
+
+// UpdateProject200JSONResponseBodyProtectionBypass2Scope defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionBypass2Scope string
+
+// UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_ProtectionBypass_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection bool
+
+// UpdateProject200JSONResponseBodyResourceConfigBuildMachineElasticReason defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigBuildMachineElasticReason string
+
+// UpdateProject200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection string
+
+// UpdateProject200JSONResponseBodyResourceConfigBuildMachineSelection defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigBuildMachineSelection string
+
+// UpdateProject200JSONResponseBodyResourceConfigBuildMachineType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigBuildMachineType string
+
+// UpdateProject200JSONResponseBodyResourceConfigBuildQueueConfiguration defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigBuildQueueConfiguration string
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0 struct {
+	Cores  UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0Cores  `json:"cores"`
+	Label  UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0Label  `json:"label"`
+	Memory UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0Memory `json:"memory"`
+}
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0Cores defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0Cores float32
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0Label defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0Label string
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0Memory defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine0Memory float32
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1 struct {
+	Cores  UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1Cores  `json:"cores"`
+	Label  UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1Label  `json:"label"`
+	Memory UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1Memory `json:"memory"`
+}
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1Cores defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1Cores float32
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1Label defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1Label string
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1Memory defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine1Memory float32
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2 struct {
+	Cores  UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2Cores  `json:"cores"`
+	Label  UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2Label  `json:"label"`
+	Memory UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2Memory `json:"memory"`
+}
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2Cores defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2Cores float32
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2Label defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2Label string
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2Memory defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine2Memory float32
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3 struct {
+	Cores  UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3Cores  `json:"cores"`
+	Label  UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3Label  `json:"label"`
+	Memory UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3Memory `json:"memory"`
+}
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3Cores defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3Cores float32
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3Label defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3Label string
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3Memory defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticBuildMachine3Memory float32
+
+// UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyResourceConfigElasticConcurrencyEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigElasticConcurrencyEnabled bool
+
+// UpdateProject200JSONResponseBodyResourceConfigEnableFunctionsBeta defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigEnableFunctionsBeta bool
+
+// UpdateProject200JSONResponseBodyResourceConfigFluid defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigFluid bool
+
+// UpdateProject200JSONResponseBodyResourceConfigFunctionDefaultMemoryType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigFunctionDefaultMemoryType string
+
+// UpdateProject200JSONResponseBodyResourceConfigFunctionZeroConfigFailover defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigFunctionZeroConfigFailover bool
+
+// UpdateProject200JSONResponseBodyResourceConfigIsNSNBDisabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyResourceConfigIsNSNBDisabled bool
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0 struct {
+	Type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Type `json:"type"`
+	User struct {
+		Id string `json:"id"`
+	} `json:"user"`
+	Via *UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via `json:"via"`
+}
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Type string
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0 struct {
+	App struct {
+		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+		ClientId *string `json:"clientId,omitempty"`
+
+		// Id The internal ID of the Vercel App backing this principal.
+		Id string `json:"id"`
+	} `json:"app"`
+	Type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type string
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1 struct {
+	Integration struct {
+		ConfigurationId string `json:"configurationId"`
+		IntegrationId   string `json:"integrationId"`
+	} `json:"integration"`
+	Type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type string
+
+// UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_RollbackDescription_Principal_0_Via struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1 struct {
+	Project struct {
+		Id string `json:"id"`
+	} `json:"project"`
+	Type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal1Type string
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2 struct {
+	App struct {
+		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
+		ClientId *string `json:"clientId,omitempty"`
+
+		// Id The internal ID of the Vercel App backing this principal.
+		Id string `json:"id"`
+	} `json:"app"`
+	Type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal2Type string
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3 struct {
+	Integration struct {
+		ConfigurationId string `json:"configurationId"`
+		IntegrationId   string `json:"integrationId"`
+	} `json:"integration"`
+	Type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal3Type string
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4 struct {
+	Type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4Type `json:"type"`
+}
+
+// UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4Type defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollbackDescriptionPrincipal4Type string
+
+// UpdateProject200JSONResponseBody_RollbackDescription_Principal defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_RollbackDescription_Principal struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyRollingReleaseCanaryResponseHeader defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollingReleaseCanaryResponseHeader bool
+
+// UpdateProject200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollingReleaseStagesLinearShift bool
+
+// UpdateProject200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyRollingReleaseStagesRequireApproval bool
+
+// UpdateProject200JSONResponseBodySandboxFailoverRegions defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySandboxFailoverRegions string
+
+// UpdateProject200JSONResponseBodySandboxRegion defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySandboxRegion string
+
+// UpdateProject200JSONResponseBodySecurityAttackModeEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityAttackModeEnabled bool
+
+// UpdateProject200JSONResponseBodySecurityBotIdEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityBotIdEnabled bool
+
+// UpdateProject200JSONResponseBodySecurityFirewallEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityFirewallEnabled bool
+
+// UpdateProject200JSONResponseBodySecurityFirewallSeawallEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityFirewallSeawallEnabled bool
+
+// UpdateProject200JSONResponseBodySecurityJa3Enabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityJa3Enabled bool
+
+// UpdateProject200JSONResponseBodySecurityJa4Enabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityJa4Enabled bool
+
+// UpdateProject200JSONResponseBodySecurityLogHeaders0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityLogHeaders0 = []string
+
+// UpdateProject200JSONResponseBodySecurityLogHeaders1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityLogHeaders1 string
+
+// UpdateProject200JSONResponseBody_Security_LogHeaders defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_Security_LogHeaders struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesAiBotsAction defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesAiBotsAction string
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesAiBotsActive defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesAiBotsActive bool
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesBotFilterAction defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesBotFilterAction string
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesBotFilterActive defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesBotFilterActive bool
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesOwaspAction defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesOwaspAction string
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesOwaspActive defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesOwaspActive bool
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction string
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive bool
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction string
+
+// UpdateProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive bool
+
+// UpdateProject200JSONResponseBodySecurityPageIntegrityEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityPageIntegrityEnabled bool
+
+// UpdateProject200JSONResponseBodySecurityRulesetsAction defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityRulesetsAction string
+
+// UpdateProject200JSONResponseBodySecurityRulesetsBypassSystem defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityRulesetsBypassSystem bool
+
+// UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders0 = []string
+
+// UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityRulesetsLogHeaders1 string
+
+// UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_Security_Rulesets_LogHeaders struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodySecurityRulesetsRateLimitAction defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityRulesetsRateLimitAction string
+
+// UpdateProject200JSONResponseBodySecurityRulesetsRateLimitAlgo defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityRulesetsRateLimitAlgo string
+
+// UpdateProject200JSONResponseBodySecurityRulesetsRedirectPermanent defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySecurityRulesetsRedirectPermanent bool
+
+// UpdateProject200JSONResponseBodyServerlessFunctionZeroConfigFailover defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyServerlessFunctionZeroConfigFailover bool
+
+// UpdateProject200JSONResponseBodyServicesFramework defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyServicesFramework string
+
+// UpdateProject200JSONResponseBodyServicesServiceType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyServicesServiceType string
+
+// UpdateProject200JSONResponseBodySkipGitConnectDuringLink defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySkipGitConnectDuringLink bool
+
+// UpdateProject200JSONResponseBodySourceFilesOutsideRootDirectory defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySourceFilesOutsideRootDirectory bool
+
+// UpdateProject200JSONResponseBodySpeedInsightsHasData defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySpeedInsightsHasData bool
+
+// UpdateProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom string
+
+// UpdateProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom string
+
+// UpdateProject200JSONResponseBodySsoProtectionDeploymentType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodySsoProtectionDeploymentType string
+
+// UpdateProject200JSONResponseBodyStaticIpsBuilds defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyStaticIpsBuilds bool
+
+// UpdateProject200JSONResponseBodyStaticIpsEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyStaticIpsEnabled bool
+
+// UpdateProject200JSONResponseBodyTargetsAliasAssigned0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsAliasAssigned0 = float32
+
+// UpdateProject200JSONResponseBodyTargetsAliasAssigned1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsAliasAssigned1 bool
+
+// UpdateProject200JSONResponseBody_Targets_AliasAssigned defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_Targets_AliasAssigned struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyTargetsBranchMatcherType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsBranchMatcherType string
+
+// UpdateProject200JSONResponseBodyTargetsChecksConclusion defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsChecksConclusion string
+
+// UpdateProject200JSONResponseBodyTargetsChecksState defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsChecksState string
+
+// UpdateProject200JSONResponseBodyTargetsConnectBuildsEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsConnectBuildsEnabled bool
+
+// UpdateProject200JSONResponseBodyTargetsForced defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsForced bool
+
+// UpdateProject200JSONResponseBodyTargetsPlan defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsPlan string
+
+// UpdateProject200JSONResponseBodyTargetsPreviewCommentsEnabled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsPreviewCommentsEnabled bool
+
+// UpdateProject200JSONResponseBodyTargetsPrivate defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsPrivate bool
+
+// UpdateProject200JSONResponseBodyTargetsReadyState defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsReadyState string
+
+// UpdateProject200JSONResponseBodyTargetsReadySubstate defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsReadySubstate string
+
+// UpdateProject200JSONResponseBodyTargetsType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsType string
+
+// UpdateProject200JSONResponseBodyTargetsWithCache defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTargetsWithCache bool
+
+// UpdateProject200JSONResponseBodyTier defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTier string
+
+// UpdateProject200JSONResponseBodyTracingSamplingRulesDestination defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTracingSamplingRulesDestination string
+
+// UpdateProject200JSONResponseBodyTracingSamplingRulesEnv defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTracingSamplingRulesEnv string
+
+// UpdateProject200JSONResponseBodyTrustedIps0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedIps0 struct {
+	Addresses []struct {
+		Note  *string `json:"note,omitempty"`
+		Value string  `json:"value"`
+	} `json:"addresses"`
+	DeploymentType UpdateProject200JSONResponseBodyTrustedIps0DeploymentType `json:"deploymentType"`
+	ProtectionMode UpdateProject200JSONResponseBodyTrustedIps0ProtectionMode `json:"protectionMode"`
+}
+
+// UpdateProject200JSONResponseBodyTrustedIps0DeploymentType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedIps0DeploymentType string
+
+// UpdateProject200JSONResponseBodyTrustedIps0ProtectionMode defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedIps0ProtectionMode string
+
+// UpdateProject200JSONResponseBodyTrustedIps1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedIps1 struct {
+	DeploymentType UpdateProject200JSONResponseBodyTrustedIps1DeploymentType `json:"deploymentType"`
+}
+
+// UpdateProject200JSONResponseBodyTrustedIps1DeploymentType defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedIps1DeploymentType string
+
+// UpdateProject200JSONResponseBody_TrustedIps defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_TrustedIps struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository bool
+
+// UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0 struct {
+	Preset *UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset `json:"preset,omitempty"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs []string `json:"slugs"`
+}
+
+// UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset string
+
+// UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1 struct {
+	Preset UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset `json:"preset"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs *[]string `json:"slugs,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset string
+
+// UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_TrustedSources_OidcProviders_To struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 struct {
+	Preset *UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset `json:"preset,omitempty"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs []string `json:"slugs"`
+}
+
+// UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset string
+
+// UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 struct {
+	Preset UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset `json:"preset"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs *[]string `json:"slugs,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset string
+
+// UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 struct {
+	Preset *UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset `json:"preset,omitempty"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs []string `json:"slugs"`
+}
+
+// UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset string
+
+// UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 struct {
+	Preset UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset `json:"preset"`
+
+	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
+	Slugs *[]string `json:"slugs,omitempty"`
+}
+
+// UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset string
+
+// UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To struct {
+	union json.RawMessage
+}
+
+// UpdateProject200JSONResponseBodyUsageStatusKind defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyUsageStatusKind string
+
+// UpdateProject200JSONResponseBodyUsageStatusTeamThrottled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyUsageStatusTeamThrottled bool
+
+// UpdateProject200JSONResponseBodyUsageStatusThrottled defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyUsageStatusThrottled bool
+
+// UpdateProject200JSONResponseBodyV0 defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyV0 bool
+
+// UpdateProject200JSONResponseBodyV0Created defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyV0Created bool
+
+// UpdateProject200JSONResponseBodyWebAnalyticsHasData defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyWebAnalyticsHasData bool
+
+// GetProjectsByIdOrNameCustomEnvironmentsParams defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironmentsParams struct {
+	// GitBranch Fetch custom environments for a specific git branch
+	GitBranch *string `form:"gitBranch,omitempty" json:"gitBranch,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsBranchMatcherType defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsBranchMatcherType string
+
+// GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsDomainsRedirectStatusCode defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsDomainsRedirectStatusCode float32
+
+// GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsDomainsVerified defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsDomainsVerified bool
+
+// GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsType defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsType string
+
+// CreateCustomEnvironmentJSONBody defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironmentJSONBody struct {
+	// BranchMatcher How we want to determine a matching branch. This is optional.
+	BranchMatcher *struct {
+		// Pattern Git branch name or portion thereof.
+		Pattern string `json:"pattern"`
+
+		// Type Type of matcher. One of "equals", "startsWith", or "endsWith".
+		Type interface{} `json:"type"`
+	} `json:"branchMatcher,omitempty"`
+
+	// CopyEnvVarsFrom Where to copy environment variables from. This is optional.
+	CopyEnvVarsFrom *string `json:"copyEnvVarsFrom,omitempty"`
+
+	// Description Description of the custom environment. This is optional.
+	Description *string `json:"description,omitempty"`
+
+	// Slug The slug of the custom environment to create.
+	Slug *string `json:"slug,omitempty"`
+}
+
+// CreateCustomEnvironmentParams defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironmentParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateCustomEnvironment201JSONResponseBodyBranchMatcherType defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironment201JSONResponseBodyBranchMatcherType string
+
+// CreateCustomEnvironment201JSONResponseBodyDomainsRedirectStatusCode defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironment201JSONResponseBodyDomainsRedirectStatusCode float32
+
+// CreateCustomEnvironment201JSONResponseBodyDomainsVerified defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironment201JSONResponseBodyDomainsVerified bool
+
+// CreateCustomEnvironment201JSONResponseBodyType defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironment201JSONResponseBodyType string
+
+// RemoveCustomEnvironmentJSONBody defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironmentJSONBody struct {
+	// DeleteUnassignedEnvironmentVariables Delete Environment Variables that are not assigned to any environments.
+	DeleteUnassignedEnvironmentVariables *bool `json:"deleteUnassignedEnvironmentVariables,omitempty"`
+}
+
+// RemoveCustomEnvironmentParams defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironmentParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// RemoveCustomEnvironment200JSONResponseBodyBranchMatcherType defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironment200JSONResponseBodyBranchMatcherType string
+
+// RemoveCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode float32
+
+// RemoveCustomEnvironment200JSONResponseBodyDomainsVerified defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironment200JSONResponseBodyDomainsVerified bool
+
+// RemoveCustomEnvironment200JSONResponseBodyType defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironment200JSONResponseBodyType string
+
+// GetCustomEnvironmentParams defines parameters for GetCustomEnvironment.
+type GetCustomEnvironmentParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetCustomEnvironment200JSONResponseBodyBranchMatcherType defines parameters for GetCustomEnvironment.
+type GetCustomEnvironment200JSONResponseBodyBranchMatcherType string
+
+// GetCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode defines parameters for GetCustomEnvironment.
+type GetCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode float32
+
+// GetCustomEnvironment200JSONResponseBodyDomainsVerified defines parameters for GetCustomEnvironment.
+type GetCustomEnvironment200JSONResponseBodyDomainsVerified bool
+
+// GetCustomEnvironment200JSONResponseBodyType defines parameters for GetCustomEnvironment.
+type GetCustomEnvironment200JSONResponseBodyType string
+
+// UpdateCustomEnvironmentJSONBody defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironmentJSONBody struct {
+	// BranchMatcher How we want to determine a matching branch. This is optional.
+	BranchMatcher *struct {
+		// Pattern Git branch name or portion thereof.
+		Pattern string `json:"pattern"`
+
+		// Type Type of matcher. One of "equals", "startsWith", or "endsWith".
+		Type interface{} `json:"type"`
+	} `json:"branchMatcher,omitempty"`
+
+	// Description Description of the custom environment. This is optional.
+	Description *string `json:"description,omitempty"`
+
+	// Slug The slug of the custom environment.
+	Slug *string `json:"slug,omitempty"`
+}
+
+// UpdateCustomEnvironmentParams defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironmentParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateCustomEnvironment200JSONResponseBodyBranchMatcherType defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironment200JSONResponseBodyBranchMatcherType string
+
+// UpdateCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode float32
+
+// UpdateCustomEnvironment200JSONResponseBodyDomainsVerified defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironment200JSONResponseBodyDomainsVerified bool
+
+// UpdateCustomEnvironment200JSONResponseBodyType defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironment200JSONResponseBodyType string
+
+// GetProjectDomainsParams defines parameters for GetProjectDomains.
+type GetProjectDomainsParams struct {
+	// Production Filters only production domains when set to `true`.
+	Production interface{} `form:"production,omitempty" json:"production,omitempty"`
+
+	// Target Filters on the target of the domain. Can be either "production", "preview"
+	Target *GetProjectDomainsParamsTarget `form:"target,omitempty" json:"target,omitempty"`
+
+	// CustomEnvironmentId The unique custom environment identifier within the project
+	CustomEnvironmentId *string `form:"customEnvironmentId,omitempty" json:"customEnvironmentId,omitempty"`
+
+	// GitBranch Filters domains based on specific branch.
+	GitBranch *string `form:"gitBranch,omitempty" json:"gitBranch,omitempty"`
+
+	// Redirects Excludes redirect project domains when "false". Includes redirect project domains when "true" (default).
+	Redirects interface{} `form:"redirects,omitempty" json:"redirects,omitempty"`
+
+	// Redirect Filters domains based on their redirect target.
+	Redirect *string `form:"redirect,omitempty" json:"redirect,omitempty"`
+
+	// Verified Filters domains based on their verification status.
+	Verified interface{} `form:"verified,omitempty" json:"verified,omitempty"`
+
+	// Limit Maximum number of domains to list from a request (max 100).
+	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Since Get domains created after this JavaScript timestamp.
+	Since *float32 `form:"since,omitempty" json:"since,omitempty"`
+
+	// Until Get domains created before this JavaScript timestamp.
+	Until *float32 `form:"until,omitempty" json:"until,omitempty"`
+
+	// Order Domains sort order by createdAt
+	Order interface{} `form:"order,omitempty" json:"order,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectDomainsParamsTarget defines parameters for GetProjectDomains.
+type GetProjectDomainsParamsTarget string
+
+// GetProjectDomainsParamsIdOrName0 defines parameters for GetProjectDomains.
+type GetProjectDomainsParamsIdOrName0 = string
+
+// GetProjectDomains200JSONResponseBody0 defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody0 struct {
+	Domains []struct {
+		ApexName            string                                                          `json:"apexName"`
+		CreatedAt           *float32                                                        `json:"createdAt,omitempty"`
+		CustomEnvironmentId *string                                                         `json:"customEnvironmentId,omitempty"`
+		GitBranch           *string                                                         `json:"gitBranch,omitempty"`
+		Name                string                                                          `json:"name"`
+		ProjectId           string                                                          `json:"projectId"`
+		Redirect            *string                                                         `json:"redirect,omitempty"`
+		RedirectStatusCode  *GetProjectDomains200JSONResponseBody0DomainsRedirectStatusCode `json:"redirectStatusCode,omitempty"`
+		UpdatedAt           *float32                                                        `json:"updatedAt,omitempty"`
+
+		// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
+		Verification *[]struct {
+			Domain string `json:"domain"`
+			Reason string `json:"reason"`
+			Type   string `json:"type"`
+			Value  string `json:"value"`
+		} `json:"verification,omitempty"`
+
+		// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
+		Verified GetProjectDomains200JSONResponseBody0DomainsVerified `json:"verified"`
+	} `json:"domains"`
+	Pagination struct {
+		Count float32  `json:"count"`
+		Next  *float32 `json:"next"`
+		Prev  *float32 `json:"prev"`
+	} `json:"pagination"`
+}
+
+// GetProjectDomains200JSONResponseBody0DomainsRedirectStatusCode defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody0DomainsRedirectStatusCode float32
+
+// GetProjectDomains200JSONResponseBody0DomainsVerified defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody0DomainsVerified bool
+
+// GetProjectDomains200JSONResponseBody1 defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody1 struct {
+	Domains []struct {
+		ApexName            string                                                          `json:"apexName"`
+		CreatedAt           *float32                                                        `json:"createdAt,omitempty"`
+		CustomEnvironmentId *string                                                         `json:"customEnvironmentId,omitempty"`
+		GitBranch           *string                                                         `json:"gitBranch,omitempty"`
+		Name                string                                                          `json:"name"`
+		ProjectId           string                                                          `json:"projectId"`
+		Redirect            *string                                                         `json:"redirect,omitempty"`
+		RedirectStatusCode  *GetProjectDomains200JSONResponseBody1DomainsRedirectStatusCode `json:"redirectStatusCode,omitempty"`
+		UpdatedAt           *float32                                                        `json:"updatedAt,omitempty"`
+
+		// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
+		Verification *[]struct {
+			Domain string `json:"domain"`
+			Reason string `json:"reason"`
+			Type   string `json:"type"`
+			Value  string `json:"value"`
+		} `json:"verification,omitempty"`
+
+		// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
+		Verified GetProjectDomains200JSONResponseBody1DomainsVerified `json:"verified"`
+	} `json:"domains"`
+
+	// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+	Pagination Pagination `json:"pagination"`
+}
+
+// GetProjectDomains200JSONResponseBody1DomainsRedirectStatusCode defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody1DomainsRedirectStatusCode float32
+
+// GetProjectDomains200JSONResponseBody1DomainsVerified defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody1DomainsVerified bool
+
+// GetProjectDomains200JSONResponseBody defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// RemoveProjectDomainJSONBody defines parameters for RemoveProjectDomain.
+type RemoveProjectDomainJSONBody struct {
+	// RemoveRedirects Whether to remove all domains from this project that redirect to the domain being removed.
+	RemoveRedirects *bool `json:"removeRedirects,omitempty"`
+}
+
+// RemoveProjectDomainParams defines parameters for RemoveProjectDomain.
+type RemoveProjectDomainParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectDomainParams defines parameters for GetProjectDomain.
+type GetProjectDomainParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectDomain200JSONResponseBodyRedirectStatusCode defines parameters for GetProjectDomain.
+type GetProjectDomain200JSONResponseBodyRedirectStatusCode float32
+
+// GetProjectDomain200JSONResponseBodyVerified defines parameters for GetProjectDomain.
+type GetProjectDomain200JSONResponseBodyVerified bool
+
+// UpdateProjectDomainJSONBody defines parameters for UpdateProjectDomain.
+type UpdateProjectDomainJSONBody struct {
+	// GitBranch Git branch to link the project domain
+	GitBranch *string `json:"gitBranch,omitempty"`
+
+	// Redirect Target destination domain for redirect
+	//
+	// Example: foobar.com
+	Redirect *string `json:"redirect,omitempty"`
+
+	// RedirectStatusCode Status code for domain redirect
+	//
+	// Example: 307
+	RedirectStatusCode *UpdateProjectDomainJSONBodyRedirectStatusCode `json:"redirectStatusCode,omitempty"`
+}
+
+// UpdateProjectDomainParams defines parameters for UpdateProjectDomain.
+type UpdateProjectDomainParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateProjectDomainJSONBodyRedirectStatusCode defines parameters for UpdateProjectDomain.
+type UpdateProjectDomainJSONBodyRedirectStatusCode int
+
+// UpdateProjectDomain200JSONResponseBodyRedirectStatusCode defines parameters for UpdateProjectDomain.
+type UpdateProjectDomain200JSONResponseBodyRedirectStatusCode float32
+
+// UpdateProjectDomain200JSONResponseBodyVerified defines parameters for UpdateProjectDomain.
+type UpdateProjectDomain200JSONResponseBodyVerified bool
+
+// VerifyProjectDomainParams defines parameters for VerifyProjectDomain.
+type VerifyProjectDomainParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// VerifyProjectDomain200JSONResponseBodyRedirectStatusCode defines parameters for VerifyProjectDomain.
+type VerifyProjectDomain200JSONResponseBodyRedirectStatusCode float32
+
+// VerifyProjectDomain200JSONResponseBodyVerified defines parameters for VerifyProjectDomain.
+type VerifyProjectDomain200JSONResponseBodyVerified bool
+
+// RemoveProjectEnvParams defines parameters for RemoveProjectEnv.
+type RemoveProjectEnvParams struct {
+	// CustomEnvironmentId The unique custom environment identifier within the project
+	CustomEnvironmentId *string `form:"customEnvironmentId,omitempty" json:"customEnvironmentId,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0 = []*struct {
+	Comment              *string                                            `json:"comment,omitempty"`
+	ConfigurationId      *string                                            `json:"configurationId,omitempty"`
+	ContentHint          *RemoveProjectEnv200JSONResponseBody_0_ContentHint `json:"contentHint,omitempty"`
+	CreatedAt            *float32                                           `json:"createdAt,omitempty"`
+	CreatedBy            *string                                            `json:"createdBy,omitempty"`
+	CustomEnvironmentIds *[]string                                          `json:"customEnvironmentIds,omitempty"`
+	Decrypted            *RemoveProjectEnv200JSONResponseBody0Decrypted     `json:"decrypted,omitempty"`
+	EdgeConfigId         *string                                            `json:"edgeConfigId,omitempty"`
+	EdgeConfigTokenId    *string                                            `json:"edgeConfigTokenId,omitempty"`
+	GitBranch            *string                                            `json:"gitBranch,omitempty"`
+	Id                   *string                                            `json:"id,omitempty"`
+
+	// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
+	InternalContentHint *struct {
+		// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
+		EncryptedValue string                                                      `json:"encryptedValue"`
+		Type           RemoveProjectEnv200JSONResponseBody0InternalContentHintType `json:"type"`
+	} `json:"internalContentHint,omitempty"`
+	Key string `json:"key"`
+
+	// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
+	LegacyValue *string `json:"legacyValue,omitempty"`
+
+	// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
+	SunsetSecretId *string                                       `json:"sunsetSecretId,omitempty"`
+	Target         *RemoveProjectEnv200JSONResponseBody_0_Target `json:"target,omitempty"`
+	Type           RemoveProjectEnv200JSONResponseBody0Type      `json:"type"`
+	UpdatedAt      *float32                                      `json:"updatedAt,omitempty"`
+	UpdatedBy      *string                                       `json:"updatedBy,omitempty"`
+	Value          string                                        `json:"value"`
+
+	// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
+	Visibility *RemoveProjectEnv200JSONResponseBody0Visibility `json:"visibility,omitempty"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint0 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint0Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint0Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint0Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint1 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint1Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint1Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint1Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint2 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint2 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint2Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint2Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint2Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint3 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint3 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint3Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint3Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint3Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint4 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint4 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint4Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint4Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint4Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint5 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint5 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint5Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint5Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint5Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint6 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint6 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint6Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint6Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint6Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint7 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint7 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint7Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint7Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint7Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint8 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint8 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint8Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint8Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint8Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint9 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint9 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint9Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint9Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint9Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint10 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint10 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint10Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint10Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint10Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint11 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint11 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint11Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint11Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint11Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint12 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint12 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint12Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint12Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint12Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint13 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint13 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint13Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint13Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint13Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint14 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint14 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint14Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint14Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint14Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint15 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint15 struct {
+	IntegrationConfigurationId string                                                `json:"integrationConfigurationId"`
+	IntegrationId              string                                                `json:"integrationId"`
+	IntegrationProductId       string                                                `json:"integrationProductId"`
+	StoreId                    string                                                `json:"storeId"`
+	Type                       RemoveProjectEnv200JSONResponseBody0ContentHint15Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint15Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint15Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint16 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint16 struct {
+	ProjectId string                                                `json:"projectId"`
+	Type      RemoveProjectEnv200JSONResponseBody0ContentHint16Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint16Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint16Type string
+
+// RemoveProjectEnv200JSONResponseBody_0_ContentHint defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_0_ContentHint struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody0Decrypted defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Decrypted bool
+
+// RemoveProjectEnv200JSONResponseBody0InternalContentHintType defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0InternalContentHintType string
+
+// RemoveProjectEnv200JSONResponseBody0Target0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Target0 = []string
+
+// RemoveProjectEnv200JSONResponseBody0Target1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Target1 string
+
+// RemoveProjectEnv200JSONResponseBody_0_Target defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_0_Target struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody0Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Type string
+
+// RemoveProjectEnv200JSONResponseBody0Visibility defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Visibility string
+
+// RemoveProjectEnv200JSONResponseBody1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1 struct {
+	Comment              *string                                            `json:"comment,omitempty"`
+	ConfigurationId      *string                                            `json:"configurationId,omitempty"`
+	ContentHint          *RemoveProjectEnv200JSONResponseBody_1_ContentHint `json:"contentHint,omitempty"`
+	CreatedAt            *float32                                           `json:"createdAt,omitempty"`
+	CreatedBy            *string                                            `json:"createdBy,omitempty"`
+	CustomEnvironmentIds *[]string                                          `json:"customEnvironmentIds,omitempty"`
+	Decrypted            *RemoveProjectEnv200JSONResponseBody1Decrypted     `json:"decrypted,omitempty"`
+	EdgeConfigId         *string                                            `json:"edgeConfigId,omitempty"`
+	EdgeConfigTokenId    *string                                            `json:"edgeConfigTokenId,omitempty"`
+	GitBranch            *string                                            `json:"gitBranch,omitempty"`
+	Id                   *string                                            `json:"id,omitempty"`
+
+	// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
+	InternalContentHint *struct {
+		// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
+		EncryptedValue string                                                      `json:"encryptedValue"`
+		Type           RemoveProjectEnv200JSONResponseBody1InternalContentHintType `json:"type"`
+	} `json:"internalContentHint,omitempty"`
+	Key string `json:"key"`
+
+	// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
+	LegacyValue *string `json:"legacyValue,omitempty"`
+
+	// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
+	SunsetSecretId *string                                       `json:"sunsetSecretId,omitempty"`
+	System         *RemoveProjectEnv200JSONResponseBody1System   `json:"system,omitempty"`
+	Target         *RemoveProjectEnv200JSONResponseBody_1_Target `json:"target,omitempty"`
+	Type           RemoveProjectEnv200JSONResponseBody1Type      `json:"type"`
+	UpdatedAt      *float32                                      `json:"updatedAt,omitempty"`
+	UpdatedBy      *string                                       `json:"updatedBy,omitempty"`
+	Value          string                                        `json:"value"`
+
+	// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
+	Visibility *RemoveProjectEnv200JSONResponseBody1Visibility `json:"visibility,omitempty"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint0 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint0Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint0Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint0Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint1 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint1Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint1Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint1Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint2 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint2 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint2Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint2Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint2Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint3 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint3 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint3Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint3Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint3Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint4 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint4 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint4Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint4Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint4Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint5 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint5 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint5Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint5Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint5Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint6 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint6 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint6Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint6Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint6Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint7 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint7 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint7Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint7Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint7Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint8 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint8 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint8Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint8Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint8Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint9 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint9 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint9Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint9Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint9Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint10 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint10 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint10Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint10Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint10Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint11 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint11 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint11Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint11Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint11Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint12 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint12 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint12Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint12Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint12Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint13 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint13 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint13Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint13Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint13Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint14 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint14 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint14Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint14Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint14Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint15 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint15 struct {
+	IntegrationConfigurationId string                                                `json:"integrationConfigurationId"`
+	IntegrationId              string                                                `json:"integrationId"`
+	IntegrationProductId       string                                                `json:"integrationProductId"`
+	StoreId                    string                                                `json:"storeId"`
+	Type                       RemoveProjectEnv200JSONResponseBody1ContentHint15Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint15Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint15Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint16 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint16 struct {
+	ProjectId string                                                `json:"projectId"`
+	Type      RemoveProjectEnv200JSONResponseBody1ContentHint16Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint16Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint16Type string
+
+// RemoveProjectEnv200JSONResponseBody_1_ContentHint defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_1_ContentHint struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody1Decrypted defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Decrypted bool
+
+// RemoveProjectEnv200JSONResponseBody1InternalContentHintType defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1InternalContentHintType string
+
+// RemoveProjectEnv200JSONResponseBody1System defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1System bool
+
+// RemoveProjectEnv200JSONResponseBody1Target0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Target0 = []string
+
+// RemoveProjectEnv200JSONResponseBody1Target1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Target1 string
+
+// RemoveProjectEnv200JSONResponseBody_1_Target defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_1_Target struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody1Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Type string
+
+// RemoveProjectEnv200JSONResponseBody1Visibility defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Visibility string
+
+// RemoveProjectEnv200JSONResponseBody2 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2 struct {
+	Comment              *string                                            `json:"comment,omitempty"`
+	ConfigurationId      *string                                            `json:"configurationId,omitempty"`
+	ContentHint          *RemoveProjectEnv200JSONResponseBody_2_ContentHint `json:"contentHint,omitempty"`
+	CreatedAt            *float32                                           `json:"createdAt,omitempty"`
+	CreatedBy            *string                                            `json:"createdBy,omitempty"`
+	CustomEnvironmentIds *[]string                                          `json:"customEnvironmentIds,omitempty"`
+	Decrypted            *RemoveProjectEnv200JSONResponseBody2Decrypted     `json:"decrypted,omitempty"`
+	EdgeConfigId         *string                                            `json:"edgeConfigId,omitempty"`
+	EdgeConfigTokenId    *string                                            `json:"edgeConfigTokenId,omitempty"`
+	GitBranch            *string                                            `json:"gitBranch,omitempty"`
+	Id                   *string                                            `json:"id,omitempty"`
+
+	// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
+	InternalContentHint *struct {
+		// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
+		EncryptedValue string                                                      `json:"encryptedValue"`
+		Type           RemoveProjectEnv200JSONResponseBody2InternalContentHintType `json:"type"`
+	} `json:"internalContentHint,omitempty"`
+	Key string `json:"key"`
+
+	// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
+	LegacyValue *string `json:"legacyValue,omitempty"`
+
+	// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
+	SunsetSecretId *string                                       `json:"sunsetSecretId,omitempty"`
+	Target         *RemoveProjectEnv200JSONResponseBody_2_Target `json:"target,omitempty"`
+	Type           RemoveProjectEnv200JSONResponseBody2Type      `json:"type"`
+	UpdatedAt      *float32                                      `json:"updatedAt,omitempty"`
+	UpdatedBy      *string                                       `json:"updatedBy,omitempty"`
+	Value          string                                        `json:"value"`
+
+	// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
+	Visibility *RemoveProjectEnv200JSONResponseBody2Visibility `json:"visibility,omitempty"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint0 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint0Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint0Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint0Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint1 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint1Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint1Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint1Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint2 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint2 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint2Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint2Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint2Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint3 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint3 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint3Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint3Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint3Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint4 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint4 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint4Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint4Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint4Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint5 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint5 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint5Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint5Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint5Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint6 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint6 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint6Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint6Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint6Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint7 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint7 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint7Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint7Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint7Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint8 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint8 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint8Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint8Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint8Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint9 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint9 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint9Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint9Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint9Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint10 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint10 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint10Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint10Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint10Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint11 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint11 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint11Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint11Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint11Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint12 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint12 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint12Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint12Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint12Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint13 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint13 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint13Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint13Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint13Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint14 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint14 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint14Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint14Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint14Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint15 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint15 struct {
+	IntegrationConfigurationId string                                                `json:"integrationConfigurationId"`
+	IntegrationId              string                                                `json:"integrationId"`
+	IntegrationProductId       string                                                `json:"integrationProductId"`
+	StoreId                    string                                                `json:"storeId"`
+	Type                       RemoveProjectEnv200JSONResponseBody2ContentHint15Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint15Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint15Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint16 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint16 struct {
+	ProjectId string                                                `json:"projectId"`
+	Type      RemoveProjectEnv200JSONResponseBody2ContentHint16Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint16Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint16Type string
+
+// RemoveProjectEnv200JSONResponseBody_2_ContentHint defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_2_ContentHint struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody2Decrypted defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Decrypted bool
+
+// RemoveProjectEnv200JSONResponseBody2InternalContentHintType defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2InternalContentHintType string
+
+// RemoveProjectEnv200JSONResponseBody2Target0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Target0 = []string
+
+// RemoveProjectEnv200JSONResponseBody2Target1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Target1 string
+
+// RemoveProjectEnv200JSONResponseBody_2_Target defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_2_Target struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody2Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Type string
+
+// RemoveProjectEnv200JSONResponseBody2Visibility defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Visibility string
+
+// RemoveProjectEnv200JSONResponseBody defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// EditProjectEnvJSONBody defines parameters for EditProjectEnv.
+type EditProjectEnvJSONBody struct {
+	// Comment A comment to add context on what this env var is for
+	//
+	// Example: database connection string for production
+	Comment *string `json:"comment,omitempty"`
+
+	// CustomEnvironmentIds The custom environments that the environment variable should be synced to
+	CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+	// GitBranch If defined, the git branch of the environment variable (must have target=preview)
+	//
+	// Example: feature-1
+	GitBranch *string `json:"gitBranch,omitempty"`
+
+	// Key The name of the environment variable
+	//
+	// Example: GITHUB_APP_ID
+	Key *string `json:"key,omitempty"`
+
+	// Target The target environment of the environment variable
+	//
+	// Example: ["preview"]
+	Target *[]interface{} `json:"target,omitempty"`
+
+	// Type The type of environment variable
+	//
+	// Example: plain
+	Type *EditProjectEnvJSONBodyType `json:"type,omitempty"`
+
+	// Value The value of the environment variable
+	//
+	// Example: bkWIjbnxcvo78
+	Value *string `json:"value,omitempty"`
+}
+
+// EditProjectEnvParams defines parameters for EditProjectEnv.
+type EditProjectEnvParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// EditProjectEnvJSONBodyType defines parameters for EditProjectEnv.
+type EditProjectEnvJSONBodyType string
+
+// EditProjectEnv200JSONResponseBodyContentHint0 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint0 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint0Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint0Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint0Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint1 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint1 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint1Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint1Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint1Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint2 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint2 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint2Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint2Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint2Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint3 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint3 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint3Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint3Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint3Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint4 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint4 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint4Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint4Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint4Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint5 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint5 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint5Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint5Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint5Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint6 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint6 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint6Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint6Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint6Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint7 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint7 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint7Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint7Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint7Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint8 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint8 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint8Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint8Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint8Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint9 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint9 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint9Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint9Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint9Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint10 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint10 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint10Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint10Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint10Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint11 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint11 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint11Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint11Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint11Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint12 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint12 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint12Type `json:"type"`
+}
+
 // EditProjectEnv200JSONResponseBodyContentHint12Type defines parameters for EditProjectEnv.
 type EditProjectEnv200JSONResponseBodyContentHint12Type string
 
@@ -350,6 +3119,8 @@ type SignKmsMessageJSONRequestBody SignKmsMessageJSONBody
 type SignKmsTokenJSONRequestBody SignKmsTokenJSONBody
 
 // CreateConfigurableLogDrainJSONRequestBody defines body for CreateConfigurableLogDrain for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type CreateConfigurableLogDrainJSONRequestBody CreateConfigurableLogDrainJSONBody
 
 // CreateMicrofrontendsGroupWithApplicationsJSONRequestBody defines body for CreateMicrofrontendsGroupWithApplications for application/json ContentType.
@@ -3290,25 +6061,25 @@ func (a UserEventPayload121) MarshalJSON() ([]byte, error) {
 	return json.Marshal(object)
 }
 
-// Getter for additional properties for UserEventPayload532. Returns the specified
+// Getter for additional properties for UserEventPayload533. Returns the specified
 // element and whether it was found
-func (a UserEventPayload532) Get(fieldName string) (value interface{}, found bool) {
+func (a UserEventPayload533) Get(fieldName string) (value interface{}, found bool) {
 	if a.AdditionalProperties != nil {
 		value, found = a.AdditionalProperties[fieldName]
 	}
 	return
 }
 
-// Setter for additional properties for UserEventPayload532
-func (a *UserEventPayload532) Set(fieldName string, value interface{}) {
+// Setter for additional properties for UserEventPayload533
+func (a *UserEventPayload533) Set(fieldName string, value interface{}) {
 	if a.AdditionalProperties == nil {
 		a.AdditionalProperties = make(map[string]interface{})
 	}
 	a.AdditionalProperties[fieldName] = value
 }
 
-// Override default JSON handling for UserEventPayload532 to handle AdditionalProperties
-func (a *UserEventPayload532) UnmarshalJSON(b []byte) error {
+// Override default JSON handling for UserEventPayload533 to handle AdditionalProperties
+func (a *UserEventPayload533) UnmarshalJSON(b []byte) error {
 	object := make(map[string]json.RawMessage)
 	err := json.Unmarshal(b, &object)
 	if err != nil {
@@ -3337,8 +6108,8 @@ func (a *UserEventPayload532) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// Override default JSON handling for UserEventPayload532 to handle AdditionalProperties
-func (a UserEventPayload532) MarshalJSON() ([]byte, error) {
+// Override default JSON handling for UserEventPayload533 to handle AdditionalProperties
+func (a UserEventPayload533) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
 
@@ -13358,22 +16129,22 @@ func (t *UserEvent_Payload_350_ConfigVersion) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsUserEventPayload410Factors10 returns the union data inside the UserEvent_Payload_410_Factors_1_Item as a UserEventPayload410Factors10
-func (t UserEvent_Payload_410_Factors_1_Item) AsUserEventPayload410Factors10() (UserEventPayload410Factors10, error) {
-	var body UserEventPayload410Factors10
+// AsUserEventPayload411Factors10 returns the union data inside the UserEvent_Payload_411_Factors_1_Item as a UserEventPayload411Factors10
+func (t UserEvent_Payload_411_Factors_1_Item) AsUserEventPayload411Factors10() (UserEventPayload411Factors10, error) {
+	var body UserEventPayload411Factors10
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload410Factors10 overwrites any union data inside the UserEvent_Payload_410_Factors_1_Item as the provided UserEventPayload410Factors10
-func (t *UserEvent_Payload_410_Factors_1_Item) FromUserEventPayload410Factors10(v UserEventPayload410Factors10) error {
+// FromUserEventPayload411Factors10 overwrites any union data inside the UserEvent_Payload_411_Factors_1_Item as the provided UserEventPayload411Factors10
+func (t *UserEvent_Payload_411_Factors_1_Item) FromUserEventPayload411Factors10(v UserEventPayload411Factors10) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload410Factors10 performs a merge with any union data inside the UserEvent_Payload_410_Factors_1_Item, using the provided UserEventPayload410Factors10
-func (t *UserEvent_Payload_410_Factors_1_Item) MergeUserEventPayload410Factors10(v UserEventPayload410Factors10) error {
+// MergeUserEventPayload411Factors10 performs a merge with any union data inside the UserEvent_Payload_411_Factors_1_Item, using the provided UserEventPayload411Factors10
+func (t *UserEvent_Payload_411_Factors_1_Item) MergeUserEventPayload411Factors10(v UserEventPayload411Factors10) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13384,22 +16155,22 @@ func (t *UserEvent_Payload_410_Factors_1_Item) MergeUserEventPayload410Factors10
 	return err
 }
 
-// AsUserEventPayload410Factors11 returns the union data inside the UserEvent_Payload_410_Factors_1_Item as a UserEventPayload410Factors11
-func (t UserEvent_Payload_410_Factors_1_Item) AsUserEventPayload410Factors11() (UserEventPayload410Factors11, error) {
-	var body UserEventPayload410Factors11
+// AsUserEventPayload411Factors11 returns the union data inside the UserEvent_Payload_411_Factors_1_Item as a UserEventPayload411Factors11
+func (t UserEvent_Payload_411_Factors_1_Item) AsUserEventPayload411Factors11() (UserEventPayload411Factors11, error) {
+	var body UserEventPayload411Factors11
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload410Factors11 overwrites any union data inside the UserEvent_Payload_410_Factors_1_Item as the provided UserEventPayload410Factors11
-func (t *UserEvent_Payload_410_Factors_1_Item) FromUserEventPayload410Factors11(v UserEventPayload410Factors11) error {
+// FromUserEventPayload411Factors11 overwrites any union data inside the UserEvent_Payload_411_Factors_1_Item as the provided UserEventPayload411Factors11
+func (t *UserEvent_Payload_411_Factors_1_Item) FromUserEventPayload411Factors11(v UserEventPayload411Factors11) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload410Factors11 performs a merge with any union data inside the UserEvent_Payload_410_Factors_1_Item, using the provided UserEventPayload410Factors11
-func (t *UserEvent_Payload_410_Factors_1_Item) MergeUserEventPayload410Factors11(v UserEventPayload410Factors11) error {
+// MergeUserEventPayload411Factors11 performs a merge with any union data inside the UserEvent_Payload_411_Factors_1_Item, using the provided UserEventPayload411Factors11
+func (t *UserEvent_Payload_411_Factors_1_Item) MergeUserEventPayload411Factors11(v UserEventPayload411Factors11) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13410,32 +16181,32 @@ func (t *UserEvent_Payload_410_Factors_1_Item) MergeUserEventPayload410Factors11
 	return err
 }
 
-func (t UserEvent_Payload_410_Factors_1_Item) MarshalJSON() ([]byte, error) {
+func (t UserEvent_Payload_411_Factors_1_Item) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *UserEvent_Payload_410_Factors_1_Item) UnmarshalJSON(b []byte) error {
+func (t *UserEvent_Payload_411_Factors_1_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsUserEventPayload410Factors0 returns the union data inside the UserEvent_Payload_410_Factors as a UserEventPayload410Factors0
-func (t UserEvent_Payload_410_Factors) AsUserEventPayload410Factors0() (UserEventPayload410Factors0, error) {
-	var body UserEventPayload410Factors0
+// AsUserEventPayload411Factors0 returns the union data inside the UserEvent_Payload_411_Factors as a UserEventPayload411Factors0
+func (t UserEvent_Payload_411_Factors) AsUserEventPayload411Factors0() (UserEventPayload411Factors0, error) {
+	var body UserEventPayload411Factors0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload410Factors0 overwrites any union data inside the UserEvent_Payload_410_Factors as the provided UserEventPayload410Factors0
-func (t *UserEvent_Payload_410_Factors) FromUserEventPayload410Factors0(v UserEventPayload410Factors0) error {
+// FromUserEventPayload411Factors0 overwrites any union data inside the UserEvent_Payload_411_Factors as the provided UserEventPayload411Factors0
+func (t *UserEvent_Payload_411_Factors) FromUserEventPayload411Factors0(v UserEventPayload411Factors0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload410Factors0 performs a merge with any union data inside the UserEvent_Payload_410_Factors, using the provided UserEventPayload410Factors0
-func (t *UserEvent_Payload_410_Factors) MergeUserEventPayload410Factors0(v UserEventPayload410Factors0) error {
+// MergeUserEventPayload411Factors0 performs a merge with any union data inside the UserEvent_Payload_411_Factors, using the provided UserEventPayload411Factors0
+func (t *UserEvent_Payload_411_Factors) MergeUserEventPayload411Factors0(v UserEventPayload411Factors0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13446,22 +16217,22 @@ func (t *UserEvent_Payload_410_Factors) MergeUserEventPayload410Factors0(v UserE
 	return err
 }
 
-// AsUserEventPayload410Factors1 returns the union data inside the UserEvent_Payload_410_Factors as a UserEventPayload410Factors1
-func (t UserEvent_Payload_410_Factors) AsUserEventPayload410Factors1() (UserEventPayload410Factors1, error) {
-	var body UserEventPayload410Factors1
+// AsUserEventPayload411Factors1 returns the union data inside the UserEvent_Payload_411_Factors as a UserEventPayload411Factors1
+func (t UserEvent_Payload_411_Factors) AsUserEventPayload411Factors1() (UserEventPayload411Factors1, error) {
+	var body UserEventPayload411Factors1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload410Factors1 overwrites any union data inside the UserEvent_Payload_410_Factors as the provided UserEventPayload410Factors1
-func (t *UserEvent_Payload_410_Factors) FromUserEventPayload410Factors1(v UserEventPayload410Factors1) error {
+// FromUserEventPayload411Factors1 overwrites any union data inside the UserEvent_Payload_411_Factors as the provided UserEventPayload411Factors1
+func (t *UserEvent_Payload_411_Factors) FromUserEventPayload411Factors1(v UserEventPayload411Factors1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload410Factors1 performs a merge with any union data inside the UserEvent_Payload_410_Factors, using the provided UserEventPayload410Factors1
-func (t *UserEvent_Payload_410_Factors) MergeUserEventPayload410Factors1(v UserEventPayload410Factors1) error {
+// MergeUserEventPayload411Factors1 performs a merge with any union data inside the UserEvent_Payload_411_Factors, using the provided UserEventPayload411Factors1
+func (t *UserEvent_Payload_411_Factors) MergeUserEventPayload411Factors1(v UserEventPayload411Factors1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13472,32 +16243,32 @@ func (t *UserEvent_Payload_410_Factors) MergeUserEventPayload410Factors1(v UserE
 	return err
 }
 
-func (t UserEvent_Payload_410_Factors) MarshalJSON() ([]byte, error) {
+func (t UserEvent_Payload_411_Factors) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *UserEvent_Payload_410_Factors) UnmarshalJSON(b []byte) error {
+func (t *UserEvent_Payload_411_Factors) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsUserEventPayload489ProjectIds0 returns the union data inside the UserEvent_Payload_489_ProjectIds as a UserEventPayload489ProjectIds0
-func (t UserEvent_Payload_489_ProjectIds) AsUserEventPayload489ProjectIds0() (UserEventPayload489ProjectIds0, error) {
-	var body UserEventPayload489ProjectIds0
+// AsUserEventPayload490ProjectIds0 returns the union data inside the UserEvent_Payload_490_ProjectIds as a UserEventPayload490ProjectIds0
+func (t UserEvent_Payload_490_ProjectIds) AsUserEventPayload490ProjectIds0() (UserEventPayload490ProjectIds0, error) {
+	var body UserEventPayload490ProjectIds0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload489ProjectIds0 overwrites any union data inside the UserEvent_Payload_489_ProjectIds as the provided UserEventPayload489ProjectIds0
-func (t *UserEvent_Payload_489_ProjectIds) FromUserEventPayload489ProjectIds0(v UserEventPayload489ProjectIds0) error {
+// FromUserEventPayload490ProjectIds0 overwrites any union data inside the UserEvent_Payload_490_ProjectIds as the provided UserEventPayload490ProjectIds0
+func (t *UserEvent_Payload_490_ProjectIds) FromUserEventPayload490ProjectIds0(v UserEventPayload490ProjectIds0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload489ProjectIds0 performs a merge with any union data inside the UserEvent_Payload_489_ProjectIds, using the provided UserEventPayload489ProjectIds0
-func (t *UserEvent_Payload_489_ProjectIds) MergeUserEventPayload489ProjectIds0(v UserEventPayload489ProjectIds0) error {
+// MergeUserEventPayload490ProjectIds0 performs a merge with any union data inside the UserEvent_Payload_490_ProjectIds, using the provided UserEventPayload490ProjectIds0
+func (t *UserEvent_Payload_490_ProjectIds) MergeUserEventPayload490ProjectIds0(v UserEventPayload490ProjectIds0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13508,22 +16279,22 @@ func (t *UserEvent_Payload_489_ProjectIds) MergeUserEventPayload489ProjectIds0(v
 	return err
 }
 
-// AsUserEventPayload489ProjectIds1 returns the union data inside the UserEvent_Payload_489_ProjectIds as a UserEventPayload489ProjectIds1
-func (t UserEvent_Payload_489_ProjectIds) AsUserEventPayload489ProjectIds1() (UserEventPayload489ProjectIds1, error) {
-	var body UserEventPayload489ProjectIds1
+// AsUserEventPayload490ProjectIds1 returns the union data inside the UserEvent_Payload_490_ProjectIds as a UserEventPayload490ProjectIds1
+func (t UserEvent_Payload_490_ProjectIds) AsUserEventPayload490ProjectIds1() (UserEventPayload490ProjectIds1, error) {
+	var body UserEventPayload490ProjectIds1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload489ProjectIds1 overwrites any union data inside the UserEvent_Payload_489_ProjectIds as the provided UserEventPayload489ProjectIds1
-func (t *UserEvent_Payload_489_ProjectIds) FromUserEventPayload489ProjectIds1(v UserEventPayload489ProjectIds1) error {
+// FromUserEventPayload490ProjectIds1 overwrites any union data inside the UserEvent_Payload_490_ProjectIds as the provided UserEventPayload490ProjectIds1
+func (t *UserEvent_Payload_490_ProjectIds) FromUserEventPayload490ProjectIds1(v UserEventPayload490ProjectIds1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload489ProjectIds1 performs a merge with any union data inside the UserEvent_Payload_489_ProjectIds, using the provided UserEventPayload489ProjectIds1
-func (t *UserEvent_Payload_489_ProjectIds) MergeUserEventPayload489ProjectIds1(v UserEventPayload489ProjectIds1) error {
+// MergeUserEventPayload490ProjectIds1 performs a merge with any union data inside the UserEvent_Payload_490_ProjectIds, using the provided UserEventPayload490ProjectIds1
+func (t *UserEvent_Payload_490_ProjectIds) MergeUserEventPayload490ProjectIds1(v UserEventPayload490ProjectIds1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13534,32 +16305,32 @@ func (t *UserEvent_Payload_489_ProjectIds) MergeUserEventPayload489ProjectIds1(v
 	return err
 }
 
-func (t UserEvent_Payload_489_ProjectIds) MarshalJSON() ([]byte, error) {
+func (t UserEvent_Payload_490_ProjectIds) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *UserEvent_Payload_489_ProjectIds) UnmarshalJSON(b []byte) error {
+func (t *UserEvent_Payload_490_ProjectIds) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
 
-// AsUserEventPayload515Data0 returns the union data inside the UserEvent_Payload_515_Data as a UserEventPayload515Data0
-func (t UserEvent_Payload_515_Data) AsUserEventPayload515Data0() (UserEventPayload515Data0, error) {
-	var body UserEventPayload515Data0
+// AsUserEventPayload516Data0 returns the union data inside the UserEvent_Payload_516_Data as a UserEventPayload516Data0
+func (t UserEvent_Payload_516_Data) AsUserEventPayload516Data0() (UserEventPayload516Data0, error) {
+	var body UserEventPayload516Data0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload515Data0 overwrites any union data inside the UserEvent_Payload_515_Data as the provided UserEventPayload515Data0
-func (t *UserEvent_Payload_515_Data) FromUserEventPayload515Data0(v UserEventPayload515Data0) error {
+// FromUserEventPayload516Data0 overwrites any union data inside the UserEvent_Payload_516_Data as the provided UserEventPayload516Data0
+func (t *UserEvent_Payload_516_Data) FromUserEventPayload516Data0(v UserEventPayload516Data0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload515Data0 performs a merge with any union data inside the UserEvent_Payload_515_Data, using the provided UserEventPayload515Data0
-func (t *UserEvent_Payload_515_Data) MergeUserEventPayload515Data0(v UserEventPayload515Data0) error {
+// MergeUserEventPayload516Data0 performs a merge with any union data inside the UserEvent_Payload_516_Data, using the provided UserEventPayload516Data0
+func (t *UserEvent_Payload_516_Data) MergeUserEventPayload516Data0(v UserEventPayload516Data0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13570,22 +16341,22 @@ func (t *UserEvent_Payload_515_Data) MergeUserEventPayload515Data0(v UserEventPa
 	return err
 }
 
-// AsUserEventPayload515Data1 returns the union data inside the UserEvent_Payload_515_Data as a UserEventPayload515Data1
-func (t UserEvent_Payload_515_Data) AsUserEventPayload515Data1() (UserEventPayload515Data1, error) {
-	var body UserEventPayload515Data1
+// AsUserEventPayload516Data1 returns the union data inside the UserEvent_Payload_516_Data as a UserEventPayload516Data1
+func (t UserEvent_Payload_516_Data) AsUserEventPayload516Data1() (UserEventPayload516Data1, error) {
+	var body UserEventPayload516Data1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload515Data1 overwrites any union data inside the UserEvent_Payload_515_Data as the provided UserEventPayload515Data1
-func (t *UserEvent_Payload_515_Data) FromUserEventPayload515Data1(v UserEventPayload515Data1) error {
+// FromUserEventPayload516Data1 overwrites any union data inside the UserEvent_Payload_516_Data as the provided UserEventPayload516Data1
+func (t *UserEvent_Payload_516_Data) FromUserEventPayload516Data1(v UserEventPayload516Data1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload515Data1 performs a merge with any union data inside the UserEvent_Payload_515_Data, using the provided UserEventPayload515Data1
-func (t *UserEvent_Payload_515_Data) MergeUserEventPayload515Data1(v UserEventPayload515Data1) error {
+// MergeUserEventPayload516Data1 performs a merge with any union data inside the UserEvent_Payload_516_Data, using the provided UserEventPayload516Data1
+func (t *UserEvent_Payload_516_Data) MergeUserEventPayload516Data1(v UserEventPayload516Data1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13596,74 +16367,12 @@ func (t *UserEvent_Payload_515_Data) MergeUserEventPayload515Data1(v UserEventPa
 	return err
 }
 
-func (t UserEvent_Payload_515_Data) MarshalJSON() ([]byte, error) {
+func (t UserEvent_Payload_516_Data) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *UserEvent_Payload_515_Data) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsUserEventPayload521RemovedUsersJoinedFromGitUserId0 returns the union data inside the UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId as a UserEventPayload521RemovedUsersJoinedFromGitUserId0
-func (t UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId) AsUserEventPayload521RemovedUsersJoinedFromGitUserId0() (UserEventPayload521RemovedUsersJoinedFromGitUserId0, error) {
-	var body UserEventPayload521RemovedUsersJoinedFromGitUserId0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload521RemovedUsersJoinedFromGitUserId0 overwrites any union data inside the UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId as the provided UserEventPayload521RemovedUsersJoinedFromGitUserId0
-func (t *UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId) FromUserEventPayload521RemovedUsersJoinedFromGitUserId0(v UserEventPayload521RemovedUsersJoinedFromGitUserId0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload521RemovedUsersJoinedFromGitUserId0 performs a merge with any union data inside the UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId, using the provided UserEventPayload521RemovedUsersJoinedFromGitUserId0
-func (t *UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId) MergeUserEventPayload521RemovedUsersJoinedFromGitUserId0(v UserEventPayload521RemovedUsersJoinedFromGitUserId0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload521RemovedUsersJoinedFromGitUserId1 returns the union data inside the UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId as a UserEventPayload521RemovedUsersJoinedFromGitUserId1
-func (t UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId) AsUserEventPayload521RemovedUsersJoinedFromGitUserId1() (UserEventPayload521RemovedUsersJoinedFromGitUserId1, error) {
-	var body UserEventPayload521RemovedUsersJoinedFromGitUserId1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload521RemovedUsersJoinedFromGitUserId1 overwrites any union data inside the UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId as the provided UserEventPayload521RemovedUsersJoinedFromGitUserId1
-func (t *UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId) FromUserEventPayload521RemovedUsersJoinedFromGitUserId1(v UserEventPayload521RemovedUsersJoinedFromGitUserId1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload521RemovedUsersJoinedFromGitUserId1 performs a merge with any union data inside the UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId, using the provided UserEventPayload521RemovedUsersJoinedFromGitUserId1
-func (t *UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId) MergeUserEventPayload521RemovedUsersJoinedFromGitUserId1(v UserEventPayload521RemovedUsersJoinedFromGitUserId1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UserEvent_Payload_521_RemovedUsers_JoinedFrom_GitUserId) UnmarshalJSON(b []byte) error {
+func (t *UserEvent_Payload_516_Data) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -13730,22 +16439,22 @@ func (t *UserEvent_Payload_522_RemovedUsers_JoinedFrom_GitUserId) UnmarshalJSON(
 	return err
 }
 
-// AsUserEventPayload539DestinationsEmailRecipients0 returns the union data inside the UserEvent_Payload_539_Destinations_EmailRecipients_Item as a UserEventPayload539DestinationsEmailRecipients0
-func (t UserEvent_Payload_539_Destinations_EmailRecipients_Item) AsUserEventPayload539DestinationsEmailRecipients0() (UserEventPayload539DestinationsEmailRecipients0, error) {
-	var body UserEventPayload539DestinationsEmailRecipients0
+// AsUserEventPayload523RemovedUsersJoinedFromGitUserId0 returns the union data inside the UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId as a UserEventPayload523RemovedUsersJoinedFromGitUserId0
+func (t UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId) AsUserEventPayload523RemovedUsersJoinedFromGitUserId0() (UserEventPayload523RemovedUsersJoinedFromGitUserId0, error) {
+	var body UserEventPayload523RemovedUsersJoinedFromGitUserId0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload539DestinationsEmailRecipients0 overwrites any union data inside the UserEvent_Payload_539_Destinations_EmailRecipients_Item as the provided UserEventPayload539DestinationsEmailRecipients0
-func (t *UserEvent_Payload_539_Destinations_EmailRecipients_Item) FromUserEventPayload539DestinationsEmailRecipients0(v UserEventPayload539DestinationsEmailRecipients0) error {
+// FromUserEventPayload523RemovedUsersJoinedFromGitUserId0 overwrites any union data inside the UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId as the provided UserEventPayload523RemovedUsersJoinedFromGitUserId0
+func (t *UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId) FromUserEventPayload523RemovedUsersJoinedFromGitUserId0(v UserEventPayload523RemovedUsersJoinedFromGitUserId0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload539DestinationsEmailRecipients0 performs a merge with any union data inside the UserEvent_Payload_539_Destinations_EmailRecipients_Item, using the provided UserEventPayload539DestinationsEmailRecipients0
-func (t *UserEvent_Payload_539_Destinations_EmailRecipients_Item) MergeUserEventPayload539DestinationsEmailRecipients0(v UserEventPayload539DestinationsEmailRecipients0) error {
+// MergeUserEventPayload523RemovedUsersJoinedFromGitUserId0 performs a merge with any union data inside the UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId, using the provided UserEventPayload523RemovedUsersJoinedFromGitUserId0
+func (t *UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId) MergeUserEventPayload523RemovedUsersJoinedFromGitUserId0(v UserEventPayload523RemovedUsersJoinedFromGitUserId0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13756,22 +16465,22 @@ func (t *UserEvent_Payload_539_Destinations_EmailRecipients_Item) MergeUserEvent
 	return err
 }
 
-// AsUserEventPayload539DestinationsEmailRecipients1 returns the union data inside the UserEvent_Payload_539_Destinations_EmailRecipients_Item as a UserEventPayload539DestinationsEmailRecipients1
-func (t UserEvent_Payload_539_Destinations_EmailRecipients_Item) AsUserEventPayload539DestinationsEmailRecipients1() (UserEventPayload539DestinationsEmailRecipients1, error) {
-	var body UserEventPayload539DestinationsEmailRecipients1
+// AsUserEventPayload523RemovedUsersJoinedFromGitUserId1 returns the union data inside the UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId as a UserEventPayload523RemovedUsersJoinedFromGitUserId1
+func (t UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId) AsUserEventPayload523RemovedUsersJoinedFromGitUserId1() (UserEventPayload523RemovedUsersJoinedFromGitUserId1, error) {
+	var body UserEventPayload523RemovedUsersJoinedFromGitUserId1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload539DestinationsEmailRecipients1 overwrites any union data inside the UserEvent_Payload_539_Destinations_EmailRecipients_Item as the provided UserEventPayload539DestinationsEmailRecipients1
-func (t *UserEvent_Payload_539_Destinations_EmailRecipients_Item) FromUserEventPayload539DestinationsEmailRecipients1(v UserEventPayload539DestinationsEmailRecipients1) error {
+// FromUserEventPayload523RemovedUsersJoinedFromGitUserId1 overwrites any union data inside the UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId as the provided UserEventPayload523RemovedUsersJoinedFromGitUserId1
+func (t *UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId) FromUserEventPayload523RemovedUsersJoinedFromGitUserId1(v UserEventPayload523RemovedUsersJoinedFromGitUserId1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload539DestinationsEmailRecipients1 performs a merge with any union data inside the UserEvent_Payload_539_Destinations_EmailRecipients_Item, using the provided UserEventPayload539DestinationsEmailRecipients1
-func (t *UserEvent_Payload_539_Destinations_EmailRecipients_Item) MergeUserEventPayload539DestinationsEmailRecipients1(v UserEventPayload539DestinationsEmailRecipients1) error {
+// MergeUserEventPayload523RemovedUsersJoinedFromGitUserId1 performs a merge with any union data inside the UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId, using the provided UserEventPayload523RemovedUsersJoinedFromGitUserId1
+func (t *UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId) MergeUserEventPayload523RemovedUsersJoinedFromGitUserId1(v UserEventPayload523RemovedUsersJoinedFromGitUserId1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13782,12 +16491,12 @@ func (t *UserEvent_Payload_539_Destinations_EmailRecipients_Item) MergeUserEvent
 	return err
 }
 
-func (t UserEvent_Payload_539_Destinations_EmailRecipients_Item) MarshalJSON() ([]byte, error) {
+func (t UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *UserEvent_Payload_539_Destinations_EmailRecipients_Item) UnmarshalJSON(b []byte) error {
+func (t *UserEvent_Payload_523_RemovedUsers_JoinedFrom_GitUserId) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -13854,22 +16563,22 @@ func (t *UserEvent_Payload_540_Destinations_EmailRecipients_Item) UnmarshalJSON(
 	return err
 }
 
-// AsUserEventPayload559Next0 returns the union data inside the UserEvent_Payload_559_Next as a UserEventPayload559Next0
-func (t UserEvent_Payload_559_Next) AsUserEventPayload559Next0() (UserEventPayload559Next0, error) {
-	var body UserEventPayload559Next0
+// AsUserEventPayload541DestinationsEmailRecipients0 returns the union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item as a UserEventPayload541DestinationsEmailRecipients0
+func (t UserEvent_Payload_541_Destinations_EmailRecipients_Item) AsUserEventPayload541DestinationsEmailRecipients0() (UserEventPayload541DestinationsEmailRecipients0, error) {
+	var body UserEventPayload541DestinationsEmailRecipients0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload559Next0 overwrites any union data inside the UserEvent_Payload_559_Next as the provided UserEventPayload559Next0
-func (t *UserEvent_Payload_559_Next) FromUserEventPayload559Next0(v UserEventPayload559Next0) error {
+// FromUserEventPayload541DestinationsEmailRecipients0 overwrites any union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item as the provided UserEventPayload541DestinationsEmailRecipients0
+func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) FromUserEventPayload541DestinationsEmailRecipients0(v UserEventPayload541DestinationsEmailRecipients0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload559Next0 performs a merge with any union data inside the UserEvent_Payload_559_Next, using the provided UserEventPayload559Next0
-func (t *UserEvent_Payload_559_Next) MergeUserEventPayload559Next0(v UserEventPayload559Next0) error {
+// MergeUserEventPayload541DestinationsEmailRecipients0 performs a merge with any union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item, using the provided UserEventPayload541DestinationsEmailRecipients0
+func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) MergeUserEventPayload541DestinationsEmailRecipients0(v UserEventPayload541DestinationsEmailRecipients0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13880,22 +16589,22 @@ func (t *UserEvent_Payload_559_Next) MergeUserEventPayload559Next0(v UserEventPa
 	return err
 }
 
-// AsUserEventPayload559Next1 returns the union data inside the UserEvent_Payload_559_Next as a UserEventPayload559Next1
-func (t UserEvent_Payload_559_Next) AsUserEventPayload559Next1() (UserEventPayload559Next1, error) {
-	var body UserEventPayload559Next1
+// AsUserEventPayload541DestinationsEmailRecipients1 returns the union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item as a UserEventPayload541DestinationsEmailRecipients1
+func (t UserEvent_Payload_541_Destinations_EmailRecipients_Item) AsUserEventPayload541DestinationsEmailRecipients1() (UserEventPayload541DestinationsEmailRecipients1, error) {
+	var body UserEventPayload541DestinationsEmailRecipients1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload559Next1 overwrites any union data inside the UserEvent_Payload_559_Next as the provided UserEventPayload559Next1
-func (t *UserEvent_Payload_559_Next) FromUserEventPayload559Next1(v UserEventPayload559Next1) error {
+// FromUserEventPayload541DestinationsEmailRecipients1 overwrites any union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item as the provided UserEventPayload541DestinationsEmailRecipients1
+func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) FromUserEventPayload541DestinationsEmailRecipients1(v UserEventPayload541DestinationsEmailRecipients1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload559Next1 performs a merge with any union data inside the UserEvent_Payload_559_Next, using the provided UserEventPayload559Next1
-func (t *UserEvent_Payload_559_Next) MergeUserEventPayload559Next1(v UserEventPayload559Next1) error {
+// MergeUserEventPayload541DestinationsEmailRecipients1 performs a merge with any union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item, using the provided UserEventPayload541DestinationsEmailRecipients1
+func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) MergeUserEventPayload541DestinationsEmailRecipients1(v UserEventPayload541DestinationsEmailRecipients1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -13906,74 +16615,12 @@ func (t *UserEvent_Payload_559_Next) MergeUserEventPayload559Next1(v UserEventPa
 	return err
 }
 
-func (t UserEvent_Payload_559_Next) MarshalJSON() ([]byte, error) {
+func (t UserEvent_Payload_541_Destinations_EmailRecipients_Item) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *UserEvent_Payload_559_Next) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsUserEventPayload559Previous0 returns the union data inside the UserEvent_Payload_559_Previous as a UserEventPayload559Previous0
-func (t UserEvent_Payload_559_Previous) AsUserEventPayload559Previous0() (UserEventPayload559Previous0, error) {
-	var body UserEventPayload559Previous0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload559Previous0 overwrites any union data inside the UserEvent_Payload_559_Previous as the provided UserEventPayload559Previous0
-func (t *UserEvent_Payload_559_Previous) FromUserEventPayload559Previous0(v UserEventPayload559Previous0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload559Previous0 performs a merge with any union data inside the UserEvent_Payload_559_Previous, using the provided UserEventPayload559Previous0
-func (t *UserEvent_Payload_559_Previous) MergeUserEventPayload559Previous0(v UserEventPayload559Previous0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload559Previous1 returns the union data inside the UserEvent_Payload_559_Previous as a UserEventPayload559Previous1
-func (t UserEvent_Payload_559_Previous) AsUserEventPayload559Previous1() (UserEventPayload559Previous1, error) {
-	var body UserEventPayload559Previous1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload559Previous1 overwrites any union data inside the UserEvent_Payload_559_Previous as the provided UserEventPayload559Previous1
-func (t *UserEvent_Payload_559_Previous) FromUserEventPayload559Previous1(v UserEventPayload559Previous1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload559Previous1 performs a merge with any union data inside the UserEvent_Payload_559_Previous, using the provided UserEventPayload559Previous1
-func (t *UserEvent_Payload_559_Previous) MergeUserEventPayload559Previous1(v UserEventPayload559Previous1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UserEvent_Payload_559_Previous) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UserEvent_Payload_559_Previous) UnmarshalJSON(b []byte) error {
+func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -14098,6 +16745,130 @@ func (t UserEvent_Payload_560_Previous) MarshalJSON() ([]byte, error) {
 }
 
 func (t *UserEvent_Payload_560_Previous) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUserEventPayload561Next0 returns the union data inside the UserEvent_Payload_561_Next as a UserEventPayload561Next0
+func (t UserEvent_Payload_561_Next) AsUserEventPayload561Next0() (UserEventPayload561Next0, error) {
+	var body UserEventPayload561Next0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload561Next0 overwrites any union data inside the UserEvent_Payload_561_Next as the provided UserEventPayload561Next0
+func (t *UserEvent_Payload_561_Next) FromUserEventPayload561Next0(v UserEventPayload561Next0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload561Next0 performs a merge with any union data inside the UserEvent_Payload_561_Next, using the provided UserEventPayload561Next0
+func (t *UserEvent_Payload_561_Next) MergeUserEventPayload561Next0(v UserEventPayload561Next0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUserEventPayload561Next1 returns the union data inside the UserEvent_Payload_561_Next as a UserEventPayload561Next1
+func (t UserEvent_Payload_561_Next) AsUserEventPayload561Next1() (UserEventPayload561Next1, error) {
+	var body UserEventPayload561Next1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload561Next1 overwrites any union data inside the UserEvent_Payload_561_Next as the provided UserEventPayload561Next1
+func (t *UserEvent_Payload_561_Next) FromUserEventPayload561Next1(v UserEventPayload561Next1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload561Next1 performs a merge with any union data inside the UserEvent_Payload_561_Next, using the provided UserEventPayload561Next1
+func (t *UserEvent_Payload_561_Next) MergeUserEventPayload561Next1(v UserEventPayload561Next1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UserEvent_Payload_561_Next) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UserEvent_Payload_561_Next) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUserEventPayload561Previous0 returns the union data inside the UserEvent_Payload_561_Previous as a UserEventPayload561Previous0
+func (t UserEvent_Payload_561_Previous) AsUserEventPayload561Previous0() (UserEventPayload561Previous0, error) {
+	var body UserEventPayload561Previous0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload561Previous0 overwrites any union data inside the UserEvent_Payload_561_Previous as the provided UserEventPayload561Previous0
+func (t *UserEvent_Payload_561_Previous) FromUserEventPayload561Previous0(v UserEventPayload561Previous0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload561Previous0 performs a merge with any union data inside the UserEvent_Payload_561_Previous, using the provided UserEventPayload561Previous0
+func (t *UserEvent_Payload_561_Previous) MergeUserEventPayload561Previous0(v UserEventPayload561Previous0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUserEventPayload561Previous1 returns the union data inside the UserEvent_Payload_561_Previous as a UserEventPayload561Previous1
+func (t UserEvent_Payload_561_Previous) AsUserEventPayload561Previous1() (UserEventPayload561Previous1, error) {
+	var body UserEventPayload561Previous1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload561Previous1 overwrites any union data inside the UserEvent_Payload_561_Previous as the provided UserEventPayload561Previous1
+func (t *UserEvent_Payload_561_Previous) FromUserEventPayload561Previous1(v UserEventPayload561Previous1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload561Previous1 performs a merge with any union data inside the UserEvent_Payload_561_Previous, using the provided UserEventPayload561Previous1
+func (t *UserEvent_Payload_561_Previous) MergeUserEventPayload561Previous1(v UserEventPayload561Previous1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UserEvent_Payload_561_Previous) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UserEvent_Payload_561_Previous) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -17246,2767 +20017,4 @@ func (t *UserEvent_Payload) MergeUserEventPayload120(v UserEventPayload120) erro
 	merged, err := runtime.JSONMerge(t.union, b)
 	t.union = merged
 	return err
-}
-
-// AsUserEventPayload121 returns the union data inside the UserEvent_Payload as a UserEventPayload121
-func (t UserEvent_Payload) AsUserEventPayload121() (UserEventPayload121, error) {
-	var body UserEventPayload121
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload121 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload121
-func (t *UserEvent_Payload) FromUserEventPayload121(v UserEventPayload121) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload121 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload121
-func (t *UserEvent_Payload) MergeUserEventPayload121(v UserEventPayload121) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload122 returns the union data inside the UserEvent_Payload as a UserEventPayload122
-func (t UserEvent_Payload) AsUserEventPayload122() (UserEventPayload122, error) {
-	var body UserEventPayload122
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload122 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload122
-func (t *UserEvent_Payload) FromUserEventPayload122(v UserEventPayload122) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload122 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload122
-func (t *UserEvent_Payload) MergeUserEventPayload122(v UserEventPayload122) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload123 returns the union data inside the UserEvent_Payload as a UserEventPayload123
-func (t UserEvent_Payload) AsUserEventPayload123() (UserEventPayload123, error) {
-	var body UserEventPayload123
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload123 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload123
-func (t *UserEvent_Payload) FromUserEventPayload123(v UserEventPayload123) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload123 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload123
-func (t *UserEvent_Payload) MergeUserEventPayload123(v UserEventPayload123) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload124 returns the union data inside the UserEvent_Payload as a UserEventPayload124
-func (t UserEvent_Payload) AsUserEventPayload124() (UserEventPayload124, error) {
-	var body UserEventPayload124
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload124 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload124
-func (t *UserEvent_Payload) FromUserEventPayload124(v UserEventPayload124) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload124 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload124
-func (t *UserEvent_Payload) MergeUserEventPayload124(v UserEventPayload124) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload125 returns the union data inside the UserEvent_Payload as a UserEventPayload125
-func (t UserEvent_Payload) AsUserEventPayload125() (UserEventPayload125, error) {
-	var body UserEventPayload125
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload125 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload125
-func (t *UserEvent_Payload) FromUserEventPayload125(v UserEventPayload125) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload125 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload125
-func (t *UserEvent_Payload) MergeUserEventPayload125(v UserEventPayload125) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload126 returns the union data inside the UserEvent_Payload as a UserEventPayload126
-func (t UserEvent_Payload) AsUserEventPayload126() (UserEventPayload126, error) {
-	var body UserEventPayload126
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload126 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload126
-func (t *UserEvent_Payload) FromUserEventPayload126(v UserEventPayload126) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload126 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload126
-func (t *UserEvent_Payload) MergeUserEventPayload126(v UserEventPayload126) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload127 returns the union data inside the UserEvent_Payload as a UserEventPayload127
-func (t UserEvent_Payload) AsUserEventPayload127() (UserEventPayload127, error) {
-	var body UserEventPayload127
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload127 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload127
-func (t *UserEvent_Payload) FromUserEventPayload127(v UserEventPayload127) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload127 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload127
-func (t *UserEvent_Payload) MergeUserEventPayload127(v UserEventPayload127) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload128 returns the union data inside the UserEvent_Payload as a UserEventPayload128
-func (t UserEvent_Payload) AsUserEventPayload128() (UserEventPayload128, error) {
-	var body UserEventPayload128
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload128 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload128
-func (t *UserEvent_Payload) FromUserEventPayload128(v UserEventPayload128) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload128 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload128
-func (t *UserEvent_Payload) MergeUserEventPayload128(v UserEventPayload128) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload129 returns the union data inside the UserEvent_Payload as a UserEventPayload129
-func (t UserEvent_Payload) AsUserEventPayload129() (UserEventPayload129, error) {
-	var body UserEventPayload129
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload129 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload129
-func (t *UserEvent_Payload) FromUserEventPayload129(v UserEventPayload129) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload129 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload129
-func (t *UserEvent_Payload) MergeUserEventPayload129(v UserEventPayload129) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload130 returns the union data inside the UserEvent_Payload as a UserEventPayload130
-func (t UserEvent_Payload) AsUserEventPayload130() (UserEventPayload130, error) {
-	var body UserEventPayload130
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload130 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload130
-func (t *UserEvent_Payload) FromUserEventPayload130(v UserEventPayload130) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload130 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload130
-func (t *UserEvent_Payload) MergeUserEventPayload130(v UserEventPayload130) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload131 returns the union data inside the UserEvent_Payload as a UserEventPayload131
-func (t UserEvent_Payload) AsUserEventPayload131() (UserEventPayload131, error) {
-	var body UserEventPayload131
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload131 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload131
-func (t *UserEvent_Payload) FromUserEventPayload131(v UserEventPayload131) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload131 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload131
-func (t *UserEvent_Payload) MergeUserEventPayload131(v UserEventPayload131) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload132 returns the union data inside the UserEvent_Payload as a UserEventPayload132
-func (t UserEvent_Payload) AsUserEventPayload132() (UserEventPayload132, error) {
-	var body UserEventPayload132
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload132 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload132
-func (t *UserEvent_Payload) FromUserEventPayload132(v UserEventPayload132) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload132 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload132
-func (t *UserEvent_Payload) MergeUserEventPayload132(v UserEventPayload132) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload133 returns the union data inside the UserEvent_Payload as a UserEventPayload133
-func (t UserEvent_Payload) AsUserEventPayload133() (UserEventPayload133, error) {
-	var body UserEventPayload133
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload133 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload133
-func (t *UserEvent_Payload) FromUserEventPayload133(v UserEventPayload133) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload133 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload133
-func (t *UserEvent_Payload) MergeUserEventPayload133(v UserEventPayload133) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload134 returns the union data inside the UserEvent_Payload as a UserEventPayload134
-func (t UserEvent_Payload) AsUserEventPayload134() (UserEventPayload134, error) {
-	var body UserEventPayload134
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload134 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload134
-func (t *UserEvent_Payload) FromUserEventPayload134(v UserEventPayload134) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload134 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload134
-func (t *UserEvent_Payload) MergeUserEventPayload134(v UserEventPayload134) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload135 returns the union data inside the UserEvent_Payload as a UserEventPayload135
-func (t UserEvent_Payload) AsUserEventPayload135() (UserEventPayload135, error) {
-	var body UserEventPayload135
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload135 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload135
-func (t *UserEvent_Payload) FromUserEventPayload135(v UserEventPayload135) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload135 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload135
-func (t *UserEvent_Payload) MergeUserEventPayload135(v UserEventPayload135) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload136 returns the union data inside the UserEvent_Payload as a UserEventPayload136
-func (t UserEvent_Payload) AsUserEventPayload136() (UserEventPayload136, error) {
-	var body UserEventPayload136
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload136 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload136
-func (t *UserEvent_Payload) FromUserEventPayload136(v UserEventPayload136) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload136 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload136
-func (t *UserEvent_Payload) MergeUserEventPayload136(v UserEventPayload136) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload137 returns the union data inside the UserEvent_Payload as a UserEventPayload137
-func (t UserEvent_Payload) AsUserEventPayload137() (UserEventPayload137, error) {
-	var body UserEventPayload137
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload137 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload137
-func (t *UserEvent_Payload) FromUserEventPayload137(v UserEventPayload137) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload137 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload137
-func (t *UserEvent_Payload) MergeUserEventPayload137(v UserEventPayload137) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload138 returns the union data inside the UserEvent_Payload as a UserEventPayload138
-func (t UserEvent_Payload) AsUserEventPayload138() (UserEventPayload138, error) {
-	var body UserEventPayload138
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload138 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload138
-func (t *UserEvent_Payload) FromUserEventPayload138(v UserEventPayload138) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload138 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload138
-func (t *UserEvent_Payload) MergeUserEventPayload138(v UserEventPayload138) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload139 returns the union data inside the UserEvent_Payload as a UserEventPayload139
-func (t UserEvent_Payload) AsUserEventPayload139() (UserEventPayload139, error) {
-	var body UserEventPayload139
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload139 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload139
-func (t *UserEvent_Payload) FromUserEventPayload139(v UserEventPayload139) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload139 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload139
-func (t *UserEvent_Payload) MergeUserEventPayload139(v UserEventPayload139) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload140 returns the union data inside the UserEvent_Payload as a UserEventPayload140
-func (t UserEvent_Payload) AsUserEventPayload140() (UserEventPayload140, error) {
-	var body UserEventPayload140
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload140 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload140
-func (t *UserEvent_Payload) FromUserEventPayload140(v UserEventPayload140) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload140 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload140
-func (t *UserEvent_Payload) MergeUserEventPayload140(v UserEventPayload140) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload141 returns the union data inside the UserEvent_Payload as a UserEventPayload141
-func (t UserEvent_Payload) AsUserEventPayload141() (UserEventPayload141, error) {
-	var body UserEventPayload141
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload141 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload141
-func (t *UserEvent_Payload) FromUserEventPayload141(v UserEventPayload141) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload141 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload141
-func (t *UserEvent_Payload) MergeUserEventPayload141(v UserEventPayload141) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload142 returns the union data inside the UserEvent_Payload as a UserEventPayload142
-func (t UserEvent_Payload) AsUserEventPayload142() (UserEventPayload142, error) {
-	var body UserEventPayload142
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload142 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload142
-func (t *UserEvent_Payload) FromUserEventPayload142(v UserEventPayload142) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload142 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload142
-func (t *UserEvent_Payload) MergeUserEventPayload142(v UserEventPayload142) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload143 returns the union data inside the UserEvent_Payload as a UserEventPayload143
-func (t UserEvent_Payload) AsUserEventPayload143() (UserEventPayload143, error) {
-	var body UserEventPayload143
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload143 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload143
-func (t *UserEvent_Payload) FromUserEventPayload143(v UserEventPayload143) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload143 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload143
-func (t *UserEvent_Payload) MergeUserEventPayload143(v UserEventPayload143) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload144 returns the union data inside the UserEvent_Payload as a UserEventPayload144
-func (t UserEvent_Payload) AsUserEventPayload144() (UserEventPayload144, error) {
-	var body UserEventPayload144
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload144 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload144
-func (t *UserEvent_Payload) FromUserEventPayload144(v UserEventPayload144) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload144 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload144
-func (t *UserEvent_Payload) MergeUserEventPayload144(v UserEventPayload144) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload145 returns the union data inside the UserEvent_Payload as a UserEventPayload145
-func (t UserEvent_Payload) AsUserEventPayload145() (UserEventPayload145, error) {
-	var body UserEventPayload145
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload145 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload145
-func (t *UserEvent_Payload) FromUserEventPayload145(v UserEventPayload145) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload145 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload145
-func (t *UserEvent_Payload) MergeUserEventPayload145(v UserEventPayload145) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload146 returns the union data inside the UserEvent_Payload as a UserEventPayload146
-func (t UserEvent_Payload) AsUserEventPayload146() (UserEventPayload146, error) {
-	var body UserEventPayload146
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload146 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload146
-func (t *UserEvent_Payload) FromUserEventPayload146(v UserEventPayload146) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload146 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload146
-func (t *UserEvent_Payload) MergeUserEventPayload146(v UserEventPayload146) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload147 returns the union data inside the UserEvent_Payload as a UserEventPayload147
-func (t UserEvent_Payload) AsUserEventPayload147() (UserEventPayload147, error) {
-	var body UserEventPayload147
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload147 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload147
-func (t *UserEvent_Payload) FromUserEventPayload147(v UserEventPayload147) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload147 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload147
-func (t *UserEvent_Payload) MergeUserEventPayload147(v UserEventPayload147) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload148 returns the union data inside the UserEvent_Payload as a UserEventPayload148
-func (t UserEvent_Payload) AsUserEventPayload148() (UserEventPayload148, error) {
-	var body UserEventPayload148
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload148 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload148
-func (t *UserEvent_Payload) FromUserEventPayload148(v UserEventPayload148) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload148 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload148
-func (t *UserEvent_Payload) MergeUserEventPayload148(v UserEventPayload148) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload149 returns the union data inside the UserEvent_Payload as a UserEventPayload149
-func (t UserEvent_Payload) AsUserEventPayload149() (UserEventPayload149, error) {
-	var body UserEventPayload149
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload149 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload149
-func (t *UserEvent_Payload) FromUserEventPayload149(v UserEventPayload149) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload149 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload149
-func (t *UserEvent_Payload) MergeUserEventPayload149(v UserEventPayload149) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload150 returns the union data inside the UserEvent_Payload as a UserEventPayload150
-func (t UserEvent_Payload) AsUserEventPayload150() (UserEventPayload150, error) {
-	var body UserEventPayload150
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload150 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload150
-func (t *UserEvent_Payload) FromUserEventPayload150(v UserEventPayload150) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload150 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload150
-func (t *UserEvent_Payload) MergeUserEventPayload150(v UserEventPayload150) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload151 returns the union data inside the UserEvent_Payload as a UserEventPayload151
-func (t UserEvent_Payload) AsUserEventPayload151() (UserEventPayload151, error) {
-	var body UserEventPayload151
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload151 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload151
-func (t *UserEvent_Payload) FromUserEventPayload151(v UserEventPayload151) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload151 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload151
-func (t *UserEvent_Payload) MergeUserEventPayload151(v UserEventPayload151) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload152 returns the union data inside the UserEvent_Payload as a UserEventPayload152
-func (t UserEvent_Payload) AsUserEventPayload152() (UserEventPayload152, error) {
-	var body UserEventPayload152
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload152 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload152
-func (t *UserEvent_Payload) FromUserEventPayload152(v UserEventPayload152) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload152 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload152
-func (t *UserEvent_Payload) MergeUserEventPayload152(v UserEventPayload152) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload153 returns the union data inside the UserEvent_Payload as a UserEventPayload153
-func (t UserEvent_Payload) AsUserEventPayload153() (UserEventPayload153, error) {
-	var body UserEventPayload153
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload153 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload153
-func (t *UserEvent_Payload) FromUserEventPayload153(v UserEventPayload153) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload153 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload153
-func (t *UserEvent_Payload) MergeUserEventPayload153(v UserEventPayload153) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload154 returns the union data inside the UserEvent_Payload as a UserEventPayload154
-func (t UserEvent_Payload) AsUserEventPayload154() (UserEventPayload154, error) {
-	var body UserEventPayload154
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload154 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload154
-func (t *UserEvent_Payload) FromUserEventPayload154(v UserEventPayload154) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload154 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload154
-func (t *UserEvent_Payload) MergeUserEventPayload154(v UserEventPayload154) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload155 returns the union data inside the UserEvent_Payload as a UserEventPayload155
-func (t UserEvent_Payload) AsUserEventPayload155() (UserEventPayload155, error) {
-	var body UserEventPayload155
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload155 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload155
-func (t *UserEvent_Payload) FromUserEventPayload155(v UserEventPayload155) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload155 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload155
-func (t *UserEvent_Payload) MergeUserEventPayload155(v UserEventPayload155) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload156 returns the union data inside the UserEvent_Payload as a UserEventPayload156
-func (t UserEvent_Payload) AsUserEventPayload156() (UserEventPayload156, error) {
-	var body UserEventPayload156
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload156 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload156
-func (t *UserEvent_Payload) FromUserEventPayload156(v UserEventPayload156) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload156 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload156
-func (t *UserEvent_Payload) MergeUserEventPayload156(v UserEventPayload156) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload157 returns the union data inside the UserEvent_Payload as a UserEventPayload157
-func (t UserEvent_Payload) AsUserEventPayload157() (UserEventPayload157, error) {
-	var body UserEventPayload157
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload157 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload157
-func (t *UserEvent_Payload) FromUserEventPayload157(v UserEventPayload157) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload157 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload157
-func (t *UserEvent_Payload) MergeUserEventPayload157(v UserEventPayload157) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload158 returns the union data inside the UserEvent_Payload as a UserEventPayload158
-func (t UserEvent_Payload) AsUserEventPayload158() (UserEventPayload158, error) {
-	var body UserEventPayload158
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload158 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload158
-func (t *UserEvent_Payload) FromUserEventPayload158(v UserEventPayload158) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload158 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload158
-func (t *UserEvent_Payload) MergeUserEventPayload158(v UserEventPayload158) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload159 returns the union data inside the UserEvent_Payload as a UserEventPayload159
-func (t UserEvent_Payload) AsUserEventPayload159() (UserEventPayload159, error) {
-	var body UserEventPayload159
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload159 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload159
-func (t *UserEvent_Payload) FromUserEventPayload159(v UserEventPayload159) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload159 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload159
-func (t *UserEvent_Payload) MergeUserEventPayload159(v UserEventPayload159) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload160 returns the union data inside the UserEvent_Payload as a UserEventPayload160
-func (t UserEvent_Payload) AsUserEventPayload160() (UserEventPayload160, error) {
-	var body UserEventPayload160
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload160 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload160
-func (t *UserEvent_Payload) FromUserEventPayload160(v UserEventPayload160) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload160 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload160
-func (t *UserEvent_Payload) MergeUserEventPayload160(v UserEventPayload160) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload161 returns the union data inside the UserEvent_Payload as a UserEventPayload161
-func (t UserEvent_Payload) AsUserEventPayload161() (UserEventPayload161, error) {
-	var body UserEventPayload161
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload161 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload161
-func (t *UserEvent_Payload) FromUserEventPayload161(v UserEventPayload161) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload161 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload161
-func (t *UserEvent_Payload) MergeUserEventPayload161(v UserEventPayload161) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload162 returns the union data inside the UserEvent_Payload as a UserEventPayload162
-func (t UserEvent_Payload) AsUserEventPayload162() (UserEventPayload162, error) {
-	var body UserEventPayload162
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload162 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload162
-func (t *UserEvent_Payload) FromUserEventPayload162(v UserEventPayload162) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload162 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload162
-func (t *UserEvent_Payload) MergeUserEventPayload162(v UserEventPayload162) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload163 returns the union data inside the UserEvent_Payload as a UserEventPayload163
-func (t UserEvent_Payload) AsUserEventPayload163() (UserEventPayload163, error) {
-	var body UserEventPayload163
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload163 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload163
-func (t *UserEvent_Payload) FromUserEventPayload163(v UserEventPayload163) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload163 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload163
-func (t *UserEvent_Payload) MergeUserEventPayload163(v UserEventPayload163) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload164 returns the union data inside the UserEvent_Payload as a UserEventPayload164
-func (t UserEvent_Payload) AsUserEventPayload164() (UserEventPayload164, error) {
-	var body UserEventPayload164
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload164 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload164
-func (t *UserEvent_Payload) FromUserEventPayload164(v UserEventPayload164) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload164 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload164
-func (t *UserEvent_Payload) MergeUserEventPayload164(v UserEventPayload164) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload165 returns the union data inside the UserEvent_Payload as a UserEventPayload165
-func (t UserEvent_Payload) AsUserEventPayload165() (UserEventPayload165, error) {
-	var body UserEventPayload165
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload165 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload165
-func (t *UserEvent_Payload) FromUserEventPayload165(v UserEventPayload165) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload165 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload165
-func (t *UserEvent_Payload) MergeUserEventPayload165(v UserEventPayload165) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload166 returns the union data inside the UserEvent_Payload as a UserEventPayload166
-func (t UserEvent_Payload) AsUserEventPayload166() (UserEventPayload166, error) {
-	var body UserEventPayload166
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload166 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload166
-func (t *UserEvent_Payload) FromUserEventPayload166(v UserEventPayload166) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload166 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload166
-func (t *UserEvent_Payload) MergeUserEventPayload166(v UserEventPayload166) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload167 returns the union data inside the UserEvent_Payload as a UserEventPayload167
-func (t UserEvent_Payload) AsUserEventPayload167() (UserEventPayload167, error) {
-	var body UserEventPayload167
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload167 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload167
-func (t *UserEvent_Payload) FromUserEventPayload167(v UserEventPayload167) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload167 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload167
-func (t *UserEvent_Payload) MergeUserEventPayload167(v UserEventPayload167) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload168 returns the union data inside the UserEvent_Payload as a UserEventPayload168
-func (t UserEvent_Payload) AsUserEventPayload168() (UserEventPayload168, error) {
-	var body UserEventPayload168
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload168 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload168
-func (t *UserEvent_Payload) FromUserEventPayload168(v UserEventPayload168) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload168 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload168
-func (t *UserEvent_Payload) MergeUserEventPayload168(v UserEventPayload168) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload169 returns the union data inside the UserEvent_Payload as a UserEventPayload169
-func (t UserEvent_Payload) AsUserEventPayload169() (UserEventPayload169, error) {
-	var body UserEventPayload169
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload169 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload169
-func (t *UserEvent_Payload) FromUserEventPayload169(v UserEventPayload169) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload169 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload169
-func (t *UserEvent_Payload) MergeUserEventPayload169(v UserEventPayload169) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload170 returns the union data inside the UserEvent_Payload as a UserEventPayload170
-func (t UserEvent_Payload) AsUserEventPayload170() (UserEventPayload170, error) {
-	var body UserEventPayload170
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload170 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload170
-func (t *UserEvent_Payload) FromUserEventPayload170(v UserEventPayload170) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload170 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload170
-func (t *UserEvent_Payload) MergeUserEventPayload170(v UserEventPayload170) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload171 returns the union data inside the UserEvent_Payload as a UserEventPayload171
-func (t UserEvent_Payload) AsUserEventPayload171() (UserEventPayload171, error) {
-	var body UserEventPayload171
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload171 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload171
-func (t *UserEvent_Payload) FromUserEventPayload171(v UserEventPayload171) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload171 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload171
-func (t *UserEvent_Payload) MergeUserEventPayload171(v UserEventPayload171) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload172 returns the union data inside the UserEvent_Payload as a UserEventPayload172
-func (t UserEvent_Payload) AsUserEventPayload172() (UserEventPayload172, error) {
-	var body UserEventPayload172
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload172 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload172
-func (t *UserEvent_Payload) FromUserEventPayload172(v UserEventPayload172) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload172 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload172
-func (t *UserEvent_Payload) MergeUserEventPayload172(v UserEventPayload172) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload173 returns the union data inside the UserEvent_Payload as a UserEventPayload173
-func (t UserEvent_Payload) AsUserEventPayload173() (UserEventPayload173, error) {
-	var body UserEventPayload173
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload173 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload173
-func (t *UserEvent_Payload) FromUserEventPayload173(v UserEventPayload173) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload173 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload173
-func (t *UserEvent_Payload) MergeUserEventPayload173(v UserEventPayload173) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload174 returns the union data inside the UserEvent_Payload as a UserEventPayload174
-func (t UserEvent_Payload) AsUserEventPayload174() (UserEventPayload174, error) {
-	var body UserEventPayload174
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload174 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload174
-func (t *UserEvent_Payload) FromUserEventPayload174(v UserEventPayload174) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload174 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload174
-func (t *UserEvent_Payload) MergeUserEventPayload174(v UserEventPayload174) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload175 returns the union data inside the UserEvent_Payload as a UserEventPayload175
-func (t UserEvent_Payload) AsUserEventPayload175() (UserEventPayload175, error) {
-	var body UserEventPayload175
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload175 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload175
-func (t *UserEvent_Payload) FromUserEventPayload175(v UserEventPayload175) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload175 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload175
-func (t *UserEvent_Payload) MergeUserEventPayload175(v UserEventPayload175) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload176 returns the union data inside the UserEvent_Payload as a UserEventPayload176
-func (t UserEvent_Payload) AsUserEventPayload176() (UserEventPayload176, error) {
-	var body UserEventPayload176
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload176 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload176
-func (t *UserEvent_Payload) FromUserEventPayload176(v UserEventPayload176) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload176 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload176
-func (t *UserEvent_Payload) MergeUserEventPayload176(v UserEventPayload176) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload177 returns the union data inside the UserEvent_Payload as a UserEventPayload177
-func (t UserEvent_Payload) AsUserEventPayload177() (UserEventPayload177, error) {
-	var body UserEventPayload177
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload177 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload177
-func (t *UserEvent_Payload) FromUserEventPayload177(v UserEventPayload177) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload177 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload177
-func (t *UserEvent_Payload) MergeUserEventPayload177(v UserEventPayload177) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload178 returns the union data inside the UserEvent_Payload as a UserEventPayload178
-func (t UserEvent_Payload) AsUserEventPayload178() (UserEventPayload178, error) {
-	var body UserEventPayload178
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload178 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload178
-func (t *UserEvent_Payload) FromUserEventPayload178(v UserEventPayload178) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload178 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload178
-func (t *UserEvent_Payload) MergeUserEventPayload178(v UserEventPayload178) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload179 returns the union data inside the UserEvent_Payload as a UserEventPayload179
-func (t UserEvent_Payload) AsUserEventPayload179() (UserEventPayload179, error) {
-	var body UserEventPayload179
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload179 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload179
-func (t *UserEvent_Payload) FromUserEventPayload179(v UserEventPayload179) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload179 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload179
-func (t *UserEvent_Payload) MergeUserEventPayload179(v UserEventPayload179) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload180 returns the union data inside the UserEvent_Payload as a UserEventPayload180
-func (t UserEvent_Payload) AsUserEventPayload180() (UserEventPayload180, error) {
-	var body UserEventPayload180
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload180 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload180
-func (t *UserEvent_Payload) FromUserEventPayload180(v UserEventPayload180) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload180 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload180
-func (t *UserEvent_Payload) MergeUserEventPayload180(v UserEventPayload180) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload181 returns the union data inside the UserEvent_Payload as a UserEventPayload181
-func (t UserEvent_Payload) AsUserEventPayload181() (UserEventPayload181, error) {
-	var body UserEventPayload181
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload181 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload181
-func (t *UserEvent_Payload) FromUserEventPayload181(v UserEventPayload181) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload181 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload181
-func (t *UserEvent_Payload) MergeUserEventPayload181(v UserEventPayload181) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload182 returns the union data inside the UserEvent_Payload as a UserEventPayload182
-func (t UserEvent_Payload) AsUserEventPayload182() (UserEventPayload182, error) {
-	var body UserEventPayload182
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload182 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload182
-func (t *UserEvent_Payload) FromUserEventPayload182(v UserEventPayload182) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload182 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload182
-func (t *UserEvent_Payload) MergeUserEventPayload182(v UserEventPayload182) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload183 returns the union data inside the UserEvent_Payload as a UserEventPayload183
-func (t UserEvent_Payload) AsUserEventPayload183() (UserEventPayload183, error) {
-	var body UserEventPayload183
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload183 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload183
-func (t *UserEvent_Payload) FromUserEventPayload183(v UserEventPayload183) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload183 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload183
-func (t *UserEvent_Payload) MergeUserEventPayload183(v UserEventPayload183) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload184 returns the union data inside the UserEvent_Payload as a UserEventPayload184
-func (t UserEvent_Payload) AsUserEventPayload184() (UserEventPayload184, error) {
-	var body UserEventPayload184
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload184 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload184
-func (t *UserEvent_Payload) FromUserEventPayload184(v UserEventPayload184) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload184 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload184
-func (t *UserEvent_Payload) MergeUserEventPayload184(v UserEventPayload184) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload185 returns the union data inside the UserEvent_Payload as a UserEventPayload185
-func (t UserEvent_Payload) AsUserEventPayload185() (UserEventPayload185, error) {
-	var body UserEventPayload185
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload185 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload185
-func (t *UserEvent_Payload) FromUserEventPayload185(v UserEventPayload185) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload185 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload185
-func (t *UserEvent_Payload) MergeUserEventPayload185(v UserEventPayload185) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload186 returns the union data inside the UserEvent_Payload as a UserEventPayload186
-func (t UserEvent_Payload) AsUserEventPayload186() (UserEventPayload186, error) {
-	var body UserEventPayload186
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload186 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload186
-func (t *UserEvent_Payload) FromUserEventPayload186(v UserEventPayload186) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload186 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload186
-func (t *UserEvent_Payload) MergeUserEventPayload186(v UserEventPayload186) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload187 returns the union data inside the UserEvent_Payload as a UserEventPayload187
-func (t UserEvent_Payload) AsUserEventPayload187() (UserEventPayload187, error) {
-	var body UserEventPayload187
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload187 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload187
-func (t *UserEvent_Payload) FromUserEventPayload187(v UserEventPayload187) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload187 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload187
-func (t *UserEvent_Payload) MergeUserEventPayload187(v UserEventPayload187) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload188 returns the union data inside the UserEvent_Payload as a UserEventPayload188
-func (t UserEvent_Payload) AsUserEventPayload188() (UserEventPayload188, error) {
-	var body UserEventPayload188
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload188 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload188
-func (t *UserEvent_Payload) FromUserEventPayload188(v UserEventPayload188) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload188 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload188
-func (t *UserEvent_Payload) MergeUserEventPayload188(v UserEventPayload188) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload189 returns the union data inside the UserEvent_Payload as a UserEventPayload189
-func (t UserEvent_Payload) AsUserEventPayload189() (UserEventPayload189, error) {
-	var body UserEventPayload189
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload189 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload189
-func (t *UserEvent_Payload) FromUserEventPayload189(v UserEventPayload189) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload189 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload189
-func (t *UserEvent_Payload) MergeUserEventPayload189(v UserEventPayload189) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload190 returns the union data inside the UserEvent_Payload as a UserEventPayload190
-func (t UserEvent_Payload) AsUserEventPayload190() (UserEventPayload190, error) {
-	var body UserEventPayload190
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload190 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload190
-func (t *UserEvent_Payload) FromUserEventPayload190(v UserEventPayload190) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload190 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload190
-func (t *UserEvent_Payload) MergeUserEventPayload190(v UserEventPayload190) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload191 returns the union data inside the UserEvent_Payload as a UserEventPayload191
-func (t UserEvent_Payload) AsUserEventPayload191() (UserEventPayload191, error) {
-	var body UserEventPayload191
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload191 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload191
-func (t *UserEvent_Payload) FromUserEventPayload191(v UserEventPayload191) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload191 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload191
-func (t *UserEvent_Payload) MergeUserEventPayload191(v UserEventPayload191) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload192 returns the union data inside the UserEvent_Payload as a UserEventPayload192
-func (t UserEvent_Payload) AsUserEventPayload192() (UserEventPayload192, error) {
-	var body UserEventPayload192
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload192 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload192
-func (t *UserEvent_Payload) FromUserEventPayload192(v UserEventPayload192) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload192 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload192
-func (t *UserEvent_Payload) MergeUserEventPayload192(v UserEventPayload192) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload193 returns the union data inside the UserEvent_Payload as a UserEventPayload193
-func (t UserEvent_Payload) AsUserEventPayload193() (UserEventPayload193, error) {
-	var body UserEventPayload193
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload193 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload193
-func (t *UserEvent_Payload) FromUserEventPayload193(v UserEventPayload193) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload193 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload193
-func (t *UserEvent_Payload) MergeUserEventPayload193(v UserEventPayload193) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload194 returns the union data inside the UserEvent_Payload as a UserEventPayload194
-func (t UserEvent_Payload) AsUserEventPayload194() (UserEventPayload194, error) {
-	var body UserEventPayload194
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload194 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload194
-func (t *UserEvent_Payload) FromUserEventPayload194(v UserEventPayload194) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload194 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload194
-func (t *UserEvent_Payload) MergeUserEventPayload194(v UserEventPayload194) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload195 returns the union data inside the UserEvent_Payload as a UserEventPayload195
-func (t UserEvent_Payload) AsUserEventPayload195() (UserEventPayload195, error) {
-	var body UserEventPayload195
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload195 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload195
-func (t *UserEvent_Payload) FromUserEventPayload195(v UserEventPayload195) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload195 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload195
-func (t *UserEvent_Payload) MergeUserEventPayload195(v UserEventPayload195) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload196 returns the union data inside the UserEvent_Payload as a UserEventPayload196
-func (t UserEvent_Payload) AsUserEventPayload196() (UserEventPayload196, error) {
-	var body UserEventPayload196
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload196 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload196
-func (t *UserEvent_Payload) FromUserEventPayload196(v UserEventPayload196) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload196 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload196
-func (t *UserEvent_Payload) MergeUserEventPayload196(v UserEventPayload196) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload197 returns the union data inside the UserEvent_Payload as a UserEventPayload197
-func (t UserEvent_Payload) AsUserEventPayload197() (UserEventPayload197, error) {
-	var body UserEventPayload197
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload197 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload197
-func (t *UserEvent_Payload) FromUserEventPayload197(v UserEventPayload197) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload197 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload197
-func (t *UserEvent_Payload) MergeUserEventPayload197(v UserEventPayload197) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload198 returns the union data inside the UserEvent_Payload as a UserEventPayload198
-func (t UserEvent_Payload) AsUserEventPayload198() (UserEventPayload198, error) {
-	var body UserEventPayload198
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload198 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload198
-func (t *UserEvent_Payload) FromUserEventPayload198(v UserEventPayload198) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload198 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload198
-func (t *UserEvent_Payload) MergeUserEventPayload198(v UserEventPayload198) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload199 returns the union data inside the UserEvent_Payload as a UserEventPayload199
-func (t UserEvent_Payload) AsUserEventPayload199() (UserEventPayload199, error) {
-	var body UserEventPayload199
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload199 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload199
-func (t *UserEvent_Payload) FromUserEventPayload199(v UserEventPayload199) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload199 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload199
-func (t *UserEvent_Payload) MergeUserEventPayload199(v UserEventPayload199) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload200 returns the union data inside the UserEvent_Payload as a UserEventPayload200
-func (t UserEvent_Payload) AsUserEventPayload200() (UserEventPayload200, error) {
-	var body UserEventPayload200
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload200 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload200
-func (t *UserEvent_Payload) FromUserEventPayload200(v UserEventPayload200) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload200 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload200
-func (t *UserEvent_Payload) MergeUserEventPayload200(v UserEventPayload200) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload201 returns the union data inside the UserEvent_Payload as a UserEventPayload201
-func (t UserEvent_Payload) AsUserEventPayload201() (UserEventPayload201, error) {
-	var body UserEventPayload201
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload201 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload201
-func (t *UserEvent_Payload) FromUserEventPayload201(v UserEventPayload201) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload201 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload201
-func (t *UserEvent_Payload) MergeUserEventPayload201(v UserEventPayload201) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload202 returns the union data inside the UserEvent_Payload as a UserEventPayload202
-func (t UserEvent_Payload) AsUserEventPayload202() (UserEventPayload202, error) {
-	var body UserEventPayload202
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload202 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload202
-func (t *UserEvent_Payload) FromUserEventPayload202(v UserEventPayload202) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload202 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload202
-func (t *UserEvent_Payload) MergeUserEventPayload202(v UserEventPayload202) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload203 returns the union data inside the UserEvent_Payload as a UserEventPayload203
-func (t UserEvent_Payload) AsUserEventPayload203() (UserEventPayload203, error) {
-	var body UserEventPayload203
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload203 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload203
-func (t *UserEvent_Payload) FromUserEventPayload203(v UserEventPayload203) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload203 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload203
-func (t *UserEvent_Payload) MergeUserEventPayload203(v UserEventPayload203) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload204 returns the union data inside the UserEvent_Payload as a UserEventPayload204
-func (t UserEvent_Payload) AsUserEventPayload204() (UserEventPayload204, error) {
-	var body UserEventPayload204
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload204 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload204
-func (t *UserEvent_Payload) FromUserEventPayload204(v UserEventPayload204) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload204 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload204
-func (t *UserEvent_Payload) MergeUserEventPayload204(v UserEventPayload204) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload205 returns the union data inside the UserEvent_Payload as a UserEventPayload205
-func (t UserEvent_Payload) AsUserEventPayload205() (UserEventPayload205, error) {
-	var body UserEventPayload205
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload205 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload205
-func (t *UserEvent_Payload) FromUserEventPayload205(v UserEventPayload205) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload205 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload205
-func (t *UserEvent_Payload) MergeUserEventPayload205(v UserEventPayload205) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload206 returns the union data inside the UserEvent_Payload as a UserEventPayload206
-func (t UserEvent_Payload) AsUserEventPayload206() (UserEventPayload206, error) {
-	var body UserEventPayload206
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload206 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload206
-func (t *UserEvent_Payload) FromUserEventPayload206(v UserEventPayload206) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload206 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload206
-func (t *UserEvent_Payload) MergeUserEventPayload206(v UserEventPayload206) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload207 returns the union data inside the UserEvent_Payload as a UserEventPayload207
-func (t UserEvent_Payload) AsUserEventPayload207() (UserEventPayload207, error) {
-	var body UserEventPayload207
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload207 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload207
-func (t *UserEvent_Payload) FromUserEventPayload207(v UserEventPayload207) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload207 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload207
-func (t *UserEvent_Payload) MergeUserEventPayload207(v UserEventPayload207) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload208 returns the union data inside the UserEvent_Payload as a UserEventPayload208
-func (t UserEvent_Payload) AsUserEventPayload208() (UserEventPayload208, error) {
-	var body UserEventPayload208
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload208 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload208
-func (t *UserEvent_Payload) FromUserEventPayload208(v UserEventPayload208) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload208 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload208
-func (t *UserEvent_Payload) MergeUserEventPayload208(v UserEventPayload208) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload209 returns the union data inside the UserEvent_Payload as a UserEventPayload209
-func (t UserEvent_Payload) AsUserEventPayload209() (UserEventPayload209, error) {
-	var body UserEventPayload209
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload209 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload209
-func (t *UserEvent_Payload) FromUserEventPayload209(v UserEventPayload209) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload209 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload209
-func (t *UserEvent_Payload) MergeUserEventPayload209(v UserEventPayload209) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload210 returns the union data inside the UserEvent_Payload as a UserEventPayload210
-func (t UserEvent_Payload) AsUserEventPayload210() (UserEventPayload210, error) {
-	var body UserEventPayload210
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload210 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload210
-func (t *UserEvent_Payload) FromUserEventPayload210(v UserEventPayload210) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload210 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload210
-func (t *UserEvent_Payload) MergeUserEventPayload210(v UserEventPayload210) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload211 returns the union data inside the UserEvent_Payload as a UserEventPayload211
-func (t UserEvent_Payload) AsUserEventPayload211() (UserEventPayload211, error) {
-	var body UserEventPayload211
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload211 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload211
-func (t *UserEvent_Payload) FromUserEventPayload211(v UserEventPayload211) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload211 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload211
-func (t *UserEvent_Payload) MergeUserEventPayload211(v UserEventPayload211) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload212 returns the union data inside the UserEvent_Payload as a UserEventPayload212
-func (t UserEvent_Payload) AsUserEventPayload212() (UserEventPayload212, error) {
-	var body UserEventPayload212
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload212 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload212
-func (t *UserEvent_Payload) FromUserEventPayload212(v UserEventPayload212) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload212 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload212
-func (t *UserEvent_Payload) MergeUserEventPayload212(v UserEventPayload212) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload213 returns the union data inside the UserEvent_Payload as a UserEventPayload213
-func (t UserEvent_Payload) AsUserEventPayload213() (UserEventPayload213, error) {
-	var body UserEventPayload213
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload213 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload213
-func (t *UserEvent_Payload) FromUserEventPayload213(v UserEventPayload213) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload213 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload213
-func (t *UserEvent_Payload) MergeUserEventPayload213(v UserEventPayload213) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload214 returns the union data inside the UserEvent_Payload as a UserEventPayload214
-func (t UserEvent_Payload) AsUserEventPayload214() (UserEventPayload214, error) {
-	var body UserEventPayload214
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload214 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload214
-func (t *UserEvent_Payload) FromUserEventPayload214(v UserEventPayload214) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload214 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload214
-func (t *UserEvent_Payload) MergeUserEventPayload214(v UserEventPayload214) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload215 returns the union data inside the UserEvent_Payload as a UserEventPayload215
-func (t UserEvent_Payload) AsUserEventPayload215() (UserEventPayload215, error) {
-	var body UserEventPayload215
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload215 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload215
-func (t *UserEvent_Payload) FromUserEventPayload215(v UserEventPayload215) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload215 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload215
-func (t *UserEvent_Payload) MergeUserEventPayload215(v UserEventPayload215) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload216 returns the union data inside the UserEvent_Payload as a UserEventPayload216
-func (t UserEvent_Payload) AsUserEventPayload216() (UserEventPayload216, error) {
-	var body UserEventPayload216
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload216 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload216
-func (t *UserEvent_Payload) FromUserEventPayload216(v UserEventPayload216) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload216 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload216
-func (t *UserEvent_Payload) MergeUserEventPayload216(v UserEventPayload216) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload217 returns the union data inside the UserEvent_Payload as a UserEventPayload217
-func (t UserEvent_Payload) AsUserEventPayload217() (UserEventPayload217, error) {
-	var body UserEventPayload217
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload217 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload217
-func (t *UserEvent_Payload) FromUserEventPayload217(v UserEventPayload217) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload217 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload217
-func (t *UserEvent_Payload) MergeUserEventPayload217(v UserEventPayload217) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload218 returns the union data inside the UserEvent_Payload as a UserEventPayload218
-func (t UserEvent_Payload) AsUserEventPayload218() (UserEventPayload218, error) {
-	var body UserEventPayload218
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload218 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload218
-func (t *UserEvent_Payload) FromUserEventPayload218(v UserEventPayload218) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload218 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload218
-func (t *UserEvent_Payload) MergeUserEventPayload218(v UserEventPayload218) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload219 returns the union data inside the UserEvent_Payload as a UserEventPayload219
-func (t UserEvent_Payload) AsUserEventPayload219() (UserEventPayload219, error) {
-	var body UserEventPayload219
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload219 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload219
-func (t *UserEvent_Payload) FromUserEventPayload219(v UserEventPayload219) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload219 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload219
-func (t *UserEvent_Payload) MergeUserEventPayload219(v UserEventPayload219) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload220 returns the union data inside the UserEvent_Payload as a UserEventPayload220
-func (t UserEvent_Payload) AsUserEventPayload220() (UserEventPayload220, error) {
-	var body UserEventPayload220
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload220 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload220
-func (t *UserEvent_Payload) FromUserEventPayload220(v UserEventPayload220) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload220 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload220
-func (t *UserEvent_Payload) MergeUserEventPayload220(v UserEventPayload220) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload221 returns the union data inside the UserEvent_Payload as a UserEventPayload221
-func (t UserEvent_Payload) AsUserEventPayload221() (UserEventPayload221, error) {
-	var body UserEventPayload221
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload221 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload221
-func (t *UserEvent_Payload) FromUserEventPayload221(v UserEventPayload221) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload221 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload221
-func (t *UserEvent_Payload) MergeUserEventPayload221(v UserEventPayload221) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload222 returns the union data inside the UserEvent_Payload as a UserEventPayload222
-func (t UserEvent_Payload) AsUserEventPayload222() (UserEventPayload222, error) {
-	var body UserEventPayload222
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload222 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload222
-func (t *UserEvent_Payload) FromUserEventPayload222(v UserEventPayload222) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload222 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload222
-func (t *UserEvent_Payload) MergeUserEventPayload222(v UserEventPayload222) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload223 returns the union data inside the UserEvent_Payload as a UserEventPayload223
-func (t UserEvent_Payload) AsUserEventPayload223() (UserEventPayload223, error) {
-	var body UserEventPayload223
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload223 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload223
-func (t *UserEvent_Payload) FromUserEventPayload223(v UserEventPayload223) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload223 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload223
-func (t *UserEvent_Payload) MergeUserEventPayload223(v UserEventPayload223) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload224 returns the union data inside the UserEvent_Payload as a UserEventPayload224
-func (t UserEvent_Payload) AsUserEventPayload224() (UserEventPayload224, error) {
-	var body UserEventPayload224
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload224 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload224
-func (t *UserEvent_Payload) FromUserEventPayload224(v UserEventPayload224) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload224 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload224
-func (t *UserEvent_Payload) MergeUserEventPayload224(v UserEventPayload224) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload225 returns the union data inside the UserEvent_Payload as a UserEventPayload225
-func (t UserEvent_Payload) AsUserEventPayload225() (UserEventPayload225, error) {
-	var body UserEventPayload225
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload225 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload225
-func (t *UserEvent_Payload) FromUserEventPayload225(v UserEventPayload225) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload225 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload225
-func (t *UserEvent_Payload) MergeUserEventPayload225(v UserEventPayload225) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload226 returns the union data inside the UserEvent_Payload as a UserEventPayload226
-func (t UserEvent_Payload) AsUserEventPayload226() (UserEventPayload226, error) {
-	var body UserEventPayload226
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload226 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload226
-func (t *UserEvent_Payload) FromUserEventPayload226(v UserEventPayload226) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload226 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload226
-func (t *UserEvent_Payload) MergeUserEventPayload226(v UserEventPayload226) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload227 returns the union data inside the UserEvent_Payload as a UserEventPayload227
-func (t UserEvent_Payload) AsUserEventPayload227() (UserEventPayload227, error) {
-	var body UserEventPayload227
-	err := json.Unmarshal(t.union, &body)
-	return body, err
 }

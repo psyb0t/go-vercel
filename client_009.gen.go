@@ -8,6 +8,1743 @@ import (
 	"time"
 )
 
+// Defines values for GetProject200JSONResponseBodySecurityAttackModeEnabled.
+const (
+	GetProject200JSONResponseBodySecurityAttackModeEnabledFalse GetProject200JSONResponseBodySecurityAttackModeEnabled = false
+	GetProject200JSONResponseBodySecurityAttackModeEnabledTrue  GetProject200JSONResponseBodySecurityAttackModeEnabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityAttackModeEnabled enum.
+func (e GetProject200JSONResponseBodySecurityAttackModeEnabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityAttackModeEnabledFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityAttackModeEnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityBotIdEnabled.
+const (
+	GetProject200JSONResponseBodySecurityBotIdEnabledFalse GetProject200JSONResponseBodySecurityBotIdEnabled = false
+	GetProject200JSONResponseBodySecurityBotIdEnabledTrue  GetProject200JSONResponseBodySecurityBotIdEnabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityBotIdEnabled enum.
+func (e GetProject200JSONResponseBodySecurityBotIdEnabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityBotIdEnabledFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityBotIdEnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityFirewallEnabled.
+const (
+	GetProject200JSONResponseBodySecurityFirewallEnabledFalse GetProject200JSONResponseBodySecurityFirewallEnabled = false
+	GetProject200JSONResponseBodySecurityFirewallEnabledTrue  GetProject200JSONResponseBodySecurityFirewallEnabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityFirewallEnabled enum.
+func (e GetProject200JSONResponseBodySecurityFirewallEnabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityFirewallEnabledFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityFirewallEnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityFirewallSeawallEnabled.
+const (
+	GetProject200JSONResponseBodySecurityFirewallSeawallEnabledFalse GetProject200JSONResponseBodySecurityFirewallSeawallEnabled = false
+	GetProject200JSONResponseBodySecurityFirewallSeawallEnabledTrue  GetProject200JSONResponseBodySecurityFirewallSeawallEnabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityFirewallSeawallEnabled enum.
+func (e GetProject200JSONResponseBodySecurityFirewallSeawallEnabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityFirewallSeawallEnabledFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityFirewallSeawallEnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityJa3Enabled.
+const (
+	GetProject200JSONResponseBodySecurityJa3EnabledFalse GetProject200JSONResponseBodySecurityJa3Enabled = false
+	GetProject200JSONResponseBodySecurityJa3EnabledTrue  GetProject200JSONResponseBodySecurityJa3Enabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityJa3Enabled enum.
+func (e GetProject200JSONResponseBodySecurityJa3Enabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityJa3EnabledFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityJa3EnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityJa4Enabled.
+const (
+	GetProject200JSONResponseBodySecurityJa4EnabledFalse GetProject200JSONResponseBodySecurityJa4Enabled = false
+	GetProject200JSONResponseBodySecurityJa4EnabledTrue  GetProject200JSONResponseBodySecurityJa4Enabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityJa4Enabled enum.
+func (e GetProject200JSONResponseBodySecurityJa4Enabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityJa4EnabledFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityJa4EnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityLogHeaders1.
+const (
+	GetProject200JSONResponseBodySecurityLogHeaders1Asterisk GetProject200JSONResponseBodySecurityLogHeaders1 = "*"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityLogHeaders1 enum.
+func (e GetProject200JSONResponseBodySecurityLogHeaders1) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityLogHeaders1Asterisk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesAiBotsActionChallenge GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction = "challenge"
+	GetProject200JSONResponseBodySecurityManagedRulesAiBotsActionDeny      GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction = "deny"
+	GetProject200JSONResponseBodySecurityManagedRulesAiBotsActionLog       GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction = "log"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesAiBotsActionChallenge:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesAiBotsActionDeny:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesAiBotsActionLog:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesAiBotsActiveFalse GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive = false
+	GetProject200JSONResponseBodySecurityManagedRulesAiBotsActiveTrue  GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesAiBotsActiveFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesAiBotsActiveTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesBotFilterActionChallenge GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction = "challenge"
+	GetProject200JSONResponseBodySecurityManagedRulesBotFilterActionDeny      GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction = "deny"
+	GetProject200JSONResponseBodySecurityManagedRulesBotFilterActionLog       GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction = "log"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesBotFilterActionChallenge:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesBotFilterActionDeny:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesBotFilterActionLog:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesBotFilterActiveFalse GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive = false
+	GetProject200JSONResponseBodySecurityManagedRulesBotFilterActiveTrue  GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesBotFilterActiveFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesBotFilterActiveTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesOwaspAction.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesOwaspActionChallenge GetProject200JSONResponseBodySecurityManagedRulesOwaspAction = "challenge"
+	GetProject200JSONResponseBodySecurityManagedRulesOwaspActionDeny      GetProject200JSONResponseBodySecurityManagedRulesOwaspAction = "deny"
+	GetProject200JSONResponseBodySecurityManagedRulesOwaspActionLog       GetProject200JSONResponseBodySecurityManagedRulesOwaspAction = "log"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesOwaspAction enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesOwaspAction) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesOwaspActionChallenge:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesOwaspActionDeny:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesOwaspActionLog:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesOwaspActive.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesOwaspActiveFalse GetProject200JSONResponseBodySecurityManagedRulesOwaspActive = false
+	GetProject200JSONResponseBodySecurityManagedRulesOwaspActiveTrue  GetProject200JSONResponseBodySecurityManagedRulesOwaspActive = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesOwaspActive enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesOwaspActive) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesOwaspActiveFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesOwaspActiveTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActionChallenge GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction = "challenge"
+	GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActionDeny      GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction = "deny"
+	GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActionLog       GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction = "log"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActionChallenge:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActionDeny:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActionLog:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActiveFalse GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive = false
+	GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActiveTrue  GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActiveFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActiveTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActionChallenge GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction = "challenge"
+	GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActionDeny      GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction = "deny"
+	GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActionLog       GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction = "log"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActionChallenge:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActionDeny:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActionLog:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive.
+const (
+	GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActiveFalse GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive = false
+	GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActiveTrue  GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive enum.
+func (e GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActiveFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActiveTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityPageIntegrityEnabled.
+const (
+	GetProject200JSONResponseBodySecurityPageIntegrityEnabledFalse GetProject200JSONResponseBodySecurityPageIntegrityEnabled = false
+	GetProject200JSONResponseBodySecurityPageIntegrityEnabledTrue  GetProject200JSONResponseBodySecurityPageIntegrityEnabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityPageIntegrityEnabled enum.
+func (e GetProject200JSONResponseBodySecurityPageIntegrityEnabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityPageIntegrityEnabledFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityPageIntegrityEnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityRulesetsAction.
+const (
+	GetProject200JSONResponseBodySecurityRulesetsActionAllow     GetProject200JSONResponseBodySecurityRulesetsAction = "allow"
+	GetProject200JSONResponseBodySecurityRulesetsActionBypass    GetProject200JSONResponseBodySecurityRulesetsAction = "bypass"
+	GetProject200JSONResponseBodySecurityRulesetsActionChallenge GetProject200JSONResponseBodySecurityRulesetsAction = "challenge"
+	GetProject200JSONResponseBodySecurityRulesetsActionDeny      GetProject200JSONResponseBodySecurityRulesetsAction = "deny"
+	GetProject200JSONResponseBodySecurityRulesetsActionLog       GetProject200JSONResponseBodySecurityRulesetsAction = "log"
+	GetProject200JSONResponseBodySecurityRulesetsActionRateLimit GetProject200JSONResponseBodySecurityRulesetsAction = "rate_limit"
+	GetProject200JSONResponseBodySecurityRulesetsActionRedirect  GetProject200JSONResponseBodySecurityRulesetsAction = "redirect"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityRulesetsAction enum.
+func (e GetProject200JSONResponseBodySecurityRulesetsAction) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityRulesetsActionAllow:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsActionBypass:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsActionChallenge:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsActionDeny:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsActionLog:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsActionRateLimit:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsActionRedirect:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityRulesetsBypassSystem.
+const (
+	GetProject200JSONResponseBodySecurityRulesetsBypassSystemFalse GetProject200JSONResponseBodySecurityRulesetsBypassSystem = false
+	GetProject200JSONResponseBodySecurityRulesetsBypassSystemTrue  GetProject200JSONResponseBodySecurityRulesetsBypassSystem = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityRulesetsBypassSystem enum.
+func (e GetProject200JSONResponseBodySecurityRulesetsBypassSystem) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityRulesetsBypassSystemFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsBypassSystemTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityRulesetsLogHeaders1.
+const (
+	GetProject200JSONResponseBodySecurityRulesetsLogHeaders1Asterisk GetProject200JSONResponseBodySecurityRulesetsLogHeaders1 = "*"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityRulesetsLogHeaders1 enum.
+func (e GetProject200JSONResponseBodySecurityRulesetsLogHeaders1) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityRulesetsLogHeaders1Asterisk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityRulesetsRateLimitAction.
+const (
+	GetProject200JSONResponseBodySecurityRulesetsRateLimitActionChallenge GetProject200JSONResponseBodySecurityRulesetsRateLimitAction = "challenge"
+	GetProject200JSONResponseBodySecurityRulesetsRateLimitActionDeny      GetProject200JSONResponseBodySecurityRulesetsRateLimitAction = "deny"
+	GetProject200JSONResponseBodySecurityRulesetsRateLimitActionLog       GetProject200JSONResponseBodySecurityRulesetsRateLimitAction = "log"
+	GetProject200JSONResponseBodySecurityRulesetsRateLimitActionRateLimit GetProject200JSONResponseBodySecurityRulesetsRateLimitAction = "rate_limit"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityRulesetsRateLimitAction enum.
+func (e GetProject200JSONResponseBodySecurityRulesetsRateLimitAction) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityRulesetsRateLimitActionChallenge:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsRateLimitActionDeny:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsRateLimitActionLog:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsRateLimitActionRateLimit:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo.
+const (
+	GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgoFixedWindow GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo = "fixed_window"
+	GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgoTokenBucket GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo = "token_bucket"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo enum.
+func (e GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgoFixedWindow:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgoTokenBucket:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent.
+const (
+	GetProject200JSONResponseBodySecurityRulesetsRedirectPermanentFalse GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent = false
+	GetProject200JSONResponseBodySecurityRulesetsRedirectPermanentTrue  GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent enum.
+func (e GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySecurityRulesetsRedirectPermanentFalse:
+		return true
+	case GetProject200JSONResponseBodySecurityRulesetsRedirectPermanentTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover.
+const (
+	GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailoverFalse GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover = false
+	GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailoverTrue  GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover enum.
+func (e GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailoverFalse:
+		return true
+	case GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailoverTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyServicesFramework.
+const (
+	GetProject200JSONResponseBodyServicesFrameworkActixWeb             GetProject200JSONResponseBodyServicesFramework = "actix-web"
+	GetProject200JSONResponseBodyServicesFrameworkAngular              GetProject200JSONResponseBodyServicesFramework = "angular"
+	GetProject200JSONResponseBodyServicesFrameworkAsh                  GetProject200JSONResponseBodyServicesFramework = "ash"
+	GetProject200JSONResponseBodyServicesFrameworkAstro                GetProject200JSONResponseBodyServicesFramework = "astro"
+	GetProject200JSONResponseBodyServicesFrameworkAxum                 GetProject200JSONResponseBodyServicesFramework = "axum"
+	GetProject200JSONResponseBodyServicesFrameworkBlitzjs              GetProject200JSONResponseBodyServicesFramework = "blitzjs"
+	GetProject200JSONResponseBodyServicesFrameworkBrunch               GetProject200JSONResponseBodyServicesFramework = "brunch"
+	GetProject200JSONResponseBodyServicesFrameworkBun                  GetProject200JSONResponseBodyServicesFramework = "bun"
+	GetProject200JSONResponseBodyServicesFrameworkContainer            GetProject200JSONResponseBodyServicesFramework = "container"
+	GetProject200JSONResponseBodyServicesFrameworkCreateReactApp       GetProject200JSONResponseBodyServicesFramework = "create-react-app"
+	GetProject200JSONResponseBodyServicesFrameworkDjango               GetProject200JSONResponseBodyServicesFramework = "django"
+	GetProject200JSONResponseBodyServicesFrameworkDocusaurus           GetProject200JSONResponseBodyServicesFramework = "docusaurus"
+	GetProject200JSONResponseBodyServicesFrameworkDocusaurus2          GetProject200JSONResponseBodyServicesFramework = "docusaurus-2"
+	GetProject200JSONResponseBodyServicesFrameworkDojo                 GetProject200JSONResponseBodyServicesFramework = "dojo"
+	GetProject200JSONResponseBodyServicesFrameworkEleventy             GetProject200JSONResponseBodyServicesFramework = "eleventy"
+	GetProject200JSONResponseBodyServicesFrameworkElysia               GetProject200JSONResponseBodyServicesFramework = "elysia"
+	GetProject200JSONResponseBodyServicesFrameworkEmber                GetProject200JSONResponseBodyServicesFramework = "ember"
+	GetProject200JSONResponseBodyServicesFrameworkEve                  GetProject200JSONResponseBodyServicesFramework = "eve"
+	GetProject200JSONResponseBodyServicesFrameworkExpress              GetProject200JSONResponseBodyServicesFramework = "express"
+	GetProject200JSONResponseBodyServicesFrameworkFactoryEve           GetProject200JSONResponseBodyServicesFramework = "factory-eve"
+	GetProject200JSONResponseBodyServicesFrameworkFastapi              GetProject200JSONResponseBodyServicesFramework = "fastapi"
+	GetProject200JSONResponseBodyServicesFrameworkFasthtml             GetProject200JSONResponseBodyServicesFramework = "fasthtml"
+	GetProject200JSONResponseBodyServicesFrameworkFastify              GetProject200JSONResponseBodyServicesFramework = "fastify"
+	GetProject200JSONResponseBodyServicesFrameworkFlask                GetProject200JSONResponseBodyServicesFramework = "flask"
+	GetProject200JSONResponseBodyServicesFrameworkGatsby               GetProject200JSONResponseBodyServicesFramework = "gatsby"
+	GetProject200JSONResponseBodyServicesFrameworkGo                   GetProject200JSONResponseBodyServicesFramework = "go"
+	GetProject200JSONResponseBodyServicesFrameworkGridsome             GetProject200JSONResponseBodyServicesFramework = "gridsome"
+	GetProject200JSONResponseBodyServicesFrameworkH3                   GetProject200JSONResponseBodyServicesFramework = "h3"
+	GetProject200JSONResponseBodyServicesFrameworkHexo                 GetProject200JSONResponseBodyServicesFramework = "hexo"
+	GetProject200JSONResponseBodyServicesFrameworkHono                 GetProject200JSONResponseBodyServicesFramework = "hono"
+	GetProject200JSONResponseBodyServicesFrameworkHugo                 GetProject200JSONResponseBodyServicesFramework = "hugo"
+	GetProject200JSONResponseBodyServicesFrameworkHydrogen             GetProject200JSONResponseBodyServicesFramework = "hydrogen"
+	GetProject200JSONResponseBodyServicesFrameworkIonicAngular         GetProject200JSONResponseBodyServicesFramework = "ionic-angular"
+	GetProject200JSONResponseBodyServicesFrameworkIonicReact           GetProject200JSONResponseBodyServicesFramework = "ionic-react"
+	GetProject200JSONResponseBodyServicesFrameworkJekyll               GetProject200JSONResponseBodyServicesFramework = "jekyll"
+	GetProject200JSONResponseBodyServicesFrameworkKoa                  GetProject200JSONResponseBodyServicesFramework = "koa"
+	GetProject200JSONResponseBodyServicesFrameworkMastra               GetProject200JSONResponseBodyServicesFramework = "mastra"
+	GetProject200JSONResponseBodyServicesFrameworkMiddleman            GetProject200JSONResponseBodyServicesFramework = "middleman"
+	GetProject200JSONResponseBodyServicesFrameworkNestjs               GetProject200JSONResponseBodyServicesFramework = "nestjs"
+	GetProject200JSONResponseBodyServicesFrameworkNextjs               GetProject200JSONResponseBodyServicesFramework = "nextjs"
+	GetProject200JSONResponseBodyServicesFrameworkNitro                GetProject200JSONResponseBodyServicesFramework = "nitro"
+	GetProject200JSONResponseBodyServicesFrameworkNode                 GetProject200JSONResponseBodyServicesFramework = "node"
+	GetProject200JSONResponseBodyServicesFrameworkNuxtjs               GetProject200JSONResponseBodyServicesFramework = "nuxtjs"
+	GetProject200JSONResponseBodyServicesFrameworkParcel               GetProject200JSONResponseBodyServicesFramework = "parcel"
+	GetProject200JSONResponseBodyServicesFrameworkPolymer              GetProject200JSONResponseBodyServicesFramework = "polymer"
+	GetProject200JSONResponseBodyServicesFrameworkPreact               GetProject200JSONResponseBodyServicesFramework = "preact"
+	GetProject200JSONResponseBodyServicesFrameworkPython               GetProject200JSONResponseBodyServicesFramework = "python"
+	GetProject200JSONResponseBodyServicesFrameworkReactRouter          GetProject200JSONResponseBodyServicesFramework = "react-router"
+	GetProject200JSONResponseBodyServicesFrameworkRedwoodjs            GetProject200JSONResponseBodyServicesFramework = "redwoodjs"
+	GetProject200JSONResponseBodyServicesFrameworkRemix                GetProject200JSONResponseBodyServicesFramework = "remix"
+	GetProject200JSONResponseBodyServicesFrameworkRuby                 GetProject200JSONResponseBodyServicesFramework = "ruby"
+	GetProject200JSONResponseBodyServicesFrameworkRust                 GetProject200JSONResponseBodyServicesFramework = "rust"
+	GetProject200JSONResponseBodyServicesFrameworkSaber                GetProject200JSONResponseBodyServicesFramework = "saber"
+	GetProject200JSONResponseBodyServicesFrameworkSanity               GetProject200JSONResponseBodyServicesFramework = "sanity"
+	GetProject200JSONResponseBodyServicesFrameworkSanityV2             GetProject200JSONResponseBodyServicesFramework = "sanity-v2"
+	GetProject200JSONResponseBodyServicesFrameworkSapper               GetProject200JSONResponseBodyServicesFramework = "sapper"
+	GetProject200JSONResponseBodyServicesFrameworkScully               GetProject200JSONResponseBodyServicesFramework = "scully"
+	GetProject200JSONResponseBodyServicesFrameworkServices             GetProject200JSONResponseBodyServicesFramework = "services"
+	GetProject200JSONResponseBodyServicesFrameworkSolidstart           GetProject200JSONResponseBodyServicesFramework = "solidstart"
+	GetProject200JSONResponseBodyServicesFrameworkSolidstart1          GetProject200JSONResponseBodyServicesFramework = "solidstart-1"
+	GetProject200JSONResponseBodyServicesFrameworkStencil              GetProject200JSONResponseBodyServicesFramework = "stencil"
+	GetProject200JSONResponseBodyServicesFrameworkStorybook            GetProject200JSONResponseBodyServicesFramework = "storybook"
+	GetProject200JSONResponseBodyServicesFrameworkSvelte               GetProject200JSONResponseBodyServicesFramework = "svelte"
+	GetProject200JSONResponseBodyServicesFrameworkSveltekit            GetProject200JSONResponseBodyServicesFramework = "sveltekit"
+	GetProject200JSONResponseBodyServicesFrameworkSveltekit1           GetProject200JSONResponseBodyServicesFramework = "sveltekit-1"
+	GetProject200JSONResponseBodyServicesFrameworkTanstackStart        GetProject200JSONResponseBodyServicesFramework = "tanstack-start"
+	GetProject200JSONResponseBodyServicesFrameworkTanstackStartLovable GetProject200JSONResponseBodyServicesFramework = "tanstack-start-lovable"
+	GetProject200JSONResponseBodyServicesFrameworkUmijs                GetProject200JSONResponseBodyServicesFramework = "umijs"
+	GetProject200JSONResponseBodyServicesFrameworkVite                 GetProject200JSONResponseBodyServicesFramework = "vite"
+	GetProject200JSONResponseBodyServicesFrameworkVitepress            GetProject200JSONResponseBodyServicesFramework = "vitepress"
+	GetProject200JSONResponseBodyServicesFrameworkVue                  GetProject200JSONResponseBodyServicesFramework = "vue"
+	GetProject200JSONResponseBodyServicesFrameworkVuepress             GetProject200JSONResponseBodyServicesFramework = "vuepress"
+	GetProject200JSONResponseBodyServicesFrameworkXmcp                 GetProject200JSONResponseBodyServicesFramework = "xmcp"
+	GetProject200JSONResponseBodyServicesFrameworkZola                 GetProject200JSONResponseBodyServicesFramework = "zola"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyServicesFramework enum.
+func (e GetProject200JSONResponseBodyServicesFramework) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyServicesFrameworkActixWeb:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkAngular:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkAsh:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkAstro:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkAxum:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkBlitzjs:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkBrunch:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkBun:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkContainer:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkCreateReactApp:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkDjango:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkDocusaurus:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkDocusaurus2:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkDojo:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkEleventy:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkElysia:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkEmber:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkEve:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkExpress:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkFactoryEve:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkFastapi:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkFasthtml:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkFastify:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkFlask:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkGatsby:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkGo:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkGridsome:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkH3:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkHexo:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkHono:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkHugo:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkHydrogen:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkIonicAngular:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkIonicReact:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkJekyll:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkKoa:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkMastra:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkMiddleman:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkNestjs:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkNextjs:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkNitro:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkNode:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkNuxtjs:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkParcel:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkPolymer:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkPreact:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkPython:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkReactRouter:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkRedwoodjs:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkRemix:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkRuby:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkRust:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkSaber:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkSanity:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkSanityV2:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkSapper:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkScully:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkServices:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkSolidstart:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkSolidstart1:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkStencil:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkStorybook:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkSvelte:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkSveltekit:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkSveltekit1:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkTanstackStart:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkTanstackStartLovable:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkUmijs:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkVite:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkVitepress:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkVue:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkVuepress:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkXmcp:
+		return true
+	case GetProject200JSONResponseBodyServicesFrameworkZola:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyServicesServiceType.
+const (
+	GetProject200JSONResponseBodyServicesServiceTypeCron   GetProject200JSONResponseBodyServicesServiceType = "cron"
+	GetProject200JSONResponseBodyServicesServiceTypeJob    GetProject200JSONResponseBodyServicesServiceType = "job"
+	GetProject200JSONResponseBodyServicesServiceTypeWeb    GetProject200JSONResponseBodyServicesServiceType = "web"
+	GetProject200JSONResponseBodyServicesServiceTypeWorker GetProject200JSONResponseBodyServicesServiceType = "worker"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyServicesServiceType enum.
+func (e GetProject200JSONResponseBodyServicesServiceType) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyServicesServiceTypeCron:
+		return true
+	case GetProject200JSONResponseBodyServicesServiceTypeJob:
+		return true
+	case GetProject200JSONResponseBodyServicesServiceTypeWeb:
+		return true
+	case GetProject200JSONResponseBodyServicesServiceTypeWorker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySkipGitConnectDuringLink.
+const (
+	GetProject200JSONResponseBodySkipGitConnectDuringLinkFalse GetProject200JSONResponseBodySkipGitConnectDuringLink = false
+	GetProject200JSONResponseBodySkipGitConnectDuringLinkTrue  GetProject200JSONResponseBodySkipGitConnectDuringLink = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySkipGitConnectDuringLink enum.
+func (e GetProject200JSONResponseBodySkipGitConnectDuringLink) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySkipGitConnectDuringLinkFalse:
+		return true
+	case GetProject200JSONResponseBodySkipGitConnectDuringLinkTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySourceFilesOutsideRootDirectory.
+const (
+	GetProject200JSONResponseBodySourceFilesOutsideRootDirectoryFalse GetProject200JSONResponseBodySourceFilesOutsideRootDirectory = false
+	GetProject200JSONResponseBodySourceFilesOutsideRootDirectoryTrue  GetProject200JSONResponseBodySourceFilesOutsideRootDirectory = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySourceFilesOutsideRootDirectory enum.
+func (e GetProject200JSONResponseBodySourceFilesOutsideRootDirectory) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySourceFilesOutsideRootDirectoryFalse:
+		return true
+	case GetProject200JSONResponseBodySourceFilesOutsideRootDirectoryTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySpeedInsightsHasData.
+const (
+	GetProject200JSONResponseBodySpeedInsightsHasDataFalse GetProject200JSONResponseBodySpeedInsightsHasData = false
+	GetProject200JSONResponseBodySpeedInsightsHasDataTrue  GetProject200JSONResponseBodySpeedInsightsHasData = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySpeedInsightsHasData enum.
+func (e GetProject200JSONResponseBodySpeedInsightsHasData) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySpeedInsightsHasDataFalse:
+		return true
+	case GetProject200JSONResponseBodySpeedInsightsHasDataTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom.
+const (
+	GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll                              GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all"
+	GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains           GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "all_except_custom_domains"
+	GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview                          GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "preview"
+	GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom enum.
+func (e GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFromAll:
+		return true
+	case GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains:
+		return true
+	case GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFromPreview:
+		return true
+	case GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom.
+const (
+	GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFromAll                              GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom = "all"
+	GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains           GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom = "all_except_custom_domains"
+	GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFromPreview                          GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom = "preview"
+	GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom enum.
+func (e GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFromAll:
+		return true
+	case GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFromAllExceptCustomDomains:
+		return true
+	case GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFromPreview:
+		return true
+	case GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodySsoProtectionDeploymentType.
+const (
+	GetProject200JSONResponseBodySsoProtectionDeploymentTypeAll                              GetProject200JSONResponseBodySsoProtectionDeploymentType = "all"
+	GetProject200JSONResponseBodySsoProtectionDeploymentTypeAllExceptCustomDomains           GetProject200JSONResponseBodySsoProtectionDeploymentType = "all_except_custom_domains"
+	GetProject200JSONResponseBodySsoProtectionDeploymentTypePreview                          GetProject200JSONResponseBodySsoProtectionDeploymentType = "preview"
+	GetProject200JSONResponseBodySsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews GetProject200JSONResponseBodySsoProtectionDeploymentType = "prod_deployment_urls_and_all_previews"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodySsoProtectionDeploymentType enum.
+func (e GetProject200JSONResponseBodySsoProtectionDeploymentType) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodySsoProtectionDeploymentTypeAll:
+		return true
+	case GetProject200JSONResponseBodySsoProtectionDeploymentTypeAllExceptCustomDomains:
+		return true
+	case GetProject200JSONResponseBodySsoProtectionDeploymentTypePreview:
+		return true
+	case GetProject200JSONResponseBodySsoProtectionDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyStaticIpsBuilds.
+const (
+	GetProject200JSONResponseBodyStaticIpsBuildsFalse GetProject200JSONResponseBodyStaticIpsBuilds = false
+	GetProject200JSONResponseBodyStaticIpsBuildsTrue  GetProject200JSONResponseBodyStaticIpsBuilds = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyStaticIpsBuilds enum.
+func (e GetProject200JSONResponseBodyStaticIpsBuilds) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyStaticIpsBuildsFalse:
+		return true
+	case GetProject200JSONResponseBodyStaticIpsBuildsTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyStaticIpsEnabled.
+const (
+	GetProject200JSONResponseBodyStaticIpsEnabledFalse GetProject200JSONResponseBodyStaticIpsEnabled = false
+	GetProject200JSONResponseBodyStaticIpsEnabledTrue  GetProject200JSONResponseBodyStaticIpsEnabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyStaticIpsEnabled enum.
+func (e GetProject200JSONResponseBodyStaticIpsEnabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyStaticIpsEnabledFalse:
+		return true
+	case GetProject200JSONResponseBodyStaticIpsEnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsAliasAssigned1.
+const (
+	GetProject200JSONResponseBodyTargetsAliasAssigned1False GetProject200JSONResponseBodyTargetsAliasAssigned1 = false
+	GetProject200JSONResponseBodyTargetsAliasAssigned1True  GetProject200JSONResponseBodyTargetsAliasAssigned1 = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsAliasAssigned1 enum.
+func (e GetProject200JSONResponseBodyTargetsAliasAssigned1) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsAliasAssigned1False:
+		return true
+	case GetProject200JSONResponseBodyTargetsAliasAssigned1True:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsBranchMatcherType.
+const (
+	GetProject200JSONResponseBodyTargetsBranchMatcherTypeEndsWith   GetProject200JSONResponseBodyTargetsBranchMatcherType = "endsWith"
+	GetProject200JSONResponseBodyTargetsBranchMatcherTypeEquals     GetProject200JSONResponseBodyTargetsBranchMatcherType = "equals"
+	GetProject200JSONResponseBodyTargetsBranchMatcherTypeStartsWith GetProject200JSONResponseBodyTargetsBranchMatcherType = "startsWith"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsBranchMatcherType enum.
+func (e GetProject200JSONResponseBodyTargetsBranchMatcherType) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsBranchMatcherTypeEndsWith:
+		return true
+	case GetProject200JSONResponseBodyTargetsBranchMatcherTypeEquals:
+		return true
+	case GetProject200JSONResponseBodyTargetsBranchMatcherTypeStartsWith:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsChecksConclusion.
+const (
+	GetProject200JSONResponseBodyTargetsChecksConclusionCanceled  GetProject200JSONResponseBodyTargetsChecksConclusion = "canceled"
+	GetProject200JSONResponseBodyTargetsChecksConclusionFailed    GetProject200JSONResponseBodyTargetsChecksConclusion = "failed"
+	GetProject200JSONResponseBodyTargetsChecksConclusionSkipped   GetProject200JSONResponseBodyTargetsChecksConclusion = "skipped"
+	GetProject200JSONResponseBodyTargetsChecksConclusionSucceeded GetProject200JSONResponseBodyTargetsChecksConclusion = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsChecksConclusion enum.
+func (e GetProject200JSONResponseBodyTargetsChecksConclusion) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsChecksConclusionCanceled:
+		return true
+	case GetProject200JSONResponseBodyTargetsChecksConclusionFailed:
+		return true
+	case GetProject200JSONResponseBodyTargetsChecksConclusionSkipped:
+		return true
+	case GetProject200JSONResponseBodyTargetsChecksConclusionSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsChecksState.
+const (
+	GetProject200JSONResponseBodyTargetsChecksStateCompleted  GetProject200JSONResponseBodyTargetsChecksState = "completed"
+	GetProject200JSONResponseBodyTargetsChecksStateRegistered GetProject200JSONResponseBodyTargetsChecksState = "registered"
+	GetProject200JSONResponseBodyTargetsChecksStateRunning    GetProject200JSONResponseBodyTargetsChecksState = "running"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsChecksState enum.
+func (e GetProject200JSONResponseBodyTargetsChecksState) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsChecksStateCompleted:
+		return true
+	case GetProject200JSONResponseBodyTargetsChecksStateRegistered:
+		return true
+	case GetProject200JSONResponseBodyTargetsChecksStateRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsConnectBuildsEnabled.
+const (
+	GetProject200JSONResponseBodyTargetsConnectBuildsEnabledFalse GetProject200JSONResponseBodyTargetsConnectBuildsEnabled = false
+	GetProject200JSONResponseBodyTargetsConnectBuildsEnabledTrue  GetProject200JSONResponseBodyTargetsConnectBuildsEnabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsConnectBuildsEnabled enum.
+func (e GetProject200JSONResponseBodyTargetsConnectBuildsEnabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsConnectBuildsEnabledFalse:
+		return true
+	case GetProject200JSONResponseBodyTargetsConnectBuildsEnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsForced.
+const (
+	GetProject200JSONResponseBodyTargetsForcedFalse GetProject200JSONResponseBodyTargetsForced = false
+	GetProject200JSONResponseBodyTargetsForcedTrue  GetProject200JSONResponseBodyTargetsForced = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsForced enum.
+func (e GetProject200JSONResponseBodyTargetsForced) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsForcedFalse:
+		return true
+	case GetProject200JSONResponseBodyTargetsForcedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsPlan.
+const (
+	GetProject200JSONResponseBodyTargetsPlanEnterprise GetProject200JSONResponseBodyTargetsPlan = "enterprise"
+	GetProject200JSONResponseBodyTargetsPlanHobby      GetProject200JSONResponseBodyTargetsPlan = "hobby"
+	GetProject200JSONResponseBodyTargetsPlanPro        GetProject200JSONResponseBodyTargetsPlan = "pro"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsPlan enum.
+func (e GetProject200JSONResponseBodyTargetsPlan) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsPlanEnterprise:
+		return true
+	case GetProject200JSONResponseBodyTargetsPlanHobby:
+		return true
+	case GetProject200JSONResponseBodyTargetsPlanPro:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled.
+const (
+	GetProject200JSONResponseBodyTargetsPreviewCommentsEnabledFalse GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled = false
+	GetProject200JSONResponseBodyTargetsPreviewCommentsEnabledTrue  GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled enum.
+func (e GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsPreviewCommentsEnabledFalse:
+		return true
+	case GetProject200JSONResponseBodyTargetsPreviewCommentsEnabledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsPrivate.
+const (
+	GetProject200JSONResponseBodyTargetsPrivateFalse GetProject200JSONResponseBodyTargetsPrivate = false
+	GetProject200JSONResponseBodyTargetsPrivateTrue  GetProject200JSONResponseBodyTargetsPrivate = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsPrivate enum.
+func (e GetProject200JSONResponseBodyTargetsPrivate) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsPrivateFalse:
+		return true
+	case GetProject200JSONResponseBodyTargetsPrivateTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsReadyState.
+const (
+	GetProject200JSONResponseBodyTargetsReadyStateBLOCKED      GetProject200JSONResponseBodyTargetsReadyState = "BLOCKED"
+	GetProject200JSONResponseBodyTargetsReadyStateBUILDING     GetProject200JSONResponseBodyTargetsReadyState = "BUILDING"
+	GetProject200JSONResponseBodyTargetsReadyStateCANCELED     GetProject200JSONResponseBodyTargetsReadyState = "CANCELED"
+	GetProject200JSONResponseBodyTargetsReadyStateERROR        GetProject200JSONResponseBodyTargetsReadyState = "ERROR"
+	GetProject200JSONResponseBodyTargetsReadyStateINITIALIZING GetProject200JSONResponseBodyTargetsReadyState = "INITIALIZING"
+	GetProject200JSONResponseBodyTargetsReadyStateQUEUED       GetProject200JSONResponseBodyTargetsReadyState = "QUEUED"
+	GetProject200JSONResponseBodyTargetsReadyStateREADY        GetProject200JSONResponseBodyTargetsReadyState = "READY"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsReadyState enum.
+func (e GetProject200JSONResponseBodyTargetsReadyState) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsReadyStateBLOCKED:
+		return true
+	case GetProject200JSONResponseBodyTargetsReadyStateBUILDING:
+		return true
+	case GetProject200JSONResponseBodyTargetsReadyStateCANCELED:
+		return true
+	case GetProject200JSONResponseBodyTargetsReadyStateERROR:
+		return true
+	case GetProject200JSONResponseBodyTargetsReadyStateINITIALIZING:
+		return true
+	case GetProject200JSONResponseBodyTargetsReadyStateQUEUED:
+		return true
+	case GetProject200JSONResponseBodyTargetsReadyStateREADY:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsReadySubstate.
+const (
+	GetProject200JSONResponseBodyTargetsReadySubstatePROMOTED GetProject200JSONResponseBodyTargetsReadySubstate = "PROMOTED"
+	GetProject200JSONResponseBodyTargetsReadySubstateROLLING  GetProject200JSONResponseBodyTargetsReadySubstate = "ROLLING"
+	GetProject200JSONResponseBodyTargetsReadySubstateSTAGED   GetProject200JSONResponseBodyTargetsReadySubstate = "STAGED"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsReadySubstate enum.
+func (e GetProject200JSONResponseBodyTargetsReadySubstate) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsReadySubstatePROMOTED:
+		return true
+	case GetProject200JSONResponseBodyTargetsReadySubstateROLLING:
+		return true
+	case GetProject200JSONResponseBodyTargetsReadySubstateSTAGED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsType.
+const (
+	GetProject200JSONResponseBodyTargetsTypeLAMBDAS GetProject200JSONResponseBodyTargetsType = "LAMBDAS"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsType enum.
+func (e GetProject200JSONResponseBodyTargetsType) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsTypeLAMBDAS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTargetsWithCache.
+const (
+	GetProject200JSONResponseBodyTargetsWithCacheFalse GetProject200JSONResponseBodyTargetsWithCache = false
+	GetProject200JSONResponseBodyTargetsWithCacheTrue  GetProject200JSONResponseBodyTargetsWithCache = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTargetsWithCache enum.
+func (e GetProject200JSONResponseBodyTargetsWithCache) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTargetsWithCacheFalse:
+		return true
+	case GetProject200JSONResponseBodyTargetsWithCacheTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTier.
+const (
+	GetProject200JSONResponseBodyTierCritical GetProject200JSONResponseBodyTier = "critical"
+	GetProject200JSONResponseBodyTierPriority GetProject200JSONResponseBodyTier = "priority"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTier enum.
+func (e GetProject200JSONResponseBodyTier) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTierCritical:
+		return true
+	case GetProject200JSONResponseBodyTierPriority:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTracingSamplingRulesDestination.
+const (
+	GetProject200JSONResponseBodyTracingSamplingRulesDestinationExternal GetProject200JSONResponseBodyTracingSamplingRulesDestination = "external"
+	GetProject200JSONResponseBodyTracingSamplingRulesDestinationInternal GetProject200JSONResponseBodyTracingSamplingRulesDestination = "internal"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTracingSamplingRulesDestination enum.
+func (e GetProject200JSONResponseBodyTracingSamplingRulesDestination) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTracingSamplingRulesDestinationExternal:
+		return true
+	case GetProject200JSONResponseBodyTracingSamplingRulesDestinationInternal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTracingSamplingRulesEnv.
+const (
+	GetProject200JSONResponseBodyTracingSamplingRulesEnvPreview    GetProject200JSONResponseBodyTracingSamplingRulesEnv = "preview"
+	GetProject200JSONResponseBodyTracingSamplingRulesEnvProduction GetProject200JSONResponseBodyTracingSamplingRulesEnv = "production"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTracingSamplingRulesEnv enum.
+func (e GetProject200JSONResponseBodyTracingSamplingRulesEnv) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTracingSamplingRulesEnvPreview:
+		return true
+	case GetProject200JSONResponseBodyTracingSamplingRulesEnvProduction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedIps0DeploymentType.
+const (
+	GetProject200JSONResponseBodyTrustedIps0DeploymentTypeAll                              GetProject200JSONResponseBodyTrustedIps0DeploymentType = "all"
+	GetProject200JSONResponseBodyTrustedIps0DeploymentTypeAllExceptCustomDomains           GetProject200JSONResponseBodyTrustedIps0DeploymentType = "all_except_custom_domains"
+	GetProject200JSONResponseBodyTrustedIps0DeploymentTypePreview                          GetProject200JSONResponseBodyTrustedIps0DeploymentType = "preview"
+	GetProject200JSONResponseBodyTrustedIps0DeploymentTypeProdDeploymentUrlsAndAllPreviews GetProject200JSONResponseBodyTrustedIps0DeploymentType = "prod_deployment_urls_and_all_previews"
+	GetProject200JSONResponseBodyTrustedIps0DeploymentTypeProduction                       GetProject200JSONResponseBodyTrustedIps0DeploymentType = "production"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedIps0DeploymentType enum.
+func (e GetProject200JSONResponseBodyTrustedIps0DeploymentType) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedIps0DeploymentTypeAll:
+		return true
+	case GetProject200JSONResponseBodyTrustedIps0DeploymentTypeAllExceptCustomDomains:
+		return true
+	case GetProject200JSONResponseBodyTrustedIps0DeploymentTypePreview:
+		return true
+	case GetProject200JSONResponseBodyTrustedIps0DeploymentTypeProdDeploymentUrlsAndAllPreviews:
+		return true
+	case GetProject200JSONResponseBodyTrustedIps0DeploymentTypeProduction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedIps0ProtectionMode.
+const (
+	GetProject200JSONResponseBodyTrustedIps0ProtectionModeAdditional GetProject200JSONResponseBodyTrustedIps0ProtectionMode = "additional"
+	GetProject200JSONResponseBodyTrustedIps0ProtectionModeExclusive  GetProject200JSONResponseBodyTrustedIps0ProtectionMode = "exclusive"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedIps0ProtectionMode enum.
+func (e GetProject200JSONResponseBodyTrustedIps0ProtectionMode) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedIps0ProtectionModeAdditional:
+		return true
+	case GetProject200JSONResponseBodyTrustedIps0ProtectionModeExclusive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedIps1DeploymentType.
+const (
+	GetProject200JSONResponseBodyTrustedIps1DeploymentTypeAll                              GetProject200JSONResponseBodyTrustedIps1DeploymentType = "all"
+	GetProject200JSONResponseBodyTrustedIps1DeploymentTypeAllExceptCustomDomains           GetProject200JSONResponseBodyTrustedIps1DeploymentType = "all_except_custom_domains"
+	GetProject200JSONResponseBodyTrustedIps1DeploymentTypePreview                          GetProject200JSONResponseBodyTrustedIps1DeploymentType = "preview"
+	GetProject200JSONResponseBodyTrustedIps1DeploymentTypeProdDeploymentUrlsAndAllPreviews GetProject200JSONResponseBodyTrustedIps1DeploymentType = "prod_deployment_urls_and_all_previews"
+	GetProject200JSONResponseBodyTrustedIps1DeploymentTypeProduction                       GetProject200JSONResponseBodyTrustedIps1DeploymentType = "production"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedIps1DeploymentType enum.
+func (e GetProject200JSONResponseBodyTrustedIps1DeploymentType) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedIps1DeploymentTypeAll:
+		return true
+	case GetProject200JSONResponseBodyTrustedIps1DeploymentTypeAllExceptCustomDomains:
+		return true
+	case GetProject200JSONResponseBodyTrustedIps1DeploymentTypePreview:
+		return true
+	case GetProject200JSONResponseBodyTrustedIps1DeploymentTypeProdDeploymentUrlsAndAllPreviews:
+		return true
+	case GetProject200JSONResponseBodyTrustedIps1DeploymentTypeProduction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository.
+const (
+	GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepositoryFalse GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository = false
+	GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepositoryTrue  GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository enum.
+func (e GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepositoryFalse:
+		return true
+	case GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepositoryTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset.
+const (
+	GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0PresetAllCustom GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset = "all-custom"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset enum.
+func (e GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0PresetAllCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset.
+const (
+	GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1PresetAllCustom GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset = "all-custom"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset enum.
+func (e GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1PresetAllCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset.
+const (
+	GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0PresetAllCustom GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset = "all-custom"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset enum.
+func (e GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0PresetAllCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset.
+const (
+	GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1PresetAllCustom GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset = "all-custom"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset enum.
+func (e GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1PresetAllCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset.
+const (
+	GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0PresetAllCustom GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset = "all-custom"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset enum.
+func (e GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0PresetAllCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset.
+const (
+	GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1PresetAllCustom GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset = "all-custom"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset enum.
+func (e GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1PresetAllCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyUsageStatusKind.
+const (
+	GetProject200JSONResponseBodyUsageStatusKindFlat GetProject200JSONResponseBodyUsageStatusKind = "flat"
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyUsageStatusKind enum.
+func (e GetProject200JSONResponseBodyUsageStatusKind) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyUsageStatusKindFlat:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyUsageStatusTeamThrottled.
+const (
+	GetProject200JSONResponseBodyUsageStatusTeamThrottledFalse GetProject200JSONResponseBodyUsageStatusTeamThrottled = false
+	GetProject200JSONResponseBodyUsageStatusTeamThrottledTrue  GetProject200JSONResponseBodyUsageStatusTeamThrottled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyUsageStatusTeamThrottled enum.
+func (e GetProject200JSONResponseBodyUsageStatusTeamThrottled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyUsageStatusTeamThrottledFalse:
+		return true
+	case GetProject200JSONResponseBodyUsageStatusTeamThrottledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyUsageStatusThrottled.
+const (
+	GetProject200JSONResponseBodyUsageStatusThrottledFalse GetProject200JSONResponseBodyUsageStatusThrottled = false
+	GetProject200JSONResponseBodyUsageStatusThrottledTrue  GetProject200JSONResponseBodyUsageStatusThrottled = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyUsageStatusThrottled enum.
+func (e GetProject200JSONResponseBodyUsageStatusThrottled) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyUsageStatusThrottledFalse:
+		return true
+	case GetProject200JSONResponseBodyUsageStatusThrottledTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyV0.
+const (
+	GetProject200JSONResponseBodyV0False GetProject200JSONResponseBodyV0 = false
+	GetProject200JSONResponseBodyV0True  GetProject200JSONResponseBodyV0 = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyV0 enum.
+func (e GetProject200JSONResponseBodyV0) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyV0False:
+		return true
+	case GetProject200JSONResponseBodyV0True:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyV0Created.
+const (
+	GetProject200JSONResponseBodyV0CreatedFalse GetProject200JSONResponseBodyV0Created = false
+	GetProject200JSONResponseBodyV0CreatedTrue  GetProject200JSONResponseBodyV0Created = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyV0Created enum.
+func (e GetProject200JSONResponseBodyV0Created) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyV0CreatedFalse:
+		return true
+	case GetProject200JSONResponseBodyV0CreatedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetProject200JSONResponseBodyWebAnalyticsHasData.
+const (
+	GetProject200JSONResponseBodyWebAnalyticsHasDataTrue GetProject200JSONResponseBodyWebAnalyticsHasData = true
+)
+
+// Valid indicates whether the value is a known member of the GetProject200JSONResponseBodyWebAnalyticsHasData enum.
+func (e GetProject200JSONResponseBodyWebAnalyticsHasData) Valid() bool {
+	switch e {
+	case GetProject200JSONResponseBodyWebAnalyticsHasDataTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target.
+const (
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0TargetPreview    UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target = "preview"
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0TargetProduction UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target = "production"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target enum.
+func (e UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0TargetPreview:
+		return true
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0TargetProduction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type.
+const (
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0TypeSystem UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type = "system"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type enum.
+func (e UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0TypeSystem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type.
+const (
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1TypeCustom UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type = "custom"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type enum.
+func (e UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1TypeCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources.
+const (
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesCli         UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources = "cli"
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesDeployHook  UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources = "deploy-hook"
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesGit         UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources = "git"
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesIntegration UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources = "integration"
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesRestApi     UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources = "rest-api"
+	UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesV0          UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources = "v0"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources enum.
+func (e UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesCli:
+		return true
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesDeployHook:
+		return true
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesGit:
+		return true
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesIntegration:
+		return true
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesRestApi:
+		return true
+	case UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0SourcesV0:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target.
+const (
+	UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0TargetPreview    UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target = "preview"
+	UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0TargetProduction UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target = "production"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target enum.
+func (e UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0TargetPreview:
+		return true
+	case UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0TargetProduction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type.
+const (
+	UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0TypeSystem UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type = "system"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type enum.
+func (e UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0TypeSystem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type.
+const (
+	UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1TypeCustom UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type = "custom"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type enum.
+func (e UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1TypeCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider.
+const (
+	UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0ProviderBitbucket UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider = "bitbucket"
+	UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0ProviderGithub    UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider = "github"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider enum.
+func (e UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0ProviderBitbucket:
+		return true
+	case UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0ProviderGithub:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider.
+const (
+	UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1ProviderGitlab UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider = "gitlab"
+)
+
+// Valid indicates whether the value is a known member of the UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider enum.
+func (e UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider) Valid() bool {
+	switch e {
+	case UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1ProviderGitlab:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProjectJSONBodyFramework.
+const (
+	UpdateProjectJSONBodyFrameworkActixWeb             UpdateProjectJSONBodyFramework = "actix-web"
+	UpdateProjectJSONBodyFrameworkAngular              UpdateProjectJSONBodyFramework = "angular"
+	UpdateProjectJSONBodyFrameworkAsh                  UpdateProjectJSONBodyFramework = "ash"
+	UpdateProjectJSONBodyFrameworkAstro                UpdateProjectJSONBodyFramework = "astro"
+	UpdateProjectJSONBodyFrameworkAxum                 UpdateProjectJSONBodyFramework = "axum"
+	UpdateProjectJSONBodyFrameworkBlitzjs              UpdateProjectJSONBodyFramework = "blitzjs"
+	UpdateProjectJSONBodyFrameworkBrunch               UpdateProjectJSONBodyFramework = "brunch"
+	UpdateProjectJSONBodyFrameworkBun                  UpdateProjectJSONBodyFramework = "bun"
+	UpdateProjectJSONBodyFrameworkContainer            UpdateProjectJSONBodyFramework = "container"
+	UpdateProjectJSONBodyFrameworkCreateReactApp       UpdateProjectJSONBodyFramework = "create-react-app"
+	UpdateProjectJSONBodyFrameworkDjango               UpdateProjectJSONBodyFramework = "django"
+	UpdateProjectJSONBodyFrameworkDocusaurus           UpdateProjectJSONBodyFramework = "docusaurus"
+	UpdateProjectJSONBodyFrameworkDocusaurus2          UpdateProjectJSONBodyFramework = "docusaurus-2"
+	UpdateProjectJSONBodyFrameworkDojo                 UpdateProjectJSONBodyFramework = "dojo"
+	UpdateProjectJSONBodyFrameworkEleventy             UpdateProjectJSONBodyFramework = "eleventy"
+	UpdateProjectJSONBodyFrameworkElysia               UpdateProjectJSONBodyFramework = "elysia"
+	UpdateProjectJSONBodyFrameworkEmber                UpdateProjectJSONBodyFramework = "ember"
+	UpdateProjectJSONBodyFrameworkEve                  UpdateProjectJSONBodyFramework = "eve"
+	UpdateProjectJSONBodyFrameworkExpress              UpdateProjectJSONBodyFramework = "express"
+	UpdateProjectJSONBodyFrameworkFactoryEve           UpdateProjectJSONBodyFramework = "factory-eve"
+	UpdateProjectJSONBodyFrameworkFastapi              UpdateProjectJSONBodyFramework = "fastapi"
+	UpdateProjectJSONBodyFrameworkFasthtml             UpdateProjectJSONBodyFramework = "fasthtml"
+	UpdateProjectJSONBodyFrameworkFastify              UpdateProjectJSONBodyFramework = "fastify"
+	UpdateProjectJSONBodyFrameworkFlask                UpdateProjectJSONBodyFramework = "flask"
+	UpdateProjectJSONBodyFrameworkGatsby               UpdateProjectJSONBodyFramework = "gatsby"
+	UpdateProjectJSONBodyFrameworkGo                   UpdateProjectJSONBodyFramework = "go"
+	UpdateProjectJSONBodyFrameworkGridsome             UpdateProjectJSONBodyFramework = "gridsome"
+	UpdateProjectJSONBodyFrameworkH3                   UpdateProjectJSONBodyFramework = "h3"
+	UpdateProjectJSONBodyFrameworkHexo                 UpdateProjectJSONBodyFramework = "hexo"
+	UpdateProjectJSONBodyFrameworkHono                 UpdateProjectJSONBodyFramework = "hono"
+	UpdateProjectJSONBodyFrameworkHugo                 UpdateProjectJSONBodyFramework = "hugo"
+	UpdateProjectJSONBodyFrameworkHydrogen             UpdateProjectJSONBodyFramework = "hydrogen"
+	UpdateProjectJSONBodyFrameworkIonicAngular         UpdateProjectJSONBodyFramework = "ionic-angular"
+	UpdateProjectJSONBodyFrameworkIonicReact           UpdateProjectJSONBodyFramework = "ionic-react"
+	UpdateProjectJSONBodyFrameworkJekyll               UpdateProjectJSONBodyFramework = "jekyll"
+	UpdateProjectJSONBodyFrameworkKoa                  UpdateProjectJSONBodyFramework = "koa"
+	UpdateProjectJSONBodyFrameworkMastra               UpdateProjectJSONBodyFramework = "mastra"
+	UpdateProjectJSONBodyFrameworkMiddleman            UpdateProjectJSONBodyFramework = "middleman"
+	UpdateProjectJSONBodyFrameworkNestjs               UpdateProjectJSONBodyFramework = "nestjs"
+	UpdateProjectJSONBodyFrameworkNextjs               UpdateProjectJSONBodyFramework = "nextjs"
+	UpdateProjectJSONBodyFrameworkNitro                UpdateProjectJSONBodyFramework = "nitro"
+	UpdateProjectJSONBodyFrameworkNode                 UpdateProjectJSONBodyFramework = "node"
+	UpdateProjectJSONBodyFrameworkNuxtjs               UpdateProjectJSONBodyFramework = "nuxtjs"
+	UpdateProjectJSONBodyFrameworkParcel               UpdateProjectJSONBodyFramework = "parcel"
+	UpdateProjectJSONBodyFrameworkPolymer              UpdateProjectJSONBodyFramework = "polymer"
+	UpdateProjectJSONBodyFrameworkPreact               UpdateProjectJSONBodyFramework = "preact"
+	UpdateProjectJSONBodyFrameworkPython               UpdateProjectJSONBodyFramework = "python"
+	UpdateProjectJSONBodyFrameworkReactRouter          UpdateProjectJSONBodyFramework = "react-router"
+	UpdateProjectJSONBodyFrameworkRedwoodjs            UpdateProjectJSONBodyFramework = "redwoodjs"
+	UpdateProjectJSONBodyFrameworkRemix                UpdateProjectJSONBodyFramework = "remix"
+	UpdateProjectJSONBodyFrameworkRuby                 UpdateProjectJSONBodyFramework = "ruby"
+	UpdateProjectJSONBodyFrameworkRust                 UpdateProjectJSONBodyFramework = "rust"
+	UpdateProjectJSONBodyFrameworkSaber                UpdateProjectJSONBodyFramework = "saber"
+	UpdateProjectJSONBodyFrameworkSanity               UpdateProjectJSONBodyFramework = "sanity"
+	UpdateProjectJSONBodyFrameworkSanityV2             UpdateProjectJSONBodyFramework = "sanity-v2"
+	UpdateProjectJSONBodyFrameworkSapper               UpdateProjectJSONBodyFramework = "sapper"
+	UpdateProjectJSONBodyFrameworkScully               UpdateProjectJSONBodyFramework = "scully"
+	UpdateProjectJSONBodyFrameworkServices             UpdateProjectJSONBodyFramework = "services"
+	UpdateProjectJSONBodyFrameworkSolidstart           UpdateProjectJSONBodyFramework = "solidstart"
+	UpdateProjectJSONBodyFrameworkSolidstart1          UpdateProjectJSONBodyFramework = "solidstart-1"
+	UpdateProjectJSONBodyFrameworkStencil              UpdateProjectJSONBodyFramework = "stencil"
+	UpdateProjectJSONBodyFrameworkStorybook            UpdateProjectJSONBodyFramework = "storybook"
+	UpdateProjectJSONBodyFrameworkSvelte               UpdateProjectJSONBodyFramework = "svelte"
+	UpdateProjectJSONBodyFrameworkSveltekit            UpdateProjectJSONBodyFramework = "sveltekit"
+	UpdateProjectJSONBodyFrameworkSveltekit1           UpdateProjectJSONBodyFramework = "sveltekit-1"
+	UpdateProjectJSONBodyFrameworkTanstackStart        UpdateProjectJSONBodyFramework = "tanstack-start"
+	UpdateProjectJSONBodyFrameworkTanstackStartLovable UpdateProjectJSONBodyFramework = "tanstack-start-lovable"
+	UpdateProjectJSONBodyFrameworkUmijs                UpdateProjectJSONBodyFramework = "umijs"
+	UpdateProjectJSONBodyFrameworkVite                 UpdateProjectJSONBodyFramework = "vite"
+	UpdateProjectJSONBodyFrameworkVitepress            UpdateProjectJSONBodyFramework = "vitepress"
+	UpdateProjectJSONBodyFrameworkVue                  UpdateProjectJSONBodyFramework = "vue"
+	UpdateProjectJSONBodyFrameworkVuepress             UpdateProjectJSONBodyFramework = "vuepress"
+	UpdateProjectJSONBodyFrameworkXmcp                 UpdateProjectJSONBodyFramework = "xmcp"
+	UpdateProjectJSONBodyFrameworkZola                 UpdateProjectJSONBodyFramework = "zola"
+)
+
 // Valid indicates whether the value is a known member of the UpdateProjectJSONBodyFramework enum.
 func (e UpdateProjectJSONBodyFramework) Valid() bool {
 	switch e {
@@ -3869,6 +5606,24 @@ func (e UpdateProject200JSONResponseBodyPaused) Valid() bool {
 	case UpdateProject200JSONResponseBodyPausedFalse:
 		return true
 	case UpdateProject200JSONResponseBodyPausedTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateProject200JSONResponseBodyPreviewDeploymentsDisabled.
+const (
+	UpdateProject200JSONResponseBodyPreviewDeploymentsDisabledFalse UpdateProject200JSONResponseBodyPreviewDeploymentsDisabled = false
+	UpdateProject200JSONResponseBodyPreviewDeploymentsDisabledTrue  UpdateProject200JSONResponseBodyPreviewDeploymentsDisabled = true
+)
+
+// Valid indicates whether the value is a known member of the UpdateProject200JSONResponseBodyPreviewDeploymentsDisabled enum.
+func (e UpdateProject200JSONResponseBodyPreviewDeploymentsDisabled) Valid() bool {
+	switch e {
+	case UpdateProject200JSONResponseBodyPreviewDeploymentsDisabledFalse:
+		return true
+	case UpdateProject200JSONResponseBodyPreviewDeploymentsDisabledTrue:
 		return true
 	default:
 		return false
@@ -18256,1762 +20011,4 @@ type UserEventPayload114 struct {
 	Justification  *string `json:"justification"`
 	PreviousStatus string  `json:"previousStatus"`
 	ProjectId      string  `json:"projectId"`
-}
-
-// UserEventPayload115 The payload of the event, if requested.
-type UserEventPayload115 struct {
-	ConnectSrcCount                      float32                                                 `json:"connectSrcCount"`
-	ConnectSrcNormalizationRulesCleared  *UserEventPayload115ConnectSrcNormalizationRulesCleared `json:"connectSrcNormalizationRulesCleared,omitempty"`
-	ConnectSrcOriginCount                float32                                                 `json:"connectSrcOriginCount"`
-	ConnectSrcUserNormalizationRuleCount *float32                                                `json:"connectSrcUserNormalizationRuleCount,omitempty"`
-	DeletedCount                         float32                                                 `json:"deletedCount"`
-	HeaderCount                          float32                                                 `json:"headerCount"`
-	ProjectId                            string                                                  `json:"projectId"`
-	ProjectName                          string                                                  `json:"projectName"`
-	ScriptCount                          float32                                                 `json:"scriptCount"`
-}
-
-// UserEventPayload115ConnectSrcNormalizationRulesCleared defines model for UserEvent.Payload.115.ConnectSrcNormalizationRulesCleared.
-type UserEventPayload115ConnectSrcNormalizationRulesCleared bool
-
-// UserEventPayload116 The payload of the event, if requested.
-type UserEventPayload116 struct {
-	ApprovalScope  *UserEventPayload116ApprovalScope `json:"approvalScope,omitempty"`
-	Justification  string                            `json:"justification"`
-	Kind           *UserEventPayload116Kind          `json:"kind,omitempty"`
-	PreviousStatus string                            `json:"previousStatus"`
-	ProjectId      string                            `json:"projectId"`
-	Url            string                            `json:"url"`
-}
-
-// UserEventPayload116ApprovalScope defines model for UserEvent.Payload.116.ApprovalScope.
-type UserEventPayload116ApprovalScope string
-
-// UserEventPayload116Kind defines model for UserEvent.Payload.116.Kind.
-type UserEventPayload116Kind string
-
-// UserEventPayload117 The payload of the event, if requested.
-type UserEventPayload117 struct {
-	ProjectId   string                  `json:"projectId"`
-	ResourceUrl string                  `json:"resourceUrl"`
-	Type        UserEventPayload117Type `json:"type"`
-}
-
-// UserEventPayload117Type defines model for UserEvent.Payload.117.Type.
-type UserEventPayload117Type string
-
-// UserEventPayload118 The payload of the event, if requested.
-type UserEventPayload118 struct {
-	HeaderName string                  `json:"headerName"`
-	ProjectId  string                  `json:"projectId"`
-	Type       UserEventPayload118Type `json:"type"`
-}
-
-// UserEventPayload118Type defines model for UserEvent.Payload.118.Type.
-type UserEventPayload118Type string
-
-// UserEventPayload119 The payload of the event, if requested.
-type UserEventPayload119 struct {
-	ProjectId   string                  `json:"projectId"`
-	ResourceUrl string                  `json:"resourceUrl"`
-	Type        UserEventPayload119Type `json:"type"`
-}
-
-// UserEventPayload119Type defines model for UserEvent.Payload.119.Type.
-type UserEventPayload119Type string
-
-// UserEventPayload120 The payload of the event, if requested.
-type UserEventPayload120 struct {
-	HeaderName     *string                  `json:"headerName,omitempty"`
-	Justification  *string                  `json:"justification"`
-	Kind           *UserEventPayload120Kind `json:"kind,omitempty"`
-	PreviousStatus string                   `json:"previousStatus"`
-	ProjectId      string                   `json:"projectId"`
-	Url            *string                  `json:"url,omitempty"`
-}
-
-// UserEventPayload120Kind defines model for UserEvent.Payload.120.Kind.
-type UserEventPayload120Kind string
-
-// UserEventPayload121 The payload of the event, if requested.
-type UserEventPayload121 struct {
-	Justification        string                 `json:"justification"`
-	Pattern              string                 `json:"pattern"`
-	ProjectId            string                 `json:"projectId"`
-	ProjectName          string                 `json:"projectName"`
-	AdditionalProperties map[string]interface{} `json:"-"`
-}
-
-// UserEventPayload122 The payload of the event, if requested.
-type UserEventPayload122 struct {
-	NewName string `json:"newName"`
-	OldName string `json:"oldName"`
-}
-
-// UserEventPayload123 The payload of the event, if requested.
-type UserEventPayload123 struct {
-	ConnectorId      string                            `json:"connectorId"`
-	ConnectorService string                            `json:"connectorService"`
-	ConnectorType    string                            `json:"connectorType"`
-	EmailVerified    *UserEventPayload123EmailVerified `json:"emailVerified,omitempty"`
-	Environment      string                            `json:"environment"`
-	ExternalIssuer   string                            `json:"externalIssuer"`
-	ExternalSubject  string                            `json:"externalSubject"`
-	Host             string                            `json:"host"`
-	InstallationId   *string                           `json:"installationId,omitempty"`
-	ProjectId        string                            `json:"projectId"`
-	SessionId        string                            `json:"sessionId"`
-	TenantId         *string                           `json:"tenantId,omitempty"`
-}
-
-// UserEventPayload123EmailVerified defines model for UserEvent.Payload.123.EmailVerified.
-type UserEventPayload123EmailVerified bool
-
-// UserEventPayload124 The payload of the event, if requested.
-type UserEventPayload124 struct {
-	Next struct {
-		Passport *struct {
-			ConnectorId    string                                        `json:"connectorId"`
-			DeploymentType UserEventPayload124NextPassportDeploymentType `json:"deploymentType"`
-		} `json:"passport,omitempty"`
-	} `json:"next"`
-	Previous struct {
-		Passport *struct {
-			ConnectorId    string                                            `json:"connectorId"`
-			DeploymentType UserEventPayload124PreviousPassportDeploymentType `json:"deploymentType"`
-		} `json:"passport,omitempty"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload124NextPassportDeploymentType defines model for UserEvent.Payload.124.Next.Passport.DeploymentType.
-type UserEventPayload124NextPassportDeploymentType string
-
-// UserEventPayload124PreviousPassportDeploymentType defines model for UserEvent.Payload.124.Previous.Passport.DeploymentType.
-type UserEventPayload124PreviousPassportDeploymentType string
-
-// UserEventPayload125 The payload of the event, if requested.
-type UserEventPayload125 struct {
-	Next struct {
-		Passport *struct {
-			ConnectorId    string                                        `json:"connectorId"`
-			DeploymentType UserEventPayload125NextPassportDeploymentType `json:"deploymentType"`
-		} `json:"passport,omitempty"`
-	} `json:"next"`
-	Previous struct {
-		Passport *struct {
-			ConnectorId    string                                            `json:"connectorId"`
-			DeploymentType UserEventPayload125PreviousPassportDeploymentType `json:"deploymentType"`
-		} `json:"passport,omitempty"`
-	} `json:"previous"`
-	Scope *UserEventPayload125Scope `json:"scope,omitempty"`
-}
-
-// UserEventPayload125NextPassportDeploymentType defines model for UserEvent.Payload.125.Next.Passport.DeploymentType.
-type UserEventPayload125NextPassportDeploymentType string
-
-// UserEventPayload125PreviousPassportDeploymentType defines model for UserEvent.Payload.125.Previous.Passport.DeploymentType.
-type UserEventPayload125PreviousPassportDeploymentType string
-
-// UserEventPayload125Scope defines model for UserEvent.Payload.125.Scope.
-type UserEventPayload125Scope string
-
-// UserEventPayload126 The payload of the event, if requested.
-type UserEventPayload126 struct {
-	PreviewDeploymentSuffix         *string `json:"previewDeploymentSuffix,omitempty"`
-	PreviousPreviewDeploymentSuffix *string `json:"previousPreviewDeploymentSuffix,omitempty"`
-}
-
-// UserEventPayload127 The payload of the event, if requested.
-type UserEventPayload127 struct {
-	// ActorId Okta user id.
-	ActorId            string                       `json:"actorId"`
-	ActorName          *string                      `json:"actorName,omitempty"`
-	ActorType          UserEventPayload127ActorType `json:"actorType"`
-	PreviousTeamSuffix *string                      `json:"previousTeamSuffix"`
-	ProjectCount       float32                      `json:"projectCount"`
-	Reason             string                       `json:"reason"`
-}
-
-// UserEventPayload127ActorType defines model for UserEvent.Payload.127.ActorType.
-type UserEventPayload127ActorType string
-
-// UserEventPayload128 The payload of the event, if requested.
-type UserEventPayload128 struct {
-	Branch      string  `json:"branch"`
-	ProjectId   *string `json:"projectId,omitempty"`
-	ProjectName string  `json:"projectName"`
-}
-
-// UserEventPayload129 The payload of the event, if requested.
-type UserEventPayload129 struct {
-	DirectoryListing UserEventPayload129DirectoryListing `json:"directoryListing"`
-	ProjectId        string                              `json:"projectId"`
-	ProjectName      string                              `json:"projectName"`
-}
-
-// UserEventPayload129DirectoryListing defines model for UserEvent.Payload.129.DirectoryListing.
-type UserEventPayload129DirectoryListing bool
-
-// UserEventPayload130 The payload of the event, if requested.
-type UserEventPayload130 struct {
-	PrevProjectAnalytics *struct {
-		CanceledAt          *float32 `json:"canceledAt,omitempty"`
-		DisabledAt          float32  `json:"disabledAt"`
-		EnabledAt           float32  `json:"enabledAt"`
-		Id                  string   `json:"id"`
-		PaidAt              *float32 `json:"paidAt,omitempty"`
-		SampleRatePercent   *float32 `json:"sampleRatePercent,omitempty"`
-		SpendLimitInDollars *float32 `json:"spendLimitInDollars,omitempty"`
-	} `json:"prevProjectAnalytics"`
-	ProjectAnalytics *struct {
-		CanceledAt          *float32 `json:"canceledAt,omitempty"`
-		DisabledAt          float32  `json:"disabledAt"`
-		EnabledAt           float32  `json:"enabledAt"`
-		Id                  string   `json:"id"`
-		PaidAt              *float32 `json:"paidAt,omitempty"`
-		SampleRatePercent   *float32 `json:"sampleRatePercent,omitempty"`
-		SpendLimitInDollars *float32 `json:"spendLimitInDollars,omitempty"`
-	} `json:"projectAnalytics"`
-	ProjectId   string  `json:"projectId"`
-	ProjectName *string `json:"projectName,omitempty"`
-}
-
-// UserEventPayload131 The payload of the event, if requested.
-type UserEventPayload131 struct {
-	PrevProjectAnalytics *map[string]interface{} `json:"prevProjectAnalytics,omitempty"`
-	ProjectAnalytics     *map[string]interface{} `json:"projectAnalytics,omitempty"`
-	ProjectId            string                  `json:"projectId"`
-	ProjectName          *string                 `json:"projectName,omitempty"`
-}
-
-// UserEventPayload132 The payload of the event, if requested.
-type UserEventPayload132 struct {
-	Action      UserEventPayload132Action    `json:"action"`
-	IsEnvVar    *UserEventPayload132IsEnvVar `json:"isEnvVar,omitempty"`
-	Note        *string                      `json:"note,omitempty"`
-	ProjectId   string                       `json:"projectId"`
-	ProjectName string                       `json:"projectName"`
-}
-
-// UserEventPayload132Action defines model for UserEvent.Payload.132.Action.
-type UserEventPayload132Action string
-
-// UserEventPayload132IsEnvVar defines model for UserEvent.Payload.132.IsEnvVar.
-type UserEventPayload132IsEnvVar bool
-
-// UserEventPayload133 The payload of the event, if requested.
-type UserEventPayload133 struct {
-	Avatar      *string `json:"avatar,omitempty"`
-	ProjectId   string  `json:"projectId"`
-	ProjectName string  `json:"projectName"`
-}
-
-// UserEventPayload134 The payload of the event, if requested.
-type UserEventPayload134 struct {
-	AvatarDarkMode *string `json:"avatarDarkMode,omitempty"`
-	ProjectId      string  `json:"projectId"`
-	ProjectName    string  `json:"projectName"`
-}
-
-// UserEventPayload135 The payload of the event, if requested.
-type UserEventPayload135 struct {
-	EnableAffectedProjectsDeployments UserEventPayload135EnableAffectedProjectsDeployments `json:"enableAffectedProjectsDeployments"`
-	ProjectId                         string                                               `json:"projectId"`
-	ProjectName                       string                                               `json:"projectName"`
-}
-
-// UserEventPayload135EnableAffectedProjectsDeployments defines model for UserEvent.Payload.135.EnableAffectedProjectsDeployments.
-type UserEventPayload135EnableAffectedProjectsDeployments bool
-
-// UserEventPayload136 The payload of the event, if requested.
-type UserEventPayload136 struct {
-	EnableExternalRewriteCaching UserEventPayload136EnableExternalRewriteCaching `json:"enableExternalRewriteCaching"`
-	ProjectId                    string                                          `json:"projectId"`
-	ProjectName                  string                                          `json:"projectName"`
-}
-
-// UserEventPayload136EnableExternalRewriteCaching defines model for UserEvent.Payload.136.EnableExternalRewriteCaching.
-type UserEventPayload136EnableExternalRewriteCaching bool
-
-// UserEventPayload137 The payload of the event, if requested.
-type UserEventPayload137 struct {
-	Next        map[string]interface{} `json:"next"`
-	Previous    map[string]interface{} `json:"previous"`
-	ProjectId   string                 `json:"projectId"`
-	ProjectName string                 `json:"projectName"`
-}
-
-// UserEventPayload138 The payload of the event, if requested.
-type UserEventPayload138 struct {
-	ProductionDeploymentsFastLane UserEventPayload138ProductionDeploymentsFastLane `json:"productionDeploymentsFastLane"`
-	ProjectId                     string                                           `json:"projectId"`
-	ProjectName                   string                                           `json:"projectName"`
-}
-
-// UserEventPayload138ProductionDeploymentsFastLane defines model for UserEvent.Payload.138.ProductionDeploymentsFastLane.
-type UserEventPayload138ProductionDeploymentsFastLane bool
-
-// UserEventPayload139 The payload of the event, if requested.
-type UserEventPayload139 struct {
-	ProjectId                       string                                             `json:"projectId"`
-	ProjectName                     string                                             `json:"projectName"`
-	SourceFilesOutsideRootDirectory UserEventPayload139SourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory"`
-}
-
-// UserEventPayload139SourceFilesOutsideRootDirectory defines model for UserEvent.Payload.139.SourceFilesOutsideRootDirectory.
-type UserEventPayload139SourceFilesOutsideRootDirectory bool
-
-// UserEventPayload140 The payload of the event, if requested.
-type UserEventPayload140 struct {
-	// DeploymentId Deployment whose outcome caused a system-initiated elastic resize.
-	DeploymentId                  *string                               `json:"deploymentId,omitempty"`
-	IsSystemInitiated             *UserEventPayload140IsSystemInitiated `json:"isSystemInitiated,omitempty"`
-	NextBuildMachineSelection     string                                `json:"nextBuildMachineSelection"`
-	NextBuildMachineType          string                                `json:"nextBuildMachineType"`
-	PreviousBuildMachineSelection string                                `json:"previousBuildMachineSelection"`
-	PreviousBuildMachineType      *string                               `json:"previousBuildMachineType,omitempty"`
-	ProjectId                     *string                               `json:"projectId,omitempty"`
-	ProjectName                   string                                `json:"projectName"`
-
-	// Reason For system-initiated (elastic) changes, why the build machine was upgraded/downgraded. Stored as the raw reason code (see `ElasticChangeReason` in `@api/build-machines-types`) and rendered as a human-readable clause in the activity/audit log.
-	Reason *string `json:"reason,omitempty"`
-}
-
-// UserEventPayload140IsSystemInitiated defines model for UserEvent.Payload.140.IsSystemInitiated.
-type UserEventPayload140IsSystemInitiated bool
-
-// UserEventPayload141 The payload of the event, if requested.
-type UserEventPayload141 struct {
-	ProjectId   string                     `json:"projectId"`
-	ProjectName string                     `json:"projectName"`
-	Widget      *UserEventPayload141Widget `json:"widget"`
-}
-
-// UserEventPayload141Widget defines model for UserEvent.Payload.141.Widget.
-type UserEventPayload141Widget string
-
-// UserEventPayload142 The payload of the event, if requested.
-type UserEventPayload142 struct {
-	CertId      *string `json:"certId,omitempty"`
-	Origin      *string `json:"origin,omitempty"`
-	ProjectId   *string `json:"projectId,omitempty"`
-	ProjectName *string `json:"projectName,omitempty"`
-}
-
-// UserEventPayload143 The payload of the event, if requested.
-type UserEventPayload143 struct {
-	ProjectId   *string                     `json:"projectId,omitempty"`
-	ProjectName *string                     `json:"projectName,omitempty"`
-	Target      *[]string                   `json:"target,omitempty"`
-	Updated     *UserEventPayload143Updated `json:"updated,omitempty"`
-}
-
-// UserEventPayload143Updated defines model for UserEvent.Payload.143.Updated.
-type UserEventPayload143Updated bool
-
-// UserEventPayload144 The payload of the event, if requested.
-type UserEventPayload144 struct {
-	Project struct {
-		Id                       string  `json:"id"`
-		Name                     *string `json:"name,omitempty"`
-		NewConnectConfigurations *[]struct {
-			Aws *struct {
-				SecurityGroupId *string  `json:"securityGroupId,omitempty"`
-				SubnetIds       []string `json:"subnetIds"`
-			} `json:"aws,omitempty"`
-			BuildsEnabled          UserEventPayload144ProjectNewConnectConfigurationsBuildsEnabled `json:"buildsEnabled"`
-			ConnectConfigurationId string                                                          `json:"connectConfigurationId"`
-			CreatedAt              float32                                                         `json:"createdAt"`
-			Dc                     *string                                                         `json:"dc,omitempty"`
-			EnvId                  UserEvent_Payload_144_Project_NewConnectConfigurations_EnvId    `json:"envId"`
-			Passive                UserEventPayload144ProjectNewConnectConfigurationsPassive       `json:"passive"`
-			UpdatedAt              float32                                                         `json:"updatedAt"`
-		} `json:"newConnectConfigurations"`
-		OldConnectConfigurations *[]struct {
-			Aws *struct {
-				SecurityGroupId *string  `json:"securityGroupId,omitempty"`
-				SubnetIds       []string `json:"subnetIds"`
-			} `json:"aws,omitempty"`
-			BuildsEnabled          UserEventPayload144ProjectOldConnectConfigurationsBuildsEnabled `json:"buildsEnabled"`
-			ConnectConfigurationId string                                                          `json:"connectConfigurationId"`
-			CreatedAt              float32                                                         `json:"createdAt"`
-			Dc                     *string                                                         `json:"dc,omitempty"`
-			EnvId                  UserEvent_Payload_144_Project_OldConnectConfigurations_EnvId    `json:"envId"`
-			Passive                UserEventPayload144ProjectOldConnectConfigurationsPassive       `json:"passive"`
-			UpdatedAt              float32                                                         `json:"updatedAt"`
-		} `json:"oldConnectConfigurations"`
-	} `json:"project"`
-	Team struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-	} `json:"team"`
-}
-
-// UserEventPayload144ProjectNewConnectConfigurationsBuildsEnabled defines model for UserEvent.Payload.144.Project.NewConnectConfigurations.BuildsEnabled.
-type UserEventPayload144ProjectNewConnectConfigurationsBuildsEnabled bool
-
-// UserEventPayload144ProjectNewConnectConfigurationsEnvId0 defines model for UserEvent.Payload.144.Project.NewConnectConfigurations.EnvId.0.
-type UserEventPayload144ProjectNewConnectConfigurationsEnvId0 = string
-
-// UserEventPayload144ProjectNewConnectConfigurationsEnvId1 defines model for UserEvent.Payload.144.Project.NewConnectConfigurations.EnvId.1.
-type UserEventPayload144ProjectNewConnectConfigurationsEnvId1 string
-
-// UserEvent_Payload_144_Project_NewConnectConfigurations_EnvId defines model for UserEvent.Payload.144.Project.NewConnectConfigurations.EnvId.
-type UserEvent_Payload_144_Project_NewConnectConfigurations_EnvId struct {
-	union json.RawMessage
-}
-
-// UserEventPayload144ProjectNewConnectConfigurationsPassive defines model for UserEvent.Payload.144.Project.NewConnectConfigurations.Passive.
-type UserEventPayload144ProjectNewConnectConfigurationsPassive bool
-
-// UserEventPayload144ProjectOldConnectConfigurationsBuildsEnabled defines model for UserEvent.Payload.144.Project.OldConnectConfigurations.BuildsEnabled.
-type UserEventPayload144ProjectOldConnectConfigurationsBuildsEnabled bool
-
-// UserEventPayload144ProjectOldConnectConfigurationsEnvId0 defines model for UserEvent.Payload.144.Project.OldConnectConfigurations.EnvId.0.
-type UserEventPayload144ProjectOldConnectConfigurationsEnvId0 = string
-
-// UserEventPayload144ProjectOldConnectConfigurationsEnvId1 defines model for UserEvent.Payload.144.Project.OldConnectConfigurations.EnvId.1.
-type UserEventPayload144ProjectOldConnectConfigurationsEnvId1 string
-
-// UserEvent_Payload_144_Project_OldConnectConfigurations_EnvId defines model for UserEvent.Payload.144.Project.OldConnectConfigurations.EnvId.
-type UserEvent_Payload_144_Project_OldConnectConfigurations_EnvId struct {
-	union json.RawMessage
-}
-
-// UserEventPayload144ProjectOldConnectConfigurationsPassive defines model for UserEvent.Payload.144.Project.OldConnectConfigurations.Passive.
-type UserEventPayload144ProjectOldConnectConfigurationsPassive bool
-
-// UserEventPayload145 The payload of the event, if requested.
-type UserEventPayload145 struct {
-	ProjectId   string  `json:"projectId"`
-	ProjectName *string `json:"projectName,omitempty"`
-}
-
-// UserEventPayload146 The payload of the event, if requested.
-type UserEventPayload146 struct {
-	Action      UserEventPayload146Action `json:"action"`
-	ProjectId   string                    `json:"projectId"`
-	ProjectName string                    `json:"projectName"`
-}
-
-// UserEventPayload146Action defines model for UserEvent.Payload.146.Action.
-type UserEventPayload146Action string
-
-// UserEventPayload147 The payload of the event, if requested.
-type UserEventPayload147 struct {
-	Next *struct {
-		DeploymentSources *[]interface{} `json:"deploymentSources,omitempty"`
-		GitSources        *[]interface{} `json:"gitSources,omitempty"`
-	} `json:"next"`
-	Previous *struct {
-		DeploymentSources *[]interface{} `json:"deploymentSources,omitempty"`
-		GitSources        *[]interface{} `json:"gitSources,omitempty"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload148 The payload of the event, if requested.
-type UserEventPayload148 struct {
-	BuildQueueConfiguration      *UserEventPayload148BuildQueueConfiguration     `json:"buildQueueConfiguration,omitempty"`
-	ElasticConcurrencyEnabled    UserEventPayload148ElasticConcurrencyEnabled    `json:"elasticConcurrencyEnabled"`
-	OldBuildQueueConfiguration   *UserEventPayload148OldBuildQueueConfiguration  `json:"oldBuildQueueConfiguration,omitempty"`
-	OldElasticConcurrencyEnabled UserEventPayload148OldElasticConcurrencyEnabled `json:"oldElasticConcurrencyEnabled"`
-	ProjectId                    string                                          `json:"projectId"`
-	ProjectName                  string                                          `json:"projectName"`
-}
-
-// UserEventPayload148BuildQueueConfiguration defines model for UserEvent.Payload.148.BuildQueueConfiguration.
-type UserEventPayload148BuildQueueConfiguration string
-
-// UserEventPayload148ElasticConcurrencyEnabled defines model for UserEvent.Payload.148.ElasticConcurrencyEnabled.
-type UserEventPayload148ElasticConcurrencyEnabled bool
-
-// UserEventPayload148OldBuildQueueConfiguration defines model for UserEvent.Payload.148.OldBuildQueueConfiguration.
-type UserEventPayload148OldBuildQueueConfiguration string
-
-// UserEventPayload148OldElasticConcurrencyEnabled defines model for UserEvent.Payload.148.OldElasticConcurrencyEnabled.
-type UserEventPayload148OldElasticConcurrencyEnabled bool
-
-// UserEventPayload149 The payload of the event, if requested.
-type UserEventPayload149 struct {
-	AutoAssignCustomDomains UserEventPayload149AutoAssignCustomDomains `json:"autoAssignCustomDomains"`
-	ProjectId               string                                     `json:"projectId"`
-	ProjectName             string                                     `json:"projectName"`
-}
-
-// UserEventPayload149AutoAssignCustomDomains defines model for UserEvent.Payload.149.AutoAssignCustomDomains.
-type UserEventPayload149AutoAssignCustomDomains bool
-
-// UserEventPayload150 The payload of the event, if requested.
-type UserEventPayload150 struct {
-	PreviewDeploymentsEnabled UserEventPayload150PreviewDeploymentsEnabled `json:"previewDeploymentsEnabled"`
-	ProjectId                 string                                       `json:"projectId"`
-	ProjectName               string                                       `json:"projectName"`
-}
-
-// UserEventPayload150PreviewDeploymentsEnabled defines model for UserEvent.Payload.150.PreviewDeploymentsEnabled.
-type UserEventPayload150PreviewDeploymentsEnabled bool
-
-// UserEventPayload151 The payload of the event, if requested.
-type UserEventPayload151 struct {
-	CustomEnvironmentId   string `json:"customEnvironmentId"`
-	CustomEnvironmentSlug string `json:"customEnvironmentSlug"`
-	Next                  struct {
-		BranchMatcher *struct {
-			// Pattern The pattern to match against branch names
-			Pattern string `json:"pattern"`
-
-			// Type The type of matching to perform
-			Type UserEventPayload151NextBranchMatcherType `json:"type"`
-		} `json:"branchMatcher,omitempty"`
-	} `json:"next"`
-	Previous struct {
-		BranchMatcher *struct {
-			// Pattern The pattern to match against branch names
-			Pattern string `json:"pattern"`
-
-			// Type The type of matching to perform
-			Type UserEventPayload151PreviousBranchMatcherType `json:"type"`
-		} `json:"branchMatcher,omitempty"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload151NextBranchMatcherType The type of matching to perform
-type UserEventPayload151NextBranchMatcherType string
-
-// UserEventPayload151PreviousBranchMatcherType The type of matching to perform
-type UserEventPayload151PreviousBranchMatcherType string
-
-// UserEventPayload152 The payload of the event, if requested.
-type UserEventPayload152 struct {
-	CustomEnvironmentId      string                                      `json:"customEnvironmentId"`
-	CustomEnvironmentSlug    string                                      `json:"customEnvironmentSlug"`
-	EnableSchedulesByDefault UserEventPayload152EnableSchedulesByDefault `json:"enableSchedulesByDefault"`
-	ProjectId                string                                      `json:"projectId"`
-	ProjectName              string                                      `json:"projectName"`
-}
-
-// UserEventPayload152EnableSchedulesByDefault defines model for UserEvent.Payload.152.EnableSchedulesByDefault.
-type UserEventPayload152EnableSchedulesByDefault bool
-
-// UserEventPayload153 The payload of the event, if requested.
-type UserEventPayload153 struct {
-	CustomEnvironmentId      string                                       `json:"customEnvironmentId"`
-	CustomEnvironmentSlug    string                                       `json:"customEnvironmentSlug"`
-	EnableSchedulesByDefault *UserEventPayload153EnableSchedulesByDefault `json:"enableSchedulesByDefault,omitempty"`
-	ProjectId                string                                       `json:"projectId"`
-	ProjectName              string                                       `json:"projectName"`
-}
-
-// UserEventPayload153EnableSchedulesByDefault defines model for UserEvent.Payload.153.EnableSchedulesByDefault.
-type UserEventPayload153EnableSchedulesByDefault bool
-
-// UserEventPayload154 The payload of the event, if requested.
-type UserEventPayload154 struct {
-	CustomEnvironmentId   string `json:"customEnvironmentId"`
-	CustomEnvironmentSlug string `json:"customEnvironmentSlug"`
-	ProjectId             string `json:"projectId"`
-	ProjectName           string `json:"projectName"`
-}
-
-// UserEventPayload155 The payload of the event, if requested.
-type UserEventPayload155 struct {
-	ProjectId string `json:"projectId"`
-}
-
-// UserEventPayload156 The payload of the event, if requested.
-type UserEventPayload156 struct {
-	ExpiresAt float32 `json:"expiresAt"`
-	ProjectId string  `json:"projectId"`
-}
-
-// UserEventPayload157 The payload of the event, if requested.
-type UserEventPayload157 struct {
-	EnableFunctionsBeta UserEventPayload157EnableFunctionsBeta `json:"enableFunctionsBeta"`
-	ProjectId           string                                 `json:"projectId"`
-	ProjectName         *string                                `json:"projectName,omitempty"`
-}
-
-// UserEventPayload157EnableFunctionsBeta defines model for UserEvent.Payload.157.EnableFunctionsBeta.
-type UserEventPayload157EnableFunctionsBeta bool
-
-// UserEventPayload158 The payload of the event, if requested.
-type UserEventPayload158 struct {
-	Next struct {
-		FunctionDefaultTimeout float32 `json:"functionDefaultTimeout"`
-	} `json:"next"`
-	Previous struct {
-		FunctionDefaultTimeout *float32 `json:"functionDefaultTimeout"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload159 The payload of the event, if requested.
-type UserEventPayload159 struct {
-	Next struct {
-		FunctionDefaultMemoryType string `json:"functionDefaultMemoryType"`
-	} `json:"next"`
-	Previous struct {
-		FunctionDefaultMemoryType *string `json:"functionDefaultMemoryType"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload160 The payload of the event, if requested.
-type UserEventPayload160 struct {
-	Next struct {
-		FunctionDefaultRegions []string `json:"functionDefaultRegions"`
-	} `json:"next"`
-	Previous struct {
-		FunctionDefaultRegions *[]string `json:"functionDefaultRegions"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload161 The payload of the event, if requested.
-type UserEventPayload161 struct {
-	Next struct {
-		FunctionZeroConfigFailover UserEventPayload161NextFunctionZeroConfigFailover `json:"functionZeroConfigFailover"`
-	} `json:"next"`
-	Previous struct {
-		FunctionZeroConfigFailover *UserEventPayload161PreviousFunctionZeroConfigFailover `json:"functionZeroConfigFailover"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload161NextFunctionZeroConfigFailover defines model for UserEvent.Payload.161.Next.FunctionZeroConfigFailover.
-type UserEventPayload161NextFunctionZeroConfigFailover bool
-
-// UserEventPayload161PreviousFunctionZeroConfigFailover defines model for UserEvent.Payload.161.Previous.FunctionZeroConfigFailover.
-type UserEventPayload161PreviousFunctionZeroConfigFailover bool
-
-// UserEventPayload162 The payload of the event, if requested.
-type UserEventPayload162 struct {
-	PreviewDeploymentSuffix *string `json:"previewDeploymentSuffix"`
-	ProjectId               string  `json:"projectId"`
-	ProjectName             string  `json:"projectName"`
-}
-
-// UserEventPayload163 The payload of the event, if requested.
-type UserEventPayload163 struct {
-	NewProjectName string `json:"newProjectName"`
-	ProjectId      string `json:"projectId"`
-	ProjectName    string `json:"projectName"`
-}
-
-// UserEventPayload164 The payload of the event, if requested.
-type UserEventPayload164 struct {
-	Next struct {
-		GitProvider       UserEventPayload164NextGitProvider `json:"gitProvider"`
-		GitRepoId         string                             `json:"gitRepoId"`
-		GitRepositoryName string                             `json:"gitRepositoryName"`
-	} `json:"next"`
-	Previous *struct {
-		GitProvider       UserEventPayload164PreviousGitProvider `json:"gitProvider"`
-		GitRepoId         string                                 `json:"gitRepoId"`
-		GitRepositoryName string                                 `json:"gitRepositoryName"`
-	} `json:"previous,omitempty"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload164NextGitProvider defines model for UserEvent.Payload.164.Next.GitProvider.
-type UserEventPayload164NextGitProvider string
-
-// UserEventPayload164PreviousGitProvider defines model for UserEvent.Payload.164.Previous.GitProvider.
-type UserEventPayload164PreviousGitProvider string
-
-// UserEventPayload165 The payload of the event, if requested.
-type UserEventPayload165 struct {
-	GitProvider       UserEventPayload165GitProvider `json:"gitProvider"`
-	GitRepoId         string                         `json:"gitRepoId"`
-	GitRepositoryName string                         `json:"gitRepositoryName"`
-	ProjectId         string                         `json:"projectId"`
-	ProjectName       string                         `json:"projectName"`
-}
-
-// UserEventPayload165GitProvider defines model for UserEvent.Payload.165.GitProvider.
-type UserEventPayload165GitProvider string
-
-// UserEventPayload166 The payload of the event, if requested.
-type UserEventPayload166 struct {
-	OnPullRequest UserEventPayload166OnPullRequest `json:"onPullRequest"`
-	ProjectId     string                           `json:"projectId"`
-	ProjectName   string                           `json:"projectName"`
-}
-
-// UserEventPayload166OnPullRequest defines model for UserEvent.Payload.166.OnPullRequest.
-type UserEventPayload166OnPullRequest bool
-
-// UserEventPayload167 The payload of the event, if requested.
-type UserEventPayload167 struct {
-	OnCommit    UserEventPayload167OnCommit `json:"onCommit"`
-	ProjectId   string                      `json:"projectId"`
-	ProjectName string                      `json:"projectName"`
-}
-
-// UserEventPayload167OnCommit defines model for UserEvent.Payload.167.OnCommit.
-type UserEventPayload167OnCommit bool
-
-// UserEventPayload168 The payload of the event, if requested.
-type UserEventPayload168 struct {
-	DisableRepositoryDispatchEvents UserEventPayload168DisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents"`
-	ProjectId                       string                                             `json:"projectId"`
-	ProjectName                     string                                             `json:"projectName"`
-}
-
-// UserEventPayload168DisableRepositoryDispatchEvents defines model for UserEvent.Payload.168.DisableRepositoryDispatchEvents.
-type UserEventPayload168DisableRepositoryDispatchEvents bool
-
-// UserEventPayload169 The payload of the event, if requested.
-type UserEventPayload169 struct {
-	CreateDeployments UserEventPayload169CreateDeployments `json:"createDeployments"`
-	ProjectId         string                               `json:"projectId"`
-	ProjectName       string                               `json:"projectName"`
-}
-
-// UserEventPayload169CreateDeployments defines model for UserEvent.Payload.169.CreateDeployments.
-type UserEventPayload169CreateDeployments string
-
-// UserEventPayload170 The payload of the event, if requested.
-type UserEventPayload170 struct {
-	ProjectId              string                                     `json:"projectId"`
-	ProjectName            string                                     `json:"projectName"`
-	RequireVerifiedCommits *UserEventPayload170RequireVerifiedCommits `json:"requireVerifiedCommits"`
-}
-
-// UserEventPayload170RequireVerifiedCommits defines model for UserEvent.Payload.170.RequireVerifiedCommits.
-type UserEventPayload170RequireVerifiedCommits bool
-
-// UserEventPayload171 The payload of the event, if requested.
-type UserEventPayload171 struct {
-	RequireVerifiedCommits UserEventPayload171RequireVerifiedCommits `json:"requireVerifiedCommits"`
-}
-
-// UserEventPayload171RequireVerifiedCommits defines model for UserEvent.Payload.171.RequireVerifiedCommits.
-type UserEventPayload171RequireVerifiedCommits bool
-
-// UserEventPayload172 The payload of the event, if requested.
-type UserEventPayload172 struct {
-	DisableRepositoryDispatchEvents UserEventPayload172DisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents"`
-}
-
-// UserEventPayload172DisableRepositoryDispatchEvents defines model for UserEvent.Payload.172.DisableRepositoryDispatchEvents.
-type UserEventPayload172DisableRepositoryDispatchEvents bool
-
-// UserEventPayload173 The payload of the event, if requested.
-type UserEventPayload173 struct {
-	GitCommitStatus UserEventPayload173GitCommitStatus `json:"gitCommitStatus"`
-	ProjectId       string                             `json:"projectId"`
-	ProjectName     string                             `json:"projectName"`
-}
-
-// UserEventPayload173GitCommitStatus defines model for UserEvent.Payload.173.GitCommitStatus.
-type UserEventPayload173GitCommitStatus bool
-
-// UserEventPayload174 The payload of the event, if requested.
-type UserEventPayload174 struct {
-	GitLFS      UserEventPayload174GitLFS `json:"gitLFS"`
-	ProjectId   string                    `json:"projectId"`
-	ProjectName string                    `json:"projectName"`
-}
-
-// UserEventPayload174GitLFS defines model for UserEvent.Payload.174.GitLFS.
-type UserEventPayload174GitLFS bool
-
-// UserEventPayload175 The payload of the event, if requested.
-type UserEventPayload175 struct {
-	ConsolidatedGitCommitStatus *struct {
-		Enabled           UserEventPayload175ConsolidatedGitCommitStatusEnabled           `json:"enabled"`
-		PropagateFailures UserEventPayload175ConsolidatedGitCommitStatusPropagateFailures `json:"propagateFailures"`
-	} `json:"consolidatedGitCommitStatus"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload175ConsolidatedGitCommitStatusEnabled defines model for UserEvent.Payload.175.ConsolidatedGitCommitStatus.Enabled.
-type UserEventPayload175ConsolidatedGitCommitStatusEnabled bool
-
-// UserEventPayload175ConsolidatedGitCommitStatusPropagateFailures defines model for UserEvent.Payload.175.ConsolidatedGitCommitStatus.PropagateFailures.
-type UserEventPayload175ConsolidatedGitCommitStatusPropagateFailures bool
-
-// UserEventPayload176 The payload of the event, if requested.
-type UserEventPayload176 struct {
-	Next struct {
-		CommandForIgnoringBuildStep *string `json:"commandForIgnoringBuildStep,omitempty"`
-	} `json:"next"`
-	Previous struct {
-		CommandForIgnoringBuildStep *string `json:"commandForIgnoringBuildStep,omitempty"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload177 The payload of the event, if requested.
-type UserEventPayload177 struct {
-	ConfiguredBy       *string  `json:"configuredBy,omitempty"`
-	Domain             string   `json:"domain"`
-	GitBranch          *string  `json:"gitBranch"`
-	ProjectId          string   `json:"projectId"`
-	ProjectName        string   `json:"projectName"`
-	Redirect           *string  `json:"redirect"`
-	RedirectStatusCode *float32 `json:"redirectStatusCode"`
-	Target             string   `json:"target"`
-}
-
-// UserEventPayload178 The payload of the event, if requested.
-type UserEventPayload178 struct {
-	Domain             string   `json:"domain"`
-	ProjectId          string   `json:"projectId"`
-	ProjectName        string   `json:"projectName"`
-	Redirect           *string  `json:"redirect,omitempty"`
-	RedirectStatusCode *float32 `json:"redirectStatusCode,omitempty"`
-	Target             string   `json:"target"`
-}
-
-// UserEventPayload179 The payload of the event, if requested.
-type UserEventPayload179 struct {
-	Domain         string `json:"domain"`
-	NewProjectId   string `json:"newProjectId"`
-	NewProjectName string `json:"newProjectName"`
-	OldProjectId   string `json:"oldProjectId"`
-	OldProjectName string `json:"oldProjectName"`
-}
-
-// UserEventPayload180 The payload of the event, if requested.
-type UserEventPayload180 struct {
-	Domain             string   `json:"domain"`
-	ProjectId          string   `json:"projectId"`
-	ProjectName        string   `json:"projectName"`
-	Redirect           *string  `json:"redirect,omitempty"`
-	RedirectStatusCode *float32 `json:"redirectStatusCode,omitempty"`
-}
-
-// UserEventPayload181 The payload of the event, if requested.
-type UserEventPayload181 struct {
-	DirectoryType *string `json:"directoryType,omitempty"`
-	Projects      []struct {
-		MembershipCreatedAt float32                         `json:"membershipCreatedAt"`
-		ProjectId           string                          `json:"projectId"`
-		Role                UserEventPayload181ProjectsRole `json:"role"`
-	} `json:"projects"`
-	TeamMembership *struct {
-		Uid      string  `json:"uid"`
-		Username *string `json:"username,omitempty"`
-	} `json:"teamMembership,omitempty"`
-}
-
-// UserEventPayload181ProjectsRole defines model for UserEvent.Payload.181.Projects.Role.
-type UserEventPayload181ProjectsRole string
-
-// UserEventPayload182 The payload of the event, if requested.
-type UserEventPayload182 struct {
-	ConfiguredBy     *string `json:"configuredBy,omitempty"`
-	Domain           string  `json:"domain"`
-	PrevConfiguredBy *string `json:"prevConfiguredBy,omitempty"`
-	ProjectId        string  `json:"projectId"`
-	ProjectName      string  `json:"projectName"`
-	Target           string  `json:"target"`
-}
-
-// UserEventPayload183 The payload of the event, if requested.
-type UserEventPayload183 struct {
-	NewProjectId        *string `json:"newProjectId,omitempty"`
-	NewProjectName      string  `json:"newProjectName"`
-	OriginAccountName   string  `json:"originAccountName"`
-	PreviousProjectId   *string `json:"previousProjectId,omitempty"`
-	PreviousProjectName string  `json:"previousProjectName"`
-	TransferId          *string `json:"transferId,omitempty"`
-}
-
-// UserEventPayload184 The payload of the event, if requested.
-type UserEventPayload184 struct {
-	DestinationAccountName *string `json:"destinationAccountName"`
-	PreviousProjectId      *string `json:"previousProjectId,omitempty"`
-	ProjectName            string  `json:"projectName"`
-	TransferId             *string `json:"transferId,omitempty"`
-}
-
-// UserEventPayload185 The payload of the event, if requested.
-type UserEventPayload185 struct {
-	DestinationAccountId   string  `json:"destinationAccountId"`
-	DestinationAccountName string  `json:"destinationAccountName"`
-	OriginAccountName      string  `json:"originAccountName"`
-	ProjectId              string  `json:"projectId"`
-	ProjectName            string  `json:"projectName"`
-	TransferId             *string `json:"transferId,omitempty"`
-}
-
-// UserEventPayload186 The payload of the event, if requested.
-type UserEventPayload186 struct {
-	DestinationAccountName string  `json:"destinationAccountName"`
-	NewProjectId           *string `json:"newProjectId,omitempty"`
-	NewProjectName         string  `json:"newProjectName"`
-	PreviousProjectId      *string `json:"previousProjectId,omitempty"`
-	PreviousProjectName    string  `json:"previousProjectName"`
-	TransferId             *string `json:"transferId,omitempty"`
-}
-
-// UserEventPayload187 The payload of the event, if requested.
-type UserEventPayload187 struct {
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-	Source      string `json:"source"`
-}
-
-// UserEventPayload188 The payload of the event, if requested.
-type UserEventPayload188 struct {
-	OldOptionsAllowlist *struct {
-		Paths []struct {
-			Value string `json:"value"`
-		} `json:"paths"`
-	} `json:"oldOptionsAllowlist,omitempty"`
-	OptionsAllowlist *struct {
-		Paths []struct {
-			Value string `json:"value"`
-		} `json:"paths"`
-	} `json:"optionsAllowlist,omitempty"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload189 The payload of the event, if requested.
-type UserEventPayload189 struct {
-	OldPasswordProtection *UserEvent_Payload_189_OldPasswordProtection `json:"oldPasswordProtection"`
-	PasswordChanged       *UserEventPayload189PasswordChanged          `json:"passwordChanged,omitempty"`
-	PasswordProtection    *UserEvent_Payload_189_PasswordProtection    `json:"passwordProtection"`
-	ProjectId             *string                                      `json:"projectId,omitempty"`
-	ProjectName           *string                                      `json:"projectName,omitempty"`
-}
-
-// UserEventPayload189OldPasswordProtection0 defines model for UserEvent.Payload.189.OldPasswordProtection.0.
-type UserEventPayload189OldPasswordProtection0 struct {
-	DeploymentType UserEventPayload189OldPasswordProtection0DeploymentType `json:"deploymentType"`
-}
-
-// UserEventPayload189OldPasswordProtection0DeploymentType defines model for UserEvent.Payload.189.OldPasswordProtection.0.DeploymentType.
-type UserEventPayload189OldPasswordProtection0DeploymentType string
-
-// UserEventPayload189OldPasswordProtection1 defines model for UserEvent.Payload.189.OldPasswordProtection.1.
-type UserEventPayload189OldPasswordProtection1 string
-
-// UserEvent_Payload_189_OldPasswordProtection defines model for UserEvent.Payload.189.OldPasswordProtection.
-type UserEvent_Payload_189_OldPasswordProtection struct {
-	union json.RawMessage
-}
-
-// UserEventPayload189PasswordChanged defines model for UserEvent.Payload.189.PasswordChanged.
-type UserEventPayload189PasswordChanged bool
-
-// UserEventPayload189PasswordProtection0 defines model for UserEvent.Payload.189.PasswordProtection.0.
-type UserEventPayload189PasswordProtection0 struct {
-	DeploymentType UserEventPayload189PasswordProtection0DeploymentType `json:"deploymentType"`
-}
-
-// UserEventPayload189PasswordProtection0DeploymentType defines model for UserEvent.Payload.189.PasswordProtection.0.DeploymentType.
-type UserEventPayload189PasswordProtection0DeploymentType string
-
-// UserEventPayload189PasswordProtection1 defines model for UserEvent.Payload.189.PasswordProtection.1.
-type UserEventPayload189PasswordProtection1 string
-
-// UserEvent_Payload_189_PasswordProtection defines model for UserEvent.Payload.189.PasswordProtection.
-type UserEvent_Payload_189_PasswordProtection struct {
-	union json.RawMessage
-}
-
-// UserEventPayload190 The payload of the event, if requested.
-type UserEventPayload190 struct {
-	Next []struct {
-		// EnableBuilds Explicit opt-in; missing values are false.
-		EnableBuilds *UserEventPayload190NextEnableBuilds `json:"enableBuilds,omitempty"`
-
-		// EnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
-		EnableFunctions *UserEventPayload190NextEnableFunctions `json:"enableFunctions,omitempty"`
-		EnvId           UserEvent_Payload_190_Next_EnvId        `json:"envId"`
-		PerimeterId     string                                  `json:"perimeterId"`
-	} `json:"next"`
-	Previous []struct {
-		// EnableBuilds Explicit opt-in; missing values are false.
-		EnableBuilds *UserEventPayload190PreviousEnableBuilds `json:"enableBuilds,omitempty"`
-
-		// EnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
-		EnableFunctions *UserEventPayload190PreviousEnableFunctions `json:"enableFunctions,omitempty"`
-		EnvId           UserEvent_Payload_190_Previous_EnvId        `json:"envId"`
-		PerimeterId     string                                      `json:"perimeterId"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload190NextEnableBuilds Explicit opt-in; missing values are false.
-type UserEventPayload190NextEnableBuilds bool
-
-// UserEventPayload190NextEnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
-type UserEventPayload190NextEnableFunctions bool
-
-// UserEventPayload190NextEnvId0 defines model for UserEvent.Payload.190.Next.EnvId.0.
-type UserEventPayload190NextEnvId0 = string
-
-// UserEventPayload190NextEnvId1 defines model for UserEvent.Payload.190.Next.EnvId.1.
-type UserEventPayload190NextEnvId1 string
-
-// UserEvent_Payload_190_Next_EnvId defines model for UserEvent.Payload.190.Next.EnvId.
-type UserEvent_Payload_190_Next_EnvId struct {
-	union json.RawMessage
-}
-
-// UserEventPayload190PreviousEnableBuilds Explicit opt-in; missing values are false.
-type UserEventPayload190PreviousEnableBuilds bool
-
-// UserEventPayload190PreviousEnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
-type UserEventPayload190PreviousEnableFunctions bool
-
-// UserEventPayload190PreviousEnvId0 defines model for UserEvent.Payload.190.Previous.EnvId.0.
-type UserEventPayload190PreviousEnvId0 = string
-
-// UserEventPayload190PreviousEnvId1 defines model for UserEvent.Payload.190.Previous.EnvId.1.
-type UserEventPayload190PreviousEnvId1 string
-
-// UserEvent_Payload_190_Previous_EnvId defines model for UserEvent.Payload.190.Previous.EnvId.
-type UserEvent_Payload_190_Previous_EnvId struct {
-	union json.RawMessage
-}
-
-// UserEventPayload191 The payload of the event, if requested.
-type UserEventPayload191 struct {
-	Consent     UserEventPayload191Consent `json:"consent"`
-	ProjectId   *string                    `json:"projectId,omitempty"`
-	ProjectName string                     `json:"projectName"`
-}
-
-// UserEventPayload191Consent defines model for UserEvent.Payload.191.Consent.
-type UserEventPayload191Consent string
-
-// UserEventPayload192 The payload of the event, if requested.
-type UserEventPayload192 struct {
-	ProjectId                  string                                        `json:"projectId"`
-	ProjectName                string                                        `json:"projectName"`
-	RemoveVercelRequestHeaders UserEventPayload192RemoveVercelRequestHeaders `json:"removeVercelRequestHeaders"`
-}
-
-// UserEventPayload192RemoveVercelRequestHeaders defines model for UserEvent.Payload.192.RemoveVercelRequestHeaders.
-type UserEventPayload192RemoveVercelRequestHeaders bool
-
-// UserEventPayload193 The payload of the event, if requested.
-type UserEventPayload193 struct {
-	DeploymentId     string `json:"deploymentId"`
-	ProjectAccountId string `json:"projectAccountId"`
-	ProjectId        string `json:"projectId"`
-	ProjectName      string `json:"projectName"`
-
-	// RollbackDescription Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to details of the rollback.
-	RollbackDescription *struct {
-		// CreatedAt Timestamp of when the rollback was requested.
-		CreatedAt float32 `json:"createdAt"`
-
-		// Description User-supplied explanation of why they rolled back the project. Limited to 250 characters.
-		Description string                                               `json:"description"`
-		Principal   *UserEvent_Payload_193_RollbackDescription_Principal `json:"principal,omitempty"`
-
-		// UserId The ID of the user who rolled back the project, when the principal was a user.
-		UserId *string `json:"userId,omitempty"`
-
-		// Username The username of the user who rolled back the project, when the principal was a user.
-		Username *string `json:"username,omitempty"`
-	} `json:"rollbackDescription,omitempty"`
-}
-
-// UserEventPayload193RollbackDescriptionPrincipal0 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload193RollbackDescriptionPrincipal0 struct {
-	Project struct {
-		Id string `json:"id"`
-	} `json:"project"`
-	Type UserEventPayload193RollbackDescriptionPrincipal0Type `json:"type"`
-}
-
-// UserEventPayload193RollbackDescriptionPrincipal0Type defines model for UserEvent.Payload.193.RollbackDescription.Principal.0.Type.
-type UserEventPayload193RollbackDescriptionPrincipal0Type string
-
-// UserEventPayload193RollbackDescriptionPrincipal1 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload193RollbackDescriptionPrincipal1 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type UserEventPayload193RollbackDescriptionPrincipal1Type `json:"type"`
-}
-
-// UserEventPayload193RollbackDescriptionPrincipal1Type defines model for UserEvent.Payload.193.RollbackDescription.Principal.1.Type.
-type UserEventPayload193RollbackDescriptionPrincipal1Type string
-
-// UserEventPayload193RollbackDescriptionPrincipal2 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload193RollbackDescriptionPrincipal2 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type UserEventPayload193RollbackDescriptionPrincipal2Type `json:"type"`
-}
-
-// UserEventPayload193RollbackDescriptionPrincipal2Type defines model for UserEvent.Payload.193.RollbackDescription.Principal.2.Type.
-type UserEventPayload193RollbackDescriptionPrincipal2Type string
-
-// UserEventPayload193RollbackDescriptionPrincipal3 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload193RollbackDescriptionPrincipal3 struct {
-	Type UserEventPayload193RollbackDescriptionPrincipal3Type `json:"type"`
-}
-
-// UserEventPayload193RollbackDescriptionPrincipal3Type defines model for UserEvent.Payload.193.RollbackDescription.Principal.3.Type.
-type UserEventPayload193RollbackDescriptionPrincipal3Type string
-
-// UserEventPayload193RollbackDescriptionPrincipal4 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload193RollbackDescriptionPrincipal4 struct {
-	Type UserEventPayload193RollbackDescriptionPrincipal4Type `json:"type"`
-	User struct {
-		Id string `json:"id"`
-	} `json:"user"`
-	Via *UserEvent_Payload_193_RollbackDescription_Principal_4_Via `json:"via"`
-}
-
-// UserEventPayload193RollbackDescriptionPrincipal4Type defines model for UserEvent.Payload.193.RollbackDescription.Principal.4.Type.
-type UserEventPayload193RollbackDescriptionPrincipal4Type string
-
-// UserEventPayload193RollbackDescriptionPrincipal4Via0 Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance — those live on `auth.token`, not on the principal.
-type UserEventPayload193RollbackDescriptionPrincipal4Via0 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type UserEventPayload193RollbackDescriptionPrincipal4Via0Type `json:"type"`
-}
-
-// UserEventPayload193RollbackDescriptionPrincipal4Via0Type defines model for UserEvent.Payload.193.RollbackDescription.Principal.4.Via.0.Type.
-type UserEventPayload193RollbackDescriptionPrincipal4Via0Type string
-
-// UserEventPayload193RollbackDescriptionPrincipal4Via1 Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance — those live on `auth.token`, not on the principal.
-type UserEventPayload193RollbackDescriptionPrincipal4Via1 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type UserEventPayload193RollbackDescriptionPrincipal4Via1Type `json:"type"`
-}
-
-// UserEventPayload193RollbackDescriptionPrincipal4Via1Type defines model for UserEvent.Payload.193.RollbackDescription.Principal.4.Via.1.Type.
-type UserEventPayload193RollbackDescriptionPrincipal4Via1Type string
-
-// UserEvent_Payload_193_RollbackDescription_Principal_4_Via defines model for UserEvent.Payload.193.RollbackDescription.Principal.4.Via.
-type UserEvent_Payload_193_RollbackDescription_Principal_4_Via struct {
-	union json.RawMessage
-}
-
-// UserEvent_Payload_193_RollbackDescription_Principal defines model for UserEvent.Payload.193.RollbackDescription.Principal.
-type UserEvent_Payload_193_RollbackDescription_Principal struct {
-	union json.RawMessage
-}
-
-// UserEventPayload194 The payload of the event, if requested.
-type UserEventPayload194 struct {
-	ProjectId          string  `json:"projectId"`
-	ProjectName        string  `json:"projectName"`
-	TargetDeploymentId *string `json:"targetDeploymentId,omitempty"`
-}
-
-// UserEventPayload195 The payload of the event, if requested.
-type UserEventPayload195 struct {
-	NewTargetPercentage *float32 `json:"newTargetPercentage,omitempty"`
-	ProjectId           string   `json:"projectId"`
-	ProjectName         string   `json:"projectName"`
-	TargetDeploymentId  *string  `json:"targetDeploymentId,omitempty"`
-}
-
-// UserEventPayload196 The payload of the event, if requested.
-type UserEventPayload196 struct {
-	FailoverRegions *[]string `json:"failoverRegions,omitempty"`
-	ProjectId       string    `json:"projectId"`
-	ProjectName     string    `json:"projectName"`
-	Region          *string   `json:"region,omitempty"`
-}
-
-// UserEventPayload197 The payload of the event, if requested.
-type UserEventPayload197 struct {
-	Next struct {
-		IssuerMode UserEventPayload197NextIssuerMode `json:"issuerMode"`
-	} `json:"next"`
-	Previous struct {
-		IssuerMode *UserEventPayload197PreviousIssuerMode `json:"issuerMode,omitempty"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload197NextIssuerMode defines model for UserEvent.Payload.197.Next.IssuerMode.
-type UserEventPayload197NextIssuerMode string
-
-// UserEventPayload197PreviousIssuerMode defines model for UserEvent.Payload.197.Previous.IssuerMode.
-type UserEventPayload197PreviousIssuerMode string
-
-// UserEventPayload198 The payload of the event, if requested.
-type UserEventPayload198 struct {
-	CustomerSupportCodeVisibility UserEventPayload198CustomerSupportCodeVisibility `json:"customerSupportCodeVisibility"`
-	ProjectId                     string                                           `json:"projectId"`
-	ProjectName                   string                                           `json:"projectName"`
-}
-
-// UserEventPayload198CustomerSupportCodeVisibility defines model for UserEvent.Payload.198.CustomerSupportCodeVisibility.
-type UserEventPayload198CustomerSupportCodeVisibility bool
-
-// UserEventPayload199 The payload of the event, if requested.
-type UserEventPayload199 struct {
-	GitForkProtection UserEventPayload199GitForkProtection `json:"gitForkProtection"`
-	ProjectId         string                               `json:"projectId"`
-	ProjectName       string                               `json:"projectName"`
-}
-
-// UserEventPayload199GitForkProtection defines model for UserEvent.Payload.199.GitForkProtection.
-type UserEventPayload199GitForkProtection bool
-
-// UserEventPayload200 The payload of the event, if requested.
-type UserEventPayload200 struct {
-	ProjectId           string                                 `json:"projectId"`
-	ProjectName         string                                 `json:"projectName"`
-	ProtectedSourcemaps UserEventPayload200ProtectedSourcemaps `json:"protectedSourcemaps"`
-}
-
-// UserEventPayload200ProtectedSourcemaps defines model for UserEvent.Payload.200.ProtectedSourcemaps.
-type UserEventPayload200ProtectedSourcemaps bool
-
-// UserEventPayload201 The payload of the event, if requested.
-type UserEventPayload201 struct {
-	InheritDeploymentProtection UserEventPayload201InheritDeploymentProtection `json:"inheritDeploymentProtection"`
-	ProjectId                   string                                         `json:"projectId"`
-	ProjectName                 string                                         `json:"projectName"`
-}
-
-// UserEventPayload201InheritDeploymentProtection defines model for UserEvent.Payload.201.InheritDeploymentProtection.
-type UserEventPayload201InheritDeploymentProtection bool
-
-// UserEventPayload202 The payload of the event, if requested.
-type UserEventPayload202 struct {
-	ProjectId    string                          `json:"projectId"`
-	ProjectName  string                          `json:"projectName"`
-	PublicSource UserEventPayload202PublicSource `json:"publicSource"`
-}
-
-// UserEventPayload202PublicSource defines model for UserEvent.Payload.202.PublicSource.
-type UserEventPayload202PublicSource bool
-
-// UserEventPayload203 The payload of the event, if requested.
-type UserEventPayload203 struct {
-	Next struct {
-		Expiration           *string `json:"expiration,omitempty"`
-		ExpirationCanceled   *string `json:"expirationCanceled,omitempty"`
-		ExpirationErrored    *string `json:"expirationErrored,omitempty"`
-		ExpirationProduction *string `json:"expirationProduction,omitempty"`
-	} `json:"next"`
-	Previous struct {
-		Expiration           *string `json:"expiration,omitempty"`
-		ExpirationCanceled   *string `json:"expirationCanceled,omitempty"`
-		ExpirationErrored    *string `json:"expirationErrored,omitempty"`
-		ExpirationProduction *string `json:"expirationProduction,omitempty"`
-	} `json:"previous"`
-	ProjectId   *string `json:"projectId,omitempty"`
-	ProjectName *string `json:"projectName,omitempty"`
-}
-
-// UserEventPayload204 The payload of the event, if requested.
-type UserEventPayload204 struct {
-	Next struct {
-		SkewProtectionBoundaryAt float32 `json:"skewProtectionBoundaryAt"`
-	} `json:"next"`
-	Previous struct {
-		SkewProtectionBoundaryAt *float32 `json:"skewProtectionBoundaryAt,omitempty"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload205 The payload of the event, if requested.
-type UserEventPayload205 struct {
-	Next struct {
-		SkewProtectionMaxAge float32 `json:"skewProtectionMaxAge"`
-	} `json:"next"`
-	Previous struct {
-		SkewProtectionMaxAge *float32 `json:"skewProtectionMaxAge,omitempty"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload206 The payload of the event, if requested.
-type UserEventPayload206 struct {
-	Next struct {
-		SkewProtectionAllowedDomains []string `json:"skewProtectionAllowedDomains"`
-	} `json:"next"`
-	Previous struct {
-		SkewProtectionAllowedDomains *[]string `json:"skewProtectionAllowedDomains,omitempty"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload207 The payload of the event, if requested.
-type UserEventPayload207 struct {
-	OldSsoProtection *UserEvent_Payload_207_OldSsoProtection `json:"oldSsoProtection"`
-	ProjectId        *string                                 `json:"projectId,omitempty"`
-	ProjectName      *string                                 `json:"projectName,omitempty"`
-	SsoProtection    *UserEvent_Payload_207_SsoProtection    `json:"ssoProtection"`
-}
-
-// UserEventPayload207OldSsoProtection0 defines model for UserEvent.Payload.207.OldSsoProtection.0.
-type UserEventPayload207OldSsoProtection0 struct {
-	April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload207OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-	Cve55182MigrationAppliedFrom                  *UserEventPayload207OldSsoProtection0Cve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-	DeploymentType                                UserEventPayload207OldSsoProtection0DeploymentType                                 `json:"deploymentType"`
-}
-
-// UserEventPayload207OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.207.OldSsoProtection.0.April2026SecurityIncidentMigrationAppliedFrom.
-type UserEventPayload207OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom string
-
-// UserEventPayload207OldSsoProtection0Cve55182MigrationAppliedFrom defines model for UserEvent.Payload.207.OldSsoProtection.0.Cve55182MigrationAppliedFrom.
-type UserEventPayload207OldSsoProtection0Cve55182MigrationAppliedFrom string
-
-// UserEventPayload207OldSsoProtection0DeploymentType defines model for UserEvent.Payload.207.OldSsoProtection.0.DeploymentType.
-type UserEventPayload207OldSsoProtection0DeploymentType string
-
-// UserEventPayload207OldSsoProtection1 defines model for UserEvent.Payload.207.OldSsoProtection.1.
-type UserEventPayload207OldSsoProtection1 string
-
-// UserEvent_Payload_207_OldSsoProtection defines model for UserEvent.Payload.207.OldSsoProtection.
-type UserEvent_Payload_207_OldSsoProtection struct {
-	union json.RawMessage
-}
-
-// UserEventPayload207SsoProtection0 defines model for UserEvent.Payload.207.SsoProtection.0.
-type UserEventPayload207SsoProtection0 struct {
-	April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload207SsoProtection0April2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-	Cve55182MigrationAppliedFrom                  *UserEventPayload207SsoProtection0Cve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-	DeploymentType                                UserEventPayload207SsoProtection0DeploymentType                                 `json:"deploymentType"`
-}
-
-// UserEventPayload207SsoProtection0April2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.207.SsoProtection.0.April2026SecurityIncidentMigrationAppliedFrom.
-type UserEventPayload207SsoProtection0April2026SecurityIncidentMigrationAppliedFrom string
-
-// UserEventPayload207SsoProtection0Cve55182MigrationAppliedFrom defines model for UserEvent.Payload.207.SsoProtection.0.Cve55182MigrationAppliedFrom.
-type UserEventPayload207SsoProtection0Cve55182MigrationAppliedFrom string
-
-// UserEventPayload207SsoProtection0DeploymentType defines model for UserEvent.Payload.207.SsoProtection.0.DeploymentType.
-type UserEventPayload207SsoProtection0DeploymentType string
-
-// UserEventPayload207SsoProtection1 defines model for UserEvent.Payload.207.SsoProtection.1.
-type UserEventPayload207SsoProtection1 string
-
-// UserEvent_Payload_207_SsoProtection defines model for UserEvent.Payload.207.SsoProtection.
-type UserEvent_Payload_207_SsoProtection struct {
-	union json.RawMessage
-}
-
-// UserEventPayload208 The payload of the event, if requested.
-type UserEventPayload208 struct {
-	Next struct {
-		Project struct {
-			Id        *string `json:"id,omitempty"`
-			StaticIps struct {
-				BuildRegion *string                                        `json:"buildRegion,omitempty"`
-				Builds      *UserEventPayload208NextProjectStaticIpsBuilds `json:"builds,omitempty"`
-				Enabled     UserEventPayload208NextProjectStaticIpsEnabled `json:"enabled"`
-				Regions     *[]string                                      `json:"regions,omitempty"`
-			} `json:"staticIps"`
-		} `json:"project"`
-	} `json:"next"`
-	Previous struct {
-		Project struct {
-			Id        *string `json:"id,omitempty"`
-			StaticIps struct {
-				BuildRegion *string                                            `json:"buildRegion,omitempty"`
-				Builds      *UserEventPayload208PreviousProjectStaticIpsBuilds `json:"builds,omitempty"`
-				Enabled     UserEventPayload208PreviousProjectStaticIpsEnabled `json:"enabled"`
-				Regions     *[]string                                          `json:"regions,omitempty"`
-			} `json:"staticIps"`
-		} `json:"project"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload208NextProjectStaticIpsBuilds defines model for UserEvent.Payload.208.Next.Project.StaticIps.Builds.
-type UserEventPayload208NextProjectStaticIpsBuilds bool
-
-// UserEventPayload208NextProjectStaticIpsEnabled defines model for UserEvent.Payload.208.Next.Project.StaticIps.Enabled.
-type UserEventPayload208NextProjectStaticIpsEnabled bool
-
-// UserEventPayload208PreviousProjectStaticIpsBuilds defines model for UserEvent.Payload.208.Previous.Project.StaticIps.Builds.
-type UserEventPayload208PreviousProjectStaticIpsBuilds bool
-
-// UserEventPayload208PreviousProjectStaticIpsEnabled defines model for UserEvent.Payload.208.Previous.Project.StaticIps.Enabled.
-type UserEventPayload208PreviousProjectStaticIpsEnabled bool
-
-// UserEventPayload209 The payload of the event, if requested.
-type UserEventPayload209 struct {
-	AddedAddresses   *[]string                         `json:"addedAddresses,omitempty"`
-	OldTrustedIps    *UserEventPayload209OldTrustedIps `json:"oldTrustedIps,omitempty"`
-	ProjectId        string                            `json:"projectId"`
-	ProjectName      string                            `json:"projectName"`
-	RemovedAddresses *[]string                         `json:"removedAddresses,omitempty"`
-	TrustedIps       *UserEventPayload209TrustedIps    `json:"trustedIps,omitempty"`
-}
-
-// UserEventPayload209OldTrustedIps defines model for UserEvent.Payload.209.OldTrustedIps.
-type UserEventPayload209OldTrustedIps string
-
-// UserEventPayload209TrustedIps defines model for UserEvent.Payload.209.TrustedIps.
-type UserEventPayload209TrustedIps string
-
-// UserEventPayload210 The payload of the event, if requested.
-type UserEventPayload210 struct {
-	AddedProjects []struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-	} `json:"addedProjects"`
-	AddedProviders               []string                                         `json:"addedProviders"`
-	EnableVercelCiSameRepository *UserEventPayload210EnableVercelCiSameRepository `json:"enableVercelCiSameRepository,omitempty"`
-	ProjectId                    string                                           `json:"projectId"`
-	ProjectName                  string                                           `json:"projectName"`
-	RemovedProjects              []struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-	} `json:"removedProjects"`
-	RemovedProviders []string `json:"removedProviders"`
-}
-
-// UserEventPayload210EnableVercelCiSameRepository defines model for UserEvent.Payload.210.EnableVercelCiSameRepository.
-type UserEventPayload210EnableVercelCiSameRepository bool
-
-// UserEventPayload211 The payload of the event, if requested.
-type UserEventPayload211 struct {
-	Alias       string  `json:"alias"`
-	ProjectId   *string `json:"projectId,omitempty"`
-	SandboxId   *string `json:"sandboxId,omitempty"`
-	SandboxName string  `json:"sandboxName"`
-}
-
-// UserEventPayload212 The payload of the event, if requested.
-type UserEventPayload212 struct {
-	Instances float32 `json:"instances"`
-	Url       string  `json:"url"`
-}
-
-// UserEventPayload213 The payload of the event, if requested.
-type UserEventPayload213 struct {
-	Email    string                      `json:"email"`
-	Verified UserEventPayload213Verified `json:"verified"`
-}
-
-// UserEventPayload213Verified defines model for UserEvent.Payload.213.Verified.
-type UserEventPayload213Verified bool
-
-// UserEventPayload214 The payload of the event, if requested.
-type UserEventPayload214 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload214ActorType `json:"actorType"`
-	Email     string                       `json:"email"`
-	Verified  UserEventPayload214Verified  `json:"verified"`
-}
-
-// UserEventPayload214ActorType defines model for UserEvent.Payload.214.ActorType.
-type UserEventPayload214ActorType string
-
-// UserEventPayload214Verified defines model for UserEvent.Payload.214.Verified.
-type UserEventPayload214Verified bool
-
-// UserEventPayload215 The payload of the event, if requested.
-type UserEventPayload215 struct {
-	Email string `json:"email"`
-}
-
-// UserEventPayload216 The payload of the event, if requested.
-type UserEventPayload216 struct {
-	Name UserEvent_Payload_216_Name `json:"name"`
-	Uid  string                     `json:"uid"`
-}
-
-// UserEventPayload216Name0 defines model for UserEvent.Payload.216.Name.0.
-type UserEventPayload216Name0 = string
-
-// UserEventPayload216Name1 defines model for UserEvent.Payload.216.Name.1.
-type UserEventPayload216Name1 struct {
-	Name string `json:"name"`
-}
-
-// UserEvent_Payload_216_Name defines model for UserEvent.Payload.216.Name.
-type UserEvent_Payload_216_Name struct {
-	union json.RawMessage
-}
-
-// UserEventPayload217 The payload of the event, if requested.
-type UserEventPayload217 struct {
-	NewName string  `json:"newName"`
-	OldName string  `json:"oldName"`
-	Uid     *string `json:"uid,omitempty"`
-}
-
-// UserEventPayload218 The payload of the event, if requested.
-type UserEventPayload218 struct {
-	Enabled        UserEventPayload218Enabled `json:"enabled"`
-	FirstEnabledAt *float32                   `json:"firstEnabledAt,omitempty"`
-	ProjectId      *string                    `json:"projectId,omitempty"`
-	ProjectName    *string                    `json:"projectName,omitempty"`
-	UpdatedAt      float32                    `json:"updatedAt"`
-}
-
-// UserEventPayload218Enabled defines model for UserEvent.Payload.218.Enabled.
-type UserEventPayload218Enabled bool
-
-// UserEventPayload219 The payload of the event, if requested.
-type UserEventPayload219 struct {
-	Bio string `json:"bio"`
-}
-
-// UserEventPayload220 The payload of the event, if requested.
-type UserEventPayload220 struct {
-	Max          float32 `json:"max"`
-	Min          float32 `json:"min"`
-	ScalingRules map[string]struct {
-		Max float32 `json:"max"`
-		Min float32 `json:"min"`
-	} `json:"scalingRules"`
-	Url string `json:"url"`
-}
-
-// UserEventPayload221 The payload of the event, if requested.
-type UserEventPayload221 struct {
-	AnalyticsId *string `json:"analyticsId,omitempty"`
-	Previous    struct {
-		SampleRatePercent   *float32 `json:"sampleRatePercent"`
-		SpendLimitInDollars *float32 `json:"spendLimitInDollars"`
-	} `json:"previous"`
-	ProjectId           *string  `json:"projectId,omitempty"`
-	ProjectName         *string  `json:"projectName,omitempty"`
-	SampleRatePercent   *float32 `json:"sampleRatePercent"`
-	SpendLimitInDollars *float32 `json:"spendLimitInDollars"`
-}
-
-// UserEventPayload222 The payload of the event, if requested.
-type UserEventPayload222 struct {
-	StoreType UserEventPayload222StoreType `json:"storeType"`
-}
-
-// UserEventPayload222StoreType defines model for UserEvent.Payload.222.StoreType.
-type UserEventPayload222StoreType string
-
-// UserEventPayload223 The payload of the event, if requested.
-type UserEventPayload223 struct {
-	Access                *UserEventPayload223Access `json:"access,omitempty"`
-	ComputeUnitsMax       *float32                   `json:"computeUnitsMax,omitempty"`
-	ComputeUnitsMin       *float32                   `json:"computeUnitsMin,omitempty"`
-	Id                    string                     `json:"id"`
-	Name                  *string                    `json:"name,omitempty"`
-	SuspendTimeoutSeconds *float32                   `json:"suspendTimeoutSeconds,omitempty"`
-	Type                  UserEventPayload223Type    `json:"type"`
-}
-
-// UserEventPayload223Access defines model for UserEvent.Payload.223.Access.
-type UserEventPayload223Access string
-
-// UserEventPayload223Type defines model for UserEvent.Payload.223.Type.
-type UserEventPayload223Type string
-
-// UserEventPayload224 The payload of the event, if requested.
-type UserEventPayload224 struct {
-	OwnerId *string `json:"ownerId,omitempty"`
-	Store   struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-	} `json:"store"`
-}
-
-// UserEventPayload225 The payload of the event, if requested.
-type UserEventPayload225 struct {
-	Access                *UserEventPayload225Access `json:"access,omitempty"`
-	ComputeUnitsMax       *float32                   `json:"computeUnitsMax,omitempty"`
-	ComputeUnitsMin       *float32                   `json:"computeUnitsMin,omitempty"`
-	Id                    string                     `json:"id"`
-	Locked                UserEventPayload225Locked  `json:"locked"`
-	Name                  *string                    `json:"name,omitempty"`
-	SuspendTimeoutSeconds *float32                   `json:"suspendTimeoutSeconds,omitempty"`
-	Type                  UserEventPayload225Type    `json:"type"`
-}
-
-// UserEventPayload225Access defines model for UserEvent.Payload.225.Access.
-type UserEventPayload225Access string
-
-// UserEventPayload225Locked defines model for UserEvent.Payload.225.Locked.
-type UserEventPayload225Locked bool
-
-// UserEventPayload225Type defines model for UserEvent.Payload.225.Type.
-type UserEventPayload225Type string
-
-// UserEventPayload226 The payload of the event, if requested.
-type UserEventPayload226 struct {
-	ActorId    *string                       `json:"actorId,omitempty"`
-	ActorType  *UserEventPayload226ActorType `json:"actorType,omitempty"`
-	CaseNumber *string                       `json:"caseNumber,omitempty"`
-	Client     *string                       `json:"client,omitempty"`
-	Reason     *string                       `json:"reason,omitempty"`
-}
-
-// UserEventPayload226ActorType defines model for UserEvent.Payload.226.ActorType.
-type UserEventPayload226ActorType string
-
-// UserEventPayload227 The payload of the event, if requested.
-type UserEventPayload227 struct {
-	Slug string `json:"slug"`
-}
-
-// UserEventPayload228 The payload of the event, if requested.
-type UserEventPayload228 struct {
-	ActorName *string                       `json:"actorName,omitempty"`
-	ActorType *UserEventPayload228ActorType `json:"actorType,omitempty"`
-	Disabled  *UserEventPayload228Disabled  `json:"disabled,omitempty"`
-}
-
-// UserEventPayload228ActorType defines model for UserEvent.Payload.228.ActorType.
-type UserEventPayload228ActorType string
-
-// UserEventPayload228Disabled defines model for UserEvent.Payload.228.Disabled.
-type UserEventPayload228Disabled bool
-
-// UserEventPayload229 The payload of the event, if requested.
-type UserEventPayload229 struct {
-	IsSystemInitiated *UserEventPayload229IsSystemInitiated `json:"isSystemInitiated,omitempty"`
-	Next              *UserEventPayload229Next              `json:"next,omitempty"`
-	Previous          *UserEventPayload229Previous          `json:"previous,omitempty"`
-	Reason            *UserEventPayload229Reason            `json:"reason,omitempty"`
-}
-
-// UserEventPayload229IsSystemInitiated defines model for UserEvent.Payload.229.IsSystemInitiated.
-type UserEventPayload229IsSystemInitiated bool
-
-// UserEventPayload229Next defines model for UserEvent.Payload.229.Next.
-type UserEventPayload229Next string
-
-// UserEventPayload229Previous defines model for UserEvent.Payload.229.Previous.
-type UserEventPayload229Previous string
-
-// UserEventPayload229Reason defines model for UserEvent.Payload.229.Reason.
-type UserEventPayload229Reason string
-
-// UserEventPayload230 The payload of the event, if requested.
-type UserEventPayload230 struct {
-	By      string  `json:"by"`
-	ByUid   *string `json:"byUid,omitempty"`
-	Reasons *[]struct {
-		Description string `json:"description"`
-		Slug        string `json:"slug"`
-	} `json:"reasons,omitempty"`
-	RemovedMemberCount *float32 `json:"removedMemberCount,omitempty"`
-	RemovedUsers       *map[string]struct {
-		Confirmed   UserEventPayload230RemovedUsersConfirmed `json:"confirmed"`
-		ConfirmedAt *float32                                 `json:"confirmedAt,omitempty"`
-		Role        UserEventPayload230RemovedUsersRole      `json:"role"`
-	} `json:"removedUsers,omitempty"`
-	Slug      string   `json:"slug"`
-	TeamId    string   `json:"teamId"`
-	Timestamp *float32 `json:"timestamp,omitempty"`
-}
-
-// UserEventPayload230RemovedUsersConfirmed defines model for UserEvent.Payload.230.RemovedUsers.Confirmed.
-type UserEventPayload230RemovedUsersConfirmed bool
-
-// UserEventPayload230RemovedUsersRole defines model for UserEvent.Payload.230.RemovedUsers.Role.
-type UserEventPayload230RemovedUsersRole string
-
-// UserEventPayload231 The payload of the event, if requested.
-type UserEventPayload231 struct {
-	Domain  *string                    `json:"domain,omitempty"`
-	Enabled UserEventPayload231Enabled `json:"enabled"`
-}
-
-// UserEventPayload231Enabled defines model for UserEvent.Payload.231.Enabled.
-type UserEventPayload231Enabled bool
-
-// UserEventPayload232 The payload of the event, if requested.
-type UserEventPayload232 struct {
-	Enabled     *UserEventPayload232Enabled    `json:"enabled"`
-	Environment UserEventPayload232Environment `json:"environment"`
-	ProjectId   string                         `json:"projectId"`
-	ProjectName string                         `json:"projectName"`
-}
-
-// UserEventPayload232Enabled defines model for UserEvent.Payload.232.Enabled.
-type UserEventPayload232Enabled bool
-
-// UserEventPayload232Environment defines model for UserEvent.Payload.232.Environment.
-type UserEventPayload232Environment string
-
-// UserEventPayload233 The payload of the event, if requested.
-type UserEventPayload233 struct {
-	Enabled     UserEventPayload233Enabled     `json:"enabled"`
-	Environment UserEventPayload233Environment `json:"environment"`
-}
-
-// UserEventPayload233Enabled defines model for UserEvent.Payload.233.Enabled.
-type UserEventPayload233Enabled string
-
-// UserEventPayload233Environment defines model for UserEvent.Payload.233.Environment.
-type UserEventPayload233Environment string
-
-// UserEventPayload234 The payload of the event, if requested.
-type UserEventPayload234 struct {
-	EmailDomain *string `json:"emailDomain,omitempty"`
-}
-
-// UserEventPayload235 The payload of the event, if requested.
-type UserEventPayload235 struct {
-	BitbucketUsername *string `json:"bitbucketUsername,omitempty"`
-	GitUsername       *string `json:"gitUsername,omitempty"`
-	GithubUsername    *string `json:"githubUsername,omitempty"`
-	GitlabUsername    *string `json:"gitlabUsername,omitempty"`
-	TeamId            *string `json:"teamId,omitempty"`
-	TeamName          string  `json:"teamName"`
-	UpdatedUid        *string `json:"updatedUid,omitempty"`
-	Username          *string `json:"username,omitempty"`
-}
-
-// UserEventPayload236 The payload of the event, if requested.
-type UserEventPayload236 struct {
-	// Automated Whether the removal was system-initiated rather than human-initiated.
-	Automated         *UserEventPayload236Automated `json:"automated,omitempty"`
-	BitbucketUsername *string                       `json:"bitbucketUsername,omitempty"`
-	DeletedUid        *string                       `json:"deletedUid,omitempty"`
-	DeletedUser       *struct {
-		Email    string `json:"email"`
-		Username string `json:"username"`
-	} `json:"deletedUser,omitempty"`
-	DirectoryType  *string                          `json:"directoryType,omitempty"`
-	GithubUsername *string                          `json:"githubUsername,omitempty"`
-	GitlabUsername *string                          `json:"gitlabUsername,omitempty"`
-	NewPlan        *UserEventPayload236NewPlan      `json:"newPlan,omitempty"`
-	PreviousPlan   *UserEventPayload236PreviousPlan `json:"previousPlan,omitempty"`
-
-	// Reason Why the member was removed. When removed due to a plan downgrade, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `trial_expired`, `user_downgrade`).
-	Reason *string                  `json:"reason,omitempty"`
-	Role   *UserEventPayload236Role `json:"role,omitempty"`
 }
