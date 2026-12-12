@@ -10,6 +10,26 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListVercelCiJobRunsResponse) GetJSON200() *struct {
+	JobRuns []struct {
+		Attempt   float32 `json:"attempt"`
+		Completed *struct {
+			CompletedAt float32                                                             `json:"completedAt"`
+			Conclusion  ListVercelCiJobRuns200JSONResponseBody_JobRuns_Completed_Conclusion `json:"conclusion"`
+		} `json:"completed,omitempty"`
+		CreatedAt         float32 `json:"createdAt"`
+		InvocationAttempt float32 `json:"invocationAttempt"`
+		InvocationId      string  `json:"invocationId"`
+		JobDefinitionId   string  `json:"jobDefinitionId"`
+		Started           *struct {
+			StartedAt float32 `json:"startedAt"`
+		} `json:"started,omitempty"`
+	} `json:"jobRuns"`
+} {
+	return r.JSON200
+}
+
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r ListVercelCiJobRunsResponse) GetJSON401() *struct {
 	Error struct {

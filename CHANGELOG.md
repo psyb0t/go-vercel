@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.48.0, 2026-12-12
+
+- Breaking: `UserEventPayload533.Set` and `UserEventPayload533.UnmarshalJSON` are removed. Many numbered `UserEventPayload` types lose fields and enum constants, for example `UserEventPayload324.Mode`, `UserEventPayload324.FailureMode`, `UserEventPayload329.ActorType` and `UserEventPayload334.ChangedFields`. `UserEventPayload330` is no longer comparable and `UserEventPayload331.PrivateModel` gains `ProviderSlug`.
+- Breaking: `UpdateProjectJSONBody_ConnectConfigurations_Item` and `UpdateProjectJSONBodyConnectConfigurations0` are removed. `UpdateProjectJSONBody.ConnectConfigurations` and `UpdateProjectJSONRequestBody.ConnectConfigurations` now use an inline struct with `BuildsEnabled`, `ConnectConfigurationId`, `EnvId` and `Passive`.
+- Breaking: `FilterProjectEnvs200JSONResponseBody0` changes from a named type to a slice of structs.
+- Breaking: the `JSON200` field and `GetJSON200` method change type on `CreateIntegrationStoreDirectResponse` and `GetMicrofrontendsGroupsResponse`, which now returns a typed struct with `Groups` instead of `map[string]interface{}`.
+- Added `Filter2` KQL filter variants for drains, for example `CreateDrainJSONBodyFilterFilter2` and `CreateDrain200JSONResponseBody0FilterV2Filter2`, with `From`, `Merge` and `As` methods on the matching `Filter` union types for the create, get, list and update drain calls.
+
 ## v0.47.0, 2026-12-11
 
 - Breaking: `UserEventPayload532.Set` and `UserEventPayload532.UnmarshalJSON` are removed, and `UserEventPayload533.Set` and `UserEventPayload533.UnmarshalJSON` are added. Many numbered `UserEventPayload` types lose fields and enum constants, for example `UserEventPayload387.AppId`, `UserEventPayload387.Permissions` and all `UserEventPayload387Permissions*` constants.

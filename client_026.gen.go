@@ -17396,6 +17396,12 @@ type CreateIntegrationStoreDirectResponse struct {
 				} `json:"experimentation,omitempty"`
 			} `json:"protocolSettings,omitempty"`
 
+			// ResourceTokenMetadata Metadata about the OIDC resource tokens Vercel can mint for this resource.
+			ResourceTokenMetadata *struct {
+				DefaultRole *string   `json:"defaultRole,omitempty"`
+				Roles       *[]string `json:"roles,omitempty"`
+			} `json:"resourceTokenMetadata,omitempty"`
+
 			// SecretRotationCompletedAt The timestamp when secret rotation was completed.
 			SecretRotationCompletedAt *float32 `json:"secretRotationCompletedAt,omitempty"`
 
@@ -17640,6 +17646,12 @@ func (r CreateIntegrationStoreDirectResponse) GetJSON200() *struct {
 				GlobalConfigSyncingEnabled *CreateIntegrationStoreDirect200JSONResponseBodyStoreProtocolSettingsExperimentationGlobalConfigSyncingEnabled `json:"globalConfigSyncingEnabled,omitempty"`
 			} `json:"experimentation,omitempty"`
 		} `json:"protocolSettings,omitempty"`
+
+		// ResourceTokenMetadata Metadata about the OIDC resource tokens Vercel can mint for this resource.
+		ResourceTokenMetadata *struct {
+			DefaultRole *string   `json:"defaultRole,omitempty"`
+			Roles       *[]string `json:"roles,omitempty"`
+		} `json:"resourceTokenMetadata,omitempty"`
 
 		// SecretRotationCompletedAt The timestamp when secret rotation was completed.
 		SecretRotationCompletedAt *float32 `json:"secretRotationCompletedAt,omitempty"`
@@ -19995,24 +20007,4 @@ type ListVercelCiJobRunsResponse struct {
 			Message string `json:"message"`
 		} `json:"error"`
 	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListVercelCiJobRunsResponse) GetJSON200() *struct {
-	JobRuns []struct {
-		Attempt   float32 `json:"attempt"`
-		Completed *struct {
-			CompletedAt float32                                                             `json:"completedAt"`
-			Conclusion  ListVercelCiJobRuns200JSONResponseBody_JobRuns_Completed_Conclusion `json:"conclusion"`
-		} `json:"completed,omitempty"`
-		CreatedAt         float32 `json:"createdAt"`
-		InvocationAttempt float32 `json:"invocationAttempt"`
-		InvocationId      string  `json:"invocationId"`
-		JobDefinitionId   string  `json:"jobDefinitionId"`
-		Started           *struct {
-			StartedAt float32 `json:"startedAt"`
-		} `json:"started,omitempty"`
-	} `json:"jobRuns"`
-} {
-	return r.JSON200
 }

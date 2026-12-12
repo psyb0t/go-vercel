@@ -9,6 +9,1373 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// CancelDeployment200JSONResponseBodyServices1FunctionsTriggers1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers1Type string
+
+// CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2 struct {
+	// Type Event type - must be "schedule/v1beta" (REQUIRED)
+	Type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2Type `json:"type"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2Type string
+
+// CancelDeployment200JSONResponseBody_Services_1_Functions_Triggers_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Functions_Triggers_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas0 struct {
+	Type  CancelDeployment200JSONResponseBodyServices1HeadersHas0Type        `json:"type"`
+	Value CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value `json:"value"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas0Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas0Type string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas0Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas0Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                 `json:"gt,omitempty"`
+	Gte  *float32                                                                 `json:"gte,omitempty"`
+	Inc  *[]string                                                                `json:"inc,omitempty"`
+	Lt   *float32                                                                 `json:"lt,omitempty"`
+	Lte  *float32                                                                 `json:"lte,omitempty"`
+	Neq  *string                                                                  `json:"neq,omitempty"`
+	Ninc *[]string                                                                `json:"ninc,omitempty"`
+	Pre  *string                                                                  `json:"pre,omitempty"`
+	Re   *string                                                                  `json:"re,omitempty"`
+	Suf  *string                                                                  `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas1 struct {
+	Key   string                                                              `json:"key"`
+	Type  CancelDeployment200JSONResponseBodyServices1HeadersHas1Type         `json:"type"`
+	Value *CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value `json:"value,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas1Type string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas1Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas1Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                 `json:"gt,omitempty"`
+	Gte  *float32                                                                 `json:"gte,omitempty"`
+	Inc  *[]string                                                                `json:"inc,omitempty"`
+	Lt   *float32                                                                 `json:"lt,omitempty"`
+	Lte  *float32                                                                 `json:"lte,omitempty"`
+	Neq  *string                                                                  `json:"neq,omitempty"`
+	Ninc *[]string                                                                `json:"ninc,omitempty"`
+	Pre  *string                                                                  `json:"pre,omitempty"`
+	Re   *string                                                                  `json:"re,omitempty"`
+	Suf  *string                                                                  `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing0 struct {
+	Type  CancelDeployment200JSONResponseBodyServices1HeadersMissing0Type        `json:"type"`
+	Value CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value `json:"value"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Type string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                     `json:"gt,omitempty"`
+	Gte  *float32                                                                     `json:"gte,omitempty"`
+	Inc  *[]string                                                                    `json:"inc,omitempty"`
+	Lt   *float32                                                                     `json:"lt,omitempty"`
+	Lte  *float32                                                                     `json:"lte,omitempty"`
+	Neq  *string                                                                      `json:"neq,omitempty"`
+	Ninc *[]string                                                                    `json:"ninc,omitempty"`
+	Pre  *string                                                                      `json:"pre,omitempty"`
+	Re   *string                                                                      `json:"re,omitempty"`
+	Suf  *string                                                                      `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing1 struct {
+	Key   string                                                                  `json:"key"`
+	Type  CancelDeployment200JSONResponseBodyServices1HeadersMissing1Type         `json:"type"`
+	Value *CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value `json:"value,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Type string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                     `json:"gt,omitempty"`
+	Gte  *float32                                                                     `json:"gte,omitempty"`
+	Inc  *[]string                                                                    `json:"inc,omitempty"`
+	Lt   *float32                                                                     `json:"lt,omitempty"`
+	Lte  *float32                                                                     `json:"lte,omitempty"`
+	Neq  *string                                                                      `json:"neq,omitempty"`
+	Ninc *[]string                                                                    `json:"ninc,omitempty"`
+	Pre  *string                                                                      `json:"pre,omitempty"`
+	Re   *string                                                                      `json:"re,omitempty"`
+	Suf  *string                                                                      `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1ProxyMatcher0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1ProxyMatcher0 = string
+
+// CancelDeployment200JSONResponseBodyServices1ProxyMatcher1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1ProxyMatcher1 = []string
+
+// CancelDeployment200JSONResponseBody_Services_1_Proxy_Matcher defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Proxy_Matcher struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas0 struct {
+	Type  CancelDeployment200JSONResponseBodyServices1RedirectsHas0Type        `json:"type"`
+	Value CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value `json:"value"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Type string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                   `json:"gt,omitempty"`
+	Gte  *float32                                                                   `json:"gte,omitempty"`
+	Inc  *[]string                                                                  `json:"inc,omitempty"`
+	Lt   *float32                                                                   `json:"lt,omitempty"`
+	Lte  *float32                                                                   `json:"lte,omitempty"`
+	Neq  *string                                                                    `json:"neq,omitempty"`
+	Ninc *[]string                                                                  `json:"ninc,omitempty"`
+	Pre  *string                                                                    `json:"pre,omitempty"`
+	Re   *string                                                                    `json:"re,omitempty"`
+	Suf  *string                                                                    `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas1 struct {
+	Key   string                                                                `json:"key"`
+	Type  CancelDeployment200JSONResponseBodyServices1RedirectsHas1Type         `json:"type"`
+	Value *CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value `json:"value,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Type string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                   `json:"gt,omitempty"`
+	Gte  *float32                                                                   `json:"gte,omitempty"`
+	Inc  *[]string                                                                  `json:"inc,omitempty"`
+	Lt   *float32                                                                   `json:"lt,omitempty"`
+	Lte  *float32                                                                   `json:"lte,omitempty"`
+	Neq  *string                                                                    `json:"neq,omitempty"`
+	Ninc *[]string                                                                  `json:"ninc,omitempty"`
+	Pre  *string                                                                    `json:"pre,omitempty"`
+	Re   *string                                                                    `json:"re,omitempty"`
+	Suf  *string                                                                    `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0 struct {
+	Type  CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Type        `json:"type"`
+	Value CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value `json:"value"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Type string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                       `json:"gt,omitempty"`
+	Gte  *float32                                                                       `json:"gte,omitempty"`
+	Inc  *[]string                                                                      `json:"inc,omitempty"`
+	Lt   *float32                                                                       `json:"lt,omitempty"`
+	Lte  *float32                                                                       `json:"lte,omitempty"`
+	Neq  *string                                                                        `json:"neq,omitempty"`
+	Ninc *[]string                                                                      `json:"ninc,omitempty"`
+	Pre  *string                                                                        `json:"pre,omitempty"`
+	Re   *string                                                                        `json:"re,omitempty"`
+	Suf  *string                                                                        `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1 struct {
+	Key   string                                                                    `json:"key"`
+	Type  CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Type         `json:"type"`
+	Value *CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value `json:"value,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Type string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                       `json:"gt,omitempty"`
+	Gte  *float32                                                                       `json:"gte,omitempty"`
+	Inc  *[]string                                                                      `json:"inc,omitempty"`
+	Lt   *float32                                                                       `json:"lt,omitempty"`
+	Lte  *float32                                                                       `json:"lte,omitempty"`
+	Neq  *string                                                                        `json:"neq,omitempty"`
+	Ninc *[]string                                                                      `json:"ninc,omitempty"`
+	Pre  *string                                                                        `json:"pre,omitempty"`
+	Re   *string                                                                        `json:"re,omitempty"`
+	Suf  *string                                                                        `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RedirectsPermanent defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RedirectsPermanent bool
+
+// CancelDeployment200JSONResponseBodyServices1RewritesDestination0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesDestination0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesDestination1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesDestination1 struct {
+	// Path Routing-only path used to select a route inside the target service.
+	Path    *string `json:"path,omitempty"`
+	Service string  `json:"service"`
+
+	// Type Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
+	Type *CancelDeployment200JSONResponseBodyServices1RewritesDestination1Type `json:"type,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesDestination1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesDestination1Type string
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Destination defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Destination struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas0 struct {
+	Type  CancelDeployment200JSONResponseBodyServices1RewritesHas0Type        `json:"type"`
+	Value CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value `json:"value"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas0Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas0Type string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas0Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas0Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                  `json:"gt,omitempty"`
+	Gte  *float32                                                                  `json:"gte,omitempty"`
+	Inc  *[]string                                                                 `json:"inc,omitempty"`
+	Lt   *float32                                                                  `json:"lt,omitempty"`
+	Lte  *float32                                                                  `json:"lte,omitempty"`
+	Neq  *string                                                                   `json:"neq,omitempty"`
+	Ninc *[]string                                                                 `json:"ninc,omitempty"`
+	Pre  *string                                                                   `json:"pre,omitempty"`
+	Re   *string                                                                   `json:"re,omitempty"`
+	Suf  *string                                                                   `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas1 struct {
+	Key   string                                                               `json:"key"`
+	Type  CancelDeployment200JSONResponseBodyServices1RewritesHas1Type         `json:"type"`
+	Value *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value `json:"value,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas1Type string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas1Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas1Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                  `json:"gt,omitempty"`
+	Gte  *float32                                                                  `json:"gte,omitempty"`
+	Inc  *[]string                                                                 `json:"inc,omitempty"`
+	Lt   *float32                                                                  `json:"lt,omitempty"`
+	Lte  *float32                                                                  `json:"lte,omitempty"`
+	Neq  *string                                                                   `json:"neq,omitempty"`
+	Ninc *[]string                                                                 `json:"ninc,omitempty"`
+	Pre  *string                                                                   `json:"pre,omitempty"`
+	Re   *string                                                                   `json:"re,omitempty"`
+	Suf  *string                                                                   `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing0 struct {
+	Type  CancelDeployment200JSONResponseBodyServices1RewritesMissing0Type        `json:"type"`
+	Value CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value `json:"value"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Type string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                      `json:"gt,omitempty"`
+	Gte  *float32                                                                      `json:"gte,omitempty"`
+	Inc  *[]string                                                                     `json:"inc,omitempty"`
+	Lt   *float32                                                                      `json:"lt,omitempty"`
+	Lte  *float32                                                                      `json:"lte,omitempty"`
+	Neq  *string                                                                       `json:"neq,omitempty"`
+	Ninc *[]string                                                                     `json:"ninc,omitempty"`
+	Pre  *string                                                                       `json:"pre,omitempty"`
+	Re   *string                                                                       `json:"re,omitempty"`
+	Suf  *string                                                                       `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing1 struct {
+	Key   string                                                                   `json:"key"`
+	Type  CancelDeployment200JSONResponseBodyServices1RewritesMissing1Type         `json:"type"`
+	Value *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value `json:"value,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Type string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                      `json:"gt,omitempty"`
+	Gte  *float32                                                                      `json:"gte,omitempty"`
+	Inc  *[]string                                                                     `json:"inc,omitempty"`
+	Lt   *float32                                                                      `json:"lt,omitempty"`
+	Lte  *float32                                                                      `json:"lte,omitempty"`
+	Neq  *string                                                                       `json:"neq,omitempty"`
+	Ninc *[]string                                                                     `json:"ninc,omitempty"`
+	Pre  *string                                                                       `json:"pre,omitempty"`
+	Re   *string                                                                       `json:"re,omitempty"`
+	Suf  *string                                                                       `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1RewritesRespectOriginCacheControl defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesRespectOriginCacheControl bool
+
+// CancelDeployment200JSONResponseBodyServices1RewritesTransformsFallback defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesTransformsFallback bool
+
+// CancelDeployment200JSONResponseBodyServices1RewritesTransformsOp defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesTransformsOp string
+
+// CancelDeployment200JSONResponseBodyServices1RewritesTransformsType defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1RewritesTransformsType string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0 struct {
+	CaseSensitive *CancelDeployment200JSONResponseBodyServices1Routes0CaseSensitive    `json:"caseSensitive,omitempty"`
+	Check         *CancelDeployment200JSONResponseBodyServices1Routes0Check            `json:"check,omitempty"`
+	Continue      *CancelDeployment200JSONResponseBodyServices1Routes0Continue         `json:"continue,omitempty"`
+	Dest          *string                                                              `json:"dest,omitempty"`
+	Destination   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Destination `json:"destination,omitempty"`
+	Env           *[]string                                                            `json:"env,omitempty"`
+	Has           *[]CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_Item  `json:"has,omitempty"`
+	Headers       *map[string]string                                                   `json:"headers,omitempty"`
+	Important     *CancelDeployment200JSONResponseBodyServices1Routes0Important        `json:"important,omitempty"`
+	Locale        *struct {
+		Cookie   *string            `json:"cookie,omitempty"`
+		Redirect *map[string]string `json:"redirect,omitempty"`
+	} `json:"locale,omitempty"`
+	Methods *[]string `json:"methods,omitempty"`
+
+	// Middleware A middleware index in the `middleware` key under the build result
+	Middleware *float32 `json:"middleware,omitempty"`
+
+	// MiddlewarePath A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+	MiddlewarePath *string `json:"middlewarePath,omitempty"`
+
+	// MiddlewareRawSrc The original middleware matchers.
+	MiddlewareRawSrc *[]string                                                               `json:"middlewareRawSrc,omitempty"`
+	Missing          *[]CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_Item `json:"missing,omitempty"`
+	Mitigate         *struct {
+		Action CancelDeployment200JSONResponseBodyServices1Routes0MitigateAction `json:"action"`
+	} `json:"mitigate,omitempty"`
+	Override                  *CancelDeployment200JSONResponseBodyServices1Routes0Override                  `json:"override,omitempty"`
+	RespectOriginCacheControl *CancelDeployment200JSONResponseBodyServices1Routes0RespectOriginCacheControl `json:"respectOriginCacheControl,omitempty"`
+
+	// Source Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination` may also be a service-targeted object, in which case routing is delegated into the named service's internal route table and the object is preserved as-is (not folded into `dest`).
+	Source     *string                                                                    `json:"source,omitempty"`
+	Src        string                                                                     `json:"src"`
+	Status     *float32                                                                   `json:"status,omitempty"`
+	StatusCode *float32                                                                   `json:"statusCode,omitempty"`
+	Transforms *[]CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_Item `json:"transforms,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0CaseSensitive defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0CaseSensitive bool
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Check defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Check bool
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Continue defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Continue bool
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Destination0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Destination0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Destination1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Destination1 struct {
+	// Path Routing-only path used to select a route inside the target service.
+	Path    *string `json:"path,omitempty"`
+	Service string  `json:"service"`
+
+	// Type Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
+	Type *CancelDeployment200JSONResponseBodyServices1Routes0Destination1Type `json:"type,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Destination1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Destination1Type string
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Destination defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Destination struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has0 struct {
+	Type  CancelDeployment200JSONResponseBodyServices1Routes0Has0Type         `json:"type"`
+	Value CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value `json:"value"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has0Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has0Type string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has0Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has0Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                  `json:"gt,omitempty"`
+	Gte  *float32                                                                  `json:"gte,omitempty"`
+	Inc  *[]string                                                                 `json:"inc,omitempty"`
+	Lt   *float32                                                                  `json:"lt,omitempty"`
+	Lte  *float32                                                                  `json:"lte,omitempty"`
+	Neq  *string                                                                   `json:"neq,omitempty"`
+	Ninc *[]string                                                                 `json:"ninc,omitempty"`
+	Pre  *string                                                                   `json:"pre,omitempty"`
+	Re   *string                                                                   `json:"re,omitempty"`
+	Suf  *string                                                                   `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has1 struct {
+	Key   string                                                               `json:"key"`
+	Type  CancelDeployment200JSONResponseBodyServices1Routes0Has1Type          `json:"type"`
+	Value *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value `json:"value,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has1Type string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has1Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has1Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                  `json:"gt,omitempty"`
+	Gte  *float32                                                                  `json:"gte,omitempty"`
+	Inc  *[]string                                                                 `json:"inc,omitempty"`
+	Lt   *float32                                                                  `json:"lt,omitempty"`
+	Lte  *float32                                                                  `json:"lte,omitempty"`
+	Neq  *string                                                                   `json:"neq,omitempty"`
+	Ninc *[]string                                                                 `json:"ninc,omitempty"`
+	Pre  *string                                                                   `json:"pre,omitempty"`
+	Re   *string                                                                   `json:"re,omitempty"`
+	Suf  *string                                                                   `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Important defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Important bool
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing0 struct {
+	Type  CancelDeployment200JSONResponseBodyServices1Routes0Missing0Type         `json:"type"`
+	Value CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value `json:"value"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Type string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                      `json:"gt,omitempty"`
+	Gte  *float32                                                                      `json:"gte,omitempty"`
+	Inc  *[]string                                                                     `json:"inc,omitempty"`
+	Lt   *float32                                                                      `json:"lt,omitempty"`
+	Lte  *float32                                                                      `json:"lte,omitempty"`
+	Neq  *string                                                                       `json:"neq,omitempty"`
+	Ninc *[]string                                                                     `json:"ninc,omitempty"`
+	Pre  *string                                                                       `json:"pre,omitempty"`
+	Re   *string                                                                       `json:"re,omitempty"`
+	Suf  *string                                                                       `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing1 struct {
+	Key   string                                                                   `json:"key"`
+	Type  CancelDeployment200JSONResponseBodyServices1Routes0Missing1Type          `json:"type"`
+	Value *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value `json:"value,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Type string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                      `json:"gt,omitempty"`
+	Gte  *float32                                                                      `json:"gte,omitempty"`
+	Inc  *[]string                                                                     `json:"inc,omitempty"`
+	Lt   *float32                                                                      `json:"lt,omitempty"`
+	Lte  *float32                                                                      `json:"lte,omitempty"`
+	Neq  *string                                                                       `json:"neq,omitempty"`
+	Ninc *[]string                                                                     `json:"ninc,omitempty"`
+	Pre  *string                                                                       `json:"pre,omitempty"`
+	Re   *string                                                                       `json:"re,omitempty"`
+	Suf  *string                                                                       `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0MitigateAction defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0MitigateAction string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Override defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Override bool
+
+// CancelDeployment200JSONResponseBodyServices1Routes0RespectOriginCacheControl defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0RespectOriginCacheControl bool
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0 struct {
+	Args   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Args `json:"args,omitempty"`
+	Env    *[]string                                                                  `json:"env,omitempty"`
+	Op     CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Op           `json:"op"`
+	Target struct {
+		Key CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key `json:"key"`
+	} `json:"target"`
+	Type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Type `json:"type"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args1 = []string
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Args defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Args struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Op defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Op string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1 struct {
+	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq `json:"eq,omitempty"`
+	Gt   *float32                                                                              `json:"gt,omitempty"`
+	Gte  *float32                                                                              `json:"gte,omitempty"`
+	Inc  *[]string                                                                             `json:"inc,omitempty"`
+	Lt   *float32                                                                              `json:"lt,omitempty"`
+	Lte  *float32                                                                              `json:"lte,omitempty"`
+	Neq  *string                                                                               `json:"neq,omitempty"`
+	Ninc *[]string                                                                             `json:"ninc,omitempty"`
+	Pre  *string                                                                               `json:"pre,omitempty"`
+	Suf  *string                                                                               `json:"suf,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq0 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq0 = string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq1 = float32
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Type string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1 struct {
+	Args string    `json:"args"`
+	Env  *[]string `json:"env,omitempty"`
+
+	// Fallback Keep an earlier request.path value. Builders use this for fallback routes.
+	Fallback *CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Fallback `json:"fallback,omitempty"`
+	Op       CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Op        `json:"op"`
+	Type     CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Type      `json:"type"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Fallback defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Fallback bool
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Op defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Op string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Type string
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes1 struct {
+	Dest   *string                                                   `json:"dest,omitempty"`
+	Handle CancelDeployment200JSONResponseBodyServices1Routes1Handle `json:"handle"`
+	Src    *string                                                   `json:"src,omitempty"`
+	Status *float32                                                  `json:"status,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes1Handle defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes1Handle string
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Schema defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Schema string
+
+// CancelDeployment200JSONResponseBodyServices1TrailingSlash defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1TrailingSlash bool
+
+// CancelDeployment200JSONResponseBody_Services_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodySoftDeletedByRetention defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodySoftDeletedByRetention bool
+
+// CancelDeployment200JSONResponseBodySource defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodySource string
+
+// CancelDeployment200JSONResponseBodyStatus defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyStatus string
+
+// CancelDeployment200JSONResponseBodyTarget defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyTarget string
+
+// CancelDeployment200JSONResponseBodyType defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyType string
+
+// CancelDeployment200JSONResponseBodyVersion defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyVersion float32
+
+// CreateDeploymentJSONBody defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody struct {
+	// BuildMachine Selects a custom build machine for this deployment without changing project settings.
+	BuildMachine *CreateDeploymentJSONBodyBuildMachine `json:"buildMachine,omitempty"`
+
+	// CustomEnvironmentSlugOrId The slug or ID of a custom environment to deploy to, overriding the default target environment. When omitted, the deployment targets the environment inferred from the branch (production or preview).
+	//
+	// Example: staging
+	CustomEnvironmentSlugOrId *string `json:"customEnvironmentSlugOrId,omitempty"`
+
+	// DeploymentId The ID of an existing deployment to redeploy. All project settings and environment variables are inherited from the original unless explicitly overridden in this request. The redeployment gets a new ID, URL, and build.
+	//
+	// Example: dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6
+	DeploymentId *string `json:"deploymentId,omitempty"`
+
+	// Files The files to include in the deployment. Each entry is either an inlined file (with `data` and `encoding`) or a reference to a previously uploaded file (with `sha` and `size`). Required for non-git deployments. Cannot be used together with `gitSource`.
+	Files *[]CreateDeploymentJSONBody_Files_Item `json:"files,omitempty"`
+
+	// GitAccessToken Available only to Vercel platform accounts. A read-only GitHub access token scoped to the requested repository. Use a token with a lifetime of 24 hours or less that remains valid until source retrieval completes.
+	GitAccessToken *string `json:"gitAccessToken,omitempty"`
+
+	// GitMetadata Populates initial git metadata for different git providers.
+	GitMetadata *struct {
+		// Ci True if process.env.CI was set when deploying
+		//
+		// Example: true
+		Ci *bool `json:"ci,omitempty"`
+
+		// CiGitProviderUsername The username used for the Git Provider (e.g. GitHub) if their CI (e.g. GitHub Actions) was used, if available
+		//
+		// Example: rauchg
+		CiGitProviderUsername *string `json:"ciGitProviderUsername,omitempty"`
+
+		// CiGitRepoVisibility The visibility of the Git repository if their CI (e.g. GitHub Actions) was used, if available
+		//
+		// Example: private
+		CiGitRepoVisibility *string `json:"ciGitRepoVisibility,omitempty"`
+
+		// CiType The type of CI system used
+		//
+		// Example: github-actions
+		CiType *string `json:"ciType,omitempty"`
+
+		// CommitAuthorEmail The email of the author of the commit
+		//
+		// Example: kyliau@example.com
+		CommitAuthorEmail *string `json:"commitAuthorEmail,omitempty"`
+
+		// CommitAuthorName The name of the author of the commit
+		//
+		// Example: kyliau
+		CommitAuthorName *string `json:"commitAuthorName,omitempty"`
+
+		// CommitMessage The commit message
+		//
+		// Example: add method to measure Interaction to Next Paint (INP) (#36490)
+		CommitMessage *string `json:"commitMessage,omitempty"`
+
+		// CommitRef The branch on which the commit was made
+		//
+		// Example: main
+		CommitRef *string `json:"commitRef,omitempty"`
+
+		// CommitSha The hash of the commit
+		//
+		// Example: dc36199b2234c6586ebe05ec94078a895c707e29
+		CommitSha *string `json:"commitSha,omitempty"`
+
+		// Dirty Whether or not there have been modifications to the working tree since the latest commit
+		//
+		// Example: true
+		Dirty *bool `json:"dirty,omitempty"`
+
+		// RemoteUrl The git repository's remote origin url
+		//
+		// Example: https://github.com/vercel/next.js
+		RemoteUrl *string `json:"remoteUrl,omitempty"`
+
+		// RootDirectory Path of the deployed directory relative to the detected git repository root. Empty string when deploying from the repository root.
+		//
+		// Example: apps/web
+		RootDirectory *string `json:"rootDirectory,omitempty"`
+	} `json:"gitMetadata,omitempty"`
+
+	// GitSource Defines the Git Repository source to be deployed. This property can not be used in combination with `files`.
+	GitSource *CreateDeploymentJSONBody_GitSource `json:"gitSource,omitempty"`
+
+	// Meta An object containing the deployment's metadata. Multiple key-value pairs can be attached to a deployment. For deployments created with a Cursor Origin `gitSource`, Vercel automatically adds `cursorOriginDeployment`, `cursorOriginCommitSha`, `cursorOriginCommitRef`, `cursorOriginCommitMessage`, `cursorOriginCommitAuthorName`, `cursorOriginCommitAuthorEmail` when available, `cursorOriginOwner`, `cursorOriginRepo`, `cursorOriginRepoId`, and `cursorOriginPrId` for pull request deployments.
+	//
+	// Example: {"foo":"bar"}
+	Meta *map[string]string `json:"meta,omitempty"`
+
+	// MonorepoManager The monorepo manager that is being used for this deployment. When `null` is used no monorepo manager is selected
+	MonorepoManager *string `json:"monorepoManager,omitempty"`
+
+	// Name A string with the project name used in the deployment URL
+	//
+	// Example: my-instant-deployment
+	Name string `json:"name"`
+
+	// Project The target project identifier in which the deployment will be created. When defined, this parameter overrides name
+	//
+	// Example: my-deployment-project
+	Project *string `json:"project,omitempty"`
+
+	// ProjectSettings Project settings that will be applied to the deployment. It is required for the first deployment of a project and will be saved for any following deployments
+	ProjectSettings *struct {
+		// BuildCommand The build command for this project. When `null` is used this value will be automatically detected
+		//
+		// Example: next build
+		BuildCommand                *string `json:"buildCommand,omitempty"`
+		CommandForIgnoringBuildStep *string `json:"commandForIgnoringBuildStep,omitempty"`
+
+		// DevCommand The dev command for this project. When `null` is used this value will be automatically detected
+		DevCommand *string `json:"devCommand,omitempty"`
+
+		// Framework The framework that is being used for this project. When `null` is used no framework is selected
+		Framework *CreateDeploymentJSONBodyProjectSettingsFramework `json:"framework,omitempty"`
+
+		// InstallCommand The install command for this project. When `null` is used this value will be automatically detected
+		//
+		// Example: pnpm install
+		InstallCommand *string `json:"installCommand,omitempty"`
+
+		// NodeVersion Override the Node.js version that should be used for this deployment
+		NodeVersion *CreateDeploymentJSONBodyProjectSettingsNodeVersion `json:"nodeVersion,omitempty"`
+
+		// OutputDirectory The output directory of the project. When `null` is used this value will be automatically detected
+		OutputDirectory *string `json:"outputDirectory,omitempty"`
+
+		// RootDirectory The name of a directory or relative path to the source code of your project. When `null` is used it will default to the project root
+		RootDirectory *string `json:"rootDirectory,omitempty"`
+
+		// ServerlessFunctionRegion The region to deploy Serverless Functions in this project
+		ServerlessFunctionRegion *string `json:"serverlessFunctionRegion,omitempty"`
+
+		// SkipGitConnectDuringLink Opts-out of the message prompting a CLI user to connect a Git repository in `vercel link`.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+		SkipGitConnectDuringLink *bool `json:"skipGitConnectDuringLink,omitempty"`
+
+		// SourceFilesOutsideRootDirectory Indicates if there are source files outside of the root directory, typically used for monorepos
+		SourceFilesOutsideRootDirectory *bool `json:"sourceFilesOutsideRootDirectory,omitempty"`
+	} `json:"projectSettings,omitempty"`
+
+	// Target Either not defined, `staging`, `production`, or a custom environment identifier. If `staging`, a staging alias in the format `<project>-<team>.vercel.app` will be assigned. If `production`, any aliases defined in `alias` will be assigned. If omitted, the target will be `preview`.
+	//
+	// Example: production
+	Target *string `json:"target,omitempty"`
+
+	// WithLatestCommit When `true` and `deploymentId` is passed in, the sha from the previous deployment's `gitSource` is removed forcing the latest commit to be used.
+	WithLatestCommit *bool `json:"withLatestCommit,omitempty"`
+}
+
+// CreateDeploymentParams defines parameters for CreateDeployment.
+type CreateDeploymentParams struct {
+	// ForceNew Forces a new deployment even if there is a previous similar deployment. Set to `1` to bypass deployment deduplication and always trigger a fresh build.
+	ForceNew interface{} `form:"forceNew,omitempty" json:"forceNew,omitempty"`
+
+	// SkipAutoDetectionConfirmation Set to `1` to skip framework auto-detection and proceed without confirmation. By default, if Vercel detects a framework that differs from the project setting, the API returns a `400` asking you to confirm. Use this to suppress that check in automated pipelines.
+	SkipAutoDetectionConfirmation interface{} `form:"skipAutoDetectionConfirmation,omitempty" json:"skipAutoDetectionConfirmation,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateDeploymentJSONBodyBuildMachine defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyBuildMachine string
+
+// CreateDeploymentJSONBodyFiles0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyFiles0 struct {
+	// Data The file content, it could be either a `base64` (useful for images, etc.) of the files or the plain content for source code
+	Data string `json:"data"`
+
+	// Encoding The file content encoding, it could be either a base64 (useful for images, etc.) of the files or the plain text for source code.
+	Encoding interface{} `json:"encoding,omitempty"`
+
+	// File The file name including the whole path
+	//
+	// Example: folder/file.js
+	File string `json:"file"`
+}
+
+// CreateDeploymentJSONBodyFiles1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyFiles1 struct {
+	// File The file path relative to the project root
+	//
+	// Example: folder/file.js
+	File string `json:"file"`
+
+	// Sha The file contents hashed with SHA1, used to check the integrity
+	Sha *string `json:"sha,omitempty"`
+
+	// Size The file size in bytes
+	Size *int `json:"size,omitempty"`
+}
+
+// CreateDeploymentJSONBody_Files_Item defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody_Files_Item struct {
+	union json.RawMessage
+}
+
+// CreateDeploymentJSONBodyGitSource0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource0 struct {
+	// RepoId The stable Vercel Git repository ID.
+	//
+	// Example: 123456789
+	RepoId string `json:"repoId"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  string                                 `json:"sha"`
+	Type CreateDeploymentJSONBodyGitSource0Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource0Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource0Type string
+
+// CreateDeploymentJSONBodyGitSource1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource1 struct {
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// RepoId Example: 123456789
+	RepoId CreateDeploymentJSONBody_GitSource_1_RepoId `json:"repoId"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource1Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource1RepoId0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource1RepoId0 = float32
+
+// CreateDeploymentJSONBodyGitSource1RepoId1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource1RepoId1 = string
+
+// CreateDeploymentJSONBody_GitSource_1_RepoId defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody_GitSource_1_RepoId struct {
+	union json.RawMessage
+}
+
+// CreateDeploymentJSONBodyGitSource1Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource1Type string
+
+// CreateDeploymentJSONBodyGitSource2 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource2 struct {
+	// Org Example: vercel
+	Org string `json:"org"`
+
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// Repo Example: next.js
+	Repo string `json:"repo"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource2Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource2Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource2Type string
+
+// CreateDeploymentJSONBodyGitSource3 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource3 struct {
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// RepoId Example: 123456789
+	RepoId CreateDeploymentJSONBody_GitSource_3_RepoId `json:"repoId"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource3Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource3RepoId0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource3RepoId0 = float32
+
+// CreateDeploymentJSONBodyGitSource3RepoId1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource3RepoId1 = string
+
+// CreateDeploymentJSONBody_GitSource_3_RepoId defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody_GitSource_3_RepoId struct {
+	union json.RawMessage
+}
+
+// CreateDeploymentJSONBodyGitSource3Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource3Type string
+
+// CreateDeploymentJSONBodyGitSource4 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource4 struct {
+	// Org Example: vercel
+	Org string `json:"org"`
+
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// Repo Example: next.js
+	Repo string `json:"repo"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource4Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource4Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource4Type string
+
+// CreateDeploymentJSONBodyGitSource5 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource5 struct {
+	// ProjectId Example: 987654321
+	ProjectId CreateDeploymentJSONBody_GitSource_5_ProjectId `json:"projectId"`
+
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource5Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource5ProjectId0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource5ProjectId0 = float32
+
+// CreateDeploymentJSONBodyGitSource5ProjectId1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource5ProjectId1 = string
+
+// CreateDeploymentJSONBody_GitSource_5_ProjectId defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody_GitSource_5_ProjectId struct {
+	union json.RawMessage
+}
+
+// CreateDeploymentJSONBodyGitSource5Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource5Type string
+
+// CreateDeploymentJSONBodyGitSource6 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource6 struct {
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// RepoUuid Example: 123e4567-e89b-12d3-a456-426614174000
+	RepoUuid string `json:"repoUuid"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource6Type `json:"type"`
+
+	// WorkspaceUuid Example: 987e6543-e21b-12d3-a456-426614174000
+	WorkspaceUuid *string `json:"workspaceUuid,omitempty"`
+}
+
 // CreateDeploymentJSONBodyGitSource6Type defines parameters for CreateDeployment.
 type CreateDeploymentJSONBodyGitSource6Type string
 
@@ -18642,1371 +20009,3 @@ type GetProject200JSONResponseBodyProtectionBypass1 struct {
 	CreatedBy string                                              `json:"createdBy"`
 	Scope     GetProject200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
 }
-
-// GetProject200JSONResponseBodyProtectionBypass1Scope defines parameters for GetProject.
-type GetProject200JSONResponseBodyProtectionBypass1Scope string
-
-// GetProject200JSONResponseBodyProtectionBypass2 defines parameters for GetProject.
-type GetProject200JSONResponseBodyProtectionBypass2 struct {
-	CreatedAt float32 `json:"createdAt"`
-	CreatedBy string  `json:"createdBy"`
-
-	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
-	IsEnvVar *GetProject200JSONResponseBodyProtectionBypass2IsEnvVar `json:"isEnvVar,omitempty"`
-
-	// Note Optional note about the bypass to be displayed in the UI
-	Note  *string                                             `json:"note,omitempty"`
-	Scope GetProject200JSONResponseBodyProtectionBypass2Scope `json:"scope"`
-}
-
-// GetProject200JSONResponseBodyProtectionBypass2IsEnvVar defines parameters for GetProject.
-type GetProject200JSONResponseBodyProtectionBypass2IsEnvVar bool
-
-// GetProject200JSONResponseBodyProtectionBypass2Scope defines parameters for GetProject.
-type GetProject200JSONResponseBodyProtectionBypass2Scope string
-
-// GetProject200JSONResponseBody_ProtectionBypass_AdditionalProperties defines parameters for GetProject.
-type GetProject200JSONResponseBody_ProtectionBypass_AdditionalProperties struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection defines parameters for GetProject.
-type GetProject200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection bool
-
-// GetProject200JSONResponseBodyResourceConfigBuildMachineElasticReason defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigBuildMachineElasticReason string
-
-// GetProject200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection string
-
-// GetProject200JSONResponseBodyResourceConfigBuildMachineSelection defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigBuildMachineSelection string
-
-// GetProject200JSONResponseBodyResourceConfigBuildMachineType defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigBuildMachineType string
-
-// GetProject200JSONResponseBodyResourceConfigBuildQueueConfiguration defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigBuildQueueConfiguration string
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0 struct {
-	Cores  GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0Cores  `json:"cores"`
-	Label  GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0Label  `json:"label"`
-	Memory GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0Memory `json:"memory"`
-}
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0Cores defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0Cores float32
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0Label defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0Label string
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0Memory defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine0Memory float32
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1 struct {
-	Cores  GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1Cores  `json:"cores"`
-	Label  GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1Label  `json:"label"`
-	Memory GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1Memory `json:"memory"`
-}
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1Cores defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1Cores float32
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1Label defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1Label string
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1Memory defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine1Memory float32
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2 defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2 struct {
-	Cores  GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2Cores  `json:"cores"`
-	Label  GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2Label  `json:"label"`
-	Memory GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2Memory `json:"memory"`
-}
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2Cores defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2Cores float32
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2Label defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2Label string
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2Memory defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine2Memory float32
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3 defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3 struct {
-	Cores  GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3Cores  `json:"cores"`
-	Label  GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3Label  `json:"label"`
-	Memory GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3Memory `json:"memory"`
-}
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3Cores defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3Cores float32
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3Label defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3Label string
-
-// GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3Memory defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticBuildMachine3Memory float32
-
-// GetProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine defines parameters for GetProject.
-type GetProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyResourceConfigElasticConcurrencyEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigElasticConcurrencyEnabled bool
-
-// GetProject200JSONResponseBodyResourceConfigEnableFunctionsBeta defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigEnableFunctionsBeta bool
-
-// GetProject200JSONResponseBodyResourceConfigFluid defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigFluid bool
-
-// GetProject200JSONResponseBodyResourceConfigFunctionDefaultMemoryType defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigFunctionDefaultMemoryType string
-
-// GetProject200JSONResponseBodyResourceConfigFunctionZeroConfigFailover defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigFunctionZeroConfigFailover bool
-
-// GetProject200JSONResponseBodyResourceConfigIsNSNBDisabled defines parameters for GetProject.
-type GetProject200JSONResponseBodyResourceConfigIsNSNBDisabled bool
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0 struct {
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Type `json:"type"`
-	User struct {
-		Id string `json:"id"`
-	} `json:"user"`
-	Via *GetProject200JSONResponseBody_RollbackDescription_Principal_0_Via `json:"via"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Type string
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via0Type string
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type string
-
-// GetProject200JSONResponseBody_RollbackDescription_Principal_0_Via defines parameters for GetProject.
-type GetProject200JSONResponseBody_RollbackDescription_Principal_0_Via struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal1 struct {
-	Project struct {
-		Id string `json:"id"`
-	} `json:"project"`
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal1Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal1Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal1Type string
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal2 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal2 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal2Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal2Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal2Type string
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal3 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal3 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal3Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal3Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal3Type string
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal4 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal4 struct {
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal4Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal4Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal4Type string
-
-// GetProject200JSONResponseBody_RollbackDescription_Principal defines parameters for GetProject.
-type GetProject200JSONResponseBody_RollbackDescription_Principal struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyRollingReleaseCanaryResponseHeader defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollingReleaseCanaryResponseHeader bool
-
-// GetProject200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollingReleaseStagesLinearShift bool
-
-// GetProject200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollingReleaseStagesRequireApproval bool
-
-// GetProject200JSONResponseBodySandboxFailoverRegions defines parameters for GetProject.
-type GetProject200JSONResponseBodySandboxFailoverRegions string
-
-// GetProject200JSONResponseBodySandboxRegion defines parameters for GetProject.
-type GetProject200JSONResponseBodySandboxRegion string
-
-// GetProject200JSONResponseBodySecurityAttackModeEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityAttackModeEnabled bool
-
-// GetProject200JSONResponseBodySecurityBotIdEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityBotIdEnabled bool
-
-// GetProject200JSONResponseBodySecurityFirewallEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityFirewallEnabled bool
-
-// GetProject200JSONResponseBodySecurityFirewallSeawallEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityFirewallSeawallEnabled bool
-
-// GetProject200JSONResponseBodySecurityJa3Enabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityJa3Enabled bool
-
-// GetProject200JSONResponseBodySecurityJa4Enabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityJa4Enabled bool
-
-// GetProject200JSONResponseBodySecurityLogHeaders0 defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityLogHeaders0 = []string
-
-// GetProject200JSONResponseBodySecurityLogHeaders1 defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityLogHeaders1 string
-
-// GetProject200JSONResponseBody_Security_LogHeaders defines parameters for GetProject.
-type GetProject200JSONResponseBody_Security_LogHeaders struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive bool
-
-// GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive bool
-
-// GetProject200JSONResponseBodySecurityManagedRulesOwaspAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesOwaspAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesOwaspActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesOwaspActive bool
-
-// GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive bool
-
-// GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive bool
-
-// GetProject200JSONResponseBodySecurityPageIntegrityEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityPageIntegrityEnabled bool
-
-// GetProject200JSONResponseBodySecurityRulesetsAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsAction string
-
-// GetProject200JSONResponseBodySecurityRulesetsBypassSystem defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsBypassSystem bool
-
-// GetProject200JSONResponseBodySecurityRulesetsLogHeaders0 defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsLogHeaders0 = []string
-
-// GetProject200JSONResponseBodySecurityRulesetsLogHeaders1 defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsLogHeaders1 string
-
-// GetProject200JSONResponseBody_Security_Rulesets_LogHeaders defines parameters for GetProject.
-type GetProject200JSONResponseBody_Security_Rulesets_LogHeaders struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodySecurityRulesetsRateLimitAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsRateLimitAction string
-
-// GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo string
-
-// GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent bool
-
-// GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover defines parameters for GetProject.
-type GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover bool
-
-// GetProject200JSONResponseBodyServicesFramework defines parameters for GetProject.
-type GetProject200JSONResponseBodyServicesFramework string
-
-// GetProject200JSONResponseBodyServicesServiceType defines parameters for GetProject.
-type GetProject200JSONResponseBodyServicesServiceType string
-
-// GetProject200JSONResponseBodySkipGitConnectDuringLink defines parameters for GetProject.
-type GetProject200JSONResponseBodySkipGitConnectDuringLink bool
-
-// GetProject200JSONResponseBodySourceFilesOutsideRootDirectory defines parameters for GetProject.
-type GetProject200JSONResponseBodySourceFilesOutsideRootDirectory bool
-
-// GetProject200JSONResponseBodySpeedInsightsHasData defines parameters for GetProject.
-type GetProject200JSONResponseBodySpeedInsightsHasData bool
-
-// GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom defines parameters for GetProject.
-type GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom string
-
-// GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom defines parameters for GetProject.
-type GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom string
-
-// GetProject200JSONResponseBodySsoProtectionDeploymentType defines parameters for GetProject.
-type GetProject200JSONResponseBodySsoProtectionDeploymentType string
-
-// GetProject200JSONResponseBodyStaticIpsBuilds defines parameters for GetProject.
-type GetProject200JSONResponseBodyStaticIpsBuilds bool
-
-// GetProject200JSONResponseBodyStaticIpsEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodyStaticIpsEnabled bool
-
-// GetProject200JSONResponseBodyTargetsAliasAssigned0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsAliasAssigned0 = float32
-
-// GetProject200JSONResponseBodyTargetsAliasAssigned1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsAliasAssigned1 bool
-
-// GetProject200JSONResponseBody_Targets_AliasAssigned defines parameters for GetProject.
-type GetProject200JSONResponseBody_Targets_AliasAssigned struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyTargetsBranchMatcherType defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsBranchMatcherType string
-
-// GetProject200JSONResponseBodyTargetsChecksConclusion defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsChecksConclusion string
-
-// GetProject200JSONResponseBodyTargetsChecksState defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsChecksState string
-
-// GetProject200JSONResponseBodyTargetsConnectBuildsEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsConnectBuildsEnabled bool
-
-// GetProject200JSONResponseBodyTargetsForced defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsForced bool
-
-// GetProject200JSONResponseBodyTargetsPlan defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsPlan string
-
-// GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled bool
-
-// GetProject200JSONResponseBodyTargetsPrivate defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsPrivate bool
-
-// GetProject200JSONResponseBodyTargetsReadyState defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsReadyState string
-
-// GetProject200JSONResponseBodyTargetsReadySubstate defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsReadySubstate string
-
-// GetProject200JSONResponseBodyTargetsType defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsType string
-
-// GetProject200JSONResponseBodyTargetsWithCache defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsWithCache bool
-
-// GetProject200JSONResponseBodyTier defines parameters for GetProject.
-type GetProject200JSONResponseBodyTier string
-
-// GetProject200JSONResponseBodyTracingSamplingRulesDestination defines parameters for GetProject.
-type GetProject200JSONResponseBodyTracingSamplingRulesDestination string
-
-// GetProject200JSONResponseBodyTracingSamplingRulesEnv defines parameters for GetProject.
-type GetProject200JSONResponseBodyTracingSamplingRulesEnv string
-
-// GetProject200JSONResponseBodyTrustedIps0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps0 struct {
-	Addresses []struct {
-		Note  *string `json:"note,omitempty"`
-		Value string  `json:"value"`
-	} `json:"addresses"`
-	DeploymentType GetProject200JSONResponseBodyTrustedIps0DeploymentType `json:"deploymentType"`
-	ProtectionMode GetProject200JSONResponseBodyTrustedIps0ProtectionMode `json:"protectionMode"`
-}
-
-// GetProject200JSONResponseBodyTrustedIps0DeploymentType defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps0DeploymentType string
-
-// GetProject200JSONResponseBodyTrustedIps0ProtectionMode defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps0ProtectionMode string
-
-// GetProject200JSONResponseBodyTrustedIps1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps1 struct {
-	DeploymentType GetProject200JSONResponseBodyTrustedIps1DeploymentType `json:"deploymentType"`
-}
-
-// GetProject200JSONResponseBodyTrustedIps1DeploymentType defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps1DeploymentType string
-
-// GetProject200JSONResponseBody_TrustedIps defines parameters for GetProject.
-type GetProject200JSONResponseBody_TrustedIps struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository bool
-
-// GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0 struct {
-	Preset *GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset `json:"preset,omitempty"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs []string `json:"slugs"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset string
-
-// GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1 struct {
-	Preset GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset `json:"preset"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs *[]string `json:"slugs,omitempty"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset string
-
-// GetProject200JSONResponseBody_TrustedSources_OidcProviders_To defines parameters for GetProject.
-type GetProject200JSONResponseBody_TrustedSources_OidcProviders_To struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 struct {
-	Preset *GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset `json:"preset,omitempty"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs []string `json:"slugs"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset string
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 struct {
-	Preset GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset `json:"preset"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs *[]string `json:"slugs,omitempty"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset string
-
-// GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From defines parameters for GetProject.
-type GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 struct {
-	Preset *GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset `json:"preset,omitempty"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs []string `json:"slugs"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset string
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 struct {
-	Preset GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset `json:"preset"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs *[]string `json:"slugs,omitempty"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset string
-
-// GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To defines parameters for GetProject.
-type GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyUsageStatusKind defines parameters for GetProject.
-type GetProject200JSONResponseBodyUsageStatusKind string
-
-// GetProject200JSONResponseBodyUsageStatusTeamThrottled defines parameters for GetProject.
-type GetProject200JSONResponseBodyUsageStatusTeamThrottled bool
-
-// GetProject200JSONResponseBodyUsageStatusThrottled defines parameters for GetProject.
-type GetProject200JSONResponseBodyUsageStatusThrottled bool
-
-// GetProject200JSONResponseBodyV0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyV0 bool
-
-// GetProject200JSONResponseBodyV0Created defines parameters for GetProject.
-type GetProject200JSONResponseBodyV0Created bool
-
-// GetProject200JSONResponseBodyWebAnalyticsHasData defines parameters for GetProject.
-type GetProject200JSONResponseBodyWebAnalyticsHasData bool
-
-// UpdateProjectJSONBody defines parameters for UpdateProject.
-type UpdateProjectJSONBody struct {
-	AutoAssignCustomDomains          *bool   `json:"autoAssignCustomDomains,omitempty"`
-	AutoAssignCustomDomainsUpdatedBy *string `json:"autoAssignCustomDomainsUpdatedBy,omitempty"`
-
-	// AutoExposeSystemEnvs Specifies if Vercel adds System Environment Variables to builds and deployments of the project. A new project starts with `true`.
-	AutoExposeSystemEnvs *bool `json:"autoExposeSystemEnvs,omitempty"`
-
-	// BuildCommand The build command for this project. When `null` is used this value will be automatically detected
-	BuildCommand                *string `json:"buildCommand,omitempty"`
-	CommandForIgnoringBuildStep *string `json:"commandForIgnoringBuildStep,omitempty"`
-
-	// ConnectConfigurations The list of connections from project environments to dedicated Secure Compute networks. Shared networks must be managed through the shared-connect-links endpoint.
-	ConnectConfigurations *[]UpdateProjectJSONBody_ConnectConfigurations_Item `json:"connectConfigurations,omitempty"`
-
-	// CustomerSupportCodeVisibility Specifies whether customer support can see git source for a deployment
-	CustomerSupportCodeVisibility *bool                                   `json:"customerSupportCodeVisibility,omitempty"`
-	DeploymentPolicy              *UpdateProjectJSONBody_DeploymentPolicy `json:"deploymentPolicy,omitempty"`
-
-	// DevCommand The dev command for this project. When `null` is used this value will be automatically detected
-	DevCommand       *string `json:"devCommand,omitempty"`
-	DirectoryListing *bool   `json:"directoryListing,omitempty"`
-
-	// DismissedToasts An array of objects representing a Dismissed Toast in regards to a Project. Objects are either merged with existing toasts (on key match), or added to the `dimissedToasts` array.`
-	DismissedToasts *[]struct {
-		// Action Whether the toast was dismissed, the action was accepted, or the dismissal with this key should be removed
-		Action interface{} `json:"action"`
-
-		// DismissedAt unix timestamp representing the time the toast was dimissed
-		DismissedAt float32 `json:"dismissedAt"`
-
-		// Key unique identifier for the dismissed toast
-		Key   string                                      `json:"key"`
-		Value UpdateProjectJSONBody_DismissedToasts_Value `json:"value"`
-	} `json:"dismissedToasts,omitempty"`
-
-	// EnableAffectedProjectsDeployments Opt-in to skip deployments when there are no changes to the root directory and its dependencies
-	EnableAffectedProjectsDeployments *bool `json:"enableAffectedProjectsDeployments,omitempty"`
-
-	// EnableExternalRewriteCaching Specifies whether external rewrite caching is enabled for this project.
-	EnableExternalRewriteCaching *bool `json:"enableExternalRewriteCaching,omitempty"`
-
-	// EnablePreviewFeedback Opt-in to preview toolbar on the project level
-	EnablePreviewFeedback *bool `json:"enablePreviewFeedback,omitempty"`
-
-	// EnableProductionFeedback Opt-in to production toolbar on the project level
-	EnableProductionFeedback *bool `json:"enableProductionFeedback,omitempty"`
-
-	// Framework The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \"Other\" preset and Vercel does not detect the framework.
-	Framework *UpdateProjectJSONBodyFramework `json:"framework,omitempty"`
-
-	// GitComments Opt-in to Git pull request and commit comments on the project level. Replaces `github.silent`.
-	GitComments *struct {
-		// OnCommit Whether or not Vercel should comment on commits
-		OnCommit bool `json:"onCommit"`
-
-		// OnPullRequest Whether or not Vercel should comment on pull requests
-		OnPullRequest bool `json:"onPullRequest"`
-	} `json:"gitComments,omitempty"`
-
-	// GitForkProtection Specifies whether PRs from Git forks should require a team member's authorization before it can be deployed
-	GitForkProtection *bool `json:"gitForkProtection,omitempty"`
-
-	// GitLFS Specifies whether Git LFS is enabled for this project.
-	GitLFS *bool `json:"gitLFS,omitempty"`
-
-	// GitProviderOptions Miscellaneous options related to how this projects interacts with the linked git source.
-	GitProviderOptions *struct {
-		// CreateDeployments Whether or not Vercel should automatically create GitHub deployments
-		CreateDeployments *UpdateProjectJSONBodyGitProviderOptionsCreateDeployments `json:"createDeployments,omitempty"`
-
-		// DisableRepositoryDispatchEvents Whether Vercel should not automatically create GitHub repository-dispatch events on deployment events.
-		DisableRepositoryDispatchEvents *bool `json:"disableRepositoryDispatchEvents,omitempty"`
-
-		// GitCommitStatus Whether Vercel should post git commit statuses for this project.
-		GitCommitStatus *bool `json:"gitCommitStatus,omitempty"`
-
-		// RequireVerifiedCommits Whether the project requires commits to be signed & verified before deployments will be created. `true` enables, `false` disables (explicit override of the team setting), `null` clears the override to inherit from the team setting.
-		RequireVerifiedCommits *bool `json:"requireVerifiedCommits,omitempty"`
-	} `json:"gitProviderOptions,omitempty"`
-
-	// InstallCommand The install command for this project. When `null` is used this value will be automatically detected
-	InstallCommand *string `json:"installCommand,omitempty"`
-
-	// Name The desired name for the project
-	//
-	// Example: a-project-name
-	Name        *string                           `json:"name,omitempty"`
-	NodeVersion *UpdateProjectJSONBodyNodeVersion `json:"nodeVersion,omitempty"`
-
-	// OidcTokenConfig OpenID Connect JSON Web Token generation configuration.
-	OidcTokenConfig *struct {
-		// Enabled Whether or not to generate OpenID Connect JSON Web Tokens.
-		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-		Enabled *bool `json:"enabled,omitempty"`
-
-		// IssuerMode team: `https://oidc.vercel.com/[team_slug]` global: `https://oidc.vercel.com`
-		IssuerMode *UpdateProjectJSONBodyOidcTokenConfigIssuerMode `json:"issuerMode,omitempty"`
-	} `json:"oidcTokenConfig,omitempty"`
-
-	// OptionsAllowlist Specify a list of paths that should not be protected by Deployment Protection to enable Cors preflight requests
-	OptionsAllowlist *struct {
-		Paths []struct {
-			// Value The regex path that should not be protected by Deployment Protection
-			Value string `json:"value"`
-		} `json:"paths"`
-	} `json:"optionsAllowlist,omitempty"`
-
-	// OutputDirectory The output directory of the project. When `null` is used this value will be automatically detected
-	OutputDirectory *string `json:"outputDirectory,omitempty"`
-
-	// Passport Passport configuration for the project.
-	Passport *struct {
-		ConnectorId    string                                       `json:"connectorId"`
-		DeploymentType *UpdateProjectJSONBodyPassportDeploymentType `json:"deploymentType,omitempty"`
-	} `json:"passport,omitempty"`
-
-	// PasswordProtection Allows to protect project deployments with a password
-	PasswordProtection *struct {
-		// DeploymentType Specify if the password will apply to every Deployment Target or just Preview
-		DeploymentType UpdateProjectJSONBodyPasswordProtectionDeploymentType `json:"deploymentType"`
-
-		// Password The password that will be used to protect Project Deployments
-		Password *string `json:"password,omitempty"`
-	} `json:"passwordProtection,omitempty"`
-
-	// PreviewDeploymentSuffix Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.
-	PreviewDeploymentSuffix *string `json:"previewDeploymentSuffix,omitempty"`
-
-	// PreviewDeploymentsDisabled Specifies whether preview deployments are disabled for this project.
-	PreviewDeploymentsDisabled *bool `json:"previewDeploymentsDisabled,omitempty"`
-
-	// ProtectedSourcemaps Specifies whether sourcemaps are protected and require authentication to access.
-	ProtectedSourcemaps *bool `json:"protectedSourcemaps,omitempty"`
-
-	// PublicSource Deprecated. Accepted for backwards compatibility but ignored.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	PublicSource *bool `json:"publicSource,omitempty"`
-
-	// ResourceConfig Specifies resource override configuration for the project
-	ResourceConfig *struct {
-		BuildMachineElasticLastUpdated *float32    `json:"buildMachineElasticLastUpdated,omitempty"`
-		BuildMachineElasticReason      interface{} `json:"buildMachineElasticReason,omitempty"`
-		BuildMachineElasticTransition  *struct {
-			AlgorithmVersion string                                                                    `json:"algorithmVersion"`
-			At               float32                                                                   `json:"at"`
-			Direction        UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection `json:"direction"`
-		} `json:"buildMachineElasticTransition,omitempty"`
-		BuildMachineSelection *UpdateProjectJSONBodyResourceConfigBuildMachineSelection `json:"buildMachineSelection,omitempty"`
-		BuildMachineType      interface{}                                               `json:"buildMachineType,omitempty"`
-		BuildQueue            *struct {
-			Configuration *UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-		} `json:"buildQueue,omitempty"`
-		ElasticConcurrencyEnabled *bool       `json:"elasticConcurrencyEnabled,omitempty"`
-		EnableFunctionsBeta       *bool       `json:"enableFunctionsBeta,omitempty"`
-		Fluid                     *bool       `json:"fluid,omitempty"`
-		FunctionDefaultMemoryType interface{} `json:"functionDefaultMemoryType,omitempty"`
-
-		// FunctionDefaultRegions The regions to deploy Vercel Functions to for this project
-		FunctionDefaultRegions *[]string `json:"functionDefaultRegions,omitempty"`
-		FunctionDefaultTimeout *float32  `json:"functionDefaultTimeout,omitempty"`
-
-		// FunctionZeroConfigFailover Specifies whether Zero Config Failover is enabled for this project.
-		FunctionZeroConfigFailover *UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover `json:"functionZeroConfigFailover,omitempty"`
-		IsNSNBDisabled             *bool                                                            `json:"isNSNBDisabled,omitempty"`
-	} `json:"resourceConfig,omitempty"`
-
-	// RootDirectory The name of a directory or relative path to the source code of your project. When `null` is used it will default to the project root
-	RootDirectory *string `json:"rootDirectory,omitempty"`
-
-	// Sandbox Specifies the default region and failover regions for sandboxes created in the project
-	Sandbox *struct {
-		// FailoverRegions The regions sandboxes in this project fall back to when they cannot be created in `region`.
-		//
-		// Example: ["sfo1","cle1"]
-		FailoverRegions *[]interface{} `json:"failoverRegions,omitempty"`
-
-		// Region The Vercel region sandboxes in this project are created in by default.
-		//
-		// Example: iad1
-		Region interface{} `json:"region,omitempty"`
-	} `json:"sandbox,omitempty"`
-
-	// ServerlessFunctionRegion The region to deploy Serverless Functions in this project
-	ServerlessFunctionRegion *string `json:"serverlessFunctionRegion,omitempty"`
-
-	// ServerlessFunctionZeroConfigFailover Specifies whether Zero Config Failover is enabled for this project.
-	ServerlessFunctionZeroConfigFailover *UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
-
-	// SkewProtectionAllowedDomains Cross-site domains allowed to fetch skew-protected assets (hostnames, optionally with leading wildcard like *.example.com).
-	SkewProtectionAllowedDomains *[]string `json:"skewProtectionAllowedDomains,omitempty"`
-
-	// SkewProtectionBoundaryAt Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match \"createdAt\" fields.
-	SkewProtectionBoundaryAt *int `json:"skewProtectionBoundaryAt,omitempty"`
-
-	// SkewProtectionMaxAge Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match \"revalidate\" fields.
-	SkewProtectionMaxAge *int `json:"skewProtectionMaxAge,omitempty"`
-
-	// SkipGitConnectDuringLink Opts-out of the message prompting a CLI user to connect a Git repository in `vercel link`.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	SkipGitConnectDuringLink *bool `json:"skipGitConnectDuringLink,omitempty"`
-
-	// SourceFilesOutsideRootDirectory Indicates if there are source files outside of the root directory
-	SourceFilesOutsideRootDirectory *bool `json:"sourceFilesOutsideRootDirectory,omitempty"`
-
-	// SsoProtection Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team
-	SsoProtection *struct {
-		// DeploymentType Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment Target or just Preview
-		DeploymentType UpdateProjectJSONBodySsoProtectionDeploymentType `json:"deploymentType"`
-	} `json:"ssoProtection,omitempty"`
-
-	// StaticIps Manage Static IPs for this project
-	StaticIps *struct {
-		// Enabled Opt-in to Static IPs for this project
-		Enabled bool `json:"enabled"`
-	} `json:"staticIps,omitempty"`
-
-	// Tracing Tracing configuration for this project
-	Tracing *struct {
-		// Domains Comma-separated list of drain endpoint domains
-		Domains *string `json:"domains,omitempty"`
-
-		// IgnorePaths Paths to ignore for tracing
-		IgnorePaths *[]string `json:"ignorePaths,omitempty"`
-
-		// SamplingRules Sampling rules for trace collection
-		SamplingRules *[]struct {
-			// Destination Tracing destination this rule applies to. Derived server-side when project tracing is computed; accepted here so a computed config can round-trip through this endpoint.
-			Destination *UpdateProjectJSONBodyTracingSamplingRulesDestination `json:"destination,omitempty"`
-
-			// Env Environment to apply sampling to
-			Env *UpdateProjectJSONBodyTracingSamplingRulesEnv `json:"env,omitempty"`
-
-			// Rate Sampling rate from 0 to 1
-			Rate float32 `json:"rate"`
-
-			// RequestPath Request path prefix to apply the sampling rule to
-			RequestPath *string `json:"requestPath,omitempty"`
-		} `json:"samplingRules,omitempty"`
-	} `json:"tracing,omitempty"`
-
-	// TrustedIps Restricts access to deployments based on the incoming request IP address
-	TrustedIps *struct {
-		Addresses []struct {
-			// Note An optional note explaining what the IP address or subnet is used for
-			Note *string `json:"note,omitempty"`
-
-			// Value The IP addresses that are allowlisted. Supports IPv4 addresses and CIDR notations. IPv6 is not supported
-			Value string `json:"value"`
-		} `json:"addresses"`
-
-		// DeploymentType Specify if the Trusted IPs will apply to every Deployment Target or just Preview
-		DeploymentType UpdateProjectJSONBodyTrustedIpsDeploymentType `json:"deploymentType"`
-	} `json:"trustedIps,omitempty"`
-
-	// TrustedSources Deployment Protection Trusted Sources
-	TrustedSources *struct {
-		// EnableVercelCiSameRepository Allow same-team Vercel CI access to preview and production deployments built from the same repository as the CI run. The deployment source repository, not the current project repository link, is authoritative. Defaults to enabled when not stored. Omitting this field preserves its stored value, including when trustedSources is cleared. Set true explicitly to re-enable.
-		EnableVercelCiSameRepository *bool `json:"enableVercelCiSameRepository,omitempty"`
-		OidcProviders                *map[string][]struct {
-			Claims map[string][]string `json:"claims"`
-
-			// Label The label or description of the trusted source
-			Label *string `json:"label,omitempty"`
-
-			// To A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
-			To UpdateProjectJSONBody_TrustedSources_OidcProviders_To `json:"to"`
-		} `json:"oidcProviders,omitempty"`
-		Projects *map[string]struct {
-			// CustomAllow Optional overrides for the default same-env-by-slug matching. An empty array denies all access and is only allowed for the current project.
-			CustomAllow *[]struct {
-				// From A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
-				From UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From `json:"from"`
-
-				// To A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
-				To UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To `json:"to"`
-			} `json:"customAllow,omitempty"`
-
-			// Label The label or description of the trusted source
-			Label *string `json:"label,omitempty"`
-		} `json:"projects,omitempty"`
-	} `json:"trustedSources,omitempty"`
-}
-
-// UpdateProjectParams defines parameters for UpdateProject.
-type UpdateProjectParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateProjectJSONBodyConnectConfigurations0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyConnectConfigurations0 = map[string]interface{}
-
-// UpdateProjectJSONBody_ConnectConfigurations_Item defines parameters for UpdateProject.
-type UpdateProjectJSONBody_ConnectConfigurations_Item struct {
-	// BuildsEnabled Flag saying if project builds should use Secure Compute
-	BuildsEnabled bool `json:"buildsEnabled"`
-
-	// ConnectConfigurationId The ID of the Secure Compute network
-	ConnectConfigurationId string `json:"connectConfigurationId"`
-
-	// EnvId The ID of the environment
-	EnvId string `json:"envId"`
-
-	// Passive Whether the configuration should be passive, meaning builds will not run there and only passive Serverless Functions will be deployed
-	Passive bool `json:"passive"`
-	union   json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0 struct {
-	DeploymentSources *UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources `json:"deploymentSources,omitempty"`
-	GitSources        *UpdateProjectJSONBody_DeploymentPolicy_0_GitSources        `json:"gitSources,omitempty"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0 = []struct {
-	Enabled      bool                                                                             `json:"enabled"`
-	Environments []UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources_0_Environments_Item `json:"environments"`
-	Sources      []UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources                `json:"sources"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0 struct {
-	Target UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target `json:"target"`
-	Type   UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type   `json:"type"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target string
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type string
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1 struct {
-	EnvironmentId string                                                                    `json:"environmentId"`
-	Type          UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type `json:"type"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources_0_Environments_Item defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources_0_Environments_Item struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources string
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources1 = string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0 = []struct {
-	Enabled      bool                                                                      `json:"enabled"`
-	Environments []UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Environments_Item `json:"environments"`
-	Sources      []UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Sources_Item      `json:"sources"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0 struct {
-	Target UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target `json:"target"`
-	Type   UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type   `json:"type"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target string
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type string
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1 struct {
-	EnvironmentId string                                                             `json:"environmentId"`
-	Type          UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type `json:"type"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Environments_Item defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Environments_Item struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0 struct {
-	Org      string                                                            `json:"org"`
-	Provider UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider `json:"provider"`
-	Repo     *string                                                           `json:"repo,omitempty"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider string
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1 struct {
-	Namespace string                                                            `json:"namespace"`
-	Project   *string                                                           `json:"project,omitempty"`
-	Provider  UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider `json:"provider"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Sources_Item defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Sources_Item struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources1 = string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_GitSources defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_GitSources struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy1 = string
-
-// UpdateProjectJSONBody_DeploymentPolicy defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDismissedToastsValue0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue0 = string
-
-// UpdateProjectJSONBodyDismissedToastsValue1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue1 = string
-
-// UpdateProjectJSONBodyDismissedToastsValue2 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue2 = bool
-
-// UpdateProjectJSONBodyDismissedToastsValue3 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue3 = float32
-
-// UpdateProjectJSONBodyDismissedToastsValue4 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4 struct {
-	CurrentValue  UpdateProjectJSONBody_DismissedToasts_Value_4_CurrentValue  `json:"currentValue"`
-	PreviousValue UpdateProjectJSONBody_DismissedToasts_Value_4_PreviousValue `json:"previousValue"`
-}
-
-// UpdateProjectJSONBodyDismissedToastsValue4CurrentValue0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4CurrentValue0 = float32
-
-// UpdateProjectJSONBodyDismissedToastsValue4CurrentValue1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4CurrentValue1 = bool
-
-// UpdateProjectJSONBodyDismissedToastsValue4CurrentValue2 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4CurrentValue2 = string
-
-// UpdateProjectJSONBody_DismissedToasts_Value_4_CurrentValue defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DismissedToasts_Value_4_CurrentValue struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDismissedToastsValue4PreviousValue0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4PreviousValue0 = float32
-
-// UpdateProjectJSONBodyDismissedToastsValue4PreviousValue1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4PreviousValue1 = bool
-
-// UpdateProjectJSONBodyDismissedToastsValue4PreviousValue2 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4PreviousValue2 = string
-
-// UpdateProjectJSONBody_DismissedToasts_Value_4_PreviousValue defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DismissedToasts_Value_4_PreviousValue struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBody_DismissedToasts_Value defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DismissedToasts_Value struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyFramework defines parameters for UpdateProject.
-type UpdateProjectJSONBodyFramework string
-
-// UpdateProjectJSONBodyGitProviderOptionsCreateDeployments defines parameters for UpdateProject.
-type UpdateProjectJSONBodyGitProviderOptionsCreateDeployments string
-
-// UpdateProjectJSONBodyNodeVersion defines parameters for UpdateProject.
-type UpdateProjectJSONBodyNodeVersion string
-
-// UpdateProjectJSONBodyOidcTokenConfigIssuerMode defines parameters for UpdateProject.
-type UpdateProjectJSONBodyOidcTokenConfigIssuerMode string
-
-// UpdateProjectJSONBodyPassportDeploymentType defines parameters for UpdateProject.
-type UpdateProjectJSONBodyPassportDeploymentType string
-
-// UpdateProjectJSONBodyPasswordProtectionDeploymentType defines parameters for UpdateProject.
-type UpdateProjectJSONBodyPasswordProtectionDeploymentType string
-
-// UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection defines parameters for UpdateProject.
-type UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection string
-
-// UpdateProjectJSONBodyResourceConfigBuildMachineSelection defines parameters for UpdateProject.
-type UpdateProjectJSONBodyResourceConfigBuildMachineSelection string
-
-// UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration defines parameters for UpdateProject.
-type UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration string
-
-// UpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0 = bool
-
-// UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover defines parameters for UpdateProject.
-type UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 = bool
-
-// UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover defines parameters for UpdateProject.
-type UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodySsoProtectionDeploymentType defines parameters for UpdateProject.
-type UpdateProjectJSONBodySsoProtectionDeploymentType string
-
-// UpdateProjectJSONBodyTracingSamplingRulesDestination defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTracingSamplingRulesDestination string
-
-// UpdateProjectJSONBodyTracingSamplingRulesEnv defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTracingSamplingRulesEnv string
-
-// UpdateProjectJSONBodyTrustedIpsDeploymentType defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedIpsDeploymentType string
-
-// UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset string
-
-// UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 = interface{}
-
-// UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 = interface{}
-
-// UpdateProjectJSONBody_TrustedSources_OidcProviders_To defines parameters for UpdateProject.
-type UpdateProjectJSONBody_TrustedSources_OidcProviders_To struct {
-	Preset *UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset `json:"preset,omitempty"`
-	Slugs  *[]string                                                 `json:"slugs,omitempty"`
-	union  json.RawMessage
-}
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFromPreset defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFromPreset string
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 = interface{}
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 = interface{}
-
-// UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From defines parameters for UpdateProject.
-type UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From struct {
-	Preset *UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFromPreset `json:"preset,omitempty"`
-	Slugs  *[]string                                                         `json:"slugs,omitempty"`
-	union  json.RawMessage
-}
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowToPreset defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowToPreset string
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0 = interface{}
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1 = interface{}
-
-// UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To defines parameters for UpdateProject.
-type UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To struct {
-	Preset *UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowToPreset `json:"preset,omitempty"`
-	Slugs  *[]string                                                       `json:"slugs,omitempty"`
-	union  json.RawMessage
-}
-
-// UpdateProject200JSONResponseBodyAliasConfiguredBy defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasConfiguredBy string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0 = float32
-
-// UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1 bool
-
-// UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned struct {
-	union json.RawMessage
-}
-
-// UpdateProject200JSONResponseBodyAliasDeploymentBranchMatcherType defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentBranchMatcherType string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentChecksConclusion defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentChecksConclusion string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentChecksState defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentChecksState string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentConnectBuildsEnabled defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentConnectBuildsEnabled bool
-
-// UpdateProject200JSONResponseBodyAliasDeploymentForced defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentForced bool
-
-// UpdateProject200JSONResponseBodyAliasDeploymentPlan defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentPlan string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled bool
-
-// UpdateProject200JSONResponseBodyAliasDeploymentPrivate defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentPrivate bool
-
-// UpdateProject200JSONResponseBodyAliasDeploymentReadyState defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentReadyState string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentReadySubstate defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentReadySubstate string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentType defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentType string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentWithCache defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentWithCache bool
-
-// UpdateProject200JSONResponseBodyAliasEnvironment defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasEnvironment string
-
-// UpdateProject200JSONResponseBodyAliasRedirectStatusCode defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasRedirectStatusCode float32
-
-// UpdateProject200JSONResponseBodyAliasTarget defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasTarget string
-
-// UpdateProject200JSONResponseBodyAppliedCve55182Migration defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAppliedCve55182Migration bool
-
-// UpdateProject200JSONResponseBodyAutoAssignCustomDomains defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAutoAssignCustomDomains bool
-
-// UpdateProject200JSONResponseBodyAutoExposeSystemEnvs defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAutoExposeSystemEnvs bool
-
-// UpdateProject200JSONResponseBodyBlobsIsDefaultApp defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyBlobsIsDefaultApp bool
-
-// UpdateProject200JSONResponseBodyConnectBuildsEnabled defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectBuildsEnabled bool
-
-// UpdateProject200JSONResponseBodyConnectConfigurationsBuildsEnabled defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectConfigurationsBuildsEnabled bool
-
-// UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0 = string
-
-// UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1 string
-
-// UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId struct {
-	union json.RawMessage
-}
-
-// UpdateProject200JSONResponseBodyConnectConfigurationsPassive defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectConfigurationsPassive bool
-
-// UpdateProject200JSONResponseBodyCreator0 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0 struct {
-	Type UpdateProject200JSONResponseBodyCreator0Type `json:"type"`
-	User struct {
-		Id string `json:"id"`
-	} `json:"user"`
-	Via *UpdateProject200JSONResponseBody_Creator_0_Via `json:"via"`
-}
-
-// UpdateProject200JSONResponseBodyCreator0Type defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0Type string
-
-// UpdateProject200JSONResponseBodyCreator0Via0 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0Via0 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type UpdateProject200JSONResponseBodyCreator0Via0Type `json:"type"`
-}
-
-// UpdateProject200JSONResponseBodyCreator0Via0Type defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0Via0Type string
-
-// UpdateProject200JSONResponseBodyCreator0Via1 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0Via1 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type UpdateProject200JSONResponseBodyCreator0Via1Type `json:"type"`
-}
-
-// UpdateProject200JSONResponseBodyCreator0Via1Type defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0Via1Type string
-
-// UpdateProject200JSONResponseBody_Creator_0_Via defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBody_Creator_0_Via struct {
-	union json.RawMessage
-}
-
-// UpdateProject200JSONResponseBodyCreator1 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator1 struct {
-	Project struct {
-		Id string `json:"id"`
-	} `json:"project"`
-	Type UpdateProject200JSONResponseBodyCreator1Type `json:"type"`
-}
-
-// UpdateProject200JSONResponseBodyCreator1Type defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator1Type string
-
-// UpdateProject200JSONResponseBodyCreator2 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator2 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type UpdateProject200JSONResponseBodyCreator2Type `json:"type"`
-}
-
-// UpdateProject200JSONResponseBodyCreator2Type defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator2Type string
-
-// UpdateProject200JSONResponseBodyCreator3 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator3 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type UpdateProject200JSONResponseBodyCreator3Type `json:"type"`
-}
-
-// UpdateProject200JSONResponseBodyCreator3Type defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator3Type string
-
-// UpdateProject200JSONResponseBodyCreator4 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator4 struct {
-	Type UpdateProject200JSONResponseBodyCreator4Type `json:"type"`
-}
-
-// UpdateProject200JSONResponseBodyCreator4Type defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator4Type string
-
-// UpdateProject200JSONResponseBody_Creator defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBody_Creator struct {
-	union json.RawMessage
-}
-
-// UpdateProject200JSONResponseBodyCronsDefinitionsHostInferred defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCronsDefinitionsHostInferred bool
-
-// UpdateProject200JSONResponseBodyCronsDefinitionsSource defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCronsDefinitionsSource string
-
-// UpdateProject200JSONResponseBodyCustomEnvironmentsBranchMatcherType defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCustomEnvironmentsBranchMatcherType string
-
-// UpdateProject200JSONResponseBodyCustomEnvironmentsDomainsRedirectStatusCode defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCustomEnvironmentsDomainsRedirectStatusCode float32
-
-// UpdateProject200JSONResponseBodyCustomEnvironmentsDomainsVerified defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCustomEnvironmentsDomainsVerified bool
-
-// UpdateProject200JSONResponseBodyCustomEnvironmentsType defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCustomEnvironmentsType string
-
-// UpdateProject200JSONResponseBodyCustomerSupportCodeVisibility defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCustomerSupportCodeVisibility bool
-
-// UpdateProject200JSONResponseBodyDataCacheUnlimited defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyDataCacheUnlimited bool
-
-// UpdateProject200JSONResponseBodyDataCacheUserDisabled defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyDataCacheUserDisabled bool
-
-// UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason string
-
-// UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticTransitionDirection defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticTransitionDirection string
-
-// UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineSelection defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineSelection string
-
-// UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineType defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineType string
-
-// UpdateProject200JSONResponseBodyDefaultResourceConfigBuildQueueConfiguration defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyDefaultResourceConfigBuildQueueConfiguration string

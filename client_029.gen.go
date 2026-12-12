@@ -3239,7 +3239,69 @@ func ParseGetMicrofrontendsGroupsResponse(rsp *http.Response) (*GetMicrofrontend
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest map[string]interface{}
+		var dest struct {
+			Groups []struct {
+				// Config The microfrontends configuration schema. See https://vercel.com/docs/microfrontends/configuration.
+				Config *struct {
+					// Schema See https://openapi.vercel.sh/microfrontends.json.
+					Schema *string `json:"$schema,omitempty"`
+
+					// Applications Mapping of Vercel project names to their microfrontend configurations.
+					Applications map[string]GetMicrofrontendsGroups200JSONResponseBody_Groups_Config_Applications_AdditionalProperties `json:"applications"`
+
+					// Options Optional configuration options for the microfrontend.
+					Options *struct {
+						// DisableOverrides If you want to disable the overrides for the site. For example, if you are managing rewrites between applications externally, you may wish to disable the overrides on the toolbar as they will have no effect. See https://vercel.com/docs/microfrontends/managing-microfrontends/vercel-toolbar#routing-overrides.
+						DisableOverrides *GetMicrofrontendsGroups200JSONResponseBodyGroupsConfigOptionsDisableOverrides `json:"disableOverrides,omitempty"`
+
+						// LocalProxyPort The port number used by the local proxy server. The default value is 3024. See https://vercel.com/docs/microfrontends/local-development.
+						LocalProxyPort *float32 `json:"localProxyPort,omitempty"`
+					} `json:"options,omitempty"`
+
+					// Version The version of the microfrontends config schema.
+					Version *GetMicrofrontendsGroups200JSONResponseBodyGroupsConfigVersion `json:"version,omitempty"`
+				} `json:"config,omitempty"`
+				ConfigDeploymentId *string `json:"configDeploymentId,omitempty"`
+				Group              struct {
+					// CreatedAt Timestamp (ms since epoch) for when the microfrontends group was created.
+					CreatedAt *float32 `json:"createdAt,omitempty"`
+
+					// EnablePolyrepoBranchRouting Whether Preview Deployments can link to branches with the same name in other Git repositories. Changes to this option are only reflected on new deployments.
+					EnablePolyrepoBranchRouting *GetMicrofrontendsGroups200JSONResponseBodyGroupsGroupEnablePolyrepoBranchRouting `json:"enablePolyrepoBranchRouting,omitempty"`
+
+					// FallbackEnvironment Which environment requests to projects that aren't built for that branch/environment should fall back to. Options are: - `SAME_ENV` - Always falls back to the same environment (preview -> preview, or custom env -> custom env with same slug) - `PRODUCTION` - Always falls back to production. - string - The name of a custom environment from the default app. Changes to this option are only reflected on new deployments. If undefined, uses `PRODUCTION` to preserve existing behavior for now.
+					FallbackEnvironment string `json:"fallbackEnvironment"`
+
+					// Id A unique identifier for the group of microfrontends. All related microfrontend projects will share this group ID. Example: mfe_12HKQaOmR5t5Uy6vdcQsNIiZgHGB
+					Id string `json:"id"`
+
+					// Name A human readable name for the microfrontends group. This is used to display the microfrontends group in the UI.
+					Name string `json:"name"`
+
+					// Slug A slugified version of {@link MicrofrontendsGroup.name}.
+					Slug string `json:"slug"`
+
+					// UpdatedAt Timestamp (ms since epoch) for when the microfrontends group was last updated.
+					UpdatedAt *float32 `json:"updatedAt,omitempty"`
+				} `json:"group"`
+				Projects []struct {
+					// Avatar The project's avatar. - `string` — the SHA1 hash of an uploaded image; serve those bytes. - `null` — auto-detection ran and found no usable favicon; do not retry. - `undefined` — no detection attempt has happened yet. Both `null` and `undefined` render the same way: fall through to the generated default in `www-avatar`.
+					Avatar         *string                                                                   `json:"avatar,omitempty"`
+					AvatarDarkMode *string                                                                   `json:"avatarDarkMode,omitempty"`
+					Framework      *GetMicrofrontendsGroups200JSONResponseBodyGroupsProjectsFramework        `json:"framework,omitempty"`
+					Id             string                                                                    `json:"id"`
+					Link           *GetMicrofrontendsGroups200JSONResponseBody_Groups_Projects_Link          `json:"link,omitempty"`
+					Microfrontends GetMicrofrontendsGroups200JSONResponseBody_Groups_Projects_Microfrontends `json:"microfrontends"`
+					Name           string                                                                    `json:"name"`
+					RootDirectory  *string                                                                   `json:"rootDirectory,omitempty"`
+
+					// Tier package tier for the project. Undefined when no package applies.
+					Tier *GetMicrofrontendsGroups200JSONResponseBodyGroupsProjectsTier `json:"tier,omitempty"`
+				} `json:"projects"`
+			} `json:"groups"`
+			MaxMicrofrontendsGroupsPerTeam float32 `json:"maxMicrofrontendsGroupsPerTeam"`
+			MaxMicrofrontendsPerGroup      float32 `json:"maxMicrofrontendsPerGroup"`
+		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -19289,6 +19351,12 @@ func ParseCreateIntegrationStoreDirectResponse(rsp *http.Response) (*CreateInteg
 					} `json:"experimentation,omitempty"`
 				} `json:"protocolSettings,omitempty"`
 
+				// ResourceTokenMetadata Metadata about the OIDC resource tokens Vercel can mint for this resource.
+				ResourceTokenMetadata *struct {
+					DefaultRole *string   `json:"defaultRole,omitempty"`
+					Roles       *[]string `json:"roles,omitempty"`
+				} `json:"resourceTokenMetadata,omitempty"`
+
 				// SecretRotationCompletedAt The timestamp when secret rotation was completed.
 				SecretRotationCompletedAt *float32 `json:"secretRotationCompletedAt,omitempty"`
 
@@ -19969,100 +20037,6 @@ func ParseRequestAccessToTeamResponse(rsp *http.Response) (*RequestAccessToTeamR
 		break // No content-type
 
 	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetTeamAccessRequestResponse parses an HTTP response from a GetTeamAccessRequestWithResponse call
-func ParseGetTeamAccessRequestResponse(rsp *http.Response) (*GetTeamAccessRequestResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetTeamAccessRequestResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// AccessRequestedAt Timestamp in milliseconds when the user requested access to the team.
-			//
-			// Example: 1588720733602
-			AccessRequestedAt float32 `json:"accessRequestedAt"`
-
-			// Bitbucket Map of the connected Bitbucket account.
-			Bitbucket *struct {
-				Login *string `json:"login,omitempty"`
-			} `json:"bitbucket"`
-
-			// Confirmed Current status of the membership. Will be `true` if confirmed, if pending it'll be `false`.
-			//
-			// Example: false
-			Confirmed GetTeamAccessRequest200JSONResponseBodyConfirmed `json:"confirmed"`
-
-			// Github Map of the connected GitHub account.
-			Github *struct {
-				Login *string `json:"login,omitempty"`
-			} `json:"github"`
-
-			// Gitlab Map of the connected GitLab account.
-			Gitlab *struct {
-				Login *string `json:"login,omitempty"`
-			} `json:"gitlab"`
-
-			// JoinedFrom A map that describes the origin from where the user joined.
-			JoinedFrom struct {
-				CommitId         *string                                                       `json:"commitId,omitempty"`
-				DsyncConnectedAt *float32                                                      `json:"dsyncConnectedAt,omitempty"`
-				DsyncUserId      *string                                                       `json:"dsyncUserId,omitempty"`
-				GitUserId        *GetTeamAccessRequest200JSONResponseBody_JoinedFrom_GitUserId `json:"gitUserId,omitempty"`
-				GitUserLogin     *string                                                       `json:"gitUserLogin,omitempty"`
-				IdpUserId        *string                                                       `json:"idpUserId,omitempty"`
-				Origin           GetTeamAccessRequest200JSONResponseBodyJoinedFromOrigin       `json:"origin"`
-				RepoId           *string                                                       `json:"repoId,omitempty"`
-				RepoPath         *string                                                       `json:"repoPath,omitempty"`
-				SsoConnectedAt   *float32                                                      `json:"ssoConnectedAt,omitempty"`
-
-				// SsoIdFingerprint How `ssoUserId` and `idpUserId` were made; absent when unknown.
-				SsoIdFingerprint *string `json:"ssoIdFingerprint,omitempty"`
-				SsoUserId        *string `json:"ssoUserId,omitempty"`
-			} `json:"joinedFrom"`
-
-			// TeamName The name of the team.
-			//
-			// Example: My Team
-			TeamName string `json:"teamName"`
-
-			// TeamSlug The slug of the team.
-			//
-			// Example: my-team
-			TeamSlug string `json:"teamSlug"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
 		break // No content-type
 
 	}

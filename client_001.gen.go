@@ -4324,6 +4324,7 @@ const (
 	ListEventTypeNameAiGatewayGuardrailsUpdated                          ListEventTypeName = "ai-gateway-guardrails-updated"
 	ListEventTypeNameAiGatewayHeadquartersUpdated                        ListEventTypeName = "ai-gateway-headquarters-updated"
 	ListEventTypeNameAiGatewayHipaaComplianceToggled                     ListEventTypeName = "ai-gateway-hipaa-compliance-toggled"
+	ListEventTypeNameAiGatewayInferenceHooksConsentGiven                 ListEventTypeName = "ai-gateway-inference-hooks-consent-given"
 	ListEventTypeNameAiGatewayInferenceHooksEndpointUpdated              ListEventTypeName = "ai-gateway-inference-hooks-endpoint-updated"
 	ListEventTypeNameAiGatewayInferenceHooksHeadersCleared               ListEventTypeName = "ai-gateway-inference-hooks-headers-cleared"
 	ListEventTypeNameAiGatewayInferenceHooksHeadersUpdated               ListEventTypeName = "ai-gateway-inference-hooks-headers-updated"
@@ -4492,6 +4493,7 @@ const (
 	ListEventTypeNameDeploymentUndeleted                                 ListEventTypeName = "deployment-undeleted"
 	ListEventTypeNameDisabledIntegrationInstallationRemoved              ListEventTypeName = "disabled-integration-installation-removed"
 	ListEventTypeNameDisconnectBitbucketApp                              ListEventTypeName = "disconnect-bitbucket-app"
+	ListEventTypeNameDisconnectEntire                                    ListEventTypeName = "disconnect-entire"
 	ListEventTypeNameDisconnectGithub                                    ListEventTypeName = "disconnect-github"
 	ListEventTypeNameDisconnectGithubCustomHost                          ListEventTypeName = "disconnect-github-custom-host"
 	ListEventTypeNameDisconnectGithubLimited                             ListEventTypeName = "disconnect-github-limited"
@@ -5270,6 +5272,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameAiGatewayHipaaComplianceToggled:
 		return true
+	case ListEventTypeNameAiGatewayInferenceHooksConsentGiven:
+		return true
 	case ListEventTypeNameAiGatewayInferenceHooksEndpointUpdated:
 		return true
 	case ListEventTypeNameAiGatewayInferenceHooksHeadersCleared:
@@ -5605,6 +5609,8 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameDisabledIntegrationInstallationRemoved:
 		return true
 	case ListEventTypeNameDisconnectBitbucketApp:
+		return true
+	case ListEventTypeNameDisconnectEntire:
 		return true
 	case ListEventTypeNameDisconnectGithub:
 		return true
@@ -6991,6 +6997,7 @@ const (
 	ListEventTypeReplacedByAiGatewayGuardrailsUpdated                          ListEventTypeReplacedBy = "ai-gateway-guardrails-updated"
 	ListEventTypeReplacedByAiGatewayHeadquartersUpdated                        ListEventTypeReplacedBy = "ai-gateway-headquarters-updated"
 	ListEventTypeReplacedByAiGatewayHipaaComplianceToggled                     ListEventTypeReplacedBy = "ai-gateway-hipaa-compliance-toggled"
+	ListEventTypeReplacedByAiGatewayInferenceHooksConsentGiven                 ListEventTypeReplacedBy = "ai-gateway-inference-hooks-consent-given"
 	ListEventTypeReplacedByAiGatewayInferenceHooksEndpointUpdated              ListEventTypeReplacedBy = "ai-gateway-inference-hooks-endpoint-updated"
 	ListEventTypeReplacedByAiGatewayInferenceHooksHeadersCleared               ListEventTypeReplacedBy = "ai-gateway-inference-hooks-headers-cleared"
 	ListEventTypeReplacedByAiGatewayInferenceHooksHeadersUpdated               ListEventTypeReplacedBy = "ai-gateway-inference-hooks-headers-updated"
@@ -7159,6 +7166,7 @@ const (
 	ListEventTypeReplacedByDeploymentUndeleted                                 ListEventTypeReplacedBy = "deployment-undeleted"
 	ListEventTypeReplacedByDisabledIntegrationInstallationRemoved              ListEventTypeReplacedBy = "disabled-integration-installation-removed"
 	ListEventTypeReplacedByDisconnectBitbucketApp                              ListEventTypeReplacedBy = "disconnect-bitbucket-app"
+	ListEventTypeReplacedByDisconnectEntire                                    ListEventTypeReplacedBy = "disconnect-entire"
 	ListEventTypeReplacedByDisconnectGithub                                    ListEventTypeReplacedBy = "disconnect-github"
 	ListEventTypeReplacedByDisconnectGithubCustomHost                          ListEventTypeReplacedBy = "disconnect-github-custom-host"
 	ListEventTypeReplacedByDisconnectGithubLimited                             ListEventTypeReplacedBy = "disconnect-github-limited"
@@ -7937,6 +7945,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByAiGatewayHipaaComplianceToggled:
 		return true
+	case ListEventTypeReplacedByAiGatewayInferenceHooksConsentGiven:
+		return true
 	case ListEventTypeReplacedByAiGatewayInferenceHooksEndpointUpdated:
 		return true
 	case ListEventTypeReplacedByAiGatewayInferenceHooksHeadersCleared:
@@ -8272,6 +8282,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByDisabledIntegrationInstallationRemoved:
 		return true
 	case ListEventTypeReplacedByDisconnectBitbucketApp:
+		return true
+	case ListEventTypeReplacedByDisconnectEntire:
 		return true
 	case ListEventTypeReplacedByDisconnectGithub:
 		return true
@@ -19995,17 +20007,3 @@ const (
 	UserEventPayload236NewPlanHobby      UserEventPayload236NewPlan = "hobby"
 	UserEventPayload236NewPlanPro        UserEventPayload236NewPlan = "pro"
 )
-
-// Valid indicates whether the value is a known member of the UserEventPayload236NewPlan enum.
-func (e UserEventPayload236NewPlan) Valid() bool {
-	switch e {
-	case UserEventPayload236NewPlanEnterprise:
-		return true
-	case UserEventPayload236NewPlanHobby:
-		return true
-	case UserEventPayload236NewPlanPro:
-		return true
-	default:
-		return false
-	}
-}

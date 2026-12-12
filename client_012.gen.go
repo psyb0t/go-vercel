@@ -7,6 +7,1374 @@ import (
 	"encoding/json"
 )
 
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateAction defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateAction string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateBypassSystem defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateBypassSystem bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateLogHeaders0 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateLogHeaders0 = []string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateLogHeaders1 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateLogHeaders1 string
+
+// GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_0_Action_Mitigate_LogHeaders defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_0_Action_Mitigate_LogHeaders struct {
+	union json.RawMessage
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateRateLimitAction defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateRateLimitAction string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateRateLimitAlgo defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateRateLimitAlgo string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateRedirectPermanent defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ActionMitigateRedirectPermanent bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0Active defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0Active bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsNeg defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsNeg bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsOp defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsOp string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsType defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsType string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsValue0 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsValue0 = string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsValue1 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsValue1 = float32
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsValue2 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0ConditionGroupConditionsValue2 = []string
+
+// GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_0_ConditionGroup_Conditions_Value defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_0_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0Valid defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules0Valid bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1 struct {
+	Action struct {
+		Mitigate *struct {
+			Action         GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateAction            `json:"action"`
+			ActionDuration *string                                                                                   `json:"actionDuration,omitempty"`
+			BypassSystem   *GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateBypassSystem     `json:"bypassSystem,omitempty"`
+			LogHeaders     *GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_1_Action_Mitigate_LogHeaders `json:"logHeaders,omitempty"`
+			RateLimit      *struct {
+				Action *GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateRateLimitAction `json:"action,omitempty"`
+				Algo   GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateRateLimitAlgo    `json:"algo"`
+				Keys   []string                                                                                 `json:"keys"`
+				Limit  float32                                                                                  `json:"limit"`
+				Window float32                                                                                  `json:"window"`
+			} `json:"rateLimit,omitempty"`
+			Redirect *struct {
+				Location  string                                                                                    `json:"location"`
+				Permanent GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateRedirectPermanent `json:"permanent"`
+			} `json:"redirect,omitempty"`
+		} `json:"mitigate,omitempty"`
+	} `json:"action"`
+	Active         GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1Active `json:"active"`
+	ConditionGroup []struct {
+		Conditions []struct {
+			Key   *string                                                                                        `json:"key,omitempty"`
+			Neg   *GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsNeg         `json:"neg,omitempty"`
+			Op    GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsOp           `json:"op"`
+			Type  GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsType         `json:"type"`
+			Value *GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_1_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+		} `json:"conditions"`
+	} `json:"conditionGroup"`
+	Description      *string                                                         `json:"description,omitempty"`
+	Id               string                                                          `json:"id"`
+	Name             string                                                          `json:"name"`
+	Valid            GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1Valid `json:"valid"`
+	ValidationErrors []string                                                        `json:"validationErrors"`
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateAction defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateAction string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateBypassSystem defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateBypassSystem bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateLogHeaders0 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateLogHeaders0 = []string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateLogHeaders1 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateLogHeaders1 string
+
+// GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_1_Action_Mitigate_LogHeaders defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_1_Action_Mitigate_LogHeaders struct {
+	union json.RawMessage
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateRateLimitAction defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateRateLimitAction string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateRateLimitAlgo defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateRateLimitAlgo string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateRedirectPermanent defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ActionMitigateRedirectPermanent bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1Active defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1Active bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsNeg defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsNeg bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsOp defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsOp string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsType defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsType string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsValue0 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsValue0 = string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsValue1 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsValue1 = float32
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsValue2 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1ConditionGroupConditionsValue2 = []string
+
+// GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_1_ConditionGroup_Conditions_Value defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_1_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1Valid defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRules1Valid bool
+
+// GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_Item defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBody_Versions_Rules_Item struct {
+	union json.RawMessage
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0 = []struct {
+	Action *struct {
+		Mitigate *struct {
+			Action         GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateAction            `json:"action"`
+			ActionDuration *string                                                                                      `json:"actionDuration,omitempty"`
+			BypassSystem   *GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateBypassSystem     `json:"bypassSystem,omitempty"`
+			LogHeaders     *GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets_0_Action_Mitigate_LogHeaders `json:"logHeaders,omitempty"`
+			RateLimit      *struct {
+				Action *GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateRateLimitAction `json:"action,omitempty"`
+				Algo   GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateRateLimitAlgo    `json:"algo"`
+				Keys   []string                                                                                    `json:"keys"`
+				Limit  float32                                                                                     `json:"limit"`
+				Window float32                                                                                     `json:"window"`
+			} `json:"rateLimit,omitempty"`
+			Redirect *struct {
+				Location  string                                                                                       `json:"location"`
+				Permanent GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateRedirectPermanent `json:"permanent"`
+			} `json:"redirect,omitempty"`
+		} `json:"mitigate,omitempty"`
+	} `json:"action,omitempty"`
+	Active         GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0Active `json:"active"`
+	ConditionGroup []struct {
+		Conditions []struct {
+			Key   *string                                                                                           `json:"key,omitempty"`
+			Neg   *GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsNeg         `json:"neg,omitempty"`
+			Op    GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsOp           `json:"op"`
+			Type  GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsType         `json:"type"`
+			Value *GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets_0_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+		} `json:"conditions"`
+	} `json:"conditionGroup"`
+	Description *string `json:"description,omitempty"`
+	Id          string  `json:"id"`
+	Name        string  `json:"name"`
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateAction defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateAction string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateBypassSystem defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateBypassSystem bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateLogHeaders0 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateLogHeaders0 = []string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateLogHeaders1 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateLogHeaders1 string
+
+// GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets_0_Action_Mitigate_LogHeaders defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets_0_Action_Mitigate_LogHeaders struct {
+	union json.RawMessage
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateRateLimitAction defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateRateLimitAction string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateRateLimitAlgo defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateRateLimitAlgo string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateRedirectPermanent defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ActionMitigateRedirectPermanent bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0Active defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0Active bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsNeg defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsNeg bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsOp defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsOp string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsType defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsType string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsValue0 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsValue0 = string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsValue1 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsValue1 = float32
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsValue2 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets0ConditionGroupConditionsValue2 = []string
+
+// GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets_0_ConditionGroup_Conditions_Value defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets_0_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1 map[string]struct {
+	Action         GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1Action          `json:"action"`
+	ActionDuration *string                                                                      `json:"actionDuration,omitempty"`
+	BypassSystem   *GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1BypassSystem   `json:"bypassSystem,omitempty"`
+	LogHeaders     *GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets_1_LogHeaders `json:"logHeaders,omitempty"`
+	RateLimit      *struct {
+		Action *GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1RateLimitAction `json:"action,omitempty"`
+		Algo   GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1RateLimitAlgo    `json:"algo"`
+		Keys   []string                                                                      `json:"keys"`
+		Limit  float32                                                                       `json:"limit"`
+		Window float32                                                                       `json:"window"`
+	} `json:"rateLimit,omitempty"`
+	Redirect *struct {
+		Location  string                                                                         `json:"location"`
+		Permanent GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1RedirectPermanent `json:"permanent"`
+	} `json:"redirect,omitempty"`
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1Action defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1Action string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1BypassSystem defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1BypassSystem bool
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1LogHeaders0 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1LogHeaders0 = []string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1LogHeaders1 defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1LogHeaders1 string
+
+// GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets_1_LogHeaders defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets_1_LogHeaders struct {
+	union json.RawMessage
+}
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1RateLimitAction defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1RateLimitAction string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1RateLimitAlgo defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1RateLimitAlgo string
+
+// GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1RedirectPermanent defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBodyVersionsRulesets1RedirectPermanent bool
+
+// GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets defines parameters for GetSecurityFirewallConfig.
+type GetSecurityFirewallConfig200JSONResponseBody_Versions_Rulesets struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigParams defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigParams struct {
+	ProjectId string `form:"projectId" json:"projectId"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateFirewallConfigJSONBody0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0 struct {
+	Action UpdateFirewallConfigJSONBody0Action `json:"action"`
+	Id     interface{}                         `json:"id,omitempty"`
+	Value  struct {
+		Action *struct {
+			Mitigate *struct {
+				Action UpdateFirewallConfigJSONBody0ValueActionMitigateAction `json:"action"`
+			} `json:"mitigate,omitempty"`
+		} `json:"action,omitempty"`
+		Active         bool `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                               `json:"key,omitempty"`
+				Neg   *bool                                                                 `json:"neg,omitempty"`
+				Op    UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsOp          `json:"op"`
+				Type  UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsType        `json:"type"`
+				Value *UpdateFirewallConfigJSONBody_0_Value_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description      *string                                                `json:"description,omitempty"`
+		Name             string                                                 `json:"name"`
+		Valid            *bool                                                  `json:"valid,omitempty"`
+		ValidationErrors *UpdateFirewallConfigJSONBody_0_Value_ValidationErrors `json:"validationErrors,omitempty"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody0Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0Action string
+
+// UpdateFirewallConfigJSONBody0ValueActionMitigateAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0ValueActionMitigateAction string
+
+// UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsOp defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsOp string
+
+// UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsType defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsType string
+
+// UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsValue0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsValue0 = string
+
+// UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsValue1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsValue1 = []string
+
+// UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsValue2 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0ValueConditionGroupConditionsValue2 = float32
+
+// UpdateFirewallConfigJSONBody_0_Value_ConditionGroup_Conditions_Value defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_0_Value_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody0ValueValidationErrors0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0ValueValidationErrors0 = []string
+
+// UpdateFirewallConfigJSONBody0ValueValidationErrors1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody0ValueValidationErrors1 = string
+
+// UpdateFirewallConfigJSONBody_0_Value_ValidationErrors defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_0_Value_ValidationErrors struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1 struct {
+	Action UpdateFirewallConfigJSONBody1Action `json:"action"`
+	Id     interface{}                         `json:"id"`
+	Value  struct {
+		Action *struct {
+			Mitigate *struct {
+				Action UpdateFirewallConfigJSONBody1ValueActionMitigateAction `json:"action"`
+			} `json:"mitigate,omitempty"`
+		} `json:"action,omitempty"`
+		Active         bool `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                               `json:"key,omitempty"`
+				Neg   *bool                                                                 `json:"neg,omitempty"`
+				Op    UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsOp          `json:"op"`
+				Type  UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsType        `json:"type"`
+				Value *UpdateFirewallConfigJSONBody_1_Value_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description      *string                                                `json:"description,omitempty"`
+		Name             string                                                 `json:"name"`
+		Valid            *bool                                                  `json:"valid,omitempty"`
+		ValidationErrors *UpdateFirewallConfigJSONBody_1_Value_ValidationErrors `json:"validationErrors,omitempty"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody1Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1Action string
+
+// UpdateFirewallConfigJSONBody1ValueActionMitigateAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1ValueActionMitigateAction string
+
+// UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsOp defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsOp string
+
+// UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsType defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsType string
+
+// UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsValue0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsValue0 = string
+
+// UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsValue1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsValue1 = []string
+
+// UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsValue2 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1ValueConditionGroupConditionsValue2 = float32
+
+// UpdateFirewallConfigJSONBody_1_Value_ConditionGroup_Conditions_Value defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_1_Value_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody1ValueValidationErrors0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1ValueValidationErrors0 = []string
+
+// UpdateFirewallConfigJSONBody1ValueValidationErrors1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody1ValueValidationErrors1 = string
+
+// UpdateFirewallConfigJSONBody_1_Value_ValidationErrors defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_1_Value_ValidationErrors struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody2 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody2 struct {
+	Action UpdateFirewallConfigJSONBody2Action `json:"action"`
+	Id     string                              `json:"id"`
+	Value  *string                             `json:"value,omitempty"`
+}
+
+// UpdateFirewallConfigJSONBody2Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody2Action string
+
+// UpdateFirewallConfigJSONBody3 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody3 struct {
+	Action UpdateFirewallConfigJSONBody3Action `json:"action"`
+	Id     string                              `json:"id"`
+	Value  interface{}                         `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody3Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody3Action string
+
+// UpdateFirewallConfigJSONBody4 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody4 struct {
+	Action UpdateFirewallConfigJSONBody4Action `json:"action"`
+	Id     *string                             `json:"id,omitempty"`
+	Value  struct {
+		Active         bool `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                               `json:"key,omitempty"`
+				Neg   *bool                                                                 `json:"neg,omitempty"`
+				Op    UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsOp          `json:"op"`
+				Type  UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsType        `json:"type"`
+				Value *UpdateFirewallConfigJSONBody_4_Value_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description      *string                                                `json:"description,omitempty"`
+		Name             string                                                 `json:"name"`
+		Valid            *bool                                                  `json:"valid,omitempty"`
+		ValidationErrors *UpdateFirewallConfigJSONBody_4_Value_ValidationErrors `json:"validationErrors,omitempty"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody4Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody4Action string
+
+// UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsOp defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsOp string
+
+// UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsType defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsType string
+
+// UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsValue0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsValue0 = string
+
+// UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsValue1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsValue1 = []string
+
+// UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsValue2 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody4ValueConditionGroupConditionsValue2 = float32
+
+// UpdateFirewallConfigJSONBody_4_Value_ConditionGroup_Conditions_Value defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_4_Value_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody4ValueValidationErrors0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody4ValueValidationErrors0 = []string
+
+// UpdateFirewallConfigJSONBody4ValueValidationErrors1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody4ValueValidationErrors1 = string
+
+// UpdateFirewallConfigJSONBody_4_Value_ValidationErrors defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_4_Value_ValidationErrors struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody5 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody5 struct {
+	Action UpdateFirewallConfigJSONBody5Action `json:"action"`
+	Id     string                              `json:"id"`
+	Value  struct {
+		Active         bool `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                               `json:"key,omitempty"`
+				Neg   *bool                                                                 `json:"neg,omitempty"`
+				Op    UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsOp          `json:"op"`
+				Type  UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsType        `json:"type"`
+				Value *UpdateFirewallConfigJSONBody_5_Value_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description      *string                                                `json:"description,omitempty"`
+		Name             string                                                 `json:"name"`
+		Valid            *bool                                                  `json:"valid,omitempty"`
+		ValidationErrors *UpdateFirewallConfigJSONBody_5_Value_ValidationErrors `json:"validationErrors,omitempty"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody5Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody5Action string
+
+// UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsOp defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsOp string
+
+// UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsType defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsType string
+
+// UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsValue0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsValue0 = string
+
+// UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsValue1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsValue1 = []string
+
+// UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsValue2 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody5ValueConditionGroupConditionsValue2 = float32
+
+// UpdateFirewallConfigJSONBody_5_Value_ConditionGroup_Conditions_Value defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_5_Value_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody5ValueValidationErrors0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody5ValueValidationErrors0 = []string
+
+// UpdateFirewallConfigJSONBody5ValueValidationErrors1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody5ValueValidationErrors1 = string
+
+// UpdateFirewallConfigJSONBody_5_Value_ValidationErrors defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_5_Value_ValidationErrors struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody6 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody6 struct {
+	Action UpdateFirewallConfigJSONBody6Action `json:"action"`
+	Id     interface{}                         `json:"id"`
+	Value  interface{}                         `json:"value,omitempty"`
+}
+
+// UpdateFirewallConfigJSONBody6Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody6Action string
+
+// UpdateFirewallConfigJSONBody7 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody7 struct {
+	Action UpdateFirewallConfigJSONBody7Action `json:"action"`
+	Id     interface{}                         `json:"id"`
+	Value  struct {
+		Action UpdateFirewallConfigJSONBody7ValueAction `json:"action"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody7Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody7Action string
+
+// UpdateFirewallConfigJSONBody7ValueAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody7ValueAction string
+
+// UpdateFirewallConfigJSONBody8 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody8 struct {
+	Action UpdateFirewallConfigJSONBody8Action `json:"action"`
+	Id     string                              `json:"id"`
+	Value  *string                             `json:"value,omitempty"`
+}
+
+// UpdateFirewallConfigJSONBody8Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody8Action string
+
+// UpdateFirewallConfigJSONBody9 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody9 struct {
+	Action UpdateFirewallConfigJSONBody9Action `json:"action"`
+	Id     *string                             `json:"id,omitempty"`
+	Value  interface{}                         `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody9Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody9Action string
+
+// UpdateFirewallConfigJSONBody10 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10 struct {
+	Action UpdateFirewallConfigJSONBody10Action `json:"action"`
+	Id     *string                              `json:"id,omitempty"`
+	Value  struct {
+		Action struct {
+			Mitigate *struct {
+				Action         UpdateFirewallConfigJSONBody10ValueActionMitigateAction           `json:"action"`
+				ActionDuration *string                                                           `json:"actionDuration,omitempty"`
+				BypassSystem   *bool                                                             `json:"bypassSystem,omitempty"`
+				LogHeaders     *UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_LogHeaders `json:"logHeaders,omitempty"`
+				RateLimit      *UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_RateLimit  `json:"rateLimit,omitempty"`
+				Redirect       *UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_Redirect   `json:"redirect,omitempty"`
+			} `json:"mitigate,omitempty"`
+		} `json:"action"`
+		Active         bool `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                                `json:"key,omitempty"`
+				Neg   *bool                                                                  `json:"neg,omitempty"`
+				Op    UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsOp          `json:"op"`
+				Type  UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsType        `json:"type"`
+				Value *UpdateFirewallConfigJSONBody_10_Value_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description      *string                                                 `json:"description,omitempty"`
+		Name             string                                                  `json:"name"`
+		Valid            *bool                                                   `json:"valid,omitempty"`
+		ValidationErrors *UpdateFirewallConfigJSONBody_10_Value_ValidationErrors `json:"validationErrors,omitempty"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody10Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10Action string
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateAction string
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateLogHeaders0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateLogHeaders0 = string
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateLogHeaders1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateLogHeaders1 = []string
+
+// UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_LogHeaders defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_LogHeaders struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit0 struct {
+	Action *UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_RateLimit_0_Action `json:"action,omitempty"`
+	Algo   UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit0Algo           `json:"algo"`
+	Keys   []string                                                                  `json:"keys"`
+	Limit  float32                                                                   `json:"limit"`
+	Window float32                                                                   `json:"window"`
+}
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit0Action0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit0Action0 string
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit0Action1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit0Action1 = string
+
+// UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_RateLimit_0_Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_RateLimit_0_Action struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit0Algo defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit0Algo string
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateRateLimit1 = string
+
+// UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_RateLimit defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_RateLimit struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateRedirect0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateRedirect0 struct {
+	Location  string `json:"location"`
+	Permanent bool   `json:"permanent"`
+}
+
+// UpdateFirewallConfigJSONBody10ValueActionMitigateRedirect1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueActionMitigateRedirect1 = string
+
+// UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_Redirect defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_10_Value_Action_Mitigate_Redirect struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsOp defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsOp string
+
+// UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsType defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsType string
+
+// UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsValue0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsValue0 = string
+
+// UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsValue1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsValue1 = []string
+
+// UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsValue2 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueConditionGroupConditionsValue2 = float32
+
+// UpdateFirewallConfigJSONBody_10_Value_ConditionGroup_Conditions_Value defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_10_Value_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody10ValueValidationErrors0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueValidationErrors0 = []string
+
+// UpdateFirewallConfigJSONBody10ValueValidationErrors1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody10ValueValidationErrors1 = string
+
+// UpdateFirewallConfigJSONBody_10_Value_ValidationErrors defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_10_Value_ValidationErrors struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody11 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11 struct {
+	Action string `json:"action"`
+	Id     string `json:"id"`
+	Value  struct {
+		Action struct {
+			Mitigate *struct {
+				Action         UpdateFirewallConfigJSONBody11ValueActionMitigateAction           `json:"action"`
+				ActionDuration *string                                                           `json:"actionDuration,omitempty"`
+				BypassSystem   *bool                                                             `json:"bypassSystem,omitempty"`
+				LogHeaders     *UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_LogHeaders `json:"logHeaders,omitempty"`
+				RateLimit      *UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_RateLimit  `json:"rateLimit,omitempty"`
+				Redirect       *UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_Redirect   `json:"redirect,omitempty"`
+			} `json:"mitigate,omitempty"`
+		} `json:"action"`
+		Active         bool `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                                `json:"key,omitempty"`
+				Neg   *bool                                                                  `json:"neg,omitempty"`
+				Op    UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsOp          `json:"op"`
+				Type  UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsType        `json:"type"`
+				Value *UpdateFirewallConfigJSONBody_11_Value_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description      *string                                                 `json:"description,omitempty"`
+		Name             string                                                  `json:"name"`
+		Valid            *bool                                                   `json:"valid,omitempty"`
+		ValidationErrors *UpdateFirewallConfigJSONBody_11_Value_ValidationErrors `json:"validationErrors,omitempty"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateAction string
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateLogHeaders0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateLogHeaders0 = string
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateLogHeaders1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateLogHeaders1 = []string
+
+// UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_LogHeaders defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_LogHeaders struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit0 struct {
+	Action *UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_RateLimit_0_Action `json:"action,omitempty"`
+	Algo   UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit0Algo           `json:"algo"`
+	Keys   []string                                                                  `json:"keys"`
+	Limit  float32                                                                   `json:"limit"`
+	Window float32                                                                   `json:"window"`
+}
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit0Action0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit0Action0 string
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit0Action1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit0Action1 = string
+
+// UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_RateLimit_0_Action defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_RateLimit_0_Action struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit0Algo defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit0Algo string
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateRateLimit1 = string
+
+// UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_RateLimit defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_RateLimit struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateRedirect0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateRedirect0 struct {
+	Location  string `json:"location"`
+	Permanent bool   `json:"permanent"`
+}
+
+// UpdateFirewallConfigJSONBody11ValueActionMitigateRedirect1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueActionMitigateRedirect1 = string
+
+// UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_Redirect defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_11_Value_Action_Mitigate_Redirect struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsOp defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsOp string
+
+// UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsType defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsType string
+
+// UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsValue0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsValue0 = string
+
+// UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsValue1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsValue1 = []string
+
+// UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsValue2 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueConditionGroupConditionsValue2 = float32
+
+// UpdateFirewallConfigJSONBody_11_Value_ConditionGroup_Conditions_Value defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_11_Value_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody11ValueValidationErrors0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueValidationErrors0 = []string
+
+// UpdateFirewallConfigJSONBody11ValueValidationErrors1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody11ValueValidationErrors1 = string
+
+// UpdateFirewallConfigJSONBody_11_Value_ValidationErrors defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_11_Value_ValidationErrors struct {
+	union json.RawMessage
+}
+
+// UpdateFirewallConfigJSONBody12 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody12 struct {
+	Action string  `json:"action"`
+	Id     string  `json:"id"`
+	Value  *string `json:"value,omitempty"`
+}
+
+// UpdateFirewallConfigJSONBody13 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody13 struct {
+	Action string  `json:"action"`
+	Id     string  `json:"id"`
+	Value  float32 `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody14 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody14 struct {
+	Action string                           `json:"action"`
+	Id     UpdateFirewallConfigJSONBody14Id `json:"id"`
+	Value  struct {
+		Action UpdateFirewallConfigJSONBody14ValueAction `json:"action"`
+		Active bool                                      `json:"active"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody14Id defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody14Id string
+
+// UpdateFirewallConfigJSONBody14ValueAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody14ValueAction string
+
+// UpdateFirewallConfigJSONBody15 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody15 struct {
+	Action string  `json:"action"`
+	Id     *string `json:"id,omitempty"`
+	Value  *string `json:"value,omitempty"`
+}
+
+// UpdateFirewallConfigJSONBody16 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody16 struct {
+	Action string  `json:"action"`
+	Id     *string `json:"id,omitempty"`
+	Value  struct {
+		Action   UpdateFirewallConfigJSONBody16ValueAction `json:"action"`
+		Hostname string                                    `json:"hostname"`
+		Ip       string                                    `json:"ip"`
+		Notes    *string                                   `json:"notes,omitempty"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody16ValueAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody16ValueAction string
+
+// UpdateFirewallConfigJSONBody17 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody17 struct {
+	Action string `json:"action"`
+	Id     string `json:"id"`
+	Value  struct {
+		Action   UpdateFirewallConfigJSONBody17ValueAction `json:"action"`
+		Hostname string                                    `json:"hostname"`
+		Ip       string                                    `json:"ip"`
+		Notes    *string                                   `json:"notes,omitempty"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody17ValueAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody17ValueAction string
+
+// UpdateFirewallConfigJSONBody18 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody18 struct {
+	Action string  `json:"action"`
+	Id     string  `json:"id"`
+	Value  *string `json:"value,omitempty"`
+}
+
+// UpdateFirewallConfigJSONBody19 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody19 struct {
+	Action string                           `json:"action"`
+	Id     UpdateFirewallConfigJSONBody19Id `json:"id"`
+	Value  struct {
+		Action *UpdateFirewallConfigJSONBody19ValueAction `json:"action,omitempty"`
+		Active bool                                       `json:"active"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody19Id defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody19Id string
+
+// UpdateFirewallConfigJSONBody19ValueAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody19ValueAction string
+
+// UpdateFirewallConfigJSONBody20 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody20 struct {
+	Action string                           `json:"action"`
+	Id     UpdateFirewallConfigJSONBody20Id `json:"id"`
+	Value  map[string]struct {
+		Action *UpdateFirewallConfigJSONBody20ValueAction `json:"action,omitempty"`
+		Active bool                                       `json:"active"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody20Id defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody20Id string
+
+// UpdateFirewallConfigJSONBody20ValueAction defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody20ValueAction string
+
+// UpdateFirewallConfigJSONBody21 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody21 struct {
+	Action string  `json:"action"`
+	Id     *string `json:"id,omitempty"`
+	Value  bool    `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody22 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody22 struct {
+	Action string  `json:"action"`
+	Id     *string `json:"id,omitempty"`
+	Value  struct {
+		Method UpdateFirewallConfigJSONBody22ValueMethod `json:"method"`
+		Path   string                                    `json:"path"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody22ValueMethod defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody22ValueMethod string
+
+// UpdateFirewallConfigJSONBody23 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody23 struct {
+	Action string `json:"action"`
+	Id     string `json:"id"`
+	Value  struct {
+		Method UpdateFirewallConfigJSONBody23ValueMethod `json:"method"`
+		Path   string                                    `json:"path"`
+	} `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody23ValueMethod defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody23ValueMethod string
+
+// UpdateFirewallConfigJSONBody24 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody24 struct {
+	Action string  `json:"action"`
+	Id     string  `json:"id"`
+	Value  *string `json:"value,omitempty"`
+}
+
+// UpdateFirewallConfigJSONBody25 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody25 struct {
+	Action string                                `json:"action"`
+	Id     *string                               `json:"id,omitempty"`
+	Value  UpdateFirewallConfigJSONBody_25_Value `json:"value"`
+}
+
+// UpdateFirewallConfigJSONBody25Value0 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody25Value0 = string
+
+// UpdateFirewallConfigJSONBody25Value1 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody25Value1 = []string
+
+// UpdateFirewallConfigJSONBody25Value2 defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody25Value2 = string
+
+// UpdateFirewallConfigJSONBody_25_Value defines parameters for UpdateFirewallConfig.
+type UpdateFirewallConfigJSONBody_25_Value struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBody defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody struct {
+	BotIdEnabled *bool `json:"botIdEnabled,omitempty"`
+
+	// Crs Custom Ruleset
+	Crs *struct {
+		// Gen Generic Attack - Provide broad protection from various undefined or novel attack vectors.
+		Gen *struct {
+			Action PutFirewallConfigJSONBodyCrsGenAction `json:"action"`
+			Active bool                                  `json:"active"`
+		} `json:"gen,omitempty"`
+
+		// Java Java Attack - Mitigate risks of exploitation targeting Java-based applications or components.
+		Java *struct {
+			Action PutFirewallConfigJSONBodyCrsJavaAction `json:"action"`
+			Active bool                                   `json:"active"`
+		} `json:"java,omitempty"`
+
+		// Lfi Local File Inclusion Attack - Prevent unauthorized access to local files through web applications.
+		Lfi *struct {
+			Action PutFirewallConfigJSONBodyCrsLfiAction `json:"action"`
+			Active bool                                  `json:"active"`
+		} `json:"lfi,omitempty"`
+
+		// Ma Multipart Attack - Block attempts to bypass security controls using multipart/form-data encoding.
+		Ma *struct {
+			Action PutFirewallConfigJSONBodyCrsMaAction `json:"action"`
+			Active bool                                 `json:"active"`
+		} `json:"ma,omitempty"`
+
+		// Php PHP Attack - Safeguard against vulnerability exploits in PHP-based applications.
+		Php *struct {
+			Action PutFirewallConfigJSONBodyCrsPhpAction `json:"action"`
+			Active bool                                  `json:"active"`
+		} `json:"php,omitempty"`
+
+		// Rce Remote Execution Attack - Prevent unauthorized execution of remote scripts or commands.
+		Rce *struct {
+			Action PutFirewallConfigJSONBodyCrsRceAction `json:"action"`
+			Active bool                                  `json:"active"`
+		} `json:"rce,omitempty"`
+
+		// Rfi Remote File Inclusion Attack - Prohibit unauthorized upload or execution of remote files.
+		Rfi *struct {
+			Action PutFirewallConfigJSONBodyCrsRfiAction `json:"action"`
+			Active bool                                  `json:"active"`
+		} `json:"rfi,omitempty"`
+
+		// Sd Scanner Detection - Detect and prevent reconnaissance activities from network scanning tools.
+		Sd *struct {
+			Action PutFirewallConfigJSONBodyCrsSdAction `json:"action"`
+			Active bool                                 `json:"active"`
+		} `json:"sd,omitempty"`
+
+		// Sf Session Fixation Attack - Prevent unauthorized takeover of user sessions by enforcing unique session IDs.
+		Sf *struct {
+			Action PutFirewallConfigJSONBodyCrsSfAction `json:"action"`
+			Active bool                                 `json:"active"`
+		} `json:"sf,omitempty"`
+
+		// Sqli SQL Injection Attack - Prohibit unauthorized use of SQL commands to manipulate databases.
+		Sqli *struct {
+			Action PutFirewallConfigJSONBodyCrsSqliAction `json:"action"`
+			Active bool                                   `json:"active"`
+		} `json:"sqli,omitempty"`
+
+		// Xss XSS Attack - Prevent injection of malicious scripts into trusted webpages.
+		Xss *struct {
+			Action PutFirewallConfigJSONBodyCrsXssAction `json:"action"`
+			Active bool                                  `json:"active"`
+		} `json:"xss,omitempty"`
+	} `json:"crs,omitempty"`
+	FirewallEnabled bool `json:"firewallEnabled"`
+	Ips             *[]struct {
+		Action   PutFirewallConfigJSONBodyIpsAction `json:"action"`
+		Hostname string                             `json:"hostname"`
+		Id       *string                            `json:"id,omitempty"`
+		Ip       string                             `json:"ip"`
+		Notes    *string                            `json:"notes,omitempty"`
+	} `json:"ips,omitempty"`
+	LogHeaders   *PutFirewallConfigJSONBody_LogHeaders `json:"logHeaders,omitempty"`
+	ManagedRules *map[string]interface{}               `json:"managedRules,omitempty"`
+	Rules        *[]struct {
+		Action struct {
+			Mitigate *struct {
+				Action         PutFirewallConfigJSONBodyRulesActionMitigateAction          `json:"action"`
+				ActionDuration *string                                                     `json:"actionDuration,omitempty"`
+				BypassSystem   *bool                                                       `json:"bypassSystem,omitempty"`
+				LogHeaders     *PutFirewallConfigJSONBody_Rules_Action_Mitigate_LogHeaders `json:"logHeaders,omitempty"`
+				RateLimit      *PutFirewallConfigJSONBody_Rules_Action_Mitigate_RateLimit  `json:"rateLimit,omitempty"`
+				Redirect       *PutFirewallConfigJSONBody_Rules_Action_Mitigate_Redirect   `json:"redirect,omitempty"`
+			} `json:"mitigate,omitempty"`
+		} `json:"action"`
+		Active         bool `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key *string                                                  `json:"key,omitempty"`
+				Neg *bool                                                    `json:"neg,omitempty"`
+				Op  PutFirewallConfigJSONBodyRulesConditionGroupConditionsOp `json:"op"`
+
+				// Type [Parameter](https://vercel.com/docs/security/vercel-waf/rule-configuration#parameters) from the incoming traffic.
+				Type  PutFirewallConfigJSONBodyRulesConditionGroupConditionsType       `json:"type"`
+				Value *PutFirewallConfigJSONBody_Rules_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description      *string                                           `json:"description,omitempty"`
+		Id               *string                                           `json:"id,omitempty"`
+		Name             string                                            `json:"name"`
+		Valid            *bool                                             `json:"valid,omitempty"`
+		ValidationErrors *PutFirewallConfigJSONBody_Rules_ValidationErrors `json:"validationErrors,omitempty"`
+	} `json:"rules,omitempty"`
+	Rulesets *PutFirewallConfigJSONBody_Rulesets `json:"rulesets,omitempty"`
+}
+
+// PutFirewallConfigParams defines parameters for PutFirewallConfig.
+type PutFirewallConfigParams struct {
+	ProjectId string `form:"projectId" json:"projectId"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// PutFirewallConfigJSONBodyCrsGenAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsGenAction string
+
+// PutFirewallConfigJSONBodyCrsJavaAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsJavaAction string
+
+// PutFirewallConfigJSONBodyCrsLfiAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsLfiAction string
+
+// PutFirewallConfigJSONBodyCrsMaAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsMaAction string
+
+// PutFirewallConfigJSONBodyCrsPhpAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsPhpAction string
+
+// PutFirewallConfigJSONBodyCrsRceAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsRceAction string
+
+// PutFirewallConfigJSONBodyCrsRfiAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsRfiAction string
+
+// PutFirewallConfigJSONBodyCrsSdAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsSdAction string
+
+// PutFirewallConfigJSONBodyCrsSfAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsSfAction string
+
+// PutFirewallConfigJSONBodyCrsSqliAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsSqliAction string
+
+// PutFirewallConfigJSONBodyCrsXssAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyCrsXssAction string
+
+// PutFirewallConfigJSONBodyIpsAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyIpsAction string
+
+// PutFirewallConfigJSONBodyLogHeaders0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyLogHeaders0 = string
+
+// PutFirewallConfigJSONBodyLogHeaders1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyLogHeaders1 = []string
+
+// PutFirewallConfigJSONBody_LogHeaders defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_LogHeaders struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBodyRulesActionMitigateAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateAction string
+
+// PutFirewallConfigJSONBodyRulesActionMitigateLogHeaders0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateLogHeaders0 = string
+
+// PutFirewallConfigJSONBodyRulesActionMitigateLogHeaders1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateLogHeaders1 = []string
+
+// PutFirewallConfigJSONBody_Rules_Action_Mitigate_LogHeaders defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_Rules_Action_Mitigate_LogHeaders struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBodyRulesActionMitigateRateLimit0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateRateLimit0 struct {
+	Action *PutFirewallConfigJSONBody_Rules_Action_Mitigate_RateLimit_0_Action `json:"action,omitempty"`
+	Algo   PutFirewallConfigJSONBodyRulesActionMitigateRateLimit0Algo          `json:"algo"`
+	Keys   []string                                                            `json:"keys"`
+	Limit  float32                                                             `json:"limit"`
+	Window float32                                                             `json:"window"`
+}
+
+// PutFirewallConfigJSONBodyRulesActionMitigateRateLimit0Action0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateRateLimit0Action0 string
+
+// PutFirewallConfigJSONBodyRulesActionMitigateRateLimit0Action1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateRateLimit0Action1 = interface{}
+
+// PutFirewallConfigJSONBody_Rules_Action_Mitigate_RateLimit_0_Action defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_Rules_Action_Mitigate_RateLimit_0_Action struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBodyRulesActionMitigateRateLimit0Algo defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateRateLimit0Algo string
+
+// PutFirewallConfigJSONBodyRulesActionMitigateRateLimit1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateRateLimit1 = interface{}
+
+// PutFirewallConfigJSONBody_Rules_Action_Mitigate_RateLimit defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_Rules_Action_Mitigate_RateLimit struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBodyRulesActionMitigateRedirect0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateRedirect0 struct {
+	Location  string `json:"location"`
+	Permanent bool   `json:"permanent"`
+}
+
+// PutFirewallConfigJSONBodyRulesActionMitigateRedirect1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesActionMitigateRedirect1 = interface{}
+
+// PutFirewallConfigJSONBody_Rules_Action_Mitigate_Redirect defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_Rules_Action_Mitigate_Redirect struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBodyRulesConditionGroupConditionsOp defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesConditionGroupConditionsOp string
+
+// PutFirewallConfigJSONBodyRulesConditionGroupConditionsType defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesConditionGroupConditionsType string
+
+// PutFirewallConfigJSONBodyRulesConditionGroupConditionsValue0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesConditionGroupConditionsValue0 = string
+
+// PutFirewallConfigJSONBodyRulesConditionGroupConditionsValue1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesConditionGroupConditionsValue1 = []string
+
+// PutFirewallConfigJSONBodyRulesConditionGroupConditionsValue2 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesConditionGroupConditionsValue2 = float32
+
+// PutFirewallConfigJSONBody_Rules_ConditionGroup_Conditions_Value defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_Rules_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBodyRulesValidationErrors0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesValidationErrors0 = []string
+
+// PutFirewallConfigJSONBodyRulesValidationErrors1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesValidationErrors1 = string
+
+// PutFirewallConfigJSONBody_Rules_ValidationErrors defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_Rules_ValidationErrors struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBodyRulesets0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets0 = []struct {
+	Action *struct {
+		Mitigate *struct {
+			Action PutFirewallConfigJSONBodyRulesets0ActionMitigateAction `json:"action"`
+		} `json:"mitigate,omitempty"`
+	} `json:"action,omitempty"`
+	Active         bool `json:"active"`
+	ConditionGroup []struct {
+		Conditions []struct {
+			Key   *string                                                               `json:"key,omitempty"`
+			Neg   *bool                                                                 `json:"neg,omitempty"`
+			Op    PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsOp          `json:"op"`
+			Type  PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsType        `json:"type"`
+			Value *PutFirewallConfigJSONBody_Rulesets_0_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+		} `json:"conditions"`
+	} `json:"conditionGroup"`
+	Description      *string                                                `json:"description,omitempty"`
+	Id               *string                                                `json:"id,omitempty"`
+	Name             string                                                 `json:"name"`
+	Valid            *bool                                                  `json:"valid,omitempty"`
+	ValidationErrors *PutFirewallConfigJSONBody_Rulesets_0_ValidationErrors `json:"validationErrors,omitempty"`
+}
+
+// PutFirewallConfigJSONBodyRulesets0ActionMitigateAction defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets0ActionMitigateAction string
+
+// PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsOp defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsOp string
+
+// PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsType defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsType string
+
+// PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsValue0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsValue0 = string
+
+// PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsValue1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsValue1 = []string
+
+// PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsValue2 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets0ConditionGroupConditionsValue2 = float32
+
+// PutFirewallConfigJSONBody_Rulesets_0_ConditionGroup_Conditions_Value defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_Rulesets_0_ConditionGroup_Conditions_Value struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBodyRulesets0ValidationErrors0 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets0ValidationErrors0 = []string
+
+// PutFirewallConfigJSONBodyRulesets0ValidationErrors1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets0ValidationErrors1 = string
+
+// PutFirewallConfigJSONBody_Rulesets_0_ValidationErrors defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_Rulesets_0_ValidationErrors struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfigJSONBodyRulesets1 defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets1 map[string]struct {
+	Action PutFirewallConfigJSONBodyRulesets1Action `json:"action"`
+}
+
+// PutFirewallConfigJSONBodyRulesets1Action defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBodyRulesets1Action string
+
+// PutFirewallConfigJSONBody_Rulesets defines parameters for PutFirewallConfig.
+type PutFirewallConfigJSONBody_Rulesets struct {
+	union json.RawMessage
+}
+
+// PutFirewallConfig200JSONResponseBodyActiveBotIdEnabled defines parameters for PutFirewallConfig.
+type PutFirewallConfig200JSONResponseBodyActiveBotIdEnabled bool
+
+// PutFirewallConfig200JSONResponseBodyActiveBotIdRoutesMethod defines parameters for PutFirewallConfig.
+type PutFirewallConfig200JSONResponseBodyActiveBotIdRoutesMethod string
+
+// PutFirewallConfig200JSONResponseBodyActiveChangesCreatorType defines parameters for PutFirewallConfig.
+type PutFirewallConfig200JSONResponseBodyActiveChangesCreatorType string
+
 // PutFirewallConfig200JSONResponseBodyActiveConditionsActive defines parameters for PutFirewallConfig.
 type PutFirewallConfig200JSONResponseBodyActiveConditionsActive bool
 
@@ -12900,7 +14268,7 @@ type FilterProjectEnvsParams struct {
 type FilterProjectEnvsParamsDecrypt string
 
 // FilterProjectEnvs200JSONResponseBody0 defines parameters for FilterProjectEnvs.
-type FilterProjectEnvs200JSONResponseBody0 struct {
+type FilterProjectEnvs200JSONResponseBody0 = []struct {
 	Comment              *string                                               `json:"comment,omitempty"`
 	ConfigurationId      *string                                               `json:"configurationId,omitempty"`
 	ContentHint          *FilterProjectEnvs200JSONResponseBody_0_ContentHint   `json:"contentHint,omitempty"`
@@ -18653,1371 +20021,4 @@ type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers1 struct {
 
 	// Type Event type - must be "queue/v2beta" (REQUIRED)
 	Type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers1Type `json:"type"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1FunctionsTriggers1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers1Type string
-
-// CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2 struct {
-	// Type Event type - must be "schedule/v1beta" (REQUIRED)
-	Type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2Type `json:"type"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1FunctionsTriggers2Type string
-
-// CancelDeployment200JSONResponseBody_Services_1_Functions_Triggers_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Functions_Triggers_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas0 struct {
-	Type  CancelDeployment200JSONResponseBodyServices1HeadersHas0Type        `json:"type"`
-	Value CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value `json:"value"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas0Type string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas0Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas0Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                 `json:"gt,omitempty"`
-	Gte  *float32                                                                 `json:"gte,omitempty"`
-	Inc  *[]string                                                                `json:"inc,omitempty"`
-	Lt   *float32                                                                 `json:"lt,omitempty"`
-	Lte  *float32                                                                 `json:"lte,omitempty"`
-	Neq  *string                                                                  `json:"neq,omitempty"`
-	Ninc *[]string                                                                `json:"ninc,omitempty"`
-	Pre  *string                                                                  `json:"pre,omitempty"`
-	Re   *string                                                                  `json:"re,omitempty"`
-	Suf  *string                                                                  `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas0Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_0_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas1 struct {
-	Key   string                                                              `json:"key"`
-	Type  CancelDeployment200JSONResponseBodyServices1HeadersHas1Type         `json:"type"`
-	Value *CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value `json:"value,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas1Type string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas1Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas1Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                 `json:"gt,omitempty"`
-	Gte  *float32                                                                 `json:"gte,omitempty"`
-	Inc  *[]string                                                                `json:"inc,omitempty"`
-	Lt   *float32                                                                 `json:"lt,omitempty"`
-	Lte  *float32                                                                 `json:"lte,omitempty"`
-	Neq  *string                                                                  `json:"neq,omitempty"`
-	Ninc *[]string                                                                `json:"ninc,omitempty"`
-	Pre  *string                                                                  `json:"pre,omitempty"`
-	Re   *string                                                                  `json:"re,omitempty"`
-	Suf  *string                                                                  `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersHas1Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_1_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Has_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Has_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing0 struct {
-	Type  CancelDeployment200JSONResponseBodyServices1HeadersMissing0Type        `json:"type"`
-	Value CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value `json:"value"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Type string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                     `json:"gt,omitempty"`
-	Gte  *float32                                                                     `json:"gte,omitempty"`
-	Inc  *[]string                                                                    `json:"inc,omitempty"`
-	Lt   *float32                                                                     `json:"lt,omitempty"`
-	Lte  *float32                                                                     `json:"lte,omitempty"`
-	Neq  *string                                                                      `json:"neq,omitempty"`
-	Ninc *[]string                                                                    `json:"ninc,omitempty"`
-	Pre  *string                                                                      `json:"pre,omitempty"`
-	Re   *string                                                                      `json:"re,omitempty"`
-	Suf  *string                                                                      `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing0Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_0_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing1 struct {
-	Key   string                                                                  `json:"key"`
-	Type  CancelDeployment200JSONResponseBodyServices1HeadersMissing1Type         `json:"type"`
-	Value *CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value `json:"value,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Type string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                     `json:"gt,omitempty"`
-	Gte  *float32                                                                     `json:"gte,omitempty"`
-	Inc  *[]string                                                                    `json:"inc,omitempty"`
-	Lt   *float32                                                                     `json:"lt,omitempty"`
-	Lte  *float32                                                                     `json:"lte,omitempty"`
-	Neq  *string                                                                      `json:"neq,omitempty"`
-	Ninc *[]string                                                                    `json:"ninc,omitempty"`
-	Pre  *string                                                                      `json:"pre,omitempty"`
-	Re   *string                                                                      `json:"re,omitempty"`
-	Suf  *string                                                                      `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1HeadersMissing1Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_1_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Headers_Missing_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1ProxyMatcher0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1ProxyMatcher0 = string
-
-// CancelDeployment200JSONResponseBodyServices1ProxyMatcher1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1ProxyMatcher1 = []string
-
-// CancelDeployment200JSONResponseBody_Services_1_Proxy_Matcher defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Proxy_Matcher struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas0 struct {
-	Type  CancelDeployment200JSONResponseBodyServices1RedirectsHas0Type        `json:"type"`
-	Value CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value `json:"value"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Type string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                   `json:"gt,omitempty"`
-	Gte  *float32                                                                   `json:"gte,omitempty"`
-	Inc  *[]string                                                                  `json:"inc,omitempty"`
-	Lt   *float32                                                                   `json:"lt,omitempty"`
-	Lte  *float32                                                                   `json:"lte,omitempty"`
-	Neq  *string                                                                    `json:"neq,omitempty"`
-	Ninc *[]string                                                                  `json:"ninc,omitempty"`
-	Pre  *string                                                                    `json:"pre,omitempty"`
-	Re   *string                                                                    `json:"re,omitempty"`
-	Suf  *string                                                                    `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas0Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_0_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas1 struct {
-	Key   string                                                                `json:"key"`
-	Type  CancelDeployment200JSONResponseBodyServices1RedirectsHas1Type         `json:"type"`
-	Value *CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value `json:"value,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Type string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                   `json:"gt,omitempty"`
-	Gte  *float32                                                                   `json:"gte,omitempty"`
-	Inc  *[]string                                                                  `json:"inc,omitempty"`
-	Lt   *float32                                                                   `json:"lt,omitempty"`
-	Lte  *float32                                                                   `json:"lte,omitempty"`
-	Neq  *string                                                                    `json:"neq,omitempty"`
-	Ninc *[]string                                                                  `json:"ninc,omitempty"`
-	Pre  *string                                                                    `json:"pre,omitempty"`
-	Re   *string                                                                    `json:"re,omitempty"`
-	Suf  *string                                                                    `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsHas1Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_1_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Has_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0 struct {
-	Type  CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Type        `json:"type"`
-	Value CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value `json:"value"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Type string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                       `json:"gt,omitempty"`
-	Gte  *float32                                                                       `json:"gte,omitempty"`
-	Inc  *[]string                                                                      `json:"inc,omitempty"`
-	Lt   *float32                                                                       `json:"lt,omitempty"`
-	Lte  *float32                                                                       `json:"lte,omitempty"`
-	Neq  *string                                                                        `json:"neq,omitempty"`
-	Ninc *[]string                                                                      `json:"ninc,omitempty"`
-	Pre  *string                                                                        `json:"pre,omitempty"`
-	Re   *string                                                                        `json:"re,omitempty"`
-	Suf  *string                                                                        `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing0Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_0_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1 struct {
-	Key   string                                                                    `json:"key"`
-	Type  CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Type         `json:"type"`
-	Value *CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value `json:"value,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Type string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                       `json:"gt,omitempty"`
-	Gte  *float32                                                                       `json:"gte,omitempty"`
-	Inc  *[]string                                                                      `json:"inc,omitempty"`
-	Lt   *float32                                                                       `json:"lt,omitempty"`
-	Lte  *float32                                                                       `json:"lte,omitempty"`
-	Neq  *string                                                                        `json:"neq,omitempty"`
-	Ninc *[]string                                                                      `json:"ninc,omitempty"`
-	Pre  *string                                                                        `json:"pre,omitempty"`
-	Re   *string                                                                        `json:"re,omitempty"`
-	Suf  *string                                                                        `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsMissing1Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_1_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Redirects_Missing_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RedirectsPermanent defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RedirectsPermanent bool
-
-// CancelDeployment200JSONResponseBodyServices1RewritesDestination0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesDestination0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesDestination1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesDestination1 struct {
-	// Path Routing-only path used to select a route inside the target service.
-	Path    *string `json:"path,omitempty"`
-	Service string  `json:"service"`
-
-	// Type Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
-	Type *CancelDeployment200JSONResponseBodyServices1RewritesDestination1Type `json:"type,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesDestination1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesDestination1Type string
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Destination defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Destination struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas0 struct {
-	Type  CancelDeployment200JSONResponseBodyServices1RewritesHas0Type        `json:"type"`
-	Value CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value `json:"value"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas0Type string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas0Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas0Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                  `json:"gt,omitempty"`
-	Gte  *float32                                                                  `json:"gte,omitempty"`
-	Inc  *[]string                                                                 `json:"inc,omitempty"`
-	Lt   *float32                                                                  `json:"lt,omitempty"`
-	Lte  *float32                                                                  `json:"lte,omitempty"`
-	Neq  *string                                                                   `json:"neq,omitempty"`
-	Ninc *[]string                                                                 `json:"ninc,omitempty"`
-	Pre  *string                                                                   `json:"pre,omitempty"`
-	Re   *string                                                                   `json:"re,omitempty"`
-	Suf  *string                                                                   `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas0Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_0_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas1 struct {
-	Key   string                                                               `json:"key"`
-	Type  CancelDeployment200JSONResponseBodyServices1RewritesHas1Type         `json:"type"`
-	Value *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value `json:"value,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas1Type string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas1Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas1Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                  `json:"gt,omitempty"`
-	Gte  *float32                                                                  `json:"gte,omitempty"`
-	Inc  *[]string                                                                 `json:"inc,omitempty"`
-	Lt   *float32                                                                  `json:"lt,omitempty"`
-	Lte  *float32                                                                  `json:"lte,omitempty"`
-	Neq  *string                                                                   `json:"neq,omitempty"`
-	Ninc *[]string                                                                 `json:"ninc,omitempty"`
-	Pre  *string                                                                   `json:"pre,omitempty"`
-	Re   *string                                                                   `json:"re,omitempty"`
-	Suf  *string                                                                   `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesHas1Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_1_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Has_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing0 struct {
-	Type  CancelDeployment200JSONResponseBodyServices1RewritesMissing0Type        `json:"type"`
-	Value CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value `json:"value"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Type string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                      `json:"gt,omitempty"`
-	Gte  *float32                                                                      `json:"gte,omitempty"`
-	Inc  *[]string                                                                     `json:"inc,omitempty"`
-	Lt   *float32                                                                      `json:"lt,omitempty"`
-	Lte  *float32                                                                      `json:"lte,omitempty"`
-	Neq  *string                                                                       `json:"neq,omitempty"`
-	Ninc *[]string                                                                     `json:"ninc,omitempty"`
-	Pre  *string                                                                       `json:"pre,omitempty"`
-	Re   *string                                                                       `json:"re,omitempty"`
-	Suf  *string                                                                       `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing0Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_0_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing1 struct {
-	Key   string                                                                   `json:"key"`
-	Type  CancelDeployment200JSONResponseBodyServices1RewritesMissing1Type         `json:"type"`
-	Value *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value `json:"value,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Type string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                      `json:"gt,omitempty"`
-	Gte  *float32                                                                      `json:"gte,omitempty"`
-	Inc  *[]string                                                                     `json:"inc,omitempty"`
-	Lt   *float32                                                                      `json:"lt,omitempty"`
-	Lte  *float32                                                                      `json:"lte,omitempty"`
-	Neq  *string                                                                       `json:"neq,omitempty"`
-	Ninc *[]string                                                                     `json:"ninc,omitempty"`
-	Pre  *string                                                                       `json:"pre,omitempty"`
-	Re   *string                                                                       `json:"re,omitempty"`
-	Suf  *string                                                                       `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesMissing1Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_1_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Rewrites_Missing_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1RewritesRespectOriginCacheControl defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesRespectOriginCacheControl bool
-
-// CancelDeployment200JSONResponseBodyServices1RewritesTransformsFallback defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesTransformsFallback bool
-
-// CancelDeployment200JSONResponseBodyServices1RewritesTransformsOp defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesTransformsOp string
-
-// CancelDeployment200JSONResponseBodyServices1RewritesTransformsType defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1RewritesTransformsType string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0 struct {
-	CaseSensitive *CancelDeployment200JSONResponseBodyServices1Routes0CaseSensitive    `json:"caseSensitive,omitempty"`
-	Check         *CancelDeployment200JSONResponseBodyServices1Routes0Check            `json:"check,omitempty"`
-	Continue      *CancelDeployment200JSONResponseBodyServices1Routes0Continue         `json:"continue,omitempty"`
-	Dest          *string                                                              `json:"dest,omitempty"`
-	Destination   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Destination `json:"destination,omitempty"`
-	Env           *[]string                                                            `json:"env,omitempty"`
-	Has           *[]CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_Item  `json:"has,omitempty"`
-	Headers       *map[string]string                                                   `json:"headers,omitempty"`
-	Important     *CancelDeployment200JSONResponseBodyServices1Routes0Important        `json:"important,omitempty"`
-	Locale        *struct {
-		Cookie   *string            `json:"cookie,omitempty"`
-		Redirect *map[string]string `json:"redirect,omitempty"`
-	} `json:"locale,omitempty"`
-	Methods *[]string `json:"methods,omitempty"`
-
-	// Middleware A middleware index in the `middleware` key under the build result
-	Middleware *float32 `json:"middleware,omitempty"`
-
-	// MiddlewarePath A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
-	MiddlewarePath *string `json:"middlewarePath,omitempty"`
-
-	// MiddlewareRawSrc The original middleware matchers.
-	MiddlewareRawSrc *[]string                                                               `json:"middlewareRawSrc,omitempty"`
-	Missing          *[]CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_Item `json:"missing,omitempty"`
-	Mitigate         *struct {
-		Action CancelDeployment200JSONResponseBodyServices1Routes0MitigateAction `json:"action"`
-	} `json:"mitigate,omitempty"`
-	Override                  *CancelDeployment200JSONResponseBodyServices1Routes0Override                  `json:"override,omitempty"`
-	RespectOriginCacheControl *CancelDeployment200JSONResponseBodyServices1Routes0RespectOriginCacheControl `json:"respectOriginCacheControl,omitempty"`
-
-	// Source Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination` may also be a service-targeted object, in which case routing is delegated into the named service's internal route table and the object is preserved as-is (not folded into `dest`).
-	Source     *string                                                                    `json:"source,omitempty"`
-	Src        string                                                                     `json:"src"`
-	Status     *float32                                                                   `json:"status,omitempty"`
-	StatusCode *float32                                                                   `json:"statusCode,omitempty"`
-	Transforms *[]CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_Item `json:"transforms,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0CaseSensitive defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0CaseSensitive bool
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Check defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Check bool
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Continue defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Continue bool
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Destination0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Destination0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Destination1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Destination1 struct {
-	// Path Routing-only path used to select a route inside the target service.
-	Path    *string `json:"path,omitempty"`
-	Service string  `json:"service"`
-
-	// Type Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
-	Type *CancelDeployment200JSONResponseBodyServices1Routes0Destination1Type `json:"type,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Destination1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Destination1Type string
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Destination defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Destination struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has0 struct {
-	Type  CancelDeployment200JSONResponseBodyServices1Routes0Has0Type         `json:"type"`
-	Value CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value `json:"value"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has0Type string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has0Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has0Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                  `json:"gt,omitempty"`
-	Gte  *float32                                                                  `json:"gte,omitempty"`
-	Inc  *[]string                                                                 `json:"inc,omitempty"`
-	Lt   *float32                                                                  `json:"lt,omitempty"`
-	Lte  *float32                                                                  `json:"lte,omitempty"`
-	Neq  *string                                                                   `json:"neq,omitempty"`
-	Ninc *[]string                                                                 `json:"ninc,omitempty"`
-	Pre  *string                                                                   `json:"pre,omitempty"`
-	Re   *string                                                                   `json:"re,omitempty"`
-	Suf  *string                                                                   `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has0Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_0_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has1 struct {
-	Key   string                                                               `json:"key"`
-	Type  CancelDeployment200JSONResponseBodyServices1Routes0Has1Type          `json:"type"`
-	Value *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value `json:"value,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has1Type string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has1Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has1Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                  `json:"gt,omitempty"`
-	Gte  *float32                                                                  `json:"gte,omitempty"`
-	Inc  *[]string                                                                 `json:"inc,omitempty"`
-	Lt   *float32                                                                  `json:"lt,omitempty"`
-	Lte  *float32                                                                  `json:"lte,omitempty"`
-	Neq  *string                                                                   `json:"neq,omitempty"`
-	Ninc *[]string                                                                 `json:"ninc,omitempty"`
-	Pre  *string                                                                   `json:"pre,omitempty"`
-	Re   *string                                                                   `json:"re,omitempty"`
-	Suf  *string                                                                   `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Has1Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_1_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Has_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Important defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Important bool
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0 struct {
-	Type  CancelDeployment200JSONResponseBodyServices1Routes0Missing0Type         `json:"type"`
-	Value CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value `json:"value"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Type string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                      `json:"gt,omitempty"`
-	Gte  *float32                                                                      `json:"gte,omitempty"`
-	Inc  *[]string                                                                     `json:"inc,omitempty"`
-	Lt   *float32                                                                      `json:"lt,omitempty"`
-	Lte  *float32                                                                      `json:"lte,omitempty"`
-	Neq  *string                                                                       `json:"neq,omitempty"`
-	Ninc *[]string                                                                     `json:"ninc,omitempty"`
-	Pre  *string                                                                       `json:"pre,omitempty"`
-	Re   *string                                                                       `json:"re,omitempty"`
-	Suf  *string                                                                       `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1 struct {
-	Key   string                                                                   `json:"key"`
-	Type  CancelDeployment200JSONResponseBodyServices1Routes0Missing1Type          `json:"type"`
-	Value *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value `json:"value,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Type string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                      `json:"gt,omitempty"`
-	Gte  *float32                                                                      `json:"gte,omitempty"`
-	Inc  *[]string                                                                     `json:"inc,omitempty"`
-	Lt   *float32                                                                      `json:"lt,omitempty"`
-	Lte  *float32                                                                      `json:"lte,omitempty"`
-	Neq  *string                                                                       `json:"neq,omitempty"`
-	Ninc *[]string                                                                     `json:"ninc,omitempty"`
-	Pre  *string                                                                       `json:"pre,omitempty"`
-	Re   *string                                                                       `json:"re,omitempty"`
-	Suf  *string                                                                       `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0MitigateAction defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0MitigateAction string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Override defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Override bool
-
-// CancelDeployment200JSONResponseBodyServices1Routes0RespectOriginCacheControl defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0RespectOriginCacheControl bool
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0 struct {
-	Args   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Args `json:"args,omitempty"`
-	Env    *[]string                                                                  `json:"env,omitempty"`
-	Op     CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Op           `json:"op"`
-	Target struct {
-		Key CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key `json:"key"`
-	} `json:"target"`
-	Type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Type `json:"type"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args1 = []string
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Args defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Args struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Op defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Op string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                              `json:"gt,omitempty"`
-	Gte  *float32                                                                              `json:"gte,omitempty"`
-	Inc  *[]string                                                                             `json:"inc,omitempty"`
-	Lt   *float32                                                                              `json:"lt,omitempty"`
-	Lte  *float32                                                                              `json:"lte,omitempty"`
-	Neq  *string                                                                               `json:"neq,omitempty"`
-	Ninc *[]string                                                                             `json:"ninc,omitempty"`
-	Pre  *string                                                                               `json:"pre,omitempty"`
-	Suf  *string                                                                               `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Type string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1 struct {
-	Args string    `json:"args"`
-	Env  *[]string `json:"env,omitempty"`
-
-	// Fallback Keep an earlier request.path value. Builders use this for fallback routes.
-	Fallback *CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Fallback `json:"fallback,omitempty"`
-	Op       CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Op        `json:"op"`
-	Type     CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Type      `json:"type"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Fallback defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Fallback bool
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Op defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Op string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Type string
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes1 struct {
-	Dest   *string                                                   `json:"dest,omitempty"`
-	Handle CancelDeployment200JSONResponseBodyServices1Routes1Handle `json:"handle"`
-	Src    *string                                                   `json:"src,omitempty"`
-	Status *float32                                                  `json:"status,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes1Handle defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes1Handle string
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Schema defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Schema string
-
-// CancelDeployment200JSONResponseBodyServices1TrailingSlash defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1TrailingSlash bool
-
-// CancelDeployment200JSONResponseBody_Services_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodySoftDeletedByRetention defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodySoftDeletedByRetention bool
-
-// CancelDeployment200JSONResponseBodySource defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodySource string
-
-// CancelDeployment200JSONResponseBodyStatus defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyStatus string
-
-// CancelDeployment200JSONResponseBodyTarget defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyTarget string
-
-// CancelDeployment200JSONResponseBodyType defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyType string
-
-// CancelDeployment200JSONResponseBodyVersion defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyVersion float32
-
-// CreateDeploymentJSONBody defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody struct {
-	// BuildMachine Selects a custom build machine for this deployment without changing project settings.
-	BuildMachine *CreateDeploymentJSONBodyBuildMachine `json:"buildMachine,omitempty"`
-
-	// CustomEnvironmentSlugOrId The slug or ID of a custom environment to deploy to, overriding the default target environment. When omitted, the deployment targets the environment inferred from the branch (production or preview).
-	//
-	// Example: staging
-	CustomEnvironmentSlugOrId *string `json:"customEnvironmentSlugOrId,omitempty"`
-
-	// DeploymentId The ID of an existing deployment to redeploy. All project settings and environment variables are inherited from the original unless explicitly overridden in this request. The redeployment gets a new ID, URL, and build.
-	//
-	// Example: dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6
-	DeploymentId *string `json:"deploymentId,omitempty"`
-
-	// Files The files to include in the deployment. Each entry is either an inlined file (with `data` and `encoding`) or a reference to a previously uploaded file (with `sha` and `size`). Required for non-git deployments. Cannot be used together with `gitSource`.
-	Files *[]CreateDeploymentJSONBody_Files_Item `json:"files,omitempty"`
-
-	// GitAccessToken Available only to Vercel platform accounts. A read-only GitHub access token scoped to the requested repository. Use a token with a lifetime of 24 hours or less that remains valid until source retrieval completes.
-	GitAccessToken *string `json:"gitAccessToken,omitempty"`
-
-	// GitMetadata Populates initial git metadata for different git providers.
-	GitMetadata *struct {
-		// Ci True if process.env.CI was set when deploying
-		//
-		// Example: true
-		Ci *bool `json:"ci,omitempty"`
-
-		// CiGitProviderUsername The username used for the Git Provider (e.g. GitHub) if their CI (e.g. GitHub Actions) was used, if available
-		//
-		// Example: rauchg
-		CiGitProviderUsername *string `json:"ciGitProviderUsername,omitempty"`
-
-		// CiGitRepoVisibility The visibility of the Git repository if their CI (e.g. GitHub Actions) was used, if available
-		//
-		// Example: private
-		CiGitRepoVisibility *string `json:"ciGitRepoVisibility,omitempty"`
-
-		// CiType The type of CI system used
-		//
-		// Example: github-actions
-		CiType *string `json:"ciType,omitempty"`
-
-		// CommitAuthorEmail The email of the author of the commit
-		//
-		// Example: kyliau@example.com
-		CommitAuthorEmail *string `json:"commitAuthorEmail,omitempty"`
-
-		// CommitAuthorName The name of the author of the commit
-		//
-		// Example: kyliau
-		CommitAuthorName *string `json:"commitAuthorName,omitempty"`
-
-		// CommitMessage The commit message
-		//
-		// Example: add method to measure Interaction to Next Paint (INP) (#36490)
-		CommitMessage *string `json:"commitMessage,omitempty"`
-
-		// CommitRef The branch on which the commit was made
-		//
-		// Example: main
-		CommitRef *string `json:"commitRef,omitempty"`
-
-		// CommitSha The hash of the commit
-		//
-		// Example: dc36199b2234c6586ebe05ec94078a895c707e29
-		CommitSha *string `json:"commitSha,omitempty"`
-
-		// Dirty Whether or not there have been modifications to the working tree since the latest commit
-		//
-		// Example: true
-		Dirty *bool `json:"dirty,omitempty"`
-
-		// RemoteUrl The git repository's remote origin url
-		//
-		// Example: https://github.com/vercel/next.js
-		RemoteUrl *string `json:"remoteUrl,omitempty"`
-
-		// RootDirectory Path of the deployed directory relative to the detected git repository root. Empty string when deploying from the repository root.
-		//
-		// Example: apps/web
-		RootDirectory *string `json:"rootDirectory,omitempty"`
-	} `json:"gitMetadata,omitempty"`
-
-	// GitSource Defines the Git Repository source to be deployed. This property can not be used in combination with `files`.
-	GitSource *CreateDeploymentJSONBody_GitSource `json:"gitSource,omitempty"`
-
-	// Meta An object containing the deployment's metadata. Multiple key-value pairs can be attached to a deployment. For deployments created with a Cursor Origin `gitSource`, Vercel automatically adds `cursorOriginDeployment`, `cursorOriginCommitSha`, `cursorOriginCommitRef`, `cursorOriginCommitMessage`, `cursorOriginCommitAuthorName`, `cursorOriginCommitAuthorEmail` when available, `cursorOriginOwner`, `cursorOriginRepo`, `cursorOriginRepoId`, and `cursorOriginPrId` for pull request deployments.
-	//
-	// Example: {"foo":"bar"}
-	Meta *map[string]string `json:"meta,omitempty"`
-
-	// MonorepoManager The monorepo manager that is being used for this deployment. When `null` is used no monorepo manager is selected
-	MonorepoManager *string `json:"monorepoManager,omitempty"`
-
-	// Name A string with the project name used in the deployment URL
-	//
-	// Example: my-instant-deployment
-	Name string `json:"name"`
-
-	// Project The target project identifier in which the deployment will be created. When defined, this parameter overrides name
-	//
-	// Example: my-deployment-project
-	Project *string `json:"project,omitempty"`
-
-	// ProjectSettings Project settings that will be applied to the deployment. It is required for the first deployment of a project and will be saved for any following deployments
-	ProjectSettings *struct {
-		// BuildCommand The build command for this project. When `null` is used this value will be automatically detected
-		//
-		// Example: next build
-		BuildCommand                *string `json:"buildCommand,omitempty"`
-		CommandForIgnoringBuildStep *string `json:"commandForIgnoringBuildStep,omitempty"`
-
-		// DevCommand The dev command for this project. When `null` is used this value will be automatically detected
-		DevCommand *string `json:"devCommand,omitempty"`
-
-		// Framework The framework that is being used for this project. When `null` is used no framework is selected
-		Framework *CreateDeploymentJSONBodyProjectSettingsFramework `json:"framework,omitempty"`
-
-		// InstallCommand The install command for this project. When `null` is used this value will be automatically detected
-		//
-		// Example: pnpm install
-		InstallCommand *string `json:"installCommand,omitempty"`
-
-		// NodeVersion Override the Node.js version that should be used for this deployment
-		NodeVersion *CreateDeploymentJSONBodyProjectSettingsNodeVersion `json:"nodeVersion,omitempty"`
-
-		// OutputDirectory The output directory of the project. When `null` is used this value will be automatically detected
-		OutputDirectory *string `json:"outputDirectory,omitempty"`
-
-		// RootDirectory The name of a directory or relative path to the source code of your project. When `null` is used it will default to the project root
-		RootDirectory *string `json:"rootDirectory,omitempty"`
-
-		// ServerlessFunctionRegion The region to deploy Serverless Functions in this project
-		ServerlessFunctionRegion *string `json:"serverlessFunctionRegion,omitempty"`
-
-		// SkipGitConnectDuringLink Opts-out of the message prompting a CLI user to connect a Git repository in `vercel link`.
-		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-		SkipGitConnectDuringLink *bool `json:"skipGitConnectDuringLink,omitempty"`
-
-		// SourceFilesOutsideRootDirectory Indicates if there are source files outside of the root directory, typically used for monorepos
-		SourceFilesOutsideRootDirectory *bool `json:"sourceFilesOutsideRootDirectory,omitempty"`
-	} `json:"projectSettings,omitempty"`
-
-	// Target Either not defined, `staging`, `production`, or a custom environment identifier. If `staging`, a staging alias in the format `<project>-<team>.vercel.app` will be assigned. If `production`, any aliases defined in `alias` will be assigned. If omitted, the target will be `preview`.
-	//
-	// Example: production
-	Target *string `json:"target,omitempty"`
-
-	// WithLatestCommit When `true` and `deploymentId` is passed in, the sha from the previous deployment's `gitSource` is removed forcing the latest commit to be used.
-	WithLatestCommit *bool `json:"withLatestCommit,omitempty"`
-}
-
-// CreateDeploymentParams defines parameters for CreateDeployment.
-type CreateDeploymentParams struct {
-	// ForceNew Forces a new deployment even if there is a previous similar deployment. Set to `1` to bypass deployment deduplication and always trigger a fresh build.
-	ForceNew interface{} `form:"forceNew,omitempty" json:"forceNew,omitempty"`
-
-	// SkipAutoDetectionConfirmation Set to `1` to skip framework auto-detection and proceed without confirmation. By default, if Vercel detects a framework that differs from the project setting, the API returns a `400` asking you to confirm. Use this to suppress that check in automated pipelines.
-	SkipAutoDetectionConfirmation interface{} `form:"skipAutoDetectionConfirmation,omitempty" json:"skipAutoDetectionConfirmation,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// CreateDeploymentJSONBodyBuildMachine defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyBuildMachine string
-
-// CreateDeploymentJSONBodyFiles0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyFiles0 struct {
-	// Data The file content, it could be either a `base64` (useful for images, etc.) of the files or the plain content for source code
-	Data string `json:"data"`
-
-	// Encoding The file content encoding, it could be either a base64 (useful for images, etc.) of the files or the plain text for source code.
-	Encoding interface{} `json:"encoding,omitempty"`
-
-	// File The file name including the whole path
-	//
-	// Example: folder/file.js
-	File string `json:"file"`
-}
-
-// CreateDeploymentJSONBodyFiles1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyFiles1 struct {
-	// File The file path relative to the project root
-	//
-	// Example: folder/file.js
-	File string `json:"file"`
-
-	// Sha The file contents hashed with SHA1, used to check the integrity
-	Sha *string `json:"sha,omitempty"`
-
-	// Size The file size in bytes
-	Size *int `json:"size,omitempty"`
-}
-
-// CreateDeploymentJSONBody_Files_Item defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody_Files_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeploymentJSONBodyGitSource0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource0 struct {
-	// RepoId The stable Vercel Git repository ID.
-	//
-	// Example: 123456789
-	RepoId string `json:"repoId"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  string                                 `json:"sha"`
-	Type CreateDeploymentJSONBodyGitSource0Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource0Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource0Type string
-
-// CreateDeploymentJSONBodyGitSource1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource1 struct {
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// RepoId Example: 123456789
-	RepoId CreateDeploymentJSONBody_GitSource_1_RepoId `json:"repoId"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource1Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource1RepoId0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource1RepoId0 = float32
-
-// CreateDeploymentJSONBodyGitSource1RepoId1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource1RepoId1 = string
-
-// CreateDeploymentJSONBody_GitSource_1_RepoId defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody_GitSource_1_RepoId struct {
-	union json.RawMessage
-}
-
-// CreateDeploymentJSONBodyGitSource1Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource1Type string
-
-// CreateDeploymentJSONBodyGitSource2 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource2 struct {
-	// Org Example: vercel
-	Org string `json:"org"`
-
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// Repo Example: next.js
-	Repo string `json:"repo"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource2Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource2Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource2Type string
-
-// CreateDeploymentJSONBodyGitSource3 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource3 struct {
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// RepoId Example: 123456789
-	RepoId CreateDeploymentJSONBody_GitSource_3_RepoId `json:"repoId"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource3Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource3RepoId0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource3RepoId0 = float32
-
-// CreateDeploymentJSONBodyGitSource3RepoId1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource3RepoId1 = string
-
-// CreateDeploymentJSONBody_GitSource_3_RepoId defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody_GitSource_3_RepoId struct {
-	union json.RawMessage
-}
-
-// CreateDeploymentJSONBodyGitSource3Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource3Type string
-
-// CreateDeploymentJSONBodyGitSource4 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource4 struct {
-	// Org Example: vercel
-	Org string `json:"org"`
-
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// Repo Example: next.js
-	Repo string `json:"repo"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource4Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource4Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource4Type string
-
-// CreateDeploymentJSONBodyGitSource5 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource5 struct {
-	// ProjectId Example: 987654321
-	ProjectId CreateDeploymentJSONBody_GitSource_5_ProjectId `json:"projectId"`
-
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource5Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource5ProjectId0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource5ProjectId0 = float32
-
-// CreateDeploymentJSONBodyGitSource5ProjectId1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource5ProjectId1 = string
-
-// CreateDeploymentJSONBody_GitSource_5_ProjectId defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody_GitSource_5_ProjectId struct {
-	union json.RawMessage
-}
-
-// CreateDeploymentJSONBodyGitSource5Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource5Type string
-
-// CreateDeploymentJSONBodyGitSource6 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource6 struct {
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// RepoUuid Example: 123e4567-e89b-12d3-a456-426614174000
-	RepoUuid string `json:"repoUuid"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource6Type `json:"type"`
-
-	// WorkspaceUuid Example: 987e6543-e21b-12d3-a456-426614174000
-	WorkspaceUuid *string `json:"workspaceUuid,omitempty"`
 }

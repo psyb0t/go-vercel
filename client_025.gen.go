@@ -12155,11 +12155,135 @@ type GetMicrofrontendsGroupsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *map[string]interface{}
+	JSON200 *struct {
+		Groups []struct {
+			// Config The microfrontends configuration schema. See https://vercel.com/docs/microfrontends/configuration.
+			Config *struct {
+				// Schema See https://openapi.vercel.sh/microfrontends.json.
+				Schema *string `json:"$schema,omitempty"`
+
+				// Applications Mapping of Vercel project names to their microfrontend configurations.
+				Applications map[string]GetMicrofrontendsGroups200JSONResponseBody_Groups_Config_Applications_AdditionalProperties `json:"applications"`
+
+				// Options Optional configuration options for the microfrontend.
+				Options *struct {
+					// DisableOverrides If you want to disable the overrides for the site. For example, if you are managing rewrites between applications externally, you may wish to disable the overrides on the toolbar as they will have no effect. See https://vercel.com/docs/microfrontends/managing-microfrontends/vercel-toolbar#routing-overrides.
+					DisableOverrides *GetMicrofrontendsGroups200JSONResponseBodyGroupsConfigOptionsDisableOverrides `json:"disableOverrides,omitempty"`
+
+					// LocalProxyPort The port number used by the local proxy server. The default value is 3024. See https://vercel.com/docs/microfrontends/local-development.
+					LocalProxyPort *float32 `json:"localProxyPort,omitempty"`
+				} `json:"options,omitempty"`
+
+				// Version The version of the microfrontends config schema.
+				Version *GetMicrofrontendsGroups200JSONResponseBodyGroupsConfigVersion `json:"version,omitempty"`
+			} `json:"config,omitempty"`
+			ConfigDeploymentId *string `json:"configDeploymentId,omitempty"`
+			Group              struct {
+				// CreatedAt Timestamp (ms since epoch) for when the microfrontends group was created.
+				CreatedAt *float32 `json:"createdAt,omitempty"`
+
+				// EnablePolyrepoBranchRouting Whether Preview Deployments can link to branches with the same name in other Git repositories. Changes to this option are only reflected on new deployments.
+				EnablePolyrepoBranchRouting *GetMicrofrontendsGroups200JSONResponseBodyGroupsGroupEnablePolyrepoBranchRouting `json:"enablePolyrepoBranchRouting,omitempty"`
+
+				// FallbackEnvironment Which environment requests to projects that aren't built for that branch/environment should fall back to. Options are: - `SAME_ENV` - Always falls back to the same environment (preview -> preview, or custom env -> custom env with same slug) - `PRODUCTION` - Always falls back to production. - string - The name of a custom environment from the default app. Changes to this option are only reflected on new deployments. If undefined, uses `PRODUCTION` to preserve existing behavior for now.
+				FallbackEnvironment string `json:"fallbackEnvironment"`
+
+				// Id A unique identifier for the group of microfrontends. All related microfrontend projects will share this group ID. Example: mfe_12HKQaOmR5t5Uy6vdcQsNIiZgHGB
+				Id string `json:"id"`
+
+				// Name A human readable name for the microfrontends group. This is used to display the microfrontends group in the UI.
+				Name string `json:"name"`
+
+				// Slug A slugified version of {@link MicrofrontendsGroup.name}.
+				Slug string `json:"slug"`
+
+				// UpdatedAt Timestamp (ms since epoch) for when the microfrontends group was last updated.
+				UpdatedAt *float32 `json:"updatedAt,omitempty"`
+			} `json:"group"`
+			Projects []struct {
+				// Avatar The project's avatar. - `string` — the SHA1 hash of an uploaded image; serve those bytes. - `null` — auto-detection ran and found no usable favicon; do not retry. - `undefined` — no detection attempt has happened yet. Both `null` and `undefined` render the same way: fall through to the generated default in `www-avatar`.
+				Avatar         *string                                                                   `json:"avatar,omitempty"`
+				AvatarDarkMode *string                                                                   `json:"avatarDarkMode,omitempty"`
+				Framework      *GetMicrofrontendsGroups200JSONResponseBodyGroupsProjectsFramework        `json:"framework,omitempty"`
+				Id             string                                                                    `json:"id"`
+				Link           *GetMicrofrontendsGroups200JSONResponseBody_Groups_Projects_Link          `json:"link,omitempty"`
+				Microfrontends GetMicrofrontendsGroups200JSONResponseBody_Groups_Projects_Microfrontends `json:"microfrontends"`
+				Name           string                                                                    `json:"name"`
+				RootDirectory  *string                                                                   `json:"rootDirectory,omitempty"`
+
+				// Tier package tier for the project. Undefined when no package applies.
+				Tier *GetMicrofrontendsGroups200JSONResponseBodyGroupsProjectsTier `json:"tier,omitempty"`
+			} `json:"projects"`
+		} `json:"groups"`
+		MaxMicrofrontendsGroupsPerTeam float32 `json:"maxMicrofrontendsGroupsPerTeam"`
+		MaxMicrofrontendsPerGroup      float32 `json:"maxMicrofrontendsPerGroup"`
+	}
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMicrofrontendsGroupsResponse) GetJSON200() *map[string]interface{} {
+func (r GetMicrofrontendsGroupsResponse) GetJSON200() *struct {
+	Groups []struct {
+		// Config The microfrontends configuration schema. See https://vercel.com/docs/microfrontends/configuration.
+		Config *struct {
+			// Schema See https://openapi.vercel.sh/microfrontends.json.
+			Schema *string `json:"$schema,omitempty"`
+
+			// Applications Mapping of Vercel project names to their microfrontend configurations.
+			Applications map[string]GetMicrofrontendsGroups200JSONResponseBody_Groups_Config_Applications_AdditionalProperties `json:"applications"`
+
+			// Options Optional configuration options for the microfrontend.
+			Options *struct {
+				// DisableOverrides If you want to disable the overrides for the site. For example, if you are managing rewrites between applications externally, you may wish to disable the overrides on the toolbar as they will have no effect. See https://vercel.com/docs/microfrontends/managing-microfrontends/vercel-toolbar#routing-overrides.
+				DisableOverrides *GetMicrofrontendsGroups200JSONResponseBodyGroupsConfigOptionsDisableOverrides `json:"disableOverrides,omitempty"`
+
+				// LocalProxyPort The port number used by the local proxy server. The default value is 3024. See https://vercel.com/docs/microfrontends/local-development.
+				LocalProxyPort *float32 `json:"localProxyPort,omitempty"`
+			} `json:"options,omitempty"`
+
+			// Version The version of the microfrontends config schema.
+			Version *GetMicrofrontendsGroups200JSONResponseBodyGroupsConfigVersion `json:"version,omitempty"`
+		} `json:"config,omitempty"`
+		ConfigDeploymentId *string `json:"configDeploymentId,omitempty"`
+		Group              struct {
+			// CreatedAt Timestamp (ms since epoch) for when the microfrontends group was created.
+			CreatedAt *float32 `json:"createdAt,omitempty"`
+
+			// EnablePolyrepoBranchRouting Whether Preview Deployments can link to branches with the same name in other Git repositories. Changes to this option are only reflected on new deployments.
+			EnablePolyrepoBranchRouting *GetMicrofrontendsGroups200JSONResponseBodyGroupsGroupEnablePolyrepoBranchRouting `json:"enablePolyrepoBranchRouting,omitempty"`
+
+			// FallbackEnvironment Which environment requests to projects that aren't built for that branch/environment should fall back to. Options are: - `SAME_ENV` - Always falls back to the same environment (preview -> preview, or custom env -> custom env with same slug) - `PRODUCTION` - Always falls back to production. - string - The name of a custom environment from the default app. Changes to this option are only reflected on new deployments. If undefined, uses `PRODUCTION` to preserve existing behavior for now.
+			FallbackEnvironment string `json:"fallbackEnvironment"`
+
+			// Id A unique identifier for the group of microfrontends. All related microfrontend projects will share this group ID. Example: mfe_12HKQaOmR5t5Uy6vdcQsNIiZgHGB
+			Id string `json:"id"`
+
+			// Name A human readable name for the microfrontends group. This is used to display the microfrontends group in the UI.
+			Name string `json:"name"`
+
+			// Slug A slugified version of {@link MicrofrontendsGroup.name}.
+			Slug string `json:"slug"`
+
+			// UpdatedAt Timestamp (ms since epoch) for when the microfrontends group was last updated.
+			UpdatedAt *float32 `json:"updatedAt,omitempty"`
+		} `json:"group"`
+		Projects []struct {
+			// Avatar The project's avatar. - `string` — the SHA1 hash of an uploaded image; serve those bytes. - `null` — auto-detection ran and found no usable favicon; do not retry. - `undefined` — no detection attempt has happened yet. Both `null` and `undefined` render the same way: fall through to the generated default in `www-avatar`.
+			Avatar         *string                                                                   `json:"avatar,omitempty"`
+			AvatarDarkMode *string                                                                   `json:"avatarDarkMode,omitempty"`
+			Framework      *GetMicrofrontendsGroups200JSONResponseBodyGroupsProjectsFramework        `json:"framework,omitempty"`
+			Id             string                                                                    `json:"id"`
+			Link           *GetMicrofrontendsGroups200JSONResponseBody_Groups_Projects_Link          `json:"link,omitempty"`
+			Microfrontends GetMicrofrontendsGroups200JSONResponseBody_Groups_Projects_Microfrontends `json:"microfrontends"`
+			Name           string                                                                    `json:"name"`
+			RootDirectory  *string                                                                   `json:"rootDirectory,omitempty"`
+
+			// Tier package tier for the project. Undefined when no package applies.
+			Tier *GetMicrofrontendsGroups200JSONResponseBodyGroupsProjectsTier `json:"tier,omitempty"`
+		} `json:"projects"`
+	} `json:"groups"`
+	MaxMicrofrontendsGroupsPerTeam float32 `json:"maxMicrofrontendsGroupsPerTeam"`
+	MaxMicrofrontendsPerGroup      float32 `json:"maxMicrofrontendsPerGroup"`
+} {
 	return r.JSON200
 }
 
