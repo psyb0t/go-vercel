@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.48.1, 2026-12-13
+
+- Added the `AiGatewayVirtualModelConfigModels1EffortMax` constant (value "max") for `AiGatewayVirtualModelConfigModels1Effort`. `AiGatewayVirtualModelConfigModels1Effort.Valid` now returns true for it.
+- Moved the `UserEventPayload236NewPlan` constants (`UserEventPayload236NewPlanEnterprise`, `UserEventPayload236NewPlanHobby`, `UserEventPayload236NewPlanPro`) to another generated file. Names and values are unchanged.
+
 ## v0.48.0, 2026-12-12
 
 - Breaking: `UserEventPayload533.Set` and `UserEventPayload533.UnmarshalJSON` are removed. Many numbered `UserEventPayload` types lose fields and enum constants, for example `UserEventPayload324.Mode`, `UserEventPayload324.FailureMode`, `UserEventPayload329.ActorType` and `UserEventPayload334.ChangedFields`. `UserEventPayload330` is no longer comparable and `UserEventPayload331.PrivateModel` gains `ProviderSlug`.

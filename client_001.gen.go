@@ -535,6 +535,7 @@ func (e AiGatewayVirtualModelConfigInferenceRegionScope) Valid() bool {
 const (
 	AiGatewayVirtualModelConfigModels1EffortHigh    AiGatewayVirtualModelConfigModels1Effort = "high"
 	AiGatewayVirtualModelConfigModels1EffortLow     AiGatewayVirtualModelConfigModels1Effort = "low"
+	AiGatewayVirtualModelConfigModels1EffortMax     AiGatewayVirtualModelConfigModels1Effort = "max"
 	AiGatewayVirtualModelConfigModels1EffortMedium  AiGatewayVirtualModelConfigModels1Effort = "medium"
 	AiGatewayVirtualModelConfigModels1EffortMinimal AiGatewayVirtualModelConfigModels1Effort = "minimal"
 	AiGatewayVirtualModelConfigModels1EffortNone    AiGatewayVirtualModelConfigModels1Effort = "none"
@@ -547,6 +548,8 @@ func (e AiGatewayVirtualModelConfigModels1Effort) Valid() bool {
 	case AiGatewayVirtualModelConfigModels1EffortHigh:
 		return true
 	case AiGatewayVirtualModelConfigModels1EffortLow:
+		return true
+	case AiGatewayVirtualModelConfigModels1EffortMax:
 		return true
 	case AiGatewayVirtualModelConfigModels1EffortMedium:
 		return true
@@ -20000,10 +20003,3 @@ func (e UserEventPayload236Automated) Valid() bool {
 		return false
 	}
 }
-
-// Defines values for UserEventPayload236NewPlan.
-const (
-	UserEventPayload236NewPlanEnterprise UserEventPayload236NewPlan = "enterprise"
-	UserEventPayload236NewPlanHobby      UserEventPayload236NewPlan = "hobby"
-	UserEventPayload236NewPlanPro        UserEventPayload236NewPlan = "pro"
-)
