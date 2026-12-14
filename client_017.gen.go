@@ -10,6 +10,32 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// FromDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 overwrites any union data inside the DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From as the provided DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0
+func (t *DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) FromDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0(v DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 performs a merge with any union data inside the DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From, using the provided DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0
+func (t *DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) MergeDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0(v DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 returns the union data inside the DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From as a DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1
+func (t DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) AsDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1() (DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1, error) {
+	var body DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
 // FromDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 overwrites any union data inside the DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From as the provided DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1
 func (t *DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) FromDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1(v DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1) error {
 	b, err := json.Marshal(v)
@@ -19985,32 +20011,6 @@ func (t *BuySingleDomain400JSONResponseBody) FromDomainNotAvailable(v DomainNotA
 
 // MergeDomainNotAvailable performs a merge with any union data inside the BuySingleDomain400JSONResponseBody, using the provided DomainNotAvailable
 func (t *BuySingleDomain400JSONResponseBody) MergeDomainNotAvailable(v DomainNotAvailable) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsEmojiTldNotSupported returns the union data inside the BuySingleDomain400JSONResponseBody as a EmojiTldNotSupported
-func (t BuySingleDomain400JSONResponseBody) AsEmojiTldNotSupported() (EmojiTldNotSupported, error) {
-	var body EmojiTldNotSupported
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromEmojiTldNotSupported overwrites any union data inside the BuySingleDomain400JSONResponseBody as the provided EmojiTldNotSupported
-func (t *BuySingleDomain400JSONResponseBody) FromEmojiTldNotSupported(v EmojiTldNotSupported) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeEmojiTldNotSupported performs a merge with any union data inside the BuySingleDomain400JSONResponseBody, using the provided EmojiTldNotSupported
-func (t *BuySingleDomain400JSONResponseBody) MergeEmojiTldNotSupported(v EmojiTldNotSupported) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err

@@ -17862,68 +17862,6 @@ func (t *UserEvent_Payload_524_RemovedUsers_JoinedFrom_GitUserId) UnmarshalJSON(
 	return err
 }
 
-// AsUserEventPayload541DestinationsEmailRecipients0 returns the union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item as a UserEventPayload541DestinationsEmailRecipients0
-func (t UserEvent_Payload_541_Destinations_EmailRecipients_Item) AsUserEventPayload541DestinationsEmailRecipients0() (UserEventPayload541DestinationsEmailRecipients0, error) {
-	var body UserEventPayload541DestinationsEmailRecipients0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload541DestinationsEmailRecipients0 overwrites any union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item as the provided UserEventPayload541DestinationsEmailRecipients0
-func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) FromUserEventPayload541DestinationsEmailRecipients0(v UserEventPayload541DestinationsEmailRecipients0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload541DestinationsEmailRecipients0 performs a merge with any union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item, using the provided UserEventPayload541DestinationsEmailRecipients0
-func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) MergeUserEventPayload541DestinationsEmailRecipients0(v UserEventPayload541DestinationsEmailRecipients0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload541DestinationsEmailRecipients1 returns the union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item as a UserEventPayload541DestinationsEmailRecipients1
-func (t UserEvent_Payload_541_Destinations_EmailRecipients_Item) AsUserEventPayload541DestinationsEmailRecipients1() (UserEventPayload541DestinationsEmailRecipients1, error) {
-	var body UserEventPayload541DestinationsEmailRecipients1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload541DestinationsEmailRecipients1 overwrites any union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item as the provided UserEventPayload541DestinationsEmailRecipients1
-func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) FromUserEventPayload541DestinationsEmailRecipients1(v UserEventPayload541DestinationsEmailRecipients1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload541DestinationsEmailRecipients1 performs a merge with any union data inside the UserEvent_Payload_541_Destinations_EmailRecipients_Item, using the provided UserEventPayload541DestinationsEmailRecipients1
-func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) MergeUserEventPayload541DestinationsEmailRecipients1(v UserEventPayload541DestinationsEmailRecipients1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UserEvent_Payload_541_Destinations_EmailRecipients_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UserEvent_Payload_541_Destinations_EmailRecipients_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsUserEventPayload542DestinationsEmailRecipients0 returns the union data inside the UserEvent_Payload_542_Destinations_EmailRecipients_Item as a UserEventPayload542DestinationsEmailRecipients0
 func (t UserEvent_Payload_542_Destinations_EmailRecipients_Item) AsUserEventPayload542DestinationsEmailRecipients0() (UserEventPayload542DestinationsEmailRecipients0, error) {
 	var body UserEventPayload542DestinationsEmailRecipients0
@@ -17986,22 +17924,22 @@ func (t *UserEvent_Payload_542_Destinations_EmailRecipients_Item) UnmarshalJSON(
 	return err
 }
 
-// AsUserEventPayload561Next0 returns the union data inside the UserEvent_Payload_561_Next as a UserEventPayload561Next0
-func (t UserEvent_Payload_561_Next) AsUserEventPayload561Next0() (UserEventPayload561Next0, error) {
-	var body UserEventPayload561Next0
+// AsUserEventPayload543DestinationsEmailRecipients0 returns the union data inside the UserEvent_Payload_543_Destinations_EmailRecipients_Item as a UserEventPayload543DestinationsEmailRecipients0
+func (t UserEvent_Payload_543_Destinations_EmailRecipients_Item) AsUserEventPayload543DestinationsEmailRecipients0() (UserEventPayload543DestinationsEmailRecipients0, error) {
+	var body UserEventPayload543DestinationsEmailRecipients0
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload561Next0 overwrites any union data inside the UserEvent_Payload_561_Next as the provided UserEventPayload561Next0
-func (t *UserEvent_Payload_561_Next) FromUserEventPayload561Next0(v UserEventPayload561Next0) error {
+// FromUserEventPayload543DestinationsEmailRecipients0 overwrites any union data inside the UserEvent_Payload_543_Destinations_EmailRecipients_Item as the provided UserEventPayload543DestinationsEmailRecipients0
+func (t *UserEvent_Payload_543_Destinations_EmailRecipients_Item) FromUserEventPayload543DestinationsEmailRecipients0(v UserEventPayload543DestinationsEmailRecipients0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload561Next0 performs a merge with any union data inside the UserEvent_Payload_561_Next, using the provided UserEventPayload561Next0
-func (t *UserEvent_Payload_561_Next) MergeUserEventPayload561Next0(v UserEventPayload561Next0) error {
+// MergeUserEventPayload543DestinationsEmailRecipients0 performs a merge with any union data inside the UserEvent_Payload_543_Destinations_EmailRecipients_Item, using the provided UserEventPayload543DestinationsEmailRecipients0
+func (t *UserEvent_Payload_543_Destinations_EmailRecipients_Item) MergeUserEventPayload543DestinationsEmailRecipients0(v UserEventPayload543DestinationsEmailRecipients0) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18012,22 +17950,22 @@ func (t *UserEvent_Payload_561_Next) MergeUserEventPayload561Next0(v UserEventPa
 	return err
 }
 
-// AsUserEventPayload561Next1 returns the union data inside the UserEvent_Payload_561_Next as a UserEventPayload561Next1
-func (t UserEvent_Payload_561_Next) AsUserEventPayload561Next1() (UserEventPayload561Next1, error) {
-	var body UserEventPayload561Next1
+// AsUserEventPayload543DestinationsEmailRecipients1 returns the union data inside the UserEvent_Payload_543_Destinations_EmailRecipients_Item as a UserEventPayload543DestinationsEmailRecipients1
+func (t UserEvent_Payload_543_Destinations_EmailRecipients_Item) AsUserEventPayload543DestinationsEmailRecipients1() (UserEventPayload543DestinationsEmailRecipients1, error) {
+	var body UserEventPayload543DestinationsEmailRecipients1
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromUserEventPayload561Next1 overwrites any union data inside the UserEvent_Payload_561_Next as the provided UserEventPayload561Next1
-func (t *UserEvent_Payload_561_Next) FromUserEventPayload561Next1(v UserEventPayload561Next1) error {
+// FromUserEventPayload543DestinationsEmailRecipients1 overwrites any union data inside the UserEvent_Payload_543_Destinations_EmailRecipients_Item as the provided UserEventPayload543DestinationsEmailRecipients1
+func (t *UserEvent_Payload_543_Destinations_EmailRecipients_Item) FromUserEventPayload543DestinationsEmailRecipients1(v UserEventPayload543DestinationsEmailRecipients1) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeUserEventPayload561Next1 performs a merge with any union data inside the UserEvent_Payload_561_Next, using the provided UserEventPayload561Next1
-func (t *UserEvent_Payload_561_Next) MergeUserEventPayload561Next1(v UserEventPayload561Next1) error {
+// MergeUserEventPayload543DestinationsEmailRecipients1 performs a merge with any union data inside the UserEvent_Payload_543_Destinations_EmailRecipients_Item, using the provided UserEventPayload543DestinationsEmailRecipients1
+func (t *UserEvent_Payload_543_Destinations_EmailRecipients_Item) MergeUserEventPayload543DestinationsEmailRecipients1(v UserEventPayload543DestinationsEmailRecipients1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -18038,74 +17976,12 @@ func (t *UserEvent_Payload_561_Next) MergeUserEventPayload561Next1(v UserEventPa
 	return err
 }
 
-func (t UserEvent_Payload_561_Next) MarshalJSON() ([]byte, error) {
+func (t UserEvent_Payload_543_Destinations_EmailRecipients_Item) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
 }
 
-func (t *UserEvent_Payload_561_Next) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsUserEventPayload561Previous0 returns the union data inside the UserEvent_Payload_561_Previous as a UserEventPayload561Previous0
-func (t UserEvent_Payload_561_Previous) AsUserEventPayload561Previous0() (UserEventPayload561Previous0, error) {
-	var body UserEventPayload561Previous0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload561Previous0 overwrites any union data inside the UserEvent_Payload_561_Previous as the provided UserEventPayload561Previous0
-func (t *UserEvent_Payload_561_Previous) FromUserEventPayload561Previous0(v UserEventPayload561Previous0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload561Previous0 performs a merge with any union data inside the UserEvent_Payload_561_Previous, using the provided UserEventPayload561Previous0
-func (t *UserEvent_Payload_561_Previous) MergeUserEventPayload561Previous0(v UserEventPayload561Previous0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsUserEventPayload561Previous1 returns the union data inside the UserEvent_Payload_561_Previous as a UserEventPayload561Previous1
-func (t UserEvent_Payload_561_Previous) AsUserEventPayload561Previous1() (UserEventPayload561Previous1, error) {
-	var body UserEventPayload561Previous1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUserEventPayload561Previous1 overwrites any union data inside the UserEvent_Payload_561_Previous as the provided UserEventPayload561Previous1
-func (t *UserEvent_Payload_561_Previous) FromUserEventPayload561Previous1(v UserEventPayload561Previous1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUserEventPayload561Previous1 performs a merge with any union data inside the UserEvent_Payload_561_Previous, using the provided UserEventPayload561Previous1
-func (t *UserEvent_Payload_561_Previous) MergeUserEventPayload561Previous1(v UserEventPayload561Previous1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t UserEvent_Payload_561_Previous) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *UserEvent_Payload_561_Previous) UnmarshalJSON(b []byte) error {
+func (t *UserEvent_Payload_543_Destinations_EmailRecipients_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -18230,6 +18106,130 @@ func (t UserEvent_Payload_562_Previous) MarshalJSON() ([]byte, error) {
 }
 
 func (t *UserEvent_Payload_562_Previous) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUserEventPayload563Next0 returns the union data inside the UserEvent_Payload_563_Next as a UserEventPayload563Next0
+func (t UserEvent_Payload_563_Next) AsUserEventPayload563Next0() (UserEventPayload563Next0, error) {
+	var body UserEventPayload563Next0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload563Next0 overwrites any union data inside the UserEvent_Payload_563_Next as the provided UserEventPayload563Next0
+func (t *UserEvent_Payload_563_Next) FromUserEventPayload563Next0(v UserEventPayload563Next0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload563Next0 performs a merge with any union data inside the UserEvent_Payload_563_Next, using the provided UserEventPayload563Next0
+func (t *UserEvent_Payload_563_Next) MergeUserEventPayload563Next0(v UserEventPayload563Next0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUserEventPayload563Next1 returns the union data inside the UserEvent_Payload_563_Next as a UserEventPayload563Next1
+func (t UserEvent_Payload_563_Next) AsUserEventPayload563Next1() (UserEventPayload563Next1, error) {
+	var body UserEventPayload563Next1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload563Next1 overwrites any union data inside the UserEvent_Payload_563_Next as the provided UserEventPayload563Next1
+func (t *UserEvent_Payload_563_Next) FromUserEventPayload563Next1(v UserEventPayload563Next1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload563Next1 performs a merge with any union data inside the UserEvent_Payload_563_Next, using the provided UserEventPayload563Next1
+func (t *UserEvent_Payload_563_Next) MergeUserEventPayload563Next1(v UserEventPayload563Next1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UserEvent_Payload_563_Next) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UserEvent_Payload_563_Next) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUserEventPayload563Previous0 returns the union data inside the UserEvent_Payload_563_Previous as a UserEventPayload563Previous0
+func (t UserEvent_Payload_563_Previous) AsUserEventPayload563Previous0() (UserEventPayload563Previous0, error) {
+	var body UserEventPayload563Previous0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload563Previous0 overwrites any union data inside the UserEvent_Payload_563_Previous as the provided UserEventPayload563Previous0
+func (t *UserEvent_Payload_563_Previous) FromUserEventPayload563Previous0(v UserEventPayload563Previous0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload563Previous0 performs a merge with any union data inside the UserEvent_Payload_563_Previous, using the provided UserEventPayload563Previous0
+func (t *UserEvent_Payload_563_Previous) MergeUserEventPayload563Previous0(v UserEventPayload563Previous0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUserEventPayload563Previous1 returns the union data inside the UserEvent_Payload_563_Previous as a UserEventPayload563Previous1
+func (t UserEvent_Payload_563_Previous) AsUserEventPayload563Previous1() (UserEventPayload563Previous1, error) {
+	var body UserEventPayload563Previous1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload563Previous1 overwrites any union data inside the UserEvent_Payload_563_Previous as the provided UserEventPayload563Previous1
+func (t *UserEvent_Payload_563_Previous) FromUserEventPayload563Previous1(v UserEventPayload563Previous1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload563Previous1 performs a merge with any union data inside the UserEvent_Payload_563_Previous, using the provided UserEventPayload563Previous1
+func (t *UserEvent_Payload_563_Previous) MergeUserEventPayload563Previous1(v UserEventPayload563Previous1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UserEvent_Payload_563_Previous) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UserEvent_Payload_563_Previous) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }

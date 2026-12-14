@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.49.0, 2026-12-14
+
+- Breaking: the numbered `UserEventPayload` types were renumbered after a new payload was inserted, so fields and types moved between numbers. For example `UserEventPayload538.NextProjectCount`, `UserEventPayload539.CustomAlertTitle`, `UserEventPayload540.AlertType` and `UserEventPayload541.Destinations` are removed from those types and now appear on `UserEventPayload539`, `UserEventPayload540`, `UserEventPayload541` and `UserEventPayload543`.
+- Breaking: `UserEventPayload541DestinationsEmail`, `UserEventPayload541DestinationsInApp`, `UserEventPayload541DestinationsPush`, `UserEventPayload541DestinationsUnavailable` and `UserEventPayload548Processes` are removed, along with their constants. The `UserEventPayload543Destinations*` types replace the first four.
+- Breaking: `UserEventPayload543.Title` changes from `string` to `*string`. `UserEventPayload541`, `UserEventPayload551` and `UserEventPayload559` are no longer comparable.
+- Breaking: `UserEventPayload556.Public` and the `UserEventPayload556Public` constants are removed.
+- Added `UserEventPayload586` with `UserEvent_Payload.FromUserEventPayload586` and `UserEvent_Payload.MergeUserEventPayload586`.
+- Added `UserEventPayload538.IsDefault` and `UserEventPayload538.MinimumSeverity`, and the `UserEventPayload538IsDefault` type with `UserEventPayload538IsDefaultFalse` and `UserEventPayload538IsDefaultTrue`.
+- Added the `alert-investigation-severity-scope-updated` event type as `ListEventTypeNameAlertInvestigationSeverityScopeUpdated` and `ListEventTypeReplacedByAlertInvestigationSeverityScopeUpdated`. Their `Valid` methods return true for it.
+
 ## v0.48.1, 2026-12-13
 
 - Added the `AiGatewayVirtualModelConfigModels1EffortMax` constant (value "max") for `AiGatewayVirtualModelConfigModels1Effort`. `AiGatewayVirtualModelConfigModels1Effort.Valid` now returns true for it.

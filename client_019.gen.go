@@ -10,6 +10,28 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// MergeGetVercelCiInvocation200JSONResponseBodyInvocationStatus13 performs a merge with any union data inside the GetVercelCiInvocation200JSONResponseBody_Invocation_Status, using the provided GetVercelCiInvocation200JSONResponseBodyInvocationStatus13
+func (t *GetVercelCiInvocation200JSONResponseBody_Invocation_Status) MergeGetVercelCiInvocation200JSONResponseBodyInvocationStatus13(v GetVercelCiInvocation200JSONResponseBodyInvocationStatus13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetVercelCiInvocation200JSONResponseBody_Invocation_Status) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetVercelCiInvocation200JSONResponseBody_Invocation_Status) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsListVercelCiJobDefinitions200JSONResponseBodyJobDefinitionsKind0 returns the union data inside the ListVercelCiJobDefinitions200JSONResponseBody_JobDefinitions_Kind as a ListVercelCiJobDefinitions200JSONResponseBodyJobDefinitionsKind0
 func (t ListVercelCiJobDefinitions200JSONResponseBody_JobDefinitions_Kind) AsListVercelCiJobDefinitions200JSONResponseBodyJobDefinitionsKind0() (ListVercelCiJobDefinitions200JSONResponseBodyJobDefinitionsKind0, error) {
 	var body ListVercelCiJobDefinitions200JSONResponseBodyJobDefinitionsKind0
@@ -19978,32 +20000,6 @@ func (t *CancelDeployment200JSONResponseBody_Services_1_Functions_ExperimentalTr
 
 // MergeCancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers1 performs a merge with any union data inside the CancelDeployment200JSONResponseBody_Services_1_Functions_ExperimentalTriggers_Item, using the provided CancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers1
 func (t *CancelDeployment200JSONResponseBody_Services_1_Functions_ExperimentalTriggers_Item) MergeCancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers1(v CancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2 returns the union data inside the CancelDeployment200JSONResponseBody_Services_1_Functions_ExperimentalTriggers_Item as a CancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2
-func (t CancelDeployment200JSONResponseBody_Services_1_Functions_ExperimentalTriggers_Item) AsCancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2() (CancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2, error) {
-	var body CancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2 overwrites any union data inside the CancelDeployment200JSONResponseBody_Services_1_Functions_ExperimentalTriggers_Item as the provided CancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2
-func (t *CancelDeployment200JSONResponseBody_Services_1_Functions_ExperimentalTriggers_Item) FromCancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2(v CancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2 performs a merge with any union data inside the CancelDeployment200JSONResponseBody_Services_1_Functions_ExperimentalTriggers_Item, using the provided CancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2
-func (t *CancelDeployment200JSONResponseBody_Services_1_Functions_ExperimentalTriggers_Item) MergeCancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2(v CancelDeployment200JSONResponseBodyServices1FunctionsExperimentalTriggers2) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err

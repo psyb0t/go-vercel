@@ -4386,6 +4386,7 @@ const (
 	ListEventTypeNameAlertGroupUnacknowledged                            ListEventTypeName = "alert-group-unacknowledged"
 	ListEventTypeNameAlertGroupUnmuted                                   ListEventTypeName = "alert-group-unmuted"
 	ListEventTypeNameAlertInvestigationProjectAllowlistUpdated           ListEventTypeName = "alert-investigation-project-allowlist-updated"
+	ListEventTypeNameAlertInvestigationSeverityScopeUpdated              ListEventTypeName = "alert-investigation-severity-scope-updated"
 	ListEventTypeNameAlertResolved                                       ListEventTypeName = "alert-resolved"
 	ListEventTypeNameAlertRuleCreated                                    ListEventTypeName = "alert-rule-created"
 	ListEventTypeNameAlertRuleDeleted                                    ListEventTypeName = "alert-rule-deleted"
@@ -5392,6 +5393,8 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameAlertGroupUnmuted:
 		return true
 	case ListEventTypeNameAlertInvestigationProjectAllowlistUpdated:
+		return true
+	case ListEventTypeNameAlertInvestigationSeverityScopeUpdated:
 		return true
 	case ListEventTypeNameAlertResolved:
 		return true
@@ -7059,6 +7062,7 @@ const (
 	ListEventTypeReplacedByAlertGroupUnacknowledged                            ListEventTypeReplacedBy = "alert-group-unacknowledged"
 	ListEventTypeReplacedByAlertGroupUnmuted                                   ListEventTypeReplacedBy = "alert-group-unmuted"
 	ListEventTypeReplacedByAlertInvestigationProjectAllowlistUpdated           ListEventTypeReplacedBy = "alert-investigation-project-allowlist-updated"
+	ListEventTypeReplacedByAlertInvestigationSeverityScopeUpdated              ListEventTypeReplacedBy = "alert-investigation-severity-scope-updated"
 	ListEventTypeReplacedByAlertResolved                                       ListEventTypeReplacedBy = "alert-resolved"
 	ListEventTypeReplacedByAlertRuleCreated                                    ListEventTypeReplacedBy = "alert-rule-created"
 	ListEventTypeReplacedByAlertRuleDeleted                                    ListEventTypeReplacedBy = "alert-rule-deleted"
@@ -8065,6 +8069,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByAlertGroupUnmuted:
 		return true
 	case ListEventTypeReplacedByAlertInvestigationProjectAllowlistUpdated:
+		return true
+	case ListEventTypeReplacedByAlertInvestigationSeverityScopeUpdated:
 		return true
 	case ListEventTypeReplacedByAlertResolved:
 		return true
