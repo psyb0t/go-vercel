@@ -5114,6 +5114,7 @@ const (
 	ListEventTypeNameV0SharedPoolCreditLimitDefaultUpdated               ListEventTypeName = "v0-shared-pool-credit-limit-default-updated"
 	ListEventTypeNameV0SharedPoolCreditLimitUpdated                      ListEventTypeName = "v0-shared-pool-credit-limit-updated"
 	ListEventTypeNameVcrImageDeleted                                     ListEventTypeName = "vcr-image-deleted"
+	ListEventTypeNameVcrImagePulled                                      ListEventTypeName = "vcr-image-pulled"
 	ListEventTypeNameVcrImagePushed                                      ListEventTypeName = "vcr-image-pushed"
 	ListEventTypeNameVcrRepositoryCreated                                ListEventTypeName = "vcr-repository-created"
 	ListEventTypeNameVcrRepositoryDeleted                                ListEventTypeName = "vcr-repository-deleted"
@@ -6850,6 +6851,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameVcrImageDeleted:
 		return true
+	case ListEventTypeNameVcrImagePulled:
+		return true
 	case ListEventTypeNameVcrImagePushed:
 		return true
 	case ListEventTypeNameVcrRepositoryCreated:
@@ -7790,6 +7793,7 @@ const (
 	ListEventTypeReplacedByV0SharedPoolCreditLimitDefaultUpdated               ListEventTypeReplacedBy = "v0-shared-pool-credit-limit-default-updated"
 	ListEventTypeReplacedByV0SharedPoolCreditLimitUpdated                      ListEventTypeReplacedBy = "v0-shared-pool-credit-limit-updated"
 	ListEventTypeReplacedByVcrImageDeleted                                     ListEventTypeReplacedBy = "vcr-image-deleted"
+	ListEventTypeReplacedByVcrImagePulled                                      ListEventTypeReplacedBy = "vcr-image-pulled"
 	ListEventTypeReplacedByVcrImagePushed                                      ListEventTypeReplacedBy = "vcr-image-pushed"
 	ListEventTypeReplacedByVcrRepositoryCreated                                ListEventTypeReplacedBy = "vcr-repository-created"
 	ListEventTypeReplacedByVcrRepositoryDeleted                                ListEventTypeReplacedBy = "vcr-repository-deleted"
@@ -9526,6 +9530,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByVcrImageDeleted:
 		return true
+	case ListEventTypeReplacedByVcrImagePulled:
+		return true
 	case ListEventTypeReplacedByVcrImagePushed:
 		return true
 	case ListEventTypeReplacedByVcrRepositoryCreated:
@@ -10491,6 +10497,39 @@ func (e PrivateLinkEndpointStatus) Valid() bool {
 	case PrivateLinkEndpointStatusProvisioning:
 		return true
 	case PrivateLinkEndpointStatusRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PrivateLinkNetworkEndpointStatus.
+const (
+	PrivateLinkNetworkEndpointStatusAvailable         PrivateLinkNetworkEndpointStatus = "available"
+	PrivateLinkNetworkEndpointStatusCreating          PrivateLinkNetworkEndpointStatus = "creating"
+	PrivateLinkNetworkEndpointStatusDeleting          PrivateLinkNetworkEndpointStatus = "deleting"
+	PrivateLinkNetworkEndpointStatusFailed            PrivateLinkNetworkEndpointStatus = "failed"
+	PrivateLinkNetworkEndpointStatusPendingAcceptance PrivateLinkNetworkEndpointStatus = "pending-acceptance"
+	PrivateLinkNetworkEndpointStatusProvisioning      PrivateLinkNetworkEndpointStatus = "provisioning"
+	PrivateLinkNetworkEndpointStatusRejected          PrivateLinkNetworkEndpointStatus = "rejected"
+)
+
+// Valid indicates whether the value is a known member of the PrivateLinkNetworkEndpointStatus enum.
+func (e PrivateLinkNetworkEndpointStatus) Valid() bool {
+	switch e {
+	case PrivateLinkNetworkEndpointStatusAvailable:
+		return true
+	case PrivateLinkNetworkEndpointStatusCreating:
+		return true
+	case PrivateLinkNetworkEndpointStatusDeleting:
+		return true
+	case PrivateLinkNetworkEndpointStatusFailed:
+		return true
+	case PrivateLinkNetworkEndpointStatusPendingAcceptance:
+		return true
+	case PrivateLinkNetworkEndpointStatusProvisioning:
+		return true
+	case PrivateLinkNetworkEndpointStatusRejected:
 		return true
 	default:
 		return false
@@ -19968,42 +20007,6 @@ func (e UserEventPayload233Enabled) Valid() bool {
 	case UserEventPayload233EnabledOn:
 		return true
 	case UserEventPayload233EnabledOnForce:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload233Environment.
-const (
-	UserEventPayload233EnvironmentPreview    UserEventPayload233Environment = "preview"
-	UserEventPayload233EnvironmentProduction UserEventPayload233Environment = "production"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload233Environment enum.
-func (e UserEventPayload233Environment) Valid() bool {
-	switch e {
-	case UserEventPayload233EnvironmentPreview:
-		return true
-	case UserEventPayload233EnvironmentProduction:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload236Automated.
-const (
-	UserEventPayload236AutomatedFalse UserEventPayload236Automated = false
-	UserEventPayload236AutomatedTrue  UserEventPayload236Automated = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload236Automated enum.
-func (e UserEventPayload236Automated) Valid() bool {
-	switch e {
-	case UserEventPayload236AutomatedFalse:
-		return true
-	case UserEventPayload236AutomatedTrue:
 		return true
 	default:
 		return false

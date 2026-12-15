@@ -2,6 +2,19 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.50.0, 2026-12-15
+
+- Breaking: the numbered `UserEventPayload` types were renumbered again, so fields and types moved between numbers. `UserEventPayload555.SharedWithTeamId`, `UserEventPayload555.SharedWithTeamSlug`, `UserEventPayload557.Public`, `UserEventPayload558.RemovedTeamIds`, `UserEventPayload559.ChatId`, `UserEventPayload562.Next` and `UserEventPayload564.Decision` are removed, along with their related constants and `UserEventPayload562Next0`, `UserEventPayload562Previous0` and similar types.
+- Breaking: `UserEventPayload554.ProjectId` changes from `string` to `*string`. `UserEventPayload560` and `UserEventPayload564` are no longer comparable.
+- Breaking: `UpdateFirewallConfigJSONBody.FromUpdateFirewallConfigJSONBody16` to `FromUpdateFirewallConfigJSONBody25` and `MergeUpdateFirewallConfigJSONBody16` to `MergeUpdateFirewallConfigJSONBody25` are removed.
+- Breaking: `GetActiveAttackStatus200JSONResponseBody`, `GetActiveAttackStatus200JSONResponseBody0` and `GetActiveAttackStatus200JSONResponseBody1` are removed. `GetActiveAttackStatusResponse.JSON200` and `GetJSON200` now use an inline struct type.
+- Breaking: `UpdateAttackChallengeModeJSONBody0.AttackModeEnabled` and `UpdateAttackChallengeModeJSONBody1.AttackModeEnabled` change from `bool` to named enum types.
+- Breaking: the `Builder` field changes type on `CancelDeployment200JSONResponseBodyServices0`, `CancelDeployment200JSONResponseBodyServices1`, `CreateDeployment200JSONResponseBody1Services0`, `CreateDeployment200JSONResponseBody1Services1`, `GetDeployment200JSONResponseBody1Services0` and `GetDeployment200JSONResponseBody1Services1`.
+- Added team firewall methods on `ClientInterface` and `ClientWithResponsesInterface`: `ListTeamFirewallConfigs`, `GetTeamFirewallConfig`, `GetTeamFirewallConfigProjects`, `PutTeamFirewallConfig`, `UpdateTeamFirewallConfig`, `ModifyTeamFirewallConfigDraft`, `ActivateTeamFirewallConfig` and `DeleteTeamFirewallConfig`, each with `WithBody` and `WithResponse` variants where they take a body.
+- Added page integrity methods: `GetPageIntegrityConfig`, `PutPageIntegrityConfig`, `ListPageIntegrityItems`, `ApprovePageIntegrityItem`, `RejectPageIntegrityItem`, `BatchApprovePageIntegrityItems`, `BatchRejectPageIntegrityItems`, `BatchDeletePageIntegrityItems`, `DeletePageIntegrityResource`, `ClearPageIntegrityInventory`, `GetPageIntegrityScriptSrcPreview`, `ListSuggestedConnectSrcPatterns` and `ListSuggestedScriptApprovalPatterns`.
+- Added private link endpoint methods: `CreatePrivateLinkNetworkEndpoint`, `ListPrivateLinkNetworkEndpoints`, `ReadPrivateLinkNetworkEndpoint`, `UpdatePrivateLinkNetworkEndpoint` and `DeletePrivateLinkNetworkEndpoint`.
+- Added `GetRollingReleaseV2` and `GetRollingReleaseHealthChecks`, plus many new request, response and payload types for these endpoints.
+
 ## v0.49.0, 2026-12-14
 
 - Breaking: the numbered `UserEventPayload` types were renumbered after a new payload was inserted, so fields and types moved between numbers. For example `UserEventPayload538.NextProjectCount`, `UserEventPayload539.CustomAlertTitle`, `UserEventPayload540.AlertType` and `UserEventPayload541.Destinations` are removed from those types and now appear on `UserEventPayload539`, `UserEventPayload540`, `UserEventPayload541` and `UserEventPayload543`.
