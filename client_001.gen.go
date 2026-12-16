@@ -4311,6 +4311,7 @@ const (
 	ListEventTypeNameAiGatewayAccessPolicyMemberAdded                    ListEventTypeName = "ai-gateway-access-policy-member-added"
 	ListEventTypeNameAiGatewayAccessPolicyMemberRemoved                  ListEventTypeName = "ai-gateway-access-policy-member-removed"
 	ListEventTypeNameAiGatewayAccessPolicyUpdated                        ListEventTypeName = "ai-gateway-access-policy-updated"
+	ListEventTypeNameAiGatewayAiTracingRetentionUpdated                  ListEventTypeName = "ai-gateway-ai-tracing-retention-updated"
 	ListEventTypeNameAiGatewayApiKeyCreated                              ListEventTypeName = "ai-gateway-api-key-created"
 	ListEventTypeNameAiGatewayApiKeyDeleted                              ListEventTypeName = "ai-gateway-api-key-deleted"
 	ListEventTypeNameAiGatewayApiKeyQuotaUpdated                         ListEventTypeName = "ai-gateway-api-key-quota-updated"
@@ -4610,6 +4611,7 @@ const (
 	ListEventTypeNameFlatRateCdnMigrationOptOut                          ListEventTypeName = "flat-rate-cdn-migration-opt-out"
 	ListEventTypeNameGitAccountIntegrationLinkAdded                      ListEventTypeName = "git_account_integration_link_added"
 	ListEventTypeNameGitIntegrationRepoPush                              ListEventTypeName = "git-integration-repo-push"
+	ListEventTypeNameGitRepositoryClaimUpdated                           ListEventTypeName = "git-repository-claim-updated"
 	ListEventTypeNameGlobalConfigBackupRestored                          ListEventTypeName = "global-config-backup-restored"
 	ListEventTypeNameGlobalConfigCreated                                 ListEventTypeName = "global-config-created"
 	ListEventTypeNameGlobalConfigDeleted                                 ListEventTypeName = "global-config-deleted"
@@ -4782,6 +4784,8 @@ const (
 	ListEventTypeNamePerimeterRolledBack                                 ListEventTypeName = "perimeter-rolled-back"
 	ListEventTypeNamePerimeterUpdated                                    ListEventTypeName = "perimeter-updated"
 	ListEventTypeNamePlan                                                ListEventTypeName = "plan"
+	ListEventTypeNamePlanCancelationScheduled                            ListEventTypeName = "plan-cancelation-scheduled"
+	ListEventTypeNamePlanCancelationUnscheduled                          ListEventTypeName = "plan-cancelation-unscheduled"
 	ListEventTypeNamePreviewDeploymentSuffixDisabled                     ListEventTypeName = "preview-deployment-suffix-disabled"
 	ListEventTypeNamePreviewDeploymentSuffixEnabled                      ListEventTypeName = "preview-deployment-suffix-enabled"
 	ListEventTypeNamePreviewDeploymentSuffixUpdate                       ListEventTypeName = "preview-deployment-suffix-update"
@@ -5244,6 +5248,8 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameAiGatewayAccessPolicyMemberRemoved:
 		return true
 	case ListEventTypeNameAiGatewayAccessPolicyUpdated:
+		return true
+	case ListEventTypeNameAiGatewayAiTracingRetentionUpdated:
 		return true
 	case ListEventTypeNameAiGatewayApiKeyCreated:
 		return true
@@ -5843,6 +5849,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameGitIntegrationRepoPush:
 		return true
+	case ListEventTypeNameGitRepositoryClaimUpdated:
+		return true
 	case ListEventTypeNameGlobalConfigBackupRestored:
 		return true
 	case ListEventTypeNameGlobalConfigCreated:
@@ -6186,6 +6194,10 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNamePerimeterUpdated:
 		return true
 	case ListEventTypeNamePlan:
+		return true
+	case ListEventTypeNamePlanCancelationScheduled:
+		return true
+	case ListEventTypeNamePlanCancelationUnscheduled:
 		return true
 	case ListEventTypeNamePreviewDeploymentSuffixDisabled:
 		return true
@@ -6990,6 +7002,7 @@ const (
 	ListEventTypeReplacedByAiGatewayAccessPolicyMemberAdded                    ListEventTypeReplacedBy = "ai-gateway-access-policy-member-added"
 	ListEventTypeReplacedByAiGatewayAccessPolicyMemberRemoved                  ListEventTypeReplacedBy = "ai-gateway-access-policy-member-removed"
 	ListEventTypeReplacedByAiGatewayAccessPolicyUpdated                        ListEventTypeReplacedBy = "ai-gateway-access-policy-updated"
+	ListEventTypeReplacedByAiGatewayAiTracingRetentionUpdated                  ListEventTypeReplacedBy = "ai-gateway-ai-tracing-retention-updated"
 	ListEventTypeReplacedByAiGatewayApiKeyCreated                              ListEventTypeReplacedBy = "ai-gateway-api-key-created"
 	ListEventTypeReplacedByAiGatewayApiKeyDeleted                              ListEventTypeReplacedBy = "ai-gateway-api-key-deleted"
 	ListEventTypeReplacedByAiGatewayApiKeyQuotaUpdated                         ListEventTypeReplacedBy = "ai-gateway-api-key-quota-updated"
@@ -7289,6 +7302,7 @@ const (
 	ListEventTypeReplacedByFlatRateCdnMigrationOptOut                          ListEventTypeReplacedBy = "flat-rate-cdn-migration-opt-out"
 	ListEventTypeReplacedByGitAccountIntegrationLinkAdded                      ListEventTypeReplacedBy = "git_account_integration_link_added"
 	ListEventTypeReplacedByGitIntegrationRepoPush                              ListEventTypeReplacedBy = "git-integration-repo-push"
+	ListEventTypeReplacedByGitRepositoryClaimUpdated                           ListEventTypeReplacedBy = "git-repository-claim-updated"
 	ListEventTypeReplacedByGlobalConfigBackupRestored                          ListEventTypeReplacedBy = "global-config-backup-restored"
 	ListEventTypeReplacedByGlobalConfigCreated                                 ListEventTypeReplacedBy = "global-config-created"
 	ListEventTypeReplacedByGlobalConfigDeleted                                 ListEventTypeReplacedBy = "global-config-deleted"
@@ -7461,6 +7475,8 @@ const (
 	ListEventTypeReplacedByPerimeterRolledBack                                 ListEventTypeReplacedBy = "perimeter-rolled-back"
 	ListEventTypeReplacedByPerimeterUpdated                                    ListEventTypeReplacedBy = "perimeter-updated"
 	ListEventTypeReplacedByPlan                                                ListEventTypeReplacedBy = "plan"
+	ListEventTypeReplacedByPlanCancelationScheduled                            ListEventTypeReplacedBy = "plan-cancelation-scheduled"
+	ListEventTypeReplacedByPlanCancelationUnscheduled                          ListEventTypeReplacedBy = "plan-cancelation-unscheduled"
 	ListEventTypeReplacedByPreviewDeploymentSuffixDisabled                     ListEventTypeReplacedBy = "preview-deployment-suffix-disabled"
 	ListEventTypeReplacedByPreviewDeploymentSuffixEnabled                      ListEventTypeReplacedBy = "preview-deployment-suffix-enabled"
 	ListEventTypeReplacedByPreviewDeploymentSuffixUpdate                       ListEventTypeReplacedBy = "preview-deployment-suffix-update"
@@ -7923,6 +7939,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByAiGatewayAccessPolicyMemberRemoved:
 		return true
 	case ListEventTypeReplacedByAiGatewayAccessPolicyUpdated:
+		return true
+	case ListEventTypeReplacedByAiGatewayAiTracingRetentionUpdated:
 		return true
 	case ListEventTypeReplacedByAiGatewayApiKeyCreated:
 		return true
@@ -8522,6 +8540,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByGitIntegrationRepoPush:
 		return true
+	case ListEventTypeReplacedByGitRepositoryClaimUpdated:
+		return true
 	case ListEventTypeReplacedByGlobalConfigBackupRestored:
 		return true
 	case ListEventTypeReplacedByGlobalConfigCreated:
@@ -8865,6 +8885,10 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByPerimeterUpdated:
 		return true
 	case ListEventTypeReplacedByPlan:
+		return true
+	case ListEventTypeReplacedByPlanCancelationScheduled:
+		return true
+	case ListEventTypeReplacedByPlanCancelationUnscheduled:
 		return true
 	case ListEventTypeReplacedByPreviewDeploymentSuffixDisabled:
 		return true
@@ -13017,6 +13041,126 @@ func (e UserEventEntitiesType) Valid() bool {
 	case UserEventEntitiesTypeSystem:
 		return true
 	case UserEventEntitiesTypeTarget:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload1ActAsReferences0Issuer.
+const (
+	UserEventPayload1ActAsReferences0IssuerGithub UserEventPayload1ActAsReferences0Issuer = "github"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload1ActAsReferences0Issuer enum.
+func (e UserEventPayload1ActAsReferences0Issuer) Valid() bool {
+	switch e {
+	case UserEventPayload1ActAsReferences0IssuerGithub:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload1ActAsReferences0Kind.
+const (
+	UserEventPayload1ActAsReferences0KindId UserEventPayload1ActAsReferences0Kind = "id"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload1ActAsReferences0Kind enum.
+func (e UserEventPayload1ActAsReferences0Kind) Valid() bool {
+	switch e {
+	case UserEventPayload1ActAsReferences0KindId:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload1ActAsReferences1Issuer.
+const (
+	UserEventPayload1ActAsReferences1IssuerGithub UserEventPayload1ActAsReferences1Issuer = "github"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload1ActAsReferences1Issuer enum.
+func (e UserEventPayload1ActAsReferences1Issuer) Valid() bool {
+	switch e {
+	case UserEventPayload1ActAsReferences1IssuerGithub:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload1ActAsReferences1Kind.
+const (
+	UserEventPayload1ActAsReferences1KindUsername UserEventPayload1ActAsReferences1Kind = "username"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload1ActAsReferences1Kind enum.
+func (e UserEventPayload1ActAsReferences1Kind) Valid() bool {
+	switch e {
+	case UserEventPayload1ActAsReferences1KindUsername:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload1ActAsReferences2Issuer.
+const (
+	UserEventPayload1ActAsReferences2IssuerVercel UserEventPayload1ActAsReferences2Issuer = "vercel"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload1ActAsReferences2Issuer enum.
+func (e UserEventPayload1ActAsReferences2Issuer) Valid() bool {
+	switch e {
+	case UserEventPayload1ActAsReferences2IssuerVercel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload1ActAsReferences2Kind.
+const (
+	UserEventPayload1ActAsReferences2KindId UserEventPayload1ActAsReferences2Kind = "id"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload1ActAsReferences2Kind enum.
+func (e UserEventPayload1ActAsReferences2Kind) Valid() bool {
+	switch e {
+	case UserEventPayload1ActAsReferences2KindId:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload1ActAsReferences3Issuer.
+const (
+	UserEventPayload1ActAsReferences3IssuerVercel UserEventPayload1ActAsReferences3Issuer = "vercel"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload1ActAsReferences3Issuer enum.
+func (e UserEventPayload1ActAsReferences3Issuer) Valid() bool {
+	switch e {
+	case UserEventPayload1ActAsReferences3IssuerVercel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload1ActAsReferences3Kind.
+const (
+	UserEventPayload1ActAsReferences3KindUsername UserEventPayload1ActAsReferences3Kind = "username"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload1ActAsReferences3Kind enum.
+func (e UserEventPayload1ActAsReferences3Kind) Valid() bool {
+	switch e {
+	case UserEventPayload1ActAsReferences3KindUsername:
 		return true
 	default:
 		return false
@@ -19869,144 +20013,6 @@ func (e UserEventPayload229Reason) Valid() bool {
 	case UserEventPayload229ReasonShortBuildDuration:
 		return true
 	case UserEventPayload229ReasonSustainedHighCpu:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload230RemovedUsersConfirmed.
-const (
-	UserEventPayload230RemovedUsersConfirmedFalse UserEventPayload230RemovedUsersConfirmed = false
-	UserEventPayload230RemovedUsersConfirmedTrue  UserEventPayload230RemovedUsersConfirmed = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload230RemovedUsersConfirmed enum.
-func (e UserEventPayload230RemovedUsersConfirmed) Valid() bool {
-	switch e {
-	case UserEventPayload230RemovedUsersConfirmedFalse:
-		return true
-	case UserEventPayload230RemovedUsersConfirmedTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload230RemovedUsersRole.
-const (
-	UserEventPayload230RemovedUsersRoleBILLING       UserEventPayload230RemovedUsersRole = "BILLING"
-	UserEventPayload230RemovedUsersRoleCONTRIBUTOR   UserEventPayload230RemovedUsersRole = "CONTRIBUTOR"
-	UserEventPayload230RemovedUsersRoleDEVELOPER     UserEventPayload230RemovedUsersRole = "DEVELOPER"
-	UserEventPayload230RemovedUsersRoleMEMBER        UserEventPayload230RemovedUsersRole = "MEMBER"
-	UserEventPayload230RemovedUsersRoleOWNER         UserEventPayload230RemovedUsersRole = "OWNER"
-	UserEventPayload230RemovedUsersRoleSECURITY      UserEventPayload230RemovedUsersRole = "SECURITY"
-	UserEventPayload230RemovedUsersRoleVIEWER        UserEventPayload230RemovedUsersRole = "VIEWER"
-	UserEventPayload230RemovedUsersRoleVIEWERFORPLUS UserEventPayload230RemovedUsersRole = "VIEWER_FOR_PLUS"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload230RemovedUsersRole enum.
-func (e UserEventPayload230RemovedUsersRole) Valid() bool {
-	switch e {
-	case UserEventPayload230RemovedUsersRoleBILLING:
-		return true
-	case UserEventPayload230RemovedUsersRoleCONTRIBUTOR:
-		return true
-	case UserEventPayload230RemovedUsersRoleDEVELOPER:
-		return true
-	case UserEventPayload230RemovedUsersRoleMEMBER:
-		return true
-	case UserEventPayload230RemovedUsersRoleOWNER:
-		return true
-	case UserEventPayload230RemovedUsersRoleSECURITY:
-		return true
-	case UserEventPayload230RemovedUsersRoleVIEWER:
-		return true
-	case UserEventPayload230RemovedUsersRoleVIEWERFORPLUS:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload231Enabled.
-const (
-	UserEventPayload231EnabledFalse UserEventPayload231Enabled = false
-	UserEventPayload231EnabledTrue  UserEventPayload231Enabled = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload231Enabled enum.
-func (e UserEventPayload231Enabled) Valid() bool {
-	switch e {
-	case UserEventPayload231EnabledFalse:
-		return true
-	case UserEventPayload231EnabledTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload232Enabled.
-const (
-	UserEventPayload232EnabledFalse UserEventPayload232Enabled = false
-	UserEventPayload232EnabledTrue  UserEventPayload232Enabled = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload232Enabled enum.
-func (e UserEventPayload232Enabled) Valid() bool {
-	switch e {
-	case UserEventPayload232EnabledFalse:
-		return true
-	case UserEventPayload232EnabledTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload232Environment.
-const (
-	UserEventPayload232EnvironmentPreview    UserEventPayload232Environment = "preview"
-	UserEventPayload232EnvironmentProduction UserEventPayload232Environment = "production"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload232Environment enum.
-func (e UserEventPayload232Environment) Valid() bool {
-	switch e {
-	case UserEventPayload232EnvironmentPreview:
-		return true
-	case UserEventPayload232EnvironmentProduction:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload233Enabled.
-const (
-	UserEventPayload233EnabledDefault      UserEventPayload233Enabled = "default"
-	UserEventPayload233EnabledDefaultForce UserEventPayload233Enabled = "default-force"
-	UserEventPayload233EnabledOff          UserEventPayload233Enabled = "off"
-	UserEventPayload233EnabledOffForce     UserEventPayload233Enabled = "off-force"
-	UserEventPayload233EnabledOn           UserEventPayload233Enabled = "on"
-	UserEventPayload233EnabledOnForce      UserEventPayload233Enabled = "on-force"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload233Enabled enum.
-func (e UserEventPayload233Enabled) Valid() bool {
-	switch e {
-	case UserEventPayload233EnabledDefault:
-		return true
-	case UserEventPayload233EnabledDefaultForce:
-		return true
-	case UserEventPayload233EnabledOff:
-		return true
-	case UserEventPayload233EnabledOffForce:
-		return true
-	case UserEventPayload233EnabledOn:
-		return true
-	case UserEventPayload233EnabledOnForce:
 		return true
 	default:
 		return false

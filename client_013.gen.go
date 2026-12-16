@@ -8,6 +8,810 @@ import (
 	"time"
 )
 
+// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1BaseType defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1BaseType string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1Type defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1Type string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2 struct {
+	Base struct {
+		Attribute string                                                        `json:"attribute"`
+		Kind      string                                                        `json:"kind"`
+		Type      UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2BaseType `json:"type"`
+	} `json:"base"`
+	DefaultVariantId  string   `json:"defaultVariantId"`
+	FinalPromille     *float32 `json:"finalPromille,omitempty"`
+	RollFromVariantId string   `json:"rollFromVariantId"`
+	RollToVariantId   string   `json:"rollToVariantId"`
+	Slots             []struct {
+		DurationMs float32 `json:"durationMs"`
+		Promille   float32 `json:"promille"`
+	} `json:"slots"`
+	StartTimestamp float32                                                   `json:"startTimestamp"`
+	Type           UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2Type `json:"type"`
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2BaseType defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2BaseType string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2Type defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2Type string
+
+// UpdateFlag200JSONResponseBody_Environments_Fallthrough defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBody_Environments_Fallthrough struct {
+	union json.RawMessage
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsPausedOutcomeType defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsPausedOutcomeType string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsReuseActive defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsReuseActive bool
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmp defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmp string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase bool
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0 struct {
+	Type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0Type `json:"type"`
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0Type defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0Type string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1 struct {
+	Attribute string                                                           `json:"attribute"`
+	Kind      string                                                           `json:"kind"`
+	Type      UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1Type `json:"type"`
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1Type defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1Type string
+
+// UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Lhs defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Lhs struct {
+	union json.RawMessage
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs0 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs0 = string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs1 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs1 = float32
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2 struct {
+	Items []UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs_2_Items_Item `json:"items"`
+	Type  UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Type               `json:"type"`
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Items0 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Items0 struct {
+	Label *string `json:"label,omitempty"`
+	Note  *string `json:"note,omitempty"`
+	Value float32 `json:"value"`
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Items1 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Items1 struct {
+	Label *string `json:"label,omitempty"`
+	Note  *string `json:"note,omitempty"`
+	Value string  `json:"value"`
+}
+
+// UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs_2_Items_Item defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs_2_Items_Item struct {
+	union json.RawMessage
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Type defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Type string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3 struct {
+	Flags   string                                                           `json:"flags"`
+	Pattern string                                                           `json:"pattern"`
+	Type    UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3Type `json:"type"`
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3Type defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3Type string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs4 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs4 bool
+
+// UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs struct {
+	union json.RawMessage
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0 struct {
+	Type      UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0Type `json:"type"`
+	VariantId string                                                     `json:"variantId"`
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0Type defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0Type string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1 struct {
+	Base struct {
+		Attribute string                                                         `json:"attribute"`
+		Kind      string                                                         `json:"kind"`
+		Type      UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1BaseType `json:"type"`
+	} `json:"base"`
+	DefaultVariantId string                                                     `json:"defaultVariantId"`
+	Type             UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1Type `json:"type"`
+	Weights          map[string]float32                                         `json:"weights"`
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1BaseType defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1BaseType string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1Type defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1Type string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2 struct {
+	Base struct {
+		Attribute string                                                         `json:"attribute"`
+		Kind      string                                                         `json:"kind"`
+		Type      UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2BaseType `json:"type"`
+	} `json:"base"`
+	DefaultVariantId  string   `json:"defaultVariantId"`
+	FinalPromille     *float32 `json:"finalPromille,omitempty"`
+	RollFromVariantId string   `json:"rollFromVariantId"`
+	RollToVariantId   string   `json:"rollToVariantId"`
+	Slots             []struct {
+		DurationMs float32 `json:"durationMs"`
+		Promille   float32 `json:"promille"`
+	} `json:"slots"`
+	StartTimestamp float32                                                    `json:"startTimestamp"`
+	Type           UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2Type `json:"type"`
+}
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2BaseType defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2BaseType string
+
+// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2Type defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2Type string
+
+// UpdateFlag200JSONResponseBody_Environments_Rules_Outcome defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBody_Environments_Rules_Outcome struct {
+	union json.RawMessage
+}
+
+// UpdateFlag200JSONResponseBodyKind defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyKind string
+
+// UpdateFlag200JSONResponseBodyPermanent defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyPermanent bool
+
+// UpdateFlag200JSONResponseBodySeenInProduction defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodySeenInProduction bool
+
+// UpdateFlag200JSONResponseBodyState defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyState string
+
+// UpdateFlag200JSONResponseBodyTypeName defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyTypeName string
+
+// UpdateFlag200JSONResponseBodyVariantsValue0 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyVariantsValue0 = string
+
+// UpdateFlag200JSONResponseBodyVariantsValue1 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyVariantsValue1 = float32
+
+// UpdateFlag200JSONResponseBodyVariantsValue2 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyVariantsValue2 map[string]interface{}
+
+// UpdateFlag200JSONResponseBodyVariantsValue3 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyVariantsValue3 = []interface{}
+
+// UpdateFlag200JSONResponseBodyVariantsValue4 defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBodyVariantsValue4 bool
+
+// UpdateFlag200JSONResponseBody_Variants_Value defines parameters for UpdateFlag.
+type UpdateFlag200JSONResponseBody_Variants_Value struct {
+	union json.RawMessage
+}
+
+// ListFlagVersionsParams defines parameters for ListFlagVersions.
+type ListFlagVersionsParams struct {
+	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor Pagination cursor
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Environment Environment to filter by
+	Environment *string `form:"environment,omitempty" json:"environment,omitempty"`
+
+	// WithMetadata Whether to include metadata
+	WithMetadata *bool `form:"withMetadata,omitempty" json:"withMetadata,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsActive defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsActive bool
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0 struct {
+	Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0Type `json:"type"`
+	VariantId string                                                                      `json:"variantId"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0Type string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1 struct {
+	Base struct {
+		Attribute string                                                                          `json:"attribute"`
+		Kind      string                                                                          `json:"kind"`
+		Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1BaseType `json:"type"`
+	} `json:"base"`
+	DefaultVariantId string                                                                      `json:"defaultVariantId"`
+	Type             ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1Type `json:"type"`
+	Weights          map[string]float32                                                          `json:"weights"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1BaseType defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1BaseType string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1Type string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2 struct {
+	Base struct {
+		Attribute string                                                                          `json:"attribute"`
+		Kind      string                                                                          `json:"kind"`
+		Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2BaseType `json:"type"`
+	} `json:"base"`
+	DefaultVariantId  string   `json:"defaultVariantId"`
+	FinalPromille     *float32 `json:"finalPromille,omitempty"`
+	RollFromVariantId string   `json:"rollFromVariantId"`
+	RollToVariantId   string   `json:"rollToVariantId"`
+	Slots             []struct {
+		DurationMs float32 `json:"durationMs"`
+		Promille   float32 `json:"promille"`
+	} `json:"slots"`
+	StartTimestamp float32                                                                     `json:"startTimestamp"`
+	Type           ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2Type `json:"type"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2BaseType defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2BaseType string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2Type string
+
+// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Fallthrough defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Fallthrough struct {
+	union json.RawMessage
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsPausedOutcomeType defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsPausedOutcomeType string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsReuseActive defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsReuseActive bool
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmp defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmp string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmpOptionsIgnoreCase defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmpOptionsIgnoreCase bool
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0 struct {
+	Type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0Type `json:"type"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0Type string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1 struct {
+	Attribute string                                                                             `json:"attribute"`
+	Kind      string                                                                             `json:"kind"`
+	Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1Type `json:"type"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1Type string
+
+// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Lhs defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Lhs struct {
+	union json.RawMessage
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs0 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs0 = string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs1 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs1 = float32
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2 struct {
+	Items []ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs_2_Items_Item `json:"items"`
+	Type  ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Type                 `json:"type"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Items0 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Items0 struct {
+	Label *string `json:"label,omitempty"`
+	Note  *string `json:"note,omitempty"`
+	Value float32 `json:"value"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Items1 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Items1 struct {
+	Label *string `json:"label,omitempty"`
+	Note  *string `json:"note,omitempty"`
+	Value string  `json:"value"`
+}
+
+// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs_2_Items_Item defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs_2_Items_Item struct {
+	union json.RawMessage
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Type string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3 struct {
+	Flags   string                                                                             `json:"flags"`
+	Pattern string                                                                             `json:"pattern"`
+	Type    ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3Type `json:"type"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3Type string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs4 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs4 bool
+
+// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs struct {
+	union json.RawMessage
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0 struct {
+	Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0Type `json:"type"`
+	VariantId string                                                                       `json:"variantId"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0Type string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1 struct {
+	Base struct {
+		Attribute string                                                                           `json:"attribute"`
+		Kind      string                                                                           `json:"kind"`
+		Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1BaseType `json:"type"`
+	} `json:"base"`
+	DefaultVariantId string                                                                       `json:"defaultVariantId"`
+	Type             ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1Type `json:"type"`
+	Weights          map[string]float32                                                           `json:"weights"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1BaseType defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1BaseType string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1Type string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2 struct {
+	Base struct {
+		Attribute string                                                                           `json:"attribute"`
+		Kind      string                                                                           `json:"kind"`
+		Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2BaseType `json:"type"`
+	} `json:"base"`
+	DefaultVariantId  string   `json:"defaultVariantId"`
+	FinalPromille     *float32 `json:"finalPromille,omitempty"`
+	RollFromVariantId string   `json:"rollFromVariantId"`
+	RollToVariantId   string   `json:"rollToVariantId"`
+	Slots             []struct {
+		DurationMs float32 `json:"durationMs"`
+		Promille   float32 `json:"promille"`
+	} `json:"slots"`
+	StartTimestamp float32                                                                      `json:"startTimestamp"`
+	Type           ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2Type `json:"type"`
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2BaseType defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2BaseType string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2Type defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2Type string
+
+// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Outcome defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Outcome struct {
+	union json.RawMessage
+}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataPermanent defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataPermanent bool
+
+// ListFlagVersions200JSONResponseBodyVersionsDataState defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataState string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue0 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue0 = string
+
+// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue1 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue1 = float32
+
+// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue2 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue2 map[string]interface{}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue3 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue3 = []interface{}
+
+// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue4 defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue4 bool
+
+// ListFlagVersions200JSONResponseBody_Versions_Data_Variants_Value defines parameters for ListFlagVersions.
+type ListFlagVersions200JSONResponseBody_Versions_Data_Variants_Value struct {
+	union json.RawMessage
+}
+
+// ListFlagLabelsParams defines parameters for ListFlagLabels.
+type ListFlagLabelsParams struct {
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor The continuation cursor from the previous response.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Search Case-insensitive substring search on the value and label.
+	Search       *string `form:"search,omitempty" json:"search,omitempty"`
+	EntityKind   string  `form:"entityKind" json:"entityKind"`
+	AttributeKey string  `form:"attributeKey" json:"attributeKey"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ListFlagLabelCountsParams defines parameters for ListFlagLabelCounts.
+type ListFlagLabelCountsParams struct {
+	EntityKind *string `form:"entityKind,omitempty" json:"entityKind,omitempty"`
+	Limit      *int    `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor The continuation cursor from the previous response.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// LookupFlagLabelsJSONBody defines parameters for LookupFlagLabels.
+type LookupFlagLabelsJSONBody struct {
+	Items []struct {
+		AttributeKey string `json:"attributeKey"`
+		EntityKind   string `json:"entityKind"`
+		Value        string `json:"value"`
+	} `json:"items"`
+}
+
+// LookupFlagLabelsParams defines parameters for LookupFlagLabels.
+type LookupFlagLabelsParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// SignFlagOverridesJSONBody defines parameters for SignFlagOverrides.
+type SignFlagOverridesJSONBody struct {
+	// Environment production, preview, development or the slug of a custom environment. Defaults to the environment of a Vercel OIDC token.
+	Environment *string `json:"environment,omitempty"`
+
+	// Overrides The value of each overridden flag, by flag key
+	Overrides map[string]interface{} `json:"overrides"`
+
+	// Ttl Seconds until the overrides expire. Defaults to one hour, at most one day.
+	Ttl *int `json:"ttl,omitempty"`
+}
+
+// SignFlagOverridesParams defines parameters for SignFlagOverrides.
+type SignFlagOverridesParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetSdkKeysParams defines parameters for GetSdkKeys.
+type GetSdkKeysParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetSdkKeys200JSONResponseBodyDataType defines parameters for GetSdkKeys.
+type GetSdkKeys200JSONResponseBodyDataType string
+
+// CreateSdkKeyJSONBody defines parameters for CreateSdkKey.
+type CreateSdkKeyJSONBody struct {
+	Environment string                         `json:"environment"`
+	Label       *string                        `json:"label,omitempty"`
+	SdkKeyType  CreateSdkKeyJSONBodySdkKeyType `json:"sdkKeyType"`
+}
+
+// CreateSdkKeyParams defines parameters for CreateSdkKey.
+type CreateSdkKeyParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateSdkKeyJSONBodySdkKeyType defines parameters for CreateSdkKey.
+type CreateSdkKeyJSONBodySdkKeyType string
+
+// DeleteSdkKeyParams defines parameters for DeleteSdkKey.
+type DeleteSdkKeyParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ListFlagSegmentsParams defines parameters for ListFlagSegments.
+type ListFlagSegmentsParams struct {
+	// WithMetadata Whether to include metadata
+	WithMetadata *bool `form:"withMetadata,omitempty" json:"withMetadata,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateFlagSegmentJSONBody defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBody struct {
+	// CreatedBy The entity who created the segment
+	CreatedBy *string `json:"createdBy,omitempty"`
+
+	// Data The data of the segment
+	Data struct {
+		Exclude *map[string]map[string][]struct {
+			Note  *string `json:"note,omitempty"`
+			Value string  `json:"value"`
+		} `json:"exclude,omitempty"`
+		Include *map[string]map[string][]struct {
+			Note  *string `json:"note,omitempty"`
+			Value string  `json:"value"`
+		} `json:"include,omitempty"`
+		Rules *[]struct {
+			Conditions []struct {
+				Cmp        CreateFlagSegmentJSONBodyDataRulesConditionsCmp `json:"cmp"`
+				CmpOptions *struct {
+					IgnoreCase *bool `json:"ignoreCase,omitempty"`
+				} `json:"cmpOptions,omitempty"`
+				Lhs CreateFlagSegmentJSONBody_Data_Rules_Conditions_Lhs  `json:"lhs"`
+				Rhs *CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs `json:"rhs,omitempty"`
+			} `json:"conditions"`
+			Id      string                                       `json:"id"`
+			Outcome CreateFlagSegmentJSONBody_Data_Rules_Outcome `json:"outcome"`
+		} `json:"rules,omitempty"`
+	} `json:"data"`
+	Description *string `json:"description,omitempty"`
+	Hint        string  `json:"hint"`
+	Label       string  `json:"label"`
+	Slug        string  `json:"slug"`
+}
+
+// CreateFlagSegmentParams defines parameters for CreateFlagSegment.
+type CreateFlagSegmentParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsCmp defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsCmp string
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsLhs0 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsLhs0 struct {
+	Type interface{} `json:"type"`
+}
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsLhs1 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsLhs1 struct {
+	Attribute string      `json:"attribute"`
+	Kind      string      `json:"kind"`
+	Type      interface{} `json:"type"`
+}
+
+// CreateFlagSegmentJSONBody_Data_Rules_Conditions_Lhs defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBody_Data_Rules_Conditions_Lhs struct {
+	union json.RawMessage
+}
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsRhs0 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsRhs0 struct {
+	Items []CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs_0_Items_Item `json:"items"`
+	Type  CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Type               `json:"type"`
+}
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Items0 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Items0 struct {
+	Label *string `json:"label,omitempty"`
+	Note  *string `json:"note,omitempty"`
+	Value float32 `json:"value"`
+}
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Items1 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Items1 struct {
+	Label *string `json:"label,omitempty"`
+	Note  *string `json:"note,omitempty"`
+	Value string  `json:"value"`
+}
+
+// CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs_0_Items_Item defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs_0_Items_Item struct {
+	union json.RawMessage
+}
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Type defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Type string
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsRhs1 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsRhs1 struct {
+	Flags   string      `json:"flags"`
+	Pattern string      `json:"pattern"`
+	Type    interface{} `json:"type"`
+}
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsRhs2 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsRhs2 = string
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsRhs3 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsRhs3 = float32
+
+// CreateFlagSegmentJSONBodyDataRulesConditionsRhs4 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesConditionsRhs4 = bool
+
+// CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs struct {
+	union json.RawMessage
+}
+
+// CreateFlagSegmentJSONBodyDataRulesOutcome0 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesOutcome0 struct {
+	Type interface{} `json:"type"`
+}
+
+// CreateFlagSegmentJSONBodyDataRulesOutcome1 defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBodyDataRulesOutcome1 struct {
+	Base struct {
+		Attribute string      `json:"attribute"`
+		Kind      string      `json:"kind"`
+		Type      interface{} `json:"type"`
+	} `json:"base"`
+	PassPromille float32     `json:"passPromille"`
+	Type         interface{} `json:"type"`
+}
+
+// CreateFlagSegmentJSONBody_Data_Rules_Outcome defines parameters for CreateFlagSegment.
+type CreateFlagSegmentJSONBody_Data_Rules_Outcome struct {
+	union json.RawMessage
+}
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmp defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmp string
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmpOptionsIgnoreCase defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmpOptionsIgnoreCase bool
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0 defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0 struct {
+	Type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0Type `json:"type"`
+}
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0Type defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0Type string
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1 defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1 struct {
+	Attribute string                                                          `json:"attribute"`
+	Kind      string                                                          `json:"kind"`
+	Type      CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1Type `json:"type"`
+}
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1Type defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1Type string
+
+// CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Lhs defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Lhs struct {
+	union json.RawMessage
+}
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs0 defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs0 = string
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs1 defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs1 = float32
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2 defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2 struct {
+	Items []CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs_2_Items_Item `json:"items"`
+	Type  CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Type               `json:"type"`
+}
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items0 defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items0 struct {
+	Label *string `json:"label,omitempty"`
+	Note  *string `json:"note,omitempty"`
+	Value float32 `json:"value"`
+}
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items1 defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items1 struct {
+	Label *string `json:"label,omitempty"`
+	Note  *string `json:"note,omitempty"`
+	Value string  `json:"value"`
+}
+
+// CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs_2_Items_Item defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs_2_Items_Item struct {
+	union json.RawMessage
+}
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Type defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Type string
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3 defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3 struct {
+	Flags   string                                                          `json:"flags"`
+	Pattern string                                                          `json:"pattern"`
+	Type    CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3Type `json:"type"`
+}
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3Type defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3Type string
+
+// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs4 defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs4 bool
+
+// CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs defines parameters for CreateFlagSegment.
+type CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs struct {
+	union json.RawMessage
+}
+
 // CreateFlagSegment201JSONResponseBodyDataRulesOutcome0 defines parameters for CreateFlagSegment.
 type CreateFlagSegment201JSONResponseBodyDataRulesOutcome0 struct {
 	Type CreateFlagSegment201JSONResponseBodyDataRulesOutcome0Type `json:"type"`
@@ -19203,808 +20007,3 @@ type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchem
 type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDisabled0 struct {
 	Expr string `json:"expr"`
 }
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDisabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDisabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDisabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDisabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiDisabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiDisabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiHidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiHidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiHidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiHidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiHidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiHidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiHidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiHidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsDisabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsDisabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsDisabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsDisabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsDisabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsDisabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiOptions_Disabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiOptions_Disabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsHidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsHidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsHidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsHidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsHidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiOptionsHidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiOptions_Hidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiOptions_Hidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiPaidOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiPaidOnly bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiReadOnly0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiReadOnly0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiReadOnly1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiReadOnly1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiReadOnly2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiReadOnly2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiReadOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiReadOnly struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6 struct {
-	Default     *[]string `json:"default,omitempty"`
-	Description *string   `json:"description,omitempty"`
-	Example     *[]string `json:"example,omitempty"`
-	Items       struct {
-		Default     *string                                                                                       `json:"default,omitempty"`
-		Description *string                                                                                       `json:"description,omitempty"`
-		Enum        *[]string                                                                                     `json:"enum,omitempty"`
-		MaxLength   *float32                                                                                      `json:"maxLength,omitempty"`
-		MinLength   *float32                                                                                      `json:"minLength,omitempty"`
-		Pattern     *string                                                                                       `json:"pattern,omitempty"`
-		Type        CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6ItemsType `json:"type"`
-	} `json:"items"`
-	MaxItems         *float32                                                                                                 `json:"maxItems,omitempty"`
-	MinItems         *float32                                                                                                 `json:"minItems,omitempty"`
-	Type             CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6Type                 `json:"type"`
-	UiControl        CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiControl            `json:"ui:control"`
-	UiDescription    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiDescription `json:"ui:description,omitempty"`
-	UiDisabled       *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiDisabled    `json:"ui:disabled,omitempty"`
-	UiFormattedValue *struct {
-		Expr string `json:"expr"`
-	} `json:"ui:formatted-value,omitempty"`
-	UiHidden  *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiHidden `json:"ui:hidden,omitempty"`
-	UiLabel   *string                                                                                             `json:"ui:label,omitempty"`
-	UiOptions []struct {
-		Description *string                                                                                                       `json:"description,omitempty"`
-		Disabled    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiOptions_Disabled `json:"disabled,omitempty"`
-		Hidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiOptions_Hidden   `json:"hidden,omitempty"`
-		Label       string                                                                                                        `json:"label"`
-		Value       string                                                                                                        `json:"value"`
-	} `json:"ui:options"`
-	UiPaidOnly    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiPaidOnly       `json:"ui:paid-only,omitempty"`
-	UiPlaceholder *string                                                                                               `json:"ui:placeholder,omitempty"`
-	UiReadOnly    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiReadOnly `json:"ui:read-only,omitempty"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6ItemsType defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6ItemsType string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6Type defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6Type string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiControl defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiControl string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDescription0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDescription0 = string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDescription1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDescription1 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiDescription defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiDescription struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDisabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDisabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDisabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDisabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDisabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiDisabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiDisabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiDisabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiHidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiHidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiHidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiHidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiHidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiHidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiHidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiHidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsDisabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsDisabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsDisabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsDisabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsDisabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsDisabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiOptions_Disabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiOptions_Disabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsHidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsHidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsHidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsHidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsHidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiOptionsHidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiOptions_Hidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiOptions_Hidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiPaidOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiPaidOnly bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiReadOnly0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiReadOnly0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiReadOnly1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiReadOnly1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiReadOnly2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties6UiReadOnly2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiReadOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_6_UiReadOnly struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7 struct {
-	Default          *string                                                                                                  `json:"default,omitempty"`
-	Description      *string                                                                                                  `json:"description,omitempty"`
-	Enum             *[]string                                                                                                `json:"enum,omitempty"`
-	MaxLength        *float32                                                                                                 `json:"maxLength,omitempty"`
-	MinLength        *float32                                                                                                 `json:"minLength,omitempty"`
-	Pattern          *string                                                                                                  `json:"pattern,omitempty"`
-	Type             CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7Type                 `json:"type"`
-	UiControl        CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiControl            `json:"ui:control"`
-	UiDescription    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiDescription `json:"ui:description,omitempty"`
-	UiDisabled       *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiDisabled    `json:"ui:disabled,omitempty"`
-	UiFormattedValue *struct {
-		Expr string `json:"expr"`
-	} `json:"ui:formatted-value,omitempty"`
-	UiHidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiHidden        `json:"ui:hidden,omitempty"`
-	UiLabel       *string                                                                                                    `json:"ui:label,omitempty"`
-	UiOptions     []CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_Item `json:"ui:options"`
-	UiPaidOnly    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiPaidOnly            `json:"ui:paid-only,omitempty"`
-	UiPlaceholder *string                                                                                                    `json:"ui:placeholder,omitempty"`
-	UiReadOnly    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiReadOnly      `json:"ui:read-only,omitempty"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7Type defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7Type string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiControl defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiControl string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDescription0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDescription0 = string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDescription1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDescription1 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiDescription defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiDescription struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDisabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDisabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDisabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDisabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDisabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiDisabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiDisabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiDisabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiHidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiHidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiHidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiHidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiHidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiHidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiHidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiHidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0 struct {
-	Description *string                                                                                                         `json:"description,omitempty"`
-	Disabled    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_0_Disabled `json:"disabled,omitempty"`
-	Hidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_0_Hidden   `json:"hidden,omitempty"`
-	Label       string                                                                                                          `json:"label"`
-	Value       string                                                                                                          `json:"value"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Disabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Disabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Disabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Disabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Disabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Disabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_0_Disabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_0_Disabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Hidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Hidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Hidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Hidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Hidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions0Hidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_0_Hidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_0_Hidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions1 = string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2 struct {
-	Description *string                                                                                                         `json:"description,omitempty"`
-	Disabled    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_2_Disabled `json:"disabled,omitempty"`
-	Hidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_2_Hidden   `json:"hidden,omitempty"`
-	Value       string                                                                                                          `json:"value"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Disabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Disabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Disabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Disabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Disabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Disabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_2_Disabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_2_Disabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Hidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Hidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Hidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Hidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Hidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiOptions2Hidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_2_Hidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_2_Hidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_Item defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiOptions_Item struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiPaidOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiPaidOnly bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiReadOnly0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiReadOnly0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiReadOnly1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiReadOnly1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiReadOnly2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties7UiReadOnly2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiReadOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_7_UiReadOnly struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8 struct {
-	Default     *[]string `json:"default,omitempty"`
-	Description *string   `json:"description,omitempty"`
-	Example     *[]string `json:"example,omitempty"`
-	Items       struct {
-		Default     *string                                                                                       `json:"default,omitempty"`
-		Description *string                                                                                       `json:"description,omitempty"`
-		Enum        *[]string                                                                                     `json:"enum,omitempty"`
-		MaxLength   *float32                                                                                      `json:"maxLength,omitempty"`
-		MinLength   *float32                                                                                      `json:"minLength,omitempty"`
-		Pattern     *string                                                                                       `json:"pattern,omitempty"`
-		Type        CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8ItemsType `json:"type"`
-	} `json:"items"`
-	MaxItems         *float32                                                                                                 `json:"maxItems,omitempty"`
-	MinItems         *float32                                                                                                 `json:"minItems,omitempty"`
-	Type             CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8Type                 `json:"type"`
-	UiControl        CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiControl            `json:"ui:control"`
-	UiDescription    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiDescription `json:"ui:description,omitempty"`
-	UiDisabled       *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiDisabled    `json:"ui:disabled,omitempty"`
-	UiFormattedValue *struct {
-		Expr string `json:"expr"`
-	} `json:"ui:formatted-value,omitempty"`
-	UiHidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiHidden        `json:"ui:hidden,omitempty"`
-	UiLabel       *string                                                                                                    `json:"ui:label,omitempty"`
-	UiOptions     []CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_Item `json:"ui:options"`
-	UiPaidOnly    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiPaidOnly            `json:"ui:paid-only,omitempty"`
-	UiPlaceholder *string                                                                                                    `json:"ui:placeholder,omitempty"`
-	UiReadOnly    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiReadOnly      `json:"ui:read-only,omitempty"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8ItemsType defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8ItemsType string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8Type defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8Type string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiControl defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiControl string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDescription0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDescription0 = string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDescription1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDescription1 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiDescription defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiDescription struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDisabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDisabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDisabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDisabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDisabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiDisabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiDisabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiDisabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiHidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiHidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiHidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiHidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiHidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiHidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiHidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiHidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0 struct {
-	Description *string                                                                                                         `json:"description,omitempty"`
-	Disabled    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_0_Disabled `json:"disabled,omitempty"`
-	Hidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_0_Hidden   `json:"hidden,omitempty"`
-	Label       string                                                                                                          `json:"label"`
-	Value       string                                                                                                          `json:"value"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Disabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Disabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Disabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Disabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Disabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Disabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_0_Disabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_0_Disabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Hidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Hidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Hidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Hidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Hidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions0Hidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_0_Hidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_0_Hidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions1 = string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2 struct {
-	Description *string                                                                                                         `json:"description,omitempty"`
-	Disabled    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_2_Disabled `json:"disabled,omitempty"`
-	Hidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_2_Hidden   `json:"hidden,omitempty"`
-	Value       string                                                                                                          `json:"value"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Disabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Disabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Disabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Disabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Disabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Disabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_2_Disabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_2_Disabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Hidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Hidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Hidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Hidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Hidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiOptions2Hidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_2_Hidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_2_Hidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_Item defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiOptions_Item struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiPaidOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiPaidOnly bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiReadOnly0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiReadOnly0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiReadOnly1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiReadOnly1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiReadOnly2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties8UiReadOnly2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiReadOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_8_UiReadOnly struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9 struct {
-	Default          *string                                                                                                  `json:"default,omitempty"`
-	Description      *string                                                                                                  `json:"description,omitempty"`
-	Enum             *[]string                                                                                                `json:"enum,omitempty"`
-	MaxLength        *float32                                                                                                 `json:"maxLength,omitempty"`
-	MinLength        *float32                                                                                                 `json:"minLength,omitempty"`
-	Pattern          *string                                                                                                  `json:"pattern,omitempty"`
-	Type             CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9Type                 `json:"type"`
-	UiControl        CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiControl            `json:"ui:control"`
-	UiDescription    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiDescription `json:"ui:description,omitempty"`
-	UiDisabled       *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiDisabled    `json:"ui:disabled,omitempty"`
-	UiFormattedValue *struct {
-		Expr string `json:"expr"`
-	} `json:"ui:formatted-value,omitempty"`
-	UiHidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiHidden        `json:"ui:hidden,omitempty"`
-	UiLabel       *string                                                                                                    `json:"ui:label,omitempty"`
-	UiOptions     []CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_Item `json:"ui:options"`
-	UiPaidOnly    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiPaidOnly            `json:"ui:paid-only,omitempty"`
-	UiPlaceholder *string                                                                                                    `json:"ui:placeholder,omitempty"`
-	UiReadOnly    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiReadOnly      `json:"ui:read-only,omitempty"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9Type defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9Type string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiControl defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiControl string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDescription0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDescription0 = string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDescription1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDescription1 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiDescription defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiDescription struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDisabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDisabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDisabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDisabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDisabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiDisabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiDisabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiDisabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiHidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiHidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiHidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiHidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiHidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiHidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiHidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiHidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0 struct {
-	Description *string                                                                                                         `json:"description,omitempty"`
-	Disabled    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_0_Disabled `json:"disabled,omitempty"`
-	Hidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_0_Hidden   `json:"hidden,omitempty"`
-	Label       string                                                                                                          `json:"label"`
-	Value       string                                                                                                          `json:"value"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Disabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Disabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Disabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Disabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Disabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Disabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_0_Disabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_0_Disabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Hidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Hidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Hidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Hidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Hidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions0Hidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_0_Hidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_0_Hidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions1 = string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2 struct {
-	Description *string                                                                                                         `json:"description,omitempty"`
-	Disabled    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_2_Disabled `json:"disabled,omitempty"`
-	Hidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_2_Hidden   `json:"hidden,omitempty"`
-	Value       string                                                                                                          `json:"value"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Disabled0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Disabled0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Disabled1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Disabled1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Disabled2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Disabled2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_2_Disabled defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_2_Disabled struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Hidden0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Hidden0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Hidden1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Hidden1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Hidden2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiOptions2Hidden2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_2_Hidden defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_2_Hidden struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_Item defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiOptions_Item struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiPaidOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiPaidOnly bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiReadOnly0 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiReadOnly0 struct {
-	Expr string `json:"expr"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiReadOnly1 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiReadOnly1 bool
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiReadOnly2 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties9UiReadOnly2 string
-
-// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiReadOnly defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_9_UiReadOnly struct {
-	union json.RawMessage
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties10 defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties10 struct {
-	Default          *string                                                                                                   `json:"default,omitempty"`
-	Description      *string                                                                                                   `json:"description,omitempty"`
-	Enum             *[]string                                                                                                 `json:"enum,omitempty"`
-	MaxLength        *float32                                                                                                  `json:"maxLength,omitempty"`
-	MinLength        *float32                                                                                                  `json:"minLength,omitempty"`
-	Pattern          *string                                                                                                   `json:"pattern,omitempty"`
-	Type             CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties10Type                 `json:"type"`
-	UiControl        CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties10UiControl            `json:"ui:control"`
-	UiDescription    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_10_UiDescription `json:"ui:description,omitempty"`
-	UiDisabled       *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_10_UiDisabled    `json:"ui:disabled,omitempty"`
-	UiFormattedValue *struct {
-		Expr string `json:"expr"`
-	} `json:"ui:formatted-value,omitempty"`
-	UiHidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_10_UiHidden   `json:"ui:hidden,omitempty"`
-	UiLabel       *string                                                                                                `json:"ui:label,omitempty"`
-	UiPaidOnly    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties10UiPaidOnly       `json:"ui:paid-only,omitempty"`
-	UiPlaceholder *string                                                                                                `json:"ui:placeholder,omitempty"`
-	UiReadOnly    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_10_UiReadOnly `json:"ui:read-only,omitempty"`
-}
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties10Type defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties10Type string
-
-// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties10UiControl defines parameters for CreateIntegrationStoreDirect.
-type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties10UiControl string

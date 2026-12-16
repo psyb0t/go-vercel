@@ -7540,14 +7540,14 @@ func ParseListVercelCiInvocationAttemptsResponse(rsp *http.Response) (*ListVerce
 					// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					RaisedToStop *struct {
 						RaisedAt float32 `json:"raisedAt"`
-						RaisedBy struct {
-							UserId string `json:"userId"`
-						} `json:"raisedBy"`
+
+						// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+						RaisedBy ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 					} `json:"raisedToStop,omitempty"`
 					RequestedAt float32 `json:"requestedAt"`
-					RequestedBy struct {
-						UserId string `json:"userId"`
-					} `json:"requestedBy"`
+
+					// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RequestedBy ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Cancellation_RequestedBy `json:"requestedBy"`
 				} `json:"cancellation,omitempty"`
 				CommitSha string `json:"commitSha"`
 				Completed *struct {
@@ -7694,14 +7694,14 @@ func ParseGetVercelCiInvocationResponse(rsp *http.Response) (*GetVercelCiInvocat
 					// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					RaisedToStop *struct {
 						RaisedAt float32 `json:"raisedAt"`
-						RaisedBy struct {
-							UserId string `json:"userId"`
-						} `json:"raisedBy"`
+
+						// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+						RaisedBy GetVercelCiInvocation200JSONResponseBody_Invocation_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 					} `json:"raisedToStop,omitempty"`
 					RequestedAt float32 `json:"requestedAt"`
-					RequestedBy struct {
-						UserId string `json:"userId"`
-					} `json:"requestedBy"`
+
+					// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RequestedBy GetVercelCiInvocation200JSONResponseBody_Invocation_Cancellation_RequestedBy `json:"requestedBy"`
 				} `json:"cancellation,omitempty"`
 				CommitSha string `json:"commitSha"`
 				Completed *struct {
@@ -8910,14 +8910,14 @@ func ParseGetVercelCiInvocationTreeResponse(rsp *http.Response) (*GetVercelCiInv
 					// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					RaisedToStop *struct {
 						RaisedAt float32 `json:"raisedAt"`
-						RaisedBy struct {
-							UserId string `json:"userId"`
-						} `json:"raisedBy"`
+
+						// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+						RaisedBy GetVercelCiInvocationTree200JSONResponseBody_Invocation_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 					} `json:"raisedToStop,omitempty"`
 					RequestedAt float32 `json:"requestedAt"`
-					RequestedBy struct {
-						UserId string `json:"userId"`
-					} `json:"requestedBy"`
+
+					// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RequestedBy GetVercelCiInvocationTree200JSONResponseBody_Invocation_Cancellation_RequestedBy `json:"requestedBy"`
 				} `json:"cancellation,omitempty"`
 				CommitSha string `json:"commitSha"`
 				Completed *struct {
@@ -10304,6 +10304,7 @@ func ParseCreateProjectResponse(rsp *http.Response) (*CreateProjectResponse, err
 						Plan                *string   `json:"plan,omitempty"`
 						Project             string    `json:"project"`
 						ProjectId           string    `json:"project_id"`
+						ProjectTier         *string   `json:"project_tier,omitempty"`
 						Scope               string    `json:"scope"`
 						Sub                 string    `json:"sub"`
 					} `json:"oidcTokenClaims,omitempty"`
@@ -10708,6 +10709,7 @@ func ParseCreateProjectResponse(rsp *http.Response) (*CreateProjectResponse, err
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -11940,6 +11942,7 @@ func ParseCreateProjectResponse(rsp *http.Response) (*CreateProjectResponse, err
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -12404,6 +12407,7 @@ func ParseCancelDeploymentResponse(rsp *http.Response) (*CancelDeploymentRespons
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`
@@ -16470,14 +16474,14 @@ func ParseListVercelCiInvocationsResponse(rsp *http.Response) (*ListVercelCiInvo
 					// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 					RaisedToStop *struct {
 						RaisedAt float32 `json:"raisedAt"`
-						RaisedBy struct {
-							UserId string `json:"userId"`
-						} `json:"raisedBy"`
+
+						// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+						RaisedBy ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 					} `json:"raisedToStop,omitempty"`
 					RequestedAt float32 `json:"requestedAt"`
-					RequestedBy struct {
-						UserId string `json:"userId"`
-					} `json:"requestedBy"`
+
+					// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RequestedBy ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_RequestedBy `json:"requestedBy"`
 				} `json:"cancellation,omitempty"`
 				CommitSha string `json:"commitSha"`
 				Completed *struct {
@@ -19848,6 +19852,7 @@ func ParseGetProjectResponse(rsp *http.Response) (*GetProjectResponse, error) {
 						Plan                *string   `json:"plan,omitempty"`
 						Project             string    `json:"project"`
 						ProjectId           string    `json:"project_id"`
+						ProjectTier         *string   `json:"project_tier,omitempty"`
 						Scope               string    `json:"scope"`
 						Sub                 string    `json:"sub"`
 					} `json:"oidcTokenClaims,omitempty"`
@@ -20263,6 +20268,7 @@ func ParseGetProjectResponse(rsp *http.Response) (*GetProjectResponse, error) {
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -21495,6 +21501,7 @@ func ParseGetProjectResponse(rsp *http.Response) (*GetProjectResponse, error) {
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`

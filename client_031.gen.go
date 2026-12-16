@@ -72,6 +72,7 @@ func (r GetProjectResponse) GetJSON200() *struct {
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`
@@ -487,6 +488,7 @@ func (r GetProjectResponse) GetJSON200() *struct {
 			Plan                *string   `json:"plan,omitempty"`
 			Project             string    `json:"project"`
 			ProjectId           string    `json:"project_id"`
+			ProjectTier         *string   `json:"project_tier,omitempty"`
 			Scope               string    `json:"scope"`
 			Sub                 string    `json:"sub"`
 		} `json:"oidcTokenClaims,omitempty"`
@@ -1719,6 +1721,7 @@ func (r GetProjectResponse) GetJSON200() *struct {
 			Plan                *string   `json:"plan,omitempty"`
 			Project             string    `json:"project"`
 			ProjectId           string    `json:"project_id"`
+			ProjectTier         *string   `json:"project_tier,omitempty"`
 			Scope               string    `json:"scope"`
 			Sub                 string    `json:"sub"`
 		} `json:"oidcTokenClaims,omitempty"`
@@ -1903,6 +1906,7 @@ type UpdateProjectResponse struct {
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -2307,6 +2311,7 @@ type UpdateProjectResponse struct {
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`
@@ -3539,6 +3544,7 @@ type UpdateProjectResponse struct {
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`
@@ -3690,6 +3696,7 @@ func (r UpdateProjectResponse) GetJSON200() *struct {
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`
@@ -4094,6 +4101,7 @@ func (r UpdateProjectResponse) GetJSON200() *struct {
 			Plan                *string   `json:"plan,omitempty"`
 			Project             string    `json:"project"`
 			ProjectId           string    `json:"project_id"`
+			ProjectTier         *string   `json:"project_tier,omitempty"`
 			Scope               string    `json:"scope"`
 			Sub                 string    `json:"sub"`
 		} `json:"oidcTokenClaims,omitempty"`
@@ -5326,6 +5334,7 @@ func (r UpdateProjectResponse) GetJSON200() *struct {
 			Plan                *string   `json:"plan,omitempty"`
 			Project             string    `json:"project"`
 			ProjectId           string    `json:"project_id"`
+			ProjectTier         *string   `json:"project_tier,omitempty"`
 			Scope               string    `json:"scope"`
 			Sub                 string    `json:"sub"`
 		} `json:"oidcTokenClaims,omitempty"`
@@ -7384,8 +7393,8 @@ func (c *ClientWithResponses) CreateSpeedInsightsToggleWithResponse(ctx context.
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /storage/stores/blob (the `CreateStorageStoresBlob` operationId).
-func (c *ClientWithResponses) CreateStorageStoresBlobWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateStorageStoresBlobResponse, error) {
-	rsp, err := c.CreateStorageStoresBlobWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateStorageStoresBlobWithBodyWithResponse(ctx context.Context, params *CreateStorageStoresBlobParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateStorageStoresBlobResponse, error) {
+	rsp, err := c.CreateStorageStoresBlobWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -7397,8 +7406,8 @@ func (c *ClientWithResponses) CreateStorageStoresBlobWithBodyWithResponse(ctx co
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /storage/stores/blob (the `CreateStorageStoresBlob` operationId).
-func (c *ClientWithResponses) CreateStorageStoresBlobWithResponse(ctx context.Context, body CreateStorageStoresBlobJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateStorageStoresBlobResponse, error) {
-	rsp, err := c.CreateStorageStoresBlob(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CreateStorageStoresBlobWithResponse(ctx context.Context, params *CreateStorageStoresBlobParams, body CreateStorageStoresBlobJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateStorageStoresBlobResponse, error) {
+	rsp, err := c.CreateStorageStoresBlob(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -7410,8 +7419,8 @@ func (c *ClientWithResponses) CreateStorageStoresBlobWithResponse(ctx context.Co
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /storage/stores/blob/{id} (the `DeleteStorageStoresBlobById` operationId).
-func (c *ClientWithResponses) DeleteStorageStoresBlobByIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteStorageStoresBlobByIdResponse, error) {
-	rsp, err := c.DeleteStorageStoresBlobById(ctx, id, reqEditors...)
+func (c *ClientWithResponses) DeleteStorageStoresBlobByIdWithResponse(ctx context.Context, id string, params *DeleteStorageStoresBlobByIdParams, reqEditors ...RequestEditorFn) (*DeleteStorageStoresBlobByIdResponse, error) {
+	rsp, err := c.DeleteStorageStoresBlobById(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -14209,7 +14218,7 @@ func (c *ClientWithResponses) RemoveTeamMemberWithResponse(ctx context.Context, 
 
 // UpdateTeamMemberWithBodyWithResponse Update a Team Member
 //
-// Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.
+// Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused. Once an organization no longer reads organization roles from its billing Team, a change to `OrgAdmin` or `OrgViewer` there is refused with `organization_permissions_moved`. Organization admins are managed through `/v1/organizations/:id/admin` instead.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -14224,7 +14233,7 @@ func (c *ClientWithResponses) UpdateTeamMemberWithBodyWithResponse(ctx context.C
 
 // UpdateTeamMemberWithResponse Update a Team Member
 //
-// Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.
+// Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused. Once an organization no longer reads organization roles from its billing Team, a change to `OrgAdmin` or `OrgViewer` there is refused with `organization_permissions_moved`. Organization admins are managed through `/v1/organizations/:id/admin` instead.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

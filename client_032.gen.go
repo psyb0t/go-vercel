@@ -4965,7 +4965,7 @@ func ParseGetInvoiceResponse(rsp *http.Response) (*GetInvoiceResponse, error) {
 
 			// Discounts Invoice discounts.
 			Discounts *[]struct {
-				// Amount Discount amount. A dollar-based decimal string.
+				// Amount Discount amount as submitted by the partner (unrounded). A dollar-based decimal string.
 				Amount string `json:"amount"`
 
 				// BillingPlanId Partner's billing plan ID.
@@ -5013,7 +5013,7 @@ func ParseGetInvoiceResponse(rsp *http.Response) (*GetInvoiceResponse, error) {
 				// Name Invoice item name.
 				Name string `json:"name"`
 
-				// Price Item price. A dollar-based decimal string.
+				// Price Item price as submitted by the partner (unrounded). A dollar-based decimal string.
 				Price string `json:"price"`
 
 				// Quantity Item quantity.
@@ -5025,7 +5025,7 @@ func ParseGetInvoiceResponse(rsp *http.Response) (*GetInvoiceResponse, error) {
 				// Start Start and end are only needed if different from the period's start/end. ISO 8601 timestamp.
 				Start *string `json:"start,omitempty"`
 
-				// Total Item total. A dollar-based decimal string.
+				// Total Item total as submitted by the partner (unrounded). Use the top-level "total" field for Vercel's computed cent-rounded invoice total. A dollar-based decimal string.
 				Total string `json:"total"`
 
 				// Units Units for item's quantity.
@@ -5071,7 +5071,7 @@ func ParseGetInvoiceResponse(rsp *http.Response) (*GetInvoiceResponse, error) {
 			// Test Whether the invoice is in the testmode (no real transaction created).
 			Test *GetInvoice200JSONResponseBodyTest `json:"test,omitempty"`
 
-			// Total Invoice total amount. A dollar-based decimal string.
+			// Total Vercel's computed pre-tax USD invoice total (sum of cent-rounded items minus sum of cent-rounded discounts), formatted to two decimal places.
 			Total string `json:"total"`
 
 			// Updated System update date. ISO 8601 timestamp.
@@ -7587,6 +7587,7 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 							Plan                *string   `json:"plan,omitempty"`
 							Project             string    `json:"project"`
 							ProjectId           string    `json:"project_id"`
+							ProjectTier         *string   `json:"project_tier,omitempty"`
 							Scope               string    `json:"scope"`
 							Sub                 string    `json:"sub"`
 						} `json:"oidcTokenClaims,omitempty"`
@@ -7955,6 +7956,7 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 						Plan                *string   `json:"plan,omitempty"`
 						Project             string    `json:"project"`
 						ProjectId           string    `json:"project_id"`
+						ProjectTier         *string   `json:"project_tier,omitempty"`
 						Scope               string    `json:"scope"`
 						Sub                 string    `json:"sub"`
 					} `json:"oidcTokenClaims,omitempty"`
@@ -9187,6 +9189,7 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 						Plan                *string   `json:"plan,omitempty"`
 						Project             string    `json:"project"`
 						ProjectId           string    `json:"project_id"`
+						ProjectTier         *string   `json:"project_tier,omitempty"`
 						Scope               string    `json:"scope"`
 						Sub                 string    `json:"sub"`
 					} `json:"oidcTokenClaims,omitempty"`
@@ -11040,6 +11043,7 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 						Plan                *string   `json:"plan,omitempty"`
 						Project             string    `json:"project"`
 						ProjectId           string    `json:"project_id"`
+						ProjectTier         *string   `json:"project_tier,omitempty"`
 						Scope               string    `json:"scope"`
 						Sub                 string    `json:"sub"`
 					} `json:"oidcTokenClaims,omitempty"`
@@ -11444,6 +11448,7 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -12676,6 +12681,7 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -12864,6 +12870,7 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 						Plan                *string   `json:"plan,omitempty"`
 						Project             string    `json:"project"`
 						ProjectId           string    `json:"project_id"`
+						ProjectTier         *string   `json:"project_tier,omitempty"`
 						Scope               string    `json:"scope"`
 						Sub                 string    `json:"sub"`
 					} `json:"oidcTokenClaims,omitempty"`
@@ -13268,6 +13275,7 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -14500,6 +14508,7 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -17882,6 +17891,7 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 						Plan                *string   `json:"plan,omitempty"`
 						Project             string    `json:"project"`
 						ProjectId           string    `json:"project_id"`
+						ProjectTier         *string   `json:"project_tier,omitempty"`
 						Scope               string    `json:"scope"`
 						Sub                 string    `json:"sub"`
 					} `json:"oidcTokenClaims,omitempty"`
@@ -18286,6 +18296,7 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -19518,6 +19529,7 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`

@@ -7,6 +7,486 @@ import (
 	"encoding/json"
 )
 
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Target enum.
+func (e PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Target) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0TargetPreview:
+		return true
+	case PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0TargetProduction:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Type.
+const (
+	PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0TypeSystem PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Type = "system"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Type enum.
+func (e PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Type) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0TypeSystem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments1Type.
+const (
+	PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments1TypeCustom PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments1Type = "custom"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments1Type enum.
+func (e PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments1Type) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments1TypeCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources0Provider.
+const (
+	PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources0ProviderBitbucket PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources0Provider = "bitbucket"
+	PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources0ProviderGithub    PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources0Provider = "github"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources0Provider enum.
+func (e PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources0Provider) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources0ProviderBitbucket:
+		return true
+	case PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources0ProviderGithub:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources1Provider.
+const (
+	PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources1ProviderGitlab PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources1Provider = "gitlab"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources1Provider enum.
+func (e PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources1Provider) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyDeploymentPolicy0GitSources0Sources1ProviderGitlab:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodyDpAccessRequestsMode.
+const (
+	PatchTeamJSONBodyDpAccessRequestsModeAll         PatchTeamJSONBodyDpAccessRequestsMode = "all"
+	PatchTeamJSONBodyDpAccessRequestsModeEmailDomain PatchTeamJSONBodyDpAccessRequestsMode = "email-domain"
+	PatchTeamJSONBodyDpAccessRequestsModeNone        PatchTeamJSONBodyDpAccessRequestsMode = "none"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyDpAccessRequestsMode enum.
+func (e PatchTeamJSONBodyDpAccessRequestsMode) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyDpAccessRequestsModeAll:
+		return true
+	case PatchTeamJSONBodyDpAccessRequestsModeEmailDomain:
+		return true
+	case PatchTeamJSONBodyDpAccessRequestsModeNone:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodyNsnbConfig0Preference.
+const (
+	PatchTeamJSONBodyNsnbConfig0PreferenceAutoApproval   PatchTeamJSONBodyNsnbConfig0Preference = "auto-approval"
+	PatchTeamJSONBodyNsnbConfig0PreferenceBlock          PatchTeamJSONBodyNsnbConfig0Preference = "block"
+	PatchTeamJSONBodyNsnbConfig0PreferenceManualApproval PatchTeamJSONBodyNsnbConfig0Preference = "manual-approval"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyNsnbConfig0Preference enum.
+func (e PatchTeamJSONBodyNsnbConfig0Preference) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyNsnbConfig0PreferenceAutoApproval:
+		return true
+	case PatchTeamJSONBodyNsnbConfig0PreferenceBlock:
+		return true
+	case PatchTeamJSONBodyNsnbConfig0PreferenceManualApproval:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodyResourceConfigBuildMachineDefault.
+const (
+	PatchTeamJSONBodyResourceConfigBuildMachineDefaultBasic    PatchTeamJSONBodyResourceConfigBuildMachineDefault = "basic"
+	PatchTeamJSONBodyResourceConfigBuildMachineDefaultElastic  PatchTeamJSONBodyResourceConfigBuildMachineDefault = "elastic"
+	PatchTeamJSONBodyResourceConfigBuildMachineDefaultEnhanced PatchTeamJSONBodyResourceConfigBuildMachineDefault = "enhanced"
+	PatchTeamJSONBodyResourceConfigBuildMachineDefaultStandard PatchTeamJSONBodyResourceConfigBuildMachineDefault = "standard"
+	PatchTeamJSONBodyResourceConfigBuildMachineDefaultTurbo    PatchTeamJSONBodyResourceConfigBuildMachineDefault = "turbo"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyResourceConfigBuildMachineDefault enum.
+func (e PatchTeamJSONBodyResourceConfigBuildMachineDefault) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyResourceConfigBuildMachineDefaultBasic:
+		return true
+	case PatchTeamJSONBodyResourceConfigBuildMachineDefaultElastic:
+		return true
+	case PatchTeamJSONBodyResourceConfigBuildMachineDefaultEnhanced:
+		return true
+	case PatchTeamJSONBodyResourceConfigBuildMachineDefaultStandard:
+		return true
+	case PatchTeamJSONBodyResourceConfigBuildMachineDefaultTurbo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodySamlRoles0.
+const (
+	PatchTeamJSONBodySamlRoles0BILLING       PatchTeamJSONBodySamlRoles0 = "BILLING"
+	PatchTeamJSONBodySamlRoles0CONTRIBUTOR   PatchTeamJSONBodySamlRoles0 = "CONTRIBUTOR"
+	PatchTeamJSONBodySamlRoles0DEVELOPER     PatchTeamJSONBodySamlRoles0 = "DEVELOPER"
+	PatchTeamJSONBodySamlRoles0MEMBER        PatchTeamJSONBodySamlRoles0 = "MEMBER"
+	PatchTeamJSONBodySamlRoles0OWNER         PatchTeamJSONBodySamlRoles0 = "OWNER"
+	PatchTeamJSONBodySamlRoles0SECURITY      PatchTeamJSONBodySamlRoles0 = "SECURITY"
+	PatchTeamJSONBodySamlRoles0VIEWER        PatchTeamJSONBodySamlRoles0 = "VIEWER"
+	PatchTeamJSONBodySamlRoles0VIEWERFORPLUS PatchTeamJSONBodySamlRoles0 = "VIEWER_FOR_PLUS"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodySamlRoles0 enum.
+func (e PatchTeamJSONBodySamlRoles0) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodySamlRoles0BILLING:
+		return true
+	case PatchTeamJSONBodySamlRoles0CONTRIBUTOR:
+		return true
+	case PatchTeamJSONBodySamlRoles0DEVELOPER:
+		return true
+	case PatchTeamJSONBodySamlRoles0MEMBER:
+		return true
+	case PatchTeamJSONBodySamlRoles0OWNER:
+		return true
+	case PatchTeamJSONBodySamlRoles0SECURITY:
+		return true
+	case PatchTeamJSONBodySamlRoles0VIEWER:
+		return true
+	case PatchTeamJSONBodySamlRoles0VIEWERFORPLUS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListTeamFlagsV2ParamsState.
+const (
+	ListTeamFlagsV2ParamsStateActive   ListTeamFlagsV2ParamsState = "active"
+	ListTeamFlagsV2ParamsStateArchived ListTeamFlagsV2ParamsState = "archived"
+)
+
+// Valid indicates whether the value is a known member of the ListTeamFlagsV2ParamsState enum.
+func (e ListTeamFlagsV2ParamsState) Valid() bool {
+	switch e {
+	case ListTeamFlagsV2ParamsStateActive:
+		return true
+	case ListTeamFlagsV2ParamsStateArchived:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListTeamFlagsV2ParamsKind.
+const (
+	ListTeamFlagsV2ParamsKindBoolean ListTeamFlagsV2ParamsKind = "boolean"
+	ListTeamFlagsV2ParamsKindJson    ListTeamFlagsV2ParamsKind = "json"
+	ListTeamFlagsV2ParamsKindNumber  ListTeamFlagsV2ParamsKind = "number"
+	ListTeamFlagsV2ParamsKindString  ListTeamFlagsV2ParamsKind = "string"
+)
+
+// Valid indicates whether the value is a known member of the ListTeamFlagsV2ParamsKind enum.
+func (e ListTeamFlagsV2ParamsKind) Valid() bool {
+	switch e {
+	case ListTeamFlagsV2ParamsKindBoolean:
+		return true
+	case ListTeamFlagsV2ParamsKindJson:
+		return true
+	case ListTeamFlagsV2ParamsKindNumber:
+		return true
+	case ListTeamFlagsV2ParamsKindString:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InviteUserToTeamJSONBodyProjectsRole.
+const (
+	InviteUserToTeamJSONBodyProjectsRoleADMIN            InviteUserToTeamJSONBodyProjectsRole = "ADMIN"
+	InviteUserToTeamJSONBodyProjectsRolePROJECTDEVELOPER InviteUserToTeamJSONBodyProjectsRole = "PROJECT_DEVELOPER"
+	InviteUserToTeamJSONBodyProjectsRolePROJECTGUEST     InviteUserToTeamJSONBodyProjectsRole = "PROJECT_GUEST"
+	InviteUserToTeamJSONBodyProjectsRolePROJECTVIEWER    InviteUserToTeamJSONBodyProjectsRole = "PROJECT_VIEWER"
+)
+
+// Valid indicates whether the value is a known member of the InviteUserToTeamJSONBodyProjectsRole enum.
+func (e InviteUserToTeamJSONBodyProjectsRole) Valid() bool {
+	switch e {
+	case InviteUserToTeamJSONBodyProjectsRoleADMIN:
+		return true
+	case InviteUserToTeamJSONBodyProjectsRolePROJECTDEVELOPER:
+		return true
+	case InviteUserToTeamJSONBodyProjectsRolePROJECTGUEST:
+		return true
+	case InviteUserToTeamJSONBodyProjectsRolePROJECTVIEWER:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InviteUserToTeamJSONBodyRole.
+const (
+	InviteUserToTeamJSONBodyRoleBILLING       InviteUserToTeamJSONBodyRole = "BILLING"
+	InviteUserToTeamJSONBodyRoleCONTRIBUTOR   InviteUserToTeamJSONBodyRole = "CONTRIBUTOR"
+	InviteUserToTeamJSONBodyRoleDEVELOPER     InviteUserToTeamJSONBodyRole = "DEVELOPER"
+	InviteUserToTeamJSONBodyRoleMEMBER        InviteUserToTeamJSONBodyRole = "MEMBER"
+	InviteUserToTeamJSONBodyRoleOWNER         InviteUserToTeamJSONBodyRole = "OWNER"
+	InviteUserToTeamJSONBodyRoleSECURITY      InviteUserToTeamJSONBodyRole = "SECURITY"
+	InviteUserToTeamJSONBodyRoleVIEWER        InviteUserToTeamJSONBodyRole = "VIEWER"
+	InviteUserToTeamJSONBodyRoleVIEWERFORPLUS InviteUserToTeamJSONBodyRole = "VIEWER_FOR_PLUS"
+)
+
+// Valid indicates whether the value is a known member of the InviteUserToTeamJSONBodyRole enum.
+func (e InviteUserToTeamJSONBodyRole) Valid() bool {
+	switch e {
+	case InviteUserToTeamJSONBodyRoleBILLING:
+		return true
+	case InviteUserToTeamJSONBodyRoleCONTRIBUTOR:
+		return true
+	case InviteUserToTeamJSONBodyRoleDEVELOPER:
+		return true
+	case InviteUserToTeamJSONBodyRoleMEMBER:
+		return true
+	case InviteUserToTeamJSONBodyRoleOWNER:
+		return true
+	case InviteUserToTeamJSONBodyRoleSECURITY:
+		return true
+	case InviteUserToTeamJSONBodyRoleVIEWER:
+		return true
+	case InviteUserToTeamJSONBodyRoleVIEWERFORPLUS:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListVercelCiInvocationsParamsProvider.
+const (
+	ListVercelCiInvocationsParamsProviderBitbucket    ListVercelCiInvocationsParamsProvider = "bitbucket"
+	ListVercelCiInvocationsParamsProviderCursorOrigin ListVercelCiInvocationsParamsProvider = "cursor-origin"
+	ListVercelCiInvocationsParamsProviderEntire       ListVercelCiInvocationsParamsProvider = "entire"
+	ListVercelCiInvocationsParamsProviderGithub       ListVercelCiInvocationsParamsProvider = "github"
+	ListVercelCiInvocationsParamsProviderGitlab       ListVercelCiInvocationsParamsProvider = "gitlab"
+	ListVercelCiInvocationsParamsProviderVercel       ListVercelCiInvocationsParamsProvider = "vercel"
+)
+
+// Valid indicates whether the value is a known member of the ListVercelCiInvocationsParamsProvider enum.
+func (e ListVercelCiInvocationsParamsProvider) Valid() bool {
+	switch e {
+	case ListVercelCiInvocationsParamsProviderBitbucket:
+		return true
+	case ListVercelCiInvocationsParamsProviderCursorOrigin:
+		return true
+	case ListVercelCiInvocationsParamsProviderEntire:
+		return true
+	case ListVercelCiInvocationsParamsProviderGithub:
+		return true
+	case ListVercelCiInvocationsParamsProviderGitlab:
+		return true
+	case ListVercelCiInvocationsParamsProviderVercel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListVercelCiInvocationsParamsStatus.
+const (
+	ListVercelCiInvocationsParamsStatusAwaitingAdmission         ListVercelCiInvocationsParamsStatus = "awaiting_admission"
+	ListVercelCiInvocationsParamsStatusAwaitingApproval          ListVercelCiInvocationsParamsStatus = "awaiting_approval"
+	ListVercelCiInvocationsParamsStatusAwaitingJobs              ListVercelCiInvocationsParamsStatus = "awaiting_jobs"
+	ListVercelCiInvocationsParamsStatusBootstrapping             ListVercelCiInvocationsParamsStatus = "bootstrapping"
+	ListVercelCiInvocationsParamsStatusBootstrappingFailed       ListVercelCiInvocationsParamsStatus = "bootstrapping_failed"
+	ListVercelCiInvocationsParamsStatusCompleted                 ListVercelCiInvocationsParamsStatus = "completed"
+	ListVercelCiInvocationsParamsStatusJobsOnHiveCloneDispatched ListVercelCiInvocationsParamsStatus = "jobs_on_hive_clone_dispatched"
+	ListVercelCiInvocationsParamsStatusJobsOnHiveCompleted       ListVercelCiInvocationsParamsStatus = "jobs_on_hive_completed"
+	ListVercelCiInvocationsParamsStatusJobsOnHiveDispatched      ListVercelCiInvocationsParamsStatus = "jobs_on_hive_dispatched"
+	ListVercelCiInvocationsParamsStatusJobsOnHiveFailed          ListVercelCiInvocationsParamsStatus = "jobs_on_hive_failed"
+	ListVercelCiInvocationsParamsStatusNew                       ListVercelCiInvocationsParamsStatus = "new"
+	ListVercelCiInvocationsParamsStatusSandboxNamed              ListVercelCiInvocationsParamsStatus = "sandbox_named"
+	ListVercelCiInvocationsParamsStatusSkipped                   ListVercelCiInvocationsParamsStatus = "skipped"
+	ListVercelCiInvocationsParamsStatusSnapshotted               ListVercelCiInvocationsParamsStatus = "snapshotted"
+)
+
+// Valid indicates whether the value is a known member of the ListVercelCiInvocationsParamsStatus enum.
+func (e ListVercelCiInvocationsParamsStatus) Valid() bool {
+	switch e {
+	case ListVercelCiInvocationsParamsStatusAwaitingAdmission:
+		return true
+	case ListVercelCiInvocationsParamsStatusAwaitingApproval:
+		return true
+	case ListVercelCiInvocationsParamsStatusAwaitingJobs:
+		return true
+	case ListVercelCiInvocationsParamsStatusBootstrapping:
+		return true
+	case ListVercelCiInvocationsParamsStatusBootstrappingFailed:
+		return true
+	case ListVercelCiInvocationsParamsStatusCompleted:
+		return true
+	case ListVercelCiInvocationsParamsStatusJobsOnHiveCloneDispatched:
+		return true
+	case ListVercelCiInvocationsParamsStatusJobsOnHiveCompleted:
+		return true
+	case ListVercelCiInvocationsParamsStatusJobsOnHiveDispatched:
+		return true
+	case ListVercelCiInvocationsParamsStatusJobsOnHiveFailed:
+		return true
+	case ListVercelCiInvocationsParamsStatusNew:
+		return true
+	case ListVercelCiInvocationsParamsStatusSandboxNamed:
+		return true
+	case ListVercelCiInvocationsParamsStatusSkipped:
+		return true
+	case ListVercelCiInvocationsParamsStatusSnapshotted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListVercelCiInvocationsParamsConclusion.
+const (
+	ListVercelCiInvocationsParamsConclusionCanceled  ListVercelCiInvocationsParamsConclusion = "canceled"
+	ListVercelCiInvocationsParamsConclusionFailed    ListVercelCiInvocationsParamsConclusion = "failed"
+	ListVercelCiInvocationsParamsConclusionSkipped   ListVercelCiInvocationsParamsConclusion = "skipped"
+	ListVercelCiInvocationsParamsConclusionSucceeded ListVercelCiInvocationsParamsConclusion = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the ListVercelCiInvocationsParamsConclusion enum.
+func (e ListVercelCiInvocationsParamsConclusion) Valid() bool {
+	switch e {
+	case ListVercelCiInvocationsParamsConclusionCanceled:
+		return true
+	case ListVercelCiInvocationsParamsConclusionFailed:
+		return true
+	case ListVercelCiInvocationsParamsConclusionSkipped:
+		return true
+	case ListVercelCiInvocationsParamsConclusionSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListVercelCiInvocationsParamsSource.
+const (
+	ListVercelCiInvocationsParamsSourceVercelCi           ListVercelCiInvocationsParamsSource = "vercel-ci"
+	ListVercelCiInvocationsParamsSourceVercelNativeChecks ListVercelCiInvocationsParamsSource = "vercel-native-checks"
+)
+
+// Valid indicates whether the value is a known member of the ListVercelCiInvocationsParamsSource enum.
+func (e ListVercelCiInvocationsParamsSource) Valid() bool {
+	switch e {
+	case ListVercelCiInvocationsParamsSourceVercelCi:
+		return true
+	case ListVercelCiInvocationsParamsSourceVercelNativeChecks:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEventsParamsDirection.
+const (
+	GetDeploymentEventsParamsDirectionBackward GetDeploymentEventsParamsDirection = "backward"
+	GetDeploymentEventsParamsDirectionForward  GetDeploymentEventsParamsDirection = "forward"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEventsParamsDirection enum.
+func (e GetDeploymentEventsParamsDirection) Valid() bool {
+	switch e {
+	case GetDeploymentEventsParamsDirectionBackward:
+		return true
+	case GetDeploymentEventsParamsDirectionForward:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEventsParamsFollow.
+const (
+	GetDeploymentEventsParamsFollowN0 GetDeploymentEventsParamsFollow = 0
+	GetDeploymentEventsParamsFollowN1 GetDeploymentEventsParamsFollow = 1
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEventsParamsFollow enum.
+func (e GetDeploymentEventsParamsFollow) Valid() bool {
+	switch e {
+	case GetDeploymentEventsParamsFollowN0:
+		return true
+	case GetDeploymentEventsParamsFollowN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEventsParamsDelimiter.
+const (
+	GetDeploymentEventsParamsDelimiterN0 GetDeploymentEventsParamsDelimiter = 0
+	GetDeploymentEventsParamsDelimiterN1 GetDeploymentEventsParamsDelimiter = 1
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEventsParamsDelimiter enum.
+func (e GetDeploymentEventsParamsDelimiter) Valid() bool {
+	switch e {
+	case GetDeploymentEventsParamsDelimiterN0:
+		return true
+	case GetDeploymentEventsParamsDelimiterN1:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEventsParamsBuilds.
+const (
+	GetDeploymentEventsParamsBuildsN0 GetDeploymentEventsParamsBuilds = 0
+	GetDeploymentEventsParamsBuildsN1 GetDeploymentEventsParamsBuilds = 1
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEventsParamsBuilds enum.
+func (e GetDeploymentEventsParamsBuilds) Valid() bool {
+	switch e {
+	case GetDeploymentEventsParamsBuildsN0:
+		return true
+	case GetDeploymentEventsParamsBuildsN1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetDeploymentEvents200JSONResponseBody0PayloadProxyVercelCache.
 const (
 	GetDeploymentEvents200JSONResponseBody0PayloadProxyVercelCacheBYPASS      GetDeploymentEvents200JSONResponseBody0PayloadProxyVercelCache = "BYPASS"
@@ -19101,10 +19581,14 @@ type AuthTokenKind string
 
 // AuthTokenScopes0 The access scopes granted to the token.
 type AuthTokenScopes0 struct {
-	CreatedAt float32                 `json:"createdAt"`
-	ExpiresAt *float32                `json:"expiresAt,omitempty"`
-	Origin    *AuthTokenScopes0Origin `json:"origin,omitempty"`
-	Sudo      *struct {
+	// CreatedAt When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone.
+	CreatedAt float32  `json:"createdAt"`
+	ExpiresAt *float32 `json:"expiresAt,omitempty"`
+
+	// LastAuthenticatedAt When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff.
+	LastAuthenticatedAt *float32                `json:"lastAuthenticatedAt,omitempty"`
+	Origin              *AuthTokenScopes0Origin `json:"origin,omitempty"`
+	Sudo                *struct {
 		// Email The address an `email-otp` sudo code was sent to.
 		Email     *string `json:"email,omitempty"`
 		ExpiresAt float32 `json:"expiresAt"`
@@ -19127,11 +19611,15 @@ type AuthTokenScopes0Type string
 
 // AuthTokenScopes1 The access scopes granted to the token.
 type AuthTokenScopes1 struct {
-	CreatedAt float32                 `json:"createdAt"`
-	ExpiresAt *float32                `json:"expiresAt,omitempty"`
-	Origin    *AuthTokenScopes1Origin `json:"origin,omitempty"`
-	TeamId    string                  `json:"teamId"`
-	Type      AuthTokenScopes1Type    `json:"type"`
+	// CreatedAt When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone.
+	CreatedAt float32  `json:"createdAt"`
+	ExpiresAt *float32 `json:"expiresAt,omitempty"`
+
+	// LastAuthenticatedAt When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff.
+	LastAuthenticatedAt *float32                `json:"lastAuthenticatedAt,omitempty"`
+	Origin              *AuthTokenScopes1Origin `json:"origin,omitempty"`
+	TeamId              string                  `json:"teamId"`
+	Type                AuthTokenScopes1Type    `json:"type"`
 }
 
 // AuthTokenScopes1Origin defines model for AuthToken.Scopes.1.Origin.
@@ -19519,526 +20007,3 @@ type AuthUserSoftBlockBlockedDueToOverageType string
 
 // AuthUserSoftBlockReason defines model for AuthUser.SoftBlock.Reason.
 type AuthUserSoftBlockReason string
-
-// AuthUserLimited A limited form of data for the currently authenticated User, due to the authentication token missing privileges to read the full User data.
-type AuthUserLimited struct {
-	// Avatar SHA1 hash of the avatar for the User account. Can be used in conjuction with the ... endpoint to retrieve the avatar image.
-	//
-	// Example: 22cb30c85ff45ac4c72de8981500006b28114aa1
-	Avatar *string `json:"avatar"`
-
-	// DefaultTeamId The user's default team.
-	DefaultTeamId *string `json:"defaultTeamId"`
-
-	// Email Email address associated with the User account.
-	//
-	// Example: me@example.com
-	Email string `json:"email"`
-
-	// Id The User's unique identifier.
-	//
-	// Example: AEIIDYVk59zbFF2Sxfyxxmua
-	Id string `json:"id"`
-
-	// IsEnterpriseManaged Indicates whether the user is managed by an enterprise.
-	IsEnterpriseManaged *AuthUserLimitedIsEnterpriseManaged `json:"isEnterpriseManaged,omitempty"`
-
-	// Limited Property indicating that this User data contains only limited information, due to the authentication token missing privileges to read the full User data. Re-login with email, GitHub, GitLab or Bitbucket in order to upgrade the authentication token with the necessary privileges.
-	Limited AuthUserLimitedLimited `json:"limited"`
-
-	// Name Name associated with the User account, or `null` if none has been provided.
-	//
-	// Example: John Doe
-	Name *string `json:"name"`
-
-	// ShouldShowEnterpriseManagedWelcome Whether the Enterprise Managed User joined the current team through the Update Account flow and should see its welcome experience.
-	ShouldShowEnterpriseManagedWelcome *AuthUserLimitedShouldShowEnterpriseManagedWelcome `json:"shouldShowEnterpriseManagedWelcome,omitempty"`
-
-	// Username Unique username associated with the User account.
-	//
-	// Example: jdoe
-	Username string `json:"username"`
-}
-
-// AuthUserLimitedIsEnterpriseManaged Indicates whether the user is managed by an enterprise.
-type AuthUserLimitedIsEnterpriseManaged bool
-
-// AuthUserLimitedLimited Property indicating that this User data contains only limited information, due to the authentication token missing privileges to read the full User data. Re-login with email, GitHub, GitLab or Bitbucket in order to upgrade the authentication token with the necessary privileges.
-type AuthUserLimitedLimited bool
-
-// AuthUserLimitedShouldShowEnterpriseManagedWelcome Whether the Enterprise Managed User joined the current team through the Update Account flow and should see its welcome experience.
-type AuthUserLimitedShouldShowEnterpriseManagedWelcome bool
-
-// BadRequest defines model for BadRequest.
-type BadRequest struct {
-	Code    BadRequestCode   `json:"code"`
-	Message string           `json:"message"`
-	Status  BadRequestStatus `json:"status"`
-}
-
-// BadRequestCode defines model for BadRequest.Code.
-type BadRequestCode string
-
-// BadRequestStatus defines model for BadRequest.Status.
-type BadRequestStatus float32
-
-// BoughtTooRecently The domain was bought too recently to determine verification status.
-type BoughtTooRecently struct {
-	Code    BoughtTooRecentlyCode   `json:"code"`
-	Message string                  `json:"message"`
-	Status  BoughtTooRecentlyStatus `json:"status"`
-}
-
-// BoughtTooRecentlyCode defines model for BoughtTooRecently.Code.
-type BoughtTooRecentlyCode string
-
-// BoughtTooRecentlyStatus defines model for BoughtTooRecently.Status.
-type BoughtTooRecentlyStatus float32
-
-// ConnectConnector A connector that defines how Vercel accesses an external service.
-type ConnectConnector struct {
-	// AccentColor Hex accent color (e.g., `#000000`) for branding.
-	AccentColor *string `json:"accentColor,omitempty"`
-
-	// AppTokens App-token capabilities and known grants for the connector.
-	AppTokens *struct {
-		// CrossInstallation Whether one app token can be used across installations.
-		CrossInstallation  ConnectConnectorAppTokensCrossInstallation  `json:"crossInstallation"`
-		IsStaticCredential ConnectConnectorAppTokensIsStaticCredential `json:"isStaticCredential"`
-
-		// PermissionsUrl Link to the page on the service where this connector's app-level permissions are declared and granted, when the service has one and it differs from `clientUrl`.
-		PermissionsUrl *string `json:"permissionsUrl,omitempty"`
-
-		// RequiresReinstallation True when changing app token grants requires reinstalling the app, so tokens cannot be partitioned independently by requester environment.
-		RequiresReinstallation *ConnectConnectorAppTokensRequiresReinstallation `json:"requiresReinstallation,omitempty"`
-
-		// Scopes Known allowed app-level scopes. For Slack this is the bot scope set configured on the app; for OAuth it is the connector's enabled `clientCredentials.scopes` configuration.
-		Scopes *[]string `json:"scopes,omitempty"`
-
-		// SupportedAuthorizationDetails Supported OAuth authorization-detail type names.
-		SupportedAuthorizationDetails *[]string `json:"supportedAuthorizationDetails,omitempty"`
-
-		// SupportsRefinement Whether callers can narrow app-token grants per request.
-		SupportsRefinement ConnectConnectorAppTokensSupportsRefinement `json:"supportsRefinement"`
-
-		// SupportsResources Whether callers can request resource-specific app tokens.
-		SupportsResources *ConnectConnectorAppTokensSupportsResources `json:"supportsResources,omitempty"`
-	} `json:"appTokens,omitempty"`
-
-	// BackgroundColor Hex background color (e.g., `#000000`) for branding.
-	BackgroundColor *string `json:"backgroundColor,omitempty"`
-
-	// ClientUrl Provider-side URL for viewing or managing the resource represented by the connector. The destination can be an app, account, phone line, or service instance, depending on the connector type.
-	ClientUrl *string `json:"clientUrl,omitempty"`
-
-	// ConnectionMethod The connection method this connector was created from, when the create request named one.
-	ConnectionMethod *string `json:"connectionMethod,omitempty"`
-
-	// CreatedAt Creation time in epoch milliseconds.
-	CreatedAt float32 `json:"createdAt"`
-
-	// CreatedBy Principal that created the connector.
-	CreatedBy *ConnectConnector_CreatedBy `json:"createdBy,omitempty"`
-
-	// CreationMode How the connector row was originally created. New create paths stamp this explicitly; older rows may omit it.
-	CreationMode *ConnectConnectorCreationMode `json:"creationMode,omitempty"`
-
-	// DefaultInstallationId Installation used when a token request does not specify an installation.
-	DefaultInstallationId *string `json:"defaultInstallationId,omitempty"`
-
-	// Devsite Developer website for the connected service.
-	Devsite *string `json:"devsite,omitempty"`
-
-	// DisplayName Human-readable connector name.
-	DisplayName string `json:"displayName"`
-
-	// Docsite Developer documentation for the connected service.
-	Docsite *string `json:"docsite,omitempty"`
-
-	// Events Known events this connector subscribes to (e.g. Slack bot events, GitHub webhook events). Names are type-specific and validated by the managed-create flow when forwarded to the third-party service.
-	Events *[]string `json:"events,omitempty"`
-
-	// HasMcpEventDeliveries Whether Connect has successfully delivered an MCP event for this connector.
-	HasMcpEventDeliveries *ConnectConnectorHasMcpEventDeliveries `json:"hasMcpEventDeliveries,omitempty"`
-
-	// Icon Connector branding icon. SHA-1 hash that resolves to the uploaded icon through the Vercel avatar service. Consumers render this with `https://vercel.com/api/www/avatar/{icon}`.
-	Icon *string `json:"icon,omitempty"`
-
-	// Id Stable `scl_` connector ID. Use this value directly in `{connector}`.
-	Id string `json:"id"`
-
-	// KnownStale Whether the connector is known to have been edited since the app package it publishes to the provider was last built, so that package no longer matches it. Absent when it was not computed, or when the connector type publishes no such package. Derived on every read rather than marked at edit time, so reverting an edit clears it. Only reported by connector types that publish a package a user has to re-publish by hand — Microsoft Teams today.
-	KnownStale *ConnectConnectorKnownStale `json:"knownStale,omitempty"`
-
-	// Managed Managed connector metadata exposed without leaking the manager connector or installation identifiers.
-	Managed *struct {
-		// Sync Whether Vercel synchronizes provider-side configuration.
-		Sync *ConnectConnectorManagedSync `json:"sync,omitempty"`
-	} `json:"managed,omitempty"`
-
-	// McpEventsUiVisibility MCP Events dashboard visibility. Defaults to auto: show after the first successful delivery.
-	McpEventsUiVisibility *ConnectConnectorMcpEventsUiVisibility `json:"mcpEventsUiVisibility,omitempty"`
-
-	// Name Connector name within the owning team.
-	Name string `json:"name"`
-
-	// RedirectUri Redirect URI registered with the third-party service for this connector, if any. Used by `startAuthorization`/`startInstallation` to replay the exact URI back to the provider's token endpoint. Absent on connectors created before this field was introduced; those callers fall back to the `https://connect.vercel.com/callback` default.
-	RedirectUri *string `json:"redirectUri,omitempty"`
-
-	// ReinstallAt Time when this connector started requiring reinstallation because an installation-affecting app-token grant changed.
-	ReinstallAt *float32 `json:"reinstallAt,omitempty"`
-
-	// Service Best-effort identifier of the third-party service this connector represents, independent of `type`. Examples: `'slack'`, `'mcp.linear.app'`, and `'auth.example.com'`. Always present in API responses.
-	Service string `json:"service"`
-
-	// ServiceIcon Provider logo from the known-service registry, matched by `service`. Often an SVG data URL. Absent when the service is not in the registry.
-	ServiceIcon *string `json:"serviceIcon,omitempty"`
-
-	// SupportedSubjectTypes Token subject types supported by the connector.
-	SupportedSubjectTypes []string `json:"supportedSubjectTypes"`
-
-	// SupportsIcon Whether the connector icon can propagate to the provider.
-	SupportsIcon interface{} `json:"supportsIcon"`
-
-	// SupportsInstallation Whether the connector supports an installation flow.
-	SupportsInstallation ConnectConnectorSupportsInstallation `json:"supportsInstallation"`
-
-	// SupportsManagedEjection Whether this managed connector can disconnect from its manager.
-	SupportsManagedEjection *ConnectConnectorSupportsManagedEjection `json:"supportsManagedEjection,omitempty"`
-
-	// SupportsRevocation Whether Connect can revoke tokens for this connector.
-	SupportsRevocation ConnectConnectorSupportsRevocation `json:"supportsRevocation"`
-
-	// SupportsTriggers Whether this connector type supports trigger webhooks. Derived from the type definition; indicates that `triggers` and `triggerDestinations` may be meaningful for this connector.
-	SupportsTriggers ConnectConnectorSupportsTriggers `json:"supportsTriggers"`
-
-	// Target Which of the service's products/surfaces this connector points at.
-	Target *string `json:"target,omitempty"`
-
-	// TriggerDestinations Destinations that incoming triggers should be forwarded to. Limited to 3 entries. Set the initial destination with `triggerDestination` during creation. Replace the complete set with `PATCH /v1/connect/connectors/{connector}/trigger-destinations`. Computed routing environments are stored internally, not returned here.
-	TriggerDestinations *[]ConnectTriggerDestination `json:"triggerDestinations,omitempty"`
-
-	// Triggers Incoming trigger configuration. Only present when enabled.
-	Triggers *ConnectTriggerConfiguration `json:"triggers,omitempty"`
-
-	// Type Connector implementation type.
-	Type ConnectConnectorType `json:"type"`
-
-	// TypeIcon Icon identifier supplied by the connector type.
-	TypeIcon *string `json:"typeIcon,omitempty"`
-
-	// TypeName Human-readable name of the connector type.
-	TypeName string `json:"typeName"`
-
-	// Uid Team-scoped UID. URL-encode this value before using it in `{connector}`.
-	Uid string `json:"uid"`
-
-	// UpdatedAt Last update time in epoch milliseconds.
-	UpdatedAt float32 `json:"updatedAt"`
-
-	// UpdatedBy Principal that most recently updated the connector.
-	UpdatedBy *ConnectConnector_UpdatedBy `json:"updatedBy,omitempty"`
-
-	// UserTokens User-token capabilities and known grants for the connector.
-	UserTokens *struct {
-		// CrossInstallation Whether one user token can be used across installations.
-		CrossInstallation  ConnectConnectorUserTokensCrossInstallation  `json:"crossInstallation"`
-		IsStaticCredential ConnectConnectorUserTokensIsStaticCredential `json:"isStaticCredential"`
-
-		// ManualCredentialInput User authorization is completed by the Connect consent screen submitting a credential instead of an OAuth redirect.
-		ManualCredentialInput *ConnectConnectorUserTokensManualCredentialInput `json:"manualCredentialInput,omitempty"`
-
-		// Scopes Known allowed user-level scopes. For Slack this is the user scope set configured on the app; for OAuth it is the connector's enabled `userAuthorization.scopes` configuration.
-		Scopes *[]string `json:"scopes,omitempty"`
-
-		// SupportedAuthorizationDetails Supported OAuth authorization-detail type names.
-		SupportedAuthorizationDetails *[]string `json:"supportedAuthorizationDetails,omitempty"`
-
-		// SupportsRefinement Whether callers can narrow user-token grants per request.
-		SupportsRefinement ConnectConnectorUserTokensSupportsRefinement `json:"supportsRefinement"`
-
-		// SupportsResources Whether callers can request resource-specific user tokens.
-		SupportsResources *ConnectConnectorUserTokensSupportsResources `json:"supportsResources,omitempty"`
-	} `json:"userTokens,omitempty"`
-
-	// Website Public website for the connected service.
-	Website *string `json:"website,omitempty"`
-}
-
-// ConnectConnectorAppTokensCrossInstallation Whether one app token can be used across installations.
-type ConnectConnectorAppTokensCrossInstallation bool
-
-// ConnectConnectorAppTokensIsStaticCredential defines model for ConnectConnector.AppTokens.IsStaticCredential.
-type ConnectConnectorAppTokensIsStaticCredential bool
-
-// ConnectConnectorAppTokensRequiresReinstallation True when changing app token grants requires reinstalling the app, so tokens cannot be partitioned independently by requester environment.
-type ConnectConnectorAppTokensRequiresReinstallation bool
-
-// ConnectConnectorAppTokensSupportsRefinement Whether callers can narrow app-token grants per request.
-type ConnectConnectorAppTokensSupportsRefinement bool
-
-// ConnectConnectorAppTokensSupportsResources Whether callers can request resource-specific app tokens.
-type ConnectConnectorAppTokensSupportsResources bool
-
-// ConnectConnectorCreatedBy0 Principal that originally created the connector — either a Vercel user (interactive dashboard / CLI flow) or a Vercel deployment (OIDC-authenticated project, used by runtime auto-provisioning). See {@link ConnexPrincipal}. Optional: pre-existing rows from before this shape was introduced may carry no attribution at all.
-type ConnectConnectorCreatedBy0 struct {
-	Id   string                         `json:"id"`
-	Type ConnectConnectorCreatedBy0Type `json:"type"`
-}
-
-// ConnectConnectorCreatedBy0Type defines model for ConnectConnector.CreatedBy.0.Type.
-type ConnectConnectorCreatedBy0Type string
-
-// ConnectConnectorCreatedBy1 Principal that originally created the connector — either a Vercel user (interactive dashboard / CLI flow) or a Vercel deployment (OIDC-authenticated project, used by runtime auto-provisioning). See {@link ConnexPrincipal}. Optional: pre-existing rows from before this shape was introduced may carry no attribution at all.
-type ConnectConnectorCreatedBy1 struct {
-	// Id Vercel user ID.
-	Id string `json:"id"`
-
-	// Type Principal kind.
-	Type ConnectConnectorCreatedBy1Type `json:"type"`
-}
-
-// ConnectConnectorCreatedBy1Type Principal kind.
-type ConnectConnectorCreatedBy1Type string
-
-// ConnectConnectorCreatedBy2 Principal that originally created the connector — either a Vercel user (interactive dashboard / CLI flow) or a Vercel deployment (OIDC-authenticated project, used by runtime auto-provisioning). See {@link ConnexPrincipal}. Optional: pre-existing rows from before this shape was introduced may carry no attribution at all.
-type ConnectConnectorCreatedBy2 struct {
-	Environment ConnectConnector_CreatedBy_2_Environment `json:"environment"`
-
-	// Id Vercel project ID.
-	Id string `json:"id"`
-
-	// Type Principal kind.
-	Type ConnectConnectorCreatedBy2Type `json:"type"`
-}
-
-// ConnectConnectorCreatedBy2Environment0 defines model for ConnectConnector.CreatedBy.2.Environment.0.
-type ConnectConnectorCreatedBy2Environment0 = string
-
-// ConnectConnectorCreatedBy2Environment1 defines model for ConnectConnector.CreatedBy.2.Environment.1.
-type ConnectConnectorCreatedBy2Environment1 string
-
-// ConnectConnector_CreatedBy_2_Environment defines model for ConnectConnector.CreatedBy.2.Environment.
-type ConnectConnector_CreatedBy_2_Environment struct {
-	union json.RawMessage
-}
-
-// ConnectConnectorCreatedBy2Type Principal kind.
-type ConnectConnectorCreatedBy2Type string
-
-// ConnectConnector_CreatedBy Principal that created the connector.
-type ConnectConnector_CreatedBy struct {
-	union json.RawMessage
-}
-
-// ConnectConnectorCreationMode How the connector row was originally created. New create paths stamp this explicitly; older rows may omit it.
-type ConnectConnectorCreationMode string
-
-// ConnectConnectorHasMcpEventDeliveries Whether Connect has successfully delivered an MCP event for this connector.
-type ConnectConnectorHasMcpEventDeliveries bool
-
-// ConnectConnectorKnownStale Whether the connector is known to have been edited since the app package it publishes to the provider was last built, so that package no longer matches it. Absent when it was not computed, or when the connector type publishes no such package. Derived on every read rather than marked at edit time, so reverting an edit clears it. Only reported by connector types that publish a package a user has to re-publish by hand — Microsoft Teams today.
-type ConnectConnectorKnownStale bool
-
-// ConnectConnectorManagedSync Whether Vercel synchronizes provider-side configuration.
-type ConnectConnectorManagedSync bool
-
-// ConnectConnectorMcpEventsUiVisibility MCP Events dashboard visibility. Defaults to auto: show after the first successful delivery.
-type ConnectConnectorMcpEventsUiVisibility string
-
-// ConnectConnectorSupportsInstallation Whether the connector supports an installation flow.
-type ConnectConnectorSupportsInstallation bool
-
-// ConnectConnectorSupportsManagedEjection Whether this managed connector can disconnect from its manager.
-type ConnectConnectorSupportsManagedEjection bool
-
-// ConnectConnectorSupportsRevocation Whether Connect can revoke tokens for this connector.
-type ConnectConnectorSupportsRevocation bool
-
-// ConnectConnectorSupportsTriggers Whether this connector type supports trigger webhooks. Derived from the type definition; indicates that `triggers` and `triggerDestinations` may be meaningful for this connector.
-type ConnectConnectorSupportsTriggers bool
-
-// ConnectConnectorType Connector implementation type.
-type ConnectConnectorType string
-
-// ConnectConnectorUpdatedBy0 Principal that most recently mutated the connector. Same shape as {@link createdBy} but tracks the most recent updater, not the original creator. At create time the two fields point at the same principal; they diverge on the first subsequent update.
-type ConnectConnectorUpdatedBy0 struct {
-	Id   string                         `json:"id"`
-	Type ConnectConnectorUpdatedBy0Type `json:"type"`
-}
-
-// ConnectConnectorUpdatedBy0Type defines model for ConnectConnector.UpdatedBy.0.Type.
-type ConnectConnectorUpdatedBy0Type string
-
-// ConnectConnectorUpdatedBy1 Principal that most recently mutated the connector. Same shape as {@link createdBy} but tracks the most recent updater, not the original creator. At create time the two fields point at the same principal; they diverge on the first subsequent update.
-type ConnectConnectorUpdatedBy1 struct {
-	// Id Vercel user ID.
-	Id string `json:"id"`
-
-	// Type Principal kind.
-	Type ConnectConnectorUpdatedBy1Type `json:"type"`
-}
-
-// ConnectConnectorUpdatedBy1Type Principal kind.
-type ConnectConnectorUpdatedBy1Type string
-
-// ConnectConnectorUpdatedBy2 Principal that most recently mutated the connector. Same shape as {@link createdBy} but tracks the most recent updater, not the original creator. At create time the two fields point at the same principal; they diverge on the first subsequent update.
-type ConnectConnectorUpdatedBy2 struct {
-	Environment ConnectConnector_UpdatedBy_2_Environment `json:"environment"`
-
-	// Id Vercel project ID.
-	Id string `json:"id"`
-
-	// Type Principal kind.
-	Type ConnectConnectorUpdatedBy2Type `json:"type"`
-}
-
-// ConnectConnectorUpdatedBy2Environment0 defines model for ConnectConnector.UpdatedBy.2.Environment.0.
-type ConnectConnectorUpdatedBy2Environment0 = string
-
-// ConnectConnectorUpdatedBy2Environment1 defines model for ConnectConnector.UpdatedBy.2.Environment.1.
-type ConnectConnectorUpdatedBy2Environment1 string
-
-// ConnectConnector_UpdatedBy_2_Environment defines model for ConnectConnector.UpdatedBy.2.Environment.
-type ConnectConnector_UpdatedBy_2_Environment struct {
-	union json.RawMessage
-}
-
-// ConnectConnectorUpdatedBy2Type Principal kind.
-type ConnectConnectorUpdatedBy2Type string
-
-// ConnectConnector_UpdatedBy Principal that most recently updated the connector.
-type ConnectConnector_UpdatedBy struct {
-	union json.RawMessage
-}
-
-// ConnectConnectorUserTokensCrossInstallation Whether one user token can be used across installations.
-type ConnectConnectorUserTokensCrossInstallation bool
-
-// ConnectConnectorUserTokensIsStaticCredential defines model for ConnectConnector.UserTokens.IsStaticCredential.
-type ConnectConnectorUserTokensIsStaticCredential bool
-
-// ConnectConnectorUserTokensManualCredentialInput User authorization is completed by the Connect consent screen submitting a credential instead of an OAuth redirect.
-type ConnectConnectorUserTokensManualCredentialInput bool
-
-// ConnectConnectorUserTokensSupportsRefinement Whether callers can narrow user-token grants per request.
-type ConnectConnectorUserTokensSupportsRefinement bool
-
-// ConnectConnectorUserTokensSupportsResources Whether callers can request resource-specific user tokens.
-type ConnectConnectorUserTokensSupportsResources bool
-
-// ConnectConnectorCreateData Provider configuration. With type, provide the complete configuration for that type. With service and connectionMethod, provide only credentials and preferences; Connect supplies the type, endpoints, templates, and defaults. Other connector types accept an arbitrary object.
-type ConnectConnectorCreateData struct {
-	union json.RawMessage
-}
-
-// ConnectConnectorCreateData0 defines model for ConnectConnectorCreateData.0.
-type ConnectConnectorCreateData0 struct {
-	// AuthorizationUrlParams Extra query parameters added to authorization URLs.
-	AuthorizationUrlParams *map[string]string `json:"authorizationUrlParams,omitempty"`
-
-	// ClientAssertion `private_key_jwt` client assertion settings.
-	ClientAssertion *struct {
-		// Claims Additional claims included in the client assertion.
-		Claims *map[string]interface{} `json:"claims,omitempty"`
-
-		// Ttl Client assertion lifetime in seconds.
-		Ttl *float32 `json:"ttl,omitempty"`
-
-		// Type OAuth client assertion type. Defaults to urn:ietf:params:oauth:client-assertion-type:jwt-bearer. An empty string clears the configured type.
-		Type *string `json:"type,omitempty"`
-	} `json:"clientAssertion,omitempty"`
-
-	// ClientCredentials Client credentials grant settings.
-	ClientCredentials *struct {
-		// Enabled Whether this OAuth grant is enabled.
-		Enabled bool `json:"enabled"`
-
-		// Scopes Default scopes to request when token params specify scopes: ["*"].
-		Scopes *[]string `json:"scopes,omitempty"`
-	} `json:"clientCredentials,omitempty"`
-
-	// ClientId OAuth client ID assigned by the provider.
-	ClientId string `json:"clientId"`
-
-	// ClientName OAuth client name.
-	ClientName *string `json:"clientName,omitempty"`
-
-	// ClientSecret OAuth client secret. On update, an empty string removes the stored secret. An update that changes the authorization server also removes it unless the same update sends a new one.
-	ClientSecret *string `json:"clientSecret,omitempty"`
-
-	// CodeChallengeMethod PKCE code challenge method. Supported values are S256 and plain. Vercel prefers S256 when the provider supports it. An empty string clears the configured method.
-	CodeChallengeMethod *string `json:"codeChallengeMethod,omitempty"`
-
-	// DefaultAudience Default audience used when a token request omits one. An empty string clears the default.
-	DefaultAudience *string `json:"defaultAudience,omitempty"`
-
-	// DefaultResource Default RFC 8707 resource sent on authorization and token requests when a token request omits one. An empty string clears the default.
-	DefaultResource *string `json:"defaultResource,omitempty"`
-
-	// DefaultTokenExpiresIn Default token lifetime in seconds to use when the token response omits expires_in.
-	DefaultTokenExpiresIn *float32 `json:"defaultTokenExpiresIn,omitempty"`
-
-	// ForwardedClaims Allow-list of extra claims to propagate, keyed by source (idToken). Only claims named here and present in that source are exposed.
-	ForwardedClaims *struct {
-		// IdToken ID token claim names that Connect can expose.
-		IdToken *[]string `json:"idToken,omitempty"`
-	} `json:"forwardedClaims,omitempty"`
-
-	// JwtBearer JWT bearer grant settings.
-	JwtBearer *struct {
-		// AdditionalClaims Additional claims included in generated JWT assertions.
-		AdditionalClaims *map[string]interface{} `json:"additionalClaims,omitempty"`
-
-		// Aud Default JWT audience claim.
-		Aud *string `json:"aud,omitempty"`
-
-		// Enabled Whether JWT bearer grants are enabled.
-		Enabled *bool `json:"enabled,omitempty"`
-
-		// Iss Default JWT issuer claim.
-		Iss *string `json:"iss,omitempty"`
-
-		// Scopes Default scopes to request when token params specify scopes: ["*"].
-		Scopes *[]string `json:"scopes,omitempty"`
-
-		// Sub Default JWT subject claim.
-		Sub *string `json:"sub,omitempty"`
-
-		// Ttl JWT lifetime in seconds.
-		Ttl *float32 `json:"ttl,omitempty"`
-
-		// UseClientCredentials Whether JWT bearer requests also use client credentials.
-		UseClientCredentials *bool `json:"useClientCredentials,omitempty"`
-	} `json:"jwtBearer,omitempty"`
-
-	// PkceRequired Whether user authorization must use PKCE.
-	PkceRequired *bool `json:"pkceRequired,omitempty"`
-
-	// RefreshTokens Refresh token settings.
-	RefreshTokens *struct {
-		// Enabled Whether this OAuth grant is enabled.
-		Enabled bool `json:"enabled"`
-	} `json:"refreshTokens,omitempty"`
-
-	// ResponseType OAuth authorization response type. Defaults to code. Other provider-supported values are accepted. An empty string clears the configured type.
-	ResponseType *string `json:"responseType,omitempty"`
-
-	// ServerConfig Authorization server metadata. Values override discovered metadata. Empty known string fields remove their stored overrides.
-	ServerConfig *ConnectConnectorCreateData_0_ServerConfig `json:"serverConfig,omitempty"`
-
-	// ServerUrl Authorization server base URL used for discovery.
-	ServerUrl *string `json:"serverUrl,omitempty"`
-
-	// TokenEndpointAuthMethod OAuth token endpoint authentication method. Common values are client_secret_post, client_secret_basic, none, and private_key_jwt. If omitted, Vercel selects a supported method from serverConfig and otherwise uses client_secret_post.
-	TokenEndpointAuthMethod *string `json:"tokenEndpointAuthMethod,omitempty"`
-
-	// UserAuthorization User authorization grant settings.
-	UserAuthorization *struct {
-		// Enabled Whether this OAuth grant is enabled.
-		Enabled bool `json:"enabled"`
-
-		// Scopes Default scopes to request when token params specify scopes: ["*"].
-		Scopes *[]string `json:"scopes,omitempty"`
-	} `json:"userAuthorization,omitempty"`
-}

@@ -85,6 +85,7 @@ func ParseUpdateProjectResponse(rsp *http.Response) (*UpdateProjectResponse, err
 						Plan                *string   `json:"plan,omitempty"`
 						Project             string    `json:"project"`
 						ProjectId           string    `json:"project_id"`
+						ProjectTier         *string   `json:"project_tier,omitempty"`
 						Scope               string    `json:"scope"`
 						Sub                 string    `json:"sub"`
 					} `json:"oidcTokenClaims,omitempty"`
@@ -489,6 +490,7 @@ func ParseUpdateProjectResponse(rsp *http.Response) (*UpdateProjectResponse, err
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -1721,6 +1723,7 @@ func ParseUpdateProjectResponse(rsp *http.Response) (*UpdateProjectResponse, err
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`

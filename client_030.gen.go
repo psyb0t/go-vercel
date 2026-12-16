@@ -11,6 +11,1767 @@ import (
 )
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPageIntegrityConfigResponse) GetJSON200() *struct {
+	AllowUnsafeScriptSrcKeywords GetPageIntegrityConfig200JSONResponseBodyAllowUnsafeScriptSrcKeywords `json:"allowUnsafeScriptSrcKeywords"`
+	CompiledPathRegexes          *[]string                                                             `json:"compiledPathRegexes,omitempty"`
+	ComputedConnectSrc           string                                                                `json:"computedConnectSrc"`
+	ComputedScriptSrc            string                                                                `json:"computedScriptSrc"`
+	ConnectSrcNormalizationRules struct {
+		Defaults []struct {
+			Disabled      GetPageIntegrityConfig200JSONResponseBodyConnectSrcNormalizationRulesDefaultsDisabled `json:"disabled"`
+			Id            string                                                                                `json:"id"`
+			Justification *string                                                                               `json:"justification"`
+		} `json:"defaults"`
+
+		// DisabledDefaults Ids of the disabled defaults — duplicated from `defaults[].disabled` so a read-modify-write client can lift `{ userRules, disabledDefaults }` straight out of the GET response and PUT it back without reshaping.
+		DisabledDefaults []string `json:"disabledDefaults"`
+		UserRules        []struct {
+			Justification *string `json:"justification"`
+			Pattern       string  `json:"pattern"`
+		} `json:"userRules"`
+	} `json:"connectSrcNormalizationRules"`
+	Enabled         GetPageIntegrityConfig200JSONResponseBodyEnabled `json:"enabled"`
+	EnabledForPaths []struct {
+		Match GetPageIntegrityConfig200JSONResponseBodyEnabledForPathsMatch `json:"match"`
+		Value string                                                        `json:"value"`
+	} `json:"enabledForPaths"`
+	EnforcePercentage   float32                                                   `json:"enforcePercentage"`
+	EnforcementScope    GetPageIntegrityConfig200JSONResponseBodyEnforcementScope `json:"enforcementScope"`
+	EnforcementWarnings []struct {
+		Directive          *GetPageIntegrityConfig200JSONResponseBodyEnforcementWarningsDirective `json:"directive"`
+		FirstSeen          float32                                                                `json:"firstSeen"`
+		LastSeen           float32                                                                `json:"lastSeen"`
+		ObservationCount   float32                                                                `json:"observationCount"`
+		Reason             GetPageIntegrityConfig200JSONResponseBodyEnforcementWarningsReason     `json:"reason"`
+		SampleDeploymentId *string                                                                `json:"sampleDeploymentId"`
+		SamplePath         *string                                                                `json:"samplePath"`
+		Type               GetPageIntegrityConfig200JSONResponseBodyEnforcementWarningsType       `json:"type"`
+	} `json:"enforcementWarnings"`
+	Mode                      GetPageIntegrityConfig200JSONResponseBodyMode                      `json:"mode"`
+	NewResourceBlockingPolicy GetPageIntegrityConfig200JSONResponseBodyNewResourceBlockingPolicy `json:"newResourceBlockingPolicy"`
+	Notifications             *struct {
+		// AutosubscribeOwners When true, automatically subscribe all team owners to notifications.
+		AutosubscribeOwners GetPageIntegrityConfig200JSONResponseBodyNotificationsAutosubscribeOwners `json:"autosubscribeOwners"`
+
+		// ConnectSrcEnabled When false, suppress the `page-integrity-new-connect-src` notification for this project. Connect-src inventory collection and the dashboard are unaffected, and other notification types are not affected by this field. Absent means true.
+		ConnectSrcEnabled *GetPageIntegrityConfig200JSONResponseBodyNotificationsConnectSrcEnabled `json:"connectSrcEnabled,omitempty"`
+
+		// Enabled When true, notify recipients on Page Integrity events for this project.
+		Enabled GetPageIntegrityConfig200JSONResponseBodyNotificationsEnabled `json:"enabled"`
+
+		// UserPreferences Per-user notification preferences.
+		UserPreferences []struct {
+			// Subscribed Whether this user is subscribed to Page Integrity events for the project. `true` is an explicit opt-in (overrides default-no for non-owners). `false` is an explicit opt-out (overrides autosubscribe-owners). Channel choice (email / push / in-app) lives in the user's team-level Knock preferences, not here.
+			Subscribed GetPageIntegrityConfig200JSONResponseBodyNotificationsUserPreferencesSubscribed `json:"subscribed"`
+			UserId     string                                                                          `json:"userId"`
+		} `json:"userPreferences"`
+	} `json:"notifications,omitempty"`
+	OmitScriptNonce GetPageIntegrityConfig200JSONResponseBodyOmitScriptNonce `json:"omitScriptNonce"`
+	RuntimeFindings []struct {
+		PK                 string                                                                     `json:"PK"`
+		SK                 string                                                                     `json:"SK"`
+		Directive          *GetPageIntegrityConfig200JSONResponseBodyRuntimeFindingsDirective         `json:"directive"`
+		EnforcementSkipped GetPageIntegrityConfig200JSONResponseBodyRuntimeFindingsEnforcementSkipped `json:"enforcementSkipped"`
+		FirstSeen          float32                                                                    `json:"firstSeen"`
+		LastNotifiedAt     float32                                                                    `json:"lastNotifiedAt"`
+		LastSeen           float32                                                                    `json:"lastSeen"`
+		ObservationCount   float32                                                                    `json:"observationCount"`
+		OwnerId            string                                                                     `json:"ownerId"`
+		PageIntegrityMode  GetPageIntegrityConfig200JSONResponseBodyRuntimeFindingsPageIntegrityMode  `json:"pageIntegrityMode"`
+		Reason             GetPageIntegrityConfig200JSONResponseBodyRuntimeFindingsReason             `json:"reason"`
+		SampleDeploymentId *string                                                                    `json:"sampleDeploymentId"`
+		SamplePath         *string                                                                    `json:"samplePath"`
+		Type               GetPageIntegrityConfig200JSONResponseBodyRuntimeFindingsType               `json:"type"`
+	} `json:"runtimeFindings"`
+	ScriptApprovalRules struct {
+		Rules []struct {
+			ApprovedRowCount float32 `json:"approvedRowCount"`
+			CreatedAt        float32 `json:"createdAt"`
+			CreatedBy        string  `json:"createdBy"`
+			Creator          struct {
+				// Id The ID of the actor.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the actor.
+				Type GetPageIntegrityConfig200JSONResponseBodyScriptApprovalRulesRulesCreatorType `json:"type"`
+			} `json:"creator"`
+			Justification        string                                                                 `json:"justification"`
+			Pattern              string                                                                 `json:"pattern"`
+			ReconciliationStatus string                                                                 `json:"reconciliationStatus"`
+			Scope                GetPageIntegrityConfig200JSONResponseBodyScriptApprovalRulesRulesScope `json:"scope"`
+		} `json:"rules"`
+	} `json:"scriptApprovalRules"`
+	UpdatedAt *float32 `json:"updatedAt,omitempty"`
+	UpdatedBy *string  `json:"updatedBy,omitempty"`
+	Updater   *struct {
+		// Id The ID of the actor.
+		Id string `json:"id"`
+
+		// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+		Name *string `json:"name,omitempty"`
+
+		// Type The type of the actor.
+		Type GetPageIntegrityConfig200JSONResponseBodyUpdaterType `json:"type"`
+	} `json:"updater,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPageIntegrityConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPageIntegrityConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPageIntegrityConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPageIntegrityConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutPageIntegrityConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		AllowUnsafeScriptSrcKeywords PutPageIntegrityConfig200JSONResponseBodyAllowUnsafeScriptSrcKeywords `json:"allowUnsafeScriptSrcKeywords"`
+		CompiledPathRegexes          *[]string                                                             `json:"compiledPathRegexes,omitempty"`
+		ComputedScriptSrc            string                                                                `json:"computedScriptSrc"`
+		ConnectSrcNormalizationRules struct {
+			Defaults []struct {
+				Disabled      PutPageIntegrityConfig200JSONResponseBodyConnectSrcNormalizationRulesDefaultsDisabled `json:"disabled"`
+				Id            string                                                                                `json:"id"`
+				Justification *string                                                                               `json:"justification"`
+			} `json:"defaults"`
+
+			// DisabledDefaults Ids of the disabled defaults — duplicated from `defaults[].disabled` so a read-modify-write client can lift `{ userRules, disabledDefaults }` straight out of the GET response and PUT it back without reshaping.
+			DisabledDefaults []string `json:"disabledDefaults"`
+			UserRules        []struct {
+				Justification *string `json:"justification"`
+				Pattern       string  `json:"pattern"`
+			} `json:"userRules"`
+		} `json:"connectSrcNormalizationRules"`
+		Enabled         PutPageIntegrityConfig200JSONResponseBodyEnabled `json:"enabled"`
+		EnabledForPaths []struct {
+			Match PutPageIntegrityConfig200JSONResponseBodyEnabledForPathsMatch `json:"match"`
+			Value string                                                        `json:"value"`
+		} `json:"enabledForPaths"`
+		EnforcePercentage         float32                                                            `json:"enforcePercentage"`
+		EnforcementScope          PutPageIntegrityConfig200JSONResponseBodyEnforcementScope          `json:"enforcementScope"`
+		Mode                      PutPageIntegrityConfig200JSONResponseBodyMode                      `json:"mode"`
+		NewResourceBlockingPolicy PutPageIntegrityConfig200JSONResponseBodyNewResourceBlockingPolicy `json:"newResourceBlockingPolicy"`
+		Notifications             *map[string]interface{}                                            `json:"notifications,omitempty"`
+		OmitScriptNonce           PutPageIntegrityConfig200JSONResponseBodyOmitScriptNonce           `json:"omitScriptNonce"`
+		ScriptApprovalRules       struct {
+			Reconciliation []struct {
+				AlreadyApproved float32 `json:"alreadyApproved"`
+				Approved        float32 `json:"approved"`
+				AwaitingContent float32 `json:"awaitingContent"`
+				LeftForReview   float32 `json:"leftForReview"`
+				Pattern         string  `json:"pattern"`
+				SkippedRejected float32 `json:"skippedRejected"`
+			} `json:"reconciliation"`
+			Rules []struct {
+				ApprovedRowCount float32 `json:"approvedRowCount"`
+				CreatedAt        float32 `json:"createdAt"`
+				CreatedBy        string  `json:"createdBy"`
+				Creator          struct {
+					// Id The ID of the actor.
+					Id string `json:"id"`
+
+					// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+					Name *string `json:"name,omitempty"`
+
+					// Type The type of the actor.
+					Type PutPageIntegrityConfig200JSONResponseBodyScriptApprovalRulesRulesCreatorType `json:"type"`
+				} `json:"creator"`
+				Justification        string                                                                 `json:"justification"`
+				Pattern              string                                                                 `json:"pattern"`
+				ReconciliationStatus string                                                                 `json:"reconciliationStatus"`
+				Scope                PutPageIntegrityConfig200JSONResponseBodyScriptApprovalRulesRulesScope `json:"scope"`
+			} `json:"rules"`
+		} `json:"scriptApprovalRules"`
+		UpdatedAt float32 `json:"updatedAt"`
+		UpdatedBy string  `json:"updatedBy"`
+		Updater   struct {
+			// Id The ID of the actor.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the actor.
+			Type PutPageIntegrityConfig200JSONResponseBodyUpdaterType `json:"type"`
+		} `json:"updater"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutPageIntegrityConfigResponse) GetJSON200() *struct {
+	AllowUnsafeScriptSrcKeywords PutPageIntegrityConfig200JSONResponseBodyAllowUnsafeScriptSrcKeywords `json:"allowUnsafeScriptSrcKeywords"`
+	CompiledPathRegexes          *[]string                                                             `json:"compiledPathRegexes,omitempty"`
+	ComputedScriptSrc            string                                                                `json:"computedScriptSrc"`
+	ConnectSrcNormalizationRules struct {
+		Defaults []struct {
+			Disabled      PutPageIntegrityConfig200JSONResponseBodyConnectSrcNormalizationRulesDefaultsDisabled `json:"disabled"`
+			Id            string                                                                                `json:"id"`
+			Justification *string                                                                               `json:"justification"`
+		} `json:"defaults"`
+
+		// DisabledDefaults Ids of the disabled defaults — duplicated from `defaults[].disabled` so a read-modify-write client can lift `{ userRules, disabledDefaults }` straight out of the GET response and PUT it back without reshaping.
+		DisabledDefaults []string `json:"disabledDefaults"`
+		UserRules        []struct {
+			Justification *string `json:"justification"`
+			Pattern       string  `json:"pattern"`
+		} `json:"userRules"`
+	} `json:"connectSrcNormalizationRules"`
+	Enabled         PutPageIntegrityConfig200JSONResponseBodyEnabled `json:"enabled"`
+	EnabledForPaths []struct {
+		Match PutPageIntegrityConfig200JSONResponseBodyEnabledForPathsMatch `json:"match"`
+		Value string                                                        `json:"value"`
+	} `json:"enabledForPaths"`
+	EnforcePercentage         float32                                                            `json:"enforcePercentage"`
+	EnforcementScope          PutPageIntegrityConfig200JSONResponseBodyEnforcementScope          `json:"enforcementScope"`
+	Mode                      PutPageIntegrityConfig200JSONResponseBodyMode                      `json:"mode"`
+	NewResourceBlockingPolicy PutPageIntegrityConfig200JSONResponseBodyNewResourceBlockingPolicy `json:"newResourceBlockingPolicy"`
+	Notifications             *map[string]interface{}                                            `json:"notifications,omitempty"`
+	OmitScriptNonce           PutPageIntegrityConfig200JSONResponseBodyOmitScriptNonce           `json:"omitScriptNonce"`
+	ScriptApprovalRules       struct {
+		Reconciliation []struct {
+			AlreadyApproved float32 `json:"alreadyApproved"`
+			Approved        float32 `json:"approved"`
+			AwaitingContent float32 `json:"awaitingContent"`
+			LeftForReview   float32 `json:"leftForReview"`
+			Pattern         string  `json:"pattern"`
+			SkippedRejected float32 `json:"skippedRejected"`
+		} `json:"reconciliation"`
+		Rules []struct {
+			ApprovedRowCount float32 `json:"approvedRowCount"`
+			CreatedAt        float32 `json:"createdAt"`
+			CreatedBy        string  `json:"createdBy"`
+			Creator          struct {
+				// Id The ID of the actor.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the actor.
+				Type PutPageIntegrityConfig200JSONResponseBodyScriptApprovalRulesRulesCreatorType `json:"type"`
+			} `json:"creator"`
+			Justification        string                                                                 `json:"justification"`
+			Pattern              string                                                                 `json:"pattern"`
+			ReconciliationStatus string                                                                 `json:"reconciliationStatus"`
+			Scope                PutPageIntegrityConfig200JSONResponseBodyScriptApprovalRulesRulesScope `json:"scope"`
+		} `json:"rules"`
+	} `json:"scriptApprovalRules"`
+	UpdatedAt float32 `json:"updatedAt"`
+	UpdatedBy string  `json:"updatedBy"`
+	Updater   struct {
+		// Id The ID of the actor.
+		Id string `json:"id"`
+
+		// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+		Name *string `json:"name,omitempty"`
+
+		// Type The type of the actor.
+		Type PutPageIntegrityConfig200JSONResponseBodyUpdaterType `json:"type"`
+	} `json:"updater"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r PutPageIntegrityConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutPageIntegrityConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutPageIntegrityConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutPageIntegrityConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPageIntegrityScriptSrcPreviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		ComputedConnectSrc        string `json:"computedConnectSrc"`
+		ComputedConnectSrcPreview string `json:"computedConnectSrcPreview"`
+		ComputedScriptSrc         string `json:"computedScriptSrc"`
+		ComputedScriptSrcPreview  string `json:"computedScriptSrcPreview"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPageIntegrityScriptSrcPreviewResponse) GetJSON200() *struct {
+	ComputedConnectSrc        string `json:"computedConnectSrc"`
+	ComputedConnectSrcPreview string `json:"computedConnectSrcPreview"`
+	ComputedScriptSrc         string `json:"computedScriptSrc"`
+	ComputedScriptSrcPreview  string `json:"computedScriptSrcPreview"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPageIntegrityScriptSrcPreviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPageIntegrityScriptSrcPreviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPageIntegrityScriptSrcPreviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPageIntegrityScriptSrcPreviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeletePageIntegrityResourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DeletePageIntegrityResource200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeletePageIntegrityResourceResponse) GetJSON200() *DeletePageIntegrityResource200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeletePageIntegrityResourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeletePageIntegrityResourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeletePageIntegrityResourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeletePageIntegrityResourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ClearPageIntegrityInventoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Cleared struct {
+			ConnectSrcNormalizationRules ClearPageIntegrityInventory200JSONResponseBodyClearedConnectSrcNormalizationRules `json:"connectSrcNormalizationRules"`
+		} `json:"cleared"`
+		Deleted struct {
+			ConnectSrc                       float32 `json:"connectSrc"`
+			ConnectSrcOrigin                 float32 `json:"connectSrcOrigin"`
+			ConnectSrcUserNormalizationRules float32 `json:"connectSrcUserNormalizationRules"`
+			Header                           float32 `json:"header"`
+			Script                           float32 `json:"script"`
+		} `json:"deleted"`
+		DeletedCount float32 `json:"deletedCount"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ClearPageIntegrityInventoryResponse) GetJSON200() *struct {
+	Cleared struct {
+		ConnectSrcNormalizationRules ClearPageIntegrityInventory200JSONResponseBodyClearedConnectSrcNormalizationRules `json:"connectSrcNormalizationRules"`
+	} `json:"cleared"`
+	Deleted struct {
+		ConnectSrc                       float32 `json:"connectSrc"`
+		ConnectSrcOrigin                 float32 `json:"connectSrcOrigin"`
+		ConnectSrcUserNormalizationRules float32 `json:"connectSrcUserNormalizationRules"`
+		Header                           float32 `json:"header"`
+		Script                           float32 `json:"script"`
+	} `json:"deleted"`
+	DeletedCount float32 `json:"deletedCount"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ClearPageIntegrityInventoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ClearPageIntegrityInventoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ClearPageIntegrityInventoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ClearPageIntegrityInventoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListPageIntegrityItemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListPageIntegrityItems200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListPageIntegrityItemsResponse) GetJSON200() *ListPageIntegrityItems200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListPageIntegrityItemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPageIntegrityItemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPageIntegrityItemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPageIntegrityItemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApprovePageIntegrityItemResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ApprovePageIntegrityItem200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApprovePageIntegrityItemResponse) GetJSON200() *ApprovePageIntegrityItem200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ApprovePageIntegrityItemResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApprovePageIntegrityItemResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApprovePageIntegrityItemResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApprovePageIntegrityItemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BatchApprovePageIntegrityItemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Failed float32 `json:"failed"`
+
+		// Results Index-aligned with the request's items.
+		Results   []BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item `json:"results"`
+		Succeeded float32                                                          `json:"succeeded"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BatchApprovePageIntegrityItemsResponse) GetJSON200() *struct {
+	Failed float32 `json:"failed"`
+
+	// Results Index-aligned with the request's items.
+	Results   []BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item `json:"results"`
+	Succeeded float32                                                          `json:"succeeded"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r BatchApprovePageIntegrityItemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BatchApprovePageIntegrityItemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BatchApprovePageIntegrityItemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BatchApprovePageIntegrityItemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListSuggestedConnectSrcPatternsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Suggestions []struct {
+			Alternatives *[]struct {
+				Apex                   string                                                                         `json:"apex"`
+				Count                  float32                                                                        `json:"count"`
+				Host                   string                                                                         `json:"host"`
+				Lossy                  ListSuggestedConnectSrcPatterns200JSONResponseBodySuggestionsAlternativesLossy `json:"lossy"`
+				PathSegmentsWildcarded float32                                                                        `json:"pathSegmentsWildcarded"`
+				Pattern                string                                                                         `json:"pattern"`
+				PinnedPath             string                                                                         `json:"pinnedPath"`
+				SubLabelsWildcarded    float32                                                                        `json:"subLabelsWildcarded"`
+			} `json:"alternatives,omitempty"`
+			Apex                   string                                                             `json:"apex"`
+			Count                  float32                                                            `json:"count"`
+			Host                   string                                                             `json:"host"`
+			Lossy                  ListSuggestedConnectSrcPatterns200JSONResponseBodySuggestionsLossy `json:"lossy"`
+			PathSegmentsWildcarded float32                                                            `json:"pathSegmentsWildcarded"`
+			Pattern                string                                                             `json:"pattern"`
+			PinnedPath             string                                                             `json:"pinnedPath"`
+			SampleUrl              string                                                             `json:"sampleUrl"`
+			SubLabelsWildcarded    float32                                                            `json:"subLabelsWildcarded"`
+		} `json:"suggestions"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSuggestedConnectSrcPatternsResponse) GetJSON200() *struct {
+	Suggestions []struct {
+		Alternatives *[]struct {
+			Apex                   string                                                                         `json:"apex"`
+			Count                  float32                                                                        `json:"count"`
+			Host                   string                                                                         `json:"host"`
+			Lossy                  ListSuggestedConnectSrcPatterns200JSONResponseBodySuggestionsAlternativesLossy `json:"lossy"`
+			PathSegmentsWildcarded float32                                                                        `json:"pathSegmentsWildcarded"`
+			Pattern                string                                                                         `json:"pattern"`
+			PinnedPath             string                                                                         `json:"pinnedPath"`
+			SubLabelsWildcarded    float32                                                                        `json:"subLabelsWildcarded"`
+		} `json:"alternatives,omitempty"`
+		Apex                   string                                                             `json:"apex"`
+		Count                  float32                                                            `json:"count"`
+		Host                   string                                                             `json:"host"`
+		Lossy                  ListSuggestedConnectSrcPatterns200JSONResponseBodySuggestionsLossy `json:"lossy"`
+		PathSegmentsWildcarded float32                                                            `json:"pathSegmentsWildcarded"`
+		Pattern                string                                                             `json:"pattern"`
+		PinnedPath             string                                                             `json:"pinnedPath"`
+		SampleUrl              string                                                             `json:"sampleUrl"`
+		SubLabelsWildcarded    float32                                                            `json:"subLabelsWildcarded"`
+	} `json:"suggestions"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSuggestedConnectSrcPatternsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSuggestedConnectSrcPatternsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSuggestedConnectSrcPatternsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSuggestedConnectSrcPatternsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BatchDeletePageIntegrityItemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Failed float32 `json:"failed"`
+
+		// Results Index-aligned with the request's items; `error` is set when the item failed.
+		Results []struct {
+			Error *struct {
+				Code    BatchDeletePageIntegrityItems200JSONResponseBodyResultsErrorCode `json:"code"`
+				Message string                                                           `json:"message"`
+			} `json:"error,omitempty"`
+			Id string `json:"id"`
+		} `json:"results"`
+		Succeeded float32 `json:"succeeded"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BatchDeletePageIntegrityItemsResponse) GetJSON200() *struct {
+	Failed float32 `json:"failed"`
+
+	// Results Index-aligned with the request's items; `error` is set when the item failed.
+	Results []struct {
+		Error *struct {
+			Code    BatchDeletePageIntegrityItems200JSONResponseBodyResultsErrorCode `json:"code"`
+			Message string                                                           `json:"message"`
+		} `json:"error,omitempty"`
+		Id string `json:"id"`
+	} `json:"results"`
+	Succeeded float32 `json:"succeeded"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r BatchDeletePageIntegrityItemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BatchDeletePageIntegrityItemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BatchDeletePageIntegrityItemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BatchDeletePageIntegrityItemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RejectPageIntegrityItemResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RejectPageIntegrityItem200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RejectPageIntegrityItemResponse) GetJSON200() *RejectPageIntegrityItem200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RejectPageIntegrityItemResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RejectPageIntegrityItemResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RejectPageIntegrityItemResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RejectPageIntegrityItemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BatchRejectPageIntegrityItemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Failed float32 `json:"failed"`
+
+		// Results Index-aligned with the request's items.
+		Results   []BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item `json:"results"`
+		Succeeded float32                                                         `json:"succeeded"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BatchRejectPageIntegrityItemsResponse) GetJSON200() *struct {
+	Failed float32 `json:"failed"`
+
+	// Results Index-aligned with the request's items.
+	Results   []BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item `json:"results"`
+	Succeeded float32                                                         `json:"succeeded"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r BatchRejectPageIntegrityItemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BatchRejectPageIntegrityItemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BatchRejectPageIntegrityItemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BatchRejectPageIntegrityItemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListSuggestedScriptApprovalPatternsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Suggestions ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions `json:"suggestions"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSuggestedScriptApprovalPatternsResponse) GetJSON200() *struct {
+	Suggestions ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions `json:"suggestions"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSuggestedScriptApprovalPatternsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSuggestedScriptApprovalPatternsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSuggestedScriptApprovalPatternsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSuggestedScriptApprovalPatternsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateIntegrationStoreDirectResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Store *struct {
+			BillingPlan *struct {
+				Cost        *string `json:"cost,omitempty"`
+				Description string  `json:"description"`
+				Details     *[]struct {
+					Label string  `json:"label"`
+					Value *string `json:"value,omitempty"`
+				} `json:"details,omitempty"`
+				Disabled           *CreateIntegrationStoreDirect200JSONResponseBodyStoreBillingPlanDisabled `json:"disabled,omitempty"`
+				DisabledReason     *string                                                                  `json:"disabledReason,omitempty"`
+				EffectiveDate      *string                                                                  `json:"effectiveDate,omitempty"`
+				HighlightedDetails *[]struct {
+					Label string  `json:"label"`
+					Value *string `json:"value,omitempty"`
+				} `json:"highlightedDetails,omitempty"`
+				Id                                 string                                                                               `json:"id"`
+				InitialCharge                      *string                                                                              `json:"initialCharge,omitempty"`
+				MaximumAmount                      *string                                                                              `json:"maximumAmount,omitempty"`
+				MaximumAmountAutoPurchasePerPeriod *string                                                                              `json:"maximumAmountAutoPurchasePerPeriod,omitempty"`
+				MinimumAmount                      *string                                                                              `json:"minimumAmount,omitempty"`
+				Name                               string                                                                               `json:"name"`
+				PaymentMethodRequired              CreateIntegrationStoreDirect200JSONResponseBodyStoreBillingPlanPaymentMethodRequired `json:"paymentMethodRequired"`
+				PreauthorizationAmount             *float32                                                                             `json:"preauthorizationAmount,omitempty"`
+				Quote                              *[]struct {
+					Amount string `json:"amount"`
+					Line   string `json:"line"`
+				} `json:"quote,omitempty"`
+				Scope CreateIntegrationStoreDirect200JSONResponseBodyStoreBillingPlanScope `json:"scope"`
+				Type  CreateIntegrationStoreDirect200JSONResponseBodyStoreBillingPlanType  `json:"type"`
+			} `json:"billingPlan,omitempty"`
+			Capabilities *struct {
+				AgentTools                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesAgentTools                     `json:"agentTools,omitempty"`
+				AutoSensitive              *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesAutoSensitive                  `json:"autoSensitive,omitempty"`
+				AvailableCredentialTypes   *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesAvailableCredentialTypes     `json:"availableCredentialTypes,omitempty"`
+				Billable                   *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesBillable                       `json:"billable,omitempty"`
+				CredentialTypesTransitions *[][]CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesCredentialTypesTransitions `json:"credentialTypesTransitions,omitempty"`
+				Mcp                        *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesMcp                            `json:"mcp,omitempty"`
+				McpReadonly                *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesMcpReadonly                    `json:"mcpReadonly,omitempty"`
+				Projects                   *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesProjects                       `json:"projects,omitempty"`
+				SecretRotation             *CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation              `json:"secretRotation,omitempty"`
+				SecretsSync                *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretsSync                    `json:"secretsSync,omitempty"`
+				Sso                        *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSso                            `json:"sso,omitempty"`
+				Transferable               *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesTransferable                   `json:"transferable,omitempty"`
+				V0                         *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesV0                             `json:"v0,omitempty"`
+			} `json:"capabilities,omitempty"`
+
+			// CredentialTypes The credential types the resource accepts: `static` for long-lived secrets, `oidc` for resource OIDC tokens.
+			CredentialTypes *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreCredentialTypes `json:"credentialTypes,omitempty"`
+
+			// CredentialTypesTransition The latest requested change of `credentialTypes`, and when the provider completed it.
+			CredentialTypesTransition *struct {
+				CompletedAt *float32                                                                          `json:"completedAt,omitempty"`
+				RequestedAt float32                                                                           `json:"requestedAt"`
+				To          []CreateIntegrationStoreDirect200JSONResponseBodyStoreCredentialTypesTransitionTo `json:"to"`
+			} `json:"credentialTypesTransition,omitempty"`
+			DirectPartnerConsoleUrl *string                                                                                         `json:"directPartnerConsoleUrl,omitempty"`
+			ExternalResourceId      string                                                                                          `json:"externalResourceId"`
+			ExternalResourceStatus  *CreateIntegrationStoreDirect200JSONResponseBodyStoreExternalResourceStatus                     `json:"externalResourceStatus,omitempty"`
+			Metadata                *map[string]CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties `json:"metadata,omitempty"`
+			Notification            *struct {
+				Href    *string                                                               `json:"href,omitempty"`
+				Level   CreateIntegrationStoreDirect200JSONResponseBodyStoreNotificationLevel `json:"level"`
+				Message *string                                                               `json:"message,omitempty"`
+				Title   string                                                                `json:"title"`
+			} `json:"notification,omitempty"`
+			Ownership *CreateIntegrationStoreDirect200JSONResponseBodyStoreOwnership `json:"ownership,omitempty"`
+
+			// ParentId The ID of the parent resource. Used to establish a parent-child relationship between resources, such as sandbox resources linking to their owner account resource.
+			ParentId *string `json:"parentId,omitempty"`
+			Product  struct {
+				// AgentSkills URLs to skills/guides for how AI agents should use this product. Providers can specify these to help agents understand how to interact with their integration.
+				AgentSkills  *[]string `json:"agentSkills,omitempty"`
+				Aliases      *[]string `json:"aliases,omitempty"`
+				Capabilities *struct {
+					AgentTools              *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesAgentTools              `json:"agentTools,omitempty"`
+					AutoSensitive           *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesAutoSensitive           `json:"autoSensitive,omitempty"`
+					Billable                *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesBillable                `json:"billable,omitempty"`
+					ConnectedImportResource *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesConnectedImportResource `json:"connectedImportResource,omitempty"`
+					DatabaseUI              *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesDatabaseUI              `json:"databaseUI,omitempty"`
+					ImportResource          *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesImportResource          `json:"importResource,omitempty"`
+					Linking                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesLinking                 `json:"linking,omitempty"`
+					Mcp                     *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesMcp                     `json:"mcp,omitempty"`
+					McpReadonly             *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesMcpReadonly             `json:"mcpReadonly,omitempty"`
+					NativeImportResource    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesNativeImportResource    `json:"nativeImportResource,omitempty"`
+					Projects                *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesProjects                `json:"projects,omitempty"`
+					Sandbox                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSandbox                 `json:"sandbox,omitempty"`
+					SecretRotation          *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation      `json:"secretRotation,omitempty"`
+					SecretsSync             *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretsSync             `json:"secretsSync,omitempty"`
+					Sso                     *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSso                     `json:"sso,omitempty"`
+					Transferable            *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesTransferable            `json:"transferable,omitempty"`
+					V0                      *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesV0                      `json:"v0,omitempty"`
+					V0Flavors               *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesV0Flavors               `json:"v0Flavors,omitempty"`
+				} `json:"capabilities,omitempty"`
+				DisableResourceRenaming *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductDisableResourceRenaming `json:"disableResourceRenaming,omitempty"`
+				Guides                  *[]struct {
+					CredentialTypes *[][]CreateIntegrationStoreDirect200JSONResponseBodyStoreProductGuidesCredentialTypes `json:"credentialTypes,omitempty"`
+					Framework       string                                                                                `json:"framework"`
+					Steps           []struct {
+						Actions *[]struct {
+							Type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductGuidesStepsActionsType `json:"type"`
+						} `json:"actions,omitempty"`
+						Content string `json:"content"`
+						Title   string `json:"title"`
+					} `json:"steps"`
+					Title string `json:"title"`
+				} `json:"guides,omitempty"`
+				IconUrl     *string `json:"iconUrl,omitempty"`
+				Id          *string `json:"id,omitempty"`
+				Integration struct {
+					Capabilities *struct {
+						Billable                  *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesBillable                  `json:"billable,omitempty"`
+						Checks                    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesChecks                    `json:"checks,omitempty"`
+						ConnectedImportResource   *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesConnectedImportResource   `json:"connectedImportResource,omitempty"`
+						ConnectedProvisioning     *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesConnectedProvisioning     `json:"connectedProvisioning,omitempty"`
+						CredentialTypesCreate     *[][]CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesCredentialTypesCreate `json:"credentialTypesCreate,omitempty"`
+						FlexCommitEligible        *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesFlexCommitEligible        `json:"flexCommitEligible,omitempty"`
+						ImportResource            *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesImportResource            `json:"importResource,omitempty"`
+						MaxAllowedTeams           *float32                                                                                                     `json:"maxAllowedTeams,omitempty"`
+						Mcp                       *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesMcp                       `json:"mcp,omitempty"`
+						McpConfiguration          *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesMcpConfiguration          `json:"mcpConfiguration,omitempty"`
+						McpReadonly               *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesMcpReadonly               `json:"mcpReadonly,omitempty"`
+						MultipleConnectedAccounts *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesMultipleConnectedAccounts `json:"multipleConnectedAccounts,omitempty"`
+						NativeImportResource      *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesNativeImportResource      `json:"nativeImportResource,omitempty"`
+						Provisioning              *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesProvisioning              `json:"provisioning,omitempty"`
+						RequiresBrowserInstall    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesRequiresBrowserInstall    `json:"requiresBrowserInstall,omitempty"`
+						SecretRotation            *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation       `json:"secretRotation,omitempty"`
+						Sso                       *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSso                       `json:"sso,omitempty"`
+						TemplateCloneOnly         *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesTemplateCloneOnly         `json:"templateCloneOnly,omitempty"`
+						Transferable              *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesTransferable              `json:"transferable,omitempty"`
+						UpdateConfiguration       *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesUpdateConfiguration       `json:"updateConfiguration,omitempty"`
+						V0Flavors                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesV0Flavors                 `json:"v0Flavors,omitempty"`
+					} `json:"capabilities,omitempty"`
+					Flags                            *[]string                                                                                               `json:"flags,omitempty"`
+					Icon                             string                                                                                                  `json:"icon"`
+					Id                               string                                                                                                  `json:"id"`
+					Name                             string                                                                                                  `json:"name"`
+					Slug                             string                                                                                                  `json:"slug"`
+					SupportsInstallationBillingPlans *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationSupportsInstallationBillingPlans `json:"supportsInstallationBillingPlans,omitempty"`
+				} `json:"integration"`
+				IntegrationConfigurationId string                                                                     `json:"integrationConfigurationId"`
+				LogDrainStatus             *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductLogDrainStatus `json:"logDrainStatus,omitempty"`
+				MetadataSchema             *struct {
+					Properties map[string]CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_AdditionalProperties `json:"properties"`
+					Required   *[]string                                                                                                               `json:"required,omitempty"`
+					Type       CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaType                                           `json:"type"`
+					UiOrder    *[]string                                                                                                               `json:"ui:order,omitempty"`
+				} `json:"metadataSchema,omitempty"`
+				Name                    *string                                                                               `json:"name,omitempty"`
+				PrimaryProtocol         *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductPrimaryProtocol           `json:"primaryProtocol,omitempty"`
+				ProjectConnectionScopes *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreProductProjectConnectionScopes `json:"projectConnectionScopes,omitempty"`
+				Repl                    *struct {
+					Enabled              CreateIntegrationStoreDirect200JSONResponseBodyStoreProductReplEnabled              `json:"enabled"`
+					SupportsReadOnlyMode CreateIntegrationStoreDirect200JSONResponseBodyStoreProductReplSupportsReadOnlyMode `json:"supportsReadOnlyMode"`
+					WelcomeMessage       *string                                                                             `json:"welcomeMessage,omitempty"`
+				} `json:"repl,omitempty"`
+				ResourceLinks *[]struct {
+					Href  string `json:"href"`
+					Title string `json:"title"`
+				} `json:"resourceLinks,omitempty"`
+
+				// ResourceTitle Custom resource title to display during installation and configuration. If not provided, defaults to protocol-based defaults.
+				//
+				// Example: Instance
+				ResourceTitle                  *string                                                                                    `json:"resourceTitle,omitempty"`
+				ShortDescription               *string                                                                                    `json:"shortDescription,omitempty"`
+				ShowSSOLinkOnProjectConnection *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductShowSSOLinkOnProjectConnection `json:"showSSOLinkOnProjectConnection,omitempty"`
+				Slug                           *string                                                                                    `json:"slug,omitempty"`
+				SupportedProtocols             []CreateIntegrationStoreDirect200JSONResponseBodyStoreProductSupportedProtocols            `json:"supportedProtocols"`
+				Tags                           *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreProductTags                         `json:"tags,omitempty"`
+			} `json:"product"`
+			ProjectFilter *struct {
+				Git *struct {
+					Owners    *[]string                                                                         `json:"owners,omitempty"`
+					Providers CreateIntegrationStoreDirect200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
+					Repos     *[]string                                                                         `json:"repos,omitempty"`
+				} `json:"git,omitempty"`
+			} `json:"projectFilter,omitempty"`
+			ProjectsMetadata []struct {
+				Deployments *struct {
+					Actions []struct {
+						Environments []string `json:"environments"`
+						Slug         string   `json:"slug"`
+					} `json:"actions"`
+					Required CreateIntegrationStoreDirect200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
+				} `json:"deployments,omitempty"`
+				EnvVarPrefix         *string                                                                                   `json:"envVarPrefix"`
+				EnvironmentVariables []string                                                                                  `json:"environmentVariables"`
+				Environments         []string                                                                                  `json:"environments"`
+				Framework            *CreateIntegrationStoreDirect200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
+				Id                   string                                                                                    `json:"id"`
+				LatestDeployment     *string                                                                                   `json:"latestDeployment,omitempty"`
+				MakeEnvVarsSensitive *CreateIntegrationStoreDirect200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
+				Name                 string                                                                                    `json:"name"`
+				ProjectId            string                                                                                    `json:"projectId"`
+				SecretsOutdated      *CreateIntegrationStoreDirect200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
+			} `json:"projectsMetadata"`
+			ProtocolSettings *struct {
+				Authentication *struct {
+					AppUrls *[]struct {
+						Target CreateIntegrationStoreDirect200JSONResponseBodyStoreProtocolSettingsAuthenticationAppUrlsTarget `json:"target"`
+						Url    string                                                                                          `json:"url"`
+					} `json:"appUrls,omitempty"`
+				} `json:"authentication,omitempty"`
+				Experimentation *struct {
+					EdgeConfigId               *string                                                                                                        `json:"edgeConfigId,omitempty"`
+					EdgeConfigSyncingEnabled   *CreateIntegrationStoreDirect200JSONResponseBodyStoreProtocolSettingsExperimentationEdgeConfigSyncingEnabled   `json:"edgeConfigSyncingEnabled,omitempty"`
+					EdgeConfigTokenId          *string                                                                                                        `json:"edgeConfigTokenId,omitempty"`
+					GlobalConfigId             *string                                                                                                        `json:"globalConfigId,omitempty"`
+					GlobalConfigSyncingEnabled *CreateIntegrationStoreDirect200JSONResponseBodyStoreProtocolSettingsExperimentationGlobalConfigSyncingEnabled `json:"globalConfigSyncingEnabled,omitempty"`
+				} `json:"experimentation,omitempty"`
+			} `json:"protocolSettings,omitempty"`
+
+			// ResourceTokenMetadata Metadata about the OIDC resource tokens Vercel can mint for this resource.
+			ResourceTokenMetadata *struct {
+				DefaultRole *string   `json:"defaultRole,omitempty"`
+				Roles       *[]string `json:"roles,omitempty"`
+			} `json:"resourceTokenMetadata,omitempty"`
+
+			// SecretRotationCompletedAt The timestamp when secret rotation was completed.
+			SecretRotationCompletedAt *float32 `json:"secretRotationCompletedAt,omitempty"`
+
+			// SecretRotationRequestedAt The timestamp when secret rotation was requested.
+			SecretRotationRequestedAt *float32 `json:"secretRotationRequestedAt,omitempty"`
+
+			// SecretRotationRequestedBy The ID of the user/team who requested the secret rotation.
+			SecretRotationRequestedBy *string `json:"secretRotationRequestedBy,omitempty"`
+
+			// SecretRotationRequestedReason The reason for the secret rotation request.
+			SecretRotationRequestedReason *string `json:"secretRotationRequestedReason,omitempty"`
+			Secrets                       []struct {
+				FrameworkPublishable *CreateIntegrationStoreDirect200JSONResponseBodyStoreSecretsFrameworkPublishable `json:"frameworkPublishable,omitempty"`
+				Length               float32                                                                          `json:"length"`
+				Name                 string                                                                           `json:"name"`
+				NonSensitive         *CreateIntegrationStoreDirect200JSONResponseBodyStoreSecretsNonSensitive         `json:"nonSensitive,omitempty"`
+
+				// TokenSetKey The token set key `name` is built from; absent for env vars that are not in the token set.
+				TokenSetKey *string `json:"tokenSetKey,omitempty"`
+			} `json:"secrets"`
+			SecretsAppliedAt *float32                                                    `json:"secretsAppliedAt,omitempty"`
+			Status           *CreateIntegrationStoreDirect200JSONResponseBodyStoreStatus `json:"status"`
+
+			// Targets The deployment targets that this resource is available for.
+			Targets                *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreTargets         `json:"targets,omitempty"`
+			TotalConnectedProjects *float32                                                               `json:"totalConnectedProjects,omitempty"`
+			UsageQuotaExceeded     CreateIntegrationStoreDirect200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
+		} `json:"store"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateIntegrationStoreDirectResponse) GetJSON200() *struct {
+	Store *struct {
+		BillingPlan *struct {
+			Cost        *string `json:"cost,omitempty"`
+			Description string  `json:"description"`
+			Details     *[]struct {
+				Label string  `json:"label"`
+				Value *string `json:"value,omitempty"`
+			} `json:"details,omitempty"`
+			Disabled           *CreateIntegrationStoreDirect200JSONResponseBodyStoreBillingPlanDisabled `json:"disabled,omitempty"`
+			DisabledReason     *string                                                                  `json:"disabledReason,omitempty"`
+			EffectiveDate      *string                                                                  `json:"effectiveDate,omitempty"`
+			HighlightedDetails *[]struct {
+				Label string  `json:"label"`
+				Value *string `json:"value,omitempty"`
+			} `json:"highlightedDetails,omitempty"`
+			Id                                 string                                                                               `json:"id"`
+			InitialCharge                      *string                                                                              `json:"initialCharge,omitempty"`
+			MaximumAmount                      *string                                                                              `json:"maximumAmount,omitempty"`
+			MaximumAmountAutoPurchasePerPeriod *string                                                                              `json:"maximumAmountAutoPurchasePerPeriod,omitempty"`
+			MinimumAmount                      *string                                                                              `json:"minimumAmount,omitempty"`
+			Name                               string                                                                               `json:"name"`
+			PaymentMethodRequired              CreateIntegrationStoreDirect200JSONResponseBodyStoreBillingPlanPaymentMethodRequired `json:"paymentMethodRequired"`
+			PreauthorizationAmount             *float32                                                                             `json:"preauthorizationAmount,omitempty"`
+			Quote                              *[]struct {
+				Amount string `json:"amount"`
+				Line   string `json:"line"`
+			} `json:"quote,omitempty"`
+			Scope CreateIntegrationStoreDirect200JSONResponseBodyStoreBillingPlanScope `json:"scope"`
+			Type  CreateIntegrationStoreDirect200JSONResponseBodyStoreBillingPlanType  `json:"type"`
+		} `json:"billingPlan,omitempty"`
+		Capabilities *struct {
+			AgentTools                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesAgentTools                     `json:"agentTools,omitempty"`
+			AutoSensitive              *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesAutoSensitive                  `json:"autoSensitive,omitempty"`
+			AvailableCredentialTypes   *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesAvailableCredentialTypes     `json:"availableCredentialTypes,omitempty"`
+			Billable                   *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesBillable                       `json:"billable,omitempty"`
+			CredentialTypesTransitions *[][]CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesCredentialTypesTransitions `json:"credentialTypesTransitions,omitempty"`
+			Mcp                        *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesMcp                            `json:"mcp,omitempty"`
+			McpReadonly                *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesMcpReadonly                    `json:"mcpReadonly,omitempty"`
+			Projects                   *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesProjects                       `json:"projects,omitempty"`
+			SecretRotation             *CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation              `json:"secretRotation,omitempty"`
+			SecretsSync                *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretsSync                    `json:"secretsSync,omitempty"`
+			Sso                        *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSso                            `json:"sso,omitempty"`
+			Transferable               *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesTransferable                   `json:"transferable,omitempty"`
+			V0                         *CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesV0                             `json:"v0,omitempty"`
+		} `json:"capabilities,omitempty"`
+
+		// CredentialTypes The credential types the resource accepts: `static` for long-lived secrets, `oidc` for resource OIDC tokens.
+		CredentialTypes *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreCredentialTypes `json:"credentialTypes,omitempty"`
+
+		// CredentialTypesTransition The latest requested change of `credentialTypes`, and when the provider completed it.
+		CredentialTypesTransition *struct {
+			CompletedAt *float32                                                                          `json:"completedAt,omitempty"`
+			RequestedAt float32                                                                           `json:"requestedAt"`
+			To          []CreateIntegrationStoreDirect200JSONResponseBodyStoreCredentialTypesTransitionTo `json:"to"`
+		} `json:"credentialTypesTransition,omitempty"`
+		DirectPartnerConsoleUrl *string                                                                                         `json:"directPartnerConsoleUrl,omitempty"`
+		ExternalResourceId      string                                                                                          `json:"externalResourceId"`
+		ExternalResourceStatus  *CreateIntegrationStoreDirect200JSONResponseBodyStoreExternalResourceStatus                     `json:"externalResourceStatus,omitempty"`
+		Metadata                *map[string]CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties `json:"metadata,omitempty"`
+		Notification            *struct {
+			Href    *string                                                               `json:"href,omitempty"`
+			Level   CreateIntegrationStoreDirect200JSONResponseBodyStoreNotificationLevel `json:"level"`
+			Message *string                                                               `json:"message,omitempty"`
+			Title   string                                                                `json:"title"`
+		} `json:"notification,omitempty"`
+		Ownership *CreateIntegrationStoreDirect200JSONResponseBodyStoreOwnership `json:"ownership,omitempty"`
+
+		// ParentId The ID of the parent resource. Used to establish a parent-child relationship between resources, such as sandbox resources linking to their owner account resource.
+		ParentId *string `json:"parentId,omitempty"`
+		Product  struct {
+			// AgentSkills URLs to skills/guides for how AI agents should use this product. Providers can specify these to help agents understand how to interact with their integration.
+			AgentSkills  *[]string `json:"agentSkills,omitempty"`
+			Aliases      *[]string `json:"aliases,omitempty"`
+			Capabilities *struct {
+				AgentTools              *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesAgentTools              `json:"agentTools,omitempty"`
+				AutoSensitive           *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesAutoSensitive           `json:"autoSensitive,omitempty"`
+				Billable                *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesBillable                `json:"billable,omitempty"`
+				ConnectedImportResource *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesConnectedImportResource `json:"connectedImportResource,omitempty"`
+				DatabaseUI              *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesDatabaseUI              `json:"databaseUI,omitempty"`
+				ImportResource          *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesImportResource          `json:"importResource,omitempty"`
+				Linking                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesLinking                 `json:"linking,omitempty"`
+				Mcp                     *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesMcp                     `json:"mcp,omitempty"`
+				McpReadonly             *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesMcpReadonly             `json:"mcpReadonly,omitempty"`
+				NativeImportResource    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesNativeImportResource    `json:"nativeImportResource,omitempty"`
+				Projects                *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesProjects                `json:"projects,omitempty"`
+				Sandbox                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSandbox                 `json:"sandbox,omitempty"`
+				SecretRotation          *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation      `json:"secretRotation,omitempty"`
+				SecretsSync             *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretsSync             `json:"secretsSync,omitempty"`
+				Sso                     *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSso                     `json:"sso,omitempty"`
+				Transferable            *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesTransferable            `json:"transferable,omitempty"`
+				V0                      *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesV0                      `json:"v0,omitempty"`
+				V0Flavors               *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesV0Flavors               `json:"v0Flavors,omitempty"`
+			} `json:"capabilities,omitempty"`
+			DisableResourceRenaming *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductDisableResourceRenaming `json:"disableResourceRenaming,omitempty"`
+			Guides                  *[]struct {
+				CredentialTypes *[][]CreateIntegrationStoreDirect200JSONResponseBodyStoreProductGuidesCredentialTypes `json:"credentialTypes,omitempty"`
+				Framework       string                                                                                `json:"framework"`
+				Steps           []struct {
+					Actions *[]struct {
+						Type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductGuidesStepsActionsType `json:"type"`
+					} `json:"actions,omitempty"`
+					Content string `json:"content"`
+					Title   string `json:"title"`
+				} `json:"steps"`
+				Title string `json:"title"`
+			} `json:"guides,omitempty"`
+			IconUrl     *string `json:"iconUrl,omitempty"`
+			Id          *string `json:"id,omitempty"`
+			Integration struct {
+				Capabilities *struct {
+					Billable                  *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesBillable                  `json:"billable,omitempty"`
+					Checks                    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesChecks                    `json:"checks,omitempty"`
+					ConnectedImportResource   *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesConnectedImportResource   `json:"connectedImportResource,omitempty"`
+					ConnectedProvisioning     *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesConnectedProvisioning     `json:"connectedProvisioning,omitempty"`
+					CredentialTypesCreate     *[][]CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesCredentialTypesCreate `json:"credentialTypesCreate,omitempty"`
+					FlexCommitEligible        *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesFlexCommitEligible        `json:"flexCommitEligible,omitempty"`
+					ImportResource            *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesImportResource            `json:"importResource,omitempty"`
+					MaxAllowedTeams           *float32                                                                                                     `json:"maxAllowedTeams,omitempty"`
+					Mcp                       *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesMcp                       `json:"mcp,omitempty"`
+					McpConfiguration          *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesMcpConfiguration          `json:"mcpConfiguration,omitempty"`
+					McpReadonly               *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesMcpReadonly               `json:"mcpReadonly,omitempty"`
+					MultipleConnectedAccounts *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesMultipleConnectedAccounts `json:"multipleConnectedAccounts,omitempty"`
+					NativeImportResource      *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesNativeImportResource      `json:"nativeImportResource,omitempty"`
+					Provisioning              *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesProvisioning              `json:"provisioning,omitempty"`
+					RequiresBrowserInstall    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesRequiresBrowserInstall    `json:"requiresBrowserInstall,omitempty"`
+					SecretRotation            *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation       `json:"secretRotation,omitempty"`
+					Sso                       *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSso                       `json:"sso,omitempty"`
+					TemplateCloneOnly         *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesTemplateCloneOnly         `json:"templateCloneOnly,omitempty"`
+					Transferable              *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesTransferable              `json:"transferable,omitempty"`
+					UpdateConfiguration       *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesUpdateConfiguration       `json:"updateConfiguration,omitempty"`
+					V0Flavors                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesV0Flavors                 `json:"v0Flavors,omitempty"`
+				} `json:"capabilities,omitempty"`
+				Flags                            *[]string                                                                                               `json:"flags,omitempty"`
+				Icon                             string                                                                                                  `json:"icon"`
+				Id                               string                                                                                                  `json:"id"`
+				Name                             string                                                                                                  `json:"name"`
+				Slug                             string                                                                                                  `json:"slug"`
+				SupportsInstallationBillingPlans *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationSupportsInstallationBillingPlans `json:"supportsInstallationBillingPlans,omitempty"`
+			} `json:"integration"`
+			IntegrationConfigurationId string                                                                     `json:"integrationConfigurationId"`
+			LogDrainStatus             *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductLogDrainStatus `json:"logDrainStatus,omitempty"`
+			MetadataSchema             *struct {
+				Properties map[string]CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_AdditionalProperties `json:"properties"`
+				Required   *[]string                                                                                                               `json:"required,omitempty"`
+				Type       CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaType                                           `json:"type"`
+				UiOrder    *[]string                                                                                                               `json:"ui:order,omitempty"`
+			} `json:"metadataSchema,omitempty"`
+			Name                    *string                                                                               `json:"name,omitempty"`
+			PrimaryProtocol         *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductPrimaryProtocol           `json:"primaryProtocol,omitempty"`
+			ProjectConnectionScopes *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreProductProjectConnectionScopes `json:"projectConnectionScopes,omitempty"`
+			Repl                    *struct {
+				Enabled              CreateIntegrationStoreDirect200JSONResponseBodyStoreProductReplEnabled              `json:"enabled"`
+				SupportsReadOnlyMode CreateIntegrationStoreDirect200JSONResponseBodyStoreProductReplSupportsReadOnlyMode `json:"supportsReadOnlyMode"`
+				WelcomeMessage       *string                                                                             `json:"welcomeMessage,omitempty"`
+			} `json:"repl,omitempty"`
+			ResourceLinks *[]struct {
+				Href  string `json:"href"`
+				Title string `json:"title"`
+			} `json:"resourceLinks,omitempty"`
+
+			// ResourceTitle Custom resource title to display during installation and configuration. If not provided, defaults to protocol-based defaults.
+			//
+			// Example: Instance
+			ResourceTitle                  *string                                                                                    `json:"resourceTitle,omitempty"`
+			ShortDescription               *string                                                                                    `json:"shortDescription,omitempty"`
+			ShowSSOLinkOnProjectConnection *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductShowSSOLinkOnProjectConnection `json:"showSSOLinkOnProjectConnection,omitempty"`
+			Slug                           *string                                                                                    `json:"slug,omitempty"`
+			SupportedProtocols             []CreateIntegrationStoreDirect200JSONResponseBodyStoreProductSupportedProtocols            `json:"supportedProtocols"`
+			Tags                           *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreProductTags                         `json:"tags,omitempty"`
+		} `json:"product"`
+		ProjectFilter *struct {
+			Git *struct {
+				Owners    *[]string                                                                         `json:"owners,omitempty"`
+				Providers CreateIntegrationStoreDirect200JSONResponseBody_Store_ProjectFilter_Git_Providers `json:"providers"`
+				Repos     *[]string                                                                         `json:"repos,omitempty"`
+			} `json:"git,omitempty"`
+		} `json:"projectFilter,omitempty"`
+		ProjectsMetadata []struct {
+			Deployments *struct {
+				Actions []struct {
+					Environments []string `json:"environments"`
+					Slug         string   `json:"slug"`
+				} `json:"actions"`
+				Required CreateIntegrationStoreDirect200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired `json:"required"`
+			} `json:"deployments,omitempty"`
+			EnvVarPrefix         *string                                                                                   `json:"envVarPrefix"`
+			EnvironmentVariables []string                                                                                  `json:"environmentVariables"`
+			Environments         []string                                                                                  `json:"environments"`
+			Framework            *CreateIntegrationStoreDirect200JSONResponseBodyStoreProjectsMetadataFramework            `json:"framework,omitempty"`
+			Id                   string                                                                                    `json:"id"`
+			LatestDeployment     *string                                                                                   `json:"latestDeployment,omitempty"`
+			MakeEnvVarsSensitive *CreateIntegrationStoreDirect200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive `json:"makeEnvVarsSensitive,omitempty"`
+			Name                 string                                                                                    `json:"name"`
+			ProjectId            string                                                                                    `json:"projectId"`
+			SecretsOutdated      *CreateIntegrationStoreDirect200JSONResponseBodyStoreProjectsMetadataSecretsOutdated      `json:"secretsOutdated,omitempty"`
+		} `json:"projectsMetadata"`
+		ProtocolSettings *struct {
+			Authentication *struct {
+				AppUrls *[]struct {
+					Target CreateIntegrationStoreDirect200JSONResponseBodyStoreProtocolSettingsAuthenticationAppUrlsTarget `json:"target"`
+					Url    string                                                                                          `json:"url"`
+				} `json:"appUrls,omitempty"`
+			} `json:"authentication,omitempty"`
+			Experimentation *struct {
+				EdgeConfigId               *string                                                                                                        `json:"edgeConfigId,omitempty"`
+				EdgeConfigSyncingEnabled   *CreateIntegrationStoreDirect200JSONResponseBodyStoreProtocolSettingsExperimentationEdgeConfigSyncingEnabled   `json:"edgeConfigSyncingEnabled,omitempty"`
+				EdgeConfigTokenId          *string                                                                                                        `json:"edgeConfigTokenId,omitempty"`
+				GlobalConfigId             *string                                                                                                        `json:"globalConfigId,omitempty"`
+				GlobalConfigSyncingEnabled *CreateIntegrationStoreDirect200JSONResponseBodyStoreProtocolSettingsExperimentationGlobalConfigSyncingEnabled `json:"globalConfigSyncingEnabled,omitempty"`
+			} `json:"experimentation,omitempty"`
+		} `json:"protocolSettings,omitempty"`
+
+		// ResourceTokenMetadata Metadata about the OIDC resource tokens Vercel can mint for this resource.
+		ResourceTokenMetadata *struct {
+			DefaultRole *string   `json:"defaultRole,omitempty"`
+			Roles       *[]string `json:"roles,omitempty"`
+		} `json:"resourceTokenMetadata,omitempty"`
+
+		// SecretRotationCompletedAt The timestamp when secret rotation was completed.
+		SecretRotationCompletedAt *float32 `json:"secretRotationCompletedAt,omitempty"`
+
+		// SecretRotationRequestedAt The timestamp when secret rotation was requested.
+		SecretRotationRequestedAt *float32 `json:"secretRotationRequestedAt,omitempty"`
+
+		// SecretRotationRequestedBy The ID of the user/team who requested the secret rotation.
+		SecretRotationRequestedBy *string `json:"secretRotationRequestedBy,omitempty"`
+
+		// SecretRotationRequestedReason The reason for the secret rotation request.
+		SecretRotationRequestedReason *string `json:"secretRotationRequestedReason,omitempty"`
+		Secrets                       []struct {
+			FrameworkPublishable *CreateIntegrationStoreDirect200JSONResponseBodyStoreSecretsFrameworkPublishable `json:"frameworkPublishable,omitempty"`
+			Length               float32                                                                          `json:"length"`
+			Name                 string                                                                           `json:"name"`
+			NonSensitive         *CreateIntegrationStoreDirect200JSONResponseBodyStoreSecretsNonSensitive         `json:"nonSensitive,omitempty"`
+
+			// TokenSetKey The token set key `name` is built from; absent for env vars that are not in the token set.
+			TokenSetKey *string `json:"tokenSetKey,omitempty"`
+		} `json:"secrets"`
+		SecretsAppliedAt *float32                                                    `json:"secretsAppliedAt,omitempty"`
+		Status           *CreateIntegrationStoreDirect200JSONResponseBodyStoreStatus `json:"status"`
+
+		// Targets The deployment targets that this resource is available for.
+		Targets                *[]CreateIntegrationStoreDirect200JSONResponseBodyStoreTargets         `json:"targets,omitempty"`
+		TotalConnectedProjects *float32                                                               `json:"totalConnectedProjects,omitempty"`
+		UsageQuotaExceeded     CreateIntegrationStoreDirect200JSONResponseBodyStoreUsageQuotaExceeded `json:"usageQuotaExceeded"`
+	} `json:"store"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateIntegrationStoreDirectResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateIntegrationStoreDirectResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateIntegrationStoreDirectResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateIntegrationStoreDirectResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateTeamResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Id Id of the created team
+		//
+		// Example: team_nLlpyC6RE1qxqglFKbrMxlud
+		Id   string `json:"id"`
+		Slug string `json:"slug"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateTeamResponse) GetJSON200() *struct {
+	// Id Id of the created team
+	//
+	// Example: team_nLlpyC6RE1qxqglFKbrMxlud
+	Id   string `json:"id"`
+	Slug string `json:"slug"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateTeamResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateTeamResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateTeamResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateTeamResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteTeamResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Id The ID of the deleted Team
+		//
+		// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+		Id string `json:"id"`
+
+		// NewDefaultTeamIdError Signifies whether the default team update has failed, when newDefaultTeamId is provided in request query.
+		//
+		// Example: true
+		NewDefaultTeamIdError *DeleteTeam200JSONResponseBodyNewDefaultTeamIdError `json:"newDefaultTeamIdError,omitempty"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteTeamResponse) GetJSON200() *struct {
+	// Id The ID of the deleted Team
+	//
+	// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+	Id string `json:"id"`
+
+	// NewDefaultTeamIdError Signifies whether the default team update has failed, when newDefaultTeamId is provided in request query.
+	//
+	// Example: true
+	NewDefaultTeamIdError *DeleteTeam200JSONResponseBodyNewDefaultTeamIdError `json:"newDefaultTeamIdError,omitempty"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteTeamResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteTeamResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteTeamResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteTeamResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostTeamDsyncRolesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Ok PostTeamDsyncRoles200JSONResponseBodyOk `json:"ok"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostTeamDsyncRolesResponse) GetJSON200() *struct {
+	Ok PostTeamDsyncRoles200JSONResponseBodyOk `json:"ok"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r PostTeamDsyncRolesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostTeamDsyncRolesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostTeamDsyncRolesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostTeamDsyncRolesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListTeamFlagsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data       []Flag `json:"data"`
+		Pagination struct {
+			Next *string `json:"next"`
+		} `json:"pagination"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListTeamFlagsResponse) GetJSON200() *struct {
+	Data       []Flag `json:"data"`
+	Pagination struct {
+		Next *string `json:"next"`
+	} `json:"pagination"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListTeamFlagsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTeamFlagsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTeamFlagsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTeamFlagsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListTeamFlagSettingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListTeamFlagSettings200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListTeamFlagSettingsResponse) GetJSON200() *ListTeamFlagSettings200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListTeamFlagSettingsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTeamFlagSettingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTeamFlagSettingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTeamFlagSettingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteTeamInviteCodeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// Id ID of the team.
+		Id string `json:"id"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteTeamInviteCodeResponse) GetJSON200() *struct {
+	// Id ID of the team.
+	Id string `json:"id"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteTeamInviteCodeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteTeamInviteCodeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteTeamInviteCodeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteTeamInviteCodeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type JoinTeamResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// From The origin of how the user joined.
+		//
+		// Example: email
+		From string `json:"from"`
+
+		// Name The name of the team the user joined.
+		//
+		// Example: My Team
+		Name string `json:"name"`
+
+		// Slug The slug of the team the user joined.
+		//
+		// Example: my-team
+		Slug string `json:"slug"`
+
+		// TeamId The ID of the team the user joined.
+		//
+		// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+		TeamId string `json:"teamId"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r JoinTeamResponse) GetJSON200() *struct {
 	// From The origin of how the user joined.
 	//
@@ -1182,14 +2943,14 @@ type ListVercelCiInvocationAttemptsResponse struct {
 				// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 				RaisedToStop *struct {
 					RaisedAt float32 `json:"raisedAt"`
-					RaisedBy struct {
-						UserId string `json:"userId"`
-					} `json:"raisedBy"`
+
+					// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RaisedBy ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 				} `json:"raisedToStop,omitempty"`
 				RequestedAt float32 `json:"requestedAt"`
-				RequestedBy struct {
-					UserId string `json:"userId"`
-				} `json:"requestedBy"`
+
+				// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RequestedBy ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Cancellation_RequestedBy `json:"requestedBy"`
 			} `json:"cancellation,omitempty"`
 			CommitSha string `json:"commitSha"`
 			Completed *struct {
@@ -1285,14 +3046,14 @@ func (r ListVercelCiInvocationAttemptsResponse) GetJSON200() *struct {
 			// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 			RaisedToStop *struct {
 				RaisedAt float32 `json:"raisedAt"`
-				RaisedBy struct {
-					UserId string `json:"userId"`
-				} `json:"raisedBy"`
+
+				// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RaisedBy ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 			} `json:"raisedToStop,omitempty"`
 			RequestedAt float32 `json:"requestedAt"`
-			RequestedBy struct {
-				UserId string `json:"userId"`
-			} `json:"requestedBy"`
+
+			// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+			RequestedBy ListVercelCiInvocationAttempts200JSONResponseBody_Attempts_Cancellation_RequestedBy `json:"requestedBy"`
 		} `json:"cancellation,omitempty"`
 		CommitSha string `json:"commitSha"`
 		Completed *struct {
@@ -1433,14 +3194,14 @@ type GetVercelCiInvocationResponse struct {
 				// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 				RaisedToStop *struct {
 					RaisedAt float32 `json:"raisedAt"`
-					RaisedBy struct {
-						UserId string `json:"userId"`
-					} `json:"raisedBy"`
+
+					// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RaisedBy GetVercelCiInvocation200JSONResponseBody_Invocation_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 				} `json:"raisedToStop,omitempty"`
 				RequestedAt float32 `json:"requestedAt"`
-				RequestedBy struct {
-					UserId string `json:"userId"`
-				} `json:"requestedBy"`
+
+				// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RequestedBy GetVercelCiInvocation200JSONResponseBody_Invocation_Cancellation_RequestedBy `json:"requestedBy"`
 			} `json:"cancellation,omitempty"`
 			CommitSha string `json:"commitSha"`
 			Completed *struct {
@@ -1536,14 +3297,14 @@ func (r GetVercelCiInvocationResponse) GetJSON200() *struct {
 			// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 			RaisedToStop *struct {
 				RaisedAt float32 `json:"raisedAt"`
-				RaisedBy struct {
-					UserId string `json:"userId"`
-				} `json:"raisedBy"`
+
+				// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RaisedBy GetVercelCiInvocation200JSONResponseBody_Invocation_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 			} `json:"raisedToStop,omitempty"`
 			RequestedAt float32 `json:"requestedAt"`
-			RequestedBy struct {
-				UserId string `json:"userId"`
-			} `json:"requestedBy"`
+
+			// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+			RequestedBy GetVercelCiInvocation200JSONResponseBody_Invocation_Cancellation_RequestedBy `json:"requestedBy"`
 		} `json:"cancellation,omitempty"`
 		CommitSha string `json:"commitSha"`
 		Completed *struct {
@@ -3175,14 +4936,14 @@ type GetVercelCiInvocationTreeResponse struct {
 				// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 				RaisedToStop *struct {
 					RaisedAt float32 `json:"raisedAt"`
-					RaisedBy struct {
-						UserId string `json:"userId"`
-					} `json:"raisedBy"`
+
+					// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RaisedBy GetVercelCiInvocationTree200JSONResponseBody_Invocation_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 				} `json:"raisedToStop,omitempty"`
 				RequestedAt float32 `json:"requestedAt"`
-				RequestedBy struct {
-					UserId string `json:"userId"`
-				} `json:"requestedBy"`
+
+				// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RequestedBy GetVercelCiInvocationTree200JSONResponseBody_Invocation_Cancellation_RequestedBy `json:"requestedBy"`
 			} `json:"cancellation,omitempty"`
 			CommitSha string `json:"commitSha"`
 			Completed *struct {
@@ -3339,14 +5100,14 @@ func (r GetVercelCiInvocationTreeResponse) GetJSON200() *struct {
 			// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 			RaisedToStop *struct {
 				RaisedAt float32 `json:"raisedAt"`
-				RaisedBy struct {
-					UserId string `json:"userId"`
-				} `json:"raisedBy"`
+
+				// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RaisedBy GetVercelCiInvocationTree200JSONResponseBody_Invocation_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 			} `json:"raisedToStop,omitempty"`
 			RequestedAt float32 `json:"requestedAt"`
-			RequestedBy struct {
-				UserId string `json:"userId"`
-			} `json:"requestedBy"`
+
+			// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+			RequestedBy GetVercelCiInvocationTree200JSONResponseBody_Invocation_Cancellation_RequestedBy `json:"requestedBy"`
 		} `json:"cancellation,omitempty"`
 		CommitSha string `json:"commitSha"`
 		Completed *struct {
@@ -5092,6 +6853,7 @@ type CreateProjectResponse struct {
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -5496,6 +7258,7 @@ type CreateProjectResponse struct {
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`
@@ -6728,6 +8491,7 @@ type CreateProjectResponse struct {
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`
@@ -6879,6 +8643,7 @@ func (r CreateProjectResponse) GetJSON200() *struct {
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`
@@ -7283,6 +9048,7 @@ func (r CreateProjectResponse) GetJSON200() *struct {
 			Plan                *string   `json:"plan,omitempty"`
 			Project             string    `json:"project"`
 			ProjectId           string    `json:"project_id"`
+			ProjectTier         *string   `json:"project_tier,omitempty"`
 			Scope               string    `json:"scope"`
 			Sub                 string    `json:"sub"`
 		} `json:"oidcTokenClaims,omitempty"`
@@ -8515,6 +10281,7 @@ func (r CreateProjectResponse) GetJSON200() *struct {
 			Plan                *string   `json:"plan,omitempty"`
 			Project             string    `json:"project"`
 			ProjectId           string    `json:"project_id"`
+			ProjectTier         *string   `json:"project_tier,omitempty"`
 			Scope               string    `json:"scope"`
 			Sub                 string    `json:"sub"`
 		} `json:"oidcTokenClaims,omitempty"`
@@ -8957,6 +10724,7 @@ type CancelDeploymentResponse struct {
 			Plan                *string   `json:"plan,omitempty"`
 			Project             string    `json:"project"`
 			ProjectId           string    `json:"project_id"`
+			ProjectTier         *string   `json:"project_tier,omitempty"`
 			Scope               string    `json:"scope"`
 			Sub                 string    `json:"sub"`
 		} `json:"oidcTokenClaims,omitempty"`
@@ -9459,6 +11227,7 @@ func (r CancelDeploymentResponse) GetJSON200() *struct {
 		Plan                *string   `json:"plan,omitempty"`
 		Project             string    `json:"project"`
 		ProjectId           string    `json:"project_id"`
+		ProjectTier         *string   `json:"project_tier,omitempty"`
 		Scope               string    `json:"scope"`
 		Sub                 string    `json:"sub"`
 	} `json:"oidcTokenClaims,omitempty"`
@@ -13706,14 +15475,14 @@ type ListVercelCiInvocationsResponse struct {
 				// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 				RaisedToStop *struct {
 					RaisedAt float32 `json:"raisedAt"`
-					RaisedBy struct {
-						UserId string `json:"userId"`
-					} `json:"raisedBy"`
+
+					// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RaisedBy ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 				} `json:"raisedToStop,omitempty"`
 				RequestedAt float32 `json:"requestedAt"`
-				RequestedBy struct {
-					UserId string `json:"userId"`
-				} `json:"requestedBy"`
+
+				// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RequestedBy ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_RequestedBy `json:"requestedBy"`
 			} `json:"cancellation,omitempty"`
 			CommitSha string `json:"commitSha"`
 			Completed *struct {
@@ -13812,14 +15581,14 @@ func (r ListVercelCiInvocationsResponse) GetJSON200() *struct {
 			// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
 			RaisedToStop *struct {
 				RaisedAt float32 `json:"raisedAt"`
-				RaisedBy struct {
-					UserId string `json:"userId"`
-				} `json:"raisedBy"`
+
+				// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RaisedBy ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
 			} `json:"raisedToStop,omitempty"`
 			RequestedAt float32 `json:"requestedAt"`
-			RequestedBy struct {
-				UserId string `json:"userId"`
-			} `json:"requestedBy"`
+
+			// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+			RequestedBy ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_RequestedBy `json:"requestedBy"`
 		} `json:"cancellation,omitempty"`
 		CommitSha string `json:"commitSha"`
 		Completed *struct {
@@ -18284,6 +20053,7 @@ type GetProjectResponse struct {
 					Plan                *string   `json:"plan,omitempty"`
 					Project             string    `json:"project"`
 					ProjectId           string    `json:"project_id"`
+					ProjectTier         *string   `json:"project_tier,omitempty"`
 					Scope               string    `json:"scope"`
 					Sub                 string    `json:"sub"`
 				} `json:"oidcTokenClaims,omitempty"`
@@ -18699,6 +20469,7 @@ type GetProjectResponse struct {
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`
@@ -19931,6 +21702,7 @@ type GetProjectResponse struct {
 				Plan                *string   `json:"plan,omitempty"`
 				Project             string    `json:"project"`
 				ProjectId           string    `json:"project_id"`
+				ProjectTier         *string   `json:"project_tier,omitempty"`
 				Scope               string    `json:"scope"`
 				Sub                 string    `json:"sub"`
 			} `json:"oidcTokenClaims,omitempty"`

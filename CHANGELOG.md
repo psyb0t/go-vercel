@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.51.0, 2026-12-16
+
+- Breaking: the blob store calls take a new params argument. `Client.CreateStorageStoresBlob`, `CreateStorageStoresBlobWithBody`, `DeleteStorageStoresBlobById` and their `ClientWithResponses` and interface counterparts now take `*CreateStorageStoresBlobParams` or `*DeleteStorageStoresBlobByIdParams`. Both params types are new.
+- Breaking: the numbered `UserEventPayload` types were renumbered again, so about 2800 identifiers moved or were removed. This includes `UserEventPayload534.Set` and `UserEventPayload534.UnmarshalJSON`. `UserEventPayload536.Set` and `UserEventPayload536.UnmarshalJSON` are new, and `UserEvent_Payload` gains `FromUserEventPayload588`, `FromUserEventPayload589`, `MergeUserEventPayload588` and `MergeUserEventPayload589`.
+- Breaking: the project response bodies change their inline struct types. This affects `GetProjectResponse.JSON200`, `CreateProjectResponse.JSON200`, `DeleteProjectAvatarResponse.JSON200`, `GetProjects200JSONResponseBody0`, `GetProjects200JSONResponseBody1.Projects` and `GetProjects200JSONResponseBody2.Projects`.
+- Breaking: the inline `JSON200` and `GetJSON200` types change on `CancelDeploymentResponse`, `GetMicrofrontendsInGroupResponse`, `GetVercelCiInvocationResponse`, `GetVercelCiInvocationTreeResponse`, `ListVercelCiInvocationAttemptsResponse` and `ListVercelCiInvocationsResponse`.
+- Breaking: `OidcTokenClaims` changes type on `CreateDeployment200JSONResponseBody1`, `GetDeployment200JSONResponseBody1` and `GetDeployment200JSONResponseBody2`.
+- Added a `StaticIp` field with `...StaticIpTrue` and `...StaticIpFalse` constants on log drain delivery types, for example `CreateDrain200JSONResponseBody0Delivery0.StaticIp` and `GetAllLogDrains200JSONResponseBody1Drains0Delivery0.StaticIp`.
+- Added `LastAuthenticatedAt` to `AuthTokenScopes0` and `AuthTokenScopes1`, and a `read-write:blob` permission constant on `UserEventPayload391Permissions`.
+
 ## v0.50.0, 2026-12-15
 
 - Breaking: the numbered `UserEventPayload` types were renumbered again, so fields and types moved between numbers. `UserEventPayload555.SharedWithTeamId`, `UserEventPayload555.SharedWithTeamSlug`, `UserEventPayload557.Public`, `UserEventPayload558.RemovedTeamIds`, `UserEventPayload559.ChatId`, `UserEventPayload562.Next` and `UserEventPayload564.Decision` are removed, along with their related constants and `UserEventPayload562Next0`, `UserEventPayload562Previous0` and similar types.

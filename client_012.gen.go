@@ -10,6 +10,699 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// EditRedirectParams defines parameters for EditRedirect.
+type EditRedirectParams struct {
+	ProjectId string `form:"projectId" json:"projectId"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// EditRedirect200JSONResponseBodyVersionIsLive defines parameters for EditRedirect.
+type EditRedirect200JSONResponseBodyVersionIsLive bool
+
+// EditRedirect200JSONResponseBodyVersionIsStaging defines parameters for EditRedirect.
+type EditRedirect200JSONResponseBodyVersionIsStaging bool
+
+// StageRedirectsJSONBody defines parameters for StageRedirects.
+type StageRedirectsJSONBody struct {
+	Name      *string `json:"name,omitempty"`
+	Overwrite *bool   `json:"overwrite,omitempty"`
+	ProjectId string  `json:"projectId"`
+	Redirects *[]struct {
+		CaseSensitive       *bool                                        `json:"caseSensitive,omitempty"`
+		Destination         string                                       `json:"destination"`
+		Permanent           *bool                                        `json:"permanent,omitempty"`
+		PreserveQueryParams *bool                                        `json:"preserveQueryParams,omitempty"`
+		Query               *bool                                        `json:"query,omitempty"`
+		Source              string                                       `json:"source"`
+		StatusCode          *StageRedirectsJSONBody_Redirects_StatusCode `json:"statusCode,omitempty"`
+	} `json:"redirects,omitempty"`
+	TeamId string `json:"teamId"`
+}
+
+// StageRedirectsParams defines parameters for StageRedirects.
+type StageRedirectsParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// StageRedirectsJSONBodyRedirectsStatusCode0 defines parameters for StageRedirects.
+type StageRedirectsJSONBodyRedirectsStatusCode0 = float32
+
+// StageRedirectsJSONBodyRedirectsStatusCode1 defines parameters for StageRedirects.
+type StageRedirectsJSONBodyRedirectsStatusCode1 = string
+
+// StageRedirectsJSONBody_Redirects_StatusCode defines parameters for StageRedirects.
+type StageRedirectsJSONBody_Redirects_StatusCode struct {
+	union json.RawMessage
+}
+
+// StageRedirects200JSONResponseBodyVersionIsLive defines parameters for StageRedirects.
+type StageRedirects200JSONResponseBodyVersionIsLive bool
+
+// StageRedirects200JSONResponseBodyVersionIsStaging defines parameters for StageRedirects.
+type StageRedirects200JSONResponseBodyVersionIsStaging bool
+
+// RestoreRedirectsJSONBody defines parameters for RestoreRedirects.
+type RestoreRedirectsJSONBody struct {
+	Name *string `json:"name,omitempty"`
+
+	// Redirects The redirects to restore. The source of the redirect is used to match the redirect to restore.
+	Redirects []string `json:"redirects"`
+}
+
+// RestoreRedirectsParams defines parameters for RestoreRedirects.
+type RestoreRedirectsParams struct {
+	ProjectId string `form:"projectId" json:"projectId"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// RestoreRedirects200JSONResponseBodyVersionIsLive defines parameters for RestoreRedirects.
+type RestoreRedirects200JSONResponseBodyVersionIsLive bool
+
+// RestoreRedirects200JSONResponseBodyVersionIsStaging defines parameters for RestoreRedirects.
+type RestoreRedirects200JSONResponseBodyVersionIsStaging bool
+
+// GetVersionsParams defines parameters for GetVersions.
+type GetVersionsParams struct {
+	ProjectId string `form:"projectId" json:"projectId"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetVersions200JSONResponseBodyVersionsIsLive defines parameters for GetVersions.
+type GetVersions200JSONResponseBodyVersionsIsLive bool
+
+// GetVersions200JSONResponseBodyVersionsIsStaging defines parameters for GetVersions.
+type GetVersions200JSONResponseBodyVersionsIsStaging bool
+
+// UpdateVersionJSONBody defines parameters for UpdateVersion.
+type UpdateVersionJSONBody struct {
+	Action UpdateVersionJSONBodyAction `json:"action"`
+	Id     string                      `json:"id"`
+	Name   *string                     `json:"name,omitempty"`
+}
+
+// UpdateVersionParams defines parameters for UpdateVersion.
+type UpdateVersionParams struct {
+	ProjectId string `form:"projectId" json:"projectId"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateVersionJSONBodyAction defines parameters for UpdateVersion.
+type UpdateVersionJSONBodyAction string
+
+// UpdateVersion200JSONResponseBodyVersionIsLive defines parameters for UpdateVersion.
+type UpdateVersion200JSONResponseBodyVersionIsLive bool
+
+// UpdateVersion200JSONResponseBodyVersionIsStaging defines parameters for UpdateVersion.
+type UpdateVersion200JSONResponseBodyVersionIsStaging bool
+
+// CreateConnectorAuthorizationRequestJSONBody defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBody struct {
+	AdditionalParams     *map[string]string                                                       `json:"additionalParams,omitempty"`
+	Audience             *[]string                                                                `json:"audience,omitempty"`
+	AuthorizationDetails *[]CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item `json:"authorizationDetails,omitempty"`
+	DeviceCode           *bool                                                                    `json:"deviceCode,omitempty"`
+	ExpiresInMs          *float32                                                                 `json:"expiresInMs,omitempty"`
+	InstallationId       *string                                                                  `json:"installationId,omitempty"`
+	Prompt               *string                                                                  `json:"prompt,omitempty"`
+	Resources            *[]string                                                                `json:"resources,omitempty"`
+	ReturnUrl            *string                                                                  `json:"returnUrl,omitempty"`
+	Scopes               *[]string                                                                `json:"scopes,omitempty"`
+	Subject              *CreateConnectorAuthorizationRequestJSONBody_Subject                     `json:"subject,omitempty"`
+	ValidityBufferMs     *float32                                                                 `json:"validityBufferMs,omitempty"`
+	Webhook              *string                                                                  `json:"webhook,omitempty"`
+}
+
+// CreateConnectorAuthorizationRequestParams defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBody_AuthorizationDetails_Item struct {
+	Type                 *string                `json:"type,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// CreateConnectorAuthorizationRequestJSONBodySubject0 defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBodySubject0 struct {
+	Type                 CreateConnectorAuthorizationRequestJSONBodySubject0Type `json:"type"`
+	AdditionalProperties map[string]interface{}                                  `json:"-"`
+}
+
+// CreateConnectorAuthorizationRequestJSONBodySubject0Type defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBodySubject0Type string
+
+// CreateConnectorAuthorizationRequestJSONBodySubject1 defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBodySubject1 struct {
+	Id                   *string                                                 `json:"id,omitempty"`
+	Issuer               *string                                                 `json:"issuer,omitempty"`
+	Type                 CreateConnectorAuthorizationRequestJSONBodySubject1Type `json:"type"`
+	AdditionalProperties map[string]interface{}                                  `json:"-"`
+}
+
+// CreateConnectorAuthorizationRequestJSONBodySubject1Type defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBodySubject1Type string
+
+// CreateConnectorAuthorizationRequestJSONBodySubject2 defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBodySubject2 struct {
+	AdditionalClaims     *map[string]interface{}                                 `json:"additionalClaims,omitempty"`
+	Aud                  *string                                                 `json:"aud,omitempty"`
+	Iss                  *string                                                 `json:"iss,omitempty"`
+	Sub                  *string                                                 `json:"sub,omitempty"`
+	Type                 CreateConnectorAuthorizationRequestJSONBodySubject2Type `json:"type"`
+	AdditionalProperties map[string]interface{}                                  `json:"-"`
+}
+
+// CreateConnectorAuthorizationRequestJSONBodySubject2Type defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBodySubject2Type string
+
+// CreateConnectorAuthorizationRequestJSONBodySubject3 defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBodySubject3 struct {
+	Token string                                                  `json:"token"`
+	Type  CreateConnectorAuthorizationRequestJSONBodySubject3Type `json:"type"`
+}
+
+// CreateConnectorAuthorizationRequestJSONBodySubject3Type defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBodySubject3Type string
+
+// CreateConnectorAuthorizationRequestJSONBodySubject4 defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBodySubject4 struct {
+	Type                 string                 `json:"type"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// CreateConnectorAuthorizationRequestJSONBody_Subject defines parameters for CreateConnectorAuthorizationRequest.
+type CreateConnectorAuthorizationRequestJSONBody_Subject struct {
+	union json.RawMessage
+}
+
+// CreateConnectorParams defines parameters for CreateConnector.
+type CreateConnectorParams struct {
+	// TeamId The team ID that scopes the request. Do not send it with slug. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// DeleteConnectorParams defines parameters for DeleteConnector.
+type DeleteConnectorParams struct {
+	// TeamId The team ID that scopes the request. Do not send it with slug. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetConnectorParams defines parameters for GetConnector.
+type GetConnectorParams struct {
+	// TeamId The team ID that scopes the request. Do not send it with slug. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// EjectManagedConnectorParams defines parameters for EjectManagedConnector.
+type EjectManagedConnectorParams struct {
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// DeleteConnectorProjectConnectionParams defines parameters for DeleteConnectorProjectConnection.
+type DeleteConnectorProjectConnectionParams struct {
+	// TeamId The team ID that scopes the request. Do not send it with slug. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetConnectorProjectConnectionParams defines parameters for GetConnectorProjectConnection.
+type GetConnectorProjectConnectionParams struct {
+	// TeamId The team ID that scopes the request. Do not send it with slug. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpsertConnectorProjectConnectionParams defines parameters for UpsertConnectorProjectConnection.
+type UpsertConnectorProjectConnectionParams struct {
+	// TeamId The team ID that scopes the request. Do not send it with slug. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// DisconnectConnectorProjectEnvironmentParams defines parameters for DisconnectConnectorProjectEnvironment.
+type DisconnectConnectorProjectEnvironmentParams struct {
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+}
+
+// DisconnectConnectorProjectEnvironmentParamsEnvironment0 defines parameters for DisconnectConnectorProjectEnvironment.
+type DisconnectConnectorProjectEnvironmentParamsEnvironment0 = string
+
+// DisconnectConnectorProjectEnvironmentParamsEnvironment1 defines parameters for DisconnectConnectorProjectEnvironment.
+type DisconnectConnectorProjectEnvironmentParamsEnvironment1 = string
+
+// ReplaceConnectorTriggerDestinationsParams defines parameters for ReplaceConnectorTriggerDestinations.
+type ReplaceConnectorTriggerDestinationsParams struct {
+	// TeamId The team ID that scopes the request. Do not send it with slug. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ListNetworksParams defines parameters for ListNetworks.
+type ListNetworksParams struct {
+	// IncludeHostedZones Whether to include Hosted Zones in the response
+	IncludeHostedZones *bool `form:"includeHostedZones,omitempty" json:"includeHostedZones,omitempty"`
+
+	// IncludePeeringConnections Whether to include VPC Peering connections in the response
+	IncludePeeringConnections *bool `form:"includePeeringConnections,omitempty" json:"includePeeringConnections,omitempty"`
+
+	// IncludeProjects Whether to include projects in the response
+	IncludeProjects *bool `form:"includeProjects,omitempty" json:"includeProjects,omitempty"`
+
+	// Search The query to use as a filter for returned networks
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateNetworkJSONBody defines parameters for CreateNetwork.
+type CreateNetworkJSONBody struct {
+	AwsAvailabilityZoneIds *[]string `json:"awsAvailabilityZoneIds,omitempty"`
+
+	// Cidr The CIDR block of the network
+	//
+	// Example: 192.168.0.0/16
+	Cidr string `json:"cidr"`
+
+	// Name The name of the network
+	Name string `json:"name"`
+
+	// Region The region where the network will be created
+	//
+	// Example: iad1
+	Region string `json:"region"`
+}
+
+// CreateNetworkParams defines parameters for CreateNetwork.
+type CreateNetworkParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// DeleteNetworkParams defines parameters for DeleteNetwork.
+type DeleteNetworkParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ReadNetworkParams defines parameters for ReadNetwork.
+type ReadNetworkParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateNetworkJSONBody defines parameters for UpdateNetwork.
+type UpdateNetworkJSONBody struct {
+	// Name The name of the Secure Compute network
+	Name string `json:"name"`
+}
+
+// UpdateNetworkParams defines parameters for UpdateNetwork.
+type UpdateNetworkParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetConnectorTokenJSONBody defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBody struct {
+	Audience             *[]string                                              `json:"audience,omitempty"`
+	AuthorizationDetails *[]GetConnectorTokenJSONBody_AuthorizationDetails_Item `json:"authorizationDetails,omitempty"`
+	InstallationId       *string                                                `json:"installationId,omitempty"`
+	Resources            *[]string                                              `json:"resources,omitempty"`
+	Scopes               *[]string                                              `json:"scopes,omitempty"`
+	Subject              *GetConnectorTokenJSONBody_Subject                     `json:"subject,omitempty"`
+	ValidityBufferMs     *float32                                               `json:"validityBufferMs,omitempty"`
+}
+
+// GetConnectorTokenParams defines parameters for GetConnectorToken.
+type GetConnectorTokenParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetConnectorTokenJSONBody_AuthorizationDetails_Item defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBody_AuthorizationDetails_Item struct {
+	Type                 *string                `json:"type,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// GetConnectorTokenJSONBodySubject0 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject0 struct {
+	Type                 GetConnectorTokenJSONBodySubject0Type `json:"type"`
+	AdditionalProperties map[string]interface{}                `json:"-"`
+}
+
+// GetConnectorTokenJSONBodySubject0Type defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject0Type string
+
+// GetConnectorTokenJSONBodySubject1 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject1 struct {
+	Id                   *string                               `json:"id,omitempty"`
+	Issuer               *string                               `json:"issuer,omitempty"`
+	Type                 GetConnectorTokenJSONBodySubject1Type `json:"type"`
+	AdditionalProperties map[string]interface{}                `json:"-"`
+}
+
+// GetConnectorTokenJSONBodySubject1Type defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject1Type string
+
+// GetConnectorTokenJSONBodySubject2 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject2 struct {
+	AdditionalClaims     *map[string]interface{}               `json:"additionalClaims,omitempty"`
+	Aud                  *string                               `json:"aud,omitempty"`
+	Iss                  *string                               `json:"iss,omitempty"`
+	Sub                  *string                               `json:"sub,omitempty"`
+	Type                 GetConnectorTokenJSONBodySubject2Type `json:"type"`
+	AdditionalProperties map[string]interface{}                `json:"-"`
+}
+
+// GetConnectorTokenJSONBodySubject2Type defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject2Type string
+
+// GetConnectorTokenJSONBodySubject3 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject3 struct {
+	Token string                                `json:"token"`
+	Type  GetConnectorTokenJSONBodySubject3Type `json:"type"`
+}
+
+// GetConnectorTokenJSONBodySubject3Type defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject3Type string
+
+// GetConnectorTokenJSONBodySubject4 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject4 struct {
+	Type                 string                 `json:"type"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// GetConnectorTokenJSONBody_Subject defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBody_Subject struct {
+	union json.RawMessage
+}
+
+// GetAllChecksParams defines parameters for GetAllChecks.
+type GetAllChecksParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetAllChecks200JSONResponseBodyChecksBlocking defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksBlocking bool
+
+// GetAllChecks200JSONResponseBodyChecksConclusion defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksConclusion string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsCLSSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsCLSSource string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsFCPSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsFCPSource string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsLCPSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsLCPSource string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsTBTSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsTBTSource string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsVirtualExperienceScoreSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsVirtualExperienceScoreSource string
+
+// GetAllChecks200JSONResponseBodyChecksRerequestable defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksRerequestable bool
+
+// GetAllChecks200JSONResponseBodyChecksStatus defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksStatus string
+
+// CreateCheckJSONBody defines parameters for CreateCheck.
+type CreateCheckJSONBody struct {
+	// Blocking Whether the check should block a deployment from succeeding
+	//
+	// Example: true
+	Blocking bool `json:"blocking"`
+
+	// DetailsUrl URL to display for further details
+	//
+	// Example: http://example.com
+	DetailsUrl *string `json:"detailsUrl,omitempty"`
+
+	// ExternalId An identifier that can be used as an external reference
+	//
+	// Example: 1234abc
+	ExternalId *string `json:"externalId,omitempty"`
+
+	// Name The name of the check being created
+	//
+	// Example: Performance Check
+	Name string `json:"name"`
+
+	// Path Path of the page that is being checked
+	//
+	// Example: /
+	Path *string `json:"path,omitempty"`
+
+	// Rerequestable Whether a user should be able to request for the check to be rerun if it fails
+	//
+	// Example: true
+	Rerequestable *bool `json:"rerequestable,omitempty"`
+}
+
+// CreateCheckParams defines parameters for CreateCheck.
+type CreateCheckParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateCheck200JSONResponseBodyBlocking defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyBlocking bool
+
+// CreateCheck200JSONResponseBodyConclusion defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyConclusion string
+
+// CreateCheck200JSONResponseBodyOutputMetricsCLSSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsCLSSource string
+
+// CreateCheck200JSONResponseBodyOutputMetricsFCPSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsFCPSource string
+
+// CreateCheck200JSONResponseBodyOutputMetricsLCPSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsLCPSource string
+
+// CreateCheck200JSONResponseBodyOutputMetricsTBTSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsTBTSource string
+
+// CreateCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource string
+
+// CreateCheck200JSONResponseBodyRerequestable defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyRerequestable bool
+
+// CreateCheck200JSONResponseBodyStatus defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyStatus string
+
+// GetCheckParams defines parameters for GetCheck.
+type GetCheckParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetCheck200JSONResponseBodyBlocking defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyBlocking bool
+
+// GetCheck200JSONResponseBodyConclusion defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyConclusion string
+
+// GetCheck200JSONResponseBodyOutputMetricsCLSSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsCLSSource string
+
+// GetCheck200JSONResponseBodyOutputMetricsFCPSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsFCPSource string
+
+// GetCheck200JSONResponseBodyOutputMetricsLCPSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsLCPSource string
+
+// GetCheck200JSONResponseBodyOutputMetricsTBTSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsTBTSource string
+
+// GetCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource string
+
+// GetCheck200JSONResponseBodyRerequestable defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyRerequestable bool
+
+// GetCheck200JSONResponseBodyStatus defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyStatus string
+
+// UpdateCheckJSONBody defines parameters for UpdateCheck.
+type UpdateCheckJSONBody struct {
+	// Conclusion The result of the check being run
+	Conclusion interface{} `json:"conclusion,omitempty"`
+
+	// DetailsUrl A URL a user may visit to see more information about the check
+	//
+	// Example: https://example.com/check/run/1234abc
+	DetailsUrl *string `json:"detailsUrl,omitempty"`
+
+	// ExternalId An identifier that can be used as an external reference
+	//
+	// Example: 1234abc
+	ExternalId *string `json:"externalId,omitempty"`
+
+	// Name The name of the check being created
+	//
+	// Example: Performance Check
+	Name *string `json:"name,omitempty"`
+
+	// Output The results of the check Run
+	Output *struct {
+		// Metrics Metrics about the page
+		Metrics *struct {
+			CLS struct {
+				// PreviousValue Previous Cumulative Layout Shift value to display a delta
+				//
+				// Example: 2
+				PreviousValue *float32                                  `json:"previousValue,omitempty"`
+				Source        UpdateCheckJSONBodyOutputMetricsCLSSource `json:"source"`
+
+				// Value Cumulative Layout Shift value
+				//
+				// Example: 4
+				Value *float32 `json:"value"`
+			} `json:"CLS"`
+			FCP struct {
+				// PreviousValue Previous First Contentful Paint value to display a delta
+				//
+				// Example: 900
+				PreviousValue *float32                                  `json:"previousValue,omitempty"`
+				Source        UpdateCheckJSONBodyOutputMetricsFCPSource `json:"source"`
+
+				// Value First Contentful Paint value
+				//
+				// Example: 1200
+				Value *float32 `json:"value"`
+			} `json:"FCP"`
+			LCP struct {
+				// PreviousValue Previous Largest Contentful Paint value to display a delta
+				//
+				// Example: 1000
+				PreviousValue *float32                                  `json:"previousValue,omitempty"`
+				Source        UpdateCheckJSONBodyOutputMetricsLCPSource `json:"source"`
+
+				// Value Largest Contentful Paint value
+				//
+				// Example: 1200
+				Value *float32 `json:"value"`
+			} `json:"LCP"`
+			TBT struct {
+				// PreviousValue Previous Total Blocking Time value to display a delta
+				//
+				// Example: 3500
+				PreviousValue *float32    `json:"previousValue,omitempty"`
+				Source        interface{} `json:"source"`
+
+				// Value Total Blocking Time value
+				//
+				// Example: 3000
+				Value *float32 `json:"value"`
+			} `json:"TBT"`
+			VirtualExperienceScore *struct {
+				// PreviousValue A previous Virtual Experience Score value to display a delta, between 0 and 100
+				//
+				// Example: 35
+				PreviousValue *int        `json:"previousValue,omitempty"`
+				Source        interface{} `json:"source"`
+
+				// Value The calculated Virtual Experience Score value, between 0 and 100
+				//
+				// Example: 30
+				Value *int `json:"value"`
+			} `json:"virtualExperienceScore,omitempty"`
+		} `json:"metrics,omitempty"`
+	} `json:"output,omitempty"`
+
+	// Path Path of the page that is being checked
+	//
+	// Example: /
+	Path *string `json:"path,omitempty"`
+
+	// Status The current status of the check
+	Status interface{} `json:"status,omitempty"`
+}
+
 // UpdateCheckParams defines parameters for UpdateCheck.
 type UpdateCheckParams struct {
 	// TeamId The Team identifier to perform the request on behalf of.
@@ -368,7 +1061,10 @@ type GetDrains200JSONResponseBodyDrains0Delivery0 struct {
 	Endpoint    string                                                   `json:"endpoint"`
 	Headers     map[string]string                                        `json:"headers"`
 	Secret      *GetDrains200JSONResponseBody_Drains_0_Delivery_0_Secret `json:"secret,omitempty"`
-	Type        GetDrains200JSONResponseBodyDrains0Delivery0Type         `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+	StaticIp *GetDrains200JSONResponseBodyDrains0Delivery0StaticIp `json:"staticIp,omitempty"`
+	Type     GetDrains200JSONResponseBodyDrains0Delivery0Type      `json:"type"`
 }
 
 // GetDrains200JSONResponseBodyDrains0Delivery0Auth0 defines parameters for GetDrains.
@@ -433,6 +1129,9 @@ type GetDrains200JSONResponseBody_Drains_0_Delivery_0_Secret struct {
 	union json.RawMessage
 }
 
+// GetDrains200JSONResponseBodyDrains0Delivery0StaticIp defines parameters for GetDrains.
+type GetDrains200JSONResponseBodyDrains0Delivery0StaticIp bool
+
 // GetDrains200JSONResponseBodyDrains0Delivery0Type defines parameters for GetDrains.
 type GetDrains200JSONResponseBodyDrains0Delivery0Type string
 
@@ -445,7 +1144,10 @@ type GetDrains200JSONResponseBodyDrains0Delivery1 struct {
 	} `json:"endpoint"`
 	Headers map[string]string                                        `json:"headers"`
 	Secret  *GetDrains200JSONResponseBody_Drains_0_Delivery_1_Secret `json:"secret,omitempty"`
-	Type    GetDrains200JSONResponseBodyDrains0Delivery1Type         `json:"type"`
+
+	// StaticIp See {@link DrainDeliveryHttp.staticIp}.
+	StaticIp *GetDrains200JSONResponseBodyDrains0Delivery1StaticIp `json:"staticIp,omitempty"`
+	Type     GetDrains200JSONResponseBodyDrains0Delivery1Type      `json:"type"`
 }
 
 // GetDrains200JSONResponseBodyDrains0Delivery1Auth0 defines parameters for GetDrains.
@@ -506,6 +1208,9 @@ type GetDrains200JSONResponseBodyDrains0Delivery1Secret1Kind string
 type GetDrains200JSONResponseBody_Drains_0_Delivery_1_Secret struct {
 	union json.RawMessage
 }
+
+// GetDrains200JSONResponseBodyDrains0Delivery1StaticIp defines parameters for GetDrains.
+type GetDrains200JSONResponseBodyDrains0Delivery1StaticIp bool
 
 // GetDrains200JSONResponseBodyDrains0Delivery1Type defines parameters for GetDrains.
 type GetDrains200JSONResponseBodyDrains0Delivery1Type string
@@ -746,7 +1451,10 @@ type GetDrains200JSONResponseBodyDrains1Delivery0 struct {
 	Endpoint    string                                                   `json:"endpoint"`
 	Headers     map[string]string                                        `json:"headers"`
 	Secret      *GetDrains200JSONResponseBody_Drains_1_Delivery_0_Secret `json:"secret,omitempty"`
-	Type        GetDrains200JSONResponseBodyDrains1Delivery0Type         `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+	StaticIp *GetDrains200JSONResponseBodyDrains1Delivery0StaticIp `json:"staticIp,omitempty"`
+	Type     GetDrains200JSONResponseBodyDrains1Delivery0Type      `json:"type"`
 }
 
 // GetDrains200JSONResponseBodyDrains1Delivery0Auth0 defines parameters for GetDrains.
@@ -811,6 +1519,9 @@ type GetDrains200JSONResponseBody_Drains_1_Delivery_0_Secret struct {
 	union json.RawMessage
 }
 
+// GetDrains200JSONResponseBodyDrains1Delivery0StaticIp defines parameters for GetDrains.
+type GetDrains200JSONResponseBodyDrains1Delivery0StaticIp bool
+
 // GetDrains200JSONResponseBodyDrains1Delivery0Type defines parameters for GetDrains.
 type GetDrains200JSONResponseBodyDrains1Delivery0Type string
 
@@ -823,7 +1534,10 @@ type GetDrains200JSONResponseBodyDrains1Delivery1 struct {
 	} `json:"endpoint"`
 	Headers map[string]string                                        `json:"headers"`
 	Secret  *GetDrains200JSONResponseBody_Drains_1_Delivery_1_Secret `json:"secret,omitempty"`
-	Type    GetDrains200JSONResponseBodyDrains1Delivery1Type         `json:"type"`
+
+	// StaticIp See {@link DrainDeliveryHttp.staticIp}.
+	StaticIp *GetDrains200JSONResponseBodyDrains1Delivery1StaticIp `json:"staticIp,omitempty"`
+	Type     GetDrains200JSONResponseBodyDrains1Delivery1Type      `json:"type"`
 }
 
 // GetDrains200JSONResponseBodyDrains1Delivery1Auth0 defines parameters for GetDrains.
@@ -884,6 +1598,9 @@ type GetDrains200JSONResponseBodyDrains1Delivery1Secret1Kind string
 type GetDrains200JSONResponseBody_Drains_1_Delivery_1_Secret struct {
 	union json.RawMessage
 }
+
+// GetDrains200JSONResponseBodyDrains1Delivery1StaticIp defines parameters for GetDrains.
+type GetDrains200JSONResponseBodyDrains1Delivery1StaticIp bool
 
 // GetDrains200JSONResponseBodyDrains1Delivery1Type defines parameters for GetDrains.
 type GetDrains200JSONResponseBodyDrains1Delivery1Type string
@@ -1394,7 +2111,10 @@ type CreateDrain200JSONResponseBody0Delivery0 struct {
 	Endpoint    string                                               `json:"endpoint"`
 	Headers     map[string]string                                    `json:"headers"`
 	Secret      *CreateDrain200JSONResponseBody_0_Delivery_0_Secret  `json:"secret,omitempty"`
-	Type        CreateDrain200JSONResponseBody0Delivery0Type         `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+	StaticIp *CreateDrain200JSONResponseBody0Delivery0StaticIp `json:"staticIp,omitempty"`
+	Type     CreateDrain200JSONResponseBody0Delivery0Type      `json:"type"`
 }
 
 // CreateDrain200JSONResponseBody0Delivery0Auth0 defines parameters for CreateDrain.
@@ -1459,6 +2179,9 @@ type CreateDrain200JSONResponseBody_0_Delivery_0_Secret struct {
 	union json.RawMessage
 }
 
+// CreateDrain200JSONResponseBody0Delivery0StaticIp defines parameters for CreateDrain.
+type CreateDrain200JSONResponseBody0Delivery0StaticIp bool
+
 // CreateDrain200JSONResponseBody0Delivery0Type defines parameters for CreateDrain.
 type CreateDrain200JSONResponseBody0Delivery0Type string
 
@@ -1471,7 +2194,10 @@ type CreateDrain200JSONResponseBody0Delivery1 struct {
 	} `json:"endpoint"`
 	Headers map[string]string                                   `json:"headers"`
 	Secret  *CreateDrain200JSONResponseBody_0_Delivery_1_Secret `json:"secret,omitempty"`
-	Type    CreateDrain200JSONResponseBody0Delivery1Type        `json:"type"`
+
+	// StaticIp See {@link DrainDeliveryHttp.staticIp}.
+	StaticIp *CreateDrain200JSONResponseBody0Delivery1StaticIp `json:"staticIp,omitempty"`
+	Type     CreateDrain200JSONResponseBody0Delivery1Type      `json:"type"`
 }
 
 // CreateDrain200JSONResponseBody0Delivery1Auth0 defines parameters for CreateDrain.
@@ -1532,6 +2258,9 @@ type CreateDrain200JSONResponseBody0Delivery1Secret1Kind string
 type CreateDrain200JSONResponseBody_0_Delivery_1_Secret struct {
 	union json.RawMessage
 }
+
+// CreateDrain200JSONResponseBody0Delivery1StaticIp defines parameters for CreateDrain.
+type CreateDrain200JSONResponseBody0Delivery1StaticIp bool
 
 // CreateDrain200JSONResponseBody0Delivery1Type defines parameters for CreateDrain.
 type CreateDrain200JSONResponseBody0Delivery1Type string
@@ -1772,7 +2501,10 @@ type CreateDrain200JSONResponseBody1Delivery0 struct {
 	Endpoint    string                                               `json:"endpoint"`
 	Headers     map[string]string                                    `json:"headers"`
 	Secret      *CreateDrain200JSONResponseBody_1_Delivery_0_Secret  `json:"secret,omitempty"`
-	Type        CreateDrain200JSONResponseBody1Delivery0Type         `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+	StaticIp *CreateDrain200JSONResponseBody1Delivery0StaticIp `json:"staticIp,omitempty"`
+	Type     CreateDrain200JSONResponseBody1Delivery0Type      `json:"type"`
 }
 
 // CreateDrain200JSONResponseBody1Delivery0Auth0 defines parameters for CreateDrain.
@@ -1837,6 +2569,9 @@ type CreateDrain200JSONResponseBody_1_Delivery_0_Secret struct {
 	union json.RawMessage
 }
 
+// CreateDrain200JSONResponseBody1Delivery0StaticIp defines parameters for CreateDrain.
+type CreateDrain200JSONResponseBody1Delivery0StaticIp bool
+
 // CreateDrain200JSONResponseBody1Delivery0Type defines parameters for CreateDrain.
 type CreateDrain200JSONResponseBody1Delivery0Type string
 
@@ -1849,7 +2584,10 @@ type CreateDrain200JSONResponseBody1Delivery1 struct {
 	} `json:"endpoint"`
 	Headers map[string]string                                   `json:"headers"`
 	Secret  *CreateDrain200JSONResponseBody_1_Delivery_1_Secret `json:"secret,omitempty"`
-	Type    CreateDrain200JSONResponseBody1Delivery1Type        `json:"type"`
+
+	// StaticIp See {@link DrainDeliveryHttp.staticIp}.
+	StaticIp *CreateDrain200JSONResponseBody1Delivery1StaticIp `json:"staticIp,omitempty"`
+	Type     CreateDrain200JSONResponseBody1Delivery1Type      `json:"type"`
 }
 
 // CreateDrain200JSONResponseBody1Delivery1Auth0 defines parameters for CreateDrain.
@@ -1910,6 +2648,9 @@ type CreateDrain200JSONResponseBody1Delivery1Secret1Kind string
 type CreateDrain200JSONResponseBody_1_Delivery_1_Secret struct {
 	union json.RawMessage
 }
+
+// CreateDrain200JSONResponseBody1Delivery1StaticIp defines parameters for CreateDrain.
+type CreateDrain200JSONResponseBody1Delivery1StaticIp bool
 
 // CreateDrain200JSONResponseBody1Delivery1Type defines parameters for CreateDrain.
 type CreateDrain200JSONResponseBody1Delivery1Type string
@@ -2297,7 +3038,10 @@ type GetDrain200JSONResponseBodyDelivery0 struct {
 	Endpoint    string                                           `json:"endpoint"`
 	Headers     map[string]string                                `json:"headers"`
 	Secret      *GetDrain200JSONResponseBody_Delivery_0_Secret   `json:"secret,omitempty"`
-	Type        GetDrain200JSONResponseBodyDelivery0Type         `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+	StaticIp *GetDrain200JSONResponseBodyDelivery0StaticIp `json:"staticIp,omitempty"`
+	Type     GetDrain200JSONResponseBodyDelivery0Type      `json:"type"`
 }
 
 // GetDrain200JSONResponseBodyDelivery0Auth0 defines parameters for GetDrain.
@@ -2362,6 +3106,9 @@ type GetDrain200JSONResponseBody_Delivery_0_Secret struct {
 	union json.RawMessage
 }
 
+// GetDrain200JSONResponseBodyDelivery0StaticIp defines parameters for GetDrain.
+type GetDrain200JSONResponseBodyDelivery0StaticIp bool
+
 // GetDrain200JSONResponseBodyDelivery0Type defines parameters for GetDrain.
 type GetDrain200JSONResponseBodyDelivery0Type string
 
@@ -2374,7 +3121,10 @@ type GetDrain200JSONResponseBodyDelivery1 struct {
 	} `json:"endpoint"`
 	Headers map[string]string                              `json:"headers"`
 	Secret  *GetDrain200JSONResponseBody_Delivery_1_Secret `json:"secret,omitempty"`
-	Type    GetDrain200JSONResponseBodyDelivery1Type       `json:"type"`
+
+	// StaticIp See {@link DrainDeliveryHttp.staticIp}.
+	StaticIp *GetDrain200JSONResponseBodyDelivery1StaticIp `json:"staticIp,omitempty"`
+	Type     GetDrain200JSONResponseBodyDelivery1Type      `json:"type"`
 }
 
 // GetDrain200JSONResponseBodyDelivery1Auth0 defines parameters for GetDrain.
@@ -2435,6 +3185,9 @@ type GetDrain200JSONResponseBodyDelivery1Secret1Kind string
 type GetDrain200JSONResponseBody_Delivery_1_Secret struct {
 	union json.RawMessage
 }
+
+// GetDrain200JSONResponseBodyDelivery1StaticIp defines parameters for GetDrain.
+type GetDrain200JSONResponseBodyDelivery1StaticIp bool
 
 // GetDrain200JSONResponseBodyDelivery1Type defines parameters for GetDrain.
 type GetDrain200JSONResponseBodyDelivery1Type string
@@ -2925,7 +3678,10 @@ type UpdateDrain200JSONResponseBody0Delivery0 struct {
 	Endpoint    string                                               `json:"endpoint"`
 	Headers     map[string]string                                    `json:"headers"`
 	Secret      *UpdateDrain200JSONResponseBody_0_Delivery_0_Secret  `json:"secret,omitempty"`
-	Type        UpdateDrain200JSONResponseBody0Delivery0Type         `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+	StaticIp *UpdateDrain200JSONResponseBody0Delivery0StaticIp `json:"staticIp,omitempty"`
+	Type     UpdateDrain200JSONResponseBody0Delivery0Type      `json:"type"`
 }
 
 // UpdateDrain200JSONResponseBody0Delivery0Auth0 defines parameters for UpdateDrain.
@@ -2990,6 +3746,9 @@ type UpdateDrain200JSONResponseBody_0_Delivery_0_Secret struct {
 	union json.RawMessage
 }
 
+// UpdateDrain200JSONResponseBody0Delivery0StaticIp defines parameters for UpdateDrain.
+type UpdateDrain200JSONResponseBody0Delivery0StaticIp bool
+
 // UpdateDrain200JSONResponseBody0Delivery0Type defines parameters for UpdateDrain.
 type UpdateDrain200JSONResponseBody0Delivery0Type string
 
@@ -3002,7 +3761,10 @@ type UpdateDrain200JSONResponseBody0Delivery1 struct {
 	} `json:"endpoint"`
 	Headers map[string]string                                   `json:"headers"`
 	Secret  *UpdateDrain200JSONResponseBody_0_Delivery_1_Secret `json:"secret,omitempty"`
-	Type    UpdateDrain200JSONResponseBody0Delivery1Type        `json:"type"`
+
+	// StaticIp See {@link DrainDeliveryHttp.staticIp}.
+	StaticIp *UpdateDrain200JSONResponseBody0Delivery1StaticIp `json:"staticIp,omitempty"`
+	Type     UpdateDrain200JSONResponseBody0Delivery1Type      `json:"type"`
 }
 
 // UpdateDrain200JSONResponseBody0Delivery1Auth0 defines parameters for UpdateDrain.
@@ -3063,6 +3825,9 @@ type UpdateDrain200JSONResponseBody0Delivery1Secret1Kind string
 type UpdateDrain200JSONResponseBody_0_Delivery_1_Secret struct {
 	union json.RawMessage
 }
+
+// UpdateDrain200JSONResponseBody0Delivery1StaticIp defines parameters for UpdateDrain.
+type UpdateDrain200JSONResponseBody0Delivery1StaticIp bool
 
 // UpdateDrain200JSONResponseBody0Delivery1Type defines parameters for UpdateDrain.
 type UpdateDrain200JSONResponseBody0Delivery1Type string
@@ -3303,7 +4068,10 @@ type UpdateDrain200JSONResponseBody1Delivery0 struct {
 	Endpoint    string                                               `json:"endpoint"`
 	Headers     map[string]string                                    `json:"headers"`
 	Secret      *UpdateDrain200JSONResponseBody_1_Delivery_0_Secret  `json:"secret,omitempty"`
-	Type        UpdateDrain200JSONResponseBody1Delivery0Type         `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+	StaticIp *UpdateDrain200JSONResponseBody1Delivery0StaticIp `json:"staticIp,omitempty"`
+	Type     UpdateDrain200JSONResponseBody1Delivery0Type      `json:"type"`
 }
 
 // UpdateDrain200JSONResponseBody1Delivery0Auth0 defines parameters for UpdateDrain.
@@ -3368,6 +4136,9 @@ type UpdateDrain200JSONResponseBody_1_Delivery_0_Secret struct {
 	union json.RawMessage
 }
 
+// UpdateDrain200JSONResponseBody1Delivery0StaticIp defines parameters for UpdateDrain.
+type UpdateDrain200JSONResponseBody1Delivery0StaticIp bool
+
 // UpdateDrain200JSONResponseBody1Delivery0Type defines parameters for UpdateDrain.
 type UpdateDrain200JSONResponseBody1Delivery0Type string
 
@@ -3380,7 +4151,10 @@ type UpdateDrain200JSONResponseBody1Delivery1 struct {
 	} `json:"endpoint"`
 	Headers map[string]string                                   `json:"headers"`
 	Secret  *UpdateDrain200JSONResponseBody_1_Delivery_1_Secret `json:"secret,omitempty"`
-	Type    UpdateDrain200JSONResponseBody1Delivery1Type        `json:"type"`
+
+	// StaticIp See {@link DrainDeliveryHttp.staticIp}.
+	StaticIp *UpdateDrain200JSONResponseBody1Delivery1StaticIp `json:"staticIp,omitempty"`
+	Type     UpdateDrain200JSONResponseBody1Delivery1Type      `json:"type"`
 }
 
 // UpdateDrain200JSONResponseBody1Delivery1Auth0 defines parameters for UpdateDrain.
@@ -3441,6 +4215,9 @@ type UpdateDrain200JSONResponseBody1Delivery1Secret1Kind string
 type UpdateDrain200JSONResponseBody_1_Delivery_1_Secret struct {
 	union json.RawMessage
 }
+
+// UpdateDrain200JSONResponseBody1Delivery1StaticIp defines parameters for UpdateDrain.
+type UpdateDrain200JSONResponseBody1Delivery1StaticIp bool
 
 // UpdateDrain200JSONResponseBody1Delivery1Type defines parameters for UpdateDrain.
 type UpdateDrain200JSONResponseBody1Delivery1Type string
@@ -4922,8 +5699,9 @@ type SubmitPrepaymentBalancesJSONBody struct {
 
 // SubmitInvoiceJSONBody defines parameters for SubmitInvoice.
 type SubmitInvoiceJSONBody struct {
+	// Discounts Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items.
 	Discounts *[]struct {
-		// Amount Currency amount as a decimal string.
+		// Amount Non-negative discount amount in USD as a decimal string. Rounded independently to integer cents (`Math.round(amount * 100)`) and subtracted from the sum of rounded items. Whole cents are recommended.
 		Amount string `json:"amount"`
 
 		// BillingPlanId Partner's billing plan ID.
@@ -4958,7 +5736,7 @@ type SubmitInvoiceJSONBody struct {
 		End  *time.Time `json:"end,omitempty"`
 		Name string     `json:"name"`
 
-		// Price Currency amount as a decimal string.
+		// Price Non-negative unit price in USD as a decimal string. Fractional cents are accepted; Vercel computes the billed line amount from unrounded `price * quantity` and then rounds that line total to integer cents (`Math.round(price * quantity * 100)`).
 		Price    string  `json:"price"`
 		Quantity float32 `json:"quantity"`
 
@@ -4968,7 +5746,7 @@ type SubmitInvoiceJSONBody struct {
 		// Start Start and end are only needed if different from the period's start/end.
 		Start *time.Time `json:"start,omitempty"`
 
-		// Total Currency amount as a decimal string.
+		// Total Expected line item total in USD as a decimal string. Must match `price * quantity` within $0.01 (`|price * quantity - total| <= 0.01`). Billed line totals are computed from `price * quantity` rounded to integer cents, not from this field.
 		Total string `json:"total"`
 		Units string `json:"units"`
 	} `json:"items"`
@@ -4982,10 +5760,13 @@ type SubmitInvoiceJSONBody struct {
 		Start time.Time `json:"start"`
 	} `json:"period"`
 
-	// Test Test mode
+	// Test Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation.
 	Test *struct {
-		Result   *SubmitInvoiceJSONBodyTestResult `json:"result,omitempty"`
-		Validate *bool                            `json:"validate,omitempty"`
+		// Result Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration).
+		Result *SubmitInvoiceJSONBodyTestResult `json:"result,omitempty"`
+
+		// Validate When `true` (default), validation errors return HTTP 400 without creating a test invoice. When `false`, business-rule validation still runs and returns `validationErrors` in the HTTP 200 response while creating the test invoice; request schema errors, invalid `final: true`, and duplicate `externalId` values still return HTTP 400 without creating a record.
+		Validate *bool `json:"validate,omitempty"`
 	} `json:"test,omitempty"`
 }
 
@@ -8776,7 +9557,10 @@ type GetAllLogDrains200JSONResponseBody1Drains0Delivery0 struct {
 	Endpoint    string                                                           `json:"endpoint"`
 	Headers     map[string]string                                                `json:"headers"`
 	Secret      *GetAllLogDrains200JSONResponseBody_1_Drains_0_Delivery_0_Secret `json:"secret,omitempty"`
-	Type        GetAllLogDrains200JSONResponseBody1Drains0Delivery0Type          `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+	StaticIp *GetAllLogDrains200JSONResponseBody1Drains0Delivery0StaticIp `json:"staticIp,omitempty"`
+	Type     GetAllLogDrains200JSONResponseBody1Drains0Delivery0Type      `json:"type"`
 }
 
 // GetAllLogDrains200JSONResponseBody1Drains0Delivery0Auth0 defines parameters for GetAllLogDrains.
@@ -8841,6 +9625,9 @@ type GetAllLogDrains200JSONResponseBody_1_Drains_0_Delivery_0_Secret struct {
 	union json.RawMessage
 }
 
+// GetAllLogDrains200JSONResponseBody1Drains0Delivery0StaticIp defines parameters for GetAllLogDrains.
+type GetAllLogDrains200JSONResponseBody1Drains0Delivery0StaticIp bool
+
 // GetAllLogDrains200JSONResponseBody1Drains0Delivery0Type defines parameters for GetAllLogDrains.
 type GetAllLogDrains200JSONResponseBody1Drains0Delivery0Type string
 
@@ -8853,7 +9640,10 @@ type GetAllLogDrains200JSONResponseBody1Drains0Delivery1 struct {
 	} `json:"endpoint"`
 	Headers map[string]string                                                `json:"headers"`
 	Secret  *GetAllLogDrains200JSONResponseBody_1_Drains_0_Delivery_1_Secret `json:"secret,omitempty"`
-	Type    GetAllLogDrains200JSONResponseBody1Drains0Delivery1Type          `json:"type"`
+
+	// StaticIp See {@link DrainDeliveryHttp.staticIp}.
+	StaticIp *GetAllLogDrains200JSONResponseBody1Drains0Delivery1StaticIp `json:"staticIp,omitempty"`
+	Type     GetAllLogDrains200JSONResponseBody1Drains0Delivery1Type      `json:"type"`
 }
 
 // GetAllLogDrains200JSONResponseBody1Drains0Delivery1Auth0 defines parameters for GetAllLogDrains.
@@ -8914,6 +9704,9 @@ type GetAllLogDrains200JSONResponseBody1Drains0Delivery1Secret1Kind string
 type GetAllLogDrains200JSONResponseBody_1_Drains_0_Delivery_1_Secret struct {
 	union json.RawMessage
 }
+
+// GetAllLogDrains200JSONResponseBody1Drains0Delivery1StaticIp defines parameters for GetAllLogDrains.
+type GetAllLogDrains200JSONResponseBody1Drains0Delivery1StaticIp bool
 
 // GetAllLogDrains200JSONResponseBody1Drains0Delivery1Type defines parameters for GetAllLogDrains.
 type GetAllLogDrains200JSONResponseBody1Drains0Delivery1Type string
@@ -9154,7 +9947,10 @@ type GetAllLogDrains200JSONResponseBody1Drains1Delivery0 struct {
 	Endpoint    string                                                           `json:"endpoint"`
 	Headers     map[string]string                                                `json:"headers"`
 	Secret      *GetAllLogDrains200JSONResponseBody_1_Drains_1_Delivery_0_Secret `json:"secret,omitempty"`
-	Type        GetAllLogDrains200JSONResponseBody1Drains1Delivery0Type          `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`.
+	StaticIp *GetAllLogDrains200JSONResponseBody1Drains1Delivery0StaticIp `json:"staticIp,omitempty"`
+	Type     GetAllLogDrains200JSONResponseBody1Drains1Delivery0Type      `json:"type"`
 }
 
 // GetAllLogDrains200JSONResponseBody1Drains1Delivery0Auth0 defines parameters for GetAllLogDrains.
@@ -9219,6 +10015,9 @@ type GetAllLogDrains200JSONResponseBody_1_Drains_1_Delivery_0_Secret struct {
 	union json.RawMessage
 }
 
+// GetAllLogDrains200JSONResponseBody1Drains1Delivery0StaticIp defines parameters for GetAllLogDrains.
+type GetAllLogDrains200JSONResponseBody1Drains1Delivery0StaticIp bool
+
 // GetAllLogDrains200JSONResponseBody1Drains1Delivery0Type defines parameters for GetAllLogDrains.
 type GetAllLogDrains200JSONResponseBody1Drains1Delivery0Type string
 
@@ -9231,7 +10030,10 @@ type GetAllLogDrains200JSONResponseBody1Drains1Delivery1 struct {
 	} `json:"endpoint"`
 	Headers map[string]string                                                `json:"headers"`
 	Secret  *GetAllLogDrains200JSONResponseBody_1_Drains_1_Delivery_1_Secret `json:"secret,omitempty"`
-	Type    GetAllLogDrains200JSONResponseBody1Drains1Delivery1Type          `json:"type"`
+
+	// StaticIp See {@link DrainDeliveryHttp.staticIp}.
+	StaticIp *GetAllLogDrains200JSONResponseBody1Drains1Delivery1StaticIp `json:"staticIp,omitempty"`
+	Type     GetAllLogDrains200JSONResponseBody1Drains1Delivery1Type      `json:"type"`
 }
 
 // GetAllLogDrains200JSONResponseBody1Drains1Delivery1Auth0 defines parameters for GetAllLogDrains.
@@ -9292,6 +10094,9 @@ type GetAllLogDrains200JSONResponseBody1Drains1Delivery1Secret1Kind string
 type GetAllLogDrains200JSONResponseBody_1_Drains_1_Delivery_1_Secret struct {
 	union json.RawMessage
 }
+
+// GetAllLogDrains200JSONResponseBody1Drains1Delivery1StaticIp defines parameters for GetAllLogDrains.
+type GetAllLogDrains200JSONResponseBody1Drains1Delivery1StaticIp bool
 
 // GetAllLogDrains200JSONResponseBody1Drains1Delivery1Type defines parameters for GetAllLogDrains.
 type GetAllLogDrains200JSONResponseBody1Drains1Delivery1Type string
@@ -19205,808 +20010,4 @@ type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1 struct {
 	DefaultVariantId string                                                    `json:"defaultVariantId"`
 	Type             UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1Type `json:"type"`
 	Weights          map[string]float32                                        `json:"weights"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1BaseType defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1BaseType string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1Type string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2 struct {
-	Base struct {
-		Attribute string                                                        `json:"attribute"`
-		Kind      string                                                        `json:"kind"`
-		Type      UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2BaseType `json:"type"`
-	} `json:"base"`
-	DefaultVariantId  string   `json:"defaultVariantId"`
-	FinalPromille     *float32 `json:"finalPromille,omitempty"`
-	RollFromVariantId string   `json:"rollFromVariantId"`
-	RollToVariantId   string   `json:"rollToVariantId"`
-	Slots             []struct {
-		DurationMs float32 `json:"durationMs"`
-		Promille   float32 `json:"promille"`
-	} `json:"slots"`
-	StartTimestamp float32                                                   `json:"startTimestamp"`
-	Type           UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2Type `json:"type"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2BaseType defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2BaseType string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough2Type string
-
-// UpdateFlag200JSONResponseBody_Environments_Fallthrough defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBody_Environments_Fallthrough struct {
-	union json.RawMessage
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsPausedOutcomeType defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsPausedOutcomeType string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsReuseActive defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsReuseActive bool
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmp defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmp string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase bool
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0 struct {
-	Type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0Type `json:"type"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs0Type string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1 struct {
-	Attribute string                                                           `json:"attribute"`
-	Kind      string                                                           `json:"kind"`
-	Type      UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1Type `json:"type"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsLhs1Type string
-
-// UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Lhs defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Lhs struct {
-	union json.RawMessage
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs0 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs0 = string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs1 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs1 = float32
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2 struct {
-	Items []UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs_2_Items_Item `json:"items"`
-	Type  UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Type               `json:"type"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Items0 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Items0 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value float32 `json:"value"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Items1 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Items1 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value string  `json:"value"`
-}
-
-// UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs_2_Items_Item defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs_2_Items_Item struct {
-	union json.RawMessage
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs2Type string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3 struct {
-	Flags   string                                                           `json:"flags"`
-	Pattern string                                                           `json:"pattern"`
-	Type    UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3Type `json:"type"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs3Type string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs4 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsRhs4 bool
-
-// UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs struct {
-	union json.RawMessage
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0 struct {
-	Type      UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0Type `json:"type"`
-	VariantId string                                                     `json:"variantId"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome0Type string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1 struct {
-	Base struct {
-		Attribute string                                                         `json:"attribute"`
-		Kind      string                                                         `json:"kind"`
-		Type      UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1BaseType `json:"type"`
-	} `json:"base"`
-	DefaultVariantId string                                                     `json:"defaultVariantId"`
-	Type             UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1Type `json:"type"`
-	Weights          map[string]float32                                         `json:"weights"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1BaseType defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1BaseType string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome1Type string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2 struct {
-	Base struct {
-		Attribute string                                                         `json:"attribute"`
-		Kind      string                                                         `json:"kind"`
-		Type      UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2BaseType `json:"type"`
-	} `json:"base"`
-	DefaultVariantId  string   `json:"defaultVariantId"`
-	FinalPromille     *float32 `json:"finalPromille,omitempty"`
-	RollFromVariantId string   `json:"rollFromVariantId"`
-	RollToVariantId   string   `json:"rollToVariantId"`
-	Slots             []struct {
-		DurationMs float32 `json:"durationMs"`
-		Promille   float32 `json:"promille"`
-	} `json:"slots"`
-	StartTimestamp float32                                                    `json:"startTimestamp"`
-	Type           UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2Type `json:"type"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2BaseType defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2BaseType string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsRulesOutcome2Type string
-
-// UpdateFlag200JSONResponseBody_Environments_Rules_Outcome defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBody_Environments_Rules_Outcome struct {
-	union json.RawMessage
-}
-
-// UpdateFlag200JSONResponseBodyKind defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyKind string
-
-// UpdateFlag200JSONResponseBodyPermanent defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyPermanent bool
-
-// UpdateFlag200JSONResponseBodySeenInProduction defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodySeenInProduction bool
-
-// UpdateFlag200JSONResponseBodyState defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyState string
-
-// UpdateFlag200JSONResponseBodyTypeName defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyTypeName string
-
-// UpdateFlag200JSONResponseBodyVariantsValue0 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyVariantsValue0 = string
-
-// UpdateFlag200JSONResponseBodyVariantsValue1 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyVariantsValue1 = float32
-
-// UpdateFlag200JSONResponseBodyVariantsValue2 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyVariantsValue2 map[string]interface{}
-
-// UpdateFlag200JSONResponseBodyVariantsValue3 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyVariantsValue3 = []interface{}
-
-// UpdateFlag200JSONResponseBodyVariantsValue4 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyVariantsValue4 bool
-
-// UpdateFlag200JSONResponseBody_Variants_Value defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBody_Variants_Value struct {
-	union json.RawMessage
-}
-
-// ListFlagVersionsParams defines parameters for ListFlagVersions.
-type ListFlagVersionsParams struct {
-	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Cursor Pagination cursor
-	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-
-	// Environment Environment to filter by
-	Environment *string `form:"environment,omitempty" json:"environment,omitempty"`
-
-	// WithMetadata Whether to include metadata
-	WithMetadata *bool `form:"withMetadata,omitempty" json:"withMetadata,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsActive defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsActive bool
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0 struct {
-	Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0Type `json:"type"`
-	VariantId string                                                                      `json:"variantId"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough0Type string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1 struct {
-	Base struct {
-		Attribute string                                                                          `json:"attribute"`
-		Kind      string                                                                          `json:"kind"`
-		Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1BaseType `json:"type"`
-	} `json:"base"`
-	DefaultVariantId string                                                                      `json:"defaultVariantId"`
-	Type             ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1Type `json:"type"`
-	Weights          map[string]float32                                                          `json:"weights"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1BaseType defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1BaseType string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough1Type string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2 struct {
-	Base struct {
-		Attribute string                                                                          `json:"attribute"`
-		Kind      string                                                                          `json:"kind"`
-		Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2BaseType `json:"type"`
-	} `json:"base"`
-	DefaultVariantId  string   `json:"defaultVariantId"`
-	FinalPromille     *float32 `json:"finalPromille,omitempty"`
-	RollFromVariantId string   `json:"rollFromVariantId"`
-	RollToVariantId   string   `json:"rollToVariantId"`
-	Slots             []struct {
-		DurationMs float32 `json:"durationMs"`
-		Promille   float32 `json:"promille"`
-	} `json:"slots"`
-	StartTimestamp float32                                                                     `json:"startTimestamp"`
-	Type           ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2Type `json:"type"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2BaseType defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2BaseType string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsFallthrough2Type string
-
-// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Fallthrough defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Fallthrough struct {
-	union json.RawMessage
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsPausedOutcomeType defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsPausedOutcomeType string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsReuseActive defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsReuseActive bool
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmp defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmp string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmpOptionsIgnoreCase defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmpOptionsIgnoreCase bool
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0 struct {
-	Type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0Type `json:"type"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs0Type string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1 struct {
-	Attribute string                                                                             `json:"attribute"`
-	Kind      string                                                                             `json:"kind"`
-	Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1Type `json:"type"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsLhs1Type string
-
-// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Lhs defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Lhs struct {
-	union json.RawMessage
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs0 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs0 = string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs1 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs1 = float32
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2 struct {
-	Items []ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs_2_Items_Item `json:"items"`
-	Type  ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Type                 `json:"type"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Items0 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Items0 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value float32 `json:"value"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Items1 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Items1 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value string  `json:"value"`
-}
-
-// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs_2_Items_Item defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs_2_Items_Item struct {
-	union json.RawMessage
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs2Type string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3 struct {
-	Flags   string                                                                             `json:"flags"`
-	Pattern string                                                                             `json:"pattern"`
-	Type    ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3Type `json:"type"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs3Type string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs4 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsRhs4 bool
-
-// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs struct {
-	union json.RawMessage
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0 struct {
-	Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0Type `json:"type"`
-	VariantId string                                                                       `json:"variantId"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome0Type string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1 struct {
-	Base struct {
-		Attribute string                                                                           `json:"attribute"`
-		Kind      string                                                                           `json:"kind"`
-		Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1BaseType `json:"type"`
-	} `json:"base"`
-	DefaultVariantId string                                                                       `json:"defaultVariantId"`
-	Type             ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1Type `json:"type"`
-	Weights          map[string]float32                                                           `json:"weights"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1BaseType defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1BaseType string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome1Type string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2 struct {
-	Base struct {
-		Attribute string                                                                           `json:"attribute"`
-		Kind      string                                                                           `json:"kind"`
-		Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2BaseType `json:"type"`
-	} `json:"base"`
-	DefaultVariantId  string   `json:"defaultVariantId"`
-	FinalPromille     *float32 `json:"finalPromille,omitempty"`
-	RollFromVariantId string   `json:"rollFromVariantId"`
-	RollToVariantId   string   `json:"rollToVariantId"`
-	Slots             []struct {
-		DurationMs float32 `json:"durationMs"`
-		Promille   float32 `json:"promille"`
-	} `json:"slots"`
-	StartTimestamp float32                                                                      `json:"startTimestamp"`
-	Type           ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2Type `json:"type"`
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2BaseType defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2BaseType string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2Type defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesOutcome2Type string
-
-// ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Outcome defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Outcome struct {
-	union json.RawMessage
-}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataPermanent defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataPermanent bool
-
-// ListFlagVersions200JSONResponseBodyVersionsDataState defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataState string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue0 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue0 = string
-
-// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue1 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue1 = float32
-
-// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue2 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue2 map[string]interface{}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue3 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue3 = []interface{}
-
-// ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue4 defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBodyVersionsDataVariantsValue4 bool
-
-// ListFlagVersions200JSONResponseBody_Versions_Data_Variants_Value defines parameters for ListFlagVersions.
-type ListFlagVersions200JSONResponseBody_Versions_Data_Variants_Value struct {
-	union json.RawMessage
-}
-
-// ListFlagLabelsParams defines parameters for ListFlagLabels.
-type ListFlagLabelsParams struct {
-	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Cursor The continuation cursor from the previous response.
-	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-
-	// Search Case-insensitive substring search on the value and label.
-	Search       *string `form:"search,omitempty" json:"search,omitempty"`
-	EntityKind   string  `form:"entityKind" json:"entityKind"`
-	AttributeKey string  `form:"attributeKey" json:"attributeKey"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// ListFlagLabelCountsParams defines parameters for ListFlagLabelCounts.
-type ListFlagLabelCountsParams struct {
-	EntityKind *string `form:"entityKind,omitempty" json:"entityKind,omitempty"`
-	Limit      *int    `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Cursor The continuation cursor from the previous response.
-	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// LookupFlagLabelsJSONBody defines parameters for LookupFlagLabels.
-type LookupFlagLabelsJSONBody struct {
-	Items []struct {
-		AttributeKey string `json:"attributeKey"`
-		EntityKind   string `json:"entityKind"`
-		Value        string `json:"value"`
-	} `json:"items"`
-}
-
-// LookupFlagLabelsParams defines parameters for LookupFlagLabels.
-type LookupFlagLabelsParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// SignFlagOverridesJSONBody defines parameters for SignFlagOverrides.
-type SignFlagOverridesJSONBody struct {
-	// Environment production, preview, development or the slug of a custom environment. Defaults to the environment of a Vercel OIDC token.
-	Environment *string `json:"environment,omitempty"`
-
-	// Overrides The value of each overridden flag, by flag key
-	Overrides map[string]interface{} `json:"overrides"`
-
-	// Ttl Seconds until the overrides expire. Defaults to one hour, at most one day.
-	Ttl *int `json:"ttl,omitempty"`
-}
-
-// SignFlagOverridesParams defines parameters for SignFlagOverrides.
-type SignFlagOverridesParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetSdkKeysParams defines parameters for GetSdkKeys.
-type GetSdkKeysParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetSdkKeys200JSONResponseBodyDataType defines parameters for GetSdkKeys.
-type GetSdkKeys200JSONResponseBodyDataType string
-
-// CreateSdkKeyJSONBody defines parameters for CreateSdkKey.
-type CreateSdkKeyJSONBody struct {
-	Environment string                         `json:"environment"`
-	Label       *string                        `json:"label,omitempty"`
-	SdkKeyType  CreateSdkKeyJSONBodySdkKeyType `json:"sdkKeyType"`
-}
-
-// CreateSdkKeyParams defines parameters for CreateSdkKey.
-type CreateSdkKeyParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// CreateSdkKeyJSONBodySdkKeyType defines parameters for CreateSdkKey.
-type CreateSdkKeyJSONBodySdkKeyType string
-
-// DeleteSdkKeyParams defines parameters for DeleteSdkKey.
-type DeleteSdkKeyParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// ListFlagSegmentsParams defines parameters for ListFlagSegments.
-type ListFlagSegmentsParams struct {
-	// WithMetadata Whether to include metadata
-	WithMetadata *bool `form:"withMetadata,omitempty" json:"withMetadata,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// CreateFlagSegmentJSONBody defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBody struct {
-	// CreatedBy The entity who created the segment
-	CreatedBy *string `json:"createdBy,omitempty"`
-
-	// Data The data of the segment
-	Data struct {
-		Exclude *map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"exclude,omitempty"`
-		Include *map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"include,omitempty"`
-		Rules *[]struct {
-			Conditions []struct {
-				Cmp        CreateFlagSegmentJSONBodyDataRulesConditionsCmp `json:"cmp"`
-				CmpOptions *struct {
-					IgnoreCase *bool `json:"ignoreCase,omitempty"`
-				} `json:"cmpOptions,omitempty"`
-				Lhs CreateFlagSegmentJSONBody_Data_Rules_Conditions_Lhs  `json:"lhs"`
-				Rhs *CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-			} `json:"conditions"`
-			Id      string                                       `json:"id"`
-			Outcome CreateFlagSegmentJSONBody_Data_Rules_Outcome `json:"outcome"`
-		} `json:"rules,omitempty"`
-	} `json:"data"`
-	Description *string `json:"description,omitempty"`
-	Hint        string  `json:"hint"`
-	Label       string  `json:"label"`
-	Slug        string  `json:"slug"`
-}
-
-// CreateFlagSegmentParams defines parameters for CreateFlagSegment.
-type CreateFlagSegmentParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsCmp defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsCmp string
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsLhs0 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsLhs0 struct {
-	Type interface{} `json:"type"`
-}
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsLhs1 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsLhs1 struct {
-	Attribute string      `json:"attribute"`
-	Kind      string      `json:"kind"`
-	Type      interface{} `json:"type"`
-}
-
-// CreateFlagSegmentJSONBody_Data_Rules_Conditions_Lhs defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBody_Data_Rules_Conditions_Lhs struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsRhs0 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsRhs0 struct {
-	Items []CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs_0_Items_Item `json:"items"`
-	Type  CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Type               `json:"type"`
-}
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Items0 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Items0 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value float32 `json:"value"`
-}
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Items1 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Items1 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value string  `json:"value"`
-}
-
-// CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs_0_Items_Item defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs_0_Items_Item struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Type defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsRhs0Type string
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsRhs1 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsRhs1 struct {
-	Flags   string      `json:"flags"`
-	Pattern string      `json:"pattern"`
-	Type    interface{} `json:"type"`
-}
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsRhs2 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsRhs2 = string
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsRhs3 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsRhs3 = float32
-
-// CreateFlagSegmentJSONBodyDataRulesConditionsRhs4 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesConditionsRhs4 = bool
-
-// CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegmentJSONBodyDataRulesOutcome0 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesOutcome0 struct {
-	Type interface{} `json:"type"`
-}
-
-// CreateFlagSegmentJSONBodyDataRulesOutcome1 defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBodyDataRulesOutcome1 struct {
-	Base struct {
-		Attribute string      `json:"attribute"`
-		Kind      string      `json:"kind"`
-		Type      interface{} `json:"type"`
-	} `json:"base"`
-	PassPromille float32     `json:"passPromille"`
-	Type         interface{} `json:"type"`
-}
-
-// CreateFlagSegmentJSONBody_Data_Rules_Outcome defines parameters for CreateFlagSegment.
-type CreateFlagSegmentJSONBody_Data_Rules_Outcome struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmp defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmp string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmpOptionsIgnoreCase defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmpOptionsIgnoreCase bool
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0 struct {
-	Type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0Type `json:"type"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0Type string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1 struct {
-	Attribute string                                                          `json:"attribute"`
-	Kind      string                                                          `json:"kind"`
-	Type      CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1Type `json:"type"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1Type string
-
-// CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Lhs defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Lhs struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs0 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs0 = string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs1 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs1 = float32
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2 struct {
-	Items []CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs_2_Items_Item `json:"items"`
-	Type  CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Type               `json:"type"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items0 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items0 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value float32 `json:"value"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items1 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items1 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value string  `json:"value"`
-}
-
-// CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs_2_Items_Item defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs_2_Items_Item struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Type string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3 struct {
-	Flags   string                                                          `json:"flags"`
-	Pattern string                                                          `json:"pattern"`
-	Type    CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3Type `json:"type"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3Type string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs4 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs4 bool
-
-// CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs struct {
-	union json.RawMessage
 }
