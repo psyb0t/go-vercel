@@ -7487,13 +7487,13 @@ func (e GetOrder200JSONResponseBodyError00DetailsReason) Valid() bool {
 
 // Defines values for GetOrder200JSONResponseBodyError01Code.
 const (
-	GetOrder200JSONResponseBodyError01CodeTldOutage GetOrder200JSONResponseBodyError01Code = "tld-outage"
+	GetOrder200JSONResponseBodyError01CodeRetryLater GetOrder200JSONResponseBodyError01Code = "retry-later"
 )
 
 // Valid indicates whether the value is a known member of the GetOrder200JSONResponseBodyError01Code enum.
 func (e GetOrder200JSONResponseBodyError01Code) Valid() bool {
 	switch e {
-	case GetOrder200JSONResponseBodyError01CodeTldOutage:
+	case GetOrder200JSONResponseBodyError01CodeRetryLater:
 		return true
 	default:
 		return false
@@ -7502,13 +7502,13 @@ func (e GetOrder200JSONResponseBodyError01Code) Valid() bool {
 
 // Defines values for GetOrder200JSONResponseBodyError02Code.
 const (
-	GetOrder200JSONResponseBodyError02CodePriceMismatch GetOrder200JSONResponseBodyError02Code = "price-mismatch"
+	GetOrder200JSONResponseBodyError02CodeTldOutage GetOrder200JSONResponseBodyError02Code = "tld-outage"
 )
 
 // Valid indicates whether the value is a known member of the GetOrder200JSONResponseBodyError02Code enum.
 func (e GetOrder200JSONResponseBodyError02Code) Valid() bool {
 	switch e {
-	case GetOrder200JSONResponseBodyError02CodePriceMismatch:
+	case GetOrder200JSONResponseBodyError02CodeTldOutage:
 		return true
 	default:
 		return false
@@ -7517,13 +7517,13 @@ func (e GetOrder200JSONResponseBodyError02Code) Valid() bool {
 
 // Defines values for GetOrder200JSONResponseBodyError03Code.
 const (
-	GetOrder200JSONResponseBodyError03CodeUnexpectedError GetOrder200JSONResponseBodyError03Code = "unexpected-error"
+	GetOrder200JSONResponseBodyError03CodePriceMismatch GetOrder200JSONResponseBodyError03Code = "price-mismatch"
 )
 
 // Valid indicates whether the value is a known member of the GetOrder200JSONResponseBodyError03Code enum.
 func (e GetOrder200JSONResponseBodyError03Code) Valid() bool {
 	switch e {
-	case GetOrder200JSONResponseBodyError03CodeUnexpectedError:
+	case GetOrder200JSONResponseBodyError03CodePriceMismatch:
 		return true
 	default:
 		return false
@@ -7532,13 +7532,13 @@ func (e GetOrder200JSONResponseBodyError03Code) Valid() bool {
 
 // Defines values for GetOrder200JSONResponseBodyError04Code.
 const (
-	GetOrder200JSONResponseBodyError04CodeClaimsRequired GetOrder200JSONResponseBodyError04Code = "claims-required"
+	GetOrder200JSONResponseBodyError04CodeUnexpectedError GetOrder200JSONResponseBodyError04Code = "unexpected-error"
 )
 
 // Valid indicates whether the value is a known member of the GetOrder200JSONResponseBodyError04Code enum.
 func (e GetOrder200JSONResponseBodyError04Code) Valid() bool {
 	switch e {
-	case GetOrder200JSONResponseBodyError04CodeClaimsRequired:
+	case GetOrder200JSONResponseBodyError04CodeUnexpectedError:
 		return true
 	default:
 		return false
@@ -7547,13 +7547,28 @@ func (e GetOrder200JSONResponseBodyError04Code) Valid() bool {
 
 // Defines values for GetOrder200JSONResponseBodyError05Code.
 const (
-	GetOrder200JSONResponseBodyError05CodeDomainMismatch GetOrder200JSONResponseBodyError05Code = "domain-mismatch"
+	GetOrder200JSONResponseBodyError05CodeClaimsRequired GetOrder200JSONResponseBodyError05Code = "claims-required"
 )
 
 // Valid indicates whether the value is a known member of the GetOrder200JSONResponseBodyError05Code enum.
 func (e GetOrder200JSONResponseBodyError05Code) Valid() bool {
 	switch e {
-	case GetOrder200JSONResponseBodyError05CodeDomainMismatch:
+	case GetOrder200JSONResponseBodyError05CodeClaimsRequired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetOrder200JSONResponseBodyError06Code.
+const (
+	GetOrder200JSONResponseBodyError06CodeDomainMismatch GetOrder200JSONResponseBodyError06Code = "domain-mismatch"
+)
+
+// Valid indicates whether the value is a known member of the GetOrder200JSONResponseBodyError06Code enum.
+func (e GetOrder200JSONResponseBodyError06Code) Valid() bool {
+	switch e {
+	case GetOrder200JSONResponseBodyError06CodeDomainMismatch:
 		return true
 	default:
 		return false
@@ -19997,9 +20012,3 @@ func (e GetFirewallConfig200JSONResponseBodyRulesets1RateLimitAction) Valid() bo
 		return false
 	}
 }
-
-// Defines values for GetFirewallConfig200JSONResponseBodyRulesets1RateLimitAlgo.
-const (
-	GetFirewallConfig200JSONResponseBodyRulesets1RateLimitAlgoFixedWindow GetFirewallConfig200JSONResponseBodyRulesets1RateLimitAlgo = "fixed_window"
-	GetFirewallConfig200JSONResponseBodyRulesets1RateLimitAlgoTokenBucket GetFirewallConfig200JSONResponseBodyRulesets1RateLimitAlgo = "token_bucket"
-)

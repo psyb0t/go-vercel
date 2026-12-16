@@ -8,6 +8,19 @@ import (
 	"time"
 )
 
+// GetBody returns the raw response body bytes
+func (r DeleteAiGatewayVirtualModelConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAiGatewayVirtualModelConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
 // StatusCode returns HTTPResponse.StatusCode
 func (r DeleteAiGatewayVirtualModelConfigResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
@@ -12825,6 +12838,12 @@ type GetMicrofrontendsInGroupResponse struct {
 				// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				Schedule *[]ACLAction `json:"schedule,omitempty"`
 
+				// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+				// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
+
 				// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
 
@@ -14580,6 +14599,12 @@ func (r GetMicrofrontendsInGroupResponse) GetJSON200() *struct {
 
 			// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			Schedule *[]ACLAction `json:"schedule,omitempty"`
+
+			// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+			// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
 
 			// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
@@ -18165,6 +18190,12 @@ type DeleteProjectAvatarResponse struct {
 			// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			Schedule *[]ACLAction `json:"schedule,omitempty"`
 
+			// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+			// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
+
 			// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
 
@@ -19954,6 +19985,12 @@ func (r DeleteProjectAvatarResponse) GetJSON200() *struct {
 
 		// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 		Schedule *[]ACLAction `json:"schedule,omitempty"`
+
+		// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+		SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+		// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+		SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
 
 		// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 		SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`

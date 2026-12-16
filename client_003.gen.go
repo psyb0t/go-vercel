@@ -11623,6 +11623,7 @@ func (e CreateKmsIssuerPolicy201JSONResponseBody2Kind) Valid() bool {
 const (
 	DeleteKmsIssuerPolicyParamsKindConnexGrant            DeleteKmsIssuerPolicyParamsKind = "connex-grant"
 	DeleteKmsIssuerPolicyParamsKindIntegrationTokensGrant DeleteKmsIssuerPolicyParamsKind = "integration-tokens-grant"
+	DeleteKmsIssuerPolicyParamsKindOidcGrant              DeleteKmsIssuerPolicyParamsKind = "oidc-grant"
 	DeleteKmsIssuerPolicyParamsKindProjectGrant           DeleteKmsIssuerPolicyParamsKind = "project-grant"
 )
 
@@ -11633,6 +11634,8 @@ func (e DeleteKmsIssuerPolicyParamsKind) Valid() bool {
 		return true
 	case DeleteKmsIssuerPolicyParamsKindIntegrationTokensGrant:
 		return true
+	case DeleteKmsIssuerPolicyParamsKindOidcGrant:
+		return true
 	case DeleteKmsIssuerPolicyParamsKindProjectGrant:
 		return true
 	default:
@@ -11642,12 +11645,15 @@ func (e DeleteKmsIssuerPolicyParamsKind) Valid() bool {
 
 // Defines values for UpdateKmsIssuerPolicyParamsKind.
 const (
+	UpdateKmsIssuerPolicyParamsKindOidcGrant    UpdateKmsIssuerPolicyParamsKind = "oidc-grant"
 	UpdateKmsIssuerPolicyParamsKindProjectGrant UpdateKmsIssuerPolicyParamsKind = "project-grant"
 )
 
 // Valid indicates whether the value is a known member of the UpdateKmsIssuerPolicyParamsKind enum.
 func (e UpdateKmsIssuerPolicyParamsKind) Valid() bool {
 	switch e {
+	case UpdateKmsIssuerPolicyParamsKindOidcGrant:
+		return true
 	case UpdateKmsIssuerPolicyParamsKindProjectGrant:
 		return true
 	default:
@@ -20000,8 +20006,3 @@ func (e GetMicrofrontendsConfig200JSONResponseBodyConfigOptionsDisableOverrides)
 		return false
 	}
 }
-
-// Defines values for GetMicrofrontendsConfig200JSONResponseBodyConfigVersion.
-const (
-	GetMicrofrontendsConfig200JSONResponseBodyConfigVersionN1 GetMicrofrontendsConfig200JSONResponseBodyConfigVersion = "1"
-)

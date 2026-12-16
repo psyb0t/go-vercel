@@ -10,6 +10,25 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// FromUserEventPayload175 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload175
+func (t *UserEvent_Payload) FromUserEventPayload175(v UserEventPayload175) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload175 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload175
+func (t *UserEvent_Payload) MergeUserEventPayload175(v UserEventPayload175) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsUserEventPayload176 returns the union data inside the UserEvent_Payload as a UserEventPayload176
 func (t UserEvent_Payload) AsUserEventPayload176() (UserEventPayload176, error) {
 	var body UserEventPayload176
@@ -10774,6 +10793,32 @@ func (t *UserEvent_Payload) MergeUserEventPayload589(v UserEventPayload589) erro
 	return err
 }
 
+// AsUserEventPayload590 returns the union data inside the UserEvent_Payload as a UserEventPayload590
+func (t UserEvent_Payload) AsUserEventPayload590() (UserEventPayload590, error) {
+	var body UserEventPayload590
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload590 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload590
+func (t *UserEvent_Payload) FromUserEventPayload590(v UserEventPayload590) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload590 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload590
+func (t *UserEvent_Payload) MergeUserEventPayload590(v UserEventPayload590) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t UserEvent_Payload) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -19966,47 +20011,4 @@ func (t *CreateSharedEnvVariable201JSONResponseBody_Created_LastEditedByPrincipa
 	merged, err := runtime.JSONMerge(t.union, b)
 	t.union = merged
 	return err
-}
-
-func (t CreateSharedEnvVariable201JSONResponseBody_Created_LastEditedByPrincipal) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateSharedEnvVariable201JSONResponseBody_Created_LastEditedByPrincipal) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0 returns the union data inside the CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target as a CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0
-func (t CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target) AsCreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0() (CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0, error) {
-	var body CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0 overwrites any union data inside the CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target as the provided CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0
-func (t *CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target) FromCreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0(v CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0 performs a merge with any union data inside the CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target, using the provided CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0
-func (t *CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target) MergeCreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0(v CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget1 returns the union data inside the CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target as a CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget1
-func (t CreateSharedEnvVariable201JSONResponseBody_Failed_Error_Target) AsCreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget1() (CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget1, error) {
-	var body CreateSharedEnvVariable201JSONResponseBodyFailedErrorTarget1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
 }

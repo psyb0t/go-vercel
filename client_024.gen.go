@@ -14,6 +14,84 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// AsGetProject200JSONResponseBodyEnvContentHint4 returns the union data inside the GetProject200JSONResponseBody_Env_ContentHint as a GetProject200JSONResponseBodyEnvContentHint4
+func (t GetProject200JSONResponseBody_Env_ContentHint) AsGetProject200JSONResponseBodyEnvContentHint4() (GetProject200JSONResponseBodyEnvContentHint4, error) {
+	var body GetProject200JSONResponseBodyEnvContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetProject200JSONResponseBodyEnvContentHint4 overwrites any union data inside the GetProject200JSONResponseBody_Env_ContentHint as the provided GetProject200JSONResponseBodyEnvContentHint4
+func (t *GetProject200JSONResponseBody_Env_ContentHint) FromGetProject200JSONResponseBodyEnvContentHint4(v GetProject200JSONResponseBodyEnvContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetProject200JSONResponseBodyEnvContentHint4 performs a merge with any union data inside the GetProject200JSONResponseBody_Env_ContentHint, using the provided GetProject200JSONResponseBodyEnvContentHint4
+func (t *GetProject200JSONResponseBody_Env_ContentHint) MergeGetProject200JSONResponseBodyEnvContentHint4(v GetProject200JSONResponseBodyEnvContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGetProject200JSONResponseBodyEnvContentHint5 returns the union data inside the GetProject200JSONResponseBody_Env_ContentHint as a GetProject200JSONResponseBodyEnvContentHint5
+func (t GetProject200JSONResponseBody_Env_ContentHint) AsGetProject200JSONResponseBodyEnvContentHint5() (GetProject200JSONResponseBodyEnvContentHint5, error) {
+	var body GetProject200JSONResponseBodyEnvContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetProject200JSONResponseBodyEnvContentHint5 overwrites any union data inside the GetProject200JSONResponseBody_Env_ContentHint as the provided GetProject200JSONResponseBodyEnvContentHint5
+func (t *GetProject200JSONResponseBody_Env_ContentHint) FromGetProject200JSONResponseBodyEnvContentHint5(v GetProject200JSONResponseBodyEnvContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetProject200JSONResponseBodyEnvContentHint5 performs a merge with any union data inside the GetProject200JSONResponseBody_Env_ContentHint, using the provided GetProject200JSONResponseBodyEnvContentHint5
+func (t *GetProject200JSONResponseBody_Env_ContentHint) MergeGetProject200JSONResponseBodyEnvContentHint5(v GetProject200JSONResponseBodyEnvContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGetProject200JSONResponseBodyEnvContentHint6 returns the union data inside the GetProject200JSONResponseBody_Env_ContentHint as a GetProject200JSONResponseBodyEnvContentHint6
+func (t GetProject200JSONResponseBody_Env_ContentHint) AsGetProject200JSONResponseBodyEnvContentHint6() (GetProject200JSONResponseBodyEnvContentHint6, error) {
+	var body GetProject200JSONResponseBodyEnvContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetProject200JSONResponseBodyEnvContentHint6 overwrites any union data inside the GetProject200JSONResponseBody_Env_ContentHint as the provided GetProject200JSONResponseBodyEnvContentHint6
+func (t *GetProject200JSONResponseBody_Env_ContentHint) FromGetProject200JSONResponseBodyEnvContentHint6(v GetProject200JSONResponseBodyEnvContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetProject200JSONResponseBodyEnvContentHint6 performs a merge with any union data inside the GetProject200JSONResponseBody_Env_ContentHint, using the provided GetProject200JSONResponseBodyEnvContentHint6
+func (t *GetProject200JSONResponseBody_Env_ContentHint) MergeGetProject200JSONResponseBodyEnvContentHint6(v GetProject200JSONResponseBodyEnvContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsGetProject200JSONResponseBodyEnvContentHint7 returns the union data inside the GetProject200JSONResponseBody_Env_ContentHint as a GetProject200JSONResponseBodyEnvContentHint7
 func (t GetProject200JSONResponseBody_Env_ContentHint) AsGetProject200JSONResponseBodyEnvContentHint7() (GetProject200JSONResponseBodyEnvContentHint7, error) {
 	var body GetProject200JSONResponseBodyEnvContentHint7
@@ -8504,7 +8582,7 @@ type ClientInterface interface {
 
 	// ListBillingCharges List FOCUS billing charges
 	//
-	// Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.
+	// Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. Returns 200 with an empty body if a paid team or organization has no recorded charges in the requested range. If you expected charges, check the team (`teamId` or `slug`) or organization (`orgId`) you selected. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.
 	//
 	// Corresponds with GET /v1/billing/charges (the `ListBillingCharges` operationId).
 	ListBillingCharges(ctx context.Context, params *ListBillingChargesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -8804,7 +8882,8 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/connect/token/{connector} (the `GetConnectorToken` operationId).
 	GetConnectorToken(ctx context.Context, connector string, params *GetConnectorTokenParams, body GetConnectorTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetAllChecks Retrieve a list of all checks
+	// GetAllChecks Deprecated:
+	// . Retrieve a list of all checks
 	//
 	// List all of the checks created for a deployment.
 	//
@@ -8813,7 +8892,8 @@ type ClientInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetAllChecks(ctx context.Context, deploymentId string, params *GetAllChecksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateCheckWithBody Creates a new Check
+	// CreateCheckWithBody Deprecated:
+	// . Creates a new Check
 	//
 	// Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 	//
@@ -8824,7 +8904,8 @@ type ClientInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateCheckWithBody(ctx context.Context, deploymentId string, params *CreateCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateCheck Creates a new Check
+	// CreateCheck Deprecated:
+	// . Creates a new Check
 	//
 	// Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 	//
@@ -8835,7 +8916,8 @@ type ClientInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateCheck(ctx context.Context, deploymentId string, params *CreateCheckParams, body CreateCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetCheck Get a single check
+	// GetCheck Deprecated:
+	// . Get a single check
 	//
 	// Return a detailed response for a single check.
 	//
@@ -8844,7 +8926,8 @@ type ClientInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetCheck(ctx context.Context, deploymentId string, checkId string, params *GetCheckParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateCheckWithBody Update a check
+	// UpdateCheckWithBody Deprecated:
+	// . Update a check
 	//
 	// Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 	//
@@ -8855,7 +8938,8 @@ type ClientInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdateCheckWithBody(ctx context.Context, deploymentId string, checkId string, params *UpdateCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateCheck Update a check
+	// UpdateCheck Deprecated:
+	// . Update a check
 	//
 	// Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 	//
@@ -8866,7 +8950,8 @@ type ClientInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdateCheck(ctx context.Context, deploymentId string, checkId string, params *UpdateCheckParams, body UpdateCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RerequestCheck Rerequest a check
+	// RerequestCheck Deprecated:
+	// . Rerequest a check
 	//
 	// Rerequest a selected check that has failed.
 	//
@@ -10011,7 +10096,7 @@ type ClientInterface interface {
 
 	// CreateKmsIssuerPolicyWithBody Create an issuer policy
 	//
-	// Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+	// Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10020,7 +10105,7 @@ type ClientInterface interface {
 
 	// CreateKmsIssuerPolicy Create an issuer policy
 	//
-	// Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+	// Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -10036,7 +10121,7 @@ type ClientInterface interface {
 
 	// UpdateKmsIssuerPolicyWithBody Update an issuer policy
 	//
-	// Update an existing KMS issuer policy's environments or token claims.
+	// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -10045,7 +10130,7 @@ type ClientInterface interface {
 
 	// UpdateKmsIssuerPolicy Update an issuer policy
 	//
-	// Update an existing KMS issuer policy's environments or token claims.
+	// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -11628,7 +11713,7 @@ type ClientInterface interface {
 
 	// GetSecurityFirewallConfig Returns activated WAF config
 	//
-	// Lists WAF configs for a project.
+	// Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 	//
 	// Corresponds with GET /v1/security/firewall/config (the `GetSecurityFirewallConfig` operationId).
 	GetSecurityFirewallConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11713,7 +11798,7 @@ type ClientInterface interface {
 
 	// ListTeamFirewallConfigs Read Team Firewall Configuration
 	//
-	// List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config.
+	// Lists WAF configs for a team. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 	//
 	// Corresponds with GET /v1/security/firewall/team-config (the `ListTeamFirewallConfigs` operationId).
 	ListTeamFirewallConfigs(ctx context.Context, params *ListTeamFirewallConfigsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -11852,7 +11937,7 @@ type ClientInterface interface {
 
 	// ClearPageIntegrityInventory Clear Page Integrity Inventory
 	//
-	// Clear all Page Integrity inventory resources for a project.
+	// Clear all Page Integrity inventory items for a project. Even if the inventory is already empty, this operation deletes saved `connect-src` normalization rules and disables blocking by switching enforcement to `report-only`.
 	//
 	// Corresponds with POST /v1/security/page-integrity/inventory/clear (the `ClearPageIntegrityInventory` operationId).
 	ClearPageIntegrityInventory(ctx context.Context, params *ClearPageIntegrityInventoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -15208,7 +15293,7 @@ func (c *Client) BuyCredits(ctx context.Context, params *BuyCreditsParams, body 
 
 // ListBillingCharges List FOCUS billing charges
 //
-// Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.
+// Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. Returns 200 with an empty body if a paid team or organization has no recorded charges in the requested range. If you expected charges, check the team (`teamId` or `slug`) or organization (`orgId`) you selected. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.
 //
 // Corresponds with GET /v1/billing/charges (the `ListBillingCharges` operationId).
 func (c *Client) ListBillingCharges(ctx context.Context, params *ListBillingChargesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -15868,7 +15953,8 @@ func (c *Client) GetConnectorToken(ctx context.Context, connector string, params
 	return c.Client.Do(req)
 }
 
-// GetAllChecks Retrieve a list of all checks
+// GetAllChecks Deprecated:
+// . Retrieve a list of all checks
 //
 // List all of the checks created for a deployment.
 //
@@ -15886,7 +15972,8 @@ func (c *Client) GetAllChecks(ctx context.Context, deploymentId string, params *
 	return c.Client.Do(req)
 }
 
-// CreateCheckWithBody Creates a new Check
+// CreateCheckWithBody Deprecated:
+// . Creates a new Check
 //
 // Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 //
@@ -15906,7 +15993,8 @@ func (c *Client) CreateCheckWithBody(ctx context.Context, deploymentId string, p
 	return c.Client.Do(req)
 }
 
-// CreateCheck Creates a new Check
+// CreateCheck Deprecated:
+// . Creates a new Check
 //
 // Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 //
@@ -15926,7 +16014,8 @@ func (c *Client) CreateCheck(ctx context.Context, deploymentId string, params *C
 	return c.Client.Do(req)
 }
 
-// GetCheck Get a single check
+// GetCheck Deprecated:
+// . Get a single check
 //
 // Return a detailed response for a single check.
 //
@@ -15944,7 +16033,8 @@ func (c *Client) GetCheck(ctx context.Context, deploymentId string, checkId stri
 	return c.Client.Do(req)
 }
 
-// UpdateCheckWithBody Update a check
+// UpdateCheckWithBody Deprecated:
+// . Update a check
 //
 // Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 //
@@ -15964,7 +16054,8 @@ func (c *Client) UpdateCheckWithBody(ctx context.Context, deploymentId string, c
 	return c.Client.Do(req)
 }
 
-// UpdateCheck Update a check
+// UpdateCheck Deprecated:
+// . Update a check
 //
 // Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 //
@@ -15984,7 +16075,8 @@ func (c *Client) UpdateCheck(ctx context.Context, deploymentId string, checkId s
 	return c.Client.Do(req)
 }
 
-// RerequestCheck Rerequest a check
+// RerequestCheck Deprecated:
+// . Rerequest a check
 //
 // Rerequest a selected check that has failed.
 //
@@ -18515,7 +18607,7 @@ func (c *Client) RevokeKmsSigningKey(ctx context.Context, issuerId string, keyId
 
 // CreateKmsIssuerPolicyWithBody Create an issuer policy
 //
-// Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+// Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18534,7 +18626,7 @@ func (c *Client) CreateKmsIssuerPolicyWithBody(ctx context.Context, issuerId str
 
 // CreateKmsIssuerPolicy Create an issuer policy
 //
-// Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+// Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -18570,7 +18662,7 @@ func (c *Client) DeleteKmsIssuerPolicy(ctx context.Context, issuerId string, kin
 
 // UpdateKmsIssuerPolicyWithBody Update an issuer policy
 //
-// Update an existing KMS issuer policy's environments or token claims.
+// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 //
 // Takes any type of body and a specified content type.
 //
@@ -18589,7 +18681,7 @@ func (c *Client) UpdateKmsIssuerPolicyWithBody(ctx context.Context, issuerId str
 
 // UpdateKmsIssuerPolicy Update an issuer policy
 //
-// Update an existing KMS issuer policy's environments or token claims.
+// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19925,97 +20017,6 @@ func (c *Client) MoveProjectDomainWithBody(ctx context.Context, idOrName string,
 // Corresponds with POST /v1/projects/{idOrName}/domains/{domain}/move (the `MoveProjectDomain` operationId).
 func (c *Client) MoveProjectDomain(ctx context.Context, idOrName string, domain string, params *MoveProjectDomainParams, body MoveProjectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMoveProjectDomainRequest(c.Server, idOrName, domain, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// BatchRemoveProjectEnvWithBody Batch remove environment variables
-//
-// Delete multiple environment variables for a given project in a single batch operation.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with DELETE /v1/projects/{idOrName}/env (the `BatchRemoveProjectEnv` operationId).
-func (c *Client) BatchRemoveProjectEnvWithBody(ctx context.Context, idOrName string, params *BatchRemoveProjectEnvParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewBatchRemoveProjectEnvRequestWithBody(c.Server, idOrName, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// BatchRemoveProjectEnv Batch remove environment variables
-//
-// Delete multiple environment variables for a given project in a single batch operation.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with DELETE /v1/projects/{idOrName}/env (the `BatchRemoveProjectEnv` operationId).
-func (c *Client) BatchRemoveProjectEnv(ctx context.Context, idOrName string, params *BatchRemoveProjectEnvParams, body BatchRemoveProjectEnvJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewBatchRemoveProjectEnvRequest(c.Server, idOrName, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetProjectEnv Retrieve the decrypted value of an environment variable of a project by id
-//
-// Retrieve the environment variable for a given project.
-//
-// Corresponds with GET /v1/projects/{idOrName}/env/{id} (the `GetProjectEnv` operationId).
-func (c *Client) GetProjectEnv(ctx context.Context, idOrName string, id string, params *GetProjectEnvParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetProjectEnvRequest(c.Server, idOrName, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetProjectMembers List project members
-//
-// Lists all members of a project.
-//
-// Corresponds with GET /v1/projects/{idOrName}/members (the `GetProjectMembers` operationId).
-func (c *Client) GetProjectMembers(ctx context.Context, idOrName string, params *GetProjectMembersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetProjectMembersRequest(c.Server, idOrName, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AddProjectMemberWithBody Adds a new member to a project.
-//
-// Adds a new member to the project.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/projects/{idOrName}/members (the `AddProjectMember` operationId).
-func (c *Client) AddProjectMemberWithBody(ctx context.Context, idOrName string, params *AddProjectMemberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAddProjectMemberRequestWithBody(c.Server, idOrName, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}

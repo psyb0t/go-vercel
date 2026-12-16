@@ -16,6 +16,97 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// BatchRemoveProjectEnvWithBody Batch remove environment variables
+//
+// Delete multiple environment variables for a given project in a single batch operation.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with DELETE /v1/projects/{idOrName}/env (the `BatchRemoveProjectEnv` operationId).
+func (c *Client) BatchRemoveProjectEnvWithBody(ctx context.Context, idOrName string, params *BatchRemoveProjectEnvParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBatchRemoveProjectEnvRequestWithBody(c.Server, idOrName, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BatchRemoveProjectEnv Batch remove environment variables
+//
+// Delete multiple environment variables for a given project in a single batch operation.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with DELETE /v1/projects/{idOrName}/env (the `BatchRemoveProjectEnv` operationId).
+func (c *Client) BatchRemoveProjectEnv(ctx context.Context, idOrName string, params *BatchRemoveProjectEnvParams, body BatchRemoveProjectEnvJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBatchRemoveProjectEnvRequest(c.Server, idOrName, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetProjectEnv Retrieve the decrypted value of an environment variable of a project by id
+//
+// Retrieve the environment variable for a given project.
+//
+// Corresponds with GET /v1/projects/{idOrName}/env/{id} (the `GetProjectEnv` operationId).
+func (c *Client) GetProjectEnv(ctx context.Context, idOrName string, id string, params *GetProjectEnvParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetProjectEnvRequest(c.Server, idOrName, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetProjectMembers List project members
+//
+// Lists all members of a project.
+//
+// Corresponds with GET /v1/projects/{idOrName}/members (the `GetProjectMembers` operationId).
+func (c *Client) GetProjectMembers(ctx context.Context, idOrName string, params *GetProjectMembersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetProjectMembersRequest(c.Server, idOrName, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddProjectMemberWithBody Adds a new member to a project.
+//
+// Adds a new member to the project.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/projects/{idOrName}/members (the `AddProjectMember` operationId).
+func (c *Client) AddProjectMemberWithBody(ctx context.Context, idOrName string, params *AddProjectMemberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddProjectMemberRequestWithBody(c.Server, idOrName, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // AddProjectMember Adds a new member to a project.
 //
 // Adds a new member to the project.
@@ -2090,7 +2181,7 @@ func (c *Client) AddBypassIp(ctx context.Context, params *AddBypassIpParams, bod
 
 // GetSecurityFirewallConfig Returns activated WAF config
 //
-// Lists WAF configs for a project.
+// Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 //
 // Corresponds with GET /v1/security/firewall/config (the `GetSecurityFirewallConfig` operationId).
 func (c *Client) GetSecurityFirewallConfig(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2285,7 +2376,7 @@ func (c *Client) GetSecurityFirewallEventsSummary(ctx context.Context, params *G
 
 // ListTeamFirewallConfigs Read Team Firewall Configuration
 //
-// List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config.
+// Lists WAF configs for a team. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 //
 // Corresponds with GET /v1/security/firewall/team-config (the `ListTeamFirewallConfigs` operationId).
 func (c *Client) ListTeamFirewallConfigs(ctx context.Context, params *ListTeamFirewallConfigsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -2594,7 +2685,7 @@ func (c *Client) DeletePageIntegrityResource(ctx context.Context, params *Delete
 
 // ClearPageIntegrityInventory Clear Page Integrity Inventory
 //
-// Clear all Page Integrity inventory resources for a project.
+// Clear all Page Integrity inventory items for a project. Even if the inventory is already empty, this operation deletes saved `connect-src` normalization rules and disables blocking by switching enforcement to `report-only`.
 //
 // Corresponds with POST /v1/security/page-integrity/inventory/clear (the `ClearPageIntegrityInventory` operationId).
 func (c *Client) ClearPageIntegrityInventory(ctx context.Context, params *ClearPageIntegrityInventoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -19942,80 +20033,6 @@ func NewGetConfigurationsRequest(server string, params *GetConfigurationsParams)
 		if params.Slug != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGitNamespacesRequest constructs an http.Request for the GitNamespaces method
-func NewGitNamespacesRequest(server string, params *GitNamespacesParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/integrations/git-namespaces")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Host != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "host", *params.Host, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "provider", params.Provider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if params.ViewerMetadata != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "viewerMetadata", *params.ViewerMetadata, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

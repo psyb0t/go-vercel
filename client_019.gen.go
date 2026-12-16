@@ -10,6 +10,49 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// MergeUploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned0 performs a merge with any union data inside the UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned, using the provided UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned0
+func (t *UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned) MergeUploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned0(v UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1 returns the union data inside the UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned as a UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1
+func (t UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned) AsUploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1() (UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1, error) {
+	var body UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1 overwrites any union data inside the UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned as the provided UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1
+func (t *UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned) FromUploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1(v UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1 performs a merge with any union data inside the UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned, using the provided UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1
+func (t *UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned) MergeUploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1(v UploadProjectAvatar200JSONResponseBodyTargetsAliasAssigned1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
 func (t *UploadProjectAvatar200JSONResponseBody_Targets_AliasAssigned) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
@@ -19957,58 +20000,6 @@ func (t *GetOrder200JSONResponseBodyError0) FromGetOrder200JSONResponseBodyError
 
 // MergeGetOrder200JSONResponseBodyError03 performs a merge with any union data inside the GetOrder200JSONResponseBodyError0, using the provided GetOrder200JSONResponseBodyError03
 func (t *GetOrder200JSONResponseBodyError0) MergeGetOrder200JSONResponseBodyError03(v GetOrder200JSONResponseBodyError03) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetOrder200JSONResponseBodyError04 returns the union data inside the GetOrder200JSONResponseBodyError0 as a GetOrder200JSONResponseBodyError04
-func (t GetOrder200JSONResponseBodyError0) AsGetOrder200JSONResponseBodyError04() (GetOrder200JSONResponseBodyError04, error) {
-	var body GetOrder200JSONResponseBodyError04
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetOrder200JSONResponseBodyError04 overwrites any union data inside the GetOrder200JSONResponseBodyError0 as the provided GetOrder200JSONResponseBodyError04
-func (t *GetOrder200JSONResponseBodyError0) FromGetOrder200JSONResponseBodyError04(v GetOrder200JSONResponseBodyError04) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetOrder200JSONResponseBodyError04 performs a merge with any union data inside the GetOrder200JSONResponseBodyError0, using the provided GetOrder200JSONResponseBodyError04
-func (t *GetOrder200JSONResponseBodyError0) MergeGetOrder200JSONResponseBodyError04(v GetOrder200JSONResponseBodyError04) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetOrder200JSONResponseBodyError05 returns the union data inside the GetOrder200JSONResponseBodyError0 as a GetOrder200JSONResponseBodyError05
-func (t GetOrder200JSONResponseBodyError0) AsGetOrder200JSONResponseBodyError05() (GetOrder200JSONResponseBodyError05, error) {
-	var body GetOrder200JSONResponseBodyError05
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetOrder200JSONResponseBodyError05 overwrites any union data inside the GetOrder200JSONResponseBodyError0 as the provided GetOrder200JSONResponseBodyError05
-func (t *GetOrder200JSONResponseBodyError0) FromGetOrder200JSONResponseBodyError05(v GetOrder200JSONResponseBodyError05) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetOrder200JSONResponseBodyError05 performs a merge with any union data inside the GetOrder200JSONResponseBodyError0, using the provided GetOrder200JSONResponseBodyError05
-func (t *GetOrder200JSONResponseBodyError0) MergeGetOrder200JSONResponseBodyError05(v GetOrder200JSONResponseBodyError05) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err

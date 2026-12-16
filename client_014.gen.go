@@ -7,6 +7,59 @@ import (
 	"encoding/json"
 )
 
+// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5 defines parameters for CreateIntegrationStoreDirect.
+type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5 struct {
+	Default          *string                                                                                                  `json:"default,omitempty"`
+	Description      *string                                                                                                  `json:"description,omitempty"`
+	Enum             *[]string                                                                                                `json:"enum,omitempty"`
+	MaxLength        *float32                                                                                                 `json:"maxLength,omitempty"`
+	MinLength        *float32                                                                                                 `json:"minLength,omitempty"`
+	Pattern          *string                                                                                                  `json:"pattern,omitempty"`
+	Type             CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5Type                 `json:"type"`
+	UiControl        CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiControl            `json:"ui:control"`
+	UiDescription    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiDescription `json:"ui:description,omitempty"`
+	UiDisabled       *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiDisabled    `json:"ui:disabled,omitempty"`
+	UiFormattedValue *struct {
+		Expr string `json:"expr"`
+	} `json:"ui:formatted-value,omitempty"`
+	UiHidden  *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiHidden `json:"ui:hidden,omitempty"`
+	UiLabel   *string                                                                                             `json:"ui:label,omitempty"`
+	UiOptions []struct {
+		Description *string                                                                                                       `json:"description,omitempty"`
+		Disabled    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiOptions_Disabled `json:"disabled,omitempty"`
+		Hidden      *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiOptions_Hidden   `json:"hidden,omitempty"`
+		Label       string                                                                                                        `json:"label"`
+		Value       string                                                                                                        `json:"value"`
+	} `json:"ui:options"`
+	UiPaidOnly    *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiPaidOnly       `json:"ui:paid-only,omitempty"`
+	UiPlaceholder *string                                                                                               `json:"ui:placeholder,omitempty"`
+	UiReadOnly    *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiReadOnly `json:"ui:read-only,omitempty"`
+}
+
+// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5Type defines parameters for CreateIntegrationStoreDirect.
+type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5Type string
+
+// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiControl defines parameters for CreateIntegrationStoreDirect.
+type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiControl string
+
+// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDescription0 defines parameters for CreateIntegrationStoreDirect.
+type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDescription0 = string
+
+// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDescription1 defines parameters for CreateIntegrationStoreDirect.
+type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDescription1 struct {
+	Expr string `json:"expr"`
+}
+
+// CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiDescription defines parameters for CreateIntegrationStoreDirect.
+type CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_5_UiDescription struct {
+	union json.RawMessage
+}
+
+// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDisabled0 defines parameters for CreateIntegrationStoreDirect.
+type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDisabled0 struct {
+	Expr string `json:"expr"`
+}
+
 // CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDisabled1 defines parameters for CreateIntegrationStoreDirect.
 type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties5UiDisabled1 bool
 
@@ -8154,6 +8207,12 @@ type GetProjects200JSONResponseBody2 struct {
 
 			// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			Schedule *[]ACLAction `json:"schedule,omitempty"`
+
+			// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+			// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
 
 			// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
@@ -19991,18 +20050,3 @@ type CreateDeployment200JSONResponseBody1Services0 struct {
 	Type              CreateDeployment200JSONResponseBody1Services0Type               `json:"type"`
 	Workspace         string                                                          `json:"workspace"`
 }
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigBundle defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigBundle bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsFormat defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsFormat string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsType defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsType string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonLivenessProbeHttpGetScheme defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonLivenessProbeHttpGetScheme string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonResourcesRequestsMemory defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonResourcesRequestsMemory string

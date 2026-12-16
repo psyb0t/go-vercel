@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.52.0, 2026-12-16
+
+- Breaking: the numbered `UserEventPayload` types shifted again. `UserEventPayload414` loses fields such as `Env`, `Factors`, `Geolocation`, `LoginSessionId`, `Os`, `UserAgent`, `Username` and the `Via*` fields. `UserEventPayload536.Set` and `UserEventPayload536.UnmarshalJSON` are removed, and `UserEventPayload537` and `UserEvent_Payload.FromUserEventPayload590` are new.
+- Breaking: the `GetOrder200JSONResponseBodyError0` variants were renumbered. `GetOrder200JSONResponseBodyError02.Details` now holds a `Tlds` list, and the code constants such as `GetOrder200JSONResponseBodyError02CodePriceMismatch` moved to other variants. `GetOrder200JSONResponseBodyError06` and `FromGetOrder200JSONResponseBodyError06` are new.
+- Breaking: `UserEventPayload447` to `UserEventPayload452` change `ConnectionId` and `CertificateFingerprints` between required and optional. `UserEventPayload439`, `UserEventPayload440` and `UserEventPayload441` change their `Project` struct.
+- Breaking: `RemoveProjectEnv200JSONResponseBody0`, `RemoveProjectEnv200JSONResponseBody1.System` (now a value, not a pointer) and `GetProjectBoxesResponse.JSON200` change type.
+- Added `ProjectConnectionCreated`, `ProjectConnectionUpdated` and `ProjectConnectionDeleted` webhook event constants for `CreateWebhook`, `GetWebhook` and `GetWebhooks`.
+- Added the `DeleteKmsIssuerPolicyParamsKindOidcGrant` constant.
+
 ## v0.51.0, 2026-12-16
 
 - Breaking: the blob store calls take a new params argument. `Client.CreateStorageStoresBlob`, `CreateStorageStoresBlobWithBody`, `DeleteStorageStoresBlobById` and their `ClientWithResponses` and interface counterparts now take `*CreateStorageStoresBlobParams` or `*DeleteStorageStoresBlobByIdParams`. Both params types are new.

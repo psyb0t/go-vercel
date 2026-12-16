@@ -1300,6 +1300,12 @@ func (r GetProjectResponse) GetJSON200() *struct {
 		// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 		Schedule *[]ACLAction `json:"schedule,omitempty"`
 
+		// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+		SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+		// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+		SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
+
 		// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 		SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
 
@@ -3123,6 +3129,12 @@ type UpdateProjectResponse struct {
 			// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			Schedule *[]ACLAction `json:"schedule,omitempty"`
 
+			// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+			// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+			SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
+
 			// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 			SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
 
@@ -4912,6 +4924,12 @@ func (r UpdateProjectResponse) GetJSON200() *struct {
 
 		// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 		Schedule *[]ACLAction `json:"schedule,omitempty"`
+
+		// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+		SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+		// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+		SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
 
 		// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 		SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
@@ -7708,7 +7726,7 @@ func (c *ClientWithResponses) BuyCreditsWithResponse(ctx context.Context, params
 
 // ListBillingChargesWithResponse List FOCUS billing charges
 //
-// Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.
+// Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. Returns 200 with an empty body if a paid team or organization has no recorded charges in the requested range. If you expected charges, check the team (`teamId` or `slug`) or organization (`orgId`) you selected. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -8248,7 +8266,8 @@ func (c *ClientWithResponses) GetConnectorTokenWithResponse(ctx context.Context,
 	return ParseGetConnectorTokenResponse(rsp)
 }
 
-// GetAllChecksWithResponse Retrieve a list of all checks
+// GetAllChecksWithResponse Deprecated:
+// . Retrieve a list of all checks
 //
 // List all of the checks created for a deployment.
 //
@@ -8265,7 +8284,8 @@ func (c *ClientWithResponses) GetAllChecksWithResponse(ctx context.Context, depl
 	return ParseGetAllChecksResponse(rsp)
 }
 
-// CreateCheckWithBodyWithResponse Creates a new Check
+// CreateCheckWithBodyWithResponse Deprecated:
+// . Creates a new Check
 //
 // Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 //
@@ -8282,7 +8302,8 @@ func (c *ClientWithResponses) CreateCheckWithBodyWithResponse(ctx context.Contex
 	return ParseCreateCheckResponse(rsp)
 }
 
-// CreateCheckWithResponse Creates a new Check
+// CreateCheckWithResponse Deprecated:
+// . Creates a new Check
 //
 // Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 //
@@ -8298,7 +8319,8 @@ func (c *ClientWithResponses) CreateCheckWithResponse(ctx context.Context, deplo
 	return ParseCreateCheckResponse(rsp)
 }
 
-// GetCheckWithResponse Get a single check
+// GetCheckWithResponse Deprecated:
+// . Get a single check
 //
 // Return a detailed response for a single check.
 //
@@ -8315,7 +8337,8 @@ func (c *ClientWithResponses) GetCheckWithResponse(ctx context.Context, deployme
 	return ParseGetCheckResponse(rsp)
 }
 
-// UpdateCheckWithBodyWithResponse Update a check
+// UpdateCheckWithBodyWithResponse Deprecated:
+// . Update a check
 //
 // Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 //
@@ -8332,7 +8355,8 @@ func (c *ClientWithResponses) UpdateCheckWithBodyWithResponse(ctx context.Contex
 	return ParseUpdateCheckResponse(rsp)
 }
 
-// UpdateCheckWithResponse Update a check
+// UpdateCheckWithResponse Deprecated:
+// . Update a check
 //
 // Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 //
@@ -8348,7 +8372,8 @@ func (c *ClientWithResponses) UpdateCheckWithResponse(ctx context.Context, deplo
 	return ParseUpdateCheckResponse(rsp)
 }
 
-// RerequestCheckWithResponse Rerequest a check
+// RerequestCheckWithResponse Deprecated:
+// . Rerequest a check
 //
 // Rerequest a selected check that has failed.
 //
@@ -10428,7 +10453,7 @@ func (c *ClientWithResponses) RevokeKmsSigningKeyWithResponse(ctx context.Contex
 
 // CreateKmsIssuerPolicyWithBodyWithResponse Create an issuer policy
 //
-// Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+// Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10443,7 +10468,7 @@ func (c *ClientWithResponses) CreateKmsIssuerPolicyWithBodyWithResponse(ctx cont
 
 // CreateKmsIssuerPolicyWithResponse Create an issuer policy
 //
-// Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+// Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10473,7 +10498,7 @@ func (c *ClientWithResponses) DeleteKmsIssuerPolicyWithResponse(ctx context.Cont
 
 // UpdateKmsIssuerPolicyWithBodyWithResponse Update an issuer policy
 //
-// Update an existing KMS issuer policy's environments or token claims.
+// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -10488,7 +10513,7 @@ func (c *ClientWithResponses) UpdateKmsIssuerPolicyWithBodyWithResponse(ctx cont
 
 // UpdateKmsIssuerPolicyWithResponse Update an issuer policy
 //
-// Update an existing KMS issuer policy's environments or token claims.
+// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -13378,7 +13403,7 @@ func (c *ClientWithResponses) AddBypassIpWithResponse(ctx context.Context, param
 
 // GetSecurityFirewallConfigWithResponse Returns activated WAF config
 //
-// Lists WAF configs for a project.
+// Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13543,7 +13568,7 @@ func (c *ClientWithResponses) GetSecurityFirewallEventsSummaryWithResponse(ctx c
 
 // ListTeamFirewallConfigsWithResponse Read Team Firewall Configuration
 //
-// List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config.
+// Lists WAF configs for a team. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -13798,7 +13823,7 @@ func (c *ClientWithResponses) DeletePageIntegrityResourceWithResponse(ctx contex
 
 // ClearPageIntegrityInventoryWithResponse Clear Page Integrity Inventory
 //
-// Clear all Page Integrity inventory resources for a project.
+// Clear all Page Integrity inventory items for a project. Even if the inventory is already empty, this operation deletes saved `connect-src` normalization rules and disables blocking by switching enforcement to `report-only`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19972,93 +19997,6 @@ func ParseReadAccessGroupResponse(rsp *http.Response) (*ReadAccessGroupResponse,
 			// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
 			TeamId          string                                               `json:"teamId"`
 			TeamPermissions *[]ReadAccessGroup200JSONResponseBodyTeamPermissions `json:"teamPermissions,omitempty"`
-
-			// TeamRoles Roles that the team has in the access group.
-			//
-			// Example: ["DEVELOPER","BILLING"]
-			TeamRoles *[]string `json:"teamRoles,omitempty"`
-
-			// UpdatedAt Timestamp in milliseconds when the access group was last updated.
-			//
-			// Example: 1588720733602
-			UpdatedAt string `json:"updatedAt"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateAccessGroupResponse parses an HTTP response from a UpdateAccessGroupWithResponse call
-func ParseUpdateAccessGroupResponse(rsp *http.Response) (*UpdateAccessGroupResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateAccessGroupResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// AccessGroupId ID of the access group.
-			//
-			// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
-			AccessGroupId string `json:"accessGroupId"`
-
-			// CreatedAt Timestamp in milliseconds when the access group was created.
-			//
-			// Example: 1588720733602
-			CreatedAt    string                                             `json:"createdAt"`
-			Entitlements []UpdateAccessGroup200JSONResponseBodyEntitlements `json:"entitlements"`
-
-			// MembersCount Number of members in the access group.
-			//
-			// Example: 5
-			MembersCount float32 `json:"membersCount"`
-
-			// Name The name of this access group.
-			//
-			// Example: my-access-group
-			Name string `json:"name"`
-
-			// ProjectsCount Number of projects in the access group.
-			//
-			// Example: 2
-			ProjectsCount float32 `json:"projectsCount"`
-
-			// TeamId ID of the team that this access group belongs to.
-			//
-			// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
-			TeamId string `json:"teamId"`
-
-			// TeamPermissions Permissions that the team has in the access group.
-			//
-			// Example: ["CreateProject"]
-			TeamPermissions *[]string `json:"teamPermissions,omitempty"`
 
 			// TeamRoles Roles that the team has in the access group.
 			//

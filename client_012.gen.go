@@ -10,6 +10,51 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetRedirects200JSONResponseBody2RedirectsCaseSensitive defines parameters for GetRedirects.
+type GetRedirects200JSONResponseBody2RedirectsCaseSensitive bool
+
+// GetRedirects200JSONResponseBody2RedirectsPermanent defines parameters for GetRedirects.
+type GetRedirects200JSONResponseBody2RedirectsPermanent bool
+
+// GetRedirects200JSONResponseBody2RedirectsPreserveQueryParams defines parameters for GetRedirects.
+type GetRedirects200JSONResponseBody2RedirectsPreserveQueryParams bool
+
+// GetRedirects200JSONResponseBody2RedirectsQuery defines parameters for GetRedirects.
+type GetRedirects200JSONResponseBody2RedirectsQuery bool
+
+// GetRedirects200JSONResponseBody2RedirectsSensitive defines parameters for GetRedirects.
+type GetRedirects200JSONResponseBody2RedirectsSensitive bool
+
+// GetRedirects200JSONResponseBody2VersionIsLive defines parameters for GetRedirects.
+type GetRedirects200JSONResponseBody2VersionIsLive bool
+
+// GetRedirects200JSONResponseBody2VersionIsStaging defines parameters for GetRedirects.
+type GetRedirects200JSONResponseBody2VersionIsStaging bool
+
+// GetRedirects200JSONResponseBody defines parameters for GetRedirects.
+type GetRedirects200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// EditRedirectJSONBody defines parameters for EditRedirect.
+type EditRedirectJSONBody struct {
+	Name *string `json:"name,omitempty"`
+
+	// Redirect The redirect object to edit. The source field is used to match the redirect to modify.
+	Redirect struct {
+		CaseSensitive       *bool    `json:"caseSensitive,omitempty"`
+		Destination         *string  `json:"destination,omitempty"`
+		Permanent           *bool    `json:"permanent,omitempty"`
+		PreserveQueryParams *bool    `json:"preserveQueryParams,omitempty"`
+		Query               *bool    `json:"query,omitempty"`
+		Source              string   `json:"source"`
+		StatusCode          *float32 `json:"statusCode,omitempty"`
+	} `json:"redirect"`
+
+	// Restore If true, restores the redirect from the latest production version to staging.
+	Restore *bool `json:"restore,omitempty"`
+}
+
 // EditRedirectParams defines parameters for EditRedirect.
 type EditRedirectParams struct {
 	ProjectId string `form:"projectId" json:"projectId"`
@@ -8909,7 +8954,7 @@ type CreateKmsIssuerJSONBodyPolicy0 struct {
 	// TeamId The team ID for the project grant policy.
 	TeamId string `json:"teamId"`
 
-	// TokenClaims The claims that KMS should include in signed JWTs for this policy.
+	// TokenClaims The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 	TokenClaims *map[string]interface{} `json:"tokenClaims,omitempty"`
 }
 
@@ -8922,7 +8967,7 @@ type CreateKmsIssuerJSONBodyPolicy1 struct {
 	ClientId string                             `json:"clientId"`
 	Kind     CreateKmsIssuerJSONBodyPolicy1Kind `json:"kind"`
 
-	// TokenClaims The claims that KMS should include in signed JWTs for this policy.
+	// TokenClaims The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 	TokenClaims *map[string]interface{} `json:"tokenClaims,omitempty"`
 }
 
@@ -8935,7 +8980,7 @@ type CreateKmsIssuerJSONBodyPolicy2 struct {
 	IntegrationId string                             `json:"integrationId"`
 	Kind          CreateKmsIssuerJSONBodyPolicy2Kind `json:"kind"`
 
-	// TokenClaims The claims that KMS should include in signed JWTs for this policy.
+	// TokenClaims The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 	TokenClaims *map[string]interface{} `json:"tokenClaims,omitempty"`
 }
 
@@ -9291,7 +9336,7 @@ type CreateKmsIssuerPolicyJSONBody struct {
 	// ProjectId The project ID for the project grant policy.
 	ProjectId string `json:"projectId"`
 
-	// TokenClaims The claims that KMS should include in signed JWTs for this policy.
+	// TokenClaims The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.
 	TokenClaims *map[string]interface{} `json:"tokenClaims,omitempty"`
 }
 
@@ -9369,7 +9414,7 @@ type UpdateKmsIssuerPolicyJSONBody struct {
 	// Environments The environments for the project grant policy. Each entry is a system environment (production, preview, development) or a custom environment ID (env_...).
 	Environments *[]string `json:"environments,omitempty"`
 
-	// TokenClaims The claims that KMS should include in signed JWTs for this policy. Pass null to remove them.
+	// TokenClaims The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them.
 	TokenClaims *map[string]interface{} `json:"tokenClaims,omitempty"`
 }
 
@@ -19964,50 +20009,3 @@ type UpdateFlagJSONBody_Environments_Rules_Outcome struct {
 
 // UpdateFlagJSONBodyState defines parameters for UpdateFlag.
 type UpdateFlagJSONBodyState string
-
-// UpdateFlagJSONBodyVariantsValue0 defines parameters for UpdateFlag.
-type UpdateFlagJSONBodyVariantsValue0 = string
-
-// UpdateFlagJSONBodyVariantsValue1 defines parameters for UpdateFlag.
-type UpdateFlagJSONBodyVariantsValue1 = float32
-
-// UpdateFlagJSONBodyVariantsValue2 defines parameters for UpdateFlag.
-type UpdateFlagJSONBodyVariantsValue2 = bool
-
-// UpdateFlagJSONBodyVariantsValue3 defines parameters for UpdateFlag.
-type UpdateFlagJSONBodyVariantsValue3 = map[string]interface{}
-
-// UpdateFlagJSONBodyVariantsValue4 defines parameters for UpdateFlag.
-type UpdateFlagJSONBodyVariantsValue4 = []interface{}
-
-// UpdateFlagJSONBodyVariantsValue5 defines parameters for UpdateFlag.
-type UpdateFlagJSONBodyVariantsValue5 = string
-
-// UpdateFlagJSONBody_Variants_Value defines parameters for UpdateFlag.
-type UpdateFlagJSONBody_Variants_Value struct {
-	union json.RawMessage
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsActive defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsActive bool
-
-// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough0 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough0 struct {
-	Type      UpdateFlag200JSONResponseBodyEnvironmentsFallthrough0Type `json:"type"`
-	VariantId string                                                    `json:"variantId"`
-}
-
-// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough0Type defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough0Type string
-
-// UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1 defines parameters for UpdateFlag.
-type UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1 struct {
-	Base struct {
-		Attribute string                                                        `json:"attribute"`
-		Kind      string                                                        `json:"kind"`
-		Type      UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1BaseType `json:"type"`
-	} `json:"base"`
-	DefaultVariantId string                                                    `json:"defaultVariantId"`
-	Type             UpdateFlag200JSONResponseBodyEnvironmentsFallthrough1Type `json:"type"`
-	Weights          map[string]float32                                        `json:"weights"`
-}

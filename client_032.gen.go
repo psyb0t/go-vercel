@@ -11,6 +11,93 @@ import (
 	"time"
 )
 
+// ParseUpdateAccessGroupResponse parses an HTTP response from a UpdateAccessGroupWithResponse call
+func ParseUpdateAccessGroupResponse(rsp *http.Response) (*UpdateAccessGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAccessGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// AccessGroupId ID of the access group.
+			//
+			// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
+			AccessGroupId string `json:"accessGroupId"`
+
+			// CreatedAt Timestamp in milliseconds when the access group was created.
+			//
+			// Example: 1588720733602
+			CreatedAt    string                                             `json:"createdAt"`
+			Entitlements []UpdateAccessGroup200JSONResponseBodyEntitlements `json:"entitlements"`
+
+			// MembersCount Number of members in the access group.
+			//
+			// Example: 5
+			MembersCount float32 `json:"membersCount"`
+
+			// Name The name of this access group.
+			//
+			// Example: my-access-group
+			Name string `json:"name"`
+
+			// ProjectsCount Number of projects in the access group.
+			//
+			// Example: 2
+			ProjectsCount float32 `json:"projectsCount"`
+
+			// TeamId ID of the team that this access group belongs to.
+			//
+			// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
+			TeamId string `json:"teamId"`
+
+			// TeamPermissions Permissions that the team has in the access group.
+			//
+			// Example: ["CreateProject"]
+			TeamPermissions *[]string `json:"teamPermissions,omitempty"`
+
+			// TeamRoles Roles that the team has in the access group.
+			//
+			// Example: ["DEVELOPER","BILLING"]
+			TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+			// UpdatedAt Timestamp in milliseconds when the access group was last updated.
+			//
+			// Example: 1588720733602
+			UpdatedAt string `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseListAccessGroupMembersResponse parses an HTTP response from a ListAccessGroupMembersWithResponse call
 func ParseListAccessGroupMembersResponse(rsp *http.Response) (*ListAccessGroupMembersResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -6515,6 +6602,9 @@ func ParseCreateKmsIssuerResponse(rsp *http.Response) (*CreateKmsIssuerResponse,
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 500:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -6628,6 +6718,9 @@ func ParseGetKmsIssuerResponse(rsp *http.Response) (*GetKmsIssuerResponse, error
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 500:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -6728,6 +6821,9 @@ func ParseUpdateKmsIssuerResponse(rsp *http.Response) (*UpdateKmsIssuerResponse,
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 500:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -6809,6 +6905,9 @@ func ParseCreateKmsSigningKeyResponse(rsp *http.Response) (*CreateKmsSigningKeyR
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 500:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -6888,6 +6987,9 @@ func ParseActivateKmsSigningKeyResponse(rsp *http.Response) (*ActivateKmsSigning
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
 		break // No content-type
 
 	}
@@ -6990,6 +7092,9 @@ func ParseRevokeKmsSigningKeyResponse(rsp *http.Response) (*RevokeKmsSigningKeyR
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 500:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -7028,7 +7133,13 @@ func ParseCreateKmsIssuerPolicyResponse(rsp *http.Response) (*CreateKmsIssuerPol
 	case rsp.StatusCode == 404:
 		break // No content-type
 
+	case rsp.StatusCode == 409:
+		break // No content-type
+
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
 		break // No content-type
 
 	}
@@ -7085,7 +7196,13 @@ func ParseUpdateKmsIssuerPolicyResponse(rsp *http.Response) (*UpdateKmsIssuerPol
 	case rsp.StatusCode == 404:
 		break // No content-type
 
+	case rsp.StatusCode == 409:
+		break // No content-type
+
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
 		break // No content-type
 
 	}
@@ -7141,6 +7258,9 @@ func ParseSignKmsMessageResponse(rsp *http.Response) (*SignKmsMessageResponse, e
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 500:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -7192,6 +7312,9 @@ func ParseSignKmsTokenResponse(rsp *http.Response) (*SignKmsTokenResponse, error
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
 		break // No content-type
 
 	}
@@ -8767,6 +8890,12 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 
 					// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					Schedule *[]ACLAction `json:"schedule,omitempty"`
+
+					// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+					// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+					SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
 
 					// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 					SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
@@ -12260,6 +12389,12 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 				// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				Schedule *[]ACLAction `json:"schedule,omitempty"`
 
+				// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+				// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
+
 				// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
 
@@ -14087,6 +14222,12 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 				// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				Schedule *[]ACLAction `json:"schedule,omitempty"`
 
+				// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+				// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
+
 				// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
 
@@ -14670,6 +14811,9 @@ func ParseGetProjectBoxesResponse(rsp *http.Response) (*GetProjectBoxesResponse,
 						SuccessThreshold    *float32 `json:"successThreshold,omitempty"`
 						TimeoutSeconds      *float32 `json:"timeoutSeconds,omitempty"`
 					} `json:"livenessProbe,omitempty"`
+
+					// Perimeter ID of the perimeter the daemon runs in. Absent when it runs in none.
+					Perimeter *string `json:"perimeter,omitempty"`
 					Resources struct {
 						Requests struct {
 							Memory string `json:"memory"`
@@ -19108,6 +19252,12 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 				// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				Schedule *[]ACLAction `json:"schedule,omitempty"`
 
+				// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+				// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
+
 				// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
 
@@ -19954,80 +20104,6 @@ func ParseAddRouteResponse(rsp *http.Response) (*AddRouteResponse, error) {
 
 				// IsStaging Whether this version is staged and not yet promoted to production.
 				IsStaging *AddRoute200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
-
-				// LastModified Timestamp of when this version was last modified.
-				LastModified float32 `json:"lastModified"`
-
-				// RuleCount The number of routing rules in this version.
-				RuleCount *float32 `json:"ruleCount,omitempty"`
-
-				// S3Key The S3 key where the routing rules are stored.
-				S3Key string `json:"s3Key"`
-			} `json:"version"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseStageRoutesResponse parses an HTTP response from a StageRoutesWithResponse call
-func ParseStageRoutesResponse(rsp *http.Response) (*StageRoutesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &StageRoutesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Version A version of routing rules stored in S3.
-			Version struct {
-				// Alias The staging alias for previewing this version.
-				Alias *string `json:"alias,omitempty"`
-
-				// CreatedBy The user who created this version.
-				CreatedBy string `json:"createdBy"`
-
-				// Id Unique identifier for the version.
-				Id string `json:"id"`
-
-				// IsLive Whether this version is currently live in production.
-				IsLive *StageRoutes200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
-
-				// IsStaging Whether this version is staged and not yet promoted to production.
-				IsStaging *StageRoutes200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
 
 				// LastModified Timestamp of when this version was last modified.
 				LastModified float32 `json:"lastModified"`

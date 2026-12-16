@@ -9,6 +9,87 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// MergeApprovePageIntegrityItemJSONBody2 performs a merge with any union data inside the ApprovePageIntegrityItemJSONBody, using the provided ApprovePageIntegrityItemJSONBody2
+func (t *ApprovePageIntegrityItemJSONBody) MergeApprovePageIntegrityItemJSONBody2(v ApprovePageIntegrityItemJSONBody2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApprovePageIntegrityItemJSONBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApprovePageIntegrityItemJSONBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsApprovePageIntegrityItem200JSONResponseBody0 returns the union data inside the ApprovePageIntegrityItem200JSONResponseBody as a ApprovePageIntegrityItem200JSONResponseBody0
+func (t ApprovePageIntegrityItem200JSONResponseBody) AsApprovePageIntegrityItem200JSONResponseBody0() (ApprovePageIntegrityItem200JSONResponseBody0, error) {
+	var body ApprovePageIntegrityItem200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApprovePageIntegrityItem200JSONResponseBody0 overwrites any union data inside the ApprovePageIntegrityItem200JSONResponseBody as the provided ApprovePageIntegrityItem200JSONResponseBody0
+func (t *ApprovePageIntegrityItem200JSONResponseBody) FromApprovePageIntegrityItem200JSONResponseBody0(v ApprovePageIntegrityItem200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApprovePageIntegrityItem200JSONResponseBody0 performs a merge with any union data inside the ApprovePageIntegrityItem200JSONResponseBody, using the provided ApprovePageIntegrityItem200JSONResponseBody0
+func (t *ApprovePageIntegrityItem200JSONResponseBody) MergeApprovePageIntegrityItem200JSONResponseBody0(v ApprovePageIntegrityItem200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApprovePageIntegrityItem200JSONResponseBody1 returns the union data inside the ApprovePageIntegrityItem200JSONResponseBody as a ApprovePageIntegrityItem200JSONResponseBody1
+func (t ApprovePageIntegrityItem200JSONResponseBody) AsApprovePageIntegrityItem200JSONResponseBody1() (ApprovePageIntegrityItem200JSONResponseBody1, error) {
+	var body ApprovePageIntegrityItem200JSONResponseBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromApprovePageIntegrityItem200JSONResponseBody1 overwrites any union data inside the ApprovePageIntegrityItem200JSONResponseBody as the provided ApprovePageIntegrityItem200JSONResponseBody1
+func (t *ApprovePageIntegrityItem200JSONResponseBody) FromApprovePageIntegrityItem200JSONResponseBody1(v ApprovePageIntegrityItem200JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeApprovePageIntegrityItem200JSONResponseBody1 performs a merge with any union data inside the ApprovePageIntegrityItem200JSONResponseBody, using the provided ApprovePageIntegrityItem200JSONResponseBody1
+func (t *ApprovePageIntegrityItem200JSONResponseBody) MergeApprovePageIntegrityItem200JSONResponseBody1(v ApprovePageIntegrityItem200JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsApprovePageIntegrityItem200JSONResponseBody2 returns the union data inside the ApprovePageIntegrityItem200JSONResponseBody as a ApprovePageIntegrityItem200JSONResponseBody2
+func (t ApprovePageIntegrityItem200JSONResponseBody) AsApprovePageIntegrityItem200JSONResponseBody2() (ApprovePageIntegrityItem200JSONResponseBody2, error) {
+	var body ApprovePageIntegrityItem200JSONResponseBody2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
 // FromApprovePageIntegrityItem200JSONResponseBody2 overwrites any union data inside the ApprovePageIntegrityItem200JSONResponseBody as the provided ApprovePageIntegrityItem200JSONResponseBody2
 func (t *ApprovePageIntegrityItem200JSONResponseBody) FromApprovePageIntegrityItem200JSONResponseBody2(v ApprovePageIntegrityItem200JSONResponseBody2) error {
 	b, err := json.Marshal(v)
@@ -19926,84 +20007,6 @@ func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEn
 
 // MergeFilterProjectEnvs200JSONResponseBody0ContentHint4 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint4
 func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint4(v FilterProjectEnvs200JSONResponseBody0ContentHint4) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsFilterProjectEnvs200JSONResponseBody0ContentHint5 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint5
-func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint5() (FilterProjectEnvs200JSONResponseBody0ContentHint5, error) {
-	var body FilterProjectEnvs200JSONResponseBody0ContentHint5
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFilterProjectEnvs200JSONResponseBody0ContentHint5 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint5
-func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint5(v FilterProjectEnvs200JSONResponseBody0ContentHint5) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFilterProjectEnvs200JSONResponseBody0ContentHint5 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint5
-func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint5(v FilterProjectEnvs200JSONResponseBody0ContentHint5) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsFilterProjectEnvs200JSONResponseBody0ContentHint6 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint6
-func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint6() (FilterProjectEnvs200JSONResponseBody0ContentHint6, error) {
-	var body FilterProjectEnvs200JSONResponseBody0ContentHint6
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFilterProjectEnvs200JSONResponseBody0ContentHint6 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint6
-func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint6(v FilterProjectEnvs200JSONResponseBody0ContentHint6) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFilterProjectEnvs200JSONResponseBody0ContentHint6 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint6
-func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint6(v FilterProjectEnvs200JSONResponseBody0ContentHint6) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsFilterProjectEnvs200JSONResponseBody0ContentHint7 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint7
-func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint7() (FilterProjectEnvs200JSONResponseBody0ContentHint7, error) {
-	var body FilterProjectEnvs200JSONResponseBody0ContentHint7
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromFilterProjectEnvs200JSONResponseBody0ContentHint7 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint7
-func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint7(v FilterProjectEnvs200JSONResponseBody0ContentHint7) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeFilterProjectEnvs200JSONResponseBody0ContentHint7 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint7
-func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint7(v FilterProjectEnvs200JSONResponseBody0ContentHint7) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err

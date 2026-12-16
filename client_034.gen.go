@@ -1302,6 +1302,12 @@ func ParseUpdateProjectResponse(rsp *http.Response) (*UpdateProjectResponse, err
 				// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				Schedule *[]ACLAction `json:"schedule,omitempty"`
 
+				// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+				// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
+
 				// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
 

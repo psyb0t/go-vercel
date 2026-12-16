@@ -7,6 +7,57 @@ import (
 	"encoding/json"
 )
 
+// Defines values for PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type.
+const (
+	PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Environments1TypeCustom PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type = "custom"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type enum.
+func (e PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Environments1TypeCustom:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Sources.
+const (
+	PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesCli         PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Sources = "cli"
+	PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesDeployHook  PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Sources = "deploy-hook"
+	PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesGit         PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Sources = "git"
+	PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesIntegration PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Sources = "integration"
+	PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesRestApi     PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Sources = "rest-api"
+	PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesV0          PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Sources = "v0"
+)
+
+// Valid indicates whether the value is a known member of the PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Sources enum.
+func (e PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0Sources) Valid() bool {
+	switch e {
+	case PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesCli:
+		return true
+	case PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesDeployHook:
+		return true
+	case PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesGit:
+		return true
+	case PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesIntegration:
+		return true
+	case PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesRestApi:
+		return true
+	case PatchTeamJSONBodyDeploymentPolicy0DeploymentSources0SourcesV0:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Target.
+const (
+	PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0TargetPreview    PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Target = "preview"
+	PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0TargetProduction PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Target = "production"
+)
+
 // Valid indicates whether the value is a known member of the PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Target enum.
 func (e PatchTeamJSONBodyDeploymentPolicy0GitSources0Environments0Target) Valid() bool {
 	switch e {
@@ -19955,55 +20006,3 @@ type AuthUserImportFlowGitNamespaceId0 = string
 
 // AuthUserImportFlowGitNamespaceId1 defines model for AuthUser.ImportFlowGitNamespaceId.1.
 type AuthUserImportFlowGitNamespaceId1 = float32
-
-// AuthUser_ImportFlowGitNamespaceId defines model for AuthUser.ImportFlowGitNamespaceId.
-type AuthUser_ImportFlowGitNamespaceId struct {
-	union json.RawMessage
-}
-
-// AuthUserImportFlowGitProvider defines model for AuthUser.ImportFlowGitProvider.
-type AuthUserImportFlowGitProvider string
-
-// AuthUserIsAccountUpdateRequired When `true`, the user must complete the EMU Update Account flow before they can use the dashboard.
-type AuthUserIsAccountUpdateRequired bool
-
-// AuthUserIsEnterpriseManaged Indicates whether the user is managed by an enterprise.
-type AuthUserIsEnterpriseManaged bool
-
-// AuthUserPreferredScopesAndGitNamespacesGitNamespaceId0 defines model for AuthUser.PreferredScopesAndGitNamespaces.GitNamespaceId.0.
-type AuthUserPreferredScopesAndGitNamespacesGitNamespaceId0 = string
-
-// AuthUserPreferredScopesAndGitNamespacesGitNamespaceId1 defines model for AuthUser.PreferredScopesAndGitNamespaces.GitNamespaceId.1.
-type AuthUserPreferredScopesAndGitNamespacesGitNamespaceId1 = float32
-
-// AuthUser_PreferredScopesAndGitNamespaces_GitNamespaceId defines model for AuthUser.PreferredScopesAndGitNamespaces.GitNamespaceId.
-type AuthUser_PreferredScopesAndGitNamespaces_GitNamespaceId struct {
-	union json.RawMessage
-}
-
-// AuthUserRemoteCachingEnabled defines model for AuthUser.RemoteCaching.Enabled.
-type AuthUserRemoteCachingEnabled bool
-
-// AuthUserResourceConfigBuildEntitlementsEnhancedBuilds An object containing infomation related to the amount of platform resources may be allocated to the User account.
-type AuthUserResourceConfigBuildEntitlementsEnhancedBuilds bool
-
-// AuthUserResourceConfigBuildQueueConfiguration An object containing infomation related to the amount of platform resources may be allocated to the User account.
-type AuthUserResourceConfigBuildQueueConfiguration string
-
-// AuthUserResourceConfigElasticConcurrencyEnabled An object containing infomation related to the amount of platform resources may be allocated to the User account.
-type AuthUserResourceConfigElasticConcurrencyEnabled bool
-
-// AuthUserResourceConfigEnableMessageboardPrivateBoards An object containing infomation related to the amount of platform resources may be allocated to the User account.
-type AuthUserResourceConfigEnableMessageboardPrivateBoards bool
-
-// AuthUserResourceConfigFlagsExplorerUnlimitedOverrides An object containing infomation related to the amount of platform resources may be allocated to the User account.
-type AuthUserResourceConfigFlagsExplorerUnlimitedOverrides bool
-
-// AuthUserShouldShowEnterpriseManagedWelcome Whether the Enterprise Managed User joined the current team through the Update Account flow and should see its welcome experience.
-type AuthUserShouldShowEnterpriseManagedWelcome bool
-
-// AuthUserSoftBlockBlockedDueToOverageType defines model for AuthUser.SoftBlock.BlockedDueToOverageType.
-type AuthUserSoftBlockBlockedDueToOverageType string
-
-// AuthUserSoftBlockReason defines model for AuthUser.SoftBlock.Reason.
-type AuthUserSoftBlockReason string

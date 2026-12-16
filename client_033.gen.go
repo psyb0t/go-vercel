@@ -13,6 +13,80 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ParseStageRoutesResponse parses an HTTP response from a StageRoutesWithResponse call
+func ParseStageRoutesResponse(rsp *http.Response) (*StageRoutesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StageRoutesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Version A version of routing rules stored in S3.
+			Version struct {
+				// Alias The staging alias for previewing this version.
+				Alias *string `json:"alias,omitempty"`
+
+				// CreatedBy The user who created this version.
+				CreatedBy string `json:"createdBy"`
+
+				// Id Unique identifier for the version.
+				Id string `json:"id"`
+
+				// IsLive Whether this version is currently live in production.
+				IsLive *StageRoutes200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+				// IsStaging Whether this version is staged and not yet promoted to production.
+				IsStaging *StageRoutes200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+				// LastModified Timestamp of when this version was last modified.
+				LastModified float32 `json:"lastModified"`
+
+				// RuleCount The number of routing rules in this version.
+				RuleCount *float32 `json:"ruleCount,omitempty"`
+
+				// S3Key The S3 key where the routing rules are stored.
+				S3Key string `json:"s3Key"`
+			} `json:"version"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseGenerateRouteResponse parses an HTTP response from a GenerateRouteWithResponse call
 func ParseGenerateRouteResponse(rsp *http.Response) (*GenerateRouteResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -11521,6 +11595,12 @@ func ParseCreateProjectResponse(rsp *http.Response) (*CreateProjectResponse, err
 				// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				Schedule *[]ACLAction `json:"schedule,omitempty"`
 
+				// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+				// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
+
 				// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
 
@@ -21079,6 +21159,12 @@ func ParseGetProjectResponse(rsp *http.Response) (*GetProjectResponse, error) {
 
 				// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				Schedule *[]ACLAction `json:"schedule,omitempty"`
+
+				// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
+
+				// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
 
 				// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`

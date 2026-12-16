@@ -13202,7 +13202,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListBillingChargesWithResponse List FOCUS billing charges
 	//
-	// Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.
+	// Returns the billing charge data in FOCUS v1.3 JSONL format for a specified Vercel team, within a date range specified by `from` and `to` query parameters. Supports 1-day granularity with a maximum date range of 1 year. Each charge covers one day starting at midnight in America/Los_Angeles, so `ChargePeriodStart` is 08:00 UTC in winter and 07:00 UTC in summer. The response is streamed as newline-delimited JSON (JSONL) and can be optionally compressed with gzip if the `Accept-Encoding: gzip` header is provided. Returns 200 with an empty body if a paid team or organization has no recorded charges in the requested range. If you expected charges, check the team (`teamId` or `slug`) or organization (`orgId`) you selected. `SkuId` is the stable product ID. For unmapped items, it is derived from the item identifier. Days with no cost and no usage for a product are omitted. `ServiceCategory` is the closest FOCUS service category, and `x_ServiceCategory` is the Vercel product category. `BillingAccountId` and `BillingAccountName` are the account that is invoiced: the organization for a team in an organization with Enterprise teams, otherwise the team. `SubAccountId` and `SubAccountName` are the team. With `orgId` instead of a team, returns a row per team and product in an organization with Enterprise teams, plus Organization (unallocated) rows for spend no single team used; this requires the OrgAdmin or OrgViewer role. A team in such an organization, including the one that holds its subscription, gets only its own rows. Those rows are not split by region or project, and `x_CostAttribution` marks how cost was split between teams. This is only available for Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the supplied team. Requests are rate limited per team; the `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset` response headers report the current limit. Returns a 503 with a `Retry-After` header, in seconds, when billing data is temporarily unavailable. The error code is `billing_data_rate_limited` when the billing provider is rate limiting requests and `billing_data_unavailable` when it is unreachable or failing. Retry after the given delay.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -13526,7 +13526,8 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/connect/token/{connector} (the `GetConnectorToken` operationId).
 	GetConnectorTokenWithResponse(ctx context.Context, connector string, params *GetConnectorTokenParams, body GetConnectorTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*GetConnectorTokenResponse, error)
 
-	// GetAllChecksWithResponse Retrieve a list of all checks
+	// GetAllChecksWithResponse Deprecated:
+	// . Retrieve a list of all checks
 	//
 	// List all of the checks created for a deployment.
 	//
@@ -13537,7 +13538,8 @@ type ClientWithResponsesInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetAllChecksWithResponse(ctx context.Context, deploymentId string, params *GetAllChecksParams, reqEditors ...RequestEditorFn) (*GetAllChecksResponse, error)
 
-	// CreateCheckWithBodyWithResponse Creates a new Check
+	// CreateCheckWithBodyWithResponse Deprecated:
+	// . Creates a new Check
 	//
 	// Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 	//
@@ -13548,7 +13550,8 @@ type ClientWithResponsesInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateCheckWithBodyWithResponse(ctx context.Context, deploymentId string, params *CreateCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCheckResponse, error)
 
-	// CreateCheckWithResponse Creates a new Check
+	// CreateCheckWithResponse Deprecated:
+	// . Creates a new Check
 	//
 	// Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 	//
@@ -13559,7 +13562,8 @@ type ClientWithResponsesInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateCheckWithResponse(ctx context.Context, deploymentId string, params *CreateCheckParams, body CreateCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCheckResponse, error)
 
-	// GetCheckWithResponse Get a single check
+	// GetCheckWithResponse Deprecated:
+	// . Get a single check
 	//
 	// Return a detailed response for a single check.
 	//
@@ -13570,7 +13574,8 @@ type ClientWithResponsesInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetCheckWithResponse(ctx context.Context, deploymentId string, checkId string, params *GetCheckParams, reqEditors ...RequestEditorFn) (*GetCheckResponse, error)
 
-	// UpdateCheckWithBodyWithResponse Update a check
+	// UpdateCheckWithBodyWithResponse Deprecated:
+	// . Update a check
 	//
 	// Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 	//
@@ -13581,7 +13586,8 @@ type ClientWithResponsesInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdateCheckWithBodyWithResponse(ctx context.Context, deploymentId string, checkId string, params *UpdateCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCheckResponse, error)
 
-	// UpdateCheckWithResponse Update a check
+	// UpdateCheckWithResponse Deprecated:
+	// . Update a check
 	//
 	// Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
 	//
@@ -13592,7 +13598,8 @@ type ClientWithResponsesInterface interface {
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdateCheckWithResponse(ctx context.Context, deploymentId string, checkId string, params *UpdateCheckParams, body UpdateCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCheckResponse, error)
 
-	// RerequestCheckWithResponse Rerequest a check
+	// RerequestCheckWithResponse Deprecated:
+	// . Rerequest a check
 	//
 	// Rerequest a selected check that has failed.
 	//
@@ -14839,7 +14846,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateKmsIssuerPolicyWithBodyWithResponse Create an issuer policy
 	//
-	// Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+	// Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14848,7 +14855,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateKmsIssuerPolicyWithResponse Create an issuer policy
 	//
-	// Attach a policy to a KMS issuer that grants a project's deployments permission to sign with it.
+	// Attach a policy to a KMS issuer. A project grant lets a project's deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token's claims match.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14866,7 +14873,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateKmsIssuerPolicyWithBodyWithResponse Update an issuer policy
 	//
-	// Update an existing KMS issuer policy's environments or token claims.
+	// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14875,7 +14882,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateKmsIssuerPolicyWithResponse Update an issuer policy
 	//
-	// Update an existing KMS issuer policy's environments or token claims.
+	// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -16608,7 +16615,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSecurityFirewallConfigWithResponse Returns activated WAF config
 	//
-	// Lists WAF configs for a project.
+	// Lists WAF configs for a project. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16707,7 +16714,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListTeamFirewallConfigsWithResponse Read Team Firewall Configuration
 	//
-	// List the team-scoped WAF config: returns the `active` and `draft` versions in a single call (the shape the editor consumes). Team-scoped mirror of list-firewall-config.
+	// Lists WAF configs for a team. Before the first publish, `active` is an empty config with version 0, an empty `id`, and `updatedAt` set to the Unix epoch. This default is not stored or included on `fromVersion` pages. `draft` is null when no draft exists.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16860,7 +16867,7 @@ type ClientWithResponsesInterface interface {
 
 	// ClearPageIntegrityInventoryWithResponse Clear Page Integrity Inventory
 	//
-	// Clear all Page Integrity inventory resources for a project.
+	// Clear all Page Integrity inventory items for a project. Even if the inventory is already empty, this operation deletes saved `connect-src` normalization rules and disables blocking by switching enforcement to `report-only`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -20008,17 +20015,4 @@ type DeleteAiGatewayVirtualModelConfigResponse struct {
 // GetJSON204 returns the response for an HTTP 204 `application/json` response
 func (r DeleteAiGatewayVirtualModelConfigResponse) GetJSON204() *interface{} {
 	return r.JSON204
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteAiGatewayVirtualModelConfigResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteAiGatewayVirtualModelConfigResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
 }

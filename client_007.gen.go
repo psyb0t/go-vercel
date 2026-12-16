@@ -14964,6 +14964,9 @@ const (
 	GetWebhooks200JSONResponseBody0EventsPageIntegrityRuntimeWarningDetected           GetWebhooks200JSONResponseBody0Events = "page-integrity.runtime-warning.detected"
 	GetWebhooks200JSONResponseBody0EventsPageIntegrityScriptChanged                    GetWebhooks200JSONResponseBody0Events = "page-integrity.script.changed"
 	GetWebhooks200JSONResponseBody0EventsPageIntegrityScriptDetected                   GetWebhooks200JSONResponseBody0Events = "page-integrity.script.detected"
+	GetWebhooks200JSONResponseBody0EventsProjectConnectionCreated                      GetWebhooks200JSONResponseBody0Events = "project.connection.created"
+	GetWebhooks200JSONResponseBody0EventsProjectConnectionDeleted                      GetWebhooks200JSONResponseBody0Events = "project.connection.deleted"
+	GetWebhooks200JSONResponseBody0EventsProjectConnectionUpdated                      GetWebhooks200JSONResponseBody0Events = "project.connection.updated"
 	GetWebhooks200JSONResponseBody0EventsProjectCreated                                GetWebhooks200JSONResponseBody0Events = "project-created"
 	GetWebhooks200JSONResponseBody0EventsProjectCreated1                               GetWebhooks200JSONResponseBody0Events = "project.created"
 	GetWebhooks200JSONResponseBody0EventsProjectDomainCreated                          GetWebhooks200JSONResponseBody0Events = "project.domain.created"
@@ -15188,6 +15191,12 @@ func (e GetWebhooks200JSONResponseBody0Events) Valid() bool {
 	case GetWebhooks200JSONResponseBody0EventsPageIntegrityScriptChanged:
 		return true
 	case GetWebhooks200JSONResponseBody0EventsPageIntegrityScriptDetected:
+		return true
+	case GetWebhooks200JSONResponseBody0EventsProjectConnectionCreated:
+		return true
+	case GetWebhooks200JSONResponseBody0EventsProjectConnectionDeleted:
+		return true
+	case GetWebhooks200JSONResponseBody0EventsProjectConnectionUpdated:
 		return true
 	case GetWebhooks200JSONResponseBody0EventsProjectCreated:
 		return true
@@ -15576,6 +15585,9 @@ const (
 	GetWebhooks200JSONResponseBody1EventsPageIntegrityRuntimeWarningDetected           GetWebhooks200JSONResponseBody1Events = "page-integrity.runtime-warning.detected"
 	GetWebhooks200JSONResponseBody1EventsPageIntegrityScriptChanged                    GetWebhooks200JSONResponseBody1Events = "page-integrity.script.changed"
 	GetWebhooks200JSONResponseBody1EventsPageIntegrityScriptDetected                   GetWebhooks200JSONResponseBody1Events = "page-integrity.script.detected"
+	GetWebhooks200JSONResponseBody1EventsProjectConnectionCreated                      GetWebhooks200JSONResponseBody1Events = "project.connection.created"
+	GetWebhooks200JSONResponseBody1EventsProjectConnectionDeleted                      GetWebhooks200JSONResponseBody1Events = "project.connection.deleted"
+	GetWebhooks200JSONResponseBody1EventsProjectConnectionUpdated                      GetWebhooks200JSONResponseBody1Events = "project.connection.updated"
 	GetWebhooks200JSONResponseBody1EventsProjectCreated                                GetWebhooks200JSONResponseBody1Events = "project-created"
 	GetWebhooks200JSONResponseBody1EventsProjectCreated1                               GetWebhooks200JSONResponseBody1Events = "project.created"
 	GetWebhooks200JSONResponseBody1EventsProjectDomainCreated                          GetWebhooks200JSONResponseBody1Events = "project.domain.created"
@@ -15801,6 +15813,12 @@ func (e GetWebhooks200JSONResponseBody1Events) Valid() bool {
 		return true
 	case GetWebhooks200JSONResponseBody1EventsPageIntegrityScriptDetected:
 		return true
+	case GetWebhooks200JSONResponseBody1EventsProjectConnectionCreated:
+		return true
+	case GetWebhooks200JSONResponseBody1EventsProjectConnectionDeleted:
+		return true
+	case GetWebhooks200JSONResponseBody1EventsProjectConnectionUpdated:
+		return true
 	case GetWebhooks200JSONResponseBody1EventsProjectCreated:
 		return true
 	case GetWebhooks200JSONResponseBody1EventsProjectCreated1:
@@ -15953,6 +15971,9 @@ const (
 	CreateWebhookJSONBodyEventsPageIntegrityRuntimeWarningDetected           CreateWebhookJSONBodyEvents = "page-integrity.runtime-warning.detected"
 	CreateWebhookJSONBodyEventsPageIntegrityScriptChanged                    CreateWebhookJSONBodyEvents = "page-integrity.script.changed"
 	CreateWebhookJSONBodyEventsPageIntegrityScriptDetected                   CreateWebhookJSONBodyEvents = "page-integrity.script.detected"
+	CreateWebhookJSONBodyEventsProjectConnectionCreated                      CreateWebhookJSONBodyEvents = "project.connection.created"
+	CreateWebhookJSONBodyEventsProjectConnectionDeleted                      CreateWebhookJSONBodyEvents = "project.connection.deleted"
+	CreateWebhookJSONBodyEventsProjectConnectionUpdated                      CreateWebhookJSONBodyEvents = "project.connection.updated"
 	CreateWebhookJSONBodyEventsProjectCreated                                CreateWebhookJSONBodyEvents = "project.created"
 	CreateWebhookJSONBodyEventsProjectCreated1                               CreateWebhookJSONBodyEvents = "project-created"
 	CreateWebhookJSONBodyEventsProjectDomainCreated                          CreateWebhookJSONBodyEvents = "project.domain.created"
@@ -16176,6 +16197,12 @@ func (e CreateWebhookJSONBodyEvents) Valid() bool {
 		return true
 	case CreateWebhookJSONBodyEventsPageIntegrityScriptDetected:
 		return true
+	case CreateWebhookJSONBodyEventsProjectConnectionCreated:
+		return true
+	case CreateWebhookJSONBodyEventsProjectConnectionDeleted:
+		return true
+	case CreateWebhookJSONBodyEventsProjectConnectionUpdated:
+		return true
 	case CreateWebhookJSONBodyEventsProjectCreated:
 		return true
 	case CreateWebhookJSONBodyEventsProjectCreated1:
@@ -16329,6 +16356,9 @@ const (
 	CreateWebhook200JSONResponseBodyEventsPageIntegrityRuntimeWarningDetected           CreateWebhook200JSONResponseBodyEvents = "page-integrity.runtime-warning.detected"
 	CreateWebhook200JSONResponseBodyEventsPageIntegrityScriptChanged                    CreateWebhook200JSONResponseBodyEvents = "page-integrity.script.changed"
 	CreateWebhook200JSONResponseBodyEventsPageIntegrityScriptDetected                   CreateWebhook200JSONResponseBodyEvents = "page-integrity.script.detected"
+	CreateWebhook200JSONResponseBodyEventsProjectConnectionCreated                      CreateWebhook200JSONResponseBodyEvents = "project.connection.created"
+	CreateWebhook200JSONResponseBodyEventsProjectConnectionDeleted                      CreateWebhook200JSONResponseBodyEvents = "project.connection.deleted"
+	CreateWebhook200JSONResponseBodyEventsProjectConnectionUpdated                      CreateWebhook200JSONResponseBodyEvents = "project.connection.updated"
 	CreateWebhook200JSONResponseBodyEventsProjectCreated                                CreateWebhook200JSONResponseBodyEvents = "project-created"
 	CreateWebhook200JSONResponseBodyEventsProjectCreated1                               CreateWebhook200JSONResponseBodyEvents = "project.created"
 	CreateWebhook200JSONResponseBodyEventsProjectDomainCreated                          CreateWebhook200JSONResponseBodyEvents = "project.domain.created"
@@ -16554,6 +16584,12 @@ func (e CreateWebhook200JSONResponseBodyEvents) Valid() bool {
 		return true
 	case CreateWebhook200JSONResponseBodyEventsPageIntegrityScriptDetected:
 		return true
+	case CreateWebhook200JSONResponseBodyEventsProjectConnectionCreated:
+		return true
+	case CreateWebhook200JSONResponseBodyEventsProjectConnectionDeleted:
+		return true
+	case CreateWebhook200JSONResponseBodyEventsProjectConnectionUpdated:
+		return true
 	case CreateWebhook200JSONResponseBodyEventsProjectCreated:
 		return true
 	case CreateWebhook200JSONResponseBodyEventsProjectCreated1:
@@ -16707,6 +16743,9 @@ const (
 	GetWebhook200JSONResponseBodyEventsPageIntegrityRuntimeWarningDetected           GetWebhook200JSONResponseBodyEvents = "page-integrity.runtime-warning.detected"
 	GetWebhook200JSONResponseBodyEventsPageIntegrityScriptChanged                    GetWebhook200JSONResponseBodyEvents = "page-integrity.script.changed"
 	GetWebhook200JSONResponseBodyEventsPageIntegrityScriptDetected                   GetWebhook200JSONResponseBodyEvents = "page-integrity.script.detected"
+	GetWebhook200JSONResponseBodyEventsProjectConnectionCreated                      GetWebhook200JSONResponseBodyEvents = "project.connection.created"
+	GetWebhook200JSONResponseBodyEventsProjectConnectionDeleted                      GetWebhook200JSONResponseBodyEvents = "project.connection.deleted"
+	GetWebhook200JSONResponseBodyEventsProjectConnectionUpdated                      GetWebhook200JSONResponseBodyEvents = "project.connection.updated"
 	GetWebhook200JSONResponseBodyEventsProjectCreated                                GetWebhook200JSONResponseBodyEvents = "project-created"
 	GetWebhook200JSONResponseBodyEventsProjectCreated1                               GetWebhook200JSONResponseBodyEvents = "project.created"
 	GetWebhook200JSONResponseBodyEventsProjectDomainCreated                          GetWebhook200JSONResponseBodyEvents = "project.domain.created"
@@ -16931,6 +16970,12 @@ func (e GetWebhook200JSONResponseBodyEvents) Valid() bool {
 	case GetWebhook200JSONResponseBodyEventsPageIntegrityScriptChanged:
 		return true
 	case GetWebhook200JSONResponseBodyEventsPageIntegrityScriptDetected:
+		return true
+	case GetWebhook200JSONResponseBodyEventsProjectConnectionCreated:
+		return true
+	case GetWebhook200JSONResponseBodyEventsProjectConnectionDeleted:
+		return true
+	case GetWebhook200JSONResponseBodyEventsProjectConnectionUpdated:
 		return true
 	case GetWebhook200JSONResponseBodyEventsProjectCreated:
 		return true
@@ -19957,51 +20002,3 @@ const (
 	GetProjects200JSONResponseBody0SecurityFirewallSeawallEnabledFalse GetProjects200JSONResponseBody0SecurityFirewallSeawallEnabled = false
 	GetProjects200JSONResponseBody0SecurityFirewallSeawallEnabledTrue  GetProjects200JSONResponseBody0SecurityFirewallSeawallEnabled = true
 )
-
-// Valid indicates whether the value is a known member of the GetProjects200JSONResponseBody0SecurityFirewallSeawallEnabled enum.
-func (e GetProjects200JSONResponseBody0SecurityFirewallSeawallEnabled) Valid() bool {
-	switch e {
-	case GetProjects200JSONResponseBody0SecurityFirewallSeawallEnabledFalse:
-		return true
-	case GetProjects200JSONResponseBody0SecurityFirewallSeawallEnabledTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetProjects200JSONResponseBody0SecurityJa3Enabled.
-const (
-	GetProjects200JSONResponseBody0SecurityJa3EnabledFalse GetProjects200JSONResponseBody0SecurityJa3Enabled = false
-	GetProjects200JSONResponseBody0SecurityJa3EnabledTrue  GetProjects200JSONResponseBody0SecurityJa3Enabled = true
-)
-
-// Valid indicates whether the value is a known member of the GetProjects200JSONResponseBody0SecurityJa3Enabled enum.
-func (e GetProjects200JSONResponseBody0SecurityJa3Enabled) Valid() bool {
-	switch e {
-	case GetProjects200JSONResponseBody0SecurityJa3EnabledFalse:
-		return true
-	case GetProjects200JSONResponseBody0SecurityJa3EnabledTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetProjects200JSONResponseBody0SecurityJa4Enabled.
-const (
-	GetProjects200JSONResponseBody0SecurityJa4EnabledFalse GetProjects200JSONResponseBody0SecurityJa4Enabled = false
-	GetProjects200JSONResponseBody0SecurityJa4EnabledTrue  GetProjects200JSONResponseBody0SecurityJa4Enabled = true
-)
-
-// Valid indicates whether the value is a known member of the GetProjects200JSONResponseBody0SecurityJa4Enabled enum.
-func (e GetProjects200JSONResponseBody0SecurityJa4Enabled) Valid() bool {
-	switch e {
-	case GetProjects200JSONResponseBody0SecurityJa4EnabledFalse:
-		return true
-	case GetProjects200JSONResponseBody0SecurityJa4EnabledTrue:
-		return true
-	default:
-		return false
-	}
-}
