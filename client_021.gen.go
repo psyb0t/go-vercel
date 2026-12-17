@@ -5,3085 +5,10 @@ package vercel
 
 import (
 	"encoding/json"
+	"fmt"
 
 	"github.com/oapi-codegen/runtime"
 )
-
-// MergeApprovePageIntegrityItemJSONBody2 performs a merge with any union data inside the ApprovePageIntegrityItemJSONBody, using the provided ApprovePageIntegrityItemJSONBody2
-func (t *ApprovePageIntegrityItemJSONBody) MergeApprovePageIntegrityItemJSONBody2(v ApprovePageIntegrityItemJSONBody2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ApprovePageIntegrityItemJSONBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ApprovePageIntegrityItemJSONBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsApprovePageIntegrityItem200JSONResponseBody0 returns the union data inside the ApprovePageIntegrityItem200JSONResponseBody as a ApprovePageIntegrityItem200JSONResponseBody0
-func (t ApprovePageIntegrityItem200JSONResponseBody) AsApprovePageIntegrityItem200JSONResponseBody0() (ApprovePageIntegrityItem200JSONResponseBody0, error) {
-	var body ApprovePageIntegrityItem200JSONResponseBody0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromApprovePageIntegrityItem200JSONResponseBody0 overwrites any union data inside the ApprovePageIntegrityItem200JSONResponseBody as the provided ApprovePageIntegrityItem200JSONResponseBody0
-func (t *ApprovePageIntegrityItem200JSONResponseBody) FromApprovePageIntegrityItem200JSONResponseBody0(v ApprovePageIntegrityItem200JSONResponseBody0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeApprovePageIntegrityItem200JSONResponseBody0 performs a merge with any union data inside the ApprovePageIntegrityItem200JSONResponseBody, using the provided ApprovePageIntegrityItem200JSONResponseBody0
-func (t *ApprovePageIntegrityItem200JSONResponseBody) MergeApprovePageIntegrityItem200JSONResponseBody0(v ApprovePageIntegrityItem200JSONResponseBody0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsApprovePageIntegrityItem200JSONResponseBody1 returns the union data inside the ApprovePageIntegrityItem200JSONResponseBody as a ApprovePageIntegrityItem200JSONResponseBody1
-func (t ApprovePageIntegrityItem200JSONResponseBody) AsApprovePageIntegrityItem200JSONResponseBody1() (ApprovePageIntegrityItem200JSONResponseBody1, error) {
-	var body ApprovePageIntegrityItem200JSONResponseBody1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromApprovePageIntegrityItem200JSONResponseBody1 overwrites any union data inside the ApprovePageIntegrityItem200JSONResponseBody as the provided ApprovePageIntegrityItem200JSONResponseBody1
-func (t *ApprovePageIntegrityItem200JSONResponseBody) FromApprovePageIntegrityItem200JSONResponseBody1(v ApprovePageIntegrityItem200JSONResponseBody1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeApprovePageIntegrityItem200JSONResponseBody1 performs a merge with any union data inside the ApprovePageIntegrityItem200JSONResponseBody, using the provided ApprovePageIntegrityItem200JSONResponseBody1
-func (t *ApprovePageIntegrityItem200JSONResponseBody) MergeApprovePageIntegrityItem200JSONResponseBody1(v ApprovePageIntegrityItem200JSONResponseBody1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsApprovePageIntegrityItem200JSONResponseBody2 returns the union data inside the ApprovePageIntegrityItem200JSONResponseBody as a ApprovePageIntegrityItem200JSONResponseBody2
-func (t ApprovePageIntegrityItem200JSONResponseBody) AsApprovePageIntegrityItem200JSONResponseBody2() (ApprovePageIntegrityItem200JSONResponseBody2, error) {
-	var body ApprovePageIntegrityItem200JSONResponseBody2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromApprovePageIntegrityItem200JSONResponseBody2 overwrites any union data inside the ApprovePageIntegrityItem200JSONResponseBody as the provided ApprovePageIntegrityItem200JSONResponseBody2
-func (t *ApprovePageIntegrityItem200JSONResponseBody) FromApprovePageIntegrityItem200JSONResponseBody2(v ApprovePageIntegrityItem200JSONResponseBody2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeApprovePageIntegrityItem200JSONResponseBody2 performs a merge with any union data inside the ApprovePageIntegrityItem200JSONResponseBody, using the provided ApprovePageIntegrityItem200JSONResponseBody2
-func (t *ApprovePageIntegrityItem200JSONResponseBody) MergeApprovePageIntegrityItem200JSONResponseBody2(v ApprovePageIntegrityItem200JSONResponseBody2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ApprovePageIntegrityItem200JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ApprovePageIntegrityItem200JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsBatchApprovePageIntegrityItemsJSONBody0 returns the union data inside the BatchApprovePageIntegrityItemsJSONBody as a BatchApprovePageIntegrityItemsJSONBody0
-func (t BatchApprovePageIntegrityItemsJSONBody) AsBatchApprovePageIntegrityItemsJSONBody0() (BatchApprovePageIntegrityItemsJSONBody0, error) {
-	var body BatchApprovePageIntegrityItemsJSONBody0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchApprovePageIntegrityItemsJSONBody0 overwrites any union data inside the BatchApprovePageIntegrityItemsJSONBody as the provided BatchApprovePageIntegrityItemsJSONBody0
-func (t *BatchApprovePageIntegrityItemsJSONBody) FromBatchApprovePageIntegrityItemsJSONBody0(v BatchApprovePageIntegrityItemsJSONBody0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchApprovePageIntegrityItemsJSONBody0 performs a merge with any union data inside the BatchApprovePageIntegrityItemsJSONBody, using the provided BatchApprovePageIntegrityItemsJSONBody0
-func (t *BatchApprovePageIntegrityItemsJSONBody) MergeBatchApprovePageIntegrityItemsJSONBody0(v BatchApprovePageIntegrityItemsJSONBody0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchApprovePageIntegrityItemsJSONBody1 returns the union data inside the BatchApprovePageIntegrityItemsJSONBody as a BatchApprovePageIntegrityItemsJSONBody1
-func (t BatchApprovePageIntegrityItemsJSONBody) AsBatchApprovePageIntegrityItemsJSONBody1() (BatchApprovePageIntegrityItemsJSONBody1, error) {
-	var body BatchApprovePageIntegrityItemsJSONBody1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchApprovePageIntegrityItemsJSONBody1 overwrites any union data inside the BatchApprovePageIntegrityItemsJSONBody as the provided BatchApprovePageIntegrityItemsJSONBody1
-func (t *BatchApprovePageIntegrityItemsJSONBody) FromBatchApprovePageIntegrityItemsJSONBody1(v BatchApprovePageIntegrityItemsJSONBody1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchApprovePageIntegrityItemsJSONBody1 performs a merge with any union data inside the BatchApprovePageIntegrityItemsJSONBody, using the provided BatchApprovePageIntegrityItemsJSONBody1
-func (t *BatchApprovePageIntegrityItemsJSONBody) MergeBatchApprovePageIntegrityItemsJSONBody1(v BatchApprovePageIntegrityItemsJSONBody1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchApprovePageIntegrityItemsJSONBody2 returns the union data inside the BatchApprovePageIntegrityItemsJSONBody as a BatchApprovePageIntegrityItemsJSONBody2
-func (t BatchApprovePageIntegrityItemsJSONBody) AsBatchApprovePageIntegrityItemsJSONBody2() (BatchApprovePageIntegrityItemsJSONBody2, error) {
-	var body BatchApprovePageIntegrityItemsJSONBody2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchApprovePageIntegrityItemsJSONBody2 overwrites any union data inside the BatchApprovePageIntegrityItemsJSONBody as the provided BatchApprovePageIntegrityItemsJSONBody2
-func (t *BatchApprovePageIntegrityItemsJSONBody) FromBatchApprovePageIntegrityItemsJSONBody2(v BatchApprovePageIntegrityItemsJSONBody2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchApprovePageIntegrityItemsJSONBody2 performs a merge with any union data inside the BatchApprovePageIntegrityItemsJSONBody, using the provided BatchApprovePageIntegrityItemsJSONBody2
-func (t *BatchApprovePageIntegrityItemsJSONBody) MergeBatchApprovePageIntegrityItemsJSONBody2(v BatchApprovePageIntegrityItemsJSONBody2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t BatchApprovePageIntegrityItemsJSONBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *BatchApprovePageIntegrityItemsJSONBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsBatchApprovePageIntegrityItems200JSONResponseBodyResults0 returns the union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item as a BatchApprovePageIntegrityItems200JSONResponseBodyResults0
-func (t BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) AsBatchApprovePageIntegrityItems200JSONResponseBodyResults0() (BatchApprovePageIntegrityItems200JSONResponseBodyResults0, error) {
-	var body BatchApprovePageIntegrityItems200JSONResponseBodyResults0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchApprovePageIntegrityItems200JSONResponseBodyResults0 overwrites any union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item as the provided BatchApprovePageIntegrityItems200JSONResponseBodyResults0
-func (t *BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) FromBatchApprovePageIntegrityItems200JSONResponseBodyResults0(v BatchApprovePageIntegrityItems200JSONResponseBodyResults0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchApprovePageIntegrityItems200JSONResponseBodyResults0 performs a merge with any union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item, using the provided BatchApprovePageIntegrityItems200JSONResponseBodyResults0
-func (t *BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) MergeBatchApprovePageIntegrityItems200JSONResponseBodyResults0(v BatchApprovePageIntegrityItems200JSONResponseBodyResults0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchApprovePageIntegrityItems200JSONResponseBodyResults1 returns the union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item as a BatchApprovePageIntegrityItems200JSONResponseBodyResults1
-func (t BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) AsBatchApprovePageIntegrityItems200JSONResponseBodyResults1() (BatchApprovePageIntegrityItems200JSONResponseBodyResults1, error) {
-	var body BatchApprovePageIntegrityItems200JSONResponseBodyResults1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchApprovePageIntegrityItems200JSONResponseBodyResults1 overwrites any union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item as the provided BatchApprovePageIntegrityItems200JSONResponseBodyResults1
-func (t *BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) FromBatchApprovePageIntegrityItems200JSONResponseBodyResults1(v BatchApprovePageIntegrityItems200JSONResponseBodyResults1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchApprovePageIntegrityItems200JSONResponseBodyResults1 performs a merge with any union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item, using the provided BatchApprovePageIntegrityItems200JSONResponseBodyResults1
-func (t *BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) MergeBatchApprovePageIntegrityItems200JSONResponseBodyResults1(v BatchApprovePageIntegrityItems200JSONResponseBodyResults1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchApprovePageIntegrityItems200JSONResponseBodyResults2 returns the union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item as a BatchApprovePageIntegrityItems200JSONResponseBodyResults2
-func (t BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) AsBatchApprovePageIntegrityItems200JSONResponseBodyResults2() (BatchApprovePageIntegrityItems200JSONResponseBodyResults2, error) {
-	var body BatchApprovePageIntegrityItems200JSONResponseBodyResults2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchApprovePageIntegrityItems200JSONResponseBodyResults2 overwrites any union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item as the provided BatchApprovePageIntegrityItems200JSONResponseBodyResults2
-func (t *BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) FromBatchApprovePageIntegrityItems200JSONResponseBodyResults2(v BatchApprovePageIntegrityItems200JSONResponseBodyResults2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchApprovePageIntegrityItems200JSONResponseBodyResults2 performs a merge with any union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item, using the provided BatchApprovePageIntegrityItems200JSONResponseBodyResults2
-func (t *BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) MergeBatchApprovePageIntegrityItems200JSONResponseBodyResults2(v BatchApprovePageIntegrityItems200JSONResponseBodyResults2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchApprovePageIntegrityItems200JSONResponseBodyResults3 returns the union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item as a BatchApprovePageIntegrityItems200JSONResponseBodyResults3
-func (t BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) AsBatchApprovePageIntegrityItems200JSONResponseBodyResults3() (BatchApprovePageIntegrityItems200JSONResponseBodyResults3, error) {
-	var body BatchApprovePageIntegrityItems200JSONResponseBodyResults3
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchApprovePageIntegrityItems200JSONResponseBodyResults3 overwrites any union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item as the provided BatchApprovePageIntegrityItems200JSONResponseBodyResults3
-func (t *BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) FromBatchApprovePageIntegrityItems200JSONResponseBodyResults3(v BatchApprovePageIntegrityItems200JSONResponseBodyResults3) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchApprovePageIntegrityItems200JSONResponseBodyResults3 performs a merge with any union data inside the BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item, using the provided BatchApprovePageIntegrityItems200JSONResponseBodyResults3
-func (t *BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) MergeBatchApprovePageIntegrityItems200JSONResponseBodyResults3(v BatchApprovePageIntegrityItems200JSONResponseBodyResults3) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *BatchApprovePageIntegrityItems200JSONResponseBody_Results_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsBatchDeletePageIntegrityItemsJSONBody0 returns the union data inside the BatchDeletePageIntegrityItemsJSONBody as a BatchDeletePageIntegrityItemsJSONBody0
-func (t BatchDeletePageIntegrityItemsJSONBody) AsBatchDeletePageIntegrityItemsJSONBody0() (BatchDeletePageIntegrityItemsJSONBody0, error) {
-	var body BatchDeletePageIntegrityItemsJSONBody0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchDeletePageIntegrityItemsJSONBody0 overwrites any union data inside the BatchDeletePageIntegrityItemsJSONBody as the provided BatchDeletePageIntegrityItemsJSONBody0
-func (t *BatchDeletePageIntegrityItemsJSONBody) FromBatchDeletePageIntegrityItemsJSONBody0(v BatchDeletePageIntegrityItemsJSONBody0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchDeletePageIntegrityItemsJSONBody0 performs a merge with any union data inside the BatchDeletePageIntegrityItemsJSONBody, using the provided BatchDeletePageIntegrityItemsJSONBody0
-func (t *BatchDeletePageIntegrityItemsJSONBody) MergeBatchDeletePageIntegrityItemsJSONBody0(v BatchDeletePageIntegrityItemsJSONBody0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchDeletePageIntegrityItemsJSONBody1 returns the union data inside the BatchDeletePageIntegrityItemsJSONBody as a BatchDeletePageIntegrityItemsJSONBody1
-func (t BatchDeletePageIntegrityItemsJSONBody) AsBatchDeletePageIntegrityItemsJSONBody1() (BatchDeletePageIntegrityItemsJSONBody1, error) {
-	var body BatchDeletePageIntegrityItemsJSONBody1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchDeletePageIntegrityItemsJSONBody1 overwrites any union data inside the BatchDeletePageIntegrityItemsJSONBody as the provided BatchDeletePageIntegrityItemsJSONBody1
-func (t *BatchDeletePageIntegrityItemsJSONBody) FromBatchDeletePageIntegrityItemsJSONBody1(v BatchDeletePageIntegrityItemsJSONBody1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchDeletePageIntegrityItemsJSONBody1 performs a merge with any union data inside the BatchDeletePageIntegrityItemsJSONBody, using the provided BatchDeletePageIntegrityItemsJSONBody1
-func (t *BatchDeletePageIntegrityItemsJSONBody) MergeBatchDeletePageIntegrityItemsJSONBody1(v BatchDeletePageIntegrityItemsJSONBody1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchDeletePageIntegrityItemsJSONBody2 returns the union data inside the BatchDeletePageIntegrityItemsJSONBody as a BatchDeletePageIntegrityItemsJSONBody2
-func (t BatchDeletePageIntegrityItemsJSONBody) AsBatchDeletePageIntegrityItemsJSONBody2() (BatchDeletePageIntegrityItemsJSONBody2, error) {
-	var body BatchDeletePageIntegrityItemsJSONBody2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchDeletePageIntegrityItemsJSONBody2 overwrites any union data inside the BatchDeletePageIntegrityItemsJSONBody as the provided BatchDeletePageIntegrityItemsJSONBody2
-func (t *BatchDeletePageIntegrityItemsJSONBody) FromBatchDeletePageIntegrityItemsJSONBody2(v BatchDeletePageIntegrityItemsJSONBody2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchDeletePageIntegrityItemsJSONBody2 performs a merge with any union data inside the BatchDeletePageIntegrityItemsJSONBody, using the provided BatchDeletePageIntegrityItemsJSONBody2
-func (t *BatchDeletePageIntegrityItemsJSONBody) MergeBatchDeletePageIntegrityItemsJSONBody2(v BatchDeletePageIntegrityItemsJSONBody2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t BatchDeletePageIntegrityItemsJSONBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *BatchDeletePageIntegrityItemsJSONBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsRejectPageIntegrityItemJSONBody0 returns the union data inside the RejectPageIntegrityItemJSONBody as a RejectPageIntegrityItemJSONBody0
-func (t RejectPageIntegrityItemJSONBody) AsRejectPageIntegrityItemJSONBody0() (RejectPageIntegrityItemJSONBody0, error) {
-	var body RejectPageIntegrityItemJSONBody0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRejectPageIntegrityItemJSONBody0 overwrites any union data inside the RejectPageIntegrityItemJSONBody as the provided RejectPageIntegrityItemJSONBody0
-func (t *RejectPageIntegrityItemJSONBody) FromRejectPageIntegrityItemJSONBody0(v RejectPageIntegrityItemJSONBody0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRejectPageIntegrityItemJSONBody0 performs a merge with any union data inside the RejectPageIntegrityItemJSONBody, using the provided RejectPageIntegrityItemJSONBody0
-func (t *RejectPageIntegrityItemJSONBody) MergeRejectPageIntegrityItemJSONBody0(v RejectPageIntegrityItemJSONBody0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRejectPageIntegrityItemJSONBody1 returns the union data inside the RejectPageIntegrityItemJSONBody as a RejectPageIntegrityItemJSONBody1
-func (t RejectPageIntegrityItemJSONBody) AsRejectPageIntegrityItemJSONBody1() (RejectPageIntegrityItemJSONBody1, error) {
-	var body RejectPageIntegrityItemJSONBody1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRejectPageIntegrityItemJSONBody1 overwrites any union data inside the RejectPageIntegrityItemJSONBody as the provided RejectPageIntegrityItemJSONBody1
-func (t *RejectPageIntegrityItemJSONBody) FromRejectPageIntegrityItemJSONBody1(v RejectPageIntegrityItemJSONBody1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRejectPageIntegrityItemJSONBody1 performs a merge with any union data inside the RejectPageIntegrityItemJSONBody, using the provided RejectPageIntegrityItemJSONBody1
-func (t *RejectPageIntegrityItemJSONBody) MergeRejectPageIntegrityItemJSONBody1(v RejectPageIntegrityItemJSONBody1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRejectPageIntegrityItemJSONBody2 returns the union data inside the RejectPageIntegrityItemJSONBody as a RejectPageIntegrityItemJSONBody2
-func (t RejectPageIntegrityItemJSONBody) AsRejectPageIntegrityItemJSONBody2() (RejectPageIntegrityItemJSONBody2, error) {
-	var body RejectPageIntegrityItemJSONBody2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRejectPageIntegrityItemJSONBody2 overwrites any union data inside the RejectPageIntegrityItemJSONBody as the provided RejectPageIntegrityItemJSONBody2
-func (t *RejectPageIntegrityItemJSONBody) FromRejectPageIntegrityItemJSONBody2(v RejectPageIntegrityItemJSONBody2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRejectPageIntegrityItemJSONBody2 performs a merge with any union data inside the RejectPageIntegrityItemJSONBody, using the provided RejectPageIntegrityItemJSONBody2
-func (t *RejectPageIntegrityItemJSONBody) MergeRejectPageIntegrityItemJSONBody2(v RejectPageIntegrityItemJSONBody2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t RejectPageIntegrityItemJSONBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *RejectPageIntegrityItemJSONBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsRejectPageIntegrityItem200JSONResponseBody0 returns the union data inside the RejectPageIntegrityItem200JSONResponseBody as a RejectPageIntegrityItem200JSONResponseBody0
-func (t RejectPageIntegrityItem200JSONResponseBody) AsRejectPageIntegrityItem200JSONResponseBody0() (RejectPageIntegrityItem200JSONResponseBody0, error) {
-	var body RejectPageIntegrityItem200JSONResponseBody0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRejectPageIntegrityItem200JSONResponseBody0 overwrites any union data inside the RejectPageIntegrityItem200JSONResponseBody as the provided RejectPageIntegrityItem200JSONResponseBody0
-func (t *RejectPageIntegrityItem200JSONResponseBody) FromRejectPageIntegrityItem200JSONResponseBody0(v RejectPageIntegrityItem200JSONResponseBody0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRejectPageIntegrityItem200JSONResponseBody0 performs a merge with any union data inside the RejectPageIntegrityItem200JSONResponseBody, using the provided RejectPageIntegrityItem200JSONResponseBody0
-func (t *RejectPageIntegrityItem200JSONResponseBody) MergeRejectPageIntegrityItem200JSONResponseBody0(v RejectPageIntegrityItem200JSONResponseBody0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRejectPageIntegrityItem200JSONResponseBody1 returns the union data inside the RejectPageIntegrityItem200JSONResponseBody as a RejectPageIntegrityItem200JSONResponseBody1
-func (t RejectPageIntegrityItem200JSONResponseBody) AsRejectPageIntegrityItem200JSONResponseBody1() (RejectPageIntegrityItem200JSONResponseBody1, error) {
-	var body RejectPageIntegrityItem200JSONResponseBody1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRejectPageIntegrityItem200JSONResponseBody1 overwrites any union data inside the RejectPageIntegrityItem200JSONResponseBody as the provided RejectPageIntegrityItem200JSONResponseBody1
-func (t *RejectPageIntegrityItem200JSONResponseBody) FromRejectPageIntegrityItem200JSONResponseBody1(v RejectPageIntegrityItem200JSONResponseBody1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRejectPageIntegrityItem200JSONResponseBody1 performs a merge with any union data inside the RejectPageIntegrityItem200JSONResponseBody, using the provided RejectPageIntegrityItem200JSONResponseBody1
-func (t *RejectPageIntegrityItem200JSONResponseBody) MergeRejectPageIntegrityItem200JSONResponseBody1(v RejectPageIntegrityItem200JSONResponseBody1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRejectPageIntegrityItem200JSONResponseBody2 returns the union data inside the RejectPageIntegrityItem200JSONResponseBody as a RejectPageIntegrityItem200JSONResponseBody2
-func (t RejectPageIntegrityItem200JSONResponseBody) AsRejectPageIntegrityItem200JSONResponseBody2() (RejectPageIntegrityItem200JSONResponseBody2, error) {
-	var body RejectPageIntegrityItem200JSONResponseBody2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRejectPageIntegrityItem200JSONResponseBody2 overwrites any union data inside the RejectPageIntegrityItem200JSONResponseBody as the provided RejectPageIntegrityItem200JSONResponseBody2
-func (t *RejectPageIntegrityItem200JSONResponseBody) FromRejectPageIntegrityItem200JSONResponseBody2(v RejectPageIntegrityItem200JSONResponseBody2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRejectPageIntegrityItem200JSONResponseBody2 performs a merge with any union data inside the RejectPageIntegrityItem200JSONResponseBody, using the provided RejectPageIntegrityItem200JSONResponseBody2
-func (t *RejectPageIntegrityItem200JSONResponseBody) MergeRejectPageIntegrityItem200JSONResponseBody2(v RejectPageIntegrityItem200JSONResponseBody2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t RejectPageIntegrityItem200JSONResponseBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *RejectPageIntegrityItem200JSONResponseBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsBatchRejectPageIntegrityItemsJSONBody0 returns the union data inside the BatchRejectPageIntegrityItemsJSONBody as a BatchRejectPageIntegrityItemsJSONBody0
-func (t BatchRejectPageIntegrityItemsJSONBody) AsBatchRejectPageIntegrityItemsJSONBody0() (BatchRejectPageIntegrityItemsJSONBody0, error) {
-	var body BatchRejectPageIntegrityItemsJSONBody0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchRejectPageIntegrityItemsJSONBody0 overwrites any union data inside the BatchRejectPageIntegrityItemsJSONBody as the provided BatchRejectPageIntegrityItemsJSONBody0
-func (t *BatchRejectPageIntegrityItemsJSONBody) FromBatchRejectPageIntegrityItemsJSONBody0(v BatchRejectPageIntegrityItemsJSONBody0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchRejectPageIntegrityItemsJSONBody0 performs a merge with any union data inside the BatchRejectPageIntegrityItemsJSONBody, using the provided BatchRejectPageIntegrityItemsJSONBody0
-func (t *BatchRejectPageIntegrityItemsJSONBody) MergeBatchRejectPageIntegrityItemsJSONBody0(v BatchRejectPageIntegrityItemsJSONBody0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchRejectPageIntegrityItemsJSONBody1 returns the union data inside the BatchRejectPageIntegrityItemsJSONBody as a BatchRejectPageIntegrityItemsJSONBody1
-func (t BatchRejectPageIntegrityItemsJSONBody) AsBatchRejectPageIntegrityItemsJSONBody1() (BatchRejectPageIntegrityItemsJSONBody1, error) {
-	var body BatchRejectPageIntegrityItemsJSONBody1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchRejectPageIntegrityItemsJSONBody1 overwrites any union data inside the BatchRejectPageIntegrityItemsJSONBody as the provided BatchRejectPageIntegrityItemsJSONBody1
-func (t *BatchRejectPageIntegrityItemsJSONBody) FromBatchRejectPageIntegrityItemsJSONBody1(v BatchRejectPageIntegrityItemsJSONBody1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchRejectPageIntegrityItemsJSONBody1 performs a merge with any union data inside the BatchRejectPageIntegrityItemsJSONBody, using the provided BatchRejectPageIntegrityItemsJSONBody1
-func (t *BatchRejectPageIntegrityItemsJSONBody) MergeBatchRejectPageIntegrityItemsJSONBody1(v BatchRejectPageIntegrityItemsJSONBody1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchRejectPageIntegrityItemsJSONBody2 returns the union data inside the BatchRejectPageIntegrityItemsJSONBody as a BatchRejectPageIntegrityItemsJSONBody2
-func (t BatchRejectPageIntegrityItemsJSONBody) AsBatchRejectPageIntegrityItemsJSONBody2() (BatchRejectPageIntegrityItemsJSONBody2, error) {
-	var body BatchRejectPageIntegrityItemsJSONBody2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchRejectPageIntegrityItemsJSONBody2 overwrites any union data inside the BatchRejectPageIntegrityItemsJSONBody as the provided BatchRejectPageIntegrityItemsJSONBody2
-func (t *BatchRejectPageIntegrityItemsJSONBody) FromBatchRejectPageIntegrityItemsJSONBody2(v BatchRejectPageIntegrityItemsJSONBody2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchRejectPageIntegrityItemsJSONBody2 performs a merge with any union data inside the BatchRejectPageIntegrityItemsJSONBody, using the provided BatchRejectPageIntegrityItemsJSONBody2
-func (t *BatchRejectPageIntegrityItemsJSONBody) MergeBatchRejectPageIntegrityItemsJSONBody2(v BatchRejectPageIntegrityItemsJSONBody2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t BatchRejectPageIntegrityItemsJSONBody) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *BatchRejectPageIntegrityItemsJSONBody) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsBatchRejectPageIntegrityItems200JSONResponseBodyResults0 returns the union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item as a BatchRejectPageIntegrityItems200JSONResponseBodyResults0
-func (t BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) AsBatchRejectPageIntegrityItems200JSONResponseBodyResults0() (BatchRejectPageIntegrityItems200JSONResponseBodyResults0, error) {
-	var body BatchRejectPageIntegrityItems200JSONResponseBodyResults0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchRejectPageIntegrityItems200JSONResponseBodyResults0 overwrites any union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item as the provided BatchRejectPageIntegrityItems200JSONResponseBodyResults0
-func (t *BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) FromBatchRejectPageIntegrityItems200JSONResponseBodyResults0(v BatchRejectPageIntegrityItems200JSONResponseBodyResults0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchRejectPageIntegrityItems200JSONResponseBodyResults0 performs a merge with any union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item, using the provided BatchRejectPageIntegrityItems200JSONResponseBodyResults0
-func (t *BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) MergeBatchRejectPageIntegrityItems200JSONResponseBodyResults0(v BatchRejectPageIntegrityItems200JSONResponseBodyResults0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchRejectPageIntegrityItems200JSONResponseBodyResults1 returns the union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item as a BatchRejectPageIntegrityItems200JSONResponseBodyResults1
-func (t BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) AsBatchRejectPageIntegrityItems200JSONResponseBodyResults1() (BatchRejectPageIntegrityItems200JSONResponseBodyResults1, error) {
-	var body BatchRejectPageIntegrityItems200JSONResponseBodyResults1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchRejectPageIntegrityItems200JSONResponseBodyResults1 overwrites any union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item as the provided BatchRejectPageIntegrityItems200JSONResponseBodyResults1
-func (t *BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) FromBatchRejectPageIntegrityItems200JSONResponseBodyResults1(v BatchRejectPageIntegrityItems200JSONResponseBodyResults1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchRejectPageIntegrityItems200JSONResponseBodyResults1 performs a merge with any union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item, using the provided BatchRejectPageIntegrityItems200JSONResponseBodyResults1
-func (t *BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) MergeBatchRejectPageIntegrityItems200JSONResponseBodyResults1(v BatchRejectPageIntegrityItems200JSONResponseBodyResults1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchRejectPageIntegrityItems200JSONResponseBodyResults2 returns the union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item as a BatchRejectPageIntegrityItems200JSONResponseBodyResults2
-func (t BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) AsBatchRejectPageIntegrityItems200JSONResponseBodyResults2() (BatchRejectPageIntegrityItems200JSONResponseBodyResults2, error) {
-	var body BatchRejectPageIntegrityItems200JSONResponseBodyResults2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchRejectPageIntegrityItems200JSONResponseBodyResults2 overwrites any union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item as the provided BatchRejectPageIntegrityItems200JSONResponseBodyResults2
-func (t *BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) FromBatchRejectPageIntegrityItems200JSONResponseBodyResults2(v BatchRejectPageIntegrityItems200JSONResponseBodyResults2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchRejectPageIntegrityItems200JSONResponseBodyResults2 performs a merge with any union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item, using the provided BatchRejectPageIntegrityItems200JSONResponseBodyResults2
-func (t *BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) MergeBatchRejectPageIntegrityItems200JSONResponseBodyResults2(v BatchRejectPageIntegrityItems200JSONResponseBodyResults2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsBatchRejectPageIntegrityItems200JSONResponseBodyResults3 returns the union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item as a BatchRejectPageIntegrityItems200JSONResponseBodyResults3
-func (t BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) AsBatchRejectPageIntegrityItems200JSONResponseBodyResults3() (BatchRejectPageIntegrityItems200JSONResponseBodyResults3, error) {
-	var body BatchRejectPageIntegrityItems200JSONResponseBodyResults3
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromBatchRejectPageIntegrityItems200JSONResponseBodyResults3 overwrites any union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item as the provided BatchRejectPageIntegrityItems200JSONResponseBodyResults3
-func (t *BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) FromBatchRejectPageIntegrityItems200JSONResponseBodyResults3(v BatchRejectPageIntegrityItems200JSONResponseBodyResults3) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeBatchRejectPageIntegrityItems200JSONResponseBodyResults3 performs a merge with any union data inside the BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item, using the provided BatchRejectPageIntegrityItems200JSONResponseBodyResults3
-func (t *BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) MergeBatchRejectPageIntegrityItems200JSONResponseBodyResults3(v BatchRejectPageIntegrityItems200JSONResponseBodyResults3) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *BatchRejectPageIntegrityItems200JSONResponseBody_Results_Item) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0 returns the union data inside the ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions as a ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0
-func (t ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions) AsListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0() (ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0, error) {
-	var body ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0 overwrites any union data inside the ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions as the provided ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0
-func (t *ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions) FromListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0(v ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0 performs a merge with any union data inside the ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions, using the provided ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0
-func (t *ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions) MergeListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0(v ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1 returns the union data inside the ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions as a ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1
-func (t ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions) AsListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1() (ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1, error) {
-	var body ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1 overwrites any union data inside the ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions as the provided ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1
-func (t *ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions) FromListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1(v ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1 performs a merge with any union data inside the ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions, using the provided ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1
-func (t *ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions) MergeListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1(v ListSuggestedScriptApprovalPatterns200JSONResponseBodySuggestions1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ListSuggestedScriptApprovalPatterns200JSONResponseBody_Suggestions) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirectJSONBodyMetadata0 returns the union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as a CreateIntegrationStoreDirectJSONBodyMetadata0
-func (t CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirectJSONBodyMetadata0() (CreateIntegrationStoreDirectJSONBodyMetadata0, error) {
-	var body CreateIntegrationStoreDirectJSONBodyMetadata0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirectJSONBodyMetadata0 overwrites any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirectJSONBodyMetadata0
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirectJSONBodyMetadata0(v CreateIntegrationStoreDirectJSONBodyMetadata0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirectJSONBodyMetadata0 performs a merge with any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirectJSONBodyMetadata0
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirectJSONBodyMetadata0(v CreateIntegrationStoreDirectJSONBodyMetadata0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirectJSONBodyMetadata1 returns the union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as a CreateIntegrationStoreDirectJSONBodyMetadata1
-func (t CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirectJSONBodyMetadata1() (CreateIntegrationStoreDirectJSONBodyMetadata1, error) {
-	var body CreateIntegrationStoreDirectJSONBodyMetadata1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirectJSONBodyMetadata1 overwrites any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirectJSONBodyMetadata1
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirectJSONBodyMetadata1(v CreateIntegrationStoreDirectJSONBodyMetadata1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirectJSONBodyMetadata1 performs a merge with any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirectJSONBodyMetadata1
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirectJSONBodyMetadata1(v CreateIntegrationStoreDirectJSONBodyMetadata1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirectJSONBodyMetadata2 returns the union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as a CreateIntegrationStoreDirectJSONBodyMetadata2
-func (t CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirectJSONBodyMetadata2() (CreateIntegrationStoreDirectJSONBodyMetadata2, error) {
-	var body CreateIntegrationStoreDirectJSONBodyMetadata2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirectJSONBodyMetadata2 overwrites any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirectJSONBodyMetadata2
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirectJSONBodyMetadata2(v CreateIntegrationStoreDirectJSONBodyMetadata2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirectJSONBodyMetadata2 performs a merge with any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirectJSONBodyMetadata2
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirectJSONBodyMetadata2(v CreateIntegrationStoreDirectJSONBodyMetadata2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirectJSONBodyMetadata3 returns the union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as a CreateIntegrationStoreDirectJSONBodyMetadata3
-func (t CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirectJSONBodyMetadata3() (CreateIntegrationStoreDirectJSONBodyMetadata3, error) {
-	var body CreateIntegrationStoreDirectJSONBodyMetadata3
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirectJSONBodyMetadata3 overwrites any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirectJSONBodyMetadata3
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirectJSONBodyMetadata3(v CreateIntegrationStoreDirectJSONBodyMetadata3) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirectJSONBodyMetadata3 performs a merge with any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirectJSONBodyMetadata3
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirectJSONBodyMetadata3(v CreateIntegrationStoreDirectJSONBodyMetadata3) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirectJSONBodyMetadata4 returns the union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as a CreateIntegrationStoreDirectJSONBodyMetadata4
-func (t CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirectJSONBodyMetadata4() (CreateIntegrationStoreDirectJSONBodyMetadata4, error) {
-	var body CreateIntegrationStoreDirectJSONBodyMetadata4
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirectJSONBodyMetadata4 overwrites any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirectJSONBodyMetadata4
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirectJSONBodyMetadata4(v CreateIntegrationStoreDirectJSONBodyMetadata4) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirectJSONBodyMetadata4 performs a merge with any union data inside the CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirectJSONBodyMetadata4
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirectJSONBodyMetadata4(v CreateIntegrationStoreDirectJSONBodyMetadata4) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirectJSONBody_Metadata_AdditionalProperties) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation as a CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation as a CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreCapabilitiesSecretRotation1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Capabilities_SecretRotation) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as a CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as a CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as a CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as a CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3() (CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata3) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as a CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4() (CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4(v CreateIntegrationStoreDirect200JSONResponseBodyStoreMetadata4) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Metadata_AdditionalProperties) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductCapabilitiesSecretRotation1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Capabilities_SecretRotation) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesSecretRotation1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_Integration_Capabilities_SecretRotation) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDescription1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDescription) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiDisabled2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiDisabled) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiHidden2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiHidden) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties0UiReadOnly2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_0_UiReadOnly) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDescription1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDescription) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiDisabled2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiDisabled) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiHidden2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiHidden) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties1UiReadOnly2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_1_UiReadOnly) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDescription1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDescription) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiDisabled2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiDisabled) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiHidden2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiHidden) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties2UiReadOnly2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_2_UiReadOnly) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDescription1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDescription) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiDisabled2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiDisabled) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiHidden2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiHidden) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties3UiReadOnly2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_3_UiReadOnly) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDescription1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDescription) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiDisabled2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiDisabled) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiHidden2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiHidden) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsDisabled2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Disabled) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiOptionsHidden2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiOptions_Hidden) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1
-func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1, error) {
-	var body CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1 overwrites any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly as the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly) FromCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1 performs a merge with any union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly, using the provided CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1
-func (t *CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly) MergeCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1(v CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
 
 // AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly2 returns the union data inside the CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly as a CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly2
 func (t CreateIntegrationStoreDirect200JSONResponseBody_Store_Product_MetadataSchema_Properties_4_UiReadOnly) AsCreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly2() (CreateIntegrationStoreDirect200JSONResponseBodyStoreProductMetadataSchemaProperties4UiReadOnly2, error) {
@@ -20015,4 +16940,3075 @@ func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectE
 	merged, err := runtime.JSONMerge(t.union, b)
 	t.union = merged
 	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint5 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint5
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint5() (FilterProjectEnvs200JSONResponseBody0ContentHint5, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint5 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint5
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint5(v FilterProjectEnvs200JSONResponseBody0ContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint5 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint5
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint5(v FilterProjectEnvs200JSONResponseBody0ContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint6 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint6
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint6() (FilterProjectEnvs200JSONResponseBody0ContentHint6, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint6 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint6
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint6(v FilterProjectEnvs200JSONResponseBody0ContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint6 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint6
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint6(v FilterProjectEnvs200JSONResponseBody0ContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint7 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint7
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint7() (FilterProjectEnvs200JSONResponseBody0ContentHint7, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint7 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint7
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint7(v FilterProjectEnvs200JSONResponseBody0ContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint7 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint7
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint7(v FilterProjectEnvs200JSONResponseBody0ContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint8 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint8
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint8() (FilterProjectEnvs200JSONResponseBody0ContentHint8, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint8 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint8
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint8(v FilterProjectEnvs200JSONResponseBody0ContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint8 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint8
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint8(v FilterProjectEnvs200JSONResponseBody0ContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint9 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint9
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint9() (FilterProjectEnvs200JSONResponseBody0ContentHint9, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint9 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint9
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint9(v FilterProjectEnvs200JSONResponseBody0ContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint9 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint9
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint9(v FilterProjectEnvs200JSONResponseBody0ContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint10 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint10
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint10() (FilterProjectEnvs200JSONResponseBody0ContentHint10, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint10 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint10
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint10(v FilterProjectEnvs200JSONResponseBody0ContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint10 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint10
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint10(v FilterProjectEnvs200JSONResponseBody0ContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint11 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint11
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint11() (FilterProjectEnvs200JSONResponseBody0ContentHint11, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint11 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint11
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint11(v FilterProjectEnvs200JSONResponseBody0ContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint11 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint11
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint11(v FilterProjectEnvs200JSONResponseBody0ContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint12 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint12
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint12() (FilterProjectEnvs200JSONResponseBody0ContentHint12, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint12 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint12
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint12(v FilterProjectEnvs200JSONResponseBody0ContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint12 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint12
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint12(v FilterProjectEnvs200JSONResponseBody0ContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint13 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint13
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint13() (FilterProjectEnvs200JSONResponseBody0ContentHint13, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint13 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint13
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint13(v FilterProjectEnvs200JSONResponseBody0ContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint13 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint13
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint13(v FilterProjectEnvs200JSONResponseBody0ContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint14 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint14
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint14() (FilterProjectEnvs200JSONResponseBody0ContentHint14, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint14 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint14
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint14(v FilterProjectEnvs200JSONResponseBody0ContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint14 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint14
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint14(v FilterProjectEnvs200JSONResponseBody0ContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint15 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint15
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint15() (FilterProjectEnvs200JSONResponseBody0ContentHint15, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint15 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint15
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint15(v FilterProjectEnvs200JSONResponseBody0ContentHint15) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint15 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint15
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint15(v FilterProjectEnvs200JSONResponseBody0ContentHint15) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0ContentHint16 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as a FilterProjectEnvs200JSONResponseBody0ContentHint16
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) AsFilterProjectEnvs200JSONResponseBody0ContentHint16() (FilterProjectEnvs200JSONResponseBody0ContentHint16, error) {
+	var body FilterProjectEnvs200JSONResponseBody0ContentHint16
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0ContentHint16 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint as the provided FilterProjectEnvs200JSONResponseBody0ContentHint16
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) FromFilterProjectEnvs200JSONResponseBody0ContentHint16(v FilterProjectEnvs200JSONResponseBody0ContentHint16) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0ContentHint16 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody0ContentHint16
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) MergeFilterProjectEnvs200JSONResponseBody0ContentHint16(v FilterProjectEnvs200JSONResponseBody0ContentHint16) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FilterProjectEnvs200JSONResponseBody_0_ContentHint) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FilterProjectEnvs200JSONResponseBody_0_ContentHint) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0Target0 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_Target as a FilterProjectEnvs200JSONResponseBody0Target0
+func (t FilterProjectEnvs200JSONResponseBody_0_Target) AsFilterProjectEnvs200JSONResponseBody0Target0() (FilterProjectEnvs200JSONResponseBody0Target0, error) {
+	var body FilterProjectEnvs200JSONResponseBody0Target0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0Target0 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_Target as the provided FilterProjectEnvs200JSONResponseBody0Target0
+func (t *FilterProjectEnvs200JSONResponseBody_0_Target) FromFilterProjectEnvs200JSONResponseBody0Target0(v FilterProjectEnvs200JSONResponseBody0Target0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0Target0 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_Target, using the provided FilterProjectEnvs200JSONResponseBody0Target0
+func (t *FilterProjectEnvs200JSONResponseBody_0_Target) MergeFilterProjectEnvs200JSONResponseBody0Target0(v FilterProjectEnvs200JSONResponseBody0Target0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0Target1 returns the union data inside the FilterProjectEnvs200JSONResponseBody_0_Target as a FilterProjectEnvs200JSONResponseBody0Target1
+func (t FilterProjectEnvs200JSONResponseBody_0_Target) AsFilterProjectEnvs200JSONResponseBody0Target1() (FilterProjectEnvs200JSONResponseBody0Target1, error) {
+	var body FilterProjectEnvs200JSONResponseBody0Target1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0Target1 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_0_Target as the provided FilterProjectEnvs200JSONResponseBody0Target1
+func (t *FilterProjectEnvs200JSONResponseBody_0_Target) FromFilterProjectEnvs200JSONResponseBody0Target1(v FilterProjectEnvs200JSONResponseBody0Target1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0Target1 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_0_Target, using the provided FilterProjectEnvs200JSONResponseBody0Target1
+func (t *FilterProjectEnvs200JSONResponseBody_0_Target) MergeFilterProjectEnvs200JSONResponseBody0Target1(v FilterProjectEnvs200JSONResponseBody0Target1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FilterProjectEnvs200JSONResponseBody_0_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FilterProjectEnvs200JSONResponseBody_0_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint0 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint0
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint0() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint0, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint0 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint0
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint0(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint0 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint0
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint0(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint1 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint1
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint1() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint1, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint1 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint1
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint1(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint1 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint1
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint1(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint2 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint2
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint2() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint2, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint2 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint2
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint2(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint2 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint2
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint2(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint3 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint3
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint3() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint3, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint3 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint3
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint3(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint3 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint3
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint3(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint4 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint4
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint4() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint4, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint4 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint4
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint4(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint4 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint4
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint4(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint5 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint5
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint5() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint5, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint5 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint5
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint5(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint5 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint5
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint5(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint6 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint6
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint6() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint6, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint6 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint6
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint6(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint6 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint6
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint6(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint7 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint7
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint7() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint7, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint7 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint7
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint7(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint7 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint7
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint7(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint8 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint8
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint8() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint8, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint8 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint8
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint8(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint8 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint8
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint8(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint9 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint9
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint9() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint9, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint9 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint9
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint9(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint9 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint9
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint9(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint10 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint10
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint10() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint10, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint10 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint10
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint10(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint10 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint10
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint10(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint11 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint11
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint11() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint11, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint11 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint11
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint11(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint11 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint11
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint11(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint12 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint12
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint12() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint12, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint12 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint12
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint12(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint12 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint12
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint12(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint13 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint13
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint13() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint13, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint13 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint13
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint13(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint13 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint13
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint13(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint14 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint14
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint14() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint14, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint14 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint14
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint14(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint14 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint14
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint14(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint15 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint15
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint15() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint15, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint15 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint15
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint15(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint15) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint15 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint15
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint15(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint15) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint16 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody1EnvsContentHint16
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody1EnvsContentHint16() (FilterProjectEnvs200JSONResponseBody1EnvsContentHint16, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsContentHint16
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint16 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint16
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody1EnvsContentHint16(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint16) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint16 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody1EnvsContentHint16
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody1EnvsContentHint16(v FilterProjectEnvs200JSONResponseBody1EnvsContentHint16) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_ContentHint) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsTarget0 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_Target as a FilterProjectEnvs200JSONResponseBody1EnvsTarget0
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_Target) AsFilterProjectEnvs200JSONResponseBody1EnvsTarget0() (FilterProjectEnvs200JSONResponseBody1EnvsTarget0, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsTarget0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsTarget0 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_Target as the provided FilterProjectEnvs200JSONResponseBody1EnvsTarget0
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_Target) FromFilterProjectEnvs200JSONResponseBody1EnvsTarget0(v FilterProjectEnvs200JSONResponseBody1EnvsTarget0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsTarget0 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_Target, using the provided FilterProjectEnvs200JSONResponseBody1EnvsTarget0
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_Target) MergeFilterProjectEnvs200JSONResponseBody1EnvsTarget0(v FilterProjectEnvs200JSONResponseBody1EnvsTarget0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1EnvsTarget1 returns the union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_Target as a FilterProjectEnvs200JSONResponseBody1EnvsTarget1
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_Target) AsFilterProjectEnvs200JSONResponseBody1EnvsTarget1() (FilterProjectEnvs200JSONResponseBody1EnvsTarget1, error) {
+	var body FilterProjectEnvs200JSONResponseBody1EnvsTarget1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1EnvsTarget1 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_Target as the provided FilterProjectEnvs200JSONResponseBody1EnvsTarget1
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_Target) FromFilterProjectEnvs200JSONResponseBody1EnvsTarget1(v FilterProjectEnvs200JSONResponseBody1EnvsTarget1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1EnvsTarget1 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_1_Envs_Target, using the provided FilterProjectEnvs200JSONResponseBody1EnvsTarget1
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_Target) MergeFilterProjectEnvs200JSONResponseBody1EnvsTarget1(v FilterProjectEnvs200JSONResponseBody1EnvsTarget1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FilterProjectEnvs200JSONResponseBody_1_Envs_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FilterProjectEnvs200JSONResponseBody_1_Envs_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint0 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint0
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint0() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint0, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint0 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint0
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint0(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint0 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint0
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint0(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint1 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint1
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint1() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint1, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint1 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint1
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint1(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint1 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint1
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint1(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint2 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint2
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint2() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint2, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint2 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint2
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint2(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint2 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint2
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint2(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint3 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint3
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint3() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint3, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint3 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint3
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint3(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint3 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint3
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint3(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint4 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint4
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint4() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint4, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint4 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint4
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint4(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint4 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint4
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint4(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint5 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint5
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint5() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint5, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint5 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint5
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint5(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint5 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint5
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint5(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint6 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint6
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint6() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint6, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint6 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint6
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint6(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint6 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint6
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint6(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint7 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint7
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint7() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint7, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint7 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint7
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint7(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint7 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint7
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint7(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint8 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint8
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint8() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint8, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint8 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint8
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint8(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint8 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint8
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint8(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint9 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint9
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint9() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint9, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint9 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint9
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint9(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint9 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint9
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint9(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint10 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint10
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint10() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint10, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint10 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint10
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint10(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint10 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint10
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint10(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint11 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint11
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint11() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint11, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint11 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint11
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint11(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint11 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint11
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint11(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint12 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint12
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint12() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint12, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint12 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint12
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint12(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint12 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint12
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint12(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint13 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint13
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint13() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint13, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint13 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint13
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint13(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint13 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint13
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint13(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint14 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint14
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint14() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint14, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint14 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint14
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint14(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint14 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint14
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint14(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint15 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint15
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint15() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint15, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint15 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint15
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint15(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint15) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint15 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint15
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint15(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint15) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint16 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as a FilterProjectEnvs200JSONResponseBody2EnvsContentHint16
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) AsFilterProjectEnvs200JSONResponseBody2EnvsContentHint16() (FilterProjectEnvs200JSONResponseBody2EnvsContentHint16, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsContentHint16
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint16 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint as the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint16
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) FromFilterProjectEnvs200JSONResponseBody2EnvsContentHint16(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint16) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint16 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint, using the provided FilterProjectEnvs200JSONResponseBody2EnvsContentHint16
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MergeFilterProjectEnvs200JSONResponseBody2EnvsContentHint16(v FilterProjectEnvs200JSONResponseBody2EnvsContentHint16) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_ContentHint) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsTarget0 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_Target as a FilterProjectEnvs200JSONResponseBody2EnvsTarget0
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_Target) AsFilterProjectEnvs200JSONResponseBody2EnvsTarget0() (FilterProjectEnvs200JSONResponseBody2EnvsTarget0, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsTarget0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsTarget0 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_Target as the provided FilterProjectEnvs200JSONResponseBody2EnvsTarget0
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_Target) FromFilterProjectEnvs200JSONResponseBody2EnvsTarget0(v FilterProjectEnvs200JSONResponseBody2EnvsTarget0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsTarget0 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_Target, using the provided FilterProjectEnvs200JSONResponseBody2EnvsTarget0
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_Target) MergeFilterProjectEnvs200JSONResponseBody2EnvsTarget0(v FilterProjectEnvs200JSONResponseBody2EnvsTarget0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2EnvsTarget1 returns the union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_Target as a FilterProjectEnvs200JSONResponseBody2EnvsTarget1
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_Target) AsFilterProjectEnvs200JSONResponseBody2EnvsTarget1() (FilterProjectEnvs200JSONResponseBody2EnvsTarget1, error) {
+	var body FilterProjectEnvs200JSONResponseBody2EnvsTarget1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2EnvsTarget1 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_Target as the provided FilterProjectEnvs200JSONResponseBody2EnvsTarget1
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_Target) FromFilterProjectEnvs200JSONResponseBody2EnvsTarget1(v FilterProjectEnvs200JSONResponseBody2EnvsTarget1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2EnvsTarget1 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody_2_Envs_Target, using the provided FilterProjectEnvs200JSONResponseBody2EnvsTarget1
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_Target) MergeFilterProjectEnvs200JSONResponseBody2EnvsTarget1(v FilterProjectEnvs200JSONResponseBody2EnvsTarget1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FilterProjectEnvs200JSONResponseBody_2_Envs_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FilterProjectEnvs200JSONResponseBody_2_Envs_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody0 returns the union data inside the FilterProjectEnvs200JSONResponseBody as a FilterProjectEnvs200JSONResponseBody0
+func (t FilterProjectEnvs200JSONResponseBody) AsFilterProjectEnvs200JSONResponseBody0() (FilterProjectEnvs200JSONResponseBody0, error) {
+	var body FilterProjectEnvs200JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody0 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody as the provided FilterProjectEnvs200JSONResponseBody0
+func (t *FilterProjectEnvs200JSONResponseBody) FromFilterProjectEnvs200JSONResponseBody0(v FilterProjectEnvs200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody0 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody, using the provided FilterProjectEnvs200JSONResponseBody0
+func (t *FilterProjectEnvs200JSONResponseBody) MergeFilterProjectEnvs200JSONResponseBody0(v FilterProjectEnvs200JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody1 returns the union data inside the FilterProjectEnvs200JSONResponseBody as a FilterProjectEnvs200JSONResponseBody1
+func (t FilterProjectEnvs200JSONResponseBody) AsFilterProjectEnvs200JSONResponseBody1() (FilterProjectEnvs200JSONResponseBody1, error) {
+	var body FilterProjectEnvs200JSONResponseBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody1 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody as the provided FilterProjectEnvs200JSONResponseBody1
+func (t *FilterProjectEnvs200JSONResponseBody) FromFilterProjectEnvs200JSONResponseBody1(v FilterProjectEnvs200JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody1 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody, using the provided FilterProjectEnvs200JSONResponseBody1
+func (t *FilterProjectEnvs200JSONResponseBody) MergeFilterProjectEnvs200JSONResponseBody1(v FilterProjectEnvs200JSONResponseBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFilterProjectEnvs200JSONResponseBody2 returns the union data inside the FilterProjectEnvs200JSONResponseBody as a FilterProjectEnvs200JSONResponseBody2
+func (t FilterProjectEnvs200JSONResponseBody) AsFilterProjectEnvs200JSONResponseBody2() (FilterProjectEnvs200JSONResponseBody2, error) {
+	var body FilterProjectEnvs200JSONResponseBody2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFilterProjectEnvs200JSONResponseBody2 overwrites any union data inside the FilterProjectEnvs200JSONResponseBody as the provided FilterProjectEnvs200JSONResponseBody2
+func (t *FilterProjectEnvs200JSONResponseBody) FromFilterProjectEnvs200JSONResponseBody2(v FilterProjectEnvs200JSONResponseBody2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFilterProjectEnvs200JSONResponseBody2 performs a merge with any union data inside the FilterProjectEnvs200JSONResponseBody, using the provided FilterProjectEnvs200JSONResponseBody2
+func (t *FilterProjectEnvs200JSONResponseBody) MergeFilterProjectEnvs200JSONResponseBody2(v FilterProjectEnvs200JSONResponseBody2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FilterProjectEnvs200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FilterProjectEnvs200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnvJSONBody0 returns the union data inside the CreateProjectEnvJSONBody as a CreateProjectEnvJSONBody0
+func (t CreateProjectEnvJSONBody) AsCreateProjectEnvJSONBody0() (CreateProjectEnvJSONBody0, error) {
+	var body CreateProjectEnvJSONBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnvJSONBody0 overwrites any union data inside the CreateProjectEnvJSONBody as the provided CreateProjectEnvJSONBody0
+func (t *CreateProjectEnvJSONBody) FromCreateProjectEnvJSONBody0(v CreateProjectEnvJSONBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnvJSONBody0 performs a merge with any union data inside the CreateProjectEnvJSONBody, using the provided CreateProjectEnvJSONBody0
+func (t *CreateProjectEnvJSONBody) MergeCreateProjectEnvJSONBody0(v CreateProjectEnvJSONBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnvJSONBody1 returns the union data inside the CreateProjectEnvJSONBody as a CreateProjectEnvJSONBody1
+func (t CreateProjectEnvJSONBody) AsCreateProjectEnvJSONBody1() (CreateProjectEnvJSONBody1, error) {
+	var body CreateProjectEnvJSONBody1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnvJSONBody1 overwrites any union data inside the CreateProjectEnvJSONBody as the provided CreateProjectEnvJSONBody1
+func (t *CreateProjectEnvJSONBody) FromCreateProjectEnvJSONBody1(v CreateProjectEnvJSONBody1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnvJSONBody1 performs a merge with any union data inside the CreateProjectEnvJSONBody, using the provided CreateProjectEnvJSONBody1
+func (t *CreateProjectEnvJSONBody) MergeCreateProjectEnvJSONBody1(v CreateProjectEnvJSONBody1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnvJSONBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnvJSONBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnvJSONBody00 returns the union data inside the CreateProjectEnvJSONBody0 as a CreateProjectEnvJSONBody00
+func (t CreateProjectEnvJSONBody0) AsCreateProjectEnvJSONBody00() (CreateProjectEnvJSONBody00, error) {
+	var body CreateProjectEnvJSONBody00
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnvJSONBody00 overwrites any union data inside the CreateProjectEnvJSONBody0 as the provided CreateProjectEnvJSONBody00
+func (t *CreateProjectEnvJSONBody0) FromCreateProjectEnvJSONBody00(v CreateProjectEnvJSONBody00) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnvJSONBody00 performs a merge with any union data inside the CreateProjectEnvJSONBody0, using the provided CreateProjectEnvJSONBody00
+func (t *CreateProjectEnvJSONBody0) MergeCreateProjectEnvJSONBody00(v CreateProjectEnvJSONBody00) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnvJSONBody01 returns the union data inside the CreateProjectEnvJSONBody0 as a CreateProjectEnvJSONBody01
+func (t CreateProjectEnvJSONBody0) AsCreateProjectEnvJSONBody01() (CreateProjectEnvJSONBody01, error) {
+	var body CreateProjectEnvJSONBody01
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnvJSONBody01 overwrites any union data inside the CreateProjectEnvJSONBody0 as the provided CreateProjectEnvJSONBody01
+func (t *CreateProjectEnvJSONBody0) FromCreateProjectEnvJSONBody01(v CreateProjectEnvJSONBody01) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnvJSONBody01 performs a merge with any union data inside the CreateProjectEnvJSONBody0, using the provided CreateProjectEnvJSONBody01
+func (t *CreateProjectEnvJSONBody0) MergeCreateProjectEnvJSONBody01(v CreateProjectEnvJSONBody01) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnvJSONBody0) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.Comment != nil {
+		object["comment"], err = json.Marshal(t.Comment)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'comment': %w", err)
+		}
+	}
+
+	if t.CustomEnvironmentIds != nil {
+		object["customEnvironmentIds"], err = json.Marshal(t.CustomEnvironmentIds)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'customEnvironmentIds': %w", err)
+		}
+	}
+
+	if t.GitBranch != nil {
+		object["gitBranch"], err = json.Marshal(t.GitBranch)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'gitBranch': %w", err)
+		}
+	}
+
+	object["key"], err = json.Marshal(t.Key)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'key': %w", err)
+	}
+
+	if t.Target != nil {
+		object["target"], err = json.Marshal(t.Target)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'target': %w", err)
+		}
+	}
+
+	object["type"], err = json.Marshal(t.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	object["value"], err = json.Marshal(t.Value)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'value': %w", err)
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *CreateProjectEnvJSONBody0) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["comment"]; found {
+		err = json.Unmarshal(raw, &t.Comment)
+		if err != nil {
+			return fmt.Errorf("error reading 'comment': %w", err)
+		}
+	}
+
+	if raw, found := object["customEnvironmentIds"]; found {
+		err = json.Unmarshal(raw, &t.CustomEnvironmentIds)
+		if err != nil {
+			return fmt.Errorf("error reading 'customEnvironmentIds': %w", err)
+		}
+	}
+
+	if raw, found := object["gitBranch"]; found {
+		err = json.Unmarshal(raw, &t.GitBranch)
+		if err != nil {
+			return fmt.Errorf("error reading 'gitBranch': %w", err)
+		}
+	}
+
+	if raw, found := object["key"]; found {
+		err = json.Unmarshal(raw, &t.Key)
+		if err != nil {
+			return fmt.Errorf("error reading 'key': %w", err)
+		}
+	}
+
+	if raw, found := object["target"]; found {
+		err = json.Unmarshal(raw, &t.Target)
+		if err != nil {
+			return fmt.Errorf("error reading 'target': %w", err)
+		}
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &t.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+	}
+
+	if raw, found := object["value"]; found {
+		err = json.Unmarshal(raw, &t.Value)
+		if err != nil {
+			return fmt.Errorf("error reading 'value': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsCreateProjectEnvJSONBody10 returns the union data inside the CreateProjectEnvJSONBody_1_Item as a CreateProjectEnvJSONBody10
+func (t CreateProjectEnvJSONBody_1_Item) AsCreateProjectEnvJSONBody10() (CreateProjectEnvJSONBody10, error) {
+	var body CreateProjectEnvJSONBody10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnvJSONBody10 overwrites any union data inside the CreateProjectEnvJSONBody_1_Item as the provided CreateProjectEnvJSONBody10
+func (t *CreateProjectEnvJSONBody_1_Item) FromCreateProjectEnvJSONBody10(v CreateProjectEnvJSONBody10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnvJSONBody10 performs a merge with any union data inside the CreateProjectEnvJSONBody_1_Item, using the provided CreateProjectEnvJSONBody10
+func (t *CreateProjectEnvJSONBody_1_Item) MergeCreateProjectEnvJSONBody10(v CreateProjectEnvJSONBody10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnvJSONBody11 returns the union data inside the CreateProjectEnvJSONBody_1_Item as a CreateProjectEnvJSONBody11
+func (t CreateProjectEnvJSONBody_1_Item) AsCreateProjectEnvJSONBody11() (CreateProjectEnvJSONBody11, error) {
+	var body CreateProjectEnvJSONBody11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnvJSONBody11 overwrites any union data inside the CreateProjectEnvJSONBody_1_Item as the provided CreateProjectEnvJSONBody11
+func (t *CreateProjectEnvJSONBody_1_Item) FromCreateProjectEnvJSONBody11(v CreateProjectEnvJSONBody11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnvJSONBody11 performs a merge with any union data inside the CreateProjectEnvJSONBody_1_Item, using the provided CreateProjectEnvJSONBody11
+func (t *CreateProjectEnvJSONBody_1_Item) MergeCreateProjectEnvJSONBody11(v CreateProjectEnvJSONBody11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnvJSONBody_1_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	object := make(map[string]json.RawMessage)
+	if t.union != nil {
+		err = json.Unmarshal(b, &object)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	if t.Comment != nil {
+		object["comment"], err = json.Marshal(t.Comment)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'comment': %w", err)
+		}
+	}
+
+	if t.CustomEnvironmentIds != nil {
+		object["customEnvironmentIds"], err = json.Marshal(t.CustomEnvironmentIds)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'customEnvironmentIds': %w", err)
+		}
+	}
+
+	if t.GitBranch != nil {
+		object["gitBranch"], err = json.Marshal(t.GitBranch)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'gitBranch': %w", err)
+		}
+	}
+
+	object["key"], err = json.Marshal(t.Key)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'key': %w", err)
+	}
+
+	if t.Target != nil {
+		object["target"], err = json.Marshal(t.Target)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'target': %w", err)
+		}
+	}
+
+	object["type"], err = json.Marshal(t.Type)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'type': %w", err)
+	}
+
+	object["value"], err = json.Marshal(t.Value)
+	if err != nil {
+		return nil, fmt.Errorf("error marshaling 'value': %w", err)
+	}
+
+	b, err = json.Marshal(object)
+	return b, err
+}
+
+func (t *CreateProjectEnvJSONBody_1_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	if err != nil {
+		return err
+	}
+	object := make(map[string]json.RawMessage)
+	err = json.Unmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["comment"]; found {
+		err = json.Unmarshal(raw, &t.Comment)
+		if err != nil {
+			return fmt.Errorf("error reading 'comment': %w", err)
+		}
+	}
+
+	if raw, found := object["customEnvironmentIds"]; found {
+		err = json.Unmarshal(raw, &t.CustomEnvironmentIds)
+		if err != nil {
+			return fmt.Errorf("error reading 'customEnvironmentIds': %w", err)
+		}
+	}
+
+	if raw, found := object["gitBranch"]; found {
+		err = json.Unmarshal(raw, &t.GitBranch)
+		if err != nil {
+			return fmt.Errorf("error reading 'gitBranch': %w", err)
+		}
+	}
+
+	if raw, found := object["key"]; found {
+		err = json.Unmarshal(raw, &t.Key)
+		if err != nil {
+			return fmt.Errorf("error reading 'key': %w", err)
+		}
+	}
+
+	if raw, found := object["target"]; found {
+		err = json.Unmarshal(raw, &t.Target)
+		if err != nil {
+			return fmt.Errorf("error reading 'target': %w", err)
+		}
+	}
+
+	if raw, found := object["type"]; found {
+		err = json.Unmarshal(raw, &t.Type)
+		if err != nil {
+			return fmt.Errorf("error reading 'type': %w", err)
+		}
+	}
+
+	if raw, found := object["value"]; found {
+		err = json.Unmarshal(raw, &t.Value)
+		if err != nil {
+			return fmt.Errorf("error reading 'value': %w", err)
+		}
+	}
+
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint0
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint0() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint0, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint0
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint0(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint0
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint0(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint1
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint1() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint1, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint1
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint1(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint1
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint1(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint2 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint2
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint2() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint2, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint2 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint2
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint2(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint2 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint2
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint2(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint3 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint3
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint3() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint3, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint3 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint3
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint3(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint3 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint3
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint3(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint4 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint4
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint4() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint4, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint4 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint4
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint4(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint4 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint4
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint4(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint5 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint5
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint5() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint5, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint5 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint5
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint5(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint5 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint5
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint5(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint6 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint6
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint6() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint6, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint6 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint6
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint6(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint6 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint6
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint6(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint7 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint7
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint7() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint7, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint7 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint7
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint7(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint7 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint7
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint7(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint8 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint8
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint8() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint8, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint8 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint8
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint8(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint8 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint8
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint8(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint9 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint9
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint9() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint9, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint9 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint9
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint9(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint9 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint9
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint9(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint10 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint10
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint10() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint10, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint10 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint10
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint10(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint10 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint10
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint10(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint11 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint11
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint11() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint11, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint11 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint11
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint11(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint11 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint11
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint11(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint12 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint12
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint12() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint12, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint12 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint12
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint12(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint12 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint12
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint12(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint13 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint13
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint13() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint13, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint13 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint13
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint13(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint13 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint13
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint13(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint14 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint14
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint14() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint14, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint14 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint14
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint14(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint14 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint14
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint14(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint15 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint15
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint15() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint15, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint15 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint15
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint15(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint15) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint15 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint15
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint15(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint15) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint16 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated0ContentHint16
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated0ContentHint16() (CreateProjectEnv201JSONResponseBodyCreated0ContentHint16, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0ContentHint16
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint16 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint16
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated0ContentHint16(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint16) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint16 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated0ContentHint16
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated0ContentHint16(v CreateProjectEnv201JSONResponseBodyCreated0ContentHint16) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_ContentHint) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0Target0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_Target as a CreateProjectEnv201JSONResponseBodyCreated0Target0
+func (t CreateProjectEnv201JSONResponseBody_Created_0_Target) AsCreateProjectEnv201JSONResponseBodyCreated0Target0() (CreateProjectEnv201JSONResponseBodyCreated0Target0, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0Target0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0Target0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_Target as the provided CreateProjectEnv201JSONResponseBodyCreated0Target0
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_Target) FromCreateProjectEnv201JSONResponseBodyCreated0Target0(v CreateProjectEnv201JSONResponseBodyCreated0Target0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0Target0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_Target, using the provided CreateProjectEnv201JSONResponseBodyCreated0Target0
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_Target) MergeCreateProjectEnv201JSONResponseBodyCreated0Target0(v CreateProjectEnv201JSONResponseBodyCreated0Target0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0Target1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_0_Target as a CreateProjectEnv201JSONResponseBodyCreated0Target1
+func (t CreateProjectEnv201JSONResponseBody_Created_0_Target) AsCreateProjectEnv201JSONResponseBodyCreated0Target1() (CreateProjectEnv201JSONResponseBodyCreated0Target1, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0Target1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0Target1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_Target as the provided CreateProjectEnv201JSONResponseBodyCreated0Target1
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_Target) FromCreateProjectEnv201JSONResponseBodyCreated0Target1(v CreateProjectEnv201JSONResponseBodyCreated0Target1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0Target1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_Target, using the provided CreateProjectEnv201JSONResponseBodyCreated0Target1
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_Target) MergeCreateProjectEnv201JSONResponseBodyCreated0Target1(v CreateProjectEnv201JSONResponseBodyCreated0Target1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Created_0_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint0
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint0() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint0, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint0
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint0(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint0
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint0(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint1
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint1() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint1, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint1
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint1(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint1
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint1(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint2 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint2
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint2() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint2, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint2 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint2
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint2(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint2 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint2
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint2(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint3 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint3
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint3() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint3, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint3 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint3
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint3(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint3 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint3
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint3(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint4 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint4
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint4() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint4, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint4 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint4
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint4(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint4 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint4
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint4(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint5 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint5
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint5() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint5, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint5 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint5
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint5(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint5 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint5
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint5(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint6 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint6
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint6() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint6, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint6 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint6
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint6(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint6 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint6
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint6(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint7 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint7
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint7() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint7, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint7 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint7
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint7(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint7 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint7
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint7(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint8 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint8
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint8() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint8, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint8 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint8
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint8(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint8 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint8
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint8(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint9 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint9
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint9() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint9, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint9 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint9
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint9(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint9 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint9
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint9(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint10 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint10
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint10() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint10, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint10 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint10
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint10(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint10 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint10
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint10(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint11 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint11
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint11() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint11, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint11 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint11
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint11(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint11 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint11
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint11(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint12 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint12
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint12() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint12, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint12 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint12
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint12(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint12 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint12
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint12(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint13 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint13
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint13() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint13, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint13 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint13
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint13(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint13 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint13
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint13(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint14 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint14
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint14() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint14, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint14 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint14
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint14(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint14 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint14
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint14(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint15 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint15
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint15() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint15, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint15 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint15
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint15(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint15) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint15 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint15
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint15(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint15) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint16 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint16
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint16() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint16, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint16
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint16 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint16
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint16(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint16) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint16 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint16
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint16(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint16) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1Target0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target as a CreateProjectEnv201JSONResponseBodyCreated1Target0
+func (t CreateProjectEnv201JSONResponseBody_Created_1_Target) AsCreateProjectEnv201JSONResponseBodyCreated1Target0() (CreateProjectEnv201JSONResponseBodyCreated1Target0, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1Target0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1Target0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target as the provided CreateProjectEnv201JSONResponseBodyCreated1Target0
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) FromCreateProjectEnv201JSONResponseBodyCreated1Target0(v CreateProjectEnv201JSONResponseBodyCreated1Target0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1Target0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target, using the provided CreateProjectEnv201JSONResponseBodyCreated1Target0
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) MergeCreateProjectEnv201JSONResponseBodyCreated1Target0(v CreateProjectEnv201JSONResponseBodyCreated1Target0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1Target1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target as a CreateProjectEnv201JSONResponseBodyCreated1Target1
+func (t CreateProjectEnv201JSONResponseBody_Created_1_Target) AsCreateProjectEnv201JSONResponseBodyCreated1Target1() (CreateProjectEnv201JSONResponseBodyCreated1Target1, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1Target1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1Target1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target as the provided CreateProjectEnv201JSONResponseBodyCreated1Target1
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) FromCreateProjectEnv201JSONResponseBodyCreated1Target1(v CreateProjectEnv201JSONResponseBodyCreated1Target1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1Target1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target, using the provided CreateProjectEnv201JSONResponseBodyCreated1Target1
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) MergeCreateProjectEnv201JSONResponseBodyCreated1Target1(v CreateProjectEnv201JSONResponseBodyCreated1Target1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Created_1_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created as a CreateProjectEnv201JSONResponseBodyCreated0
+func (t CreateProjectEnv201JSONResponseBody_Created) AsCreateProjectEnv201JSONResponseBodyCreated0() (CreateProjectEnv201JSONResponseBodyCreated0, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created as the provided CreateProjectEnv201JSONResponseBodyCreated0
+func (t *CreateProjectEnv201JSONResponseBody_Created) FromCreateProjectEnv201JSONResponseBodyCreated0(v CreateProjectEnv201JSONResponseBodyCreated0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created, using the provided CreateProjectEnv201JSONResponseBodyCreated0
+func (t *CreateProjectEnv201JSONResponseBody_Created) MergeCreateProjectEnv201JSONResponseBodyCreated0(v CreateProjectEnv201JSONResponseBodyCreated0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created as a CreateProjectEnv201JSONResponseBodyCreated1
+func (t CreateProjectEnv201JSONResponseBody_Created) AsCreateProjectEnv201JSONResponseBodyCreated1() (CreateProjectEnv201JSONResponseBodyCreated1, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created as the provided CreateProjectEnv201JSONResponseBodyCreated1
+func (t *CreateProjectEnv201JSONResponseBody_Created) FromCreateProjectEnv201JSONResponseBodyCreated1(v CreateProjectEnv201JSONResponseBodyCreated1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created, using the provided CreateProjectEnv201JSONResponseBodyCreated1
+func (t *CreateProjectEnv201JSONResponseBody_Created) MergeCreateProjectEnv201JSONResponseBodyCreated1(v CreateProjectEnv201JSONResponseBodyCreated1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Created) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Created) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyFailedErrorTarget0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target as a CreateProjectEnv201JSONResponseBodyFailedErrorTarget0
+func (t CreateProjectEnv201JSONResponseBody_Failed_Error_Target) AsCreateProjectEnv201JSONResponseBodyFailedErrorTarget0() (CreateProjectEnv201JSONResponseBodyFailedErrorTarget0, error) {
+	var body CreateProjectEnv201JSONResponseBodyFailedErrorTarget0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyFailedErrorTarget0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target as the provided CreateProjectEnv201JSONResponseBodyFailedErrorTarget0
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) FromCreateProjectEnv201JSONResponseBodyFailedErrorTarget0(v CreateProjectEnv201JSONResponseBodyFailedErrorTarget0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyFailedErrorTarget0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target, using the provided CreateProjectEnv201JSONResponseBodyFailedErrorTarget0
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) MergeCreateProjectEnv201JSONResponseBodyFailedErrorTarget0(v CreateProjectEnv201JSONResponseBodyFailedErrorTarget0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyFailedErrorTarget1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target as a CreateProjectEnv201JSONResponseBodyFailedErrorTarget1
+func (t CreateProjectEnv201JSONResponseBody_Failed_Error_Target) AsCreateProjectEnv201JSONResponseBodyFailedErrorTarget1() (CreateProjectEnv201JSONResponseBodyFailedErrorTarget1, error) {
+	var body CreateProjectEnv201JSONResponseBodyFailedErrorTarget1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyFailedErrorTarget1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target as the provided CreateProjectEnv201JSONResponseBodyFailedErrorTarget1
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) FromCreateProjectEnv201JSONResponseBodyFailedErrorTarget1(v CreateProjectEnv201JSONResponseBodyFailedErrorTarget1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyFailedErrorTarget1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target, using the provided CreateProjectEnv201JSONResponseBodyFailedErrorTarget1
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) MergeCreateProjectEnv201JSONResponseBodyFailedErrorTarget1(v CreateProjectEnv201JSONResponseBodyFailedErrorTarget1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Failed_Error_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyFailedErrorValue0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Value as a CreateProjectEnv201JSONResponseBodyFailedErrorValue0
+func (t CreateProjectEnv201JSONResponseBody_Failed_Error_Value) AsCreateProjectEnv201JSONResponseBodyFailedErrorValue0() (CreateProjectEnv201JSONResponseBodyFailedErrorValue0, error) {
+	var body CreateProjectEnv201JSONResponseBodyFailedErrorValue0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
 }

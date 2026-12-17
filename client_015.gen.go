@@ -9,1950 +9,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigBundle defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigBundle bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsFormat defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsFormat string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsType defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonBindingsType string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonLivenessProbeHttpGetScheme defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonLivenessProbeHttpGetScheme string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonResourcesRequestsMemory defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigDaemonResourcesRequestsMemory string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigDebug defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigDebug bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigExcludeFiles0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigExcludeFiles0 = string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigExcludeFiles1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigExcludeFiles1 = []string
-
-// CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_ExcludeFiles defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_ExcludeFiles struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsAffinityMode defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsAffinityMode string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsArchitecture defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsArchitecture string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0 struct {
-	// Consumer Name of the consumer group for this trigger (REQUIRED)
-	Consumer string `json:"consumer"`
-
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers0Type string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1 struct {
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v2beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers1Type string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2 struct {
-	// Type Event type - must be "schedule/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers2Type string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers3 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers3 struct {
-	// Type Event type - must be "queue/v1" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers3Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers3Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsExperimentalTriggers3Type string
-
-// CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_ExperimentalTriggers_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_ExperimentalTriggers_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsMaxDuration0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsMaxDuration0 = float32
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsMaxDuration1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsMaxDuration1 string
-
-// CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_MaxDuration defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_MaxDuration struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsSupportsCancellation defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsSupportsCancellation bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers0 struct {
-	// Consumer Name of the consumer group for this trigger (REQUIRED)
-	Consumer string `json:"consumer"`
-
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers0Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers0Type string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers1 struct {
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v2beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers1Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers1Type string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers2 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers2 struct {
-	// Type Event type - must be "schedule/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers2Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers2Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers2Type string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers3 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers3 struct {
-	// Type Event type - must be "queue/v1" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers3Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers3Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigFunctionsTriggers3Type string
-
-// CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_Triggers_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_Functions_Triggers_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigHelpers defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigHelpers bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigIncludeFiles0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigIncludeFiles0 = string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigIncludeFiles1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigIncludeFiles1 = []string
-
-// CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_IncludeFiles defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_IncludeFiles struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigMiddleware defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigMiddleware bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareMatcher0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareMatcher0 = string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareMatcher1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareMatcher1 = []string
-
-// CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_MiddlewareMatcher defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_0_Builder_Config_MiddlewareMatcher struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareRuntime defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigMiddlewareRuntime string
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsAutoExposeSystemEnvs defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsAutoExposeSystemEnvs bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsDirectoryListing defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsDirectoryListing bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsGitForkProtection defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsGitForkProtection bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigPublishContainerImages defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigPublishContainerImages bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigSchedulesEntrypoint defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigSchedulesEntrypoint bool
-
-// CreateDeployment200JSONResponseBody1Services0BuilderConfigZeroConfig defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0BuilderConfigZeroConfig bool
-
-// CreateDeployment200JSONResponseBody1Services0EnvType defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0EnvType string
-
-// CreateDeployment200JSONResponseBody1Services0RoutePrefixSource defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0RoutePrefixSource string
-
-// CreateDeployment200JSONResponseBody1Services0Schedule0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0Schedule0 = string
-
-// CreateDeployment200JSONResponseBody1Services0Schedule1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0Schedule1 = []string
-
-// CreateDeployment200JSONResponseBody_1_Services_0_Schedule defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_0_Schedule struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services0Schema defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0Schema string
-
-// CreateDeployment200JSONResponseBody1Services0Topics0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0Topics0 = []string
-
-// CreateDeployment200JSONResponseBody1Services0Topics1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0Topics1 = []struct {
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-	RetryAfterSeconds   *float32 `json:"retryAfterSeconds,omitempty"`
-	Topic               string   `json:"topic"`
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_0_Topics defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_0_Topics struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services0Trigger defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0Trigger string
-
-// CreateDeployment200JSONResponseBody1Services0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services0Type string
-
-// CreateDeployment200JSONResponseBody1Services1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1 struct {
-	// Bindings Caller-side bindings to other services.
-	Bindings *[]struct {
-		// Env Environment variable name that will store the generated value
-		Env string `json:"env"`
-
-		// Format Generated value shape, must be `"url"`.
-		Format CreateDeployment200JSONResponseBody1Services1BindingsFormat `json:"format"`
-
-		// Service Target service name from `services`.
-		Service string `json:"service"`
-
-		// Type If present, must be `"service"` for Service-to-Service HTTP bindings.
-		Type *CreateDeployment200JSONResponseBody1Services1BindingsType `json:"type,omitempty"`
-	} `json:"bindings,omitempty"`
-	BuildCommand *string `json:"buildCommand,omitempty"`
-
-	// Builder Builder selected by the resolver.
-	Builder struct {
-		Config *struct {
-			BuildCommand *string `json:"buildCommand,omitempty"`
-
-			// Buildpack Buildpack runtime slug (e.g. "ruby").
-			Buildpack  *string                                                           `json:"buildpack,omitempty"`
-			BunVersion *string                                                           `json:"bunVersion,omitempty"`
-			Bundle     *CreateDeployment200JSONResponseBody1Services1BuilderConfigBundle `json:"bundle,omitempty"`
-
-			// Daemon Set when this build produces the named daemon.
-			Daemon *struct {
-				// Bindings Bindings to services in the same deployment.
-				Bindings *[]struct {
-					// Env Environment variable name that will store the generated value
-					Env string `json:"env"`
-
-					// Format Generated value shape, must be `"url"`.
-					Format CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsFormat `json:"format"`
-
-					// Service Target service name from `services`.
-					Service string `json:"service"`
-
-					// Type If present, must be `"service"` for Service-to-Service HTTP bindings.
-					Type *CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsType `json:"type,omitempty"`
-				} `json:"bindings,omitempty"`
-
-				// BuildTarget Dockerfile stage from an `entrypoint` like `Dockerfile#worker`.
-				BuildTarget *string   `json:"buildTarget,omitempty"`
-				Command     *[]string `json:"command,omitempty"`
-				Entrypoint  *string   `json:"entrypoint,omitempty"`
-
-				// Image Prebuilt Vercel Container Registry image to run instead of building one.
-				Image *string `json:"image,omitempty"`
-
-				// Instances Instance counts by region.
-				Instances *map[string]float32 `json:"instances,omitempty"`
-
-				// LivenessProbe A Kubernetes-style HTTP liveness probe.
-				LivenessProbe *struct {
-					FailureThreshold *float32 `json:"failureThreshold,omitempty"`
-					HttpGet          struct {
-						Host        *string `json:"host,omitempty"`
-						HttpHeaders *[]struct {
-							Name  string `json:"name"`
-							Value string `json:"value"`
-						} `json:"httpHeaders,omitempty"`
-						Path   *string                                                                                     `json:"path,omitempty"`
-						Port   float32                                                                                     `json:"port"`
-						Scheme *CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonLivenessProbeHttpGetScheme `json:"scheme,omitempty"`
-					} `json:"httpGet"`
-					InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-					PeriodSeconds       *float32 `json:"periodSeconds,omitempty"`
-					SuccessThreshold    *float32 `json:"successThreshold,omitempty"`
-					TimeoutSeconds      *float32 `json:"timeoutSeconds,omitempty"`
-				} `json:"livenessProbe,omitempty"`
-				Name string `json:"name"`
-
-				// Perimeter ID of the perimeter (`pmtr_...`) the daemon runs inside.
-				Perimeter *string `json:"perimeter,omitempty"`
-
-				// Replicas Instance counts by region.
-				Replicas  *map[string]float32 `json:"replicas,omitempty"`
-				Resources *struct {
-					Requests struct {
-						Memory CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonResourcesRequestsMemory `json:"memory"`
-					} `json:"requests"`
-				} `json:"resources,omitempty"`
-				Root                          *string  `json:"root,omitempty"`
-				TerminationGracePeriodSeconds *float32 `json:"terminationGracePeriodSeconds,omitempty"`
-			} `json:"daemon,omitempty"`
-			Debug        *CreateDeployment200JSONResponseBody1Services1BuilderConfigDebug              `json:"debug,omitempty"`
-			DevCommand   *string                                                                       `json:"devCommand,omitempty"`
-			ExcludeFiles *CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_ExcludeFiles `json:"excludeFiles,omitempty"`
-			Framework    *string                                                                       `json:"framework,omitempty"`
-			Functions    *map[string]struct {
-				Affinity *struct {
-					Mode CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsAffinityMode `json:"mode"`
-				} `json:"affinity,omitempty"`
-				Architecture *CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsArchitecture `json:"architecture,omitempty"`
-				ExcludeFiles *string                                                                          `json:"excludeFiles,omitempty"`
-
-				// ExperimentalTriggers Deprecated alias of `triggers`.
-				ExperimentalTriggers    *[]CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
-				FunctionFailoverRegions *[]string                                                                                              `json:"functionFailoverRegions,omitempty"`
-				IncludeFiles            *string                                                                                                `json:"includeFiles,omitempty"`
-
-				// InstallCommand Overrides how dependencies are installed for this function. An empty string skips the install. Only honored by `@vercel/node`.
-				InstallCommand       *string                                                                                    `json:"installCommand,omitempty"`
-				MaxConcurrency       *float32                                                                                   `json:"maxConcurrency,omitempty"`
-				MaxDuration          *CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_MaxDuration     `json:"maxDuration,omitempty"`
-				Memory               *float32                                                                                   `json:"memory,omitempty"`
-				Perimeter            *string                                                                                    `json:"perimeter,omitempty"`
-				Regions              *[]string                                                                                  `json:"regions,omitempty"`
-				Runtime              *string                                                                                    `json:"runtime,omitempty"`
-				SupportsCancellation *CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsSupportsCancellation   `json:"supportsCancellation,omitempty"`
-				Triggers             *[]CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_Triggers_Item `json:"triggers,omitempty"`
-			} `json:"functions,omitempty"`
-			Helpers           *CreateDeployment200JSONResponseBody1Services1BuilderConfigHelpers                 `json:"helpers,omitempty"`
-			Import            *map[string]string                                                                 `json:"import,omitempty"`
-			IncludeFiles      *CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_IncludeFiles      `json:"includeFiles,omitempty"`
-			InstallCommand    *string                                                                            `json:"installCommand,omitempty"`
-			Ldsflags          *string                                                                            `json:"ldsflags,omitempty"`
-			MaxLambdaSize     *string                                                                            `json:"maxLambdaSize,omitempty"`
-			Middleware        *CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddleware              `json:"middleware,omitempty"`
-			MiddlewareMatcher *CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_MiddlewareMatcher `json:"middlewareMatcher,omitempty"`
-
-			// MiddlewareRuntime Enforced runtime for explicitly configured Routing Middleware.
-			MiddlewareRuntime *CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareRuntime `json:"middlewareRuntime,omitempty"`
-			NodeVersion       *string                                                                      `json:"nodeVersion,omitempty"`
-			OutputDirectory   *string                                                                      `json:"outputDirectory,omitempty"`
-			ProjectSettings   *struct {
-				AutoExposeSystemEnvs            *CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsAutoExposeSystemEnvs            `json:"autoExposeSystemEnvs,omitempty"`
-				BuildCommand                    *string                                                                                                   `json:"buildCommand,omitempty"`
-				CommandForIgnoringBuildStep     *string                                                                                                   `json:"commandForIgnoringBuildStep,omitempty"`
-				CreatedAt                       *float32                                                                                                  `json:"createdAt,omitempty"`
-				DevCommand                      *string                                                                                                   `json:"devCommand,omitempty"`
-				DirectoryListing                *CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsDirectoryListing                `json:"directoryListing,omitempty"`
-				Framework                       *string                                                                                                   `json:"framework,omitempty"`
-				GitForkProtection               *CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsGitForkProtection               `json:"gitForkProtection,omitempty"`
-				InstallCommand                  *string                                                                                                   `json:"installCommand,omitempty"`
-				MonorepoManager                 *string                                                                                                   `json:"monorepoManager,omitempty"`
-				NodeVersion                     *string                                                                                                   `json:"nodeVersion,omitempty"`
-				OutputDirectory                 *string                                                                                                   `json:"outputDirectory,omitempty"`
-				RootDirectory                   *string                                                                                                   `json:"rootDirectory,omitempty"`
-				SourceFilesOutsideRootDirectory *CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
-				VercelFlags                     *struct {
-					EnabledAt *float32 `json:"enabledAt,omitempty"`
-				} `json:"vercelFlags,omitempty"`
-			} `json:"projectSettings,omitempty"`
-
-			// PublishContainerImages When `true`, also pushes Dockerfile images to Vercel Container Registry when the deployment uses Build Output OCI layouts.
-			PublishContainerImages *CreateDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages `json:"publishContainerImages,omitempty"`
-			Rust                   *string                                                                           `json:"rust,omitempty"`
-
-			// SchedulesEntrypoint Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
-			SchedulesEntrypoint *CreateDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint `json:"schedulesEntrypoint,omitempty"`
-
-			// SchedulesModule Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
-			SchedulesModule *struct {
-				Module string `json:"module"`
-			} `json:"schedulesModule,omitempty"`
-
-			// ServiceName Owning service name; scopes per-function config such as the v2beta consumer.
-			ServiceName *string                                                               `json:"serviceName,omitempty"`
-			ZeroConfig  *CreateDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig `json:"zeroConfig,omitempty"`
-		} `json:"config,omitempty"`
-		Src *string `json:"src,omitempty"`
-		Use string  `json:"use"`
-	} `json:"builder"`
-	CleanUrls *CreateDeployment200JSONResponseBody1Services1CleanUrls `json:"cleanUrls,omitempty"`
-
-	// Command Command override for `runtime: "container"` services.
-	Command    *[]string `json:"command,omitempty"`
-	DevCommand *string   `json:"devCommand,omitempty"`
-
-	// Entrypoint Resolved entrypoint, relative to the service root.
-	Entrypoint *string `json:"entrypoint,omitempty"`
-	Framework  *string `json:"framework,omitempty"`
-
-	// Functions Function configuration scoped to this service.
-	Functions *map[string]struct {
-		Affinity *struct {
-			Mode CreateDeployment200JSONResponseBody1Services1FunctionsAffinityMode `json:"mode"`
-		} `json:"affinity,omitempty"`
-		Architecture *CreateDeployment200JSONResponseBody1Services1FunctionsArchitecture `json:"architecture,omitempty"`
-		ExcludeFiles *string                                                             `json:"excludeFiles,omitempty"`
-
-		// ExperimentalTriggers Deprecated alias of `triggers`.
-		ExperimentalTriggers    *[]CreateDeployment200JSONResponseBody_1_Services_1_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
-		FunctionFailoverRegions *[]string                                                                               `json:"functionFailoverRegions,omitempty"`
-		IncludeFiles            *string                                                                                 `json:"includeFiles,omitempty"`
-
-		// InstallCommand Overrides how dependencies are installed for this function. An empty string skips the install. Only honored by `@vercel/node`.
-		InstallCommand       *string                                                                     `json:"installCommand,omitempty"`
-		MaxConcurrency       *float32                                                                    `json:"maxConcurrency,omitempty"`
-		MaxDuration          *CreateDeployment200JSONResponseBody_1_Services_1_Functions_MaxDuration     `json:"maxDuration,omitempty"`
-		Memory               *float32                                                                    `json:"memory,omitempty"`
-		Perimeter            *string                                                                     `json:"perimeter,omitempty"`
-		Regions              *[]string                                                                   `json:"regions,omitempty"`
-		Runtime              *string                                                                     `json:"runtime,omitempty"`
-		SupportsCancellation *CreateDeployment200JSONResponseBody1Services1FunctionsSupportsCancellation `json:"supportsCancellation,omitempty"`
-		Triggers             *[]CreateDeployment200JSONResponseBody_1_Services_1_Functions_Triggers_Item `json:"triggers,omitempty"`
-	} `json:"functions,omitempty"`
-	Headers *[]struct {
-		Has     *[]CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_Item `json:"has,omitempty"`
-		Headers []struct {
-			Key   string `json:"key"`
-			Value string `json:"value"`
-		} `json:"headers"`
-		Missing *[]CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_Item `json:"missing,omitempty"`
-		Source  string                                                                   `json:"source"`
-	} `json:"headers,omitempty"`
-	IgnoreCommand *string `json:"ignoreCommand,omitempty"`
-
-	// Image Prebuilt image the service runs instead of building one.
-	Image           *string `json:"image,omitempty"`
-	InstallCommand  *string `json:"installCommand,omitempty"`
-	Name            string  `json:"name"`
-	OutputDirectory *string `json:"outputDirectory,omitempty"`
-
-	// Proxy Routing Middleware for this service.
-	Proxy *struct {
-		// Entrypoint A `.js` or `.ts` file path, or a Python `module:attr` entrypoint. Relative to the project root for the top-level `proxy`, and to the service's `root` for a service's `proxy`.
-		Entrypoint string                                                          `json:"entrypoint"`
-		Matcher    *CreateDeployment200JSONResponseBody_1_Services_1_Proxy_Matcher `json:"matcher,omitempty"`
-	} `json:"proxy,omitempty"`
-	Redirects *[]struct {
-		Destination string                                                                     `json:"destination"`
-		Env         *[]string                                                                  `json:"env,omitempty"`
-		Has         *[]CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_Item     `json:"has,omitempty"`
-		Missing     *[]CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_Item `json:"missing,omitempty"`
-		Permanent   *CreateDeployment200JSONResponseBody1Services1RedirectsPermanent           `json:"permanent,omitempty"`
-		Source      string                                                                     `json:"source"`
-		StatusCode  *float32                                                                   `json:"statusCode,omitempty"`
-	} `json:"redirects,omitempty"`
-	Rewrites *[]struct {
-		Destination               CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Destination           `json:"destination"`
-		Env                       *[]string                                                                       `json:"env,omitempty"`
-		Has                       *[]CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_Item           `json:"has,omitempty"`
-		Missing                   *[]CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_Item       `json:"missing,omitempty"`
-		RespectOriginCacheControl *CreateDeployment200JSONResponseBody1Services1RewritesRespectOriginCacheControl `json:"respectOriginCacheControl,omitempty"`
-		Source                    string                                                                          `json:"source"`
-		StatusCode                *float32                                                                        `json:"statusCode,omitempty"`
-		Transforms                *[]struct {
-			Args string    `json:"args"`
-			Env  *[]string `json:"env,omitempty"`
-
-			// Fallback Keep an earlier request.path value. Builders use this for fallback routes.
-			Fallback *CreateDeployment200JSONResponseBody1Services1RewritesTransformsFallback `json:"fallback,omitempty"`
-			Op       CreateDeployment200JSONResponseBody1Services1RewritesTransformsOp        `json:"op"`
-			Type     CreateDeployment200JSONResponseBody1Services1RewritesTransformsType      `json:"type"`
-		} `json:"transforms,omitempty"`
-	} `json:"rewrites,omitempty"`
-
-	// Root Path to the service root, relative to the project root.
-	Root          string                                                          `json:"root"`
-	Routes        *[]CreateDeployment200JSONResponseBody_1_Services_1_Routes_Item `json:"routes,omitempty"`
-	Runtime       *string                                                         `json:"runtime,omitempty"`
-	Schema        CreateDeployment200JSONResponseBody1Services1Schema             `json:"schema"`
-	TrailingSlash *CreateDeployment200JSONResponseBody1Services1TrailingSlash     `json:"trailingSlash,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1BindingsFormat defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BindingsFormat string
-
-// CreateDeployment200JSONResponseBody1Services1BindingsType defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BindingsType string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigBundle defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigBundle bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsFormat defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsFormat string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsType defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonBindingsType string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonLivenessProbeHttpGetScheme defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonLivenessProbeHttpGetScheme string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonResourcesRequestsMemory defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigDaemonResourcesRequestsMemory string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigDebug defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigDebug bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles0 = string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigExcludeFiles1 = []string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_ExcludeFiles defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_ExcludeFiles struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsAffinityMode defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsAffinityMode string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsArchitecture defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsArchitecture string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0 struct {
-	// Consumer Name of the consumer group for this trigger (REQUIRED)
-	Consumer string `json:"consumer"`
-
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers0Type string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1 struct {
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v2beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers1Type string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2 struct {
-	// Type Event type - must be "schedule/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers2Type string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers3 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers3 struct {
-	// Type Event type - must be "queue/v1" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers3Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers3Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsExperimentalTriggers3Type string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_ExperimentalTriggers_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_ExperimentalTriggers_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration0 = float32
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsMaxDuration1 string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_MaxDuration defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_MaxDuration struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsSupportsCancellation defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsSupportsCancellation bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0 struct {
-	// Consumer Name of the consumer group for this trigger (REQUIRED)
-	Consumer string `json:"consumer"`
-
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers0Type string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1 struct {
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v2beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers1Type string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2 struct {
-	// Type Event type - must be "schedule/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers2Type string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers3 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers3 struct {
-	// Type Event type - must be "queue/v1" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers3Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers3Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigFunctionsTriggers3Type string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_Triggers_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_Functions_Triggers_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigHelpers defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigHelpers bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles0 = string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigIncludeFiles1 = []string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_IncludeFiles defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_IncludeFiles struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddleware defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddleware bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher0 = string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareMatcher1 = []string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_MiddlewareMatcher defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Builder_Config_MiddlewareMatcher struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareRuntime defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigMiddlewareRuntime string
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsAutoExposeSystemEnvs defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsAutoExposeSystemEnvs bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsDirectoryListing defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsDirectoryListing bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsGitForkProtection defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsGitForkProtection bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsSourceFilesOutsideRootDirectory bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint bool
-
-// CreateDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig bool
-
-// CreateDeployment200JSONResponseBody1Services1CleanUrls defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1CleanUrls bool
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsAffinityMode defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsAffinityMode string
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsArchitecture defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsArchitecture string
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0 struct {
-	// Consumer Name of the consumer group for this trigger (REQUIRED)
-	Consumer string `json:"consumer"`
-
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers0Type string
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1 struct {
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v2beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers1Type string
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2 struct {
-	// Type Event type - must be "schedule/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers2Type string
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers3 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers3 struct {
-	// Type Event type - must be "queue/v1" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers3Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers3Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsExperimentalTriggers3Type string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Functions_ExperimentalTriggers_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Functions_ExperimentalTriggers_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsMaxDuration0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsMaxDuration0 = float32
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsMaxDuration1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsMaxDuration1 string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Functions_MaxDuration defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Functions_MaxDuration struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsSupportsCancellation defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsSupportsCancellation bool
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0 struct {
-	// Consumer Name of the consumer group for this trigger (REQUIRED)
-	Consumer string `json:"consumer"`
-
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers0Type string
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1 struct {
-	// InitialDelaySeconds Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration.
-	InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-
-	// MaxConcurrency Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxConcurrency *float32 `json:"maxConcurrency,omitempty"`
-
-	// MaxDeliveries Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration.
-	MaxDeliveries *float32 `json:"maxDeliveries,omitempty"`
-
-	// RetryAfterSeconds Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration.
-	RetryAfterSeconds *float32 `json:"retryAfterSeconds,omitempty"`
-
-	// Topic Name of the queue topic to consume from (REQUIRED)
-	Topic string `json:"topic"`
-
-	// Type Event type - must be "queue/v2beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers1Type string
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2 struct {
-	// Type Event type - must be "schedule/v1beta" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers2Type string
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers3 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers3 struct {
-	// Type Event type - must be "queue/v1" (REQUIRED)
-	Type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers3Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1FunctionsTriggers3Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1FunctionsTriggers3Type string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Functions_Triggers_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Functions_Triggers_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas0 struct {
-	Type  CreateDeployment200JSONResponseBody1Services1HeadersHas0Type         `json:"type"`
-	Value CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value `json:"value"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas0Type string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas0Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas0Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                   `json:"gt,omitempty"`
-	Gte  *float32                                                                   `json:"gte,omitempty"`
-	Inc  *[]string                                                                  `json:"inc,omitempty"`
-	Lt   *float32                                                                   `json:"lt,omitempty"`
-	Lte  *float32                                                                   `json:"lte,omitempty"`
-	Neq  *string                                                                    `json:"neq,omitempty"`
-	Ninc *[]string                                                                  `json:"ninc,omitempty"`
-	Pre  *string                                                                    `json:"pre,omitempty"`
-	Re   *string                                                                    `json:"re,omitempty"`
-	Suf  *string                                                                    `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas0Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_0_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas1 struct {
-	Key   string                                                                `json:"key"`
-	Type  CreateDeployment200JSONResponseBody1Services1HeadersHas1Type          `json:"type"`
-	Value *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value `json:"value,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas1Type string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas1Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas1Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                   `json:"gt,omitempty"`
-	Gte  *float32                                                                   `json:"gte,omitempty"`
-	Inc  *[]string                                                                  `json:"inc,omitempty"`
-	Lt   *float32                                                                   `json:"lt,omitempty"`
-	Lte  *float32                                                                   `json:"lte,omitempty"`
-	Neq  *string                                                                    `json:"neq,omitempty"`
-	Ninc *[]string                                                                  `json:"ninc,omitempty"`
-	Pre  *string                                                                    `json:"pre,omitempty"`
-	Re   *string                                                                    `json:"re,omitempty"`
-	Suf  *string                                                                    `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersHas1Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_1_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Has_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing0 struct {
-	Type  CreateDeployment200JSONResponseBody1Services1HeadersMissing0Type         `json:"type"`
-	Value CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value `json:"value"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Type string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                       `json:"gt,omitempty"`
-	Gte  *float32                                                                       `json:"gte,omitempty"`
-	Inc  *[]string                                                                      `json:"inc,omitempty"`
-	Lt   *float32                                                                       `json:"lt,omitempty"`
-	Lte  *float32                                                                       `json:"lte,omitempty"`
-	Neq  *string                                                                        `json:"neq,omitempty"`
-	Ninc *[]string                                                                      `json:"ninc,omitempty"`
-	Pre  *string                                                                        `json:"pre,omitempty"`
-	Re   *string                                                                        `json:"re,omitempty"`
-	Suf  *string                                                                        `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing0Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_0_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing1 struct {
-	Key   string                                                                    `json:"key"`
-	Type  CreateDeployment200JSONResponseBody1Services1HeadersMissing1Type          `json:"type"`
-	Value *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value `json:"value,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Type string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                       `json:"gt,omitempty"`
-	Gte  *float32                                                                       `json:"gte,omitempty"`
-	Inc  *[]string                                                                      `json:"inc,omitempty"`
-	Lt   *float32                                                                       `json:"lt,omitempty"`
-	Lte  *float32                                                                       `json:"lte,omitempty"`
-	Neq  *string                                                                        `json:"neq,omitempty"`
-	Ninc *[]string                                                                      `json:"ninc,omitempty"`
-	Pre  *string                                                                        `json:"pre,omitempty"`
-	Re   *string                                                                        `json:"re,omitempty"`
-	Suf  *string                                                                        `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1HeadersMissing1Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_1_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Headers_Missing_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1ProxyMatcher0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1ProxyMatcher0 = string
-
-// CreateDeployment200JSONResponseBody1Services1ProxyMatcher1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1ProxyMatcher1 = []string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Proxy_Matcher defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Proxy_Matcher struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas0 struct {
-	Type  CreateDeployment200JSONResponseBody1Services1RedirectsHas0Type         `json:"type"`
-	Value CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value `json:"value"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas0Type string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas0Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas0Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas0Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas0Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                     `json:"gt,omitempty"`
-	Gte  *float32                                                                     `json:"gte,omitempty"`
-	Inc  *[]string                                                                    `json:"inc,omitempty"`
-	Lt   *float32                                                                     `json:"lt,omitempty"`
-	Lte  *float32                                                                     `json:"lte,omitempty"`
-	Neq  *string                                                                      `json:"neq,omitempty"`
-	Ninc *[]string                                                                    `json:"ninc,omitempty"`
-	Pre  *string                                                                      `json:"pre,omitempty"`
-	Re   *string                                                                      `json:"re,omitempty"`
-	Suf  *string                                                                      `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas0Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas0Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas0Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas0Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_0_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas1 struct {
-	Key   string                                                                  `json:"key"`
-	Type  CreateDeployment200JSONResponseBody1Services1RedirectsHas1Type          `json:"type"`
-	Value *CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value `json:"value,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas1Type string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas1Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas1Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas1Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas1Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                     `json:"gt,omitempty"`
-	Gte  *float32                                                                     `json:"gte,omitempty"`
-	Inc  *[]string                                                                    `json:"inc,omitempty"`
-	Lt   *float32                                                                     `json:"lt,omitempty"`
-	Lte  *float32                                                                     `json:"lte,omitempty"`
-	Neq  *string                                                                      `json:"neq,omitempty"`
-	Ninc *[]string                                                                    `json:"ninc,omitempty"`
-	Pre  *string                                                                      `json:"pre,omitempty"`
-	Re   *string                                                                      `json:"re,omitempty"`
-	Suf  *string                                                                      `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas1Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas1Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsHas1Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsHas1Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_1_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Has_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing0 struct {
-	Type  CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Type         `json:"type"`
-	Value CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value `json:"value"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Type string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                         `json:"gt,omitempty"`
-	Gte  *float32                                                                         `json:"gte,omitempty"`
-	Inc  *[]string                                                                        `json:"inc,omitempty"`
-	Lt   *float32                                                                         `json:"lt,omitempty"`
-	Lte  *float32                                                                         `json:"lte,omitempty"`
-	Neq  *string                                                                          `json:"neq,omitempty"`
-	Ninc *[]string                                                                        `json:"ninc,omitempty"`
-	Pre  *string                                                                          `json:"pre,omitempty"`
-	Re   *string                                                                          `json:"re,omitempty"`
-	Suf  *string                                                                          `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing0Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_0_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing1 struct {
-	Key   string                                                                      `json:"key"`
-	Type  CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Type          `json:"type"`
-	Value *CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value `json:"value,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Type string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                         `json:"gt,omitempty"`
-	Gte  *float32                                                                         `json:"gte,omitempty"`
-	Inc  *[]string                                                                        `json:"inc,omitempty"`
-	Lt   *float32                                                                         `json:"lt,omitempty"`
-	Lte  *float32                                                                         `json:"lte,omitempty"`
-	Neq  *string                                                                          `json:"neq,omitempty"`
-	Ninc *[]string                                                                        `json:"ninc,omitempty"`
-	Pre  *string                                                                          `json:"pre,omitempty"`
-	Re   *string                                                                          `json:"re,omitempty"`
-	Suf  *string                                                                          `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsMissing1Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_1_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Redirects_Missing_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RedirectsPermanent defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RedirectsPermanent bool
-
-// CreateDeployment200JSONResponseBody1Services1RewritesDestination0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesDestination0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesDestination1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesDestination1 struct {
-	// Path Routing-only path used to select a route inside the target service.
-	Path    *string `json:"path,omitempty"`
-	Service string  `json:"service"`
-
-	// Type Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
-	Type *CreateDeployment200JSONResponseBody1Services1RewritesDestination1Type `json:"type,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesDestination1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesDestination1Type string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Destination defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Destination struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas0 struct {
-	Type  CreateDeployment200JSONResponseBody1Services1RewritesHas0Type         `json:"type"`
-	Value CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value `json:"value"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas0Type string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas0Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas0Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas0Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas0Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                    `json:"gt,omitempty"`
-	Gte  *float32                                                                    `json:"gte,omitempty"`
-	Inc  *[]string                                                                   `json:"inc,omitempty"`
-	Lt   *float32                                                                    `json:"lt,omitempty"`
-	Lte  *float32                                                                    `json:"lte,omitempty"`
-	Neq  *string                                                                     `json:"neq,omitempty"`
-	Ninc *[]string                                                                   `json:"ninc,omitempty"`
-	Pre  *string                                                                     `json:"pre,omitempty"`
-	Re   *string                                                                     `json:"re,omitempty"`
-	Suf  *string                                                                     `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas0Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas0Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas0Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas0Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_0_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas1 struct {
-	Key   string                                                                 `json:"key"`
-	Type  CreateDeployment200JSONResponseBody1Services1RewritesHas1Type          `json:"type"`
-	Value *CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value `json:"value,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas1Type string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas1Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas1Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas1Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas1Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                    `json:"gt,omitempty"`
-	Gte  *float32                                                                    `json:"gte,omitempty"`
-	Inc  *[]string                                                                   `json:"inc,omitempty"`
-	Lt   *float32                                                                    `json:"lt,omitempty"`
-	Lte  *float32                                                                    `json:"lte,omitempty"`
-	Neq  *string                                                                     `json:"neq,omitempty"`
-	Ninc *[]string                                                                   `json:"ninc,omitempty"`
-	Pre  *string                                                                     `json:"pre,omitempty"`
-	Re   *string                                                                     `json:"re,omitempty"`
-	Suf  *string                                                                     `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas1Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas1Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesHas1Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesHas1Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_1_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Has_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing0 struct {
-	Type  CreateDeployment200JSONResponseBody1Services1RewritesMissing0Type         `json:"type"`
-	Value CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value `json:"value"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing0Type string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing0Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing0Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing0Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing0Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                        `json:"gt,omitempty"`
-	Gte  *float32                                                                        `json:"gte,omitempty"`
-	Inc  *[]string                                                                       `json:"inc,omitempty"`
-	Lt   *float32                                                                        `json:"lt,omitempty"`
-	Lte  *float32                                                                        `json:"lte,omitempty"`
-	Neq  *string                                                                         `json:"neq,omitempty"`
-	Ninc *[]string                                                                       `json:"ninc,omitempty"`
-	Pre  *string                                                                         `json:"pre,omitempty"`
-	Re   *string                                                                         `json:"re,omitempty"`
-	Suf  *string                                                                         `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing0Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing0Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing0Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing0Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_0_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing1 struct {
-	Key   string                                                                     `json:"key"`
-	Type  CreateDeployment200JSONResponseBody1Services1RewritesMissing1Type          `json:"type"`
-	Value *CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value `json:"value,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing1Type string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing1Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing1Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing1Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing1Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                        `json:"gt,omitempty"`
-	Gte  *float32                                                                        `json:"gte,omitempty"`
-	Inc  *[]string                                                                       `json:"inc,omitempty"`
-	Lt   *float32                                                                        `json:"lt,omitempty"`
-	Lte  *float32                                                                        `json:"lte,omitempty"`
-	Neq  *string                                                                         `json:"neq,omitempty"`
-	Ninc *[]string                                                                       `json:"ninc,omitempty"`
-	Pre  *string                                                                         `json:"pre,omitempty"`
-	Re   *string                                                                         `json:"re,omitempty"`
-	Suf  *string                                                                         `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing1Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing1Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesMissing1Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesMissing1Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_1_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Rewrites_Missing_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1RewritesRespectOriginCacheControl defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesRespectOriginCacheControl bool
-
-// CreateDeployment200JSONResponseBody1Services1RewritesTransformsFallback defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesTransformsFallback bool
-
-// CreateDeployment200JSONResponseBody1Services1RewritesTransformsOp defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesTransformsOp string
-
-// CreateDeployment200JSONResponseBody1Services1RewritesTransformsType defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1RewritesTransformsType string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0 struct {
-	CaseSensitive *CreateDeployment200JSONResponseBody1Services1Routes0CaseSensitive     `json:"caseSensitive,omitempty"`
-	Check         *CreateDeployment200JSONResponseBody1Services1Routes0Check             `json:"check,omitempty"`
-	Continue      *CreateDeployment200JSONResponseBody1Services1Routes0Continue          `json:"continue,omitempty"`
-	Dest          *string                                                                `json:"dest,omitempty"`
-	Destination   *CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Destination `json:"destination,omitempty"`
-	Env           *[]string                                                              `json:"env,omitempty"`
-	Has           *[]CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_Item  `json:"has,omitempty"`
-	Headers       *map[string]string                                                     `json:"headers,omitempty"`
-	Important     *CreateDeployment200JSONResponseBody1Services1Routes0Important         `json:"important,omitempty"`
-	Locale        *struct {
-		Cookie   *string            `json:"cookie,omitempty"`
-		Redirect *map[string]string `json:"redirect,omitempty"`
-	} `json:"locale,omitempty"`
-	Methods *[]string `json:"methods,omitempty"`
-
-	// Middleware A middleware index in the `middleware` key under the build result
-	Middleware *float32 `json:"middleware,omitempty"`
-
-	// MiddlewarePath A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
-	MiddlewarePath *string `json:"middlewarePath,omitempty"`
-
-	// MiddlewareRawSrc The original middleware matchers.
-	MiddlewareRawSrc *[]string                                                                 `json:"middlewareRawSrc,omitempty"`
-	Missing          *[]CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_Item `json:"missing,omitempty"`
-	Mitigate         *struct {
-		Action CreateDeployment200JSONResponseBody1Services1Routes0MitigateAction `json:"action"`
-	} `json:"mitigate,omitempty"`
-	Override                  *CreateDeployment200JSONResponseBody1Services1Routes0Override                  `json:"override,omitempty"`
-	RespectOriginCacheControl *CreateDeployment200JSONResponseBody1Services1Routes0RespectOriginCacheControl `json:"respectOriginCacheControl,omitempty"`
-
-	// Source Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination` may also be a service-targeted object, in which case routing is delegated into the named service's internal route table and the object is preserved as-is (not folded into `dest`).
-	Source     *string                                                                      `json:"source,omitempty"`
-	Src        string                                                                       `json:"src"`
-	Status     *float32                                                                     `json:"status,omitempty"`
-	StatusCode *float32                                                                     `json:"statusCode,omitempty"`
-	Transforms *[]CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_Item `json:"transforms,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0CaseSensitive defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0CaseSensitive bool
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Check defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Check bool
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Continue defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Continue bool
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Destination0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Destination0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Destination1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Destination1 struct {
-	// Path Routing-only path used to select a route inside the target service.
-	Path    *string `json:"path,omitempty"`
-	Service string  `json:"service"`
-
-	// Type Optional explicit format marker. The destination is identified by the presence of `service`, so `type` is no longer required.
-	Type *CreateDeployment200JSONResponseBody1Services1Routes0Destination1Type `json:"type,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Destination1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Destination1Type string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Destination defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Destination struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has0 struct {
-	Type  CreateDeployment200JSONResponseBody1Services1Routes0Has0Type          `json:"type"`
-	Value CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value `json:"value"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has0Type string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has0Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has0Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has0Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has0Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                    `json:"gt,omitempty"`
-	Gte  *float32                                                                    `json:"gte,omitempty"`
-	Inc  *[]string                                                                   `json:"inc,omitempty"`
-	Lt   *float32                                                                    `json:"lt,omitempty"`
-	Lte  *float32                                                                    `json:"lte,omitempty"`
-	Neq  *string                                                                     `json:"neq,omitempty"`
-	Ninc *[]string                                                                   `json:"ninc,omitempty"`
-	Pre  *string                                                                     `json:"pre,omitempty"`
-	Re   *string                                                                     `json:"re,omitempty"`
-	Suf  *string                                                                     `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has0Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has0Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has0Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has0Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_0_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has1 struct {
-	Key   string                                                                 `json:"key"`
-	Type  CreateDeployment200JSONResponseBody1Services1Routes0Has1Type           `json:"type"`
-	Value *CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value `json:"value,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has1Type string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has1Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has1Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has1Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has1Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                    `json:"gt,omitempty"`
-	Gte  *float32                                                                    `json:"gte,omitempty"`
-	Inc  *[]string                                                                   `json:"inc,omitempty"`
-	Lt   *float32                                                                    `json:"lt,omitempty"`
-	Lte  *float32                                                                    `json:"lte,omitempty"`
-	Neq  *string                                                                     `json:"neq,omitempty"`
-	Ninc *[]string                                                                   `json:"ninc,omitempty"`
-	Pre  *string                                                                     `json:"pre,omitempty"`
-	Re   *string                                                                     `json:"re,omitempty"`
-	Suf  *string                                                                     `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has1Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has1Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Has1Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Has1Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_1_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Has_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Important defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Important bool
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing0 struct {
-	Type  CreateDeployment200JSONResponseBody1Services1Routes0Missing0Type          `json:"type"`
-	Value CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_0_Value `json:"value"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing0Type string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing0Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing0Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing0Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing0Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                        `json:"gt,omitempty"`
-	Gte  *float32                                                                        `json:"gte,omitempty"`
-	Inc  *[]string                                                                       `json:"inc,omitempty"`
-	Lt   *float32                                                                        `json:"lt,omitempty"`
-	Lte  *float32                                                                        `json:"lte,omitempty"`
-	Neq  *string                                                                         `json:"neq,omitempty"`
-	Ninc *[]string                                                                       `json:"ninc,omitempty"`
-	Pre  *string                                                                         `json:"pre,omitempty"`
-	Re   *string                                                                         `json:"re,omitempty"`
-	Suf  *string                                                                         `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing0Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing0Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing0Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing0Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_0_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_0_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_0_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing1 struct {
-	Key   string                                                                     `json:"key"`
-	Type  CreateDeployment200JSONResponseBody1Services1Routes0Missing1Type           `json:"type"`
-	Value *CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_1_Value `json:"value,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing1Type string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing1Value0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing1Value0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing1Value1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing1Value1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                        `json:"gt,omitempty"`
-	Gte  *float32                                                                        `json:"gte,omitempty"`
-	Inc  *[]string                                                                       `json:"inc,omitempty"`
-	Lt   *float32                                                                        `json:"lt,omitempty"`
-	Lte  *float32                                                                        `json:"lte,omitempty"`
-	Neq  *string                                                                         `json:"neq,omitempty"`
-	Ninc *[]string                                                                       `json:"ninc,omitempty"`
-	Pre  *string                                                                         `json:"pre,omitempty"`
-	Re   *string                                                                         `json:"re,omitempty"`
-	Suf  *string                                                                         `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing1Value1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing1Value1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Missing1Value1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Missing1Value1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_1_Value_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_1_Value defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_1_Value struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Missing_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0MitigateAction defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0MitigateAction string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Override defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Override bool
-
-// CreateDeployment200JSONResponseBody1Services1Routes0RespectOriginCacheControl defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0RespectOriginCacheControl bool
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0 struct {
-	Args   *CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_0_Args `json:"args,omitempty"`
-	Env    *[]string                                                                    `json:"env,omitempty"`
-	Op     CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Op            `json:"op"`
-	Target struct {
-		Key CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_0_Target_Key `json:"key"`
-	} `json:"target"`
-	Type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Type `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Args0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Args0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Args1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Args1 = []string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_0_Args defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_0_Args struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Op defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Op string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms0TargetKey0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0TargetKey0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms0TargetKey1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0TargetKey1 struct {
-	Eq   *CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                                `json:"gt,omitempty"`
-	Gte  *float32                                                                                `json:"gte,omitempty"`
-	Inc  *[]string                                                                               `json:"inc,omitempty"`
-	Lt   *float32                                                                                `json:"lt,omitempty"`
-	Lte  *float32                                                                                `json:"lte,omitempty"`
-	Neq  *string                                                                                 `json:"neq,omitempty"`
-	Ninc *[]string                                                                               `json:"ninc,omitempty"`
-	Pre  *string                                                                                 `json:"pre,omitempty"`
-	Suf  *string                                                                                 `json:"suf,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms0TargetKey1Eq0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0TargetKey1Eq0 = string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms0TargetKey1Eq1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0TargetKey1Eq1 = float32
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_0_Target_Key defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_0_Target_Key struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms0Type string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms1 struct {
-	Args string    `json:"args"`
-	Env  *[]string `json:"env,omitempty"`
-
-	// Fallback Keep an earlier request.path value. Builders use this for fallback routes.
-	Fallback *CreateDeployment200JSONResponseBody1Services1Routes0Transforms1Fallback `json:"fallback,omitempty"`
-	Op       CreateDeployment200JSONResponseBody1Services1Routes0Transforms1Op        `json:"op"`
-	Type     CreateDeployment200JSONResponseBody1Services1Routes0Transforms1Type      `json:"type"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms1Fallback defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms1Fallback bool
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms1Op defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms1Op string
-
-// CreateDeployment200JSONResponseBody1Services1Routes0Transforms1Type defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes0Transforms1Type string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_0_Transforms_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes1 struct {
-	Dest   *string                                                    `json:"dest,omitempty"`
-	Handle CreateDeployment200JSONResponseBody1Services1Routes1Handle `json:"handle"`
-	Src    *string                                                    `json:"src,omitempty"`
-	Status *float32                                                   `json:"status,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody1Services1Routes1Handle defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1Services1Routes1Handle string
-
-// CreateDeployment200JSONResponseBody_1_Services_1_Routes_Item defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody_1_Services_1_Routes_Item struct {
-	union json.RawMessage
-}
-
 // CreateDeployment200JSONResponseBody1Services1Schema defines parameters for CreateDeployment.
 type CreateDeployment200JSONResponseBody1Services1Schema string
 
@@ -4120,8 +2176,10 @@ type GetDeployment200JSONResponseBody1Services0 struct {
 			PublishContainerImages *GetDeployment200JSONResponseBody1Services0BuilderConfigPublishContainerImages `json:"publishContainerImages,omitempty"`
 			Rust                   *string                                                                        `json:"rust,omitempty"`
 
-			// SchedulesEntrypoint Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
-			SchedulesEntrypoint *GetDeployment200JSONResponseBody1Services0BuilderConfigSchedulesEntrypoint `json:"schedulesEntrypoint,omitempty"`
+			// SchedulesEntrypoint Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
+			SchedulesEntrypoint *struct {
+				Files []string `json:"files"`
+			} `json:"schedulesEntrypoint,omitempty"`
 
 			// SchedulesModule Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 			SchedulesModule *struct {
@@ -4401,9 +2459,6 @@ type GetDeployment200JSONResponseBody1Services0BuilderConfigProjectSettingsSourc
 // GetDeployment200JSONResponseBody1Services0BuilderConfigPublishContainerImages defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1Services0BuilderConfigPublishContainerImages bool
 
-// GetDeployment200JSONResponseBody1Services0BuilderConfigSchedulesEntrypoint defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1Services0BuilderConfigSchedulesEntrypoint bool
-
 // GetDeployment200JSONResponseBody1Services0BuilderConfigZeroConfig defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1Services0BuilderConfigZeroConfig bool
 
@@ -4601,8 +2656,10 @@ type GetDeployment200JSONResponseBody1Services1 struct {
 			PublishContainerImages *GetDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages `json:"publishContainerImages,omitempty"`
 			Rust                   *string                                                                        `json:"rust,omitempty"`
 
-			// SchedulesEntrypoint Set when this build serves a JavaScript or TypeScript schedule: the entrypoint's default export runs each firing, and its `export const config` sets the schedule.
-			SchedulesEntrypoint *GetDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint `json:"schedulesEntrypoint,omitempty"`
+			// SchedulesEntrypoint Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file's default export runs its firings, and its `export const config` sets its schedule.
+			SchedulesEntrypoint *struct {
+				Files []string `json:"files"`
+			} `json:"schedulesEntrypoint,omitempty"`
 
 			// SchedulesModule Set when this build serves a Python schedule's module: the `@schedule` handlers that importing `module` registers.
 			SchedulesModule *struct {
@@ -4957,9 +3014,6 @@ type GetDeployment200JSONResponseBody1Services1BuilderConfigProjectSettingsSourc
 
 // GetDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1Services1BuilderConfigPublishContainerImages bool
-
-// GetDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint defines parameters for GetDeployment.
-type GetDeployment200JSONResponseBody1Services1BuilderConfigSchedulesEntrypoint bool
 
 // GetDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1Services1BuilderConfigZeroConfig bool
@@ -9861,7 +7915,7 @@ type ListFlagsV2200JSONResponseBody_Data_Item struct {
 
 // ListNamedSandboxesParams defines parameters for ListNamedSandboxes.
 type ListNamedSandboxesParams struct {
-	// Project The unique identifier or name of the project to list named sandboxes for.
+	// Project The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project.
 	Project *string `form:"project,omitempty" json:"project,omitempty"`
 
 	// Limit Maximum number of named sandboxes to return in the response. Used for pagination.
@@ -14073,6 +12127,9 @@ type ListAliases200JSONResponseBody_Aliases_Microfrontends_Applications struct {
 	union json.RawMessage
 }
 
+// ListAliases200JSONResponseBodyAliasesMicrofrontendsInheritStandardProtectionAsAll defines parameters for ListAliases.
+type ListAliases200JSONResponseBodyAliasesMicrofrontendsInheritStandardProtectionAsAll bool
+
 // ListAliases200JSONResponseBodyAliasesProtectionBypass0 defines parameters for ListAliases.
 type ListAliases200JSONResponseBodyAliasesProtectionBypass0 struct {
 	CreatedAt float32                                                     `json:"createdAt"`
@@ -14194,6 +12251,9 @@ type GetAlias200JSONResponseBodyMicrofrontendsApplications2 = []struct {
 type GetAlias200JSONResponseBody_Microfrontends_Applications struct {
 	union json.RawMessage
 }
+
+// GetAlias200JSONResponseBodyMicrofrontendsInheritStandardProtectionAsAll defines parameters for GetAlias.
+type GetAlias200JSONResponseBodyMicrofrontendsInheritStandardProtectionAsAll bool
 
 // GetAlias200JSONResponseBodyProtectionBypass0 defines parameters for GetAlias.
 type GetAlias200JSONResponseBodyProtectionBypass0 struct {
@@ -16988,8 +15048,11 @@ type GetProject200JSONResponseBodyMicrofrontends1 struct {
 	FreeProjectForLegacyLimits *GetProject200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
 
 	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
-	GroupIds     []string                                                  `json:"groupIds"`
-	IsDefaultApp *GetProject200JSONResponseBodyMicrofrontends1IsDefaultApp `json:"isDefaultApp,omitempty"`
+	GroupIds []string `json:"groupIds"`
+
+	// InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+	InheritStandardProtectionAsAll *GetProject200JSONResponseBodyMicrofrontends1InheritStandardProtectionAsAll `json:"inheritStandardProtectionAsAll,omitempty"`
+	IsDefaultApp                   *GetProject200JSONResponseBodyMicrofrontends1IsDefaultApp                   `json:"isDefaultApp,omitempty"`
 
 	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
 	RouteObservabilityToThisProject *GetProject200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
@@ -17009,6 +15072,9 @@ type GetProject200JSONResponseBodyMicrofrontends1Enabled bool
 
 // GetProject200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits defines parameters for GetProject.
 type GetProject200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits bool
+
+// GetProject200JSONResponseBodyMicrofrontends1InheritStandardProtectionAsAll defines parameters for GetProject.
+type GetProject200JSONResponseBodyMicrofrontends1InheritStandardProtectionAsAll bool
 
 // GetProject200JSONResponseBodyMicrofrontends1IsDefaultApp defines parameters for GetProject.
 type GetProject200JSONResponseBodyMicrofrontends1IsDefaultApp bool
@@ -19365,8 +17431,11 @@ type UpdateProject200JSONResponseBodyMicrofrontends1 struct {
 	FreeProjectForLegacyLimits *UpdateProject200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
 
 	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
-	GroupIds     []string                                                     `json:"groupIds"`
-	IsDefaultApp *UpdateProject200JSONResponseBodyMicrofrontends1IsDefaultApp `json:"isDefaultApp,omitempty"`
+	GroupIds []string `json:"groupIds"`
+
+	// InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+	InheritStandardProtectionAsAll *UpdateProject200JSONResponseBodyMicrofrontends1InheritStandardProtectionAsAll `json:"inheritStandardProtectionAsAll,omitempty"`
+	IsDefaultApp                   *UpdateProject200JSONResponseBodyMicrofrontends1IsDefaultApp                   `json:"isDefaultApp,omitempty"`
 
 	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
 	RouteObservabilityToThisProject *UpdateProject200JSONResponseBodyMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
@@ -19386,6 +17455,9 @@ type UpdateProject200JSONResponseBodyMicrofrontends1Enabled bool
 
 // UpdateProject200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits defines parameters for UpdateProject.
 type UpdateProject200JSONResponseBodyMicrofrontends1FreeProjectForLegacyLimits bool
+
+// UpdateProject200JSONResponseBodyMicrofrontends1InheritStandardProtectionAsAll defines parameters for UpdateProject.
+type UpdateProject200JSONResponseBodyMicrofrontends1InheritStandardProtectionAsAll bool
 
 // UpdateProject200JSONResponseBodyMicrofrontends1IsDefaultApp defines parameters for UpdateProject.
 type UpdateProject200JSONResponseBodyMicrofrontends1IsDefaultApp bool
@@ -20008,3 +18080,1931 @@ type UpdateProject200JSONResponseBodyV0Created bool
 
 // UpdateProject200JSONResponseBodyWebAnalyticsHasData defines parameters for UpdateProject.
 type UpdateProject200JSONResponseBodyWebAnalyticsHasData bool
+
+// GetProjectsByIdOrNameCustomEnvironmentsParams defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironmentsParams struct {
+	// GitBranch Fetch custom environments for a specific git branch
+	GitBranch *string `form:"gitBranch,omitempty" json:"gitBranch,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsBranchMatcherType defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsBranchMatcherType string
+
+// GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsDomainsRedirectStatusCode defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsDomainsRedirectStatusCode float32
+
+// GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsDomainsVerified defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsDomainsVerified bool
+
+// GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsType defines parameters for GetProjectsByIdOrNameCustomEnvironments.
+type GetProjectsByIdOrNameCustomEnvironments200JSONResponseBodyEnvironmentsType string
+
+// CreateCustomEnvironmentJSONBody defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironmentJSONBody struct {
+	// BranchMatcher How we want to determine a matching branch. This is optional.
+	BranchMatcher *struct {
+		// Pattern Git branch name or portion thereof.
+		Pattern string `json:"pattern"`
+
+		// Type Type of matcher. One of "equals", "startsWith", or "endsWith".
+		Type interface{} `json:"type"`
+	} `json:"branchMatcher,omitempty"`
+
+	// CopyEnvVarsFrom Where to copy environment variables from. This is optional.
+	CopyEnvVarsFrom *string `json:"copyEnvVarsFrom,omitempty"`
+
+	// Description Description of the custom environment. This is optional.
+	Description *string `json:"description,omitempty"`
+
+	// Slug The slug of the custom environment to create.
+	Slug *string `json:"slug,omitempty"`
+}
+
+// CreateCustomEnvironmentParams defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironmentParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateCustomEnvironment201JSONResponseBodyBranchMatcherType defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironment201JSONResponseBodyBranchMatcherType string
+
+// CreateCustomEnvironment201JSONResponseBodyDomainsRedirectStatusCode defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironment201JSONResponseBodyDomainsRedirectStatusCode float32
+
+// CreateCustomEnvironment201JSONResponseBodyDomainsVerified defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironment201JSONResponseBodyDomainsVerified bool
+
+// CreateCustomEnvironment201JSONResponseBodyType defines parameters for CreateCustomEnvironment.
+type CreateCustomEnvironment201JSONResponseBodyType string
+
+// RemoveCustomEnvironmentJSONBody defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironmentJSONBody struct {
+	// DeleteUnassignedEnvironmentVariables Delete Environment Variables that are not assigned to any environments.
+	DeleteUnassignedEnvironmentVariables *bool `json:"deleteUnassignedEnvironmentVariables,omitempty"`
+}
+
+// RemoveCustomEnvironmentParams defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironmentParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// RemoveCustomEnvironment200JSONResponseBodyBranchMatcherType defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironment200JSONResponseBodyBranchMatcherType string
+
+// RemoveCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode float32
+
+// RemoveCustomEnvironment200JSONResponseBodyDomainsVerified defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironment200JSONResponseBodyDomainsVerified bool
+
+// RemoveCustomEnvironment200JSONResponseBodyType defines parameters for RemoveCustomEnvironment.
+type RemoveCustomEnvironment200JSONResponseBodyType string
+
+// GetCustomEnvironmentParams defines parameters for GetCustomEnvironment.
+type GetCustomEnvironmentParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetCustomEnvironment200JSONResponseBodyBranchMatcherType defines parameters for GetCustomEnvironment.
+type GetCustomEnvironment200JSONResponseBodyBranchMatcherType string
+
+// GetCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode defines parameters for GetCustomEnvironment.
+type GetCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode float32
+
+// GetCustomEnvironment200JSONResponseBodyDomainsVerified defines parameters for GetCustomEnvironment.
+type GetCustomEnvironment200JSONResponseBodyDomainsVerified bool
+
+// GetCustomEnvironment200JSONResponseBodyType defines parameters for GetCustomEnvironment.
+type GetCustomEnvironment200JSONResponseBodyType string
+
+// UpdateCustomEnvironmentJSONBody defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironmentJSONBody struct {
+	// BranchMatcher How we want to determine a matching branch. This is optional.
+	BranchMatcher *struct {
+		// Pattern Git branch name or portion thereof.
+		Pattern string `json:"pattern"`
+
+		// Type Type of matcher. One of "equals", "startsWith", or "endsWith".
+		Type interface{} `json:"type"`
+	} `json:"branchMatcher,omitempty"`
+
+	// Description Description of the custom environment. This is optional.
+	Description *string `json:"description,omitempty"`
+
+	// Slug The slug of the custom environment.
+	Slug *string `json:"slug,omitempty"`
+}
+
+// UpdateCustomEnvironmentParams defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironmentParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateCustomEnvironment200JSONResponseBodyBranchMatcherType defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironment200JSONResponseBodyBranchMatcherType string
+
+// UpdateCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironment200JSONResponseBodyDomainsRedirectStatusCode float32
+
+// UpdateCustomEnvironment200JSONResponseBodyDomainsVerified defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironment200JSONResponseBodyDomainsVerified bool
+
+// UpdateCustomEnvironment200JSONResponseBodyType defines parameters for UpdateCustomEnvironment.
+type UpdateCustomEnvironment200JSONResponseBodyType string
+
+// GetProjectDomainsParams defines parameters for GetProjectDomains.
+type GetProjectDomainsParams struct {
+	// Production Filters only production domains when set to `true`.
+	Production interface{} `form:"production,omitempty" json:"production,omitempty"`
+
+	// Target Filters on the target of the domain. Can be either "production", "preview"
+	Target *GetProjectDomainsParamsTarget `form:"target,omitempty" json:"target,omitempty"`
+
+	// CustomEnvironmentId The unique custom environment identifier within the project
+	CustomEnvironmentId *string `form:"customEnvironmentId,omitempty" json:"customEnvironmentId,omitempty"`
+
+	// GitBranch Filters domains based on specific branch.
+	GitBranch *string `form:"gitBranch,omitempty" json:"gitBranch,omitempty"`
+
+	// Redirects Excludes redirect project domains when "false". Includes redirect project domains when "true" (default).
+	Redirects interface{} `form:"redirects,omitempty" json:"redirects,omitempty"`
+
+	// Redirect Filters domains based on their redirect target.
+	Redirect *string `form:"redirect,omitempty" json:"redirect,omitempty"`
+
+	// Verified Filters domains based on their verification status.
+	Verified interface{} `form:"verified,omitempty" json:"verified,omitempty"`
+
+	// Limit Maximum number of domains to list from a request (max 100).
+	Limit *float32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Since Get domains created after this JavaScript timestamp.
+	Since *float32 `form:"since,omitempty" json:"since,omitempty"`
+
+	// Until Get domains created before this JavaScript timestamp.
+	Until *float32 `form:"until,omitempty" json:"until,omitempty"`
+
+	// Order Domains sort order by createdAt
+	Order interface{} `form:"order,omitempty" json:"order,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectDomainsParamsTarget defines parameters for GetProjectDomains.
+type GetProjectDomainsParamsTarget string
+
+// GetProjectDomainsParamsIdOrName0 defines parameters for GetProjectDomains.
+type GetProjectDomainsParamsIdOrName0 = string
+
+// GetProjectDomains200JSONResponseBody0 defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody0 struct {
+	Domains []struct {
+		ApexName            string                                                          `json:"apexName"`
+		CreatedAt           *float32                                                        `json:"createdAt,omitempty"`
+		CustomEnvironmentId *string                                                         `json:"customEnvironmentId,omitempty"`
+		GitBranch           *string                                                         `json:"gitBranch,omitempty"`
+		Name                string                                                          `json:"name"`
+		ProjectId           string                                                          `json:"projectId"`
+		Redirect            *string                                                         `json:"redirect,omitempty"`
+		RedirectStatusCode  *GetProjectDomains200JSONResponseBody0DomainsRedirectStatusCode `json:"redirectStatusCode,omitempty"`
+		UpdatedAt           *float32                                                        `json:"updatedAt,omitempty"`
+
+		// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
+		Verification *[]struct {
+			Domain string `json:"domain"`
+			Reason string `json:"reason"`
+			Type   string `json:"type"`
+			Value  string `json:"value"`
+		} `json:"verification,omitempty"`
+
+		// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
+		Verified GetProjectDomains200JSONResponseBody0DomainsVerified `json:"verified"`
+	} `json:"domains"`
+	Pagination struct {
+		Count float32  `json:"count"`
+		Next  *float32 `json:"next"`
+		Prev  *float32 `json:"prev"`
+	} `json:"pagination"`
+}
+
+// GetProjectDomains200JSONResponseBody0DomainsRedirectStatusCode defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody0DomainsRedirectStatusCode float32
+
+// GetProjectDomains200JSONResponseBody0DomainsVerified defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody0DomainsVerified bool
+
+// GetProjectDomains200JSONResponseBody1 defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody1 struct {
+	Domains []struct {
+		ApexName            string                                                          `json:"apexName"`
+		CreatedAt           *float32                                                        `json:"createdAt,omitempty"`
+		CustomEnvironmentId *string                                                         `json:"customEnvironmentId,omitempty"`
+		GitBranch           *string                                                         `json:"gitBranch,omitempty"`
+		Name                string                                                          `json:"name"`
+		ProjectId           string                                                          `json:"projectId"`
+		Redirect            *string                                                         `json:"redirect,omitempty"`
+		RedirectStatusCode  *GetProjectDomains200JSONResponseBody1DomainsRedirectStatusCode `json:"redirectStatusCode,omitempty"`
+		UpdatedAt           *float32                                                        `json:"updatedAt,omitempty"`
+
+		// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
+		Verification *[]struct {
+			Domain string `json:"domain"`
+			Reason string `json:"reason"`
+			Type   string `json:"type"`
+			Value  string `json:"value"`
+		} `json:"verification,omitempty"`
+
+		// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
+		Verified GetProjectDomains200JSONResponseBody1DomainsVerified `json:"verified"`
+	} `json:"domains"`
+
+	// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+	Pagination Pagination `json:"pagination"`
+}
+
+// GetProjectDomains200JSONResponseBody1DomainsRedirectStatusCode defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody1DomainsRedirectStatusCode float32
+
+// GetProjectDomains200JSONResponseBody1DomainsVerified defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody1DomainsVerified bool
+
+// GetProjectDomains200JSONResponseBody defines parameters for GetProjectDomains.
+type GetProjectDomains200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// RemoveProjectDomainJSONBody defines parameters for RemoveProjectDomain.
+type RemoveProjectDomainJSONBody struct {
+	// RemoveRedirects Whether to remove all domains from this project that redirect to the domain being removed.
+	RemoveRedirects *bool `json:"removeRedirects,omitempty"`
+}
+
+// RemoveProjectDomainParams defines parameters for RemoveProjectDomain.
+type RemoveProjectDomainParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectDomainParams defines parameters for GetProjectDomain.
+type GetProjectDomainParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectDomain200JSONResponseBodyRedirectStatusCode defines parameters for GetProjectDomain.
+type GetProjectDomain200JSONResponseBodyRedirectStatusCode float32
+
+// GetProjectDomain200JSONResponseBodyVerified defines parameters for GetProjectDomain.
+type GetProjectDomain200JSONResponseBodyVerified bool
+
+// UpdateProjectDomainJSONBody defines parameters for UpdateProjectDomain.
+type UpdateProjectDomainJSONBody struct {
+	// GitBranch Git branch to link the project domain
+	GitBranch *string `json:"gitBranch,omitempty"`
+
+	// Redirect Target destination domain for redirect
+	//
+	// Example: foobar.com
+	Redirect *string `json:"redirect,omitempty"`
+
+	// RedirectStatusCode Status code for domain redirect
+	//
+	// Example: 307
+	RedirectStatusCode *UpdateProjectDomainJSONBodyRedirectStatusCode `json:"redirectStatusCode,omitempty"`
+}
+
+// UpdateProjectDomainParams defines parameters for UpdateProjectDomain.
+type UpdateProjectDomainParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateProjectDomainJSONBodyRedirectStatusCode defines parameters for UpdateProjectDomain.
+type UpdateProjectDomainJSONBodyRedirectStatusCode int
+
+// UpdateProjectDomain200JSONResponseBodyRedirectStatusCode defines parameters for UpdateProjectDomain.
+type UpdateProjectDomain200JSONResponseBodyRedirectStatusCode float32
+
+// UpdateProjectDomain200JSONResponseBodyVerified defines parameters for UpdateProjectDomain.
+type UpdateProjectDomain200JSONResponseBodyVerified bool
+
+// VerifyProjectDomainParams defines parameters for VerifyProjectDomain.
+type VerifyProjectDomainParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// VerifyProjectDomain200JSONResponseBodyRedirectStatusCode defines parameters for VerifyProjectDomain.
+type VerifyProjectDomain200JSONResponseBodyRedirectStatusCode float32
+
+// VerifyProjectDomain200JSONResponseBodyVerified defines parameters for VerifyProjectDomain.
+type VerifyProjectDomain200JSONResponseBodyVerified bool
+
+// RemoveProjectEnvParams defines parameters for RemoveProjectEnv.
+type RemoveProjectEnvParams struct {
+	// CustomEnvironmentId The unique custom environment identifier within the project
+	CustomEnvironmentId *string `form:"customEnvironmentId,omitempty" json:"customEnvironmentId,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0 = []struct {
+	Comment              *string                                            `json:"comment,omitempty"`
+	ConfigurationId      *string                                            `json:"configurationId,omitempty"`
+	ContentHint          *RemoveProjectEnv200JSONResponseBody_0_ContentHint `json:"contentHint,omitempty"`
+	CreatedAt            *float32                                           `json:"createdAt,omitempty"`
+	CreatedBy            *string                                            `json:"createdBy,omitempty"`
+	CustomEnvironmentIds *[]string                                          `json:"customEnvironmentIds,omitempty"`
+	Decrypted            *RemoveProjectEnv200JSONResponseBody0Decrypted     `json:"decrypted,omitempty"`
+	EdgeConfigId         *string                                            `json:"edgeConfigId,omitempty"`
+	EdgeConfigTokenId    *string                                            `json:"edgeConfigTokenId,omitempty"`
+	GitBranch            *string                                            `json:"gitBranch,omitempty"`
+	Id                   *string                                            `json:"id,omitempty"`
+
+	// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
+	InternalContentHint *struct {
+		// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
+		EncryptedValue string                                                      `json:"encryptedValue"`
+		Type           RemoveProjectEnv200JSONResponseBody0InternalContentHintType `json:"type"`
+	} `json:"internalContentHint,omitempty"`
+	Key string `json:"key"`
+
+	// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
+	LegacyValue *string `json:"legacyValue,omitempty"`
+
+	// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
+	SunsetSecretId *string                                       `json:"sunsetSecretId,omitempty"`
+	Target         *RemoveProjectEnv200JSONResponseBody_0_Target `json:"target,omitempty"`
+	Type           RemoveProjectEnv200JSONResponseBody0Type      `json:"type"`
+	UpdatedAt      *float32                                      `json:"updatedAt,omitempty"`
+	UpdatedBy      *string                                       `json:"updatedBy,omitempty"`
+	Value          string                                        `json:"value"`
+
+	// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
+	Visibility *RemoveProjectEnv200JSONResponseBody0Visibility `json:"visibility,omitempty"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint0 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint0Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint0Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint0Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint1 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint1Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint1Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint1Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint2 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint2 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint2Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint2Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint2Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint3 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint3 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint3Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint3Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint3Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint4 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint4 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint4Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint4Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint4Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint5 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint5 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint5Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint5Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint5Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint6 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint6 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint6Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint6Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint6Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint7 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint7 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint7Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint7Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint7Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint8 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint8 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint8Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint8Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint8Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint9 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint9 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint9Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint9Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint9Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint10 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint10 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint10Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint10Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint10Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint11 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint11 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint11Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint11Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint11Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint12 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint12 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint12Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint12Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint12Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint13 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint13 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint13Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint13Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint13Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint14 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint14 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody0ContentHint14Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint14Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint14Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint15 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint15 struct {
+	IntegrationConfigurationId string                                                `json:"integrationConfigurationId"`
+	IntegrationId              string                                                `json:"integrationId"`
+	IntegrationProductId       string                                                `json:"integrationProductId"`
+	StoreId                    string                                                `json:"storeId"`
+	Type                       RemoveProjectEnv200JSONResponseBody0ContentHint15Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint15Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint15Type string
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint16 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint16 struct {
+	ProjectId string                                                `json:"projectId"`
+	Type      RemoveProjectEnv200JSONResponseBody0ContentHint16Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody0ContentHint16Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0ContentHint16Type string
+
+// RemoveProjectEnv200JSONResponseBody_0_ContentHint defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_0_ContentHint struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody0Decrypted defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Decrypted bool
+
+// RemoveProjectEnv200JSONResponseBody0InternalContentHintType defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0InternalContentHintType string
+
+// RemoveProjectEnv200JSONResponseBody0Target0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Target0 = []string
+
+// RemoveProjectEnv200JSONResponseBody0Target1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Target1 string
+
+// RemoveProjectEnv200JSONResponseBody_0_Target defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_0_Target struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody0Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Type string
+
+// RemoveProjectEnv200JSONResponseBody0Visibility defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody0Visibility string
+
+// RemoveProjectEnv200JSONResponseBody1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1 struct {
+	Comment              *string                                            `json:"comment,omitempty"`
+	ConfigurationId      *string                                            `json:"configurationId,omitempty"`
+	ContentHint          *RemoveProjectEnv200JSONResponseBody_1_ContentHint `json:"contentHint,omitempty"`
+	CreatedAt            *float32                                           `json:"createdAt,omitempty"`
+	CreatedBy            *string                                            `json:"createdBy,omitempty"`
+	CustomEnvironmentIds *[]string                                          `json:"customEnvironmentIds,omitempty"`
+	Decrypted            *RemoveProjectEnv200JSONResponseBody1Decrypted     `json:"decrypted,omitempty"`
+	EdgeConfigId         *string                                            `json:"edgeConfigId,omitempty"`
+	EdgeConfigTokenId    *string                                            `json:"edgeConfigTokenId,omitempty"`
+	GitBranch            *string                                            `json:"gitBranch,omitempty"`
+	Id                   *string                                            `json:"id,omitempty"`
+
+	// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
+	InternalContentHint *struct {
+		// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
+		EncryptedValue string                                                      `json:"encryptedValue"`
+		Type           RemoveProjectEnv200JSONResponseBody1InternalContentHintType `json:"type"`
+	} `json:"internalContentHint,omitempty"`
+	Key string `json:"key"`
+
+	// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
+	LegacyValue *string `json:"legacyValue,omitempty"`
+
+	// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
+	SunsetSecretId *string                                       `json:"sunsetSecretId,omitempty"`
+	System         RemoveProjectEnv200JSONResponseBody1System    `json:"system"`
+	Target         *RemoveProjectEnv200JSONResponseBody_1_Target `json:"target,omitempty"`
+	Type           RemoveProjectEnv200JSONResponseBody1Type      `json:"type"`
+	UpdatedAt      *float32                                      `json:"updatedAt,omitempty"`
+	UpdatedBy      *string                                       `json:"updatedBy,omitempty"`
+	Value          string                                        `json:"value"`
+
+	// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
+	Visibility *RemoveProjectEnv200JSONResponseBody1Visibility `json:"visibility,omitempty"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint0 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint0Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint0Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint0Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint1 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint1Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint1Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint1Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint2 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint2 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint2Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint2Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint2Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint3 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint3 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint3Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint3Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint3Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint4 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint4 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint4Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint4Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint4Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint5 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint5 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint5Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint5Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint5Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint6 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint6 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint6Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint6Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint6Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint7 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint7 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint7Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint7Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint7Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint8 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint8 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint8Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint8Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint8Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint9 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint9 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint9Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint9Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint9Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint10 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint10 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint10Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint10Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint10Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint11 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint11 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint11Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint11Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint11Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint12 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint12 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint12Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint12Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint12Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint13 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint13 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint13Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint13Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint13Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint14 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint14 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody1ContentHint14Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint14Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint14Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint15 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint15 struct {
+	IntegrationConfigurationId string                                                `json:"integrationConfigurationId"`
+	IntegrationId              string                                                `json:"integrationId"`
+	IntegrationProductId       string                                                `json:"integrationProductId"`
+	StoreId                    string                                                `json:"storeId"`
+	Type                       RemoveProjectEnv200JSONResponseBody1ContentHint15Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint15Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint15Type string
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint16 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint16 struct {
+	ProjectId string                                                `json:"projectId"`
+	Type      RemoveProjectEnv200JSONResponseBody1ContentHint16Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody1ContentHint16Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1ContentHint16Type string
+
+// RemoveProjectEnv200JSONResponseBody_1_ContentHint defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_1_ContentHint struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody1Decrypted defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Decrypted bool
+
+// RemoveProjectEnv200JSONResponseBody1InternalContentHintType defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1InternalContentHintType string
+
+// RemoveProjectEnv200JSONResponseBody1System defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1System bool
+
+// RemoveProjectEnv200JSONResponseBody1Target0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Target0 = []string
+
+// RemoveProjectEnv200JSONResponseBody1Target1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Target1 string
+
+// RemoveProjectEnv200JSONResponseBody_1_Target defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_1_Target struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody1Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Type string
+
+// RemoveProjectEnv200JSONResponseBody1Visibility defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody1Visibility string
+
+// RemoveProjectEnv200JSONResponseBody2 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2 struct {
+	Comment              *string                                            `json:"comment,omitempty"`
+	ConfigurationId      *string                                            `json:"configurationId,omitempty"`
+	ContentHint          *RemoveProjectEnv200JSONResponseBody_2_ContentHint `json:"contentHint,omitempty"`
+	CreatedAt            *float32                                           `json:"createdAt,omitempty"`
+	CreatedBy            *string                                            `json:"createdBy,omitempty"`
+	CustomEnvironmentIds *[]string                                          `json:"customEnvironmentIds,omitempty"`
+	Decrypted            *RemoveProjectEnv200JSONResponseBody2Decrypted     `json:"decrypted,omitempty"`
+	EdgeConfigId         *string                                            `json:"edgeConfigId,omitempty"`
+	EdgeConfigTokenId    *string                                            `json:"edgeConfigTokenId,omitempty"`
+	GitBranch            *string                                            `json:"gitBranch,omitempty"`
+	Id                   *string                                            `json:"id,omitempty"`
+
+	// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
+	InternalContentHint *struct {
+		// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
+		EncryptedValue string                                                      `json:"encryptedValue"`
+		Type           RemoveProjectEnv200JSONResponseBody2InternalContentHintType `json:"type"`
+	} `json:"internalContentHint,omitempty"`
+	Key string `json:"key"`
+
+	// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
+	LegacyValue *string `json:"legacyValue,omitempty"`
+
+	// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
+	SunsetSecretId *string                                       `json:"sunsetSecretId,omitempty"`
+	Target         *RemoveProjectEnv200JSONResponseBody_2_Target `json:"target,omitempty"`
+	Type           RemoveProjectEnv200JSONResponseBody2Type      `json:"type"`
+	UpdatedAt      *float32                                      `json:"updatedAt,omitempty"`
+	UpdatedBy      *string                                       `json:"updatedBy,omitempty"`
+	Value          string                                        `json:"value"`
+
+	// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
+	Visibility *RemoveProjectEnv200JSONResponseBody2Visibility `json:"visibility,omitempty"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint0 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint0Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint0Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint0Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint1 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint1Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint1Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint1Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint2 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint2 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint2Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint2Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint2Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint3 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint3 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint3Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint3Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint3Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint4 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint4 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint4Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint4Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint4Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint5 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint5 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint5Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint5Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint5Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint6 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint6 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint6Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint6Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint6Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint7 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint7 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint7Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint7Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint7Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint8 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint8 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint8Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint8Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint8Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint9 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint9 struct {
+	StoreId string                                               `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint9Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint9Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint9Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint10 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint10 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint10Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint10Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint10Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint11 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint11 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint11Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint11Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint11Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint12 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint12 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint12Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint12Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint12Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint13 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint13 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint13Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint13Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint13Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint14 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint14 struct {
+	StoreId string                                                `json:"storeId"`
+	Type    RemoveProjectEnv200JSONResponseBody2ContentHint14Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint14Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint14Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint15 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint15 struct {
+	IntegrationConfigurationId string                                                `json:"integrationConfigurationId"`
+	IntegrationId              string                                                `json:"integrationId"`
+	IntegrationProductId       string                                                `json:"integrationProductId"`
+	StoreId                    string                                                `json:"storeId"`
+	Type                       RemoveProjectEnv200JSONResponseBody2ContentHint15Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint15Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint15Type string
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint16 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint16 struct {
+	ProjectId string                                                `json:"projectId"`
+	Type      RemoveProjectEnv200JSONResponseBody2ContentHint16Type `json:"type"`
+}
+
+// RemoveProjectEnv200JSONResponseBody2ContentHint16Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2ContentHint16Type string
+
+// RemoveProjectEnv200JSONResponseBody_2_ContentHint defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_2_ContentHint struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody2Decrypted defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Decrypted bool
+
+// RemoveProjectEnv200JSONResponseBody2InternalContentHintType defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2InternalContentHintType string
+
+// RemoveProjectEnv200JSONResponseBody2Target0 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Target0 = []string
+
+// RemoveProjectEnv200JSONResponseBody2Target1 defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Target1 string
+
+// RemoveProjectEnv200JSONResponseBody_2_Target defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody_2_Target struct {
+	union json.RawMessage
+}
+
+// RemoveProjectEnv200JSONResponseBody2Type defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Type string
+
+// RemoveProjectEnv200JSONResponseBody2Visibility defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody2Visibility string
+
+// RemoveProjectEnv200JSONResponseBody defines parameters for RemoveProjectEnv.
+type RemoveProjectEnv200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// EditProjectEnvJSONBody defines parameters for EditProjectEnv.
+type EditProjectEnvJSONBody struct {
+	// Comment A comment to add context on what this env var is for
+	//
+	// Example: database connection string for production
+	Comment *string `json:"comment,omitempty"`
+
+	// CustomEnvironmentIds The custom environments that the environment variable should be synced to
+	CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
+
+	// GitBranch If defined, the git branch of the environment variable (must have target=preview)
+	//
+	// Example: feature-1
+	GitBranch *string `json:"gitBranch,omitempty"`
+
+	// Key The name of the environment variable
+	//
+	// Example: GITHUB_APP_ID
+	Key *string `json:"key,omitempty"`
+
+	// Target The target environment of the environment variable
+	//
+	// Example: ["preview"]
+	Target *[]interface{} `json:"target,omitempty"`
+
+	// Type The type of environment variable
+	//
+	// Example: plain
+	Type *EditProjectEnvJSONBodyType `json:"type,omitempty"`
+
+	// Value The value of the environment variable
+	//
+	// Example: bkWIjbnxcvo78
+	Value *string `json:"value,omitempty"`
+}
+
+// EditProjectEnvParams defines parameters for EditProjectEnv.
+type EditProjectEnvParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// EditProjectEnvJSONBodyType defines parameters for EditProjectEnv.
+type EditProjectEnvJSONBodyType string
+
+// EditProjectEnv200JSONResponseBodyContentHint0 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint0 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint0Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint0Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint0Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint1 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint1 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint1Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint1Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint1Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint2 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint2 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint2Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint2Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint2Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint3 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint3 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint3Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint3Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint3Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint4 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint4 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint4Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint4Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint4Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint5 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint5 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint5Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint5Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint5Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint6 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint6 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint6Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint6Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint6Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint7 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint7 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint7Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint7Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint7Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint8 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint8 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint8Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint8Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint8Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint9 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint9 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint9Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint9Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint9Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint10 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint10 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint10Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint10Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint10Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint11 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint11 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint11Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint11Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint11Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint12 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint12 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint12Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint12Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint12Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint13 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint13 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint13Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint13Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint13Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint14 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint14 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    EditProjectEnv200JSONResponseBodyContentHint14Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint14Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint14Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint15 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint15 struct {
+	IntegrationConfigurationId string                                             `json:"integrationConfigurationId"`
+	IntegrationId              string                                             `json:"integrationId"`
+	IntegrationProductId       string                                             `json:"integrationProductId"`
+	StoreId                    string                                             `json:"storeId"`
+	Type                       EditProjectEnv200JSONResponseBodyContentHint15Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint15Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint15Type string
+
+// EditProjectEnv200JSONResponseBodyContentHint16 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint16 struct {
+	ProjectId string                                             `json:"projectId"`
+	Type      EditProjectEnv200JSONResponseBodyContentHint16Type `json:"type"`
+}
+
+// EditProjectEnv200JSONResponseBodyContentHint16Type defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyContentHint16Type string
+
+// EditProjectEnv200JSONResponseBody_ContentHint defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBody_ContentHint struct {
+	union json.RawMessage
+}
+
+// EditProjectEnv200JSONResponseBodyDecrypted defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyDecrypted bool
+
+// EditProjectEnv200JSONResponseBodyInternalContentHintType defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyInternalContentHintType string
+
+// EditProjectEnv200JSONResponseBodyTarget0 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyTarget0 = []string
+
+// EditProjectEnv200JSONResponseBodyTarget1 defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyTarget1 string
+
+// EditProjectEnv200JSONResponseBody_Target defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBody_Target struct {
+	union json.RawMessage
+}
+
+// EditProjectEnv200JSONResponseBodyType defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyType string
+
+// EditProjectEnv200JSONResponseBodyVisibility defines parameters for EditProjectEnv.
+type EditProjectEnv200JSONResponseBodyVisibility string
+
+// CreateWebInsightsToggleJSONBody defines parameters for CreateWebInsightsToggle.
+type CreateWebInsightsToggleJSONBody struct {
+	Value bool `json:"value"`
+}
+
+// CreateWebInsightsToggleParams defines parameters for CreateWebInsightsToggle.
+type CreateWebInsightsToggleParams struct {
+	ProjectId string `form:"projectId" json:"projectId"`
+}
+
+// CreateWebInsightsToggle200JSONResponseBodyValue defines parameters for CreateWebInsightsToggle.
+type CreateWebInsightsToggle200JSONResponseBodyValue bool
+
+// UpsertAiGatewayBudgetJSONRequestBody defines body for UpsertAiGatewayBudget for application/json ContentType.
+type UpsertAiGatewayBudgetJSONRequestBody UpsertAiGatewayBudgetJSONBody
+
+// UpsertAiGatewayBudgetDefaultJSONRequestBody defines body for UpsertAiGatewayBudgetDefault for application/json ContentType.
+type UpsertAiGatewayBudgetDefaultJSONRequestBody UpsertAiGatewayBudgetDefaultJSONBody
+
+// CreateAiGatewayByokCredentialJSONRequestBody defines body for CreateAiGatewayByokCredential for application/json ContentType.
+type CreateAiGatewayByokCredentialJSONRequestBody CreateAiGatewayByokCredentialJSONBody
+
+// UpdateAiGatewayByokCredentialJSONRequestBody defines body for UpdateAiGatewayByokCredential for application/json ContentType.
+type UpdateAiGatewayByokCredentialJSONRequestBody UpdateAiGatewayByokCredentialJSONBody
+
+// UpdateAiGatewayRuleJSONRequestBody defines body for UpdateAiGatewayRule for application/json ContentType.
+type UpdateAiGatewayRuleJSONRequestBody UpdateAiGatewayRuleJSONBody
+
+// CreateAiGatewayRuleJSONRequestBody defines body for CreateAiGatewayRule for application/json ContentType.
+type CreateAiGatewayRuleJSONRequestBody CreateAiGatewayRuleJSONBody
+
+// UpdateAiGatewayVirtualModelConfigJSONRequestBody defines body for UpdateAiGatewayVirtualModelConfig for application/json ContentType.
+type UpdateAiGatewayVirtualModelConfigJSONRequestBody UpdateAiGatewayVirtualModelConfigJSONBody
+
+// CreateAiGatewayVirtualModelConfigJSONRequestBody defines body for CreateAiGatewayVirtualModelConfig for application/json ContentType.
+type CreateAiGatewayVirtualModelConfigJSONRequestBody CreateAiGatewayVirtualModelConfigJSONBody
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONRequestBody defines body for UpdateAiGatewayVirtualModelConfigBySlug for application/json ContentType.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONRequestBody UpdateAiGatewayVirtualModelConfigBySlugJSONBody
+
+// PatchUrlProtectionBypassJSONRequestBody defines body for PatchUrlProtectionBypass for application/json ContentType.
+type PatchUrlProtectionBypassJSONRequestBody PatchUrlProtectionBypassJSONBody
+
+// AcceptProjectTransferRequestJSONRequestBody defines body for AcceptProjectTransferRequest for application/json ContentType.
+type AcceptProjectTransferRequestJSONRequestBody AcceptProjectTransferRequestJSONBody
+
+// CreateProjectTransferRequestJSONRequestBody defines body for CreateProjectTransferRequest for application/json ContentType.
+type CreateProjectTransferRequestJSONRequestBody CreateProjectTransferRequestJSONBody
+
+// CreateSpeedInsightsToggleJSONRequestBody defines body for CreateSpeedInsightsToggle for application/json ContentType.
+type CreateSpeedInsightsToggleJSONRequestBody CreateSpeedInsightsToggleJSONBody
+
+// CreateStorageStoresBlobJSONRequestBody defines body for CreateStorageStoresBlob for application/json ContentType.
+type CreateStorageStoresBlobJSONRequestBody CreateStorageStoresBlobJSONBody
+
+// CreateAccessGroupJSONRequestBody defines body for CreateAccessGroup for application/json ContentType.
+type CreateAccessGroupJSONRequestBody CreateAccessGroupJSONBody
+
+// CreateAccessGroupProjectJSONRequestBody defines body for CreateAccessGroupProject for application/json ContentType.
+type CreateAccessGroupProjectJSONRequestBody CreateAccessGroupProjectJSONBody
+
+// UpdateAccessGroupProjectJSONRequestBody defines body for UpdateAccessGroupProject for application/json ContentType.
+type UpdateAccessGroupProjectJSONRequestBody UpdateAccessGroupProjectJSONBody
+
+// UpdateAccessGroupJSONRequestBody defines body for UpdateAccessGroup for application/json ContentType.
+type UpdateAccessGroupJSONRequestBody UpdateAccessGroupJSONBody
+
+// CreateApiKeysJSONRequestBody defines body for CreateApiKeys for application/json ContentType.
+type CreateApiKeysJSONRequestBody CreateApiKeysJSONBody
+
+// UpdateApiKeyQuotaJSONRequestBody defines body for UpdateApiKeyQuota for application/json ContentType.
+type UpdateApiKeyQuotaJSONRequestBody UpdateApiKeyQuotaJSONBody
+
+// BuyCreditsJSONRequestBody defines body for BuyCredits for application/json ContentType.
+type BuyCreditsJSONRequestBody BuyCreditsJSONBody
+
+// DeleteRedirectsJSONRequestBody defines body for DeleteRedirects for application/json ContentType.
+type DeleteRedirectsJSONRequestBody DeleteRedirectsJSONBody
+
+// EditRedirectJSONRequestBody defines body for EditRedirect for application/json ContentType.
+type EditRedirectJSONRequestBody EditRedirectJSONBody
+
+// StageRedirectsJSONRequestBody defines body for StageRedirects for application/json ContentType.
+type StageRedirectsJSONRequestBody StageRedirectsJSONBody
+
+// RestoreRedirectsJSONRequestBody defines body for RestoreRedirects for application/json ContentType.
+type RestoreRedirectsJSONRequestBody RestoreRedirectsJSONBody
+
+// UpdateVersionJSONRequestBody defines body for UpdateVersion for application/json ContentType.
+type UpdateVersionJSONRequestBody UpdateVersionJSONBody
+
+// CreateConnectorAuthorizationRequestJSONRequestBody defines body for CreateConnectorAuthorizationRequest for application/json ContentType.
+type CreateConnectorAuthorizationRequestJSONRequestBody CreateConnectorAuthorizationRequestJSONBody
+
+// CreateConnectorJSONRequestBody defines body for CreateConnector for application/json ContentType.
+type CreateConnectorJSONRequestBody = ConnectCreateConnectorRequest
+
+// UpsertConnectorProjectConnectionJSONRequestBody defines body for UpsertConnectorProjectConnection for application/json ContentType.
+type UpsertConnectorProjectConnectionJSONRequestBody = ConnectUpsertProjectConnectionRequest
+
+// ReplaceConnectorTriggerDestinationsJSONRequestBody defines body for ReplaceConnectorTriggerDestinations for application/json ContentType.
+type ReplaceConnectorTriggerDestinationsJSONRequestBody = ConnectReplaceTriggerDestinationsRequest
+
+// CreateNetworkJSONRequestBody defines body for CreateNetwork for application/json ContentType.
+type CreateNetworkJSONRequestBody CreateNetworkJSONBody
+
+// UpdateNetworkJSONRequestBody defines body for UpdateNetwork for application/json ContentType.
+type UpdateNetworkJSONRequestBody UpdateNetworkJSONBody
+
+// GetConnectorTokenJSONRequestBody defines body for GetConnectorToken for application/json ContentType.
+type GetConnectorTokenJSONRequestBody GetConnectorTokenJSONBody
+
+// CreateCheckJSONRequestBody defines body for CreateCheck for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type CreateCheckJSONRequestBody CreateCheckJSONBody
+
+// UpdateCheckJSONRequestBody defines body for UpdateCheck for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type UpdateCheckJSONRequestBody UpdateCheckJSONBody
+
+// UpdateIntegrationDeploymentActionJSONRequestBody defines body for UpdateIntegrationDeploymentAction for application/json ContentType.
+type UpdateIntegrationDeploymentActionJSONRequestBody UpdateIntegrationDeploymentActionJSONBody
+
+// UpdateRecordJSONRequestBody defines body for UpdateRecord for application/json ContentType.
+type UpdateRecordJSONRequestBody UpdateRecordJSONBody
+
+// CreateDrainJSONRequestBody defines body for CreateDrain for application/json ContentType.
+type CreateDrainJSONRequestBody CreateDrainJSONBody
+
+// TestDrainJSONRequestBody defines body for TestDrain for application/json ContentType.
+type TestDrainJSONRequestBody TestDrainJSONBody
+
+// UpdateDrainJSONRequestBody defines body for UpdateDrain for application/json ContentType.
+type UpdateDrainJSONRequestBody UpdateDrainJSONBody
+
+// CreateDriveSnapshotJSONRequestBody defines body for CreateDriveSnapshot for application/json ContentType.
+type CreateDriveSnapshotJSONRequestBody CreateDriveSnapshotJSONBody
+
+// GetOrCreateDriveV1JSONRequestBody defines body for GetOrCreateDriveV1 for application/json ContentType.
+type GetOrCreateDriveV1JSONRequestBody GetOrCreateDriveV1JSONBody
+
+// ForkDriveV1JSONRequestBody defines body for ForkDriveV1 for application/json ContentType.
+type ForkDriveV1JSONRequestBody ForkDriveV1JSONBody
+
+// ForkDriveSnapshotV1JSONRequestBody defines body for ForkDriveSnapshotV1 for application/json ContentType.
+type ForkDriveSnapshotV1JSONRequestBody ForkDriveSnapshotV1JSONBody
+
+// DangerouslyDeleteBySrcImagesJSONRequestBody defines body for DangerouslyDeleteBySrcImages for application/json ContentType.
+type DangerouslyDeleteBySrcImagesJSONRequestBody DangerouslyDeleteBySrcImagesJSONBody
+
+// DangerouslyDeleteByTagsJSONRequestBody defines body for DangerouslyDeleteByTags for application/json ContentType.
+type DangerouslyDeleteByTagsJSONRequestBody DangerouslyDeleteByTagsJSONBody
+
+// InvalidateBySrcImagesJSONRequestBody defines body for InvalidateBySrcImages for application/json ContentType.
+type InvalidateBySrcImagesJSONRequestBody InvalidateBySrcImagesJSONBody
+
+// InvalidateByTagsJSONRequestBody defines body for InvalidateByTags for application/json ContentType.
+type InvalidateByTagsJSONRequestBody InvalidateByTagsJSONBody
+
+// DeleteSharedEnvVariableJSONRequestBody defines body for DeleteSharedEnvVariable for application/json ContentType.
+type DeleteSharedEnvVariableJSONRequestBody DeleteSharedEnvVariableJSONBody
+
+// UpdateSharedEnvVariableJSONRequestBody defines body for UpdateSharedEnvVariable for application/json ContentType.
+type UpdateSharedEnvVariableJSONRequestBody UpdateSharedEnvVariableJSONBody
+
+// CreateSharedEnvVariableJSONRequestBody defines body for CreateSharedEnvVariable for application/json ContentType.
+type CreateSharedEnvVariableJSONRequestBody CreateSharedEnvVariableJSONBody
+
+// CreateEdgeConfigJSONRequestBody defines body for CreateEdgeConfig for application/json ContentType.
+type CreateEdgeConfigJSONRequestBody CreateEdgeConfigJSONBody
+
+// UpdateEdgeConfigJSONRequestBody defines body for UpdateEdgeConfig for application/json ContentType.
+type UpdateEdgeConfigJSONRequestBody UpdateEdgeConfigJSONBody
+
+// PatchEdgeConfigItemsJSONRequestBody defines body for PatchEdgeConfigItems for application/json ContentType.
+type PatchEdgeConfigItemsJSONRequestBody PatchEdgeConfigItemsJSONBody
+
+// PatchEdgeConfigSchemaJSONRequestBody defines body for PatchEdgeConfigSchema for application/json ContentType.
+type PatchEdgeConfigSchemaJSONRequestBody PatchEdgeConfigSchemaJSONBody
+
+// CreateEdgeConfigTokenJSONRequestBody defines body for CreateEdgeConfigToken for application/json ContentType.
+type CreateEdgeConfigTokenJSONRequestBody CreateEdgeConfigTokenJSONBody
+
+// DeleteEdgeConfigTokensJSONRequestBody defines body for DeleteEdgeConfigTokens for application/json ContentType.
+type DeleteEdgeConfigTokensJSONRequestBody DeleteEdgeConfigTokensJSONBody
+
+// UpdateInstallationJSONRequestBody defines body for UpdateInstallation for application/json ContentType.
+type UpdateInstallationJSONRequestBody UpdateInstallationJSONBody
+
+// SubmitBillingDataJSONRequestBody defines body for SubmitBillingData for application/json ContentType.
+type SubmitBillingDataJSONRequestBody SubmitBillingDataJSONBody
+
+// SubmitPrepaymentBalancesJSONRequestBody defines body for SubmitPrepaymentBalances for application/json ContentType.
+type SubmitPrepaymentBalancesJSONRequestBody SubmitPrepaymentBalancesJSONBody
+
+// SubmitInvoiceJSONRequestBody defines body for SubmitInvoice for application/json ContentType.
+type SubmitInvoiceJSONRequestBody SubmitInvoiceJSONBody
+
+// UpdateInvoiceJSONRequestBody defines body for UpdateInvoice for application/json ContentType.
+type UpdateInvoiceJSONRequestBody UpdateInvoiceJSONBody
+
+// RevokeInstallationCredentialJSONRequestBody defines body for RevokeInstallationCredential for application/json ContentType.
+type RevokeInstallationCredentialJSONRequestBody RevokeInstallationCredentialJSONBody
+
+// RotateInstallationCredentialJSONRequestBody defines body for RotateInstallationCredential for application/json ContentType.
+type RotateInstallationCredentialJSONRequestBody RotateInstallationCredentialJSONBody
+
+// CreateEventJSONRequestBody defines body for CreateEvent for application/json ContentType.
+type CreateEventJSONRequestBody CreateEventJSONBody
+
+// UpdateResourceSecretsJSONRequestBody defines body for UpdateResourceSecrets for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type UpdateResourceSecretsJSONRequestBody UpdateResourceSecretsJSONBody
+
+// UpdateResourceJSONRequestBody defines body for UpdateResource for application/json ContentType.
+type UpdateResourceJSONRequestBody UpdateResourceJSONBody
+
+// ImportResourceJSONRequestBody defines body for ImportResource for application/json ContentType.
+type ImportResourceJSONRequestBody ImportResourceJSONBody
+
+// ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigJSONRequestBody defines body for ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfig for application/json ContentType.
+type ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigJSONRequestBody ReplaceInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigJSONBody
+
+// CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsJSONRequestBody defines body for CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItems for application/json ContentType.
+type CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsJSONRequestBody CreateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsJSONBody
+
+// UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdJSONRequestBody defines body for UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemId for application/json ContentType.
+type UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdJSONRequestBody UpdateInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationItemsByItemIdJSONBody
+
+// UpdateResourceSecretsByIdJSONRequestBody defines body for UpdateResourceSecretsById for application/json ContentType.
+type UpdateResourceSecretsByIdJSONRequestBody UpdateResourceSecretsByIdJSONBody
+
+// ResolveConfigurationJSONRequestBody defines body for ResolveConfiguration for application/json ContentType.
+type ResolveConfigurationJSONRequestBody ResolveConfigurationJSONBody
+
+// ConnectIntegrationResourceToProjectJSONRequestBody defines body for ConnectIntegrationResourceToProject for application/json ContentType.
+type ConnectIntegrationResourceToProjectJSONRequestBody ConnectIntegrationResourceToProjectJSONBody
+
+// ExchangeSsoTokenJSONRequestBody defines body for ExchangeSsoToken for application/json ContentType.
+type ExchangeSsoTokenJSONRequestBody ExchangeSsoTokenJSONBody
+
+// CreateKmsIssuerJSONRequestBody defines body for CreateKmsIssuer for application/json ContentType.
+type CreateKmsIssuerJSONRequestBody CreateKmsIssuerJSONBody
+
+// UpdateKmsIssuerJSONRequestBody defines body for UpdateKmsIssuer for application/json ContentType.
+type UpdateKmsIssuerJSONRequestBody UpdateKmsIssuerJSONBody
+
+// CreateKmsSigningKeyJSONRequestBody defines body for CreateKmsSigningKey for application/json ContentType.
+type CreateKmsSigningKeyJSONRequestBody CreateKmsSigningKeyJSONBody
+
+// ActivateKmsSigningKeyJSONRequestBody defines body for ActivateKmsSigningKey for application/json ContentType.
+type ActivateKmsSigningKeyJSONRequestBody ActivateKmsSigningKeyJSONBody
+
+// CreateKmsIssuerPolicyJSONRequestBody defines body for CreateKmsIssuerPolicy for application/json ContentType.
+type CreateKmsIssuerPolicyJSONRequestBody CreateKmsIssuerPolicyJSONBody
+
+// UpdateKmsIssuerPolicyJSONRequestBody defines body for UpdateKmsIssuerPolicy for application/json ContentType.
+type UpdateKmsIssuerPolicyJSONRequestBody UpdateKmsIssuerPolicyJSONBody
+
+// SignKmsMessageJSONRequestBody defines body for SignKmsMessage for application/json ContentType.
+type SignKmsMessageJSONRequestBody SignKmsMessageJSONBody
+
+// SignKmsTokenJSONRequestBody defines body for SignKmsToken for application/json ContentType.
+type SignKmsTokenJSONRequestBody SignKmsTokenJSONBody
+
+// CreateConfigurableLogDrainJSONRequestBody defines body for CreateConfigurableLogDrain for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type CreateConfigurableLogDrainJSONRequestBody CreateConfigurableLogDrainJSONBody
+
+// CreateMicrofrontendsGroupWithApplicationsJSONRequestBody defines body for CreateMicrofrontendsGroupWithApplications for application/json ContentType.
+type CreateMicrofrontendsGroupWithApplicationsJSONRequestBody CreateMicrofrontendsGroupWithApplicationsJSONBody
+
+// CreatePrivateLinkNetworkEndpointJSONRequestBody defines body for CreatePrivateLinkNetworkEndpoint for application/json ContentType.
+type CreatePrivateLinkNetworkEndpointJSONRequestBody CreatePrivateLinkNetworkEndpointJSONBody
+
+// UpdatePrivateLinkNetworkEndpointJSONRequestBody defines body for UpdatePrivateLinkNetworkEndpoint for application/json ContentType.
+type UpdatePrivateLinkNetworkEndpointJSONRequestBody UpdatePrivateLinkNetworkEndpointJSONBody
+
+// CreatePrivateLinkEndpointJSONRequestBody defines body for CreatePrivateLinkEndpoint for application/json ContentType.
+type CreatePrivateLinkEndpointJSONRequestBody CreatePrivateLinkEndpointJSONBody
+
+// UpdatePrivateLinkEndpointJSONRequestBody defines body for UpdatePrivateLinkEndpoint for application/json ContentType.
+type UpdatePrivateLinkEndpointJSONRequestBody UpdatePrivateLinkEndpointJSONBody
+
+// UpdateObservabilityConfigurationProjectJSONRequestBody defines body for UpdateObservabilityConfigurationProject for application/json ContentType.
+type UpdateObservabilityConfigurationProjectJSONRequestBody UpdateObservabilityConfigurationProjectJSONBody
+
+// CreateOrganizationJSONRequestBody defines body for CreateOrganization for application/json ContentType.
+type CreateOrganizationJSONRequestBody CreateOrganizationJSONBody
+
+// UpdateOrganizationJSONRequestBody defines body for UpdateOrganization for application/json ContentType.
+type UpdateOrganizationJSONRequestBody UpdateOrganizationJSONBody
+
+// PutOrganizationDsyncGroupJSONRequestBody defines body for PutOrganizationDsyncGroup for application/json ContentType.
+type PutOrganizationDsyncGroupJSONRequestBody PutOrganizationDsyncGroupJSONBody
+
+// AddOrganizationTeamJSONRequestBody defines body for AddOrganizationTeam for application/json ContentType.
+type AddOrganizationTeamJSONRequestBody AddOrganizationTeamJSONBody
+
+// PutOrganizationTeamDsyncJSONRequestBody defines body for PutOrganizationTeamDsync for application/json ContentType.
+type PutOrganizationTeamDsyncJSONRequestBody PutOrganizationTeamDsyncJSONBody
+
+// CreatePerimeterJSONRequestBody defines body for CreatePerimeter for application/json ContentType.
+type CreatePerimeterJSONRequestBody CreatePerimeterJSONBody
+
+// PutPerimeterJSONRequestBody defines body for PutPerimeter for application/json ContentType.
+type PutPerimeterJSONRequestBody PutPerimeterJSONBody
+
+// RenamePerimeterJSONRequestBody defines body for RenamePerimeter for application/json ContentType.
+type RenamePerimeterJSONRequestBody RenamePerimeterJSONBody
+
+// RollbackPerimeterJSONRequestBody defines body for RollbackPerimeter for application/json ContentType.
+type RollbackPerimeterJSONRequestBody RollbackPerimeterJSONBody
+
+// CreateTraceSessionJSONRequestBody defines body for CreateTraceSession for application/json ContentType.
+type CreateTraceSessionJSONRequestBody CreateTraceSessionJSONBody
+
+// PutProjectDaemonInstancesJSONRequestBody defines body for PutProjectDaemonInstances for application/json ContentType.
+type PutProjectDaemonInstancesJSONRequestBody PutProjectDaemonInstancesJSONBody
+
+// MoveProjectDomainJSONRequestBody defines body for MoveProjectDomain for application/json ContentType.
+type MoveProjectDomainJSONRequestBody MoveProjectDomainJSONBody
+
+// BatchRemoveProjectEnvJSONRequestBody defines body for BatchRemoveProjectEnv for application/json ContentType.
+type BatchRemoveProjectEnvJSONRequestBody BatchRemoveProjectEnvJSONBody
+
+// AddProjectMemberJSONRequestBody defines body for AddProjectMember for application/json ContentType.
+type AddProjectMemberJSONRequestBody AddProjectMemberJSONBody
+
+// UpdateProjectProtectionBypassJSONRequestBody defines body for UpdateProjectProtectionBypass for application/json ContentType.
+type UpdateProjectProtectionBypassJSONRequestBody UpdateProjectProtectionBypassJSONBody
+
+// ApproveRollingReleaseStageJSONRequestBody defines body for ApproveRollingReleaseStage for application/json ContentType.
+type ApproveRollingReleaseStageJSONRequestBody ApproveRollingReleaseStageJSONBody
+
+// CompleteRollingReleaseJSONRequestBody defines body for CompleteRollingRelease for application/json ContentType.
+type CompleteRollingReleaseJSONRequestBody CompleteRollingReleaseJSONBody
+
+// StartRollingReleaseJSONRequestBody defines body for StartRollingRelease for application/json ContentType.
+type StartRollingReleaseJSONRequestBody StartRollingReleaseJSONBody
+
+// UpdateStaticIpsJSONRequestBody defines body for UpdateStaticIps for application/json ContentType.
+type UpdateStaticIpsJSONRequestBody UpdateStaticIpsJSONBody
+
+// GetProjectTokenJSONRequestBody defines body for GetProjectToken for application/json ContentType.
+type GetProjectTokenJSONRequestBody GetProjectTokenJSONBody
+
+// CreateFlagsProjectConnectionJSONRequestBody defines body for CreateFlagsProjectConnection for application/json ContentType.
+type CreateFlagsProjectConnectionJSONRequestBody CreateFlagsProjectConnectionJSONBody
+
+// CreateFlagJSONRequestBody defines body for CreateFlag for application/json ContentType.
+type CreateFlagJSONRequestBody CreateFlagJSONBody
+
+// UpdateFlagJSONRequestBody defines body for UpdateFlag for application/json ContentType.
+type UpdateFlagJSONRequestBody UpdateFlagJSONBody
+
+// LookupFlagLabelsJSONRequestBody defines body for LookupFlagLabels for application/json ContentType.
+type LookupFlagLabelsJSONRequestBody LookupFlagLabelsJSONBody
+
+// SignFlagOverridesJSONRequestBody defines body for SignFlagOverrides for application/json ContentType.
+type SignFlagOverridesJSONRequestBody SignFlagOverridesJSONBody
+
+// CreateSdkKeyJSONRequestBody defines body for CreateSdkKey for application/json ContentType.
+type CreateSdkKeyJSONRequestBody CreateSdkKeyJSONBody
+
+// CreateFlagSegmentJSONRequestBody defines body for CreateFlagSegment for application/json ContentType.
+type CreateFlagSegmentJSONRequestBody CreateFlagSegmentJSONBody
+
+// UpdateFlagSegmentJSONRequestBody defines body for UpdateFlagSegment for application/json ContentType.
+type UpdateFlagSegmentJSONRequestBody UpdateFlagSegmentJSONBody
+
+// UpdateFlagSettingsJSONRequestBody defines body for UpdateFlagSettings for application/json ContentType.
+type UpdateFlagSettingsJSONRequestBody UpdateFlagSettingsJSONBody
+
+// UpdateMicrofrontendsJSONRequestBody defines body for UpdateMicrofrontends for application/json ContentType.
+type UpdateMicrofrontendsJSONRequestBody UpdateMicrofrontendsJSONBody
+
+// UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionJSONRequestBody defines body for UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription for application/json ContentType.
+type UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionJSONRequestBody UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescriptionJSONBody
+
+// DeleteRoutesJSONRequestBody defines body for DeleteRoutes for application/json ContentType.
+type DeleteRoutesJSONRequestBody DeleteRoutesJSONBody
+
+// AddRouteJSONRequestBody defines body for AddRoute for application/json ContentType.
+type AddRouteJSONRequestBody AddRouteJSONBody
+
+// StageRoutesJSONRequestBody defines body for StageRoutes for application/json ContentType.
+type StageRoutesJSONRequestBody StageRoutesJSONBody
+
+// GenerateRouteJSONRequestBody defines body for GenerateRoute for application/json ContentType.
+type GenerateRouteJSONRequestBody GenerateRouteJSONBody
+
+// UpdateRouteVersionsJSONRequestBody defines body for UpdateRouteVersions for application/json ContentType.
+type UpdateRouteVersionsJSONRequestBody UpdateRouteVersionsJSONBody
+
+// EditRouteJSONRequestBody defines body for EditRoute for application/json ContentType.
+type EditRouteJSONRequestBody EditRouteJSONBody
+
+// GetBulkAvailabilityJSONRequestBody defines body for GetBulkAvailability for application/json ContentType.
+type GetBulkAvailabilityJSONRequestBody GetBulkAvailabilityJSONBody
+
+// BuyDomainsJSONRequestBody defines body for BuyDomains for application/json ContentType.
+type BuyDomainsJSONRequestBody BuyDomainsJSONBody
+
+// GetBulkPriceJSONRequestBody defines body for GetBulkPrice for application/json ContentType.
+type GetBulkPriceJSONRequestBody GetBulkPriceJSONBody
+
+// SearchDomainsJSONRequestBody defines body for SearchDomains for application/json ContentType.
+type SearchDomainsJSONRequestBody SearchDomainsJSONBody
+
+// UpdateDomainAutoRenewJSONRequestBody defines body for UpdateDomainAutoRenew for application/json ContentType.
+type UpdateDomainAutoRenewJSONRequestBody UpdateDomainAutoRenewJSONBody
+
+// BuySingleDomainJSONRequestBody defines body for BuySingleDomain for application/json ContentType.
+type BuySingleDomainJSONRequestBody BuySingleDomainJSONBody
+
+// UpdateDomainNameserversJSONRequestBody defines body for UpdateDomainNameservers for application/json ContentType.
+type UpdateDomainNameserversJSONRequestBody UpdateDomainNameserversJSONBody
+
+// RenewDomainJSONRequestBody defines body for RenewDomain for application/json ContentType.
+type RenewDomainJSONRequestBody RenewDomainJSONBody
+
+// TransferInDomainJSONRequestBody defines body for TransferInDomain for application/json ContentType.
+type TransferInDomainJSONRequestBody TransferInDomainJSONBody
+
+// UpdateAttackChallengeModeJSONRequestBody defines body for UpdateAttackChallengeMode for application/json ContentType.
+type UpdateAttackChallengeModeJSONRequestBody UpdateAttackChallengeModeJSONBody
+
+// RemoveBypassIpJSONRequestBody defines body for RemoveBypassIp for application/json ContentType.
+type RemoveBypassIpJSONRequestBody RemoveBypassIpJSONBody
+
+// AddBypassIpJSONRequestBody defines body for AddBypassIp for application/json ContentType.
+type AddBypassIpJSONRequestBody AddBypassIpJSONBody
+
+// UpdateFirewallConfigJSONRequestBody defines body for UpdateFirewallConfig for application/json ContentType.
+type UpdateFirewallConfigJSONRequestBody UpdateFirewallConfigJSONBody
+
+// PutFirewallConfigJSONRequestBody defines body for PutFirewallConfig for application/json ContentType.
+type PutFirewallConfigJSONRequestBody PutFirewallConfigJSONBody
+
+// UpdateTeamFirewallConfigJSONRequestBody defines body for UpdateTeamFirewallConfig for application/json ContentType.
+type UpdateTeamFirewallConfigJSONRequestBody UpdateTeamFirewallConfigJSONBody
+
+// PutTeamFirewallConfigJSONRequestBody defines body for PutTeamFirewallConfig for application/json ContentType.
+type PutTeamFirewallConfigJSONRequestBody PutTeamFirewallConfigJSONBody
+
+// ModifyTeamFirewallConfigDraftJSONRequestBody defines body for ModifyTeamFirewallConfigDraft for application/json ContentType.
+type ModifyTeamFirewallConfigDraftJSONRequestBody ModifyTeamFirewallConfigDraftJSONBody
+
+// PutPageIntegrityConfigJSONRequestBody defines body for PutPageIntegrityConfig for application/json ContentType.
+type PutPageIntegrityConfigJSONRequestBody PutPageIntegrityConfigJSONBody
+
+// DeletePageIntegrityResourceJSONRequestBody defines body for DeletePageIntegrityResource for application/json ContentType.
+type DeletePageIntegrityResourceJSONRequestBody DeletePageIntegrityResourceJSONBody
+
+// ApprovePageIntegrityItemJSONRequestBody defines body for ApprovePageIntegrityItem for application/json ContentType.
+type ApprovePageIntegrityItemJSONRequestBody ApprovePageIntegrityItemJSONBody
+
+// BatchApprovePageIntegrityItemsJSONRequestBody defines body for BatchApprovePageIntegrityItems for application/json ContentType.
+type BatchApprovePageIntegrityItemsJSONRequestBody BatchApprovePageIntegrityItemsJSONBody
+
+// BatchDeletePageIntegrityItemsJSONRequestBody defines body for BatchDeletePageIntegrityItems for application/json ContentType.
+type BatchDeletePageIntegrityItemsJSONRequestBody BatchDeletePageIntegrityItemsJSONBody
+
+// RejectPageIntegrityItemJSONRequestBody defines body for RejectPageIntegrityItem for application/json ContentType.
+type RejectPageIntegrityItemJSONRequestBody RejectPageIntegrityItemJSONBody
+
+// BatchRejectPageIntegrityItemsJSONRequestBody defines body for BatchRejectPageIntegrityItems for application/json ContentType.
+type BatchRejectPageIntegrityItemsJSONRequestBody BatchRejectPageIntegrityItemsJSONBody
+
+// CreateIntegrationStoreDirectJSONRequestBody defines body for CreateIntegrationStoreDirect for application/json ContentType.
+type CreateIntegrationStoreDirectJSONRequestBody CreateIntegrationStoreDirectJSONBody
+
+// CreateTeamJSONRequestBody defines body for CreateTeam for application/json ContentType.
+type CreateTeamJSONRequestBody CreateTeamJSONBody
+
+// DeleteTeamJSONRequestBody defines body for DeleteTeam for application/json ContentType.
+type DeleteTeamJSONRequestBody DeleteTeamJSONBody
+
+// PostTeamDsyncRolesJSONRequestBody defines body for PostTeamDsyncRoles for application/json ContentType.
+type PostTeamDsyncRolesJSONRequestBody PostTeamDsyncRolesJSONBody
+
+// JoinTeamJSONRequestBody defines body for JoinTeam for application/json ContentType.
+type JoinTeamJSONRequestBody JoinTeamJSONBody
+
+// UpdateTeamMemberJSONRequestBody defines body for UpdateTeamMember for application/json ContentType.
+type UpdateTeamMemberJSONRequestBody UpdateTeamMemberJSONBody
+
+// UpdateMicrofrontendsGroupJSONRequestBody defines body for UpdateMicrofrontendsGroup for application/json ContentType.
+type UpdateMicrofrontendsGroupJSONRequestBody UpdateMicrofrontendsGroupJSONBody
+
+// RequestAccessToTeamJSONRequestBody defines body for RequestAccessToTeam for application/json ContentType.
+type RequestAccessToTeamJSONRequestBody RequestAccessToTeamJSONBody
+
+// RequestDeleteJSONRequestBody defines body for RequestDelete for application/json ContentType.
+type RequestDeleteJSONRequestBody RequestDeleteJSONBody
+
+// CreateRepositoryJSONRequestBody defines body for CreateRepository for application/json ContentType.
+type CreateRepositoryJSONRequestBody CreateRepositoryJSONBody
+
+// RemoveRepositoryPermissionJSONRequestBody defines body for RemoveRepositoryPermission for application/json ContentType.
+type RemoveRepositoryPermissionJSONRequestBody RemoveRepositoryPermissionJSONBody
+
+// AddRepositoryPermissionJSONRequestBody defines body for AddRepositoryPermission for application/json ContentType.
+type AddRepositoryPermissionJSONRequestBody AddRepositoryPermissionJSONBody
+
+// UpdateVercelCiRepositorySettingsJSONRequestBody defines body for UpdateVercelCiRepositorySettings for application/json ContentType.
+type UpdateVercelCiRepositorySettingsJSONRequestBody UpdateVercelCiRepositorySettingsJSONBody
+
+// CreateVercelCiTaskAnalysisJSONRequestBody defines body for CreateVercelCiTaskAnalysis for application/json ContentType.
+type CreateVercelCiTaskAnalysisJSONRequestBody CreateVercelCiTaskAnalysisJSONBody
+
+// CreateVercelCiTaskConfigurationPullRequestJSONRequestBody defines body for CreateVercelCiTaskConfigurationPullRequest for application/json ContentType.
+type CreateVercelCiTaskConfigurationPullRequestJSONRequestBody CreateVercelCiTaskConfigurationPullRequestJSONBody
+
+// CreateWebhookJSONRequestBody defines body for CreateWebhook for application/json ContentType.
+type CreateWebhookJSONRequestBody CreateWebhookJSONBody
+
+// AddProjectDomainJSONRequestBody defines body for AddProjectDomain for application/json ContentType.
+type AddProjectDomainJSONRequestBody AddProjectDomainJSONBody
+
+// CreateProjectEnvJSONRequestBody defines body for CreateProjectEnv for application/json ContentType.
+type CreateProjectEnvJSONRequestBody CreateProjectEnvJSONBody
+
+// CreateProjectJSONRequestBody defines body for CreateProject for application/json ContentType.
+type CreateProjectJSONRequestBody CreateProjectJSONBody
+
+// CreateDeploymentJSONRequestBody defines body for CreateDeployment for application/json ContentType.
+type CreateDeploymentJSONRequestBody CreateDeploymentJSONBody
+
+// UpdateConnectorJSONRequestBody defines body for UpdateConnector for application/json ContentType.
+type UpdateConnectorJSONRequestBody = ConnectUpdateConnectorRequest
+
+// CreateDeploymentCheckRunJSONRequestBody defines body for CreateDeploymentCheckRun for application/json ContentType.
+type CreateDeploymentCheckRunJSONRequestBody CreateDeploymentCheckRunJSONBody
+
+// UpdateDeploymentCheckRunJSONRequestBody defines body for UpdateDeploymentCheckRun for application/json ContentType.
+type UpdateDeploymentCheckRunJSONRequestBody UpdateDeploymentCheckRunJSONBody
+
+// AssignAliasJSONRequestBody defines body for AssignAlias for application/json ContentType.
+type AssignAliasJSONRequestBody AssignAliasJSONBody
+
+// CreateRecordJSONRequestBody defines body for CreateRecord for application/json ContentType.
+type CreateRecordJSONRequestBody CreateRecordJSONBody
+
+// CreateLogDrainJSONRequestBody defines body for CreateLogDrain for application/json ContentType.
+type CreateLogDrainJSONRequestBody CreateLogDrainJSONBody
+
+// CreateObservabilityQueryJSONRequestBody defines body for CreateObservabilityQuery for application/json ContentType.
+type CreateObservabilityQueryJSONRequestBody CreateObservabilityQueryJSONBody
+
+// CreateProjectCheckJSONRequestBody defines body for CreateProjectCheck for application/json ContentType.
+type CreateProjectCheckJSONRequestBody CreateProjectCheckJSONBody
+
+// UpdateProjectCheckJSONRequestBody defines body for UpdateProjectCheck for application/json ContentType.
+type UpdateProjectCheckJSONRequestBody UpdateProjectCheckJSONBody
+
+// CreateSandboxesV2JSONRequestBody defines body for CreateSandboxesV2 for application/json ContentType.
+type CreateSandboxesV2JSONRequestBody CreateSandboxesV2JSONBody
+
+// GetOrCreateDriveJSONRequestBody defines body for GetOrCreateDrive for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type GetOrCreateDriveJSONRequestBody GetOrCreateDriveJSONBody
+
+// ForkDriveJSONRequestBody defines body for ForkDrive for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type ForkDriveJSONRequestBody ForkDriveJSONBody
+
+// RunSessionCommandJSONRequestBody defines body for RunSessionCommand for application/json ContentType.
+type RunSessionCommandJSONRequestBody RunSessionCommandJSONBody
+
+// KillSessionCommandJSONRequestBody defines body for KillSessionCommand for application/json ContentType.
+type KillSessionCommandJSONRequestBody KillSessionCommandJSONBody
+
+// WriteSessionCommandStdinJSONRequestBody defines body for WriteSessionCommandStdin for application/json ContentType.
+type WriteSessionCommandStdinJSONRequestBody WriteSessionCommandStdinJSONBody
+
+// ExtendSessionTimeoutJSONRequestBody defines body for ExtendSessionTimeout for application/json ContentType.
+type ExtendSessionTimeoutJSONRequestBody ExtendSessionTimeoutJSONBody
+
+// CreateSessionDirectoryJSONRequestBody defines body for CreateSessionDirectory for application/json ContentType.
+type CreateSessionDirectoryJSONRequestBody CreateSessionDirectoryJSONBody
+
+// ReadSessionFileJSONRequestBody defines body for ReadSessionFile for application/json ContentType.
+type ReadSessionFileJSONRequestBody ReadSessionFileJSONBody
+
+// UpdateSessionNetworkPolicyJSONRequestBody defines body for UpdateSessionNetworkPolicy for application/json ContentType.
+type UpdateSessionNetworkPolicyJSONRequestBody UpdateSessionNetworkPolicyJSONBody
+
+// CreateSandboxesSessionsBySessionIdSnapshotV2JSONRequestBody defines body for CreateSandboxesSessionsBySessionIdSnapshotV2 for application/json ContentType.
+type CreateSandboxesSessionsBySessionIdSnapshotV2JSONRequestBody CreateSandboxesSessionsBySessionIdSnapshotV2JSONBody
+
+// UpdateSandboxJSONRequestBody defines body for UpdateSandbox for application/json ContentType.
+type UpdateSandboxJSONRequestBody UpdateSandboxJSONBody
+
+// CreateSandboxesByNameForkV2JSONRequestBody defines body for CreateSandboxesByNameForkV2 for application/json ContentType.
+type CreateSandboxesByNameForkV2JSONRequestBody CreateSandboxesByNameForkV2JSONBody
+
+// PatchTeamJSONRequestBody defines body for PatchTeam for application/json ContentType.
+type PatchTeamJSONRequestBody PatchTeamJSONBody
+
+// InviteUserToTeamJSONRequestBody defines body for InviteUserToTeam for application/json ContentType.
+type InviteUserToTeamJSONRequestBody = InviteUserToTeamJSONBody
+
+// PatchDomainJSONRequestBody defines body for PatchDomain for application/json ContentType.
+type PatchDomainJSONRequestBody PatchDomainJSONBody
+
+// CreateSandboxesV3JSONRequestBody defines body for CreateSandboxesV3 for application/json ContentType.
+type CreateSandboxesV3JSONRequestBody CreateSandboxesV3JSONBody
+
+// CreateSandboxesSessionsBySessionIdSnapshotV3JSONRequestBody defines body for CreateSandboxesSessionsBySessionIdSnapshotV3 for application/json ContentType.
+type CreateSandboxesSessionsBySessionIdSnapshotV3JSONRequestBody CreateSandboxesSessionsBySessionIdSnapshotV3JSONBody
+
+// CreateSandboxesByNameForkV3JSONRequestBody defines body for CreateSandboxesByNameForkV3 for application/json ContentType.
+type CreateSandboxesByNameForkV3JSONRequestBody CreateSandboxesByNameForkV3JSONBody
+
+// CreateAuthTokenJSONRequestBody defines body for CreateAuthToken for application/json ContentType.
+type CreateAuthTokenJSONRequestBody CreateAuthTokenJSONBody
+
+// CreateSandboxesV4JSONRequestBody defines body for CreateSandboxesV4 for application/json ContentType.
+type CreateSandboxesV4JSONRequestBody CreateSandboxesV4JSONBody
+
+// CreateOrTransferDomainJSONRequestBody defines body for CreateOrTransferDomain for application/json ContentType.
+type CreateOrTransferDomainJSONRequestBody CreateOrTransferDomainJSONBody
+
+// ArtifactQueryJSONRequestBody defines body for ArtifactQuery for application/json ContentType.
+type ArtifactQueryJSONRequestBody ArtifactQueryJSONBody
+
+// RecordEventsJSONRequestBody defines body for RecordEvents for application/json ContentType.
+type RecordEventsJSONRequestBody = RecordEventsJSONBody
+
+// IssueCertJSONRequestBody defines body for IssueCert for application/json ContentType.
+type IssueCertJSONRequestBody IssueCertJSONBody
+
+// UploadCertJSONRequestBody defines body for UploadCert for application/json ContentType.
+type UploadCertJSONRequestBody UploadCertJSONBody
+
+// UpdateProjectJSONRequestBody defines body for UpdateProject for application/json ContentType.
+type UpdateProjectJSONRequestBody UpdateProjectJSONBody
+
+// CreateCustomEnvironmentJSONRequestBody defines body for CreateCustomEnvironment for application/json ContentType.
+type CreateCustomEnvironmentJSONRequestBody CreateCustomEnvironmentJSONBody
+
+// RemoveCustomEnvironmentJSONRequestBody defines body for RemoveCustomEnvironment for application/json ContentType.
+type RemoveCustomEnvironmentJSONRequestBody RemoveCustomEnvironmentJSONBody
+
+// UpdateCustomEnvironmentJSONRequestBody defines body for UpdateCustomEnvironment for application/json ContentType.
+type UpdateCustomEnvironmentJSONRequestBody UpdateCustomEnvironmentJSONBody
