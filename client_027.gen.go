@@ -16,6 +16,699 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// NewGetIntegrationLogDrainsRequest constructs an http.Request for the GetIntegrationLogDrains method
+func NewGetIntegrationLogDrainsRequest(server string, params *GetIntegrationLogDrainsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/integrations/log-drains")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeSecrets != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "includeSecrets", *params.IncludeSecrets, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateLogDrainRequest calls the generic CreateLogDrain builder with application/json body
+func NewCreateLogDrainRequest(server string, params *CreateLogDrainParams, body CreateLogDrainJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateLogDrainRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateLogDrainRequestWithBody constructs an http.Request for the CreateLogDrain method, with any body, and a specified content type
+func NewCreateLogDrainRequestWithBody(server string, params *CreateLogDrainParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/integrations/log-drains")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCreateObservabilityQueryRequest calls the generic CreateObservabilityQuery builder with application/json body
+func NewCreateObservabilityQueryRequest(server string, body CreateObservabilityQueryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateObservabilityQueryRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateObservabilityQueryRequestWithBody constructs an http.Request for the CreateObservabilityQuery method, with any body, and a specified content type
+func NewCreateObservabilityQueryRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/observability/query")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetObservabilitySchemaRequest constructs an http.Request for the GetObservabilitySchema method
+func NewGetObservabilitySchemaRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/observability/schema")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetObservabilitySchemaByMetricIdRequest constructs an http.Request for the GetObservabilitySchemaByMetricId method
+func NewGetObservabilitySchemaByMetricIdRequest(server string, metricId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "metricId", metricId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/observability/schema/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetRollingReleaseV2Request constructs an http.Request for the GetRollingReleaseV2 method
+func NewGetRollingReleaseV2Request(server string, idOrName string, params *GetRollingReleaseV2Params) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "idOrName", idOrName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/projects/%s/rolling-release", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetRollingReleaseHealthChecksRequest constructs an http.Request for the GetRollingReleaseHealthChecks method
+func NewGetRollingReleaseHealthChecksRequest(server string, idOrName string, releaseId string, stageIndex int, params *GetRollingReleaseHealthChecksParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "idOrName", idOrName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "releaseId", releaseId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "stageIndex", stageIndex, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/projects/%s/rolling-release/%s/stages/%s/health-checks", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Until != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "until", *params.Until, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListProjectChecksRequest constructs an http.Request for the ListProjectChecks method
+func NewListProjectChecksRequest(server string, projectIdOrName string, params *ListProjectChecksParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectIdOrName", projectIdOrName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/projects/%s/checks", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Blocks != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "blocks", *params.Blocks, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateProjectCheckRequest calls the generic CreateProjectCheck builder with application/json body
+func NewCreateProjectCheckRequest(server string, projectIdOrName string, params *CreateProjectCheckParams, body CreateProjectCheckJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateProjectCheckRequestWithBody(server, projectIdOrName, params, "application/json", bodyReader)
+}
+
+// NewCreateProjectCheckRequestWithBody constructs an http.Request for the CreateProjectCheck method, with any body, and a specified content type
+func NewCreateProjectCheckRequestWithBody(server string, projectIdOrName string, params *CreateProjectCheckParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectIdOrName", projectIdOrName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/projects/%s/checks", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteProjectCheckRequest constructs an http.Request for the DeleteProjectCheck method
+func NewDeleteProjectCheckRequest(server string, projectIdOrName string, checkId string, params *DeleteProjectCheckParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectIdOrName", projectIdOrName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "checkId", checkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/projects/%s/checks/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetProjectCheckRequest constructs an http.Request for the GetProjectCheck method
 func NewGetProjectCheckRequest(server string, projectIdOrName string, checkId string, params *GetProjectCheckParams) (*http.Request, error) {
 	var err error
@@ -12069,7 +12762,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateKmsIssuerPolicyWithBodyWithResponse Update an issuer policy
 	//
-	// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
+	// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -12078,7 +12771,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateKmsIssuerPolicyWithResponse Update an issuer policy
 	//
-	// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
+	// Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -13252,7 +13945,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRuntimeLogsWithResponse Get logs for a deployment
 	//
-	// Returns a stream of logs for a given deployment.
+	// Streams live runtime logs for a deployment as newline-delimited JSON. The first poll looks back 10 seconds from when polling starts. The response headers arrive after the first successful poll, even if it returns no logs. Parse each line as a separate JSON object and close the connection when you stop watching. The server ends the stream after about five minutes or when it reaches your plan's line limit. A final line can indicate a limit with `source: "delimiter"` and `level: "error"`. For a bounded JSON response, call `POST /v1/observability/events` with `event: "vercel.log"` and a time range. This event reads historical runtime logs and requires permission to list logs for the requested projects.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16444,7 +17137,7 @@ type ClientWithResponsesInterface interface {
 
 	// VerifyProjectDomainWithResponse Verify project domain
 	//
-	// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge.
+	// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -19322,696 +20015,4 @@ func (r DeleteRedirectsResponse) ContentType() string {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
-}
-
-type GetRedirectsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetRedirects200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetRedirectsResponse) GetJSON200() *GetRedirects200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetRedirectsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetRedirectsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetRedirectsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetRedirectsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type EditRedirectResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Alias   *string `json:"alias"`
-		Version struct {
-			// Alias The staging link for previewing redirects in this version.
-			Alias     *string `json:"alias,omitempty"`
-			CreatedBy string  `json:"createdBy"`
-
-			// Creator Who created the version. Unset on versions created before it was recorded.
-			Creator *struct {
-				// Id The ID of the creator.
-				Id string `json:"id"`
-
-				// Name The display name of the creator, when available. Only set when listing versions.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the creator.
-				Type string `json:"type"`
-			} `json:"creator,omitempty"`
-
-			// Id The unique identifier for the version.
-			Id string `json:"id"`
-
-			// IsLive Whether this version is currently live in production.
-			IsLive *EditRedirect200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
-
-			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-			IsStaging *EditRedirect200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
-
-			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-			Key          string  `json:"key"`
-			LastModified float32 `json:"lastModified"`
-
-			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-			Name *string `json:"name,omitempty"`
-
-			// RedirectCount The number of redirects in this version.
-			RedirectCount *float32 `json:"redirectCount,omitempty"`
-		} `json:"version"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r EditRedirectResponse) GetJSON200() *struct {
-	Alias   *string `json:"alias"`
-	Version struct {
-		// Alias The staging link for previewing redirects in this version.
-		Alias     *string `json:"alias,omitempty"`
-		CreatedBy string  `json:"createdBy"`
-
-		// Creator Who created the version. Unset on versions created before it was recorded.
-		Creator *struct {
-			// Id The ID of the creator.
-			Id string `json:"id"`
-
-			// Name The display name of the creator, when available. Only set when listing versions.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the creator.
-			Type string `json:"type"`
-		} `json:"creator,omitempty"`
-
-		// Id The unique identifier for the version.
-		Id string `json:"id"`
-
-		// IsLive Whether this version is currently live in production.
-		IsLive *EditRedirect200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
-
-		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-		IsStaging *EditRedirect200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
-
-		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-		Key          string  `json:"key"`
-		LastModified float32 `json:"lastModified"`
-
-		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-		Name *string `json:"name,omitempty"`
-
-		// RedirectCount The number of redirects in this version.
-		RedirectCount *float32 `json:"redirectCount,omitempty"`
-	} `json:"version"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r EditRedirectResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r EditRedirectResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r EditRedirectResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r EditRedirectResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type StageRedirectsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Alias   *string `json:"alias"`
-		Version struct {
-			// Alias The staging link for previewing redirects in this version.
-			Alias     *string `json:"alias,omitempty"`
-			CreatedBy string  `json:"createdBy"`
-
-			// Creator Who created the version. Unset on versions created before it was recorded.
-			Creator *struct {
-				// Id The ID of the creator.
-				Id string `json:"id"`
-
-				// Name The display name of the creator, when available. Only set when listing versions.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the creator.
-				Type string `json:"type"`
-			} `json:"creator,omitempty"`
-
-			// Id The unique identifier for the version.
-			Id string `json:"id"`
-
-			// IsLive Whether this version is currently live in production.
-			IsLive *StageRedirects200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
-
-			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-			IsStaging *StageRedirects200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
-
-			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-			Key          string  `json:"key"`
-			LastModified float32 `json:"lastModified"`
-
-			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-			Name *string `json:"name,omitempty"`
-
-			// RedirectCount The number of redirects in this version.
-			RedirectCount *float32 `json:"redirectCount,omitempty"`
-		} `json:"version"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r StageRedirectsResponse) GetJSON200() *struct {
-	Alias   *string `json:"alias"`
-	Version struct {
-		// Alias The staging link for previewing redirects in this version.
-		Alias     *string `json:"alias,omitempty"`
-		CreatedBy string  `json:"createdBy"`
-
-		// Creator Who created the version. Unset on versions created before it was recorded.
-		Creator *struct {
-			// Id The ID of the creator.
-			Id string `json:"id"`
-
-			// Name The display name of the creator, when available. Only set when listing versions.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the creator.
-			Type string `json:"type"`
-		} `json:"creator,omitempty"`
-
-		// Id The unique identifier for the version.
-		Id string `json:"id"`
-
-		// IsLive Whether this version is currently live in production.
-		IsLive *StageRedirects200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
-
-		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-		IsStaging *StageRedirects200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
-
-		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-		Key          string  `json:"key"`
-		LastModified float32 `json:"lastModified"`
-
-		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-		Name *string `json:"name,omitempty"`
-
-		// RedirectCount The number of redirects in this version.
-		RedirectCount *float32 `json:"redirectCount,omitempty"`
-	} `json:"version"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r StageRedirectsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r StageRedirectsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r StageRedirectsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r StageRedirectsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RestoreRedirectsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		FailedToRestore []string `json:"failedToRestore"`
-		Restored        []string `json:"restored"`
-		Version         struct {
-			// Alias The staging link for previewing redirects in this version.
-			Alias     *string `json:"alias,omitempty"`
-			CreatedBy string  `json:"createdBy"`
-
-			// Creator Who created the version. Unset on versions created before it was recorded.
-			Creator *struct {
-				// Id The ID of the creator.
-				Id string `json:"id"`
-
-				// Name The display name of the creator, when available. Only set when listing versions.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the creator.
-				Type string `json:"type"`
-			} `json:"creator,omitempty"`
-
-			// Id The unique identifier for the version.
-			Id string `json:"id"`
-
-			// IsLive Whether this version is currently live in production.
-			IsLive *RestoreRedirects200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
-
-			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-			IsStaging *RestoreRedirects200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
-
-			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-			Key          string  `json:"key"`
-			LastModified float32 `json:"lastModified"`
-
-			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-			Name *string `json:"name,omitempty"`
-
-			// RedirectCount The number of redirects in this version.
-			RedirectCount *float32 `json:"redirectCount,omitempty"`
-		} `json:"version"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RestoreRedirectsResponse) GetJSON200() *struct {
-	FailedToRestore []string `json:"failedToRestore"`
-	Restored        []string `json:"restored"`
-	Version         struct {
-		// Alias The staging link for previewing redirects in this version.
-		Alias     *string `json:"alias,omitempty"`
-		CreatedBy string  `json:"createdBy"`
-
-		// Creator Who created the version. Unset on versions created before it was recorded.
-		Creator *struct {
-			// Id The ID of the creator.
-			Id string `json:"id"`
-
-			// Name The display name of the creator, when available. Only set when listing versions.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the creator.
-			Type string `json:"type"`
-		} `json:"creator,omitempty"`
-
-		// Id The unique identifier for the version.
-		Id string `json:"id"`
-
-		// IsLive Whether this version is currently live in production.
-		IsLive *RestoreRedirects200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
-
-		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-		IsStaging *RestoreRedirects200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
-
-		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-		Key          string  `json:"key"`
-		LastModified float32 `json:"lastModified"`
-
-		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-		Name *string `json:"name,omitempty"`
-
-		// RedirectCount The number of redirects in this version.
-		RedirectCount *float32 `json:"redirectCount,omitempty"`
-	} `json:"version"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r RestoreRedirectsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RestoreRedirectsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RestoreRedirectsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RestoreRedirectsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetVersionsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Versions []struct {
-			// Alias The staging link for previewing redirects in this version.
-			Alias     *string `json:"alias,omitempty"`
-			CreatedBy string  `json:"createdBy"`
-
-			// Creator Who created the version. Unset on versions created before it was recorded.
-			Creator *struct {
-				// Id The ID of the creator.
-				Id string `json:"id"`
-
-				// Name The display name of the creator, when available. Only set when listing versions.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the creator.
-				Type string `json:"type"`
-			} `json:"creator,omitempty"`
-
-			// Id The unique identifier for the version.
-			Id string `json:"id"`
-
-			// IsLive Whether this version is currently live in production.
-			IsLive *GetVersions200JSONResponseBodyVersionsIsLive `json:"isLive,omitempty"`
-
-			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-			IsStaging *GetVersions200JSONResponseBodyVersionsIsStaging `json:"isStaging,omitempty"`
-
-			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-			Key          string  `json:"key"`
-			LastModified float32 `json:"lastModified"`
-
-			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-			Name *string `json:"name,omitempty"`
-
-			// RedirectCount The number of redirects in this version.
-			RedirectCount *float32 `json:"redirectCount,omitempty"`
-		} `json:"versions"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetVersionsResponse) GetJSON200() *struct {
-	Versions []struct {
-		// Alias The staging link for previewing redirects in this version.
-		Alias     *string `json:"alias,omitempty"`
-		CreatedBy string  `json:"createdBy"`
-
-		// Creator Who created the version. Unset on versions created before it was recorded.
-		Creator *struct {
-			// Id The ID of the creator.
-			Id string `json:"id"`
-
-			// Name The display name of the creator, when available. Only set when listing versions.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the creator.
-			Type string `json:"type"`
-		} `json:"creator,omitempty"`
-
-		// Id The unique identifier for the version.
-		Id string `json:"id"`
-
-		// IsLive Whether this version is currently live in production.
-		IsLive *GetVersions200JSONResponseBodyVersionsIsLive `json:"isLive,omitempty"`
-
-		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-		IsStaging *GetVersions200JSONResponseBodyVersionsIsStaging `json:"isStaging,omitempty"`
-
-		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-		Key          string  `json:"key"`
-		LastModified float32 `json:"lastModified"`
-
-		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-		Name *string `json:"name,omitempty"`
-
-		// RedirectCount The number of redirects in this version.
-		RedirectCount *float32 `json:"redirectCount,omitempty"`
-	} `json:"versions"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetVersionsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetVersionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetVersionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetVersionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateVersionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Version struct {
-			// Alias The staging link for previewing redirects in this version.
-			Alias     *string `json:"alias,omitempty"`
-			CreatedBy string  `json:"createdBy"`
-
-			// Creator Who created the version. Unset on versions created before it was recorded.
-			Creator *struct {
-				// Id The ID of the creator.
-				Id string `json:"id"`
-
-				// Name The display name of the creator, when available. Only set when listing versions.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the creator.
-				Type string `json:"type"`
-			} `json:"creator,omitempty"`
-
-			// Id The unique identifier for the version.
-			Id string `json:"id"`
-
-			// IsLive Whether this version is currently live in production.
-			IsLive *UpdateVersion200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
-
-			// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-			IsStaging *UpdateVersion200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
-
-			// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-			Key          string  `json:"key"`
-			LastModified float32 `json:"lastModified"`
-
-			// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-			Name *string `json:"name,omitempty"`
-
-			// RedirectCount The number of redirects in this version.
-			RedirectCount *float32 `json:"redirectCount,omitempty"`
-		} `json:"version"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateVersionResponse) GetJSON200() *struct {
-	Version struct {
-		// Alias The staging link for previewing redirects in this version.
-		Alias     *string `json:"alias,omitempty"`
-		CreatedBy string  `json:"createdBy"`
-
-		// Creator Who created the version. Unset on versions created before it was recorded.
-		Creator *struct {
-			// Id The ID of the creator.
-			Id string `json:"id"`
-
-			// Name The display name of the creator, when available. Only set when listing versions.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the creator.
-			Type string `json:"type"`
-		} `json:"creator,omitempty"`
-
-		// Id The unique identifier for the version.
-		Id string `json:"id"`
-
-		// IsLive Whether this version is currently live in production.
-		IsLive *UpdateVersion200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
-
-		// IsStaging Whether this version has not been promoted to production yet and is not serving end users.
-		IsStaging *UpdateVersion200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
-
-		// Key The key of the version. The key may be duplicated across versions if the contents are the same as a different version.
-		Key          string  `json:"key"`
-		LastModified float32 `json:"lastModified"`
-
-		// Name Optional name for the version. If not provided, defaults to an ISO timestamp string.
-		Name *string `json:"name,omitempty"`
-
-		// RedirectCount The number of redirects in this version.
-		RedirectCount *float32 `json:"redirectCount,omitempty"`
-	} `json:"version"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdateVersionResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateVersionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateVersionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateVersionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateConnectorAuthorizationRequestResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Connector struct {
-			// DisplayName Provider-facing display name when the connector type exposes one, falling back to the stored connector name.
-			DisplayName string `json:"displayName"`
-
-			// Id Client id (e.g. `scl_…`).
-			Id string `json:"id"`
-
-			// Name The connector's own name: the operator-given client name, falling back to the client type's name for legacy rows without one.
-			Name string `json:"name"`
-
-			// Service Resolved service id when known (e.g. `salesforce`), following the `stored.service ?? typeDef.service ?? stored.type` convention.
-			Service *string `json:"service,omitempty"`
-
-			// ServiceName Curated display name of the resolved service (e.g. "Salesforce"), present when the service is a known service. Suited for end-user surfaces like "Sign in with {serviceName}".
-			ServiceName *string `json:"serviceName,omitempty"`
-
-			// Type Client type (e.g. `oauth`, `salesforce`).
-			Type string `json:"type"`
-
-			// Uid Client uid (e.g. `salesforce/my-org`).
-			Uid string `json:"uid"`
-		} `json:"connector"`
-		DeviceCode *string `json:"deviceCode,omitempty"`
-		ExpiresAt  float32 `json:"expiresAt"`
-		Request    string  `json:"request"`
-		Url        string  `json:"url"`
-		Verifier   string  `json:"verifier"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateConnectorAuthorizationRequestResponse) GetJSON200() *struct {
-	Connector struct {
-		// DisplayName Provider-facing display name when the connector type exposes one, falling back to the stored connector name.
-		DisplayName string `json:"displayName"`
-
-		// Id Client id (e.g. `scl_…`).
-		Id string `json:"id"`
-
-		// Name The connector's own name: the operator-given client name, falling back to the client type's name for legacy rows without one.
-		Name string `json:"name"`
-
-		// Service Resolved service id when known (e.g. `salesforce`), following the `stored.service ?? typeDef.service ?? stored.type` convention.
-		Service *string `json:"service,omitempty"`
-
-		// ServiceName Curated display name of the resolved service (e.g. "Salesforce"), present when the service is a known service. Suited for end-user surfaces like "Sign in with {serviceName}".
-		ServiceName *string `json:"serviceName,omitempty"`
-
-		// Type Client type (e.g. `oauth`, `salesforce`).
-		Type string `json:"type"`
-
-		// Uid Client uid (e.g. `salesforce/my-org`).
-		Uid string `json:"uid"`
-	} `json:"connector"`
-	DeviceCode *string `json:"deviceCode,omitempty"`
-	ExpiresAt  float32 `json:"expiresAt"`
-	Request    string  `json:"request"`
-	Url        string  `json:"url"`
-	Verifier   string  `json:"verifier"`
-} {
-	return r.JSON200
 }

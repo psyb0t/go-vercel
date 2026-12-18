@@ -9,6 +9,673 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// MergeCreateProjectEnv201JSONResponseBodyCreated0Target1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_0_Target, using the provided CreateProjectEnv201JSONResponseBodyCreated0Target1
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_Target) MergeCreateProjectEnv201JSONResponseBodyCreated0Target1(v CreateProjectEnv201JSONResponseBodyCreated0Target1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Created_0_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Created_0_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint0
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint0() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint0, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint0
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint0(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint0
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint0(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint1
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint1() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint1, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint1
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint1(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint1
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint1(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint2 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint2
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint2() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint2, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint2 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint2
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint2(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint2 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint2
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint2(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint3 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint3
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint3() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint3, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint3 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint3
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint3(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint3 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint3
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint3(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint4 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint4
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint4() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint4, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint4
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint4 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint4
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint4(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint4) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint4 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint4
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint4(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint4) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint5 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint5
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint5() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint5, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint5
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint5 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint5
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint5(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint5) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint5 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint5
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint5(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint5) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint6 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint6
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint6() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint6, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint6
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint6 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint6
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint6(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint6) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint6 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint6
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint6(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint6) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint7 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint7
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint7() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint7, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint7
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint7 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint7
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint7(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint7) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint7 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint7
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint7(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint7) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint8 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint8
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint8() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint8, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint8
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint8 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint8
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint8(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint8) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint8 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint8
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint8(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint8) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint9 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint9
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint9() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint9, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint9
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint9 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint9
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint9(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint9) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint9 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint9
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint9(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint9) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint10 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint10
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint10() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint10, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint10
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint10 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint10
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint10(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint10) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint10 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint10
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint10(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint10) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint11 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint11
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint11() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint11, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint11
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint11 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint11
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint11(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint11 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint11
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint11(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint12 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint12
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint12() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint12, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint12 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint12
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint12(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint12 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint12
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint12(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint12) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint13 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint13
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint13() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint13, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint13
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint13 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint13
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint13(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint13) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint13 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint13
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint13(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint13) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint14 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint14
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint14() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint14, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint14
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint14 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint14
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint14(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint14) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint14 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint14
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint14(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint14) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint15 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint15
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint15() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint15, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint15
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint15 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint15
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint15(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint15) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint15 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint15
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint15(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint15) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint16 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as a CreateProjectEnv201JSONResponseBodyCreated1ContentHint16
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) AsCreateProjectEnv201JSONResponseBodyCreated1ContentHint16() (CreateProjectEnv201JSONResponseBodyCreated1ContentHint16, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1ContentHint16
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint16 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint as the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint16
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) FromCreateProjectEnv201JSONResponseBodyCreated1ContentHint16(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint16) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint16 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_ContentHint, using the provided CreateProjectEnv201JSONResponseBodyCreated1ContentHint16
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MergeCreateProjectEnv201JSONResponseBodyCreated1ContentHint16(v CreateProjectEnv201JSONResponseBodyCreated1ContentHint16) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_ContentHint) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1Target0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target as a CreateProjectEnv201JSONResponseBodyCreated1Target0
+func (t CreateProjectEnv201JSONResponseBody_Created_1_Target) AsCreateProjectEnv201JSONResponseBodyCreated1Target0() (CreateProjectEnv201JSONResponseBodyCreated1Target0, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1Target0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1Target0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target as the provided CreateProjectEnv201JSONResponseBodyCreated1Target0
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) FromCreateProjectEnv201JSONResponseBodyCreated1Target0(v CreateProjectEnv201JSONResponseBodyCreated1Target0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1Target0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target, using the provided CreateProjectEnv201JSONResponseBodyCreated1Target0
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) MergeCreateProjectEnv201JSONResponseBodyCreated1Target0(v CreateProjectEnv201JSONResponseBodyCreated1Target0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1Target1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target as a CreateProjectEnv201JSONResponseBodyCreated1Target1
+func (t CreateProjectEnv201JSONResponseBody_Created_1_Target) AsCreateProjectEnv201JSONResponseBodyCreated1Target1() (CreateProjectEnv201JSONResponseBodyCreated1Target1, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1Target1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1Target1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target as the provided CreateProjectEnv201JSONResponseBodyCreated1Target1
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) FromCreateProjectEnv201JSONResponseBodyCreated1Target1(v CreateProjectEnv201JSONResponseBodyCreated1Target1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1Target1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created_1_Target, using the provided CreateProjectEnv201JSONResponseBodyCreated1Target1
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) MergeCreateProjectEnv201JSONResponseBodyCreated1Target1(v CreateProjectEnv201JSONResponseBodyCreated1Target1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Created_1_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Created_1_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created as a CreateProjectEnv201JSONResponseBodyCreated0
+func (t CreateProjectEnv201JSONResponseBody_Created) AsCreateProjectEnv201JSONResponseBodyCreated0() (CreateProjectEnv201JSONResponseBodyCreated0, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created as the provided CreateProjectEnv201JSONResponseBodyCreated0
+func (t *CreateProjectEnv201JSONResponseBody_Created) FromCreateProjectEnv201JSONResponseBodyCreated0(v CreateProjectEnv201JSONResponseBodyCreated0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created, using the provided CreateProjectEnv201JSONResponseBodyCreated0
+func (t *CreateProjectEnv201JSONResponseBody_Created) MergeCreateProjectEnv201JSONResponseBodyCreated0(v CreateProjectEnv201JSONResponseBodyCreated0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyCreated1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Created as a CreateProjectEnv201JSONResponseBodyCreated1
+func (t CreateProjectEnv201JSONResponseBody_Created) AsCreateProjectEnv201JSONResponseBodyCreated1() (CreateProjectEnv201JSONResponseBodyCreated1, error) {
+	var body CreateProjectEnv201JSONResponseBodyCreated1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyCreated1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Created as the provided CreateProjectEnv201JSONResponseBodyCreated1
+func (t *CreateProjectEnv201JSONResponseBody_Created) FromCreateProjectEnv201JSONResponseBodyCreated1(v CreateProjectEnv201JSONResponseBodyCreated1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyCreated1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Created, using the provided CreateProjectEnv201JSONResponseBodyCreated1
+func (t *CreateProjectEnv201JSONResponseBody_Created) MergeCreateProjectEnv201JSONResponseBodyCreated1(v CreateProjectEnv201JSONResponseBodyCreated1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Created) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Created) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyFailedErrorTarget0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target as a CreateProjectEnv201JSONResponseBodyFailedErrorTarget0
+func (t CreateProjectEnv201JSONResponseBody_Failed_Error_Target) AsCreateProjectEnv201JSONResponseBodyFailedErrorTarget0() (CreateProjectEnv201JSONResponseBodyFailedErrorTarget0, error) {
+	var body CreateProjectEnv201JSONResponseBodyFailedErrorTarget0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyFailedErrorTarget0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target as the provided CreateProjectEnv201JSONResponseBodyFailedErrorTarget0
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) FromCreateProjectEnv201JSONResponseBodyFailedErrorTarget0(v CreateProjectEnv201JSONResponseBodyFailedErrorTarget0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyFailedErrorTarget0 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target, using the provided CreateProjectEnv201JSONResponseBodyFailedErrorTarget0
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) MergeCreateProjectEnv201JSONResponseBodyFailedErrorTarget0(v CreateProjectEnv201JSONResponseBodyFailedErrorTarget0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyFailedErrorTarget1 returns the union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target as a CreateProjectEnv201JSONResponseBodyFailedErrorTarget1
+func (t CreateProjectEnv201JSONResponseBody_Failed_Error_Target) AsCreateProjectEnv201JSONResponseBodyFailedErrorTarget1() (CreateProjectEnv201JSONResponseBodyFailedErrorTarget1, error) {
+	var body CreateProjectEnv201JSONResponseBodyFailedErrorTarget1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateProjectEnv201JSONResponseBodyFailedErrorTarget1 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target as the provided CreateProjectEnv201JSONResponseBodyFailedErrorTarget1
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) FromCreateProjectEnv201JSONResponseBodyFailedErrorTarget1(v CreateProjectEnv201JSONResponseBodyFailedErrorTarget1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateProjectEnv201JSONResponseBodyFailedErrorTarget1 performs a merge with any union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Target, using the provided CreateProjectEnv201JSONResponseBodyFailedErrorTarget1
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) MergeCreateProjectEnv201JSONResponseBodyFailedErrorTarget1(v CreateProjectEnv201JSONResponseBodyFailedErrorTarget1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateProjectEnv201JSONResponseBody_Failed_Error_Target) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Target) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateProjectEnv201JSONResponseBodyFailedErrorValue0 returns the union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Value as a CreateProjectEnv201JSONResponseBodyFailedErrorValue0
+func (t CreateProjectEnv201JSONResponseBody_Failed_Error_Value) AsCreateProjectEnv201JSONResponseBodyFailedErrorValue0() (CreateProjectEnv201JSONResponseBodyFailedErrorValue0, error) {
+	var body CreateProjectEnv201JSONResponseBodyFailedErrorValue0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
 // FromCreateProjectEnv201JSONResponseBodyFailedErrorValue0 overwrites any union data inside the CreateProjectEnv201JSONResponseBody_Failed_Error_Value as the provided CreateProjectEnv201JSONResponseBodyFailedErrorValue0
 func (t *CreateProjectEnv201JSONResponseBody_Failed_Error_Value) FromCreateProjectEnv201JSONResponseBodyFailedErrorValue0(v CreateProjectEnv201JSONResponseBodyFailedErrorValue0) error {
 	b, err := json.Marshal(v)
@@ -19345,669 +20012,5 @@ func (t GetDeployment200JSONResponseBody_1_GitSource) AsGetDeployment200JSONResp
 func (t *GetDeployment200JSONResponseBody_1_GitSource) FromGetDeployment200JSONResponseBody1GitSource13(v GetDeployment200JSONResponseBody1GitSource13) error {
 	b, err := json.Marshal(v)
 	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1GitSource13 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_GitSource, using the provided GetDeployment200JSONResponseBody1GitSource13
-func (t *GetDeployment200JSONResponseBody_1_GitSource) MergeGetDeployment200JSONResponseBody1GitSource13(v GetDeployment200JSONResponseBody1GitSource13) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1GitSource14 returns the union data inside the GetDeployment200JSONResponseBody_1_GitSource as a GetDeployment200JSONResponseBody1GitSource14
-func (t GetDeployment200JSONResponseBody_1_GitSource) AsGetDeployment200JSONResponseBody1GitSource14() (GetDeployment200JSONResponseBody1GitSource14, error) {
-	var body GetDeployment200JSONResponseBody1GitSource14
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1GitSource14 overwrites any union data inside the GetDeployment200JSONResponseBody_1_GitSource as the provided GetDeployment200JSONResponseBody1GitSource14
-func (t *GetDeployment200JSONResponseBody_1_GitSource) FromGetDeployment200JSONResponseBody1GitSource14(v GetDeployment200JSONResponseBody1GitSource14) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1GitSource14 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_GitSource, using the provided GetDeployment200JSONResponseBody1GitSource14
-func (t *GetDeployment200JSONResponseBody_1_GitSource) MergeGetDeployment200JSONResponseBody1GitSource14(v GetDeployment200JSONResponseBody1GitSource14) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1GitSource15 returns the union data inside the GetDeployment200JSONResponseBody_1_GitSource as a GetDeployment200JSONResponseBody1GitSource15
-func (t GetDeployment200JSONResponseBody_1_GitSource) AsGetDeployment200JSONResponseBody1GitSource15() (GetDeployment200JSONResponseBody1GitSource15, error) {
-	var body GetDeployment200JSONResponseBody1GitSource15
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1GitSource15 overwrites any union data inside the GetDeployment200JSONResponseBody_1_GitSource as the provided GetDeployment200JSONResponseBody1GitSource15
-func (t *GetDeployment200JSONResponseBody_1_GitSource) FromGetDeployment200JSONResponseBody1GitSource15(v GetDeployment200JSONResponseBody1GitSource15) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1GitSource15 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_GitSource, using the provided GetDeployment200JSONResponseBody1GitSource15
-func (t *GetDeployment200JSONResponseBody_1_GitSource) MergeGetDeployment200JSONResponseBody1GitSource15(v GetDeployment200JSONResponseBody1GitSource15) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1GitSource16 returns the union data inside the GetDeployment200JSONResponseBody_1_GitSource as a GetDeployment200JSONResponseBody1GitSource16
-func (t GetDeployment200JSONResponseBody_1_GitSource) AsGetDeployment200JSONResponseBody1GitSource16() (GetDeployment200JSONResponseBody1GitSource16, error) {
-	var body GetDeployment200JSONResponseBody1GitSource16
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1GitSource16 overwrites any union data inside the GetDeployment200JSONResponseBody_1_GitSource as the provided GetDeployment200JSONResponseBody1GitSource16
-func (t *GetDeployment200JSONResponseBody_1_GitSource) FromGetDeployment200JSONResponseBody1GitSource16(v GetDeployment200JSONResponseBody1GitSource16) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1GitSource16 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_GitSource, using the provided GetDeployment200JSONResponseBody1GitSource16
-func (t *GetDeployment200JSONResponseBody_1_GitSource) MergeGetDeployment200JSONResponseBody1GitSource16(v GetDeployment200JSONResponseBody1GitSource16) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1GitSource17 returns the union data inside the GetDeployment200JSONResponseBody_1_GitSource as a GetDeployment200JSONResponseBody1GitSource17
-func (t GetDeployment200JSONResponseBody_1_GitSource) AsGetDeployment200JSONResponseBody1GitSource17() (GetDeployment200JSONResponseBody1GitSource17, error) {
-	var body GetDeployment200JSONResponseBody1GitSource17
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1GitSource17 overwrites any union data inside the GetDeployment200JSONResponseBody_1_GitSource as the provided GetDeployment200JSONResponseBody1GitSource17
-func (t *GetDeployment200JSONResponseBody_1_GitSource) FromGetDeployment200JSONResponseBody1GitSource17(v GetDeployment200JSONResponseBody1GitSource17) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1GitSource17 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_GitSource, using the provided GetDeployment200JSONResponseBody1GitSource17
-func (t *GetDeployment200JSONResponseBody_1_GitSource) MergeGetDeployment200JSONResponseBody1GitSource17(v GetDeployment200JSONResponseBody1GitSource17) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1GitSource18 returns the union data inside the GetDeployment200JSONResponseBody_1_GitSource as a GetDeployment200JSONResponseBody1GitSource18
-func (t GetDeployment200JSONResponseBody_1_GitSource) AsGetDeployment200JSONResponseBody1GitSource18() (GetDeployment200JSONResponseBody1GitSource18, error) {
-	var body GetDeployment200JSONResponseBody1GitSource18
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1GitSource18 overwrites any union data inside the GetDeployment200JSONResponseBody_1_GitSource as the provided GetDeployment200JSONResponseBody1GitSource18
-func (t *GetDeployment200JSONResponseBody_1_GitSource) FromGetDeployment200JSONResponseBody1GitSource18(v GetDeployment200JSONResponseBody1GitSource18) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1GitSource18 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_GitSource, using the provided GetDeployment200JSONResponseBody1GitSource18
-func (t *GetDeployment200JSONResponseBody_1_GitSource) MergeGetDeployment200JSONResponseBody1GitSource18(v GetDeployment200JSONResponseBody1GitSource18) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1GitSource19 returns the union data inside the GetDeployment200JSONResponseBody_1_GitSource as a GetDeployment200JSONResponseBody1GitSource19
-func (t GetDeployment200JSONResponseBody_1_GitSource) AsGetDeployment200JSONResponseBody1GitSource19() (GetDeployment200JSONResponseBody1GitSource19, error) {
-	var body GetDeployment200JSONResponseBody1GitSource19
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1GitSource19 overwrites any union data inside the GetDeployment200JSONResponseBody_1_GitSource as the provided GetDeployment200JSONResponseBody1GitSource19
-func (t *GetDeployment200JSONResponseBody_1_GitSource) FromGetDeployment200JSONResponseBody1GitSource19(v GetDeployment200JSONResponseBody1GitSource19) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1GitSource19 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_GitSource, using the provided GetDeployment200JSONResponseBody1GitSource19
-func (t *GetDeployment200JSONResponseBody_1_GitSource) MergeGetDeployment200JSONResponseBody1GitSource19(v GetDeployment200JSONResponseBody1GitSource19) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1GitSource20 returns the union data inside the GetDeployment200JSONResponseBody_1_GitSource as a GetDeployment200JSONResponseBody1GitSource20
-func (t GetDeployment200JSONResponseBody_1_GitSource) AsGetDeployment200JSONResponseBody1GitSource20() (GetDeployment200JSONResponseBody1GitSource20, error) {
-	var body GetDeployment200JSONResponseBody1GitSource20
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1GitSource20 overwrites any union data inside the GetDeployment200JSONResponseBody_1_GitSource as the provided GetDeployment200JSONResponseBody1GitSource20
-func (t *GetDeployment200JSONResponseBody_1_GitSource) FromGetDeployment200JSONResponseBody1GitSource20(v GetDeployment200JSONResponseBody1GitSource20) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1GitSource20 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_GitSource, using the provided GetDeployment200JSONResponseBody1GitSource20
-func (t *GetDeployment200JSONResponseBody_1_GitSource) MergeGetDeployment200JSONResponseBody1GitSource20(v GetDeployment200JSONResponseBody1GitSource20) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetDeployment200JSONResponseBody_1_GitSource) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetDeployment200JSONResponseBody_1_GitSource) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Microfrontends0 returns the union data inside the GetDeployment200JSONResponseBody_1_Microfrontends as a GetDeployment200JSONResponseBody1Microfrontends0
-func (t GetDeployment200JSONResponseBody_1_Microfrontends) AsGetDeployment200JSONResponseBody1Microfrontends0() (GetDeployment200JSONResponseBody1Microfrontends0, error) {
-	var body GetDeployment200JSONResponseBody1Microfrontends0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Microfrontends0 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Microfrontends as the provided GetDeployment200JSONResponseBody1Microfrontends0
-func (t *GetDeployment200JSONResponseBody_1_Microfrontends) FromGetDeployment200JSONResponseBody1Microfrontends0(v GetDeployment200JSONResponseBody1Microfrontends0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Microfrontends0 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Microfrontends, using the provided GetDeployment200JSONResponseBody1Microfrontends0
-func (t *GetDeployment200JSONResponseBody_1_Microfrontends) MergeGetDeployment200JSONResponseBody1Microfrontends0(v GetDeployment200JSONResponseBody1Microfrontends0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Microfrontends1 returns the union data inside the GetDeployment200JSONResponseBody_1_Microfrontends as a GetDeployment200JSONResponseBody1Microfrontends1
-func (t GetDeployment200JSONResponseBody_1_Microfrontends) AsGetDeployment200JSONResponseBody1Microfrontends1() (GetDeployment200JSONResponseBody1Microfrontends1, error) {
-	var body GetDeployment200JSONResponseBody1Microfrontends1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Microfrontends1 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Microfrontends as the provided GetDeployment200JSONResponseBody1Microfrontends1
-func (t *GetDeployment200JSONResponseBody_1_Microfrontends) FromGetDeployment200JSONResponseBody1Microfrontends1(v GetDeployment200JSONResponseBody1Microfrontends1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Microfrontends1 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Microfrontends, using the provided GetDeployment200JSONResponseBody1Microfrontends1
-func (t *GetDeployment200JSONResponseBody_1_Microfrontends) MergeGetDeployment200JSONResponseBody1Microfrontends1(v GetDeployment200JSONResponseBody1Microfrontends1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetDeployment200JSONResponseBody_1_Microfrontends) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetDeployment200JSONResponseBody_1_Microfrontends) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1ResourceConfigBuildMachine0 returns the union data inside the GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine as a GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0
-func (t GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine) AsGetDeployment200JSONResponseBody1ResourceConfigBuildMachine0() (GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0, error) {
-	var body GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1ResourceConfigBuildMachine0 overwrites any union data inside the GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine as the provided GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0
-func (t *GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine) FromGetDeployment200JSONResponseBody1ResourceConfigBuildMachine0(v GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1ResourceConfigBuildMachine0 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine, using the provided GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0
-func (t *GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine) MergeGetDeployment200JSONResponseBody1ResourceConfigBuildMachine0(v GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1ResourceConfigBuildMachine1 returns the union data inside the GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine as a GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1
-func (t GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine) AsGetDeployment200JSONResponseBody1ResourceConfigBuildMachine1() (GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1, error) {
-	var body GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1ResourceConfigBuildMachine1 overwrites any union data inside the GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine as the provided GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1
-func (t *GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine) FromGetDeployment200JSONResponseBody1ResourceConfigBuildMachine1(v GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1ResourceConfigBuildMachine1 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine, using the provided GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1
-func (t *GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine) MergeGetDeployment200JSONResponseBody1ResourceConfigBuildMachine1(v GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Destination0 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Destination as a GetDeployment200JSONResponseBody1Routes0Destination0
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Destination) AsGetDeployment200JSONResponseBody1Routes0Destination0() (GetDeployment200JSONResponseBody1Routes0Destination0, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Destination0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Destination0 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Destination as the provided GetDeployment200JSONResponseBody1Routes0Destination0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Destination) FromGetDeployment200JSONResponseBody1Routes0Destination0(v GetDeployment200JSONResponseBody1Routes0Destination0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Destination0 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Destination, using the provided GetDeployment200JSONResponseBody1Routes0Destination0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Destination) MergeGetDeployment200JSONResponseBody1Routes0Destination0(v GetDeployment200JSONResponseBody1Routes0Destination0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Destination1 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Destination as a GetDeployment200JSONResponseBody1Routes0Destination1
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Destination) AsGetDeployment200JSONResponseBody1Routes0Destination1() (GetDeployment200JSONResponseBody1Routes0Destination1, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Destination1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Destination1 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Destination as the provided GetDeployment200JSONResponseBody1Routes0Destination1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Destination) FromGetDeployment200JSONResponseBody1Routes0Destination1(v GetDeployment200JSONResponseBody1Routes0Destination1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Destination1 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Destination, using the provided GetDeployment200JSONResponseBody1Routes0Destination1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Destination) MergeGetDeployment200JSONResponseBody1Routes0Destination1(v GetDeployment200JSONResponseBody1Routes0Destination1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Destination) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Destination) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Has0Value1Eq0 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq as a GetDeployment200JSONResponseBody1Routes0Has0Value1Eq0
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq) AsGetDeployment200JSONResponseBody1Routes0Has0Value1Eq0() (GetDeployment200JSONResponseBody1Routes0Has0Value1Eq0, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Has0Value1Eq0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Has0Value1Eq0 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq as the provided GetDeployment200JSONResponseBody1Routes0Has0Value1Eq0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq) FromGetDeployment200JSONResponseBody1Routes0Has0Value1Eq0(v GetDeployment200JSONResponseBody1Routes0Has0Value1Eq0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Has0Value1Eq0 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq, using the provided GetDeployment200JSONResponseBody1Routes0Has0Value1Eq0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq) MergeGetDeployment200JSONResponseBody1Routes0Has0Value1Eq0(v GetDeployment200JSONResponseBody1Routes0Has0Value1Eq0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Has0Value1Eq1 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq as a GetDeployment200JSONResponseBody1Routes0Has0Value1Eq1
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq) AsGetDeployment200JSONResponseBody1Routes0Has0Value1Eq1() (GetDeployment200JSONResponseBody1Routes0Has0Value1Eq1, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Has0Value1Eq1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Has0Value1Eq1 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq as the provided GetDeployment200JSONResponseBody1Routes0Has0Value1Eq1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq) FromGetDeployment200JSONResponseBody1Routes0Has0Value1Eq1(v GetDeployment200JSONResponseBody1Routes0Has0Value1Eq1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Has0Value1Eq1 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq, using the provided GetDeployment200JSONResponseBody1Routes0Has0Value1Eq1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq) MergeGetDeployment200JSONResponseBody1Routes0Has0Value1Eq1(v GetDeployment200JSONResponseBody1Routes0Has0Value1Eq1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value_1_Eq) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Has0Value0 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value as a GetDeployment200JSONResponseBody1Routes0Has0Value0
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value) AsGetDeployment200JSONResponseBody1Routes0Has0Value0() (GetDeployment200JSONResponseBody1Routes0Has0Value0, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Has0Value0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Has0Value0 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value as the provided GetDeployment200JSONResponseBody1Routes0Has0Value0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value) FromGetDeployment200JSONResponseBody1Routes0Has0Value0(v GetDeployment200JSONResponseBody1Routes0Has0Value0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Has0Value0 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value, using the provided GetDeployment200JSONResponseBody1Routes0Has0Value0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value) MergeGetDeployment200JSONResponseBody1Routes0Has0Value0(v GetDeployment200JSONResponseBody1Routes0Has0Value0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Has0Value1 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value as a GetDeployment200JSONResponseBody1Routes0Has0Value1
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value) AsGetDeployment200JSONResponseBody1Routes0Has0Value1() (GetDeployment200JSONResponseBody1Routes0Has0Value1, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Has0Value1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Has0Value1 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value as the provided GetDeployment200JSONResponseBody1Routes0Has0Value1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value) FromGetDeployment200JSONResponseBody1Routes0Has0Value1(v GetDeployment200JSONResponseBody1Routes0Has0Value1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Has0Value1 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value, using the provided GetDeployment200JSONResponseBody1Routes0Has0Value1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value) MergeGetDeployment200JSONResponseBody1Routes0Has0Value1(v GetDeployment200JSONResponseBody1Routes0Has0Value1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_0_Value) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Has1Value1Eq0 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq as a GetDeployment200JSONResponseBody1Routes0Has1Value1Eq0
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq) AsGetDeployment200JSONResponseBody1Routes0Has1Value1Eq0() (GetDeployment200JSONResponseBody1Routes0Has1Value1Eq0, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Has1Value1Eq0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Has1Value1Eq0 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq as the provided GetDeployment200JSONResponseBody1Routes0Has1Value1Eq0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq) FromGetDeployment200JSONResponseBody1Routes0Has1Value1Eq0(v GetDeployment200JSONResponseBody1Routes0Has1Value1Eq0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Has1Value1Eq0 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq, using the provided GetDeployment200JSONResponseBody1Routes0Has1Value1Eq0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq) MergeGetDeployment200JSONResponseBody1Routes0Has1Value1Eq0(v GetDeployment200JSONResponseBody1Routes0Has1Value1Eq0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Has1Value1Eq1 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq as a GetDeployment200JSONResponseBody1Routes0Has1Value1Eq1
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq) AsGetDeployment200JSONResponseBody1Routes0Has1Value1Eq1() (GetDeployment200JSONResponseBody1Routes0Has1Value1Eq1, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Has1Value1Eq1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Has1Value1Eq1 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq as the provided GetDeployment200JSONResponseBody1Routes0Has1Value1Eq1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq) FromGetDeployment200JSONResponseBody1Routes0Has1Value1Eq1(v GetDeployment200JSONResponseBody1Routes0Has1Value1Eq1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Has1Value1Eq1 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq, using the provided GetDeployment200JSONResponseBody1Routes0Has1Value1Eq1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq) MergeGetDeployment200JSONResponseBody1Routes0Has1Value1Eq1(v GetDeployment200JSONResponseBody1Routes0Has1Value1Eq1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value_1_Eq) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Has1Value0 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value as a GetDeployment200JSONResponseBody1Routes0Has1Value0
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value) AsGetDeployment200JSONResponseBody1Routes0Has1Value0() (GetDeployment200JSONResponseBody1Routes0Has1Value0, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Has1Value0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Has1Value0 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value as the provided GetDeployment200JSONResponseBody1Routes0Has1Value0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value) FromGetDeployment200JSONResponseBody1Routes0Has1Value0(v GetDeployment200JSONResponseBody1Routes0Has1Value0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Has1Value0 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value, using the provided GetDeployment200JSONResponseBody1Routes0Has1Value0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value) MergeGetDeployment200JSONResponseBody1Routes0Has1Value0(v GetDeployment200JSONResponseBody1Routes0Has1Value0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Has1Value1 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value as a GetDeployment200JSONResponseBody1Routes0Has1Value1
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value) AsGetDeployment200JSONResponseBody1Routes0Has1Value1() (GetDeployment200JSONResponseBody1Routes0Has1Value1, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Has1Value1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Has1Value1 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value as the provided GetDeployment200JSONResponseBody1Routes0Has1Value1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value) FromGetDeployment200JSONResponseBody1Routes0Has1Value1(v GetDeployment200JSONResponseBody1Routes0Has1Value1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Has1Value1 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value, using the provided GetDeployment200JSONResponseBody1Routes0Has1Value1
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value) MergeGetDeployment200JSONResponseBody1Routes0Has1Value1(v GetDeployment200JSONResponseBody1Routes0Has1Value1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_1_Value) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetDeployment200JSONResponseBody1Routes0Has0 returns the union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_Item as a GetDeployment200JSONResponseBody1Routes0Has0
-func (t GetDeployment200JSONResponseBody_1_Routes_0_Has_Item) AsGetDeployment200JSONResponseBody1Routes0Has0() (GetDeployment200JSONResponseBody1Routes0Has0, error) {
-	var body GetDeployment200JSONResponseBody1Routes0Has0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDeployment200JSONResponseBody1Routes0Has0 overwrites any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_Item as the provided GetDeployment200JSONResponseBody1Routes0Has0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_Item) FromGetDeployment200JSONResponseBody1Routes0Has0(v GetDeployment200JSONResponseBody1Routes0Has0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDeployment200JSONResponseBody1Routes0Has0 performs a merge with any union data inside the GetDeployment200JSONResponseBody_1_Routes_0_Has_Item, using the provided GetDeployment200JSONResponseBody1Routes0Has0
-func (t *GetDeployment200JSONResponseBody_1_Routes_0_Has_Item) MergeGetDeployment200JSONResponseBody1Routes0Has0(v GetDeployment200JSONResponseBody1Routes0Has0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
 	return err
 }

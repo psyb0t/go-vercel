@@ -13,6 +13,1843 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ParseAddRouteResponse parses an HTTP response from a AddRouteWithResponse call
+func ParseAddRouteResponse(rsp *http.Response) (*AddRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Route struct {
+				// Description Optional description of what the routing rule does.
+				Description *string `json:"description,omitempty"`
+
+				// Enabled Whether the routing rule is enabled. Defaults to true.
+				Enabled *AddRoute200JSONResponseBodyRouteEnabled `json:"enabled,omitempty"`
+
+				// Id Unique identifier for the routing rule.
+				Id string `json:"id"`
+
+				// Name Human-readable name for the routing rule.
+				Name string `json:"name"`
+
+				// RawDest Original destination provided by user.
+				RawDest *string `json:"rawDest,omitempty"`
+
+				// RawSrc Original source pattern provided by user (path-to-regexp or regex). Used to display the user's input in API responses.
+				RawSrc *string `json:"rawSrc,omitempty"`
+
+				// Route The route definition from @vercel/routing-utils.
+				Route struct {
+					CaseSensitive *AddRoute200JSONResponseBodyRouteRouteCaseSensitive  `json:"caseSensitive,omitempty"`
+					Check         *AddRoute200JSONResponseBodyRouteRouteCheck          `json:"check,omitempty"`
+					Continue      *AddRoute200JSONResponseBodyRouteRouteContinue       `json:"continue,omitempty"`
+					Dest          *string                                              `json:"dest,omitempty"`
+					Destination   *AddRoute200JSONResponseBody_Route_Route_Destination `json:"destination,omitempty"`
+					Env           *[]string                                            `json:"env,omitempty"`
+					Has           *[]AddRoute200JSONResponseBody_Route_Route_Has_Item  `json:"has,omitempty"`
+					Headers       *map[string]string                                   `json:"headers,omitempty"`
+					Important     *AddRoute200JSONResponseBodyRouteRouteImportant      `json:"important,omitempty"`
+					Locale        *struct {
+						Cookie   *string            `json:"cookie,omitempty"`
+						Redirect *map[string]string `json:"redirect,omitempty"`
+					} `json:"locale,omitempty"`
+					Methods *[]string `json:"methods,omitempty"`
+
+					// Middleware A middleware index in the `middleware` key under the build result
+					Middleware *float32 `json:"middleware,omitempty"`
+
+					// MiddlewarePath A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+					MiddlewarePath *string `json:"middlewarePath,omitempty"`
+
+					// MiddlewareRawSrc The original middleware matchers.
+					MiddlewareRawSrc *[]string                                               `json:"middlewareRawSrc,omitempty"`
+					Missing          *[]AddRoute200JSONResponseBody_Route_Route_Missing_Item `json:"missing,omitempty"`
+					Mitigate         *struct {
+						Action AddRoute200JSONResponseBodyRouteRouteMitigateAction `json:"action"`
+					} `json:"mitigate,omitempty"`
+					Override                  *AddRoute200JSONResponseBodyRouteRouteOverride                  `json:"override,omitempty"`
+					RespectOriginCacheControl *AddRoute200JSONResponseBodyRouteRouteRespectOriginCacheControl `json:"respectOriginCacheControl,omitempty"`
+
+					// Source Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination` may also be a service-targeted object, in which case routing is delegated into the named service's internal route table and the object is preserved as-is (not folded into `dest`).
+					Source     *string                                                    `json:"source,omitempty"`
+					Src        string                                                     `json:"src"`
+					Status     *float32                                                   `json:"status,omitempty"`
+					StatusCode *float32                                                   `json:"statusCode,omitempty"`
+					Transforms *[]AddRoute200JSONResponseBody_Route_Route_Transforms_Item `json:"transforms,omitempty"`
+				} `json:"route"`
+				RouteType *AddRoute200JSONResponseBodyRouteRouteType `json:"routeType,omitempty"`
+
+				// SrcSyntax The syntax type of the source pattern. Determines how the pattern is compiled to regex.
+				SrcSyntax *AddRoute200JSONResponseBodyRouteSrcSyntax `json:"srcSyntax,omitempty"`
+
+				// Staged Whether this route is new and not yet published to production. Set to true only when a route is first created via add-route. Cleared (set to false) when a version is promoted to production.
+				Staged *AddRoute200JSONResponseBodyRouteStaged `json:"staged,omitempty"`
+			} `json:"route"`
+
+			// Version A version of routing rules stored in S3.
+			Version struct {
+				// Alias The staging alias for previewing this version.
+				Alias *string `json:"alias,omitempty"`
+
+				// CreatedBy The user who created this version.
+				CreatedBy string `json:"createdBy"`
+
+				// Id Unique identifier for the version.
+				Id string `json:"id"`
+
+				// IsLive Whether this version is currently live in production.
+				IsLive *AddRoute200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+				// IsStaging Whether this version is staged and not yet promoted to production.
+				IsStaging *AddRoute200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+				// LastModified Timestamp of when this version was last modified.
+				LastModified float32 `json:"lastModified"`
+
+				// RuleCount The number of routing rules in this version.
+				RuleCount *float32 `json:"ruleCount,omitempty"`
+
+				// S3Key The S3 key where the routing rules are stored.
+				S3Key string `json:"s3Key"`
+			} `json:"version"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseStageRoutesResponse parses an HTTP response from a StageRoutesWithResponse call
+func ParseStageRoutesResponse(rsp *http.Response) (*StageRoutesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StageRoutesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Version A version of routing rules stored in S3.
+			Version struct {
+				// Alias The staging alias for previewing this version.
+				Alias *string `json:"alias,omitempty"`
+
+				// CreatedBy The user who created this version.
+				CreatedBy string `json:"createdBy"`
+
+				// Id Unique identifier for the version.
+				Id string `json:"id"`
+
+				// IsLive Whether this version is currently live in production.
+				IsLive *StageRoutes200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+				// IsStaging Whether this version is staged and not yet promoted to production.
+				IsStaging *StageRoutes200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+				// LastModified Timestamp of when this version was last modified.
+				LastModified float32 `json:"lastModified"`
+
+				// RuleCount The number of routing rules in this version.
+				RuleCount *float32 `json:"ruleCount,omitempty"`
+
+				// S3Key The S3 key where the routing rules are stored.
+				S3Key string `json:"s3Key"`
+			} `json:"version"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGenerateRouteResponse parses an HTTP response from a GenerateRouteWithResponse call
+func ParseGenerateRouteResponse(rsp *http.Response) (*GenerateRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GenerateRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Error *string `json:"error,omitempty"`
+			Route *struct {
+				Actions []struct {
+					Dest    *string `json:"dest,omitempty"`
+					Headers *[]struct {
+						Key   string                                                `json:"key"`
+						Op    GenerateRoute200JSONResponseBodyRouteActionsHeadersOp `json:"op"`
+						Value *string                                               `json:"value,omitempty"`
+					} `json:"headers,omitempty"`
+					Status  *float32                                             `json:"status,omitempty"`
+					SubType *GenerateRoute200JSONResponseBodyRouteActionsSubType `json:"subType,omitempty"`
+					Type    GenerateRoute200JSONResponseBodyRouteActionsType     `json:"type"`
+				} `json:"actions"`
+				CaseSensitive *GenerateRoute200JSONResponseBodyRouteCaseSensitive `json:"caseSensitive,omitempty"`
+				Conditions    *[]struct {
+					Field    GenerateRoute200JSONResponseBodyRouteConditionsField    `json:"field"`
+					Key      *string                                                 `json:"key,omitempty"`
+					Missing  GenerateRoute200JSONResponseBodyRouteConditionsMissing  `json:"missing"`
+					Operator GenerateRoute200JSONResponseBodyRouteConditionsOperator `json:"operator"`
+					Value    *string                                                 `json:"value,omitempty"`
+				} `json:"conditions,omitempty"`
+				Description   string `json:"description"`
+				Name          string `json:"name"`
+				PathCondition struct {
+					Syntax GenerateRoute200JSONResponseBodyRoutePathConditionSyntax `json:"syntax"`
+					Value  string                                                   `json:"value"`
+				} `json:"pathCondition"`
+			} `json:"route,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 408:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRouteVersionsResponse parses an HTTP response from a GetRouteVersionsWithResponse call
+func ParseGetRouteVersionsResponse(rsp *http.Response) (*GetRouteVersionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRouteVersionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Versions []struct {
+				// Alias The staging alias for previewing this version.
+				Alias *string `json:"alias,omitempty"`
+
+				// CreatedBy The user who created this version.
+				CreatedBy string `json:"createdBy"`
+
+				// Id Unique identifier for the version.
+				Id string `json:"id"`
+
+				// IsLive Whether this version is currently live in production.
+				IsLive *GetRouteVersions200JSONResponseBodyVersionsIsLive `json:"isLive,omitempty"`
+
+				// IsStaging Whether this version is staged and not yet promoted to production.
+				IsStaging *GetRouteVersions200JSONResponseBodyVersionsIsStaging `json:"isStaging,omitempty"`
+
+				// LastModified Timestamp of when this version was last modified.
+				LastModified float32 `json:"lastModified"`
+
+				// RuleCount The number of routing rules in this version.
+				RuleCount *float32 `json:"ruleCount,omitempty"`
+
+				// S3Key The S3 key where the routing rules are stored.
+				S3Key string `json:"s3Key"`
+			} `json:"versions"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateRouteVersionsResponse parses an HTTP response from a UpdateRouteVersionsWithResponse call
+func ParseUpdateRouteVersionsResponse(rsp *http.Response) (*UpdateRouteVersionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateRouteVersionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Version A version of routing rules stored in S3.
+			Version struct {
+				// Alias The staging alias for previewing this version.
+				Alias *string `json:"alias,omitempty"`
+
+				// CreatedBy The user who created this version.
+				CreatedBy string `json:"createdBy"`
+
+				// Id Unique identifier for the version.
+				Id string `json:"id"`
+
+				// IsLive Whether this version is currently live in production.
+				IsLive *UpdateRouteVersions200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+				// IsStaging Whether this version is staged and not yet promoted to production.
+				IsStaging *UpdateRouteVersions200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+				// LastModified Timestamp of when this version was last modified.
+				LastModified float32 `json:"lastModified"`
+
+				// RuleCount The number of routing rules in this version.
+				RuleCount *float32 `json:"ruleCount,omitempty"`
+
+				// S3Key The S3 key where the routing rules are stored.
+				S3Key string `json:"s3Key"`
+			} `json:"version"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseEditRouteResponse parses an HTTP response from a EditRouteWithResponse call
+func ParseEditRouteResponse(rsp *http.Response) (*EditRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EditRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Route *struct {
+				// Description Optional description of what the routing rule does.
+				Description *string `json:"description,omitempty"`
+
+				// Enabled Whether the routing rule is enabled. Defaults to true.
+				Enabled *EditRoute200JSONResponseBodyRouteEnabled `json:"enabled,omitempty"`
+
+				// Id Unique identifier for the routing rule.
+				Id string `json:"id"`
+
+				// Name Human-readable name for the routing rule.
+				Name string `json:"name"`
+
+				// RawDest Original destination provided by user.
+				RawDest *string `json:"rawDest,omitempty"`
+
+				// RawSrc Original source pattern provided by user (path-to-regexp or regex). Used to display the user's input in API responses.
+				RawSrc *string `json:"rawSrc,omitempty"`
+
+				// Route The route definition from @vercel/routing-utils.
+				Route struct {
+					CaseSensitive *EditRoute200JSONResponseBodyRouteRouteCaseSensitive  `json:"caseSensitive,omitempty"`
+					Check         *EditRoute200JSONResponseBodyRouteRouteCheck          `json:"check,omitempty"`
+					Continue      *EditRoute200JSONResponseBodyRouteRouteContinue       `json:"continue,omitempty"`
+					Dest          *string                                               `json:"dest,omitempty"`
+					Destination   *EditRoute200JSONResponseBody_Route_Route_Destination `json:"destination,omitempty"`
+					Env           *[]string                                             `json:"env,omitempty"`
+					Has           *[]EditRoute200JSONResponseBody_Route_Route_Has_Item  `json:"has,omitempty"`
+					Headers       *map[string]string                                    `json:"headers,omitempty"`
+					Important     *EditRoute200JSONResponseBodyRouteRouteImportant      `json:"important,omitempty"`
+					Locale        *struct {
+						Cookie   *string            `json:"cookie,omitempty"`
+						Redirect *map[string]string `json:"redirect,omitempty"`
+					} `json:"locale,omitempty"`
+					Methods *[]string `json:"methods,omitempty"`
+
+					// Middleware A middleware index in the `middleware` key under the build result
+					Middleware *float32 `json:"middleware,omitempty"`
+
+					// MiddlewarePath A middleware key within the `output` key under the build result. Overrides a `middleware` definition.
+					MiddlewarePath *string `json:"middlewarePath,omitempty"`
+
+					// MiddlewareRawSrc The original middleware matchers.
+					MiddlewareRawSrc *[]string                                                `json:"middlewareRawSrc,omitempty"`
+					Missing          *[]EditRoute200JSONResponseBody_Route_Route_Missing_Item `json:"missing,omitempty"`
+					Mitigate         *struct {
+						Action EditRoute200JSONResponseBodyRouteRouteMitigateAction `json:"action"`
+					} `json:"mitigate,omitempty"`
+					Override                  *EditRoute200JSONResponseBodyRouteRouteOverride                  `json:"override,omitempty"`
+					RespectOriginCacheControl *EditRoute200JSONResponseBodyRouteRouteRespectOriginCacheControl `json:"respectOriginCacheControl,omitempty"`
+
+					// Source Aliases for `src`, `dest`, and `status`. These provide consistency with the `rewrites`, `redirects`, and `headers` fields which use `source`, `destination`, and `statusCode`. During normalization, the string forms are converted to their canonical forms (`src`, `dest`, `status`) and stripped from the route object. `destination` may also be a service-targeted object, in which case routing is delegated into the named service's internal route table and the object is preserved as-is (not folded into `dest`).
+					Source     *string                                                     `json:"source,omitempty"`
+					Src        string                                                      `json:"src"`
+					Status     *float32                                                    `json:"status,omitempty"`
+					StatusCode *float32                                                    `json:"statusCode,omitempty"`
+					Transforms *[]EditRoute200JSONResponseBody_Route_Route_Transforms_Item `json:"transforms,omitempty"`
+				} `json:"route"`
+				RouteType *EditRoute200JSONResponseBodyRouteRouteType `json:"routeType,omitempty"`
+
+				// SrcSyntax The syntax type of the source pattern. Determines how the pattern is compiled to regex.
+				SrcSyntax *EditRoute200JSONResponseBodyRouteSrcSyntax `json:"srcSyntax,omitempty"`
+
+				// Staged Whether this route is new and not yet published to production. Set to true only when a route is first created via add-route. Cleared (set to false) when a version is promoted to production.
+				Staged *EditRoute200JSONResponseBodyRouteStaged `json:"staged,omitempty"`
+			} `json:"route,omitempty"`
+
+			// Version A version of routing rules stored in S3.
+			Version struct {
+				// Alias The staging alias for previewing this version.
+				Alias *string `json:"alias,omitempty"`
+
+				// CreatedBy The user who created this version.
+				CreatedBy string `json:"createdBy"`
+
+				// Id Unique identifier for the version.
+				Id string `json:"id"`
+
+				// IsLive Whether this version is currently live in production.
+				IsLive *EditRoute200JSONResponseBodyVersionIsLive `json:"isLive,omitempty"`
+
+				// IsStaging Whether this version is staged and not yet promoted to production.
+				IsStaging *EditRoute200JSONResponseBodyVersionIsStaging `json:"isStaging,omitempty"`
+
+				// LastModified Timestamp of when this version was last modified.
+				LastModified float32 `json:"lastModified"`
+
+				// RuleCount The number of routing rules in this version.
+				RuleCount *float32 `json:"ruleCount,omitempty"`
+
+				// S3Key The S3 key where the routing rules are stored.
+				S3Key string `json:"s3Key"`
+			} `json:"version"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUnpauseProjectResponse parses an HTTP response from a UnpauseProjectWithResponse call
+func ParseUnpauseProjectResponse(rsp *http.Response) (*UnpauseProjectResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UnpauseProjectResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseAggregateEventsResponse parses an HTTP response from a AggregateEventsWithResponse call
+func ParseAggregateEventsResponse(rsp *http.Response) (*AggregateEventsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AggregateEventsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data  AggregateEvents200JSONResponseBody_Data `json:"data"`
+			Query struct {
+				Filter  *string                                                  `json:"filter,omitempty"`
+				GroupBy *[]AggregateEvents200JSONResponseBody_Query_GroupBy_Item `json:"groupBy,omitempty"`
+				Limit   float32                                                  `json:"limit"`
+				Since   string                                                   `json:"since"`
+				Until   string                                                   `json:"until"`
+			} `json:"query"`
+			Version float32 `json:"version"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCountEventsResponse parses an HTTP response from a CountEventsWithResponse call
+func ParseCountEventsResponse(rsp *http.Response) (*CountEventsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CountEventsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data  CountEvents200JSONResponseBody_Data `json:"data"`
+			Query struct {
+				Filter *string `json:"filter,omitempty"`
+				Since  string  `json:"since"`
+				Until  string  `json:"until"`
+			} `json:"query"`
+			Version float32 `json:"version"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseAggregatePageviewsResponse parses an HTTP response from a AggregatePageviewsWithResponse call
+func ParseAggregatePageviewsResponse(rsp *http.Response) (*AggregatePageviewsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AggregatePageviewsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data  AggregatePageviews200JSONResponseBody_Data `json:"data"`
+			Query struct {
+				Filter  *string                                                     `json:"filter,omitempty"`
+				GroupBy *[]AggregatePageviews200JSONResponseBody_Query_GroupBy_Item `json:"groupBy,omitempty"`
+				Limit   float32                                                     `json:"limit"`
+				Since   string                                                      `json:"since"`
+				Until   string                                                      `json:"until"`
+			} `json:"query"`
+			Version float32 `json:"version"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCountPageviewsResponse parses an HTTP response from a CountPageviewsWithResponse call
+func ParseCountPageviewsResponse(rsp *http.Response) (*CountPageviewsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CountPageviewsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data  CountPageviews200JSONResponseBody_Data `json:"data"`
+			Query struct {
+				Filter *string `json:"filter,omitempty"`
+				Since  string  `json:"since"`
+				Until  string  `json:"until"`
+			} `json:"query"`
+			Version float32 `json:"version"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBulkAvailabilityResponse parses an HTTP response from a GetBulkAvailabilityWithResponse call
+func ParseGetBulkAvailabilityResponse(rsp *http.Response) (*GetBulkAvailabilityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBulkAvailabilityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Results []struct {
+				Available bool `json:"available"`
+
+				// Domain A valid domain name
+				Domain DomainName `json:"domain"`
+			} `json:"results"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest HttpApiDecodeError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest NotAuthorizedForScope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBuyDomainsResponse parses an HTTP response from a BuyDomainsWithResponse call
+func ParseBuyDomainsResponse(rsp *http.Response) (*BuyDomainsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BuyDomainsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			UnderscoreLinks map[string]struct {
+				Href   string                                   `json:"href"`
+				Method BuyDomains200JSONResponseBodyLinksMethod `json:"method"`
+			} `json:"_links"`
+
+			// OrderId A valid order ID
+			OrderId OrderId `json:"orderId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BuyDomains400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest BuyDomains403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBulkPriceResponse parses an HTTP response from a GetBulkPriceWithResponse call
+func ParseGetBulkPriceResponse(rsp *http.Response) (*GetBulkPriceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBulkPriceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Results []struct {
+				// Domain A valid domain name
+				Domain        DomainName                                            `json:"domain"`
+				PurchasePrice GetBulkPrice200JSONResponseBody_Results_PurchasePrice `json:"purchasePrice"`
+				RenewalPrice  GetBulkPrice200JSONResponseBody_Results_RenewalPrice  `json:"renewalPrice"`
+				TransferPrice GetBulkPrice200JSONResponseBody_Results_TransferPrice `json:"transferPrice"`
+				Years         float32                                               `json:"years"`
+			} `json:"results"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GetBulkPrice400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest NotAuthorizedForScope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSearchDomainsResponse parses an HTTP response from a SearchDomainsWithResponse call
+func ParseSearchDomainsResponse(rsp *http.Response) (*SearchDomainsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchDomainsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Results []SearchDomains200JSONResponseBody_Results_Item `json:"results"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest HttpApiDecodeError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest NotAuthorizedForScope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDomainAuthCodeResponse parses an HTTP response from a GetDomainAuthCodeWithResponse call
+func ParseGetDomainAuthCodeResponse(rsp *http.Response) (*GetDomainAuthCodeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDomainAuthCodeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			AuthCode string `json:"authCode"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GetDomainAuthCode400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest GetDomainAuthCode403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DomainNotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest DomainCannotBeTransferedOutUntil
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateDomainAutoRenewResponse parses an HTTP response from a UpdateDomainAutoRenewWithResponse call
+func ParseUpdateDomainAutoRenewResponse(rsp *http.Response) (*UpdateDomainAutoRenewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateDomainAutoRenewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest UpdateDomainAutoRenew400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest UpdateDomainAutoRenew403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DomainNotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDomainAvailabilityResponse parses an HTTP response from a GetDomainAvailabilityWithResponse call
+func ParseGetDomainAvailabilityResponse(rsp *http.Response) (*GetDomainAvailabilityResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDomainAvailabilityResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Available bool `json:"available"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest HttpApiDecodeError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest NotAuthorizedForScope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBuySingleDomainResponse parses an HTTP response from a BuySingleDomainWithResponse call
+func ParseBuySingleDomainResponse(rsp *http.Response) (*BuySingleDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BuySingleDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			UnderscoreLinks map[string]struct {
+				Href   string                                        `json:"href"`
+				Method BuySingleDomain200JSONResponseBodyLinksMethod `json:"method"`
+			} `json:"_links"`
+
+			// OrderId A valid order ID
+			OrderId OrderId `json:"orderId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BuySingleDomain400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest BuySingleDomain403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetContactInfoSchemaResponse parses an HTTP response from a GetContactInfoSchemaWithResponse call
+func ParseGetContactInfoSchemaResponse(rsp *http.Response) (*GetContactInfoSchemaResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetContactInfoSchemaResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GetContactInfoSchema400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest NotAuthorizedForScope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDomainContactVerificationResponse parses an HTTP response from a GetDomainContactVerificationWithResponse call
+func ParseGetDomainContactVerificationResponse(rsp *http.Response) (*GetDomainContactVerificationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDomainContactVerificationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetDomainContactVerification200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GetDomainContactVerification400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest GetDomainContactVerification403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DomainNotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateDomainNameserversResponse parses an HTTP response from a UpdateDomainNameserversWithResponse call
+func ParseUpdateDomainNameserversResponse(rsp *http.Response) (*UpdateDomainNameserversResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateDomainNameserversResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest UpdateDomainNameservers400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest UpdateDomainNameservers403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DomainNotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDomainPriceResponse parses an HTTP response from a GetDomainPriceWithResponse call
+func ParseGetDomainPriceResponse(rsp *http.Response) (*GetDomainPriceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDomainPriceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			PurchasePrice GetDomainPrice200JSONResponseBody_PurchasePrice `json:"purchasePrice"`
+			RenewalPrice  GetDomainPrice200JSONResponseBody_RenewalPrice  `json:"renewalPrice"`
+			TransferPrice GetDomainPrice200JSONResponseBody_TransferPrice `json:"transferPrice"`
+			Years         float32                                         `json:"years"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GetDomainPrice400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest NotAuthorizedForScope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRenewDomainResponse parses an HTTP response from a RenewDomainWithResponse call
+func ParseRenewDomainResponse(rsp *http.Response) (*RenewDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RenewDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			UnderscoreLinks map[string]struct {
+				Href   string                                    `json:"href"`
+				Method RenewDomain200JSONResponseBodyLinksMethod `json:"method"`
+			} `json:"_links"`
+
+			// OrderId A valid order ID
+			OrderId OrderId `json:"orderId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest RenewDomain400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest RenewDomain403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest DomainNotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDomainTransferInResponse parses an HTTP response from a GetDomainTransferInWithResponse call
+func ParseGetDomainTransferInResponse(rsp *http.Response) (*GetDomainTransferInResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDomainTransferInResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Status GetDomainTransferIn200JSONResponseBodyStatus `json:"status"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest HttpApiDecodeError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest GetDomainTransferIn403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTransferInDomainResponse parses an HTTP response from a TransferInDomainWithResponse call
+func ParseTransferInDomainResponse(rsp *http.Response) (*TransferInDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TransferInDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			UnderscoreLinks map[string]struct {
+				Href   string                                         `json:"href"`
+				Method TransferInDomain200JSONResponseBodyLinksMethod `json:"method"`
+			} `json:"_links"`
+
+			// OrderId A valid order ID
+			OrderId OrderId `json:"orderId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest TransferInDomain400JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthorized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest TransferInDomain403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalServerError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetOrderResponse parses an HTTP response from a GetOrderWithResponse call
 func ParseGetOrderResponse(rsp *http.Response) (*GetOrderResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -1029,6 +2866,9 @@ func ParseUpdateFirewallConfigResponse(rsp *http.Response) (*UpdateFirewallConfi
 	case rsp.StatusCode == 404:
 		break // No content-type
 
+	case rsp.StatusCode == 409:
+		break // No content-type
+
 	case rsp.StatusCode == 410:
 		break // No content-type
 
@@ -1231,6 +3071,9 @@ func ParsePutFirewallConfigResponse(rsp *http.Response) (*PutFirewallConfigRespo
 		break // No content-type
 
 	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
 		break // No content-type
 
 	case rsp.StatusCode == 410:
@@ -2472,6 +4315,9 @@ func ParseUpdateTeamFirewallConfigResponse(rsp *http.Response) (*UpdateTeamFirew
 	case rsp.StatusCode == 404:
 		break // No content-type
 
+	case rsp.StatusCode == 409:
+		break // No content-type
+
 	case rsp.StatusCode == 410:
 		break // No content-type
 
@@ -2651,6 +4497,9 @@ func ParsePutTeamFirewallConfigResponse(rsp *http.Response) (*PutTeamFirewallCon
 		break // No content-type
 
 	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
 		break // No content-type
 
 	case rsp.StatusCode == 410:
@@ -2878,6 +4727,9 @@ func ParseDeleteTeamFirewallConfigResponse(rsp *http.Response) (*DeleteTeamFirew
 		break // No content-type
 
 	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
 		break // No content-type
 
 	case rsp.StatusCode == 410:
@@ -3230,6 +5082,9 @@ func ParseModifyTeamFirewallConfigDraftResponse(rsp *http.Response) (*ModifyTeam
 		break // No content-type
 
 	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
 		break // No content-type
 
 	case rsp.StatusCode == 410:
@@ -9556,6 +11411,9 @@ func ParseCreateProjectResponse(rsp *http.Response) (*CreateProjectResponse, err
 
 				// KmsProjectGrant Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				KmsProjectGrant *[]ACLAction `json:"kmsProjectGrant,omitempty"`
+
+				// KmsSignature Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
+				KmsSignature *[]ACLAction `json:"kmsSignature,omitempty"`
 
 				// LogDrain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
 				LogDrain *[]ACLAction `json:"logDrain,omitempty"`
@@ -18150,1866 +20008,6 @@ func ParseGetDomainVerificationRecordResponse(rsp *http.Response) (*GetDomainVer
 		break // No content-type
 
 	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteProjectResponse parses an HTTP response from a DeleteProjectWithResponse call
-func ParseDeleteProjectResponse(rsp *http.Response) (*DeleteProjectResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteProjectResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetProjectResponse parses an HTTP response from a GetProjectWithResponse call
-func ParseGetProjectResponse(rsp *http.Response) (*GetProjectResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetProjectResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			AccountId string `json:"accountId"`
-			Alias     []struct {
-				ConfiguredBy        *GetProject200JSONResponseBodyAliasConfiguredBy `json:"configuredBy,omitempty"`
-				ConfiguredChangedAt *float32                                        `json:"configuredChangedAt,omitempty"`
-				CreatedAt           *float32                                        `json:"createdAt,omitempty"`
-				Deployment          *struct {
-					Alias         *[]string                                                     `json:"alias,omitempty"`
-					AliasAssigned *GetProject200JSONResponseBody_Alias_Deployment_AliasAssigned `json:"aliasAssigned,omitempty"`
-					AliasError    *struct {
-						Code    string `json:"code"`
-						Message string `json:"message"`
-					} `json:"aliasError,omitempty"`
-					AliasFinal       *string   `json:"aliasFinal,omitempty"`
-					AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-					BranchMatcher    *struct {
-						// Pattern The pattern to match against branch names
-						Pattern string `json:"pattern"`
-
-						// Type The type of matching to perform
-						Type GetProject200JSONResponseBodyAliasDeploymentBranchMatcherType `json:"type"`
-					} `json:"branchMatcher,omitempty"`
-					BuildingAt *float32 `json:"buildingAt,omitempty"`
-					Builds     *[]struct {
-						Dest *string `json:"dest,omitempty"`
-						Src  *string `json:"src,omitempty"`
-						Use  string  `json:"use"`
-					} `json:"builds,omitempty"`
-					ChecksConclusion       *GetProject200JSONResponseBodyAliasDeploymentChecksConclusion     `json:"checksConclusion,omitempty"`
-					ChecksState            *GetProject200JSONResponseBodyAliasDeploymentChecksState          `json:"checksState,omitempty"`
-					ConnectBuildsEnabled   *GetProject200JSONResponseBodyAliasDeploymentConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-					ConnectConfigurationId *string                                                           `json:"connectConfigurationId,omitempty"`
-					CreatedAt              float32                                                           `json:"createdAt"`
-					CreatedIn              string                                                            `json:"createdIn"`
-					Creator                *struct {
-						Email       string  `json:"email"`
-						GithubLogin *string `json:"githubLogin,omitempty"`
-						GitlabLogin *string `json:"gitlabLogin,omitempty"`
-						Uid         string  `json:"uid"`
-						Username    string  `json:"username"`
-					} `json:"creator"`
-					DeletedAt          *float32                                            `json:"deletedAt,omitempty"`
-					DeploymentHostname string                                              `json:"deploymentHostname"`
-					Forced             *GetProject200JSONResponseBodyAliasDeploymentForced `json:"forced,omitempty"`
-					Id                 string                                              `json:"id"`
-					Meta               *map[string]string                                  `json:"meta,omitempty"`
-					MonorepoManager    *string                                             `json:"monorepoManager,omitempty"`
-					Name               string                                              `json:"name"`
-					OidcTokenClaims    *struct {
-						Aud                 string    `json:"aud"`
-						CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-						DeploymentId        *string   `json:"deployment_id,omitempty"`
-						Environment         string    `json:"environment"`
-						Iss                 string    `json:"iss"`
-						MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-						Owner               string    `json:"owner"`
-						OwnerId             string    `json:"owner_id"`
-						Plan                *string   `json:"plan,omitempty"`
-						Project             string    `json:"project"`
-						ProjectId           string    `json:"project_id"`
-						ProjectTier         *string   `json:"project_tier,omitempty"`
-						Scope               string    `json:"scope"`
-						Sub                 string    `json:"sub"`
-					} `json:"oidcTokenClaims,omitempty"`
-					Plan GetProject200JSONResponseBodyAliasDeploymentPlan `json:"plan"`
-
-					// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-					//
-					// Example: false
-					PreviewCommentsEnabled *GetProject200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-					Private                GetProject200JSONResponseBodyAliasDeploymentPrivate                 `json:"private"`
-					ReadyAt                *float32                                                            `json:"readyAt,omitempty"`
-					ReadyState             GetProject200JSONResponseBodyAliasDeploymentReadyState              `json:"readyState"`
-					ReadySubstate          *GetProject200JSONResponseBodyAliasDeploymentReadySubstate          `json:"readySubstate,omitempty"`
-					RequestedAt            *float32                                                            `json:"requestedAt,omitempty"`
-					Target                 *string                                                             `json:"target,omitempty"`
-					TeamId                 *string                                                             `json:"teamId,omitempty"`
-					Type                   GetProject200JSONResponseBodyAliasDeploymentType                    `json:"type"`
-					Url                    string                                                              `json:"url"`
-
-					// UserId Present for user creators; omitted for app/integration/system creators.
-					UserId    *string                                                `json:"userId,omitempty"`
-					WithCache *GetProject200JSONResponseBodyAliasDeploymentWithCache `json:"withCache,omitempty"`
-				} `json:"deployment"`
-				Domain             string                                                `json:"domain"`
-				Environment        GetProject200JSONResponseBodyAliasEnvironment         `json:"environment"`
-				GitBranch          *string                                               `json:"gitBranch,omitempty"`
-				Redirect           *string                                               `json:"redirect,omitempty"`
-				RedirectStatusCode *GetProject200JSONResponseBodyAliasRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-				Target             GetProject200JSONResponseBodyAliasTarget              `json:"target"`
-			} `json:"alias"`
-			Analytics *struct {
-				CanceledAt          *float32 `json:"canceledAt,omitempty"`
-				DisabledAt          float32  `json:"disabledAt"`
-				EnabledAt           float32  `json:"enabledAt"`
-				Id                  string   `json:"id"`
-				PaidAt              *float32 `json:"paidAt,omitempty"`
-				SampleRatePercent   *float32 `json:"sampleRatePercent,omitempty"`
-				SpendLimitInDollars *float32 `json:"spendLimitInDollars,omitempty"`
-			} `json:"analytics,omitempty"`
-			AppliedCve55182Migration         *GetProject200JSONResponseBodyAppliedCve55182Migration `json:"appliedCve55182Migration,omitempty"`
-			AutoAssignCustomDomains          *GetProject200JSONResponseBodyAutoAssignCustomDomains  `json:"autoAssignCustomDomains,omitempty"`
-			AutoAssignCustomDomainsUpdatedBy *string                                                `json:"autoAssignCustomDomainsUpdatedBy,omitempty"`
-			AutoExposeSystemEnvs             *GetProject200JSONResponseBodyAutoExposeSystemEnvs     `json:"autoExposeSystemEnvs,omitempty"`
-			Avatar                           *string                                                `json:"avatar,omitempty"`
-			AvatarDarkMode                   *string                                                `json:"avatarDarkMode,omitempty"`
-			Blobs                            *struct {
-				// IsDefaultApp Marks the team-level, Vercel-managed default blob project (`vercel-blob-default-project`) that orphan blob stores are scoped to when connected without an explicit project. Set only by internal storage flows and immutable after creation — guards rely on it to protect the connected stores from being lost when the project is deleted or transferred.
-				IsDefaultApp *GetProject200JSONResponseBodyBlobsIsDefaultApp `json:"isDefaultApp,omitempty"`
-			} `json:"blobs,omitempty"`
-			BuildCommand                *string                                            `json:"buildCommand,omitempty"`
-			CommandForIgnoringBuildStep *string                                            `json:"commandForIgnoringBuildStep,omitempty"`
-			ConcurrencyBucketName       *string                                            `json:"concurrencyBucketName,omitempty"`
-			ConnectBuildsEnabled        *GetProject200JSONResponseBodyConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-			ConnectConfigurationId      *string                                            `json:"connectConfigurationId,omitempty"`
-			ConnectConfigurations       *[]struct {
-				Aws *struct {
-					SecurityGroupId *string  `json:"securityGroupId,omitempty"`
-					SubnetIds       []string `json:"subnetIds"`
-				} `json:"aws,omitempty"`
-				BuildsEnabled          GetProject200JSONResponseBodyConnectConfigurationsBuildsEnabled `json:"buildsEnabled"`
-				ConnectConfigurationId string                                                          `json:"connectConfigurationId"`
-				CreatedAt              float32                                                         `json:"createdAt"`
-				Dc                     *string                                                         `json:"dc,omitempty"`
-				EnvId                  GetProject200JSONResponseBody_ConnectConfigurations_EnvId       `json:"envId"`
-				Passive                GetProject200JSONResponseBodyConnectConfigurationsPassive       `json:"passive"`
-				UpdatedAt              float32                                                         `json:"updatedAt"`
-			} `json:"connectConfigurations,omitempty"`
-			CreatedAt *float32                               `json:"createdAt,omitempty"`
-			Creator   *GetProject200JSONResponseBody_Creator `json:"creator,omitempty"`
-			Crons     *struct {
-				Definitions []struct {
-					// Description A human-readable description of what this cron job does.
-					Description *string `json:"description,omitempty"`
-
-					// Host The hostname that should be used.
-					//
-					// Example: vercel.com
-					Host string `json:"host"`
-
-					// HostInferred Whether the host was inferred from the production deployment URL rather than explicitly provided.
-					HostInferred *GetProject200JSONResponseBodyCronsDefinitionsHostInferred `json:"hostInferred,omitempty"`
-
-					// Path The path that should be called for the cronjob.
-					//
-					// Example: /api/crons/sync-something?hello=world
-					Path string `json:"path"`
-
-					// Schedule The cron expression.
-					//
-					// Example: 0 0 * * *
-					Schedule string `json:"schedule"`
-
-					// Source The origin of this definition. 'api' means created via the API. Undefined means it originated from a deployment (vercel.json).
-					Source *GetProject200JSONResponseBodyCronsDefinitionsSource `json:"source,omitempty"`
-				} `json:"definitions"`
-
-				// DeploymentId The ID of the Deployment from which the definitions originated.
-				DeploymentId *string `json:"deploymentId"`
-
-				// DisabledAt The time the feature was disabled for this project.
-				DisabledAt *float32 `json:"disabledAt"`
-
-				// EnabledAt The time the feature was enabled for this project. Note: It enables automatically with the first Deployment that outputs cronjobs.
-				EnabledAt float32 `json:"enabledAt"`
-				UpdatedAt float32 `json:"updatedAt"`
-			} `json:"crons,omitempty"`
-			CustomEnvironments *[]struct {
-				// BranchMatcher Configuration for matching git branches to this environment
-				BranchMatcher *struct {
-					// Pattern The pattern to match against branch names
-					Pattern string `json:"pattern"`
-
-					// Type The type of matching to perform
-					Type GetProject200JSONResponseBodyCustomEnvironmentsBranchMatcherType `json:"type"`
-				} `json:"branchMatcher,omitempty"`
-
-				// CreatedAt Timestamp when the environment was created
-				CreatedAt float32 `json:"createdAt"`
-
-				// CurrentDeploymentAliases List of aliases for the current deployment
-				CurrentDeploymentAliases *[]string `json:"currentDeploymentAliases,omitempty"`
-
-				// Description Optional description of the environment's purpose
-				Description *string `json:"description,omitempty"`
-
-				// Domains List of domains associated with this environment
-				Domains *[]struct {
-					ApexName            string                                                                    `json:"apexName"`
-					CreatedAt           *float32                                                                  `json:"createdAt,omitempty"`
-					CustomEnvironmentId *string                                                                   `json:"customEnvironmentId,omitempty"`
-					GitBranch           *string                                                                   `json:"gitBranch,omitempty"`
-					Name                string                                                                    `json:"name"`
-					ProjectId           string                                                                    `json:"projectId"`
-					Redirect            *string                                                                   `json:"redirect,omitempty"`
-					RedirectStatusCode  *GetProject200JSONResponseBodyCustomEnvironmentsDomainsRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-					UpdatedAt           *float32                                                                  `json:"updatedAt,omitempty"`
-
-					// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
-					Verification *[]struct {
-						Domain string `json:"domain"`
-						Reason string `json:"reason"`
-						Type   string `json:"type"`
-						Value  string `json:"value"`
-					} `json:"verification,omitempty"`
-
-					// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
-					Verified GetProject200JSONResponseBodyCustomEnvironmentsDomainsVerified `json:"verified"`
-				} `json:"domains,omitempty"`
-
-				// Id Unique identifier for the custom environment (format: env_*)
-				Id string `json:"id"`
-
-				// Slug URL-friendly name of the environment
-				Slug string `json:"slug"`
-
-				// Type The type of environment (production, preview, or development)
-				Type GetProject200JSONResponseBodyCustomEnvironmentsType `json:"type"`
-
-				// UpdatedAt Timestamp when the environment was last updated
-				UpdatedAt float32 `json:"updatedAt"`
-			} `json:"customEnvironments,omitempty"`
-			CustomerSupportCodeVisibility *GetProject200JSONResponseBodyCustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
-			DataCache                     *struct {
-				StorageSizeBytes *float32                                           `json:"storageSizeBytes,omitempty"`
-				Unlimited        *GetProject200JSONResponseBodyDataCacheUnlimited   `json:"unlimited,omitempty"`
-				UserDisabled     GetProject200JSONResponseBodyDataCacheUserDisabled `json:"userDisabled"`
-			} `json:"dataCache,omitempty"`
-
-			// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
-			DefaultResourceConfig struct {
-				BuildMachineElasticLastUpdated *float32                                                                     `json:"buildMachineElasticLastUpdated,omitempty"`
-				BuildMachineElasticReason      *GetProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
-				BuildMachineElasticTransition  *struct {
-					AlgorithmVersion string                                                                                   `json:"algorithmVersion"`
-					At               float32                                                                                  `json:"at"`
-					Direction        GetProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticTransitionDirection `json:"direction"`
-				} `json:"buildMachineElasticTransition,omitempty"`
-				BuildMachineSelection *GetProject200JSONResponseBodyDefaultResourceConfigBuildMachineSelection `json:"buildMachineSelection,omitempty"`
-				BuildMachineType      *GetProject200JSONResponseBodyDefaultResourceConfigBuildMachineType      `json:"buildMachineType,omitempty"`
-				BuildQueue            *struct {
-					Configuration *GetProject200JSONResponseBodyDefaultResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-				} `json:"buildQueue,omitempty"`
-				ElasticBuildMachine        *GetProject200JSONResponseBody_DefaultResourceConfig_ElasticBuildMachine      `json:"elasticBuildMachine,omitempty"`
-				ElasticConcurrencyEnabled  *GetProject200JSONResponseBodyDefaultResourceConfigElasticConcurrencyEnabled  `json:"elasticConcurrencyEnabled,omitempty"`
-				EnableFunctionsBeta        *GetProject200JSONResponseBodyDefaultResourceConfigEnableFunctionsBeta        `json:"enableFunctionsBeta,omitempty"`
-				Fluid                      *GetProject200JSONResponseBodyDefaultResourceConfigFluid                      `json:"fluid,omitempty"`
-				FunctionDefaultMemoryType  *GetProject200JSONResponseBodyDefaultResourceConfigFunctionDefaultMemoryType  `json:"functionDefaultMemoryType,omitempty"`
-				FunctionDefaultRegions     []string                                                                      `json:"functionDefaultRegions"`
-				FunctionDefaultTimeout     *float32                                                                      `json:"functionDefaultTimeout,omitempty"`
-				FunctionZeroConfigFailover *GetProject200JSONResponseBodyDefaultResourceConfigFunctionZeroConfigFailover `json:"functionZeroConfigFailover,omitempty"`
-				IsNSNBDisabled             *GetProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
-			} `json:"defaultResourceConfig"`
-
-			// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
-			DeploymentExpiration struct {
-				// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
-				DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
-
-				// ExpirationDays Number of days to keep non-production deployments (mostly preview deployments) before soft deletion.
-				ExpirationDays *float32 `json:"expirationDays,omitempty"`
-
-				// ExpirationDaysCanceled Number of days to keep canceled deployments before soft deletion.
-				ExpirationDaysCanceled *float32 `json:"expirationDaysCanceled,omitempty"`
-
-				// ExpirationDaysErrored Number of days to keep errored deployments before soft deletion.
-				ExpirationDaysErrored *float32 `json:"expirationDaysErrored,omitempty"`
-
-				// ExpirationDaysProduction Number of days to keep production deployments before soft deletion.
-				ExpirationDaysProduction *float32 `json:"expirationDaysProduction,omitempty"`
-			} `json:"deploymentExpiration"`
-
-			// DeploymentPolicy Project shape. `null` on a rule list clears the project's override for that rule type (fall back to team for every env); omitting is equivalent. Setting `deploymentPolicy` itself to `null` clears every override at once. Kept structurally distinct from {@link TeamDeploymentPolicy} so the two storage locations don't share a type by accident.
-			DeploymentPolicy *struct {
-				DeploymentSources *[]struct {
-					Enabled      GetProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesEnabled                `json:"enabled"`
-					Environments []GetProject200JSONResponseBody_DeploymentPolicy_DeploymentSources_Environments_Item `json:"environments"`
-					Sources      []GetProject200JSONResponseBodyDeploymentPolicyDeploymentSourcesSources              `json:"sources"`
-				} `json:"deploymentSources,omitempty"`
-				GitSources *[]struct {
-					Enabled      GetProject200JSONResponseBodyDeploymentPolicyGitSourcesEnabled                `json:"enabled"`
-					Environments []GetProject200JSONResponseBody_DeploymentPolicy_GitSources_Environments_Item `json:"environments"`
-					Sources      []GetProject200JSONResponseBody_DeploymentPolicy_GitSources_Sources_Item      `json:"sources"`
-				} `json:"gitSources,omitempty"`
-			} `json:"deploymentPolicy,omitempty"`
-			DevCommand       *string                                       `json:"devCommand,omitempty"`
-			DirectoryListing GetProject200JSONResponseBodyDirectoryListing `json:"directoryListing"`
-			DismissedToasts  *[]struct {
-				Action      GetProject200JSONResponseBodyDismissedToastsAction   `json:"action"`
-				DismissedAt float32                                              `json:"dismissedAt"`
-				Key         string                                               `json:"key"`
-				Value       *GetProject200JSONResponseBody_DismissedToasts_Value `json:"value"`
-			} `json:"dismissedToasts,omitempty"`
-			EnableAffectedProjectsDeployments *GetProject200JSONResponseBodyEnableAffectedProjectsDeployments `json:"enableAffectedProjectsDeployments,omitempty"`
-			EnableExternalRewriteCaching      *GetProject200JSONResponseBodyEnableExternalRewriteCaching      `json:"enableExternalRewriteCaching,omitempty"`
-			EnablePreviewFeedback             *GetProject200JSONResponseBodyEnablePreviewFeedback             `json:"enablePreviewFeedback,omitempty"`
-			EnableProductionFeedback          *GetProject200JSONResponseBodyEnableProductionFeedback          `json:"enableProductionFeedback,omitempty"`
-			Env                               *[]struct {
-				Comment              *string                                        `json:"comment,omitempty"`
-				ConfigurationId      *string                                        `json:"configurationId,omitempty"`
-				ContentHint          *GetProject200JSONResponseBody_Env_ContentHint `json:"contentHint,omitempty"`
-				CreatedAt            *float32                                       `json:"createdAt,omitempty"`
-				CreatedBy            *string                                        `json:"createdBy,omitempty"`
-				CustomEnvironmentIds *[]string                                      `json:"customEnvironmentIds,omitempty"`
-				Decrypted            *GetProject200JSONResponseBodyEnvDecrypted     `json:"decrypted,omitempty"`
-				EdgeConfigId         *string                                        `json:"edgeConfigId,omitempty"`
-				EdgeConfigTokenId    *string                                        `json:"edgeConfigTokenId,omitempty"`
-				GitBranch            *string                                        `json:"gitBranch,omitempty"`
-				Id                   *string                                        `json:"id,omitempty"`
-
-				// InternalContentHint Similar to `contentHints`, but should not be exposed to the user.
-				InternalContentHint *struct {
-					// EncryptedValue Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
-					EncryptedValue string                                                  `json:"encryptedValue"`
-					Type           GetProject200JSONResponseBodyEnvInternalContentHintType `json:"type"`
-				} `json:"internalContentHint,omitempty"`
-				Key string `json:"key"`
-
-				// LegacyValue Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
-				LegacyValue *string `json:"legacyValue,omitempty"`
-
-				// SunsetSecretId This is used to identify variables that have been migrated from type secret to sensitive.
-				SunsetSecretId *string                                   `json:"sunsetSecretId,omitempty"`
-				Target         *GetProject200JSONResponseBody_Env_Target `json:"target,omitempty"`
-				Type           GetProject200JSONResponseBodyEnvType      `json:"type"`
-				UpdatedAt      *float32                                  `json:"updatedAt,omitempty"`
-				UpdatedBy      *string                                   `json:"updatedBy,omitempty"`
-				Value          string                                    `json:"value"`
-
-				// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
-				Visibility *GetProject200JSONResponseBodyEnvVisibility `json:"visibility,omitempty"`
-				VsmValue   *string                                     `json:"vsmValue,omitempty"`
-			} `json:"env,omitempty"`
-			Expiration *GetProject200JSONResponseBody_Expiration `json:"expiration,omitempty"`
-			Features   *struct {
-				WebAnalytics *GetProject200JSONResponseBodyFeaturesWebAnalytics `json:"webAnalytics,omitempty"`
-			} `json:"features,omitempty"`
-			Framework   *GetProject200JSONResponseBodyFramework `json:"framework,omitempty"`
-			GitComments *struct {
-				// OnCommit Whether the Vercel bot should comment on commits
-				OnCommit GetProject200JSONResponseBodyGitCommentsOnCommit `json:"onCommit"`
-
-				// OnPullRequest Whether the Vercel bot should comment on PRs
-				OnPullRequest GetProject200JSONResponseBodyGitCommentsOnPullRequest `json:"onPullRequest"`
-			} `json:"gitComments,omitempty"`
-			GitForkProtection  *GetProject200JSONResponseBodyGitForkProtection `json:"gitForkProtection,omitempty"`
-			GitLFS             *GetProject200JSONResponseBodyGitLFS            `json:"gitLFS,omitempty"`
-			GitProviderOptions *struct {
-				// ConsolidatedGitCommitStatus Configuration for consolidated git commit status reporting. When enabled, Vercel will post a single consolidated commit status instead of individual statuses for each deployment.
-				ConsolidatedGitCommitStatus *struct {
-					// Enabled Whether consolidated commit status is enabled.
-					Enabled GetProject200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusEnabled `json:"enabled"`
-
-					// PropagateFailures Whether to propagate individual deployment failures to the consolidated status.
-					PropagateFailures GetProject200JSONResponseBodyGitProviderOptionsConsolidatedGitCommitStatusPropagateFailures `json:"propagateFailures"`
-				} `json:"consolidatedGitCommitStatus,omitempty"`
-
-				// CreateDeployments Whether the Vercel bot should automatically create GitHub deployments https://docs.github.com/en/rest/deployments/deployments#about-deployments NOTE: repository-dispatch events should be used instead
-				CreateDeployments GetProject200JSONResponseBodyGitProviderOptionsCreateDeployments `json:"createDeployments"`
-
-				// DisableRepositoryDispatchEvents Whether the Vercel bot should not automatically create GitHub repository-dispatch events on deployment events. https://vercel.com/docs/git/vercel-for-github#repository-dispatch-events - `true`: disable repository-dispatch events for this project (explicit override of the team setting). - `false`: enable repository-dispatch events for this project (explicit override of the team setting). - absent: inherit from `team.disableRepositoryDispatchEvents`.
-				DisableRepositoryDispatchEvents *GetProject200JSONResponseBodyGitProviderOptionsDisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents,omitempty"`
-
-				// GitCommitStatus Whether Vercel should post commit statuses for this project. When omitted, commit statuses remain enabled.
-				GitCommitStatus *GetProject200JSONResponseBodyGitProviderOptionsGitCommitStatus `json:"gitCommitStatus,omitempty"`
-
-				// RequireVerifiedCommits Whether the project requires commits to be signed & verified before deployments will be created. - `true`: require verified commits for this project (explicit override of the team setting). - `false`: do not require verified commits (explicit override of the team setting). - absent: inherit from `team.requireVerifiedCommits`.
-				RequireVerifiedCommits *GetProject200JSONResponseBodyGitProviderOptionsRequireVerifiedCommits `json:"requireVerifiedCommits,omitempty"`
-			} `json:"gitProviderOptions,omitempty"`
-			HasActiveBranches *GetProject200JSONResponseBodyHasActiveBranches `json:"hasActiveBranches,omitempty"`
-			HasDeployments    *GetProject200JSONResponseBodyHasDeployments    `json:"hasDeployments,omitempty"`
-			Id                string                                          `json:"id"`
-			InstallCommand    *string                                         `json:"installCommand,omitempty"`
-			Integrations      *[]struct {
-				// InstallationId The integration installation ID.
-				//
-				// Example: icfg_3bwCLgxL8qt5kjRLcv2Dit7F
-				InstallationId string `json:"installationId"`
-
-				// Resources The list of the installation resources connected to the project.
-				Resources *[]struct {
-					ExternalResourceId string `json:"externalResourceId"`
-				} `json:"resources,omitempty"`
-			} `json:"integrations,omitempty"`
-			InternalRoutes *[]GetProject200JSONResponseBody_InternalRoutes_Item `json:"internalRoutes,omitempty"`
-			IpBuckets      *[]struct {
-				Bucket       string                                         `json:"bucket"`
-				Default      *GetProject200JSONResponseBodyIpBucketsDefault `json:"default,omitempty"`
-				SupportUntil *float32                                       `json:"supportUntil,omitempty"`
-			} `json:"ipBuckets,omitempty"`
-			Jobs *struct {
-				FlagDefinitionsPresent *struct {
-					Targets []string `json:"targets"`
-				} `json:"flag-definitions-present,omitempty"`
-				HealthCheck *struct {
-					Targets []string `json:"targets"`
-				} `json:"health-check,omitempty"`
-				Lint *struct {
-					Targets []string `json:"targets"`
-				} `json:"lint,omitempty"`
-				MfeConfigPresent *struct {
-					Targets []string `json:"targets"`
-				} `json:"mfe-config-present,omitempty"`
-				Typecheck *struct {
-					Targets []string `json:"targets"`
-				} `json:"typecheck,omitempty"`
-			} `json:"jobs,omitempty"`
-
-			// LastAliasRequest The last promote or rollback request for the project and its job status. Only populated by `GET /v9/projects/{idOrName}` when called with `rollbackInfo=true`; `null` in every other response, even if a request exists.
-			LastAliasRequest *struct {
-				FromDeploymentId *string `json:"fromDeploymentId"`
-
-				// FromRollingReleaseId If rolling back from a rolling release, fromDeploymentId captures the "base" of that rolling release, and fromRollingReleaseId captures the "target" of that rolling release.
-				FromRollingReleaseId *string                                                `json:"fromRollingReleaseId,omitempty"`
-				JobStatus            GetProject200JSONResponseBodyLastAliasRequestJobStatus `json:"jobStatus"`
-				RequestedAt          float32                                                `json:"requestedAt"`
-				ToDeploymentId       string                                                 `json:"toDeploymentId"`
-				Type                 GetProject200JSONResponseBodyLastAliasRequestType      `json:"type"`
-			} `json:"lastAliasRequest,omitempty"`
-
-			// LastRollbackTarget Legacy mirror of `lastAliasRequest` without `type`, kept for CLI compatibility. Only populated by `GET /v9/projects/{idOrName}` when called with `rollbackInfo=true`; `null` in every other response.
-			LastRollbackTarget *map[string]interface{} `json:"lastRollbackTarget,omitempty"`
-			LatestDeployments  *[]struct {
-				Alias         *[]string                                                      `json:"alias,omitempty"`
-				AliasAssigned *GetProject200JSONResponseBody_LatestDeployments_AliasAssigned `json:"aliasAssigned,omitempty"`
-				AliasError    *struct {
-					Code    string `json:"code"`
-					Message string `json:"message"`
-				} `json:"aliasError,omitempty"`
-				AliasFinal       *string   `json:"aliasFinal,omitempty"`
-				AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-				BranchMatcher    *struct {
-					// Pattern The pattern to match against branch names
-					Pattern string `json:"pattern"`
-
-					// Type The type of matching to perform
-					Type GetProject200JSONResponseBodyLatestDeploymentsBranchMatcherType `json:"type"`
-				} `json:"branchMatcher,omitempty"`
-				BuildingAt *float32 `json:"buildingAt,omitempty"`
-				Builds     *[]struct {
-					Dest *string `json:"dest,omitempty"`
-					Src  *string `json:"src,omitempty"`
-					Use  string  `json:"use"`
-				} `json:"builds,omitempty"`
-				ChecksConclusion       *GetProject200JSONResponseBodyLatestDeploymentsChecksConclusion     `json:"checksConclusion,omitempty"`
-				ChecksState            *GetProject200JSONResponseBodyLatestDeploymentsChecksState          `json:"checksState,omitempty"`
-				ConnectBuildsEnabled   *GetProject200JSONResponseBodyLatestDeploymentsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-				ConnectConfigurationId *string                                                             `json:"connectConfigurationId,omitempty"`
-				CreatedAt              float32                                                             `json:"createdAt"`
-				CreatedIn              string                                                              `json:"createdIn"`
-				Creator                *struct {
-					Email       string  `json:"email"`
-					GithubLogin *string `json:"githubLogin,omitempty"`
-					GitlabLogin *string `json:"gitlabLogin,omitempty"`
-					Uid         string  `json:"uid"`
-					Username    string  `json:"username"`
-				} `json:"creator"`
-				DeletedAt          *float32                                              `json:"deletedAt,omitempty"`
-				DeploymentHostname string                                                `json:"deploymentHostname"`
-				Forced             *GetProject200JSONResponseBodyLatestDeploymentsForced `json:"forced,omitempty"`
-				Id                 string                                                `json:"id"`
-				Meta               *map[string]string                                    `json:"meta,omitempty"`
-				MonorepoManager    *string                                               `json:"monorepoManager,omitempty"`
-				Name               string                                                `json:"name"`
-				OidcTokenClaims    *struct {
-					Aud                 string    `json:"aud"`
-					CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-					DeploymentId        *string   `json:"deployment_id,omitempty"`
-					Environment         string    `json:"environment"`
-					Iss                 string    `json:"iss"`
-					MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-					Owner               string    `json:"owner"`
-					OwnerId             string    `json:"owner_id"`
-					Plan                *string   `json:"plan,omitempty"`
-					Project             string    `json:"project"`
-					ProjectId           string    `json:"project_id"`
-					ProjectTier         *string   `json:"project_tier,omitempty"`
-					Scope               string    `json:"scope"`
-					Sub                 string    `json:"sub"`
-				} `json:"oidcTokenClaims,omitempty"`
-				Plan GetProject200JSONResponseBodyLatestDeploymentsPlan `json:"plan"`
-
-				// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-				//
-				// Example: false
-				PreviewCommentsEnabled *GetProject200JSONResponseBodyLatestDeploymentsPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-				Private                GetProject200JSONResponseBodyLatestDeploymentsPrivate                 `json:"private"`
-				ReadyAt                *float32                                                              `json:"readyAt,omitempty"`
-				ReadyState             GetProject200JSONResponseBodyLatestDeploymentsReadyState              `json:"readyState"`
-				ReadySubstate          *GetProject200JSONResponseBodyLatestDeploymentsReadySubstate          `json:"readySubstate,omitempty"`
-				RequestedAt            *float32                                                              `json:"requestedAt,omitempty"`
-				Target                 *string                                                               `json:"target,omitempty"`
-				TeamId                 *string                                                               `json:"teamId,omitempty"`
-				Type                   GetProject200JSONResponseBodyLatestDeploymentsType                    `json:"type"`
-				Url                    string                                                                `json:"url"`
-
-				// UserId Present for user creators; omitted for app/integration/system creators.
-				UserId    *string                                                  `json:"userId,omitempty"`
-				WithCache *GetProject200JSONResponseBodyLatestDeploymentsWithCache `json:"withCache,omitempty"`
-			} `json:"latestDeployments,omitempty"`
-			Link            *GetProject200JSONResponseBody_Link           `json:"link,omitempty"`
-			Live            *GetProject200JSONResponseBodyLive            `json:"live,omitempty"`
-			Microfrontends  *GetProject200JSONResponseBody_Microfrontends `json:"microfrontends,omitempty"`
-			Name            string                                        `json:"name"`
-			NodeVersion     GetProject200JSONResponseBodyNodeVersion      `json:"nodeVersion"`
-			OidcTokenConfig *struct {
-				// Enabled Whether or not to generate OpenID Connect JSON Web Tokens.
-				Enabled *GetProject200JSONResponseBodyOidcTokenConfigEnabled `json:"enabled,omitempty"`
-
-				// IssuerMode - team: `https://oidc.vercel.com/[team_slug]` - global: `https://oidc.vercel.com`
-				IssuerMode *GetProject200JSONResponseBodyOidcTokenConfigIssuerMode `json:"issuerMode,omitempty"`
-			} `json:"oidcTokenConfig,omitempty"`
-			OptionsAllowlist *struct {
-				Paths []struct {
-					Value string `json:"value"`
-				} `json:"paths"`
-			} `json:"optionsAllowlist,omitempty"`
-			OutputDirectory               *string `json:"outputDirectory,omitempty"`
-			PassiveConnectConfigurationId *string `json:"passiveConnectConfigurationId,omitempty"`
-			Passport                      *struct {
-				ConnectorId    string                                              `json:"connectorId"`
-				DeploymentType GetProject200JSONResponseBodyPassportDeploymentType `json:"deploymentType"`
-			} `json:"passport,omitempty"`
-
-			// PasswordProtection Password protection settings returned without the secret password hash.
-			PasswordProtection *struct {
-				DeploymentType GetProject200JSONResponseBodyPasswordProtectionDeploymentType `json:"deploymentType"`
-			} `json:"passwordProtection,omitempty"`
-			Paused *GetProject200JSONResponseBodyPaused `json:"paused,omitempty"`
-
-			// Permissions Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-			Permissions *struct {
-				// Monitoring Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Monitoring *[]ACLAction `json:"Monitoring,omitempty"`
-
-				// NotificationMonitoringAlert Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationMonitoringAlert *[]ACLAction `json:"NotificationMonitoringAlert,omitempty"`
-
-				// AccessGroup Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AccessGroup *[]ACLAction `json:"accessGroup,omitempty"`
-
-				// Agent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Agent *[]ACLAction `json:"agent,omitempty"`
-
-				// AiGatewayApiKey Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayApiKey *[]ACLAction `json:"aiGatewayApiKey,omitempty"`
-
-				// AiGatewayApiKeyBypassAll Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayApiKeyBypassAll *[]ACLAction `json:"aiGatewayApiKeyBypassAll,omitempty"`
-
-				// AiGatewayApiKeyOwnedBySelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayApiKeyOwnedBySelf *[]ACLAction `json:"aiGatewayApiKeyOwnedBySelf,omitempty"`
-
-				// AiGatewayApiKeySpendAttribution Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayApiKeySpendAttribution *[]ACLAction `json:"aiGatewayApiKeySpendAttribution,omitempty"`
-
-				// AiGatewayApiKeyZdrExemption Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayApiKeyZdrExemption *[]ACLAction `json:"aiGatewayApiKeyZdrExemption,omitempty"`
-
-				// AiGatewayBudget Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayBudget *[]ACLAction `json:"aiGatewayBudget,omitempty"`
-
-				// AiGatewayBudgetOwnedBySelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayBudgetOwnedBySelf *[]ACLAction `json:"aiGatewayBudgetOwnedBySelf,omitempty"`
-
-				// AiGatewayByokCredentials Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayByokCredentials *[]ACLAction `json:"aiGatewayByokCredentials,omitempty"`
-
-				// AiGatewayCredits Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayCredits *[]ACLAction `json:"aiGatewayCredits,omitempty"`
-
-				// AiGatewayGuardrails Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayGuardrails *[]ACLAction `json:"aiGatewayGuardrails,omitempty"`
-
-				// AiGatewayPrivateModels Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayPrivateModels *[]ACLAction `json:"aiGatewayPrivateModels,omitempty"`
-
-				// AiGatewayRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayRules *[]ACLAction `json:"aiGatewayRules,omitempty"`
-
-				// AiGatewaySettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewaySettings *[]ACLAction `json:"aiGatewaySettings,omitempty"`
-
-				// AiGatewayTranscripts Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayTranscripts *[]ACLAction `json:"aiGatewayTranscripts,omitempty"`
-
-				// AiGatewayTranscriptsSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayTranscriptsSettings *[]ACLAction `json:"aiGatewayTranscriptsSettings,omitempty"`
-
-				// AiGatewayUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayUsage *[]ACLAction `json:"aiGatewayUsage,omitempty"`
-
-				// AiGatewayVirtualModelConfigs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiGatewayVirtualModelConfigs *[]ACLAction `json:"aiGatewayVirtualModelConfigs,omitempty"`
-
-				// AiTranscriptsFromSelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiTranscriptsFromSelf *[]ACLAction `json:"aiTranscriptsFromSelf,omitempty"`
-
-				// AiTranscriptsFromTeam Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AiTranscriptsFromTeam *[]ACLAction `json:"aiTranscriptsFromTeam,omitempty"`
-
-				// AlertRules Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AlertRules *[]ACLAction `json:"alertRules,omitempty"`
-
-				// Alerts Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Alerts *[]ACLAction `json:"alerts,omitempty"`
-
-				// AliasGlobal Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AliasGlobal *[]ACLAction `json:"aliasGlobal,omitempty"`
-
-				// AliasProject Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AliasProject *[]ACLAction `json:"aliasProject,omitempty"`
-
-				// AliasProtectionBypass Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AliasProtectionBypass *[]ACLAction `json:"aliasProtectionBypass,omitempty"`
-
-				// Analytics Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Analytics *[]ACLAction `json:"analytics,omitempty"`
-
-				// AnalyticsSampling Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AnalyticsSampling *[]ACLAction `json:"analyticsSampling,omitempty"`
-
-				// AnalyticsUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AnalyticsUsage *[]ACLAction `json:"analyticsUsage,omitempty"`
-
-				// ApiKey Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ApiKey *[]ACLAction `json:"apiKey,omitempty"`
-
-				// ApiKeyAiGateway Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ApiKeyAiGateway *[]ACLAction `json:"apiKeyAiGateway,omitempty"`
-
-				// ApiKeyOwnedBySelf Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ApiKeyOwnedBySelf *[]ACLAction `json:"apiKeyOwnedBySelf,omitempty"`
-
-				// AuditLog Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				AuditLog *[]ACLAction `json:"auditLog,omitempty"`
-
-				// Automation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Automation *[]ACLAction `json:"automation,omitempty"`
-
-				// BillingAddress Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BillingAddress *[]ACLAction `json:"billingAddress,omitempty"`
-
-				// BillingInformation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BillingInformation *[]ACLAction `json:"billingInformation,omitempty"`
-
-				// BillingInvoice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BillingInvoice *[]ACLAction `json:"billingInvoice,omitempty"`
-
-				// BillingInvoiceEmailRecipient Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BillingInvoiceEmailRecipient *[]ACLAction `json:"billingInvoiceEmailRecipient,omitempty"`
-
-				// BillingInvoiceLanguage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BillingInvoiceLanguage *[]ACLAction `json:"billingInvoiceLanguage,omitempty"`
-
-				// BillingPlan Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BillingPlan *[]ACLAction `json:"billingPlan,omitempty"`
-
-				// BillingPurchaseOrder Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BillingPurchaseOrder *[]ACLAction `json:"billingPurchaseOrder,omitempty"`
-
-				// BillingRefund Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BillingRefund *[]ACLAction `json:"billingRefund,omitempty"`
-
-				// BillingTaxId Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BillingTaxId *[]ACLAction `json:"billingTaxId,omitempty"`
-
-				// Blob Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Blob *[]ACLAction `json:"blob,omitempty"`
-
-				// BlobStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BlobStoreTokenSet *[]ACLAction `json:"blobStoreTokenSet,omitempty"`
-
-				// Budget Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Budget *[]ACLAction `json:"budget,omitempty"`
-
-				// BuildMachine Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BuildMachine *[]ACLAction `json:"buildMachine,omitempty"`
-
-				// BuildMachineDefault Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BuildMachineDefault *[]ACLAction `json:"buildMachineDefault,omitempty"`
-
-				// BulkRedirects Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				BulkRedirects *[]ACLAction `json:"bulkRedirects,omitempty"`
-
-				// CacheArtifact Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				CacheArtifact *[]ACLAction `json:"cacheArtifact,omitempty"`
-
-				// CacheArtifactUsageEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				CacheArtifactUsageEvent *[]ACLAction `json:"cacheArtifactUsageEvent,omitempty"`
-
-				// CiInvocations Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				CiInvocations *[]ACLAction `json:"ciInvocations,omitempty"`
-
-				// CiLogs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				CiLogs *[]ACLAction `json:"ciLogs,omitempty"`
-
-				// CiRepository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				CiRepository *[]ACLAction `json:"ciRepository,omitempty"`
-
-				// CodeChecks Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				CodeChecks *[]ACLAction `json:"codeChecks,omitempty"`
-
-				// CodeOwners Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				CodeOwners *[]ACLAction `json:"codeOwners,omitempty"`
-
-				// ConcurrentBuilds Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConcurrentBuilds *[]ACLAction `json:"concurrentBuilds,omitempty"`
-
-				// Connect Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Connect *[]ACLAction `json:"connect,omitempty"`
-
-				// ConnectConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConnectConfiguration *[]ACLAction `json:"connectConfiguration,omitempty"`
-
-				// ConnectConfigurationLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConnectConfigurationLink *[]ACLAction `json:"connectConfigurationLink,omitempty"`
-
-				// ConnectLogs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConnectLogs *[]ACLAction `json:"connectLogs,omitempty"`
-
-				// ConnexClient Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConnexClient *[]ACLAction `json:"connexClient,omitempty"`
-
-				// ConnexClientAccess Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConnexClientAccess *[]ACLAction `json:"connexClientAccess,omitempty"`
-
-				// ConnexClientProject Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConnexClientProject *[]ACLAction `json:"connexClientProject,omitempty"`
-
-				// ConnexContact Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConnexContact *[]ACLAction `json:"connexContact,omitempty"`
-
-				// ConnexInstallation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConnexInstallation *[]ACLAction `json:"connexInstallation,omitempty"`
-
-				// ConnexToken Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ConnexToken *[]ACLAction `json:"connexToken,omitempty"`
-
-				// CursorOriginInstallation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				CursorOriginInstallation *[]ACLAction `json:"cursorOriginInstallation,omitempty"`
-
-				// DataCacheBillingSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DataCacheBillingSettings *[]ACLAction `json:"dataCacheBillingSettings,omitempty"`
-
-				// DataCacheNamespace Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DataCacheNamespace *[]ACLAction `json:"dataCacheNamespace,omitempty"`
-
-				// DefaultDeploymentProtection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DefaultDeploymentProtection *[]ACLAction `json:"defaultDeploymentProtection,omitempty"`
-
-				// Deployment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Deployment *[]ACLAction `json:"deployment,omitempty"`
-
-				// DeploymentBuildLogs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentBuildLogs *[]ACLAction `json:"deploymentBuildLogs,omitempty"`
-
-				// DeploymentCheck Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentCheck *[]ACLAction `json:"deploymentCheck,omitempty"`
-
-				// DeploymentCheckPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentCheckPreview *[]ACLAction `json:"deploymentCheckPreview,omitempty"`
-
-				// DeploymentCheckReRunFromProductionBranch Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentCheckReRunFromProductionBranch *[]ACLAction `json:"deploymentCheckReRunFromProductionBranch,omitempty"`
-
-				// DeploymentPolicy Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentPolicy *[]ACLAction `json:"deploymentPolicy,omitempty"`
-
-				// DeploymentPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentPreview *[]ACLAction `json:"deploymentPreview,omitempty"`
-
-				// DeploymentPrivate Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentPrivate *[]ACLAction `json:"deploymentPrivate,omitempty"`
-
-				// DeploymentProductionGit Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentProductionGit *[]ACLAction `json:"deploymentProductionGit,omitempty"`
-
-				// DeploymentPromote Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentPromote *[]ACLAction `json:"deploymentPromote,omitempty"`
-
-				// DeploymentProtectionException Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentProtectionException *[]ACLAction `json:"deploymentProtectionException,omitempty"`
-
-				// DeploymentRollback Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentRollback *[]ACLAction `json:"deploymentRollback,omitempty"`
-
-				// DeploymentV0 Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DeploymentV0 *[]ACLAction `json:"deploymentV0,omitempty"`
-
-				// DesktopDevice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DesktopDevice *[]ACLAction `json:"desktopDevice,omitempty"`
-
-				// Domain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Domain *[]ACLAction `json:"domain,omitempty"`
-
-				// DomainAcceptDelegation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DomainAcceptDelegation *[]ACLAction `json:"domainAcceptDelegation,omitempty"`
-
-				// DomainAuthCodes Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DomainAuthCodes *[]ACLAction `json:"domainAuthCodes,omitempty"`
-
-				// DomainCertificate Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DomainCertificate *[]ACLAction `json:"domainCertificate,omitempty"`
-
-				// DomainCheckConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DomainCheckConfig *[]ACLAction `json:"domainCheckConfig,omitempty"`
-
-				// DomainMove Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DomainMove *[]ACLAction `json:"domainMove,omitempty"`
-
-				// DomainPurchase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DomainPurchase *[]ACLAction `json:"domainPurchase,omitempty"`
-
-				// DomainRecord Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DomainRecord *[]ACLAction `json:"domainRecord,omitempty"`
-
-				// DomainTransferIn Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				DomainTransferIn *[]ACLAction `json:"domainTransferIn,omitempty"`
-
-				// Drain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Drain *[]ACLAction `json:"drain,omitempty"`
-
-				// Drive Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Drive *[]ACLAction `json:"drive,omitempty"`
-
-				// EdgeCacheNamespace Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				EdgeCacheNamespace *[]ACLAction `json:"edgeCacheNamespace,omitempty"`
-
-				// EdgeConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				EdgeConfig *[]ACLAction `json:"edgeConfig,omitempty"`
-
-				// EdgeConfigItem Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				EdgeConfigItem *[]ACLAction `json:"edgeConfigItem,omitempty"`
-
-				// EdgeConfigSchema Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				EdgeConfigSchema *[]ACLAction `json:"edgeConfigSchema,omitempty"`
-
-				// EdgeConfigToken Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				EdgeConfigToken *[]ACLAction `json:"edgeConfigToken,omitempty"`
-
-				// EmaSetup Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				EmaSetup *[]ACLAction `json:"emaSetup,omitempty"`
-
-				// EndpointVerification Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				EndpointVerification *[]ACLAction `json:"endpointVerification,omitempty"`
-
-				// Environments Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Environments *[]ACLAction `json:"environments,omitempty"`
-
-				// Event Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Event *[]ACLAction `json:"event,omitempty"`
-
-				// FileUpload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				FileUpload *[]ACLAction `json:"fileUpload,omitempty"`
-
-				// FlagsExplorerSubscription Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				FlagsExplorerSubscription *[]ACLAction `json:"flagsExplorerSubscription,omitempty"`
-
-				// GitCredentialGrant Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				GitCredentialGrant *[]ACLAction `json:"gitCredentialGrant,omitempty"`
-
-				// GitRepository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				GitRepository *[]ACLAction `json:"gitRepository,omitempty"`
-
-				// GithubUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				GithubUsage *[]ACLAction `json:"githubUsage,omitempty"`
-
-				// ImageOptimizationNewPrice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ImageOptimizationNewPrice *[]ACLAction `json:"imageOptimizationNewPrice,omitempty"`
-
-				// Integration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Integration *[]ACLAction `json:"integration,omitempty"`
-
-				// IntegrationAccount Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationAccount *[]ACLAction `json:"integrationAccount,omitempty"`
-
-				// IntegrationConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationConfiguration *[]ACLAction `json:"integrationConfiguration,omitempty"`
-
-				// IntegrationConfigurationProjects Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationConfigurationProjects *[]ACLAction `json:"integrationConfigurationProjects,omitempty"`
-
-				// IntegrationConfigurationRole Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationConfigurationRole *[]ACLAction `json:"integrationConfigurationRole,omitempty"`
-
-				// IntegrationConfigurationTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationConfigurationTransfer *[]ACLAction `json:"integrationConfigurationTransfer,omitempty"`
-
-				// IntegrationDeploymentAction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationDeploymentAction *[]ACLAction `json:"integrationDeploymentAction,omitempty"`
-
-				// IntegrationEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationEvent *[]ACLAction `json:"integrationEvent,omitempty"`
-
-				// IntegrationLog Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationLog *[]ACLAction `json:"integrationLog,omitempty"`
-
-				// IntegrationPullRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationPullRequest *[]ACLAction `json:"integrationPullRequest,omitempty"`
-
-				// IntegrationResource Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationResource *[]ACLAction `json:"integrationResource,omitempty"`
-
-				// IntegrationResourceData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationResourceData *[]ACLAction `json:"integrationResourceData,omitempty"`
-
-				// IntegrationResourceReplCommand Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationResourceReplCommand *[]ACLAction `json:"integrationResourceReplCommand,omitempty"`
-
-				// IntegrationResourceSecrets Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationResourceSecrets *[]ACLAction `json:"integrationResourceSecrets,omitempty"`
-
-				// IntegrationSSOSession Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationSSOSession *[]ACLAction `json:"integrationSSOSession,omitempty"`
-
-				// IntegrationStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationStoreTokenSet *[]ACLAction `json:"integrationStoreTokenSet,omitempty"`
-
-				// IntegrationStrict Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationStrict *[]ACLAction `json:"integrationStrict,omitempty"`
-
-				// IntegrationVercelConfigurationOverride Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IntegrationVercelConfigurationOverride *[]ACLAction `json:"integrationVercelConfigurationOverride,omitempty"`
-
-				// IpBlocking Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				IpBlocking *[]ACLAction `json:"ipBlocking,omitempty"`
-
-				// Job Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Job *[]ACLAction `json:"job,omitempty"`
-
-				// JobGlobal Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				JobGlobal *[]ACLAction `json:"jobGlobal,omitempty"`
-
-				// KmsIssuer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				KmsIssuer *[]ACLAction `json:"kmsIssuer,omitempty"`
-
-				// KmsProjectGrant Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				KmsProjectGrant *[]ACLAction `json:"kmsProjectGrant,omitempty"`
-
-				// LogDrain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				LogDrain *[]ACLAction `json:"logDrain,omitempty"`
-
-				// Logs Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Logs *[]ACLAction `json:"logs,omitempty"`
-
-				// LogsPreset Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				LogsPreset *[]ACLAction `json:"logsPreset,omitempty"`
-
-				// MarketplaceBillingData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MarketplaceBillingData *[]ACLAction `json:"marketplaceBillingData,omitempty"`
-
-				// MarketplaceExperimentationEdgeConfigData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MarketplaceExperimentationEdgeConfigData *[]ACLAction `json:"marketplaceExperimentationEdgeConfigData,omitempty"`
-
-				// MarketplaceExperimentationItem Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MarketplaceExperimentationItem *[]ACLAction `json:"marketplaceExperimentationItem,omitempty"`
-
-				// MarketplaceFlexCommit Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MarketplaceFlexCommit *[]ACLAction `json:"marketplaceFlexCommit,omitempty"`
-
-				// MarketplaceInstallationMember Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MarketplaceInstallationMember *[]ACLAction `json:"marketplaceInstallationMember,omitempty"`
-
-				// MarketplaceInvoice Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MarketplaceInvoice *[]ACLAction `json:"marketplaceInvoice,omitempty"`
-
-				// MarketplaceSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MarketplaceSettings *[]ACLAction `json:"marketplaceSettings,omitempty"`
-
-				// Messageboard Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Messageboard *[]ACLAction `json:"messageboard,omitempty"`
-
-				// MessageboardChannel Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MessageboardChannel *[]ACLAction `json:"messageboardChannel,omitempty"`
-
-				// MessageboardMessage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MessageboardMessage *[]ACLAction `json:"messageboardMessage,omitempty"`
-
-				// MessageboardModeration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MessageboardModeration *[]ACLAction `json:"messageboardModeration,omitempty"`
-
-				// MessageboardReaction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MessageboardReaction *[]ACLAction `json:"messageboardReaction,omitempty"`
-
-				// MessageboardTask Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MessageboardTask *[]ACLAction `json:"messageboardTask,omitempty"`
-
-				// MonitoringAlert Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MonitoringAlert *[]ACLAction `json:"monitoringAlert,omitempty"`
-
-				// MonitoringChart Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MonitoringChart *[]ACLAction `json:"monitoringChart,omitempty"`
-
-				// MonitoringQuery Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MonitoringQuery *[]ACLAction `json:"monitoringQuery,omitempty"`
-
-				// MonitoringSettings Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				MonitoringSettings *[]ACLAction `json:"monitoringSettings,omitempty"`
-
-				// NotificationCustomerBudget Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationCustomerBudget *[]ACLAction `json:"notificationCustomerBudget,omitempty"`
-
-				// NotificationDeploymentFailed Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationDeploymentFailed *[]ACLAction `json:"notificationDeploymentFailed,omitempty"`
-
-				// NotificationDomainConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationDomainConfiguration *[]ACLAction `json:"notificationDomainConfiguration,omitempty"`
-
-				// NotificationDomainExpire Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationDomainExpire *[]ACLAction `json:"notificationDomainExpire,omitempty"`
-
-				// NotificationDomainMoved Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationDomainMoved *[]ACLAction `json:"notificationDomainMoved,omitempty"`
-
-				// NotificationDomainPurchase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationDomainPurchase *[]ACLAction `json:"notificationDomainPurchase,omitempty"`
-
-				// NotificationDomainRenewal Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationDomainRenewal *[]ACLAction `json:"notificationDomainRenewal,omitempty"`
-
-				// NotificationDomainTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationDomainTransfer *[]ACLAction `json:"notificationDomainTransfer,omitempty"`
-
-				// NotificationDomainUnverified Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationDomainUnverified *[]ACLAction `json:"notificationDomainUnverified,omitempty"`
-
-				// NotificationPaymentFailed Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationPaymentFailed *[]ACLAction `json:"notificationPaymentFailed,omitempty"`
-
-				// NotificationPreferences Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationPreferences *[]ACLAction `json:"notificationPreferences,omitempty"`
-
-				// NotificationStatementOfReasons Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationStatementOfReasons *[]ACLAction `json:"notificationStatementOfReasons,omitempty"`
-
-				// NotificationUsageAlert Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				NotificationUsageAlert *[]ACLAction `json:"notificationUsageAlert,omitempty"`
-
-				// Oauth2Application Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Oauth2Application *[]ACLAction `json:"oauth2Application,omitempty"`
-
-				// Oauth2Connection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Oauth2Connection *[]ACLAction `json:"oauth2Connection,omitempty"`
-
-				// ObservabilityConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ObservabilityConfiguration *[]ACLAction `json:"observabilityConfiguration,omitempty"`
-
-				// ObservabilityData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ObservabilityData *[]ACLAction `json:"observabilityData,omitempty"`
-
-				// ObservabilityFunnel Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ObservabilityFunnel *[]ACLAction `json:"observabilityFunnel,omitempty"`
-
-				// ObservabilityNotebook Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ObservabilityNotebook *[]ACLAction `json:"observabilityNotebook,omitempty"`
-
-				// OidcFederationPolicy Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OidcFederationPolicy *[]ACLAction `json:"oidcFederationPolicy,omitempty"`
-
-				// OnDemandBuild Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OnDemandBuild *[]ACLAction `json:"onDemandBuild,omitempty"`
-
-				// OnDemandConcurrency Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OnDemandConcurrency *[]ACLAction `json:"onDemandConcurrency,omitempty"`
-
-				// OpenTelemetryEndpoint Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OpenTelemetryEndpoint *[]ACLAction `json:"openTelemetryEndpoint,omitempty"`
-
-				// OptionsAllowlist Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OptionsAllowlist *[]ACLAction `json:"optionsAllowlist,omitempty"`
-
-				// Organization Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Organization *[]ACLAction `json:"organization,omitempty"`
-
-				// OrganizationAdmin Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OrganizationAdmin *[]ACLAction `json:"organizationAdmin,omitempty"`
-
-				// OrganizationDomain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OrganizationDomain *[]ACLAction `json:"organizationDomain,omitempty"`
-
-				// OrganizationMember Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OrganizationMember *[]ACLAction `json:"organizationMember,omitempty"`
-
-				// OrganizationTeam Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OrganizationTeam *[]ACLAction `json:"organizationTeam,omitempty"`
-
-				// OwnEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				OwnEvent *[]ACLAction `json:"ownEvent,omitempty"`
-
-				// PageIntegrity Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PageIntegrity *[]ACLAction `json:"pageIntegrity,omitempty"`
-
-				// PasswordProtection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PasswordProtection *[]ACLAction `json:"passwordProtection,omitempty"`
-
-				// PasswordProtectionInvoiceItem Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PasswordProtectionInvoiceItem *[]ACLAction `json:"passwordProtectionInvoiceItem,omitempty"`
-
-				// PaymentMethod Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PaymentMethod *[]ACLAction `json:"paymentMethod,omitempty"`
-
-				// Perimeter Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Perimeter *[]ACLAction `json:"perimeter,omitempty"`
-
-				// PerimeterLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PerimeterLink *[]ACLAction `json:"perimeterLink,omitempty"`
-
-				// Permissions Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Permissions *[]ACLAction `json:"permissions,omitempty"`
-
-				// Postgres Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Postgres *[]ACLAction `json:"postgres,omitempty"`
-
-				// PostgresStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PostgresStoreTokenSet *[]ACLAction `json:"postgresStoreTokenSet,omitempty"`
-
-				// PreviewDeploymentSuffix Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PreviewDeploymentSuffix *[]ACLAction `json:"previewDeploymentSuffix,omitempty"`
-
-				// PrivateCloudAccount Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PrivateCloudAccount *[]ACLAction `json:"privateCloudAccount,omitempty"`
-
-				// PrivateLinkEndpoint Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PrivateLinkEndpoint *[]ACLAction `json:"privateLinkEndpoint,omitempty"`
-
-				// PrivateNpmUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				PrivateNpmUsage *[]ACLAction `json:"privateNpmUsage,omitempty"`
-
-				// ProTrialOnboarding Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProTrialOnboarding *[]ACLAction `json:"proTrialOnboarding,omitempty"`
-
-				// ProductionAliasProtectionBypass Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProductionAliasProtectionBypass *[]ACLAction `json:"productionAliasProtectionBypass,omitempty"`
-
-				// ProductionShareableLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProductionShareableLink *[]ACLAction `json:"productionShareableLink,omitempty"`
-
-				// Project Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Project *[]ACLAction `json:"project,omitempty"`
-
-				// ProjectAccessGroup Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectAccessGroup *[]ACLAction `json:"projectAccessGroup,omitempty"`
-
-				// ProjectAnalyticsSampling Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectAnalyticsSampling *[]ACLAction `json:"projectAnalyticsSampling,omitempty"`
-
-				// ProjectAnalyticsUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectAnalyticsUsage *[]ACLAction `json:"projectAnalyticsUsage,omitempty"`
-
-				// ProjectCheck Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectCheck *[]ACLAction `json:"projectCheck,omitempty"`
-
-				// ProjectCheckRun Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectCheckRun *[]ACLAction `json:"projectCheckRun,omitempty"`
-
-				// ProjectDeploymentExpiration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectDeploymentExpiration *[]ACLAction `json:"projectDeploymentExpiration,omitempty"`
-
-				// ProjectDeploymentHook Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectDeploymentHook *[]ACLAction `json:"projectDeploymentHook,omitempty"`
-
-				// ProjectDeploymentProtectionStrict Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectDeploymentProtectionStrict *[]ACLAction `json:"projectDeploymentProtectionStrict,omitempty"`
-
-				// ProjectDomain Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectDomain *[]ACLAction `json:"projectDomain,omitempty"`
-
-				// ProjectDomainCheckConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectDomainCheckConfig *[]ACLAction `json:"projectDomainCheckConfig,omitempty"`
-
-				// ProjectDomainMove Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectDomainMove *[]ACLAction `json:"projectDomainMove,omitempty"`
-
-				// ProjectDomainVerify Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectDomainVerify *[]ACLAction `json:"projectDomainVerify,omitempty"`
-
-				// ProjectEnvVars Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectEnvVars *[]ACLAction `json:"projectEnvVars,omitempty"`
-
-				// ProjectEnvVarsProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectEnvVarsProduction *[]ACLAction `json:"projectEnvVarsProduction,omitempty"`
-
-				// ProjectEnvVarsUnownedByIntegration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectEnvVarsUnownedByIntegration *[]ACLAction `json:"projectEnvVarsUnownedByIntegration,omitempty"`
-
-				// ProjectEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectEvent *[]ACLAction `json:"projectEvent,omitempty"`
-
-				// ProjectFlags Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectFlags *[]ACLAction `json:"projectFlags,omitempty"`
-
-				// ProjectFlagsOverride Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectFlagsOverride *[]ACLAction `json:"projectFlagsOverride,omitempty"`
-
-				// ProjectFlagsOverrideProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectFlagsOverrideProduction *[]ACLAction `json:"projectFlagsOverrideProduction,omitempty"`
-
-				// ProjectFlagsProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectFlagsProduction *[]ACLAction `json:"projectFlagsProduction,omitempty"`
-
-				// ProjectFlagsSdkKey Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectFlagsSdkKey *[]ACLAction `json:"projectFlagsSdkKey,omitempty"`
-
-				// ProjectFromV0 Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectFromV0 *[]ACLAction `json:"projectFromV0,omitempty"`
-
-				// ProjectId Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectId *[]ACLAction `json:"projectId,omitempty"`
-
-				// ProjectIntegrationConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectIntegrationConfiguration *[]ACLAction `json:"projectIntegrationConfiguration,omitempty"`
-
-				// ProjectLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectLink *[]ACLAction `json:"projectLink,omitempty"`
-
-				// ProjectMember Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectMember *[]ACLAction `json:"projectMember,omitempty"`
-
-				// ProjectMonitoring Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectMonitoring *[]ACLAction `json:"projectMonitoring,omitempty"`
-
-				// ProjectOIDCToken Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectOIDCToken *[]ACLAction `json:"projectOIDCToken,omitempty"`
-
-				// ProjectPermissions Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectPermissions *[]ACLAction `json:"projectPermissions,omitempty"`
-
-				// ProjectProductionBranch Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectProductionBranch *[]ACLAction `json:"projectProductionBranch,omitempty"`
-
-				// ProjectProtectionBypass Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectProtectionBypass *[]ACLAction `json:"projectProtectionBypass,omitempty"`
-
-				// ProjectRollingRelease Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectRollingRelease *[]ACLAction `json:"projectRollingRelease,omitempty"`
-
-				// ProjectRoutes Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectRoutes *[]ACLAction `json:"projectRoutes,omitempty"`
-
-				// ProjectSetting Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectSetting *[]ACLAction `json:"projectSetting,omitempty"`
-
-				// ProjectSupportCase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectSupportCase *[]ACLAction `json:"projectSupportCase,omitempty"`
-
-				// ProjectSupportCaseComment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectSupportCaseComment *[]ACLAction `json:"projectSupportCaseComment,omitempty"`
-
-				// ProjectTier Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectTier *[]ACLAction `json:"projectTier,omitempty"`
-
-				// ProjectTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectTransfer *[]ACLAction `json:"projectTransfer,omitempty"`
-
-				// ProjectTransferIn Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectTransferIn *[]ACLAction `json:"projectTransferIn,omitempty"`
-
-				// ProjectTransferOut Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectTransferOut *[]ACLAction `json:"projectTransferOut,omitempty"`
-
-				// ProjectTransferRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectTransferRequest *[]ACLAction `json:"projectTransferRequest,omitempty"`
-
-				// ProjectUsage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ProjectUsage *[]ACLAction `json:"projectUsage,omitempty"`
-
-				// RateLimit Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				RateLimit *[]ACLAction `json:"rateLimit,omitempty"`
-
-				// Redis Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Redis *[]ACLAction `json:"redis,omitempty"`
-
-				// RedisStoreTokenSet Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				RedisStoreTokenSet *[]ACLAction `json:"redisStoreTokenSet,omitempty"`
-
-				// RemoteCaching Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				RemoteCaching *[]ACLAction `json:"remoteCaching,omitempty"`
-
-				// Repository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Repository *[]ACLAction `json:"repository,omitempty"`
-
-				// SamlConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SamlConfig *[]ACLAction `json:"samlConfig,omitempty"`
-
-				// Schedule Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Schedule *[]ACLAction `json:"schedule,omitempty"`
-
-				// SchedulePayload Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SchedulePayload *[]ACLAction `json:"schedulePayload,omitempty"`
-
-				// SchedulePayloadPreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SchedulePayloadPreview *[]ACLAction `json:"schedulePayloadPreview,omitempty"`
-
-				// SchedulePreview Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SchedulePreview *[]ACLAction `json:"schedulePreview,omitempty"`
-
-				// SeawallConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SeawallConfig *[]ACLAction `json:"seawallConfig,omitempty"`
-
-				// Secret Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Secret *[]ACLAction `json:"secret,omitempty"`
-
-				// SecurityConfig Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SecurityConfig *[]ACLAction `json:"securityConfig,omitempty"`
-
-				// SecurityPlusConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SecurityPlusConfiguration *[]ACLAction `json:"securityPlusConfiguration,omitempty"`
-
-				// SensitiveEnvironmentVariablePolicy Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SensitiveEnvironmentVariablePolicy *[]ACLAction `json:"sensitiveEnvironmentVariablePolicy,omitempty"`
-
-				// Setting Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Setting *[]ACLAction `json:"setting,omitempty"`
-
-				// ShareableLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ShareableLink *[]ACLAction `json:"shareableLink,omitempty"`
-
-				// ShareableLinkStrict Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ShareableLinkStrict *[]ACLAction `json:"shareableLinkStrict,omitempty"`
-
-				// SharedEnvVarConnection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SharedEnvVarConnection *[]ACLAction `json:"sharedEnvVarConnection,omitempty"`
-
-				// SharedEnvVars Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SharedEnvVars *[]ACLAction `json:"sharedEnvVars,omitempty"`
-
-				// SharedEnvVarsProduction Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SharedEnvVarsProduction *[]ACLAction `json:"sharedEnvVarsProduction,omitempty"`
-
-				// SkewProtection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SkewProtection *[]ACLAction `json:"skewProtection,omitempty"`
-
-				// Space Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Space *[]ACLAction `json:"space,omitempty"`
-
-				// SpaceRun Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SpaceRun *[]ACLAction `json:"spaceRun,omitempty"`
-
-				// StoreIsLocked Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				StoreIsLocked *[]ACLAction `json:"storeIsLocked,omitempty"`
-
-				// StoreTokenSetSensitive Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				StoreTokenSetSensitive *[]ACLAction `json:"storeTokenSetSensitive,omitempty"`
-
-				// StoreTransfer Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				StoreTransfer *[]ACLAction `json:"storeTransfer,omitempty"`
-
-				// SupportCase Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SupportCase *[]ACLAction `json:"supportCase,omitempty"`
-
-				// SupportCaseComment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				SupportCaseComment *[]ACLAction `json:"supportCaseComment,omitempty"`
-
-				// Team Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Team *[]ACLAction `json:"team,omitempty"`
-
-				// TeamAccessRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamAccessRequest *[]ACLAction `json:"teamAccessRequest,omitempty"`
-
-				// TeamFellowMembership Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamFellowMembership *[]ACLAction `json:"teamFellowMembership,omitempty"`
-
-				// TeamGitExclusivity Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamGitExclusivity *[]ACLAction `json:"teamGitExclusivity,omitempty"`
-
-				// TeamInvite Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamInvite *[]ACLAction `json:"teamInvite,omitempty"`
-
-				// TeamInviteCode Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamInviteCode *[]ACLAction `json:"teamInviteCode,omitempty"`
-
-				// TeamInviteLink Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamInviteLink *[]ACLAction `json:"teamInviteLink,omitempty"`
-
-				// TeamJoin Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamJoin *[]ACLAction `json:"teamJoin,omitempty"`
-
-				// TeamMemberMfaStatus Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamMemberMfaStatus *[]ACLAction `json:"teamMemberMfaStatus,omitempty"`
-
-				// TeamMicrofrontends Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamMicrofrontends *[]ACLAction `json:"teamMicrofrontends,omitempty"`
-
-				// TeamOwnMembership Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamOwnMembership *[]ACLAction `json:"teamOwnMembership,omitempty"`
-
-				// TeamOwnMembershipDisconnectSAML Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamOwnMembershipDisconnectSAML *[]ACLAction `json:"teamOwnMembershipDisconnectSAML,omitempty"`
-
-				// TeamSudo Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamSudo *[]ACLAction `json:"teamSudo,omitempty"`
-
-				// TeamTokenInvalidation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TeamTokenInvalidation *[]ACLAction `json:"teamTokenInvalidation,omitempty"`
-
-				// Token Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Token *[]ACLAction `json:"token,omitempty"`
-
-				// ToolbarComment Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				ToolbarComment *[]ACLAction `json:"toolbarComment,omitempty"`
-
-				// TrustedIps Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TrustedIps *[]ACLAction `json:"trustedIps,omitempty"`
-
-				// TrustedSources Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				TrustedSources *[]ACLAction `json:"trustedSources,omitempty"`
-
-				// Usage Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Usage *[]ACLAction `json:"usage,omitempty"`
-
-				// UsageCycle Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				UsageCycle *[]ACLAction `json:"usageCycle,omitempty"`
-
-				// User Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				User *[]ACLAction `json:"user,omitempty"`
-
-				// UserConnection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				UserConnection *[]ACLAction `json:"userConnection,omitempty"`
-
-				// UserMfaConfiguration Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				UserMfaConfiguration *[]ACLAction `json:"userMfaConfiguration,omitempty"`
-
-				// UserPreference Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				UserPreference *[]ACLAction `json:"userPreference,omitempty"`
-
-				// UserSudo Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				UserSudo *[]ACLAction `json:"userSudo,omitempty"`
-
-				// V0Chat Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				V0Chat *[]ACLAction `json:"v0Chat,omitempty"`
-
-				// VcrRepository Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				VcrRepository *[]ACLAction `json:"vcrRepository,omitempty"`
-
-				// VercelAppInstallation Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				VercelAppInstallation *[]ACLAction `json:"vercelAppInstallation,omitempty"`
-
-				// VercelAppInstallationRequest Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				VercelAppInstallationRequest *[]ACLAction `json:"vercelAppInstallationRequest,omitempty"`
-
-				// VercelAuth Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				VercelAuth *[]ACLAction `json:"vercelAuth,omitempty"`
-
-				// VercelRun Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				VercelRun *[]ACLAction `json:"vercelRun,omitempty"`
-
-				// VpcPeeringConnection Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				VpcPeeringConnection *[]ACLAction `json:"vpcPeeringConnection,omitempty"`
-
-				// WebAnalytics Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				WebAnalytics *[]ACLAction `json:"webAnalytics,omitempty"`
-
-				// WebAnalyticsPlan Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				WebAnalyticsPlan *[]ACLAction `json:"webAnalyticsPlan,omitempty"`
-
-				// WebAuthn Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				WebAuthn *[]ACLAction `json:"webAuthn,omitempty"`
-
-				// Webhook Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				Webhook *[]ACLAction `json:"webhook,omitempty"`
-
-				// WebhookEvent Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				WebhookEvent *[]ACLAction `json:"webhook-event,omitempty"`
-
-				// WorkflowRunData Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.
-				WorkflowRunData *[]ACLAction `json:"workflowRunData,omitempty"`
-			} `json:"permissions,omitempty"`
-			PreviewDeploymentSuffix       *string                                                                         `json:"previewDeploymentSuffix,omitempty"`
-			PreviewDeploymentsDisabled    *GetProject200JSONResponseBodyPreviewDeploymentsDisabled                        `json:"previewDeploymentsDisabled,omitempty"`
-			ProductionDeploymentsFastLane *GetProject200JSONResponseBodyProductionDeploymentsFastLane                     `json:"productionDeploymentsFastLane,omitempty"`
-			ProtectedSourcemaps           *GetProject200JSONResponseBodyProtectedSourcemaps                               `json:"protectedSourcemaps,omitempty"`
-			ProtectionBypass              *map[string]GetProject200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
-			ProtectionConfig              *struct {
-				SandboxUrls *struct {
-					InheritDeploymentProtection *GetProject200JSONResponseBodyProtectionConfigSandboxUrlsInheritDeploymentProtection `json:"inheritDeploymentProtection,omitempty"`
-				} `json:"sandboxUrls,omitempty"`
-			} `json:"protectionConfig,omitempty"`
-
-			// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
-			ResourceConfig struct {
-				BuildMachineElasticLastUpdated *float32                                                              `json:"buildMachineElasticLastUpdated,omitempty"`
-				BuildMachineElasticReason      *GetProject200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
-				BuildMachineElasticTransition  *struct {
-					AlgorithmVersion string                                                                            `json:"algorithmVersion"`
-					At               float32                                                                           `json:"at"`
-					Direction        GetProject200JSONResponseBodyResourceConfigBuildMachineElasticTransitionDirection `json:"direction"`
-				} `json:"buildMachineElasticTransition,omitempty"`
-				BuildMachineSelection *GetProject200JSONResponseBodyResourceConfigBuildMachineSelection `json:"buildMachineSelection,omitempty"`
-				BuildMachineType      *GetProject200JSONResponseBodyResourceConfigBuildMachineType      `json:"buildMachineType,omitempty"`
-				BuildQueue            *struct {
-					Configuration *GetProject200JSONResponseBodyResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-				} `json:"buildQueue,omitempty"`
-				ElasticBuildMachine        *GetProject200JSONResponseBody_ResourceConfig_ElasticBuildMachine      `json:"elasticBuildMachine,omitempty"`
-				ElasticConcurrencyEnabled  *GetProject200JSONResponseBodyResourceConfigElasticConcurrencyEnabled  `json:"elasticConcurrencyEnabled,omitempty"`
-				EnableFunctionsBeta        *GetProject200JSONResponseBodyResourceConfigEnableFunctionsBeta        `json:"enableFunctionsBeta,omitempty"`
-				Fluid                      *GetProject200JSONResponseBodyResourceConfigFluid                      `json:"fluid,omitempty"`
-				FunctionDefaultMemoryType  *GetProject200JSONResponseBodyResourceConfigFunctionDefaultMemoryType  `json:"functionDefaultMemoryType,omitempty"`
-				FunctionDefaultRegions     []string                                                               `json:"functionDefaultRegions"`
-				FunctionDefaultTimeout     *float32                                                               `json:"functionDefaultTimeout,omitempty"`
-				FunctionZeroConfigFailover *GetProject200JSONResponseBodyResourceConfigFunctionZeroConfigFailover `json:"functionZeroConfigFailover,omitempty"`
-				IsNSNBDisabled             *GetProject200JSONResponseBodyResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
-			} `json:"resourceConfig"`
-
-			// RollbackDescription Description of why a project was rolled back, and by whom. Note that lastAliasRequest contains the from/to details of the rollback.
-			RollbackDescription *struct {
-				// CreatedAt Timestamp of when the rollback was requested.
-				CreatedAt float32 `json:"createdAt"`
-
-				// Description User-supplied explanation of why they rolled back the project. Limited to 250 characters.
-				Description string                                                       `json:"description"`
-				Principal   *GetProject200JSONResponseBody_RollbackDescription_Principal `json:"principal,omitempty"`
-
-				// UserId The ID of the user who rolled back the project, when the principal was a user.
-				UserId *string `json:"userId,omitempty"`
-
-				// Username The username of the user who rolled back the project, when the principal was a user.
-				Username *string `json:"username,omitempty"`
-			} `json:"rollbackDescription,omitempty"`
-
-			// RollingRelease Project-level rolling release configuration that defines how deployments should be gradually rolled out
-			RollingRelease *struct {
-				// CanaryResponseHeader Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted.
-				//
-				// Example: false
-				CanaryResponseHeader *GetProject200JSONResponseBodyRollingReleaseCanaryResponseHeader `json:"canaryResponseHeader,omitempty"`
-
-				// Stages An array of all the stages required during a deployment release. Each stage defines a target percentage and advancement rules. The final stage must always have targetPercentage: 100.
-				Stages *[]struct {
-					// Duration Duration in minutes for automatic advancement to the next stage
-					//
-					// Example: 600
-					Duration *float32 `json:"duration,omitempty"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *GetProject200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					//
-					// Example: false
-					RequireApproval *GetProject200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval,omitempty"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"stages,omitempty"`
-
-				// Target The environment that the release targets, currently only supports production. Adding in case we want to configure with alias groups or custom environments.
-				//
-				// Example: production
-				Target string `json:"target"`
-			} `json:"rollingRelease,omitempty"`
-			RootDirectory *string `json:"rootDirectory,omitempty"`
-			Sandbox       *struct {
-				FailoverRegions *[]GetProject200JSONResponseBodySandboxFailoverRegions `json:"failoverRegions,omitempty"`
-				Region          *GetProject200JSONResponseBodySandboxRegion            `json:"region,omitempty"`
-			} `json:"sandbox,omitempty"`
-			Security *struct {
-				AttackModeActiveUntil *float32                                                `json:"attackModeActiveUntil,omitempty"`
-				AttackModeEnabled     *GetProject200JSONResponseBodySecurityAttackModeEnabled `json:"attackModeEnabled,omitempty"`
-				AttackModeUpdatedAt   *float32                                                `json:"attackModeUpdatedAt,omitempty"`
-				BotIdEnabled          *GetProject200JSONResponseBodySecurityBotIdEnabled      `json:"botIdEnabled,omitempty"`
-				BotIdRoutes           *[]struct {
-					Method string `json:"method"`
-					Path   string `json:"path"`
-				} `json:"botIdRoutes,omitempty"`
-				FirewallBypassIps      *[]string                                                    `json:"firewallBypassIps,omitempty"`
-				FirewallConfigVersion  *float32                                                     `json:"firewallConfigVersion,omitempty"`
-				FirewallEnabled        *GetProject200JSONResponseBodySecurityFirewallEnabled        `json:"firewallEnabled,omitempty"`
-				FirewallSeawallEnabled *GetProject200JSONResponseBodySecurityFirewallSeawallEnabled `json:"firewallSeawallEnabled,omitempty"`
-				FirewallUpdatedAt      *float32                                                     `json:"firewallUpdatedAt,omitempty"`
-				Ja3Enabled             *GetProject200JSONResponseBodySecurityJa3Enabled             `json:"ja3Enabled,omitempty"`
-				Ja4Enabled             *GetProject200JSONResponseBodySecurityJa4Enabled             `json:"ja4Enabled,omitempty"`
-				LogHeaders             *GetProject200JSONResponseBody_Security_LogHeaders           `json:"log_headers,omitempty"`
-				ManagedRules           *struct {
-					AiBots struct {
-						Action *GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction `json:"action,omitempty"`
-						Active GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive  `json:"active"`
-					} `json:"ai_bots"`
-					BotFilter struct {
-						Action *GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction `json:"action,omitempty"`
-						Active GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive  `json:"active"`
-					} `json:"bot_filter"`
-					Owasp struct {
-						Action *GetProject200JSONResponseBodySecurityManagedRulesOwaspAction `json:"action,omitempty"`
-						Active GetProject200JSONResponseBodySecurityManagedRulesOwaspActive  `json:"active"`
-					} `json:"owasp"`
-					TrafficSources struct {
-						Action *GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction `json:"action,omitempty"`
-						Active GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive  `json:"active"`
-					} `json:"traffic_sources"`
-					VercelRuleset struct {
-						Action *GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction `json:"action,omitempty"`
-						Active GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive  `json:"active"`
-					} `json:"vercel_ruleset"`
-				} `json:"managedRules,omitempty"`
-
-				// PageIntegrityEnabled Whether Page Integrity is enabled for this project. Used by the metadata service to gate DynamoDB lookups against the page-integrity-inventory table.
-				PageIntegrityEnabled *GetProject200JSONResponseBodySecurityPageIntegrityEnabled `json:"pageIntegrityEnabled,omitempty"`
-				Rulesets             *map[string]struct {
-					Action         GetProject200JSONResponseBodySecurityRulesetsAction         `json:"action"`
-					ActionDuration *string                                                     `json:"actionDuration,omitempty"`
-					BypassSystem   *GetProject200JSONResponseBodySecurityRulesetsBypassSystem  `json:"bypassSystem,omitempty"`
-					LogHeaders     *GetProject200JSONResponseBody_Security_Rulesets_LogHeaders `json:"logHeaders,omitempty"`
-					RateLimit      *struct {
-						Action *GetProject200JSONResponseBodySecurityRulesetsRateLimitAction `json:"action,omitempty"`
-						Algo   GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo    `json:"algo"`
-						Keys   []string                                                      `json:"keys"`
-						Limit  float32                                                       `json:"limit"`
-						Window float32                                                       `json:"window"`
-					} `json:"rateLimit,omitempty"`
-					Redirect *struct {
-						Location  string                                                         `json:"location"`
-						Permanent GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent `json:"permanent"`
-					} `json:"redirect,omitempty"`
-				} `json:"rulesets,omitempty"`
-			} `json:"security,omitempty"`
-			ServerlessFunctionRegion             *string                                                            `json:"serverlessFunctionRegion,omitempty"`
-			ServerlessFunctionZeroConfigFailover *GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
-			Services                             *[]struct {
-				// Framework Framework slug, when the service has one (omitted otherwise).
-				Framework *GetProject200JSONResponseBodyServicesFramework `json:"framework,omitempty"`
-
-				// Runtime Generic runtime, e.g. 'node' | 'python' | 'go' | 'ruby' | 'rust' (Service.runtime). Omitted for static builds.
-				Runtime *string `json:"runtime,omitempty"`
-
-				// ServiceName Service name from the deployment (Service.name).
-				ServiceName string `json:"serviceName"`
-
-				// ServiceType Service kind (Service.type). Omitted for schemas that do not define one.
-				ServiceType *GetProject200JSONResponseBodyServicesServiceType `json:"serviceType,omitempty"`
-			} `json:"services,omitempty"`
-			SkewProtectionAllowedDomains    *[]string                                                     `json:"skewProtectionAllowedDomains,omitempty"`
-			SkewProtectionBoundaryAt        *float32                                                      `json:"skewProtectionBoundaryAt,omitempty"`
-			SkewProtectionMaxAge            *float32                                                      `json:"skewProtectionMaxAge,omitempty"`
-			SkipGitConnectDuringLink        *GetProject200JSONResponseBodySkipGitConnectDuringLink        `json:"skipGitConnectDuringLink,omitempty"`
-			SourceFilesOutsideRootDirectory *GetProject200JSONResponseBodySourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
-			SpeedInsights                   *struct {
-				CanceledAt *float32 `json:"canceledAt,omitempty"`
-
-				// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
-				DataReceivedAt *float32                                           `json:"dataReceivedAt,omitempty"`
-				DisabledAt     *float32                                           `json:"disabledAt,omitempty"`
-				EnabledAt      *float32                                           `json:"enabledAt,omitempty"`
-				HasData        *GetProject200JSONResponseBodySpeedInsightsHasData `json:"hasData,omitempty"`
-				Id             string                                             `json:"id"`
-				PaidAt         *float32                                           `json:"paidAt,omitempty"`
-			} `json:"speedInsights,omitempty"`
-			SsoProtection *struct {
-				April2026SecurityIncidentMigrationAppliedFrom *GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-				Cve55182MigrationAppliedFrom                  *GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-				DeploymentType                                GetProject200JSONResponseBodySsoProtectionDeploymentType                                 `json:"deploymentType"`
-			} `json:"ssoProtection,omitempty"`
-			StaticIps *struct {
-				Builds  GetProject200JSONResponseBodyStaticIpsBuilds  `json:"builds"`
-				Enabled GetProject200JSONResponseBodyStaticIpsEnabled `json:"enabled"`
-				Regions []string                                      `json:"regions"`
-			} `json:"staticIps,omitempty"`
-			Targets *map[string]*struct {
-				Alias         *[]string                                            `json:"alias,omitempty"`
-				AliasAssigned *GetProject200JSONResponseBody_Targets_AliasAssigned `json:"aliasAssigned,omitempty"`
-				AliasError    *struct {
-					Code    string `json:"code"`
-					Message string `json:"message"`
-				} `json:"aliasError,omitempty"`
-				AliasFinal       *string   `json:"aliasFinal,omitempty"`
-				AutomaticAliases *[]string `json:"automaticAliases,omitempty"`
-				BranchMatcher    *struct {
-					// Pattern The pattern to match against branch names
-					Pattern string `json:"pattern"`
-
-					// Type The type of matching to perform
-					Type GetProject200JSONResponseBodyTargetsBranchMatcherType `json:"type"`
-				} `json:"branchMatcher,omitempty"`
-				BuildingAt *float32 `json:"buildingAt,omitempty"`
-				Builds     *[]struct {
-					Dest *string `json:"dest,omitempty"`
-					Src  *string `json:"src,omitempty"`
-					Use  string  `json:"use"`
-				} `json:"builds,omitempty"`
-				ChecksConclusion       *GetProject200JSONResponseBodyTargetsChecksConclusion     `json:"checksConclusion,omitempty"`
-				ChecksState            *GetProject200JSONResponseBodyTargetsChecksState          `json:"checksState,omitempty"`
-				ConnectBuildsEnabled   *GetProject200JSONResponseBodyTargetsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-				ConnectConfigurationId *string                                                   `json:"connectConfigurationId,omitempty"`
-				CreatedAt              float32                                                   `json:"createdAt"`
-				CreatedIn              string                                                    `json:"createdIn"`
-				Creator                *struct {
-					Email       string  `json:"email"`
-					GithubLogin *string `json:"githubLogin,omitempty"`
-					GitlabLogin *string `json:"gitlabLogin,omitempty"`
-					Uid         string  `json:"uid"`
-					Username    string  `json:"username"`
-				} `json:"creator"`
-				DeletedAt          *float32                                    `json:"deletedAt,omitempty"`
-				DeploymentHostname string                                      `json:"deploymentHostname"`
-				Forced             *GetProject200JSONResponseBodyTargetsForced `json:"forced,omitempty"`
-				Id                 string                                      `json:"id"`
-				Meta               *map[string]string                          `json:"meta,omitempty"`
-				MonorepoManager    *string                                     `json:"monorepoManager,omitempty"`
-				Name               string                                      `json:"name"`
-				OidcTokenClaims    *struct {
-					Aud                 string    `json:"aud"`
-					CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-					DeploymentId        *string   `json:"deployment_id,omitempty"`
-					Environment         string    `json:"environment"`
-					Iss                 string    `json:"iss"`
-					MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-					Owner               string    `json:"owner"`
-					OwnerId             string    `json:"owner_id"`
-					Plan                *string   `json:"plan,omitempty"`
-					Project             string    `json:"project"`
-					ProjectId           string    `json:"project_id"`
-					ProjectTier         *string   `json:"project_tier,omitempty"`
-					Scope               string    `json:"scope"`
-					Sub                 string    `json:"sub"`
-				} `json:"oidcTokenClaims,omitempty"`
-				Plan GetProject200JSONResponseBodyTargetsPlan `json:"plan"`
-
-				// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-				//
-				// Example: false
-				PreviewCommentsEnabled *GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-				Private                GetProject200JSONResponseBodyTargetsPrivate                 `json:"private"`
-				ReadyAt                *float32                                                    `json:"readyAt,omitempty"`
-				ReadyState             GetProject200JSONResponseBodyTargetsReadyState              `json:"readyState"`
-				ReadySubstate          *GetProject200JSONResponseBodyTargetsReadySubstate          `json:"readySubstate,omitempty"`
-				RequestedAt            *float32                                                    `json:"requestedAt,omitempty"`
-				Target                 *string                                                     `json:"target,omitempty"`
-				TeamId                 *string                                                     `json:"teamId,omitempty"`
-				Type                   GetProject200JSONResponseBodyTargetsType                    `json:"type"`
-				Url                    string                                                      `json:"url"`
-
-				// UserId Present for user creators; omitted for app/integration/system creators.
-				UserId    *string                                        `json:"userId,omitempty"`
-				WithCache *GetProject200JSONResponseBodyTargetsWithCache `json:"withCache,omitempty"`
-			} `json:"targets,omitempty"`
-			Tier    *GetProject200JSONResponseBodyTier `json:"tier,omitempty"`
-			Tracing *struct {
-				Domains       *string   `json:"domains,omitempty"`
-				IgnorePaths   *[]string `json:"ignorePaths,omitempty"`
-				SamplingRules *[]struct {
-					// Destination Which tracing destination this rule applies to. `internal` is the hidden Vercel production-tracing drain (internal delivery); `external` is any customer-configured drain. Derived from the owning drain's delivery type when project tracing is computed; absent on configs persisted before this field existed.
-					Destination *GetProject200JSONResponseBodyTracingSamplingRulesDestination `json:"destination,omitempty"`
-					Env         *GetProject200JSONResponseBodyTracingSamplingRulesEnv         `json:"env,omitempty"`
-					Rate        float32                                                       `json:"rate"`
-					RequestPath *string                                                       `json:"requestPath,omitempty"`
-				} `json:"samplingRules,omitempty"`
-			} `json:"tracing,omitempty"`
-			TransferCompletedAt      *float32                                  `json:"transferCompletedAt,omitempty"`
-			TransferStartedAt        *float32                                  `json:"transferStartedAt,omitempty"`
-			TransferToAccountId      *string                                   `json:"transferToAccountId,omitempty"`
-			TransferredFromAccountId *string                                   `json:"transferredFromAccountId,omitempty"`
-			TrustedIps               *GetProject200JSONResponseBody_TrustedIps `json:"trustedIps,omitempty"`
-			TrustedSources           *struct {
-				// EnableVercelCiSameRepository Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
-				EnableVercelCiSameRepository *GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository `json:"enableVercelCiSameRepository,omitempty"`
-				OidcProviders                *map[string][]struct {
-					Claims map[string][]string                                           `json:"claims"`
-					Label  *string                                                       `json:"label,omitempty"`
-					To     GetProject200JSONResponseBody_TrustedSources_OidcProviders_To `json:"to"`
-				} `json:"oidcProviders,omitempty"`
-				Projects *map[string]struct {
-					// CustomAllow Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
-					CustomAllow *[]struct {
-						From GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From `json:"from"`
-						To   GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To   `json:"to"`
-					} `json:"customAllow,omitempty"`
-					Label *string `json:"label,omitempty"`
-				} `json:"projects,omitempty"`
-			} `json:"trustedSources,omitempty"`
-			UpdatedAt   *float32 `json:"updatedAt,omitempty"`
-			UsageStatus *struct {
-				// BypassThrottleUntil Timestamp until which throttling is bypassed (project pays list rates for overage).
-				BypassThrottleUntil *float32 `json:"bypassThrottleUntil,omitempty"`
-
-				// ExceededAllowanceUntil Timestamp until which the project has exceeded its CDN allowance.
-				ExceededAllowanceUntil *float32 `json:"exceededAllowanceUntil,omitempty"`
-
-				// Kind Billing mode. Always 'flat' for flat-rate projects.
-				Kind GetProject200JSONResponseBodyUsageStatusKind `json:"kind"`
-
-				// TeamThrottled Synced from `team.billing.usageStatus.throttled`. When `true`, the team has throttled all of its projects regardless of `throttled`. The effective throttle the CDN enforces is `throttled || teamThrottled`.
-				TeamThrottled *GetProject200JSONResponseBodyUsageStatusTeamThrottled `json:"teamThrottled,omitempty"`
-
-				// Throttled Per-project throttle, set explicitly for this project (e.g. via the per-project Flat Rate CDN endpoint).
-				Throttled *GetProject200JSONResponseBodyUsageStatusThrottled `json:"throttled,omitempty"`
-			} `json:"usageStatus,omitempty"`
-			V0          *GetProject200JSONResponseBodyV0        `json:"v0,omitempty"`
-			V0Created   *GetProject200JSONResponseBodyV0Created `json:"v0Created,omitempty"`
-			VercelFlags *struct {
-				// EnabledAt When Flags were enabled for the project, taken from the Flags settings row's `createdAt`. Recorded by `@api/api-feature-flags` on flags sync.
-				EnabledAt *float32 `json:"enabledAt,omitempty"`
-			} `json:"vercelFlags,omitempty"`
-			WebAnalytics *struct {
-				CanceledAt *float32                                          `json:"canceledAt,omitempty"`
-				DisabledAt *float32                                          `json:"disabledAt,omitempty"`
-				EnabledAt  *float32                                          `json:"enabledAt,omitempty"`
-				HasData    *GetProject200JSONResponseBodyWebAnalyticsHasData `json:"hasData,omitempty"`
-				Id         string                                            `json:"id"`
-			} `json:"webAnalytics,omitempty"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
 		break // No content-type
 
 	case rsp.StatusCode == 410:

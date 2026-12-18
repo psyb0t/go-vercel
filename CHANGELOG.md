@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.53.0, 2026-12-18
+
+- Regenerated the client from the updated OpenAPI spec. Roughly 5,100 exported identifiers were removed or changed, so existing callers may need edits.
+- Removed numbered `UserEventPayload` types, fields and constants such as `UserEventPayload104.ToDeploymentId`, `UserEventPayload108.AlertId` and `UserEventPayload124.NewName`, along with the methods `(*UserEventPayload123).Set` and `(*UserEventPayload542).UnmarshalJSON`.
+- Removed `(*UserEvent_Payload).FromUserEventPayload285` and `MergeUserEventPayload285`.
+- Changed the return types of response getters such as `CreateProjectResponse.GetJSON200`, whose anonymous struct shape differs.
+- Added `UserEventPayload124`, `UserEventPayload547` methods `Set` and `UnmarshalJSON`, plus `(*UserEvent_Payload).FromUserEventPayload283` and `FromUserEventPayload596` to `601`, with matching `Merge` methods.
+- The numbered payload types are renumbered by the generator, so the same name can now mean a different event.
+
 ## v0.52.1, 2026-12-17
 
 - Regenerated the generated code (33 files changed, 314114 insertions(+), 317143 deletions(-)).
