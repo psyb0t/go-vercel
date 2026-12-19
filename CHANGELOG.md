@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.54.0, 2026-12-19
+
+- Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1). About 2,500 exported identifiers were removed and about 2,700 added, so existing callers may need edits.
+- Added DriveFs client methods on `ClientInterface`, `(*Client)`, `ClientWithResponsesInterface` and `(*ClientWithResponses)`: `ListDriveFsFiles`, `ReadDriveFsFile`, `GetDriveFsStat`, `GetDriveFsCapabilities`, `BatchDriveFs`, `ExportDriveFs`, `FlushDriveFs`, `RemoveDriveFsFile` and `RenameDriveFsFile`, plus `ImportDriveFsWithBody` and `WriteDriveFsFileWithBody`, each with a `WithResponse` variant.
+- Removed `UserEventPayload350` fields such as `Queries`, `QueryType`, `Readonly` and `RolledBack`, with the `UserEventPayload350QueryType` and `UserEventPayload350Readonly` constants.
+- Removed fields from other numbered payload types such as `UserEventPayload351.Next`, `UserEventPayload352.ProjectName` and `UserEventPayload362.Restore`.
+- Removed `(*UserEventPayload547).Set` and `(*UserEventPayload547).UnmarshalJSON`.
+- Removed helper types such as `UserEvent_Payload_425_Factors`, `UserEvent_Payload_530_Data` and `UserEvent_Payload_576_Next`.
+- Added storage response types such as `CreateStorageStoresBlob200JSONResponseBodyStoreBillingState` and `GetStorageStoresById200JSONResponseBodyStoreLocked`.
+- The numbered payload types are renumbered by the generator, so the same name can now mean a different event.
+
 ## v0.53.0, 2026-12-18
 
 - Regenerated the client from the updated OpenAPI spec. Roughly 5,100 exported identifiers were removed or changed, so existing callers may need edits.

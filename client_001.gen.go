@@ -3234,6 +3234,48 @@ func (e DriveWorkloadType) Valid() bool {
 	}
 }
 
+// Defines values for DriveFsCapabilitiesWritable.
+const (
+	DriveFsCapabilitiesWritableFalse DriveFsCapabilitiesWritable = false
+	DriveFsCapabilitiesWritableTrue  DriveFsCapabilitiesWritable = true
+)
+
+// Valid indicates whether the value is a known member of the DriveFsCapabilitiesWritable enum.
+func (e DriveFsCapabilitiesWritable) Valid() bool {
+	switch e {
+	case DriveFsCapabilitiesWritableFalse:
+		return true
+	case DriveFsCapabilitiesWritableTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DriveFsStatType.
+const (
+	DriveFsStatTypeDir     DriveFsStatType = "dir"
+	DriveFsStatTypeFile    DriveFsStatType = "file"
+	DriveFsStatTypeOther   DriveFsStatType = "other"
+	DriveFsStatTypeSymlink DriveFsStatType = "symlink"
+)
+
+// Valid indicates whether the value is a known member of the DriveFsStatType enum.
+func (e DriveFsStatType) Valid() bool {
+	switch e {
+	case DriveFsStatTypeDir:
+		return true
+	case DriveFsStatTypeFile:
+		return true
+	case DriveFsStatTypeOther:
+		return true
+	case DriveFsStatTypeSymlink:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DuplicateDomainsCode.
 const (
 	DuplicateDomainsCodeDuplicateDomains DuplicateDomainsCode = "duplicate_domains"
@@ -4648,6 +4690,7 @@ const (
 	ListEventTypeNameIntegrationSecretRotated                            ListEventTypeName = "integration-secret-rotated"
 	ListEventTypeNameInvoiceModified                                     ListEventTypeName = "invoice-modified"
 	ListEventTypeNameInvoiceRefunded                                     ListEventTypeName = "invoice-refunded"
+	ListEventTypeNameInvoiceReissued                                     ListEventTypeName = "invoice-reissued"
 	ListEventTypeNameKmsIssuerCreated                                    ListEventTypeName = "kms-issuer-created"
 	ListEventTypeNameKmsIssuerDeleted                                    ListEventTypeName = "kms-issuer-deleted"
 	ListEventTypeNameKmsIssuerKeyActivated                               ListEventTypeName = "kms-issuer-key-activated"
@@ -4748,6 +4791,7 @@ const (
 	ListEventTypeNameOrganizationEmuDomainsMerged                        ListEventTypeName = "organization-emu-domains-merged"
 	ListEventTypeNameOrganizationEmuTeamUpdated                          ListEventTypeName = "organization-emu-team-updated"
 	ListEventTypeNameOrganizationEmuUpdated                              ListEventTypeName = "organization-emu-updated"
+	ListEventTypeNameOrganizationMfaUpdated                              ListEventTypeName = "organization-mfa-updated"
 	ListEventTypeNameOrganizationNameUpdate                              ListEventTypeName = "organization-name-update"
 	ListEventTypeNameOrganizationSlugUpdate                              ListEventTypeName = "organization-slug-update"
 	ListEventTypeNameOrganizationSsoAdopted                              ListEventTypeName = "organization-sso-adopted"
@@ -4798,6 +4842,7 @@ const (
 	ListEventTypeNamePrivatelinkEndpointDeleted                          ListEventTypeName = "privatelink-endpoint-deleted"
 	ListEventTypeNamePrivatelinkEndpointReconciled                       ListEventTypeName = "privatelink-endpoint-reconciled"
 	ListEventTypeNamePrivatelinkEndpointUpdated                          ListEventTypeName = "privatelink-endpoint-updated"
+	ListEventTypeNameProductResumed                                      ListEventTypeName = "product-resumed"
 	ListEventTypeNameProductionBranchUpdated                             ListEventTypeName = "production-branch-updated"
 	ListEventTypeNameProjectAddAlias                                     ListEventTypeName = "project-add-alias"
 	ListEventTypeNameProjectAddRedirect                                  ListEventTypeName = "project-add-redirect"
@@ -5161,6 +5206,7 @@ const (
 	ListEventTypeNameVercelCiTaskAnalysisCreated                         ListEventTypeName = "vercel-ci-task-analysis-created"
 	ListEventTypeNameVercelPostgresDatabaseCreated                       ListEventTypeName = "vercel-postgres-database-created"
 	ListEventTypeNameVercelPostgresDatabaseDeleted                       ListEventTypeName = "vercel-postgres-database-deleted"
+	ListEventTypeNameVercelPostgresDatabaseTokenCreated                  ListEventTypeName = "vercel-postgres-database-token-created"
 	ListEventTypeNameVercelPostgresPoolTierChanged                       ListEventTypeName = "vercel-postgres-pool-tier-changed"
 	ListEventTypeNameVercelPostgresSqlQueryExecuted                      ListEventTypeName = "vercel-postgres-sql-query-executed"
 	ListEventTypeNameVercelToolbar                                       ListEventTypeName = "vercel-toolbar"
@@ -5935,6 +5981,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameInvoiceRefunded:
 		return true
+	case ListEventTypeNameInvoiceReissued:
+		return true
 	case ListEventTypeNameKmsIssuerCreated:
 		return true
 	case ListEventTypeNameKmsIssuerDeleted:
@@ -6135,6 +6183,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameOrganizationEmuUpdated:
 		return true
+	case ListEventTypeNameOrganizationMfaUpdated:
+		return true
 	case ListEventTypeNameOrganizationNameUpdate:
 		return true
 	case ListEventTypeNameOrganizationSlugUpdate:
@@ -6234,6 +6284,8 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNamePrivatelinkEndpointReconciled:
 		return true
 	case ListEventTypeNamePrivatelinkEndpointUpdated:
+		return true
+	case ListEventTypeNameProductResumed:
 		return true
 	case ListEventTypeNameProductionBranchUpdated:
 		return true
@@ -6961,6 +7013,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameVercelPostgresDatabaseDeleted:
 		return true
+	case ListEventTypeNameVercelPostgresDatabaseTokenCreated:
+		return true
 	case ListEventTypeNameVercelPostgresPoolTierChanged:
 		return true
 	case ListEventTypeNameVercelPostgresSqlQueryExecuted:
@@ -7375,6 +7429,7 @@ const (
 	ListEventTypeReplacedByIntegrationSecretRotated                            ListEventTypeReplacedBy = "integration-secret-rotated"
 	ListEventTypeReplacedByInvoiceModified                                     ListEventTypeReplacedBy = "invoice-modified"
 	ListEventTypeReplacedByInvoiceRefunded                                     ListEventTypeReplacedBy = "invoice-refunded"
+	ListEventTypeReplacedByInvoiceReissued                                     ListEventTypeReplacedBy = "invoice-reissued"
 	ListEventTypeReplacedByKmsIssuerCreated                                    ListEventTypeReplacedBy = "kms-issuer-created"
 	ListEventTypeReplacedByKmsIssuerDeleted                                    ListEventTypeReplacedBy = "kms-issuer-deleted"
 	ListEventTypeReplacedByKmsIssuerKeyActivated                               ListEventTypeReplacedBy = "kms-issuer-key-activated"
@@ -7475,6 +7530,7 @@ const (
 	ListEventTypeReplacedByOrganizationEmuDomainsMerged                        ListEventTypeReplacedBy = "organization-emu-domains-merged"
 	ListEventTypeReplacedByOrganizationEmuTeamUpdated                          ListEventTypeReplacedBy = "organization-emu-team-updated"
 	ListEventTypeReplacedByOrganizationEmuUpdated                              ListEventTypeReplacedBy = "organization-emu-updated"
+	ListEventTypeReplacedByOrganizationMfaUpdated                              ListEventTypeReplacedBy = "organization-mfa-updated"
 	ListEventTypeReplacedByOrganizationNameUpdate                              ListEventTypeReplacedBy = "organization-name-update"
 	ListEventTypeReplacedByOrganizationSlugUpdate                              ListEventTypeReplacedBy = "organization-slug-update"
 	ListEventTypeReplacedByOrganizationSsoAdopted                              ListEventTypeReplacedBy = "organization-sso-adopted"
@@ -7525,6 +7581,7 @@ const (
 	ListEventTypeReplacedByPrivatelinkEndpointDeleted                          ListEventTypeReplacedBy = "privatelink-endpoint-deleted"
 	ListEventTypeReplacedByPrivatelinkEndpointReconciled                       ListEventTypeReplacedBy = "privatelink-endpoint-reconciled"
 	ListEventTypeReplacedByPrivatelinkEndpointUpdated                          ListEventTypeReplacedBy = "privatelink-endpoint-updated"
+	ListEventTypeReplacedByProductResumed                                      ListEventTypeReplacedBy = "product-resumed"
 	ListEventTypeReplacedByProductionBranchUpdated                             ListEventTypeReplacedBy = "production-branch-updated"
 	ListEventTypeReplacedByProjectAddAlias                                     ListEventTypeReplacedBy = "project-add-alias"
 	ListEventTypeReplacedByProjectAddRedirect                                  ListEventTypeReplacedBy = "project-add-redirect"
@@ -7888,6 +7945,7 @@ const (
 	ListEventTypeReplacedByVercelCiTaskAnalysisCreated                         ListEventTypeReplacedBy = "vercel-ci-task-analysis-created"
 	ListEventTypeReplacedByVercelPostgresDatabaseCreated                       ListEventTypeReplacedBy = "vercel-postgres-database-created"
 	ListEventTypeReplacedByVercelPostgresDatabaseDeleted                       ListEventTypeReplacedBy = "vercel-postgres-database-deleted"
+	ListEventTypeReplacedByVercelPostgresDatabaseTokenCreated                  ListEventTypeReplacedBy = "vercel-postgres-database-token-created"
 	ListEventTypeReplacedByVercelPostgresPoolTierChanged                       ListEventTypeReplacedBy = "vercel-postgres-pool-tier-changed"
 	ListEventTypeReplacedByVercelPostgresSqlQueryExecuted                      ListEventTypeReplacedBy = "vercel-postgres-sql-query-executed"
 	ListEventTypeReplacedByVercelToolbar                                       ListEventTypeReplacedBy = "vercel-toolbar"
@@ -8662,6 +8720,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByInvoiceRefunded:
 		return true
+	case ListEventTypeReplacedByInvoiceReissued:
+		return true
 	case ListEventTypeReplacedByKmsIssuerCreated:
 		return true
 	case ListEventTypeReplacedByKmsIssuerDeleted:
@@ -8862,6 +8922,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 		return true
 	case ListEventTypeReplacedByOrganizationEmuUpdated:
 		return true
+	case ListEventTypeReplacedByOrganizationMfaUpdated:
+		return true
 	case ListEventTypeReplacedByOrganizationNameUpdate:
 		return true
 	case ListEventTypeReplacedByOrganizationSlugUpdate:
@@ -8961,6 +9023,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByPrivatelinkEndpointReconciled:
 		return true
 	case ListEventTypeReplacedByPrivatelinkEndpointUpdated:
+		return true
+	case ListEventTypeReplacedByProductResumed:
 		return true
 	case ListEventTypeReplacedByProductionBranchUpdated:
 		return true
@@ -9687,6 +9751,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByVercelPostgresDatabaseCreated:
 		return true
 	case ListEventTypeReplacedByVercelPostgresDatabaseDeleted:
+		return true
+	case ListEventTypeReplacedByVercelPostgresDatabaseTokenCreated:
 		return true
 	case ListEventTypeReplacedByVercelPostgresPoolTierChanged:
 		return true
@@ -19947,57 +20013,6 @@ func (e UserEventPayload228Type) Valid() bool {
 	case UserEventPayload228TypePostgres:
 		return true
 	case UserEventPayload228TypeRedis:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload229ActorType.
-const (
-	UserEventPayload229ActorTypeAdmin UserEventPayload229ActorType = "admin"
-	UserEventPayload229ActorTypeUser  UserEventPayload229ActorType = "user"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload229ActorType enum.
-func (e UserEventPayload229ActorType) Valid() bool {
-	switch e {
-	case UserEventPayload229ActorTypeAdmin:
-		return true
-	case UserEventPayload229ActorTypeUser:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload231ActorType.
-const (
-	UserEventPayload231ActorTypeAdmin UserEventPayload231ActorType = "admin"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload231ActorType enum.
-func (e UserEventPayload231ActorType) Valid() bool {
-	switch e {
-	case UserEventPayload231ActorTypeAdmin:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload231Disabled.
-const (
-	UserEventPayload231DisabledFalse UserEventPayload231Disabled = false
-	UserEventPayload231DisabledTrue  UserEventPayload231Disabled = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload231Disabled enum.
-func (e UserEventPayload231Disabled) Valid() bool {
-	switch e {
-	case UserEventPayload231DisabledFalse:
-		return true
-	case UserEventPayload231DisabledTrue:
 		return true
 	default:
 		return false

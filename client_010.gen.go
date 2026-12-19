@@ -7,6 +7,372 @@ import (
 	"encoding/json"
 )
 
+// Defines values for GetDeploymentEvents200JSONResponseBody20PayloadProxyWafAction.
+const (
+	GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionBypass    GetDeploymentEvents200JSONResponseBody20PayloadProxyWafAction = "bypass"
+	GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionChallenge GetDeploymentEvents200JSONResponseBody20PayloadProxyWafAction = "challenge"
+	GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionDeny      GetDeploymentEvents200JSONResponseBody20PayloadProxyWafAction = "deny"
+	GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionLog       GetDeploymentEvents200JSONResponseBody20PayloadProxyWafAction = "log"
+	GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionRateLimit GetDeploymentEvents200JSONResponseBody20PayloadProxyWafAction = "rate_limit"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200JSONResponseBody20PayloadProxyWafAction enum.
+func (e GetDeploymentEvents200JSONResponseBody20PayloadProxyWafAction) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionBypass:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionChallenge:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionDeny:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionLog:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20PayloadProxyWafActionRateLimit:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200JSONResponseBody20Type.
+const (
+	GetDeploymentEvents200JSONResponseBody20TypeCommand                GetDeploymentEvents200JSONResponseBody20Type = "command"
+	GetDeploymentEvents200JSONResponseBody20TypeDelimiter              GetDeploymentEvents200JSONResponseBody20Type = "delimiter"
+	GetDeploymentEvents200JSONResponseBody20TypeDeploymentState        GetDeploymentEvents200JSONResponseBody20Type = "deployment-state"
+	GetDeploymentEvents200JSONResponseBody20TypeEdgeFunctionInvocation GetDeploymentEvents200JSONResponseBody20Type = "edge-function-invocation"
+	GetDeploymentEvents200JSONResponseBody20TypeExit                   GetDeploymentEvents200JSONResponseBody20Type = "exit"
+	GetDeploymentEvents200JSONResponseBody20TypeFatal                  GetDeploymentEvents200JSONResponseBody20Type = "fatal"
+	GetDeploymentEvents200JSONResponseBody20TypeMetric                 GetDeploymentEvents200JSONResponseBody20Type = "metric"
+	GetDeploymentEvents200JSONResponseBody20TypeMiddleware             GetDeploymentEvents200JSONResponseBody20Type = "middleware"
+	GetDeploymentEvents200JSONResponseBody20TypeMiddlewareInvocation   GetDeploymentEvents200JSONResponseBody20Type = "middleware-invocation"
+	GetDeploymentEvents200JSONResponseBody20TypeReport                 GetDeploymentEvents200JSONResponseBody20Type = "report"
+	GetDeploymentEvents200JSONResponseBody20TypeStderr                 GetDeploymentEvents200JSONResponseBody20Type = "stderr"
+	GetDeploymentEvents200JSONResponseBody20TypeStdout                 GetDeploymentEvents200JSONResponseBody20Type = "stdout"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200JSONResponseBody20Type enum.
+func (e GetDeploymentEvents200JSONResponseBody20Type) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200JSONResponseBody20TypeCommand:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeDelimiter:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeDeploymentState:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeEdgeFunctionInvocation:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeExit:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeFatal:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeMetric:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeMiddleware:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeMiddlewareInvocation:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeReport:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeStderr:
+		return true
+	case GetDeploymentEvents200JSONResponseBody20TypeStdout:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200JSONResponseBody21Level.
+const (
+	GetDeploymentEvents200JSONResponseBody21LevelError   GetDeploymentEvents200JSONResponseBody21Level = "error"
+	GetDeploymentEvents200JSONResponseBody21LevelWarning GetDeploymentEvents200JSONResponseBody21Level = "warning"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200JSONResponseBody21Level enum.
+func (e GetDeploymentEvents200JSONResponseBody21Level) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200JSONResponseBody21LevelError:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21LevelWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200JSONResponseBody21Type.
+const (
+	GetDeploymentEvents200JSONResponseBody21TypeCommand                GetDeploymentEvents200JSONResponseBody21Type = "command"
+	GetDeploymentEvents200JSONResponseBody21TypeDelimiter              GetDeploymentEvents200JSONResponseBody21Type = "delimiter"
+	GetDeploymentEvents200JSONResponseBody21TypeDeploymentState        GetDeploymentEvents200JSONResponseBody21Type = "deployment-state"
+	GetDeploymentEvents200JSONResponseBody21TypeEdgeFunctionInvocation GetDeploymentEvents200JSONResponseBody21Type = "edge-function-invocation"
+	GetDeploymentEvents200JSONResponseBody21TypeExit                   GetDeploymentEvents200JSONResponseBody21Type = "exit"
+	GetDeploymentEvents200JSONResponseBody21TypeFatal                  GetDeploymentEvents200JSONResponseBody21Type = "fatal"
+	GetDeploymentEvents200JSONResponseBody21TypeMetric                 GetDeploymentEvents200JSONResponseBody21Type = "metric"
+	GetDeploymentEvents200JSONResponseBody21TypeMiddleware             GetDeploymentEvents200JSONResponseBody21Type = "middleware"
+	GetDeploymentEvents200JSONResponseBody21TypeMiddlewareInvocation   GetDeploymentEvents200JSONResponseBody21Type = "middleware-invocation"
+	GetDeploymentEvents200JSONResponseBody21TypeReport                 GetDeploymentEvents200JSONResponseBody21Type = "report"
+	GetDeploymentEvents200JSONResponseBody21TypeStderr                 GetDeploymentEvents200JSONResponseBody21Type = "stderr"
+	GetDeploymentEvents200JSONResponseBody21TypeStdout                 GetDeploymentEvents200JSONResponseBody21Type = "stdout"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200JSONResponseBody21Type enum.
+func (e GetDeploymentEvents200JSONResponseBody21Type) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200JSONResponseBody21TypeCommand:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeDelimiter:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeDeploymentState:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeEdgeFunctionInvocation:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeExit:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeFatal:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeMetric:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeMiddleware:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeMiddlewareInvocation:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeReport:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeStderr:
+		return true
+	case GetDeploymentEvents200JSONResponseBody21TypeStdout:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200JSONResponseBody22Type.
+const (
+	GetDeploymentEvents200JSONResponseBody22TypeAliasAssigned GetDeploymentEvents200JSONResponseBody22Type = "alias-assigned"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200JSONResponseBody22Type enum.
+func (e GetDeploymentEvents200JSONResponseBody22Type) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200JSONResponseBody22TypeAliasAssigned:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCache.
+const (
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheBYPASS      GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCache = "BYPASS"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheHIT         GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCache = "HIT"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheMISS        GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCache = "MISS"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCachePRERENDER   GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCache = "PRERENDER"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheREVALIDATED GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCache = "REVALIDATED"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheSTALE       GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCache = "STALE"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCache enum.
+func (e GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCache) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheBYPASS:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheHIT:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheMISS:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCachePRERENDER:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheREVALIDATED:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyVercelCacheSTALE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafAction.
+const (
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionBypass    GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafAction = "bypass"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionChallenge GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafAction = "challenge"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionDeny      GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafAction = "deny"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionLog       GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafAction = "log"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionRateLimit GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafAction = "rate_limit"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafAction enum.
+func (e GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafAction) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionBypass:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionChallenge:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionDeny:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionLog:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0PayloadProxyWafActionRateLimit:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type.
+const (
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeCommand                GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "command"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeDelimiter              GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "delimiter"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeDeploymentState        GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "deployment-state"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeEdgeFunctionInvocation GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "edge-function-invocation"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeExit                   GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "exit"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeFatal                  GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "fatal"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeMetric                 GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "metric"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeMiddleware             GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "middleware"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeMiddlewareInvocation   GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "middleware-invocation"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeReport                 GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "report"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeStderr                 GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "stderr"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeStdout                 GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type = "stdout"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type enum.
+func (e GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0Type) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeCommand:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeDelimiter:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeDeploymentState:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeEdgeFunctionInvocation:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeExit:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeFatal:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeMetric:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeMiddleware:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeMiddlewareInvocation:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeReport:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeStderr:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody0TypeStdout:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Level.
+const (
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1LevelError   GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Level = "error"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1LevelWarning GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Level = "warning"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Level enum.
+func (e GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Level) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1LevelError:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1LevelWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type.
+const (
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeCommand                GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "command"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeDelimiter              GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "delimiter"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeDeploymentState        GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "deployment-state"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeEdgeFunctionInvocation GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "edge-function-invocation"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeExit                   GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "exit"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeFatal                  GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "fatal"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeMetric                 GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "metric"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeMiddleware             GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "middleware"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeMiddlewareInvocation   GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "middleware-invocation"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeReport                 GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "report"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeStderr                 GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "stderr"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeStdout                 GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type = "stdout"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type enum.
+func (e GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1Type) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeCommand:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeDelimiter:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeDeploymentState:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeEdgeFunctionInvocation:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeExit:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeFatal:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeMetric:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeMiddleware:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeMiddlewareInvocation:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeReport:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeStderr:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody1TypeStdout:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCache.
+const (
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheBYPASS      GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCache = "BYPASS"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheHIT         GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCache = "HIT"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheMISS        GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCache = "MISS"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCachePRERENDER   GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCache = "PRERENDER"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheREVALIDATED GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCache = "REVALIDATED"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheSTALE       GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCache = "STALE"
+)
+
+// Valid indicates whether the value is a known member of the GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCache enum.
+func (e GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCache) Valid() bool {
+	switch e {
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheBYPASS:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheHIT:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheMISS:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCachePRERENDER:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheREVALIDATED:
+		return true
+	case GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyVercelCacheSTALE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafAction.
+const (
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafActionBypass    GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafAction = "bypass"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafActionChallenge GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafAction = "challenge"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafActionDeny      GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafAction = "deny"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafActionLog       GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafAction = "log"
+	GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafActionRateLimit GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafAction = "rate_limit"
+)
+
 // Valid indicates whether the value is a known member of the GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafAction enum.
 func (e GetDeploymentEvents200ApplicationStreamPlusJSONResponseBody20PayloadProxyWafAction) Valid() bool {
 	switch e {
@@ -19692,323 +20058,4 @@ type ConnectConnectorCreateData_0_ServerConfig struct {
 	// UserinfoEndpoint OpenID Connect UserInfo endpoint URL.
 	UserinfoEndpoint     *string                `json:"userinfo_endpoint,omitempty"`
 	AdditionalProperties map[string]interface{} `json:"-"`
-}
-
-// ConnectConnectorCreateData1 defines model for ConnectConnectorCreateData.1.
-type ConnectConnectorCreateData1 struct {
-	// Instructions Markdown instructions shown to each user on the authorization screen, explaining how to obtain the key they should paste.
-	Instructions *string `json:"instructions,omitempty"`
-
-	// ServiceUrls The HTTPS resources the API key authenticates against.
-	ServiceUrls *[]string `json:"serviceUrls,omitempty"`
-
-	// SubjectType Which subject the connector issues tokens for. Defaults to "app" (connector-level keys). "user" connectors store no connector-level values; each user supplies their own key during authorization.
-	SubjectType *ConnectConnectorCreateData1SubjectType `json:"subjectType,omitempty"`
-
-	// Values Initial API key values stored by the connector.
-	Values *[]struct {
-		// ExpiresAt The timestamp when the API key value expires in milliseconds.
-		ExpiresAt *int `json:"expiresAt,omitempty"`
-
-		// Scope Optional scope associated with the API key value.
-		Scope *string `json:"scope,omitempty"`
-
-		// Value API key value.
-		Value *string `json:"value,omitempty"`
-	} `json:"values,omitempty"`
-}
-
-// ConnectConnectorCreateData1SubjectType Which subject the connector issues tokens for. Defaults to "app" (connector-level keys). "user" connectors store no connector-level values; each user supplies their own key during authorization.
-type ConnectConnectorCreateData1SubjectType string
-
-// ConnectConnectorCreateData2 defines model for ConnectConnectorCreateData.2.
-type ConnectConnectorCreateData2 struct {
-	// AppId GitHub App numeric ID.
-	AppId int `json:"appId"`
-
-	// AppName GitHub App display name.
-	AppName string `json:"appName"`
-
-	// AppSlug GitHub App slug.
-	AppSlug string `json:"appSlug"`
-
-	// ClientId OAuth client ID assigned by GitHub.
-	ClientId string `json:"clientId"`
-
-	// ClientSecret GitHub App OAuth client secret.
-	ClientSecret *string `json:"clientSecret,omitempty"`
-
-	// Extras Additional provider metadata stored with the connector.
-	Extras *map[string]interface{} `json:"extras,omitempty"`
-
-	// Owner GitHub App owner.
-	Owner *struct {
-		// Id GitHub App owner numeric ID.
-		Id int `json:"id"`
-
-		// Name GitHub App owner display name.
-		Name *string `json:"name,omitempty"`
-
-		// Slug GitHub App owner login.
-		Slug string `json:"slug"`
-
-		// Type GitHub App owner type.
-		Type ConnectConnectorCreateData2OwnerType `json:"type"`
-	} `json:"owner,omitempty"`
-
-	// PrivateKeyPem GitHub App private key in PEM format.
-	PrivateKeyPem *string `json:"privateKeyPem,omitempty"`
-
-	// WebhookSecret GitHub App webhook secret.
-	WebhookSecret *string `json:"webhookSecret,omitempty"`
-}
-
-// ConnectConnectorCreateData2OwnerType GitHub App owner type.
-type ConnectConnectorCreateData2OwnerType string
-
-// ConnectConnectorCreateData3 defines model for ConnectConnectorCreateData.3.
-type ConnectConnectorCreateData3 struct {
-	// AppId Linear application ID.
-	AppId *string `json:"appId,omitempty"`
-
-	// AppName Linear application name.
-	AppName *string `json:"appName,omitempty"`
-
-	// AppScopes OAuth scopes requested for Linear application tokens.
-	AppScopes *[]string `json:"appScopes,omitempty"`
-
-	// Application Linear OAuth application metadata.
-	Application *struct {
-		// ClientId Linear OAuth client ID.
-		ClientId string `json:"clientId"`
-
-		// CreatedAt Linear OAuth application creation timestamp.
-		CreatedAt *string `json:"createdAt,omitempty"`
-
-		// Description Linear OAuth application description.
-		Description *string `json:"description,omitempty"`
-
-		// Developer Linear OAuth application developer name.
-		Developer *string `json:"developer,omitempty"`
-
-		// DeveloperUrl Linear OAuth application developer URL.
-		DeveloperUrl *string `json:"developerUrl,omitempty"`
-
-		// Distribution Linear OAuth application distribution mode.
-		Distribution *string `json:"distribution,omitempty"`
-
-		// Id Linear OAuth application ID.
-		Id string `json:"id"`
-
-		// ImageUrl Linear OAuth application image URL.
-		ImageUrl *string `json:"imageUrl,omitempty"`
-
-		// Name Linear OAuth application name.
-		Name string `json:"name"`
-
-		// RedirectUris Registered redirect URIs for the Linear OAuth application.
-		RedirectUris *[]string `json:"redirectUris,omitempty"`
-
-		// UpdatedAt Linear OAuth application update timestamp.
-		UpdatedAt *string `json:"updatedAt,omitempty"`
-
-		// WebhookEnabled Whether the Linear webhook is enabled.
-		WebhookEnabled *bool `json:"webhookEnabled,omitempty"`
-
-		// WebhookResourceTypes Linear resource types delivered to the webhook.
-		WebhookResourceTypes *[]string `json:"webhookResourceTypes,omitempty"`
-
-		// WebhookUrl Linear webhook URL.
-		WebhookUrl *string `json:"webhookUrl,omitempty"`
-	} `json:"application,omitempty"`
-
-	// ClientId OAuth client ID assigned by Linear.
-	ClientId string `json:"clientId"`
-
-	// ClientSecret Linear OAuth client secret.
-	ClientSecret *string `json:"clientSecret,omitempty"`
-
-	// Extras Additional provider metadata stored with the connector.
-	Extras *map[string]interface{} `json:"extras,omitempty"`
-
-	// OwnerOrganization Linear organization that owns the OAuth application.
-	OwnerOrganization *struct {
-		// Id Linear organization ID.
-		Id string `json:"id"`
-
-		// LogoUrl Linear organization logo URL.
-		LogoUrl *string `json:"logoUrl,omitempty"`
-
-		// Name Linear organization name.
-		Name string `json:"name"`
-
-		// Slug Linear organization slug.
-		Slug string `json:"slug"`
-	} `json:"ownerOrganization,omitempty"`
-
-	// UserScopes OAuth scopes requested for Linear user tokens.
-	UserScopes *[]string `json:"userScopes,omitempty"`
-
-	// WebhookSecret Linear webhook verification secret.
-	WebhookSecret *string `json:"webhookSecret,omitempty"`
-}
-
-// ConnectConnectorCreateData4 defines model for ConnectConnectorCreateData.4.
-type ConnectConnectorCreateData4 struct {
-	// ApiToken Linq partner API token for the shared line.
-	ApiToken     *string   `json:"apiToken,omitempty"`
-	PhoneNumbers *[]string `json:"phoneNumbers,omitempty"`
-}
-
-// ConnectConnectorCreateData5 defines model for ConnectConnectorCreateData.5.
-type ConnectConnectorCreateData5 struct {
-	// ConsumerKey Salesforce connected app consumer key.
-	ConsumerKey string `json:"consumerKey"`
-
-	// ConsumerSecret Salesforce connected app consumer secret.
-	ConsumerSecret *string `json:"consumerSecret,omitempty"`
-
-	// LoginHost Salesforce login host, such as login.salesforce.com.
-	LoginHost string `json:"loginHost"`
-}
-
-// ConnectConnectorCreateData6 defines model for ConnectConnectorCreateData.6.
-type ConnectConnectorCreateData6 struct {
-	// ApiKeyId Sendblue API key id (`sb-api-key-id`).
-	ApiKeyId string `json:"apiKeyId"`
-
-	// ApiSecretKey Sendblue API secret key (`sb-api-secret-key`).
-	ApiSecretKey *string `json:"apiSecretKey,omitempty"`
-
-	// PhoneNumbers E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription.
-	PhoneNumbers *[]string `json:"phoneNumbers,omitempty"`
-}
-
-// ConnectConnectorCreateData7 defines model for ConnectConnectorCreateData.7.
-type ConnectConnectorCreateData7 struct {
-	// AppHome App Home settings for the managed Slack app. Updates preserve omitted settings.
-	AppHome *struct {
-		// HomeTabEnabled Enable the Home tab for views.publish. Defaults to false for new apps.
-		HomeTabEnabled *bool `json:"homeTabEnabled,omitempty"`
-
-		// MessagesTabEnabled Enable the Messages tab. Defaults to true for new apps.
-		MessagesTabEnabled *bool `json:"messagesTabEnabled,omitempty"`
-
-		// MessagesTabReadOnlyEnabled Make the Messages tab read-only. Defaults to false for new apps.
-		MessagesTabReadOnlyEnabled *bool `json:"messagesTabReadOnlyEnabled,omitempty"`
-	} `json:"appHome,omitempty"`
-
-	// AppId Slack app ID.
-	AppId string `json:"appId"`
-
-	// AppName Slack app display name.
-	AppName string `json:"appName"`
-
-	// BotScopes OAuth scopes requested for Slack bot tokens.
-	BotScopes *[]string `json:"botScopes,omitempty"`
-
-	// ClientId OAuth client ID assigned by Slack.
-	ClientId string `json:"clientId"`
-
-	// ClientSecret Slack app OAuth client secret.
-	ClientSecret *string `json:"clientSecret,omitempty"`
-
-	// CodeChannels Code channel settings for the managed Slack app. Updates preserve omitted settings.
-	CodeChannels *struct {
-		// Enabled Enable Slack code channels. Adds the code_channels:manage bot scope and, with triggers, the agent_session_stopped and message.session events. Defaults to false for new apps.
-		Enabled *bool `json:"enabled,omitempty"`
-	} `json:"codeChannels,omitempty"`
-
-	// Extras Additional provider metadata stored with the connector.
-	Extras *map[string]interface{} `json:"extras,omitempty"`
-
-	// RichPreviews Work Object preview settings for the managed Slack app. Updates preserve omitted settings.
-	RichPreviews *struct {
-		// EntityTypes Entity types to preview. An empty array clears the configured types.
-		EntityTypes *[]string `json:"entityTypes,omitempty"`
-
-		// IsActive Enable Work Object previews. Defaults to false for new apps.
-		IsActive *bool `json:"isActive,omitempty"`
-	} `json:"richPreviews,omitempty"`
-
-	// Shortcuts Global and message shortcuts configured for the Slack app.
-	Shortcuts *[]struct {
-		// CallbackId Identifier included in the shortcut callback.
-		CallbackId string `json:"callbackId"`
-
-		// Description Description shown for the shortcut in Slack.
-		Description string `json:"description"`
-
-		// Name Shortcut display name.
-		Name string `json:"name"`
-
-		// Type Where Slack exposes the shortcut.
-		Type ConnectConnectorCreateData7ShortcutsType `json:"type"`
-	} `json:"shortcuts,omitempty"`
-
-	// SigningSecret Slack request signing secret.
-	SigningSecret *string `json:"signingSecret,omitempty"`
-
-	// SlackTeam Slack workspace metadata.
-	SlackTeam *struct {
-		// Domain Slack workspace domain.
-		Domain *string `json:"domain,omitempty"`
-
-		// Id Slack workspace ID.
-		Id string `json:"id"`
-
-		// Name Slack workspace name.
-		Name *string `json:"name,omitempty"`
-	} `json:"slackTeam,omitempty"`
-
-	// SlashCommands Slash commands configured for the managed Slack app.
-	SlashCommands *[]struct {
-		// Command Slash command including its leading slash.
-		Command string `json:"command"`
-
-		// Description Description shown for the slash command in Slack.
-		Description string `json:"description"`
-
-		// ShouldEscape Whether Slack should escape command arguments.
-		ShouldEscape *bool `json:"shouldEscape,omitempty"`
-
-		// UsageHint Optional usage hint shown for the slash command.
-		UsageHint *string `json:"usageHint,omitempty"`
-	} `json:"slashCommands,omitempty"`
-
-	// UserScopes OAuth scopes requested for Slack user tokens.
-	UserScopes *[]string `json:"userScopes,omitempty"`
-
-	// VerificationToken Legacy Slack webhook verification token.
-	VerificationToken *string `json:"verificationToken,omitempty"`
-}
-
-// ConnectConnectorCreateData7ShortcutsType Where Slack exposes the shortcut.
-type ConnectConnectorCreateData7ShortcutsType string
-
-// ConnectConnectorCreateData8 defines model for ConnectConnectorCreateData.8.
-type ConnectConnectorCreateData8 struct {
-	// AccountIdentifier Snowflake account identifier.
-	AccountIdentifier string `json:"accountIdentifier"`
-
-	// ClientName Snowflake OAuth client name.
-	ClientName *string `json:"clientName,omitempty"`
-
-	// DefaultSessionRole Default Snowflake role for created sessions.
-	DefaultSessionRole *string `json:"defaultSessionRole,omitempty"`
-
-	// Extras Additional provider metadata stored with the connector.
-	Extras *map[string]interface{} `json:"extras,omitempty"`
-}
-
-// ConnectConnectorCreateData9 defines model for ConnectConnectorCreateData.9.
-type ConnectConnectorCreateData9 struct {
-	// AccountIdentifier Snowflake account identifier.
-	AccountIdentifier *string `json:"accountIdentifier,omitempty"`
-
-	// ClientName Snowflake client name.
-	ClientName *string `json:"clientName,omitempty"`
-
-	// Extras Additional provider metadata stored with the connector.
-	Extras *map[string]interface{} `json:"extras,omitempty"`
 }

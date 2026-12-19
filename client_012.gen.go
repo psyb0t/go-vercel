@@ -10,6 +10,456 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// DisconnectConnectorProjectEnvironmentParams defines parameters for DisconnectConnectorProjectEnvironment.
+type DisconnectConnectorProjectEnvironmentParams struct {
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+}
+
+// DisconnectConnectorProjectEnvironmentParamsEnvironment0 defines parameters for DisconnectConnectorProjectEnvironment.
+type DisconnectConnectorProjectEnvironmentParamsEnvironment0 = string
+
+// DisconnectConnectorProjectEnvironmentParamsEnvironment1 defines parameters for DisconnectConnectorProjectEnvironment.
+type DisconnectConnectorProjectEnvironmentParamsEnvironment1 = string
+
+// ReplaceConnectorTriggerDestinationsParams defines parameters for ReplaceConnectorTriggerDestinations.
+type ReplaceConnectorTriggerDestinationsParams struct {
+	// TeamId The team ID that scopes the request. Do not send it with slug. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ListNetworksParams defines parameters for ListNetworks.
+type ListNetworksParams struct {
+	// IncludeHostedZones Whether to include Hosted Zones in the response
+	IncludeHostedZones *bool `form:"includeHostedZones,omitempty" json:"includeHostedZones,omitempty"`
+
+	// IncludePeeringConnections Whether to include VPC Peering connections in the response
+	IncludePeeringConnections *bool `form:"includePeeringConnections,omitempty" json:"includePeeringConnections,omitempty"`
+
+	// IncludeProjects Whether to include projects in the response
+	IncludeProjects *bool `form:"includeProjects,omitempty" json:"includeProjects,omitempty"`
+
+	// Search The query to use as a filter for returned networks
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateNetworkJSONBody defines parameters for CreateNetwork.
+type CreateNetworkJSONBody struct {
+	AwsAvailabilityZoneIds *[]string `json:"awsAvailabilityZoneIds,omitempty"`
+
+	// Cidr The CIDR block of the network
+	//
+	// Example: 192.168.0.0/16
+	Cidr string `json:"cidr"`
+
+	// Name The name of the network
+	Name string `json:"name"`
+
+	// Region The region where the network will be created
+	//
+	// Example: iad1
+	Region string `json:"region"`
+}
+
+// CreateNetworkParams defines parameters for CreateNetwork.
+type CreateNetworkParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// DeleteNetworkParams defines parameters for DeleteNetwork.
+type DeleteNetworkParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ReadNetworkParams defines parameters for ReadNetwork.
+type ReadNetworkParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateNetworkJSONBody defines parameters for UpdateNetwork.
+type UpdateNetworkJSONBody struct {
+	// Name The name of the Secure Compute network
+	Name string `json:"name"`
+}
+
+// UpdateNetworkParams defines parameters for UpdateNetwork.
+type UpdateNetworkParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetConnectorTokenJSONBody defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBody struct {
+	Audience             *[]string                                              `json:"audience,omitempty"`
+	AuthorizationDetails *[]GetConnectorTokenJSONBody_AuthorizationDetails_Item `json:"authorizationDetails,omitempty"`
+	InstallationId       *string                                                `json:"installationId,omitempty"`
+	Resources            *[]string                                              `json:"resources,omitempty"`
+	Scopes               *[]string                                              `json:"scopes,omitempty"`
+	Subject              *GetConnectorTokenJSONBody_Subject                     `json:"subject,omitempty"`
+	ValidityBufferMs     *float32                                               `json:"validityBufferMs,omitempty"`
+}
+
+// GetConnectorTokenParams defines parameters for GetConnectorToken.
+type GetConnectorTokenParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetConnectorTokenJSONBody_AuthorizationDetails_Item defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBody_AuthorizationDetails_Item struct {
+	Type                 *string                `json:"type,omitempty"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// GetConnectorTokenJSONBodySubject0 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject0 struct {
+	Type                 GetConnectorTokenJSONBodySubject0Type `json:"type"`
+	AdditionalProperties map[string]interface{}                `json:"-"`
+}
+
+// GetConnectorTokenJSONBodySubject0Type defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject0Type string
+
+// GetConnectorTokenJSONBodySubject1 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject1 struct {
+	Id                   *string                               `json:"id,omitempty"`
+	Issuer               *string                               `json:"issuer,omitempty"`
+	Type                 GetConnectorTokenJSONBodySubject1Type `json:"type"`
+	AdditionalProperties map[string]interface{}                `json:"-"`
+}
+
+// GetConnectorTokenJSONBodySubject1Type defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject1Type string
+
+// GetConnectorTokenJSONBodySubject2 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject2 struct {
+	AdditionalClaims     *map[string]interface{}               `json:"additionalClaims,omitempty"`
+	Aud                  *string                               `json:"aud,omitempty"`
+	Iss                  *string                               `json:"iss,omitempty"`
+	Sub                  *string                               `json:"sub,omitempty"`
+	Type                 GetConnectorTokenJSONBodySubject2Type `json:"type"`
+	AdditionalProperties map[string]interface{}                `json:"-"`
+}
+
+// GetConnectorTokenJSONBodySubject2Type defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject2Type string
+
+// GetConnectorTokenJSONBodySubject3 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject3 struct {
+	Token string                                `json:"token"`
+	Type  GetConnectorTokenJSONBodySubject3Type `json:"type"`
+}
+
+// GetConnectorTokenJSONBodySubject3Type defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject3Type string
+
+// GetConnectorTokenJSONBodySubject4 defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBodySubject4 struct {
+	Type                 string                 `json:"type"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// GetConnectorTokenJSONBody_Subject defines parameters for GetConnectorToken.
+type GetConnectorTokenJSONBody_Subject struct {
+	union json.RawMessage
+}
+
+// GetAllChecksParams defines parameters for GetAllChecks.
+type GetAllChecksParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetAllChecks200JSONResponseBodyChecksBlocking defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksBlocking bool
+
+// GetAllChecks200JSONResponseBodyChecksConclusion defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksConclusion string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsCLSSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsCLSSource string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsFCPSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsFCPSource string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsLCPSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsLCPSource string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsTBTSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsTBTSource string
+
+// GetAllChecks200JSONResponseBodyChecksOutputMetricsVirtualExperienceScoreSource defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksOutputMetricsVirtualExperienceScoreSource string
+
+// GetAllChecks200JSONResponseBodyChecksRerequestable defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksRerequestable bool
+
+// GetAllChecks200JSONResponseBodyChecksStatus defines parameters for GetAllChecks.
+type GetAllChecks200JSONResponseBodyChecksStatus string
+
+// CreateCheckJSONBody defines parameters for CreateCheck.
+type CreateCheckJSONBody struct {
+	// Blocking Whether the check should block a deployment from succeeding
+	//
+	// Example: true
+	Blocking bool `json:"blocking"`
+
+	// DetailsUrl URL to display for further details
+	//
+	// Example: http://example.com
+	DetailsUrl *string `json:"detailsUrl,omitempty"`
+
+	// ExternalId An identifier that can be used as an external reference
+	//
+	// Example: 1234abc
+	ExternalId *string `json:"externalId,omitempty"`
+
+	// Name The name of the check being created
+	//
+	// Example: Performance Check
+	Name string `json:"name"`
+
+	// Path Path of the page that is being checked
+	//
+	// Example: /
+	Path *string `json:"path,omitempty"`
+
+	// Rerequestable Whether a user should be able to request for the check to be rerun if it fails
+	//
+	// Example: true
+	Rerequestable *bool `json:"rerequestable,omitempty"`
+}
+
+// CreateCheckParams defines parameters for CreateCheck.
+type CreateCheckParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateCheck200JSONResponseBodyBlocking defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyBlocking bool
+
+// CreateCheck200JSONResponseBodyConclusion defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyConclusion string
+
+// CreateCheck200JSONResponseBodyOutputMetricsCLSSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsCLSSource string
+
+// CreateCheck200JSONResponseBodyOutputMetricsFCPSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsFCPSource string
+
+// CreateCheck200JSONResponseBodyOutputMetricsLCPSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsLCPSource string
+
+// CreateCheck200JSONResponseBodyOutputMetricsTBTSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsTBTSource string
+
+// CreateCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource string
+
+// CreateCheck200JSONResponseBodyRerequestable defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyRerequestable bool
+
+// CreateCheck200JSONResponseBodyStatus defines parameters for CreateCheck.
+type CreateCheck200JSONResponseBodyStatus string
+
+// GetCheckParams defines parameters for GetCheck.
+type GetCheckParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetCheck200JSONResponseBodyBlocking defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyBlocking bool
+
+// GetCheck200JSONResponseBodyConclusion defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyConclusion string
+
+// GetCheck200JSONResponseBodyOutputMetricsCLSSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsCLSSource string
+
+// GetCheck200JSONResponseBodyOutputMetricsFCPSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsFCPSource string
+
+// GetCheck200JSONResponseBodyOutputMetricsLCPSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsLCPSource string
+
+// GetCheck200JSONResponseBodyOutputMetricsTBTSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsTBTSource string
+
+// GetCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyOutputMetricsVirtualExperienceScoreSource string
+
+// GetCheck200JSONResponseBodyRerequestable defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyRerequestable bool
+
+// GetCheck200JSONResponseBodyStatus defines parameters for GetCheck.
+type GetCheck200JSONResponseBodyStatus string
+
+// UpdateCheckJSONBody defines parameters for UpdateCheck.
+type UpdateCheckJSONBody struct {
+	// Conclusion The result of the check being run
+	Conclusion interface{} `json:"conclusion,omitempty"`
+
+	// DetailsUrl A URL a user may visit to see more information about the check
+	//
+	// Example: https://example.com/check/run/1234abc
+	DetailsUrl *string `json:"detailsUrl,omitempty"`
+
+	// ExternalId An identifier that can be used as an external reference
+	//
+	// Example: 1234abc
+	ExternalId *string `json:"externalId,omitempty"`
+
+	// Name The name of the check being created
+	//
+	// Example: Performance Check
+	Name *string `json:"name,omitempty"`
+
+	// Output The results of the check Run
+	Output *struct {
+		// Metrics Metrics about the page
+		Metrics *struct {
+			CLS struct {
+				// PreviousValue Previous Cumulative Layout Shift value to display a delta
+				//
+				// Example: 2
+				PreviousValue *float32                                  `json:"previousValue,omitempty"`
+				Source        UpdateCheckJSONBodyOutputMetricsCLSSource `json:"source"`
+
+				// Value Cumulative Layout Shift value
+				//
+				// Example: 4
+				Value *float32 `json:"value"`
+			} `json:"CLS"`
+			FCP struct {
+				// PreviousValue Previous First Contentful Paint value to display a delta
+				//
+				// Example: 900
+				PreviousValue *float32                                  `json:"previousValue,omitempty"`
+				Source        UpdateCheckJSONBodyOutputMetricsFCPSource `json:"source"`
+
+				// Value First Contentful Paint value
+				//
+				// Example: 1200
+				Value *float32 `json:"value"`
+			} `json:"FCP"`
+			LCP struct {
+				// PreviousValue Previous Largest Contentful Paint value to display a delta
+				//
+				// Example: 1000
+				PreviousValue *float32                                  `json:"previousValue,omitempty"`
+				Source        UpdateCheckJSONBodyOutputMetricsLCPSource `json:"source"`
+
+				// Value Largest Contentful Paint value
+				//
+				// Example: 1200
+				Value *float32 `json:"value"`
+			} `json:"LCP"`
+			TBT struct {
+				// PreviousValue Previous Total Blocking Time value to display a delta
+				//
+				// Example: 3500
+				PreviousValue *float32    `json:"previousValue,omitempty"`
+				Source        interface{} `json:"source"`
+
+				// Value Total Blocking Time value
+				//
+				// Example: 3000
+				Value *float32 `json:"value"`
+			} `json:"TBT"`
+			VirtualExperienceScore *struct {
+				// PreviousValue A previous Virtual Experience Score value to display a delta, between 0 and 100
+				//
+				// Example: 35
+				PreviousValue *int        `json:"previousValue,omitempty"`
+				Source        interface{} `json:"source"`
+
+				// Value The calculated Virtual Experience Score value, between 0 and 100
+				//
+				// Example: 30
+				Value *int `json:"value"`
+			} `json:"virtualExperienceScore,omitempty"`
+		} `json:"metrics,omitempty"`
+	} `json:"output,omitempty"`
+
+	// Path Path of the page that is being checked
+	//
+	// Example: /
+	Path *string `json:"path,omitempty"`
+
+	// Status The current status of the check
+	Status interface{} `json:"status,omitempty"`
+}
+
+// UpdateCheckParams defines parameters for UpdateCheck.
+type UpdateCheckParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateCheckJSONBodyOutputMetricsCLSSource defines parameters for UpdateCheck.
+type UpdateCheckJSONBodyOutputMetricsCLSSource string
+
+// UpdateCheckJSONBodyOutputMetricsFCPSource defines parameters for UpdateCheck.
+type UpdateCheckJSONBodyOutputMetricsFCPSource string
+
+// UpdateCheckJSONBodyOutputMetricsLCPSource defines parameters for UpdateCheck.
+type UpdateCheckJSONBodyOutputMetricsLCPSource string
+
+// UpdateCheck200JSONResponseBodyBlocking defines parameters for UpdateCheck.
+type UpdateCheck200JSONResponseBodyBlocking bool
+
+// UpdateCheck200JSONResponseBodyConclusion defines parameters for UpdateCheck.
+type UpdateCheck200JSONResponseBodyConclusion string
+
+// UpdateCheck200JSONResponseBodyOutputMetricsCLSSource defines parameters for UpdateCheck.
+type UpdateCheck200JSONResponseBodyOutputMetricsCLSSource string
+
+// UpdateCheck200JSONResponseBodyOutputMetricsFCPSource defines parameters for UpdateCheck.
+type UpdateCheck200JSONResponseBodyOutputMetricsFCPSource string
+
 // UpdateCheck200JSONResponseBodyOutputMetricsLCPSource defines parameters for UpdateCheck.
 type UpdateCheck200JSONResponseBodyOutputMetricsLCPSource string
 
@@ -3885,6 +4335,330 @@ type ForkDriveV1JSONBody struct {
 type ForkDriveV1Params struct {
 	// ProjectId The project ID or name associated with the drive. Required unless using a Vercel OIDC token scoped to a project.
 	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// BatchDriveFsJSONBody defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBody struct {
+	// Flush Whether to flush the drive after the last op and return its revision.
+	Flush *bool `json:"flush,omitempty"`
+
+	// IfRevision Runs the batch only if the drive is at this revision and has no writes that are not flushed when the batch starts.
+	//
+	// Example: flush_abc123
+	IfRevision *string `json:"ifRevision,omitempty"`
+
+	// Ops The changes to run in order, up to 50.
+	Ops []BatchDriveFsJSONBody_Ops_Item `json:"ops"`
+}
+
+// BatchDriveFsParams defines parameters for BatchDriveFs.
+type BatchDriveFsParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// BatchDriveFsJSONBodyOps0 defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBodyOps0 struct {
+	// Content The file content as base64, up to 3670016 bytes once decoded.
+	//
+	// Example: aGVsbG8=
+	Content string `json:"content"`
+
+	// Mode Permission bits in octal, such as `644` or `0755`.
+	//
+	// Example: 644
+	Mode *string `json:"mode,omitempty"`
+
+	// Op Writes a file.
+	Op BatchDriveFsJSONBodyOps0Op `json:"op"`
+
+	// Path Absolute path from the root of the drive.
+	//
+	// Example: /data/report.csv
+	Path string `json:"path"`
+}
+
+// BatchDriveFsJSONBodyOps0Op defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBodyOps0Op string
+
+// BatchDriveFsJSONBodyOps1 defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBodyOps1 struct {
+	// Op Removes a path.
+	Op BatchDriveFsJSONBodyOps1Op `json:"op"`
+
+	// Path Absolute path from the root of the drive.
+	//
+	// Example: /data/report.csv
+	Path string `json:"path"`
+
+	// Recursive Whether to remove a directory with its contents.
+	Recursive *bool `json:"recursive,omitempty"`
+}
+
+// BatchDriveFsJSONBodyOps1Op defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBodyOps1Op string
+
+// BatchDriveFsJSONBodyOps2 defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBodyOps2 struct {
+	// From Absolute path from the root of the drive.
+	//
+	// Example: /data/report.csv
+	From string `json:"from"`
+
+	// Op Renames a path.
+	Op BatchDriveFsJSONBodyOps2Op `json:"op"`
+
+	// To Absolute path from the root of the drive.
+	//
+	// Example: /data/report.csv
+	To string `json:"to"`
+}
+
+// BatchDriveFsJSONBodyOps2Op defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBodyOps2Op string
+
+// BatchDriveFsJSONBodyOps3 defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBodyOps3 struct {
+	// Mode Permission bits in octal, such as `644` or `0755`.
+	//
+	// Example: 644
+	Mode *string `json:"mode,omitempty"`
+
+	// Op Creates a directory.
+	Op BatchDriveFsJSONBodyOps3Op `json:"op"`
+
+	// Parents Whether to create missing parents.
+	Parents *bool `json:"parents,omitempty"`
+
+	// Path Absolute path from the root of the drive.
+	//
+	// Example: /data/report.csv
+	Path string `json:"path"`
+}
+
+// BatchDriveFsJSONBodyOps3Op defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBodyOps3Op string
+
+// BatchDriveFsJSONBody_Ops_Item defines parameters for BatchDriveFs.
+type BatchDriveFsJSONBody_Ops_Item struct {
+	union json.RawMessage
+}
+
+// GetDriveFsCapabilitiesParams defines parameters for GetDriveFsCapabilities.
+type GetDriveFsCapabilitiesParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// Ref `head`, the default, or a drive snapshot ID.
+	Ref *string `form:"ref,omitempty" json:"ref,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ExportDriveFsParams defines parameters for ExportDriveFs.
+type ExportDriveFsParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// Path Absolute path of the file or directory to export. Names in the archive are relative to it. Defaults to the root of the drive.
+	Path *string `form:"path,omitempty" json:"path,omitempty"`
+
+	// Since The `Drive-Snapshot` of an earlier export of the drive. The archive then has only the changes since that export, and an empty `.wh.<name>` entry for each removed entry.
+	Since *string `form:"since,omitempty" json:"since,omitempty"`
+
+	// Expiration The number of milliseconds after which the export snapshot will expire and be deleted. Use 0 for no expiration. Defaults to 30 days. A later export that uses the snapshot as `since` restarts its expiration. The newest export snapshot of a drive is never deleted for expiring, and only the 10 newest are kept either way.
+	Expiration *int `form:"expiration,omitempty" json:"expiration,omitempty"`
+
+	// Format The archive format. Only `tar`, the default, is supported.
+	Format *string `form:"format,omitempty" json:"format,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// FlushDriveFsParams defines parameters for FlushDriveFs.
+type FlushDriveFsParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ImportDriveFsParams defines parameters for ImportDriveFs.
+type ImportDriveFsParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// Path Absolute path of the directory to unpack into. Defaults to the root of the drive.
+	Path *string `form:"path,omitempty" json:"path,omitempty"`
+
+	// IfRevision Imports only if the drive is at this revision and has no writes that are not flushed.
+	IfRevision *string `form:"ifRevision,omitempty" json:"ifRevision,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ListDriveFsFilesParams defines parameters for ListDriveFsFiles.
+type ListDriveFsFilesParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// Ref `head`, the default, or a drive snapshot ID.
+	Ref *string `form:"ref,omitempty" json:"ref,omitempty"`
+
+	// Path Absolute path of the directory. Defaults to the root.
+	Path *string `form:"path,omitempty" json:"path,omitempty"`
+
+	// Recursive Whether to list the contents of subdirectories too.
+	Recursive *bool `form:"recursive,omitempty" json:"recursive,omitempty"`
+
+	// Limit Maximum number of entries to return.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Cursor Opaque pagination cursor from a previous response.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ReadDriveFsFileParams defines parameters for ReadDriveFsFile.
+type ReadDriveFsFileParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// Ref `head`, the default, or a drive snapshot ID.
+	Ref *string `form:"ref,omitempty" json:"ref,omitempty"`
+
+	// Path Absolute path of the file from the root of the drive.
+	Path string `form:"path" json:"path"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// RenameDriveFsFileJSONBody defines parameters for RenameDriveFsFile.
+type RenameDriveFsFileJSONBody struct {
+	// From Absolute path to rename, from the root of the drive.
+	//
+	// Example: /data/draft.csv
+	From string `json:"from"`
+
+	// IfRevision Renames only if the drive is at this revision and has no writes that are not flushed.
+	//
+	// Example: flush_abc123
+	IfRevision *string `json:"ifRevision,omitempty"`
+
+	// To New absolute path, from the root of the drive.
+	//
+	// Example: /data/report.csv
+	To string `json:"to"`
+}
+
+// RenameDriveFsFileParams defines parameters for RenameDriveFsFile.
+type RenameDriveFsFileParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// RemoveDriveFsFileJSONBody defines parameters for RemoveDriveFsFile.
+type RemoveDriveFsFileJSONBody struct {
+	// IfRevision Removes the path only if the drive is at this revision and has no writes that are not flushed.
+	//
+	// Example: flush_abc123
+	IfRevision *string `json:"ifRevision,omitempty"`
+
+	// Path Absolute path to remove from the root of the drive.
+	//
+	// Example: /data/report.csv
+	Path string `json:"path"`
+
+	// Recursive Whether to remove a directory with its contents.
+	Recursive *bool `json:"recursive,omitempty"`
+}
+
+// RemoveDriveFsFileParams defines parameters for RemoveDriveFsFile.
+type RemoveDriveFsFileParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetDriveFsStatParams defines parameters for GetDriveFsStat.
+type GetDriveFsStatParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// Ref `head`, the default, or a drive snapshot ID.
+	Ref *string `form:"ref,omitempty" json:"ref,omitempty"`
+
+	// Path Absolute path from the root of the drive.
+	Path string `form:"path" json:"path"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// WriteDriveFsFileParams defines parameters for WriteDriveFsFile.
+type WriteDriveFsFileParams struct {
+	// ProjectId The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// Path Absolute path of the file from the root of the drive.
+	Path string `form:"path" json:"path"`
+
+	// Mode Permission bits in octal, such as `644` or `0755`. A new file gets `644` without it, and a replaced file keeps its own.
+	Mode *string `form:"mode,omitempty" json:"mode,omitempty"`
+
+	// IfRevision Writes only if the drive is at this revision and has no writes that are not flushed.
+	IfRevision *string `form:"ifRevision,omitempty" json:"ifRevision,omitempty"`
 
 	// TeamId The Team identifier to perform the request on behalf of.
 	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
@@ -19235,777 +20009,3 @@ type CreateFlagSegment201JSONResponseBodyDataRulesConditionsCmpOptionsIgnoreCase
 type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0 struct {
 	Type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0Type `json:"type"`
 }
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs0Type string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1 struct {
-	Attribute string                                                          `json:"attribute"`
-	Kind      string                                                          `json:"kind"`
-	Type      CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1Type `json:"type"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsLhs1Type string
-
-// CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Lhs defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Lhs struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs0 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs0 = string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs1 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs1 = float32
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2 struct {
-	Items []CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs_2_Items_Item `json:"items"`
-	Type  CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Type               `json:"type"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items0 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items0 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value float32 `json:"value"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items1 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Items1 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value string  `json:"value"`
-}
-
-// CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs_2_Items_Item defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs_2_Items_Item struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs2Type string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3 struct {
-	Flags   string                                                          `json:"flags"`
-	Pattern string                                                          `json:"pattern"`
-	Type    CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3Type `json:"type"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs3Type string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs4 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesConditionsRhs4 bool
-
-// CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBody_Data_Rules_Conditions_Rhs struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesOutcome0 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesOutcome0 struct {
-	Type CreateFlagSegment201JSONResponseBodyDataRulesOutcome0Type `json:"type"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesOutcome0Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesOutcome0Type string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesOutcome1 defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesOutcome1 struct {
-	Base struct {
-		Attribute string                                                        `json:"attribute"`
-		Kind      string                                                        `json:"kind"`
-		Type      CreateFlagSegment201JSONResponseBodyDataRulesOutcome1BaseType `json:"type"`
-	} `json:"base"`
-	PassPromille float32                                                   `json:"passPromille"`
-	Type         CreateFlagSegment201JSONResponseBodyDataRulesOutcome1Type `json:"type"`
-}
-
-// CreateFlagSegment201JSONResponseBodyDataRulesOutcome1BaseType defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesOutcome1BaseType string
-
-// CreateFlagSegment201JSONResponseBodyDataRulesOutcome1Type defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyDataRulesOutcome1Type string
-
-// CreateFlagSegment201JSONResponseBody_Data_Rules_Outcome defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBody_Data_Rules_Outcome struct {
-	union json.RawMessage
-}
-
-// CreateFlagSegment201JSONResponseBodyTypeName defines parameters for CreateFlagSegment.
-type CreateFlagSegment201JSONResponseBodyTypeName string
-
-// DeleteFlagSegmentParams defines parameters for DeleteFlagSegment.
-type DeleteFlagSegmentParams struct {
-	// WithMetadata Whether to include metadata
-	WithMetadata *bool `form:"withMetadata,omitempty" json:"withMetadata,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetFlagSegmentParams defines parameters for GetFlagSegment.
-type GetFlagSegmentParams struct {
-	// WithMetadata Whether to include metadata
-	WithMetadata *bool `form:"withMetadata,omitempty" json:"withMetadata,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateFlagSegmentJSONBody defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBody struct {
-	// Data The data of the segment
-	Data *struct {
-		Exclude *map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"exclude,omitempty"`
-		Include *map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"include,omitempty"`
-		Rules *[]struct {
-			Conditions []struct {
-				Cmp        UpdateFlagSegmentJSONBodyDataRulesConditionsCmp `json:"cmp"`
-				CmpOptions *struct {
-					IgnoreCase *bool `json:"ignoreCase,omitempty"`
-				} `json:"cmpOptions,omitempty"`
-				Lhs UpdateFlagSegmentJSONBody_Data_Rules_Conditions_Lhs  `json:"lhs"`
-				Rhs *UpdateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-			} `json:"conditions"`
-			Id      string                                       `json:"id"`
-			Outcome UpdateFlagSegmentJSONBody_Data_Rules_Outcome `json:"outcome"`
-		} `json:"rules,omitempty"`
-	} `json:"data,omitempty"`
-	Description *string `json:"description,omitempty"`
-	Hint        *string `json:"hint,omitempty"`
-	Label       *string `json:"label,omitempty"`
-	Operations  *[]struct {
-		Action    UpdateFlagSegmentJSONBodyOperationsAction `json:"action"`
-		Attribute string                                    `json:"attribute"`
-		Entity    string                                    `json:"entity"`
-		Field     UpdateFlagSegmentJSONBodyOperationsField  `json:"field"`
-		Value     struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"value"`
-	} `json:"operations,omitempty"`
-}
-
-// UpdateFlagSegmentParams defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentParams struct {
-	// WithMetadata Whether to include metadata
-	WithMetadata *bool `form:"withMetadata,omitempty" json:"withMetadata,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsCmp defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsCmp string
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsLhs0 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsLhs0 struct {
-	Type interface{} `json:"type"`
-}
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsLhs1 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsLhs1 struct {
-	Attribute string      `json:"attribute"`
-	Kind      string      `json:"kind"`
-	Type      interface{} `json:"type"`
-}
-
-// UpdateFlagSegmentJSONBody_Data_Rules_Conditions_Lhs defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBody_Data_Rules_Conditions_Lhs struct {
-	union json.RawMessage
-}
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsRhs0 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsRhs0 struct {
-	Items []UpdateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs_0_Items_Item `json:"items"`
-	Type  UpdateFlagSegmentJSONBodyDataRulesConditionsRhs0Type               `json:"type"`
-}
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsRhs0Items0 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsRhs0Items0 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value float32 `json:"value"`
-}
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsRhs0Items1 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsRhs0Items1 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value string  `json:"value"`
-}
-
-// UpdateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs_0_Items_Item defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs_0_Items_Item struct {
-	union json.RawMessage
-}
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsRhs0Type defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsRhs0Type string
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsRhs1 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsRhs1 struct {
-	Flags   string      `json:"flags"`
-	Pattern string      `json:"pattern"`
-	Type    interface{} `json:"type"`
-}
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsRhs2 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsRhs2 = string
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsRhs3 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsRhs3 = float32
-
-// UpdateFlagSegmentJSONBodyDataRulesConditionsRhs4 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesConditionsRhs4 = bool
-
-// UpdateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBody_Data_Rules_Conditions_Rhs struct {
-	union json.RawMessage
-}
-
-// UpdateFlagSegmentJSONBodyDataRulesOutcome0 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesOutcome0 struct {
-	Type interface{} `json:"type"`
-}
-
-// UpdateFlagSegmentJSONBodyDataRulesOutcome1 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyDataRulesOutcome1 struct {
-	Base struct {
-		Attribute string      `json:"attribute"`
-		Kind      string      `json:"kind"`
-		Type      interface{} `json:"type"`
-	} `json:"base"`
-	PassPromille float32     `json:"passPromille"`
-	Type         interface{} `json:"type"`
-}
-
-// UpdateFlagSegmentJSONBody_Data_Rules_Outcome defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBody_Data_Rules_Outcome struct {
-	union json.RawMessage
-}
-
-// UpdateFlagSegmentJSONBodyOperationsAction defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyOperationsAction string
-
-// UpdateFlagSegmentJSONBodyOperationsField defines parameters for UpdateFlagSegment.
-type UpdateFlagSegmentJSONBodyOperationsField string
-
-// UpdateFlagSegment200JSONResponseBody0 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0 struct {
-	CreatedAt float32 `json:"createdAt"`
-	CreatedBy *string `json:"createdBy,omitempty"`
-	Data      struct {
-		Exclude *map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"exclude,omitempty"`
-		Include *map[string]map[string][]struct {
-			Note  *string `json:"note,omitempty"`
-			Value string  `json:"value"`
-		} `json:"include,omitempty"`
-		Rules *[]struct {
-			Conditions []struct {
-				Cmp        UpdateFlagSegment200JSONResponseBody0DataRulesConditionsCmp `json:"cmp"`
-				CmpOptions *struct {
-					IgnoreCase *UpdateFlagSegment200JSONResponseBody0DataRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-				} `json:"cmpOptions,omitempty"`
-				Lhs UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Conditions_Lhs  `json:"lhs"`
-				Rhs *UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-			} `json:"conditions"`
-			Id      string                                                    `json:"id"`
-			Outcome UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Outcome `json:"outcome"`
-		} `json:"rules,omitempty"`
-	} `json:"data"`
-	Description    *string                                       `json:"description,omitempty"`
-	Hint           string                                        `json:"hint"`
-	Id             string                                        `json:"id"`
-	Label          string                                        `json:"label"`
-	ProjectId      string                                        `json:"projectId"`
-	Slug           string                                        `json:"slug"`
-	TypeName       UpdateFlagSegment200JSONResponseBody0TypeName `json:"typeName"`
-	UpdatedAt      float32                                       `json:"updatedAt"`
-	UsedByFlags    *[]string                                     `json:"usedByFlags,omitempty"`
-	UsedBySegments *[]string                                     `json:"usedBySegments,omitempty"`
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsCmp defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsCmp string
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsCmpOptionsIgnoreCase defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsCmpOptionsIgnoreCase bool
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs0 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs0 struct {
-	Type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs0Type `json:"type"`
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs0Type defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs0Type string
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs1 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs1 struct {
-	Attribute string                                                           `json:"attribute"`
-	Kind      string                                                           `json:"kind"`
-	Type      UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs1Type `json:"type"`
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs1Type defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsLhs1Type string
-
-// UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Conditions_Lhs defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Conditions_Lhs struct {
-	union json.RawMessage
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs0 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs0 = string
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs1 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs1 = float32
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs2 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs2 struct {
-	Items []UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Conditions_Rhs_2_Items_Item `json:"items"`
-	Type  UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs2Type                `json:"type"`
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs2Items0 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs2Items0 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value float32 `json:"value"`
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs2Items1 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs2Items1 struct {
-	Label *string `json:"label,omitempty"`
-	Note  *string `json:"note,omitempty"`
-	Value string  `json:"value"`
-}
-
-// UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Conditions_Rhs_2_Items_Item defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Conditions_Rhs_2_Items_Item struct {
-	union json.RawMessage
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs2Type defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs2Type string
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs3 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs3 struct {
-	Flags   string                                                           `json:"flags"`
-	Pattern string                                                           `json:"pattern"`
-	Type    UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs3Type `json:"type"`
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs3Type defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs3Type string
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs4 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesConditionsRhs4 bool
-
-// UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Conditions_Rhs defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Conditions_Rhs struct {
-	union json.RawMessage
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesOutcome0 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesOutcome0 struct {
-	Type UpdateFlagSegment200JSONResponseBody0DataRulesOutcome0Type `json:"type"`
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesOutcome0Type defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesOutcome0Type string
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesOutcome1 defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesOutcome1 struct {
-	Base struct {
-		Attribute string                                                         `json:"attribute"`
-		Kind      string                                                         `json:"kind"`
-		Type      UpdateFlagSegment200JSONResponseBody0DataRulesOutcome1BaseType `json:"type"`
-	} `json:"base"`
-	PassPromille float32                                                    `json:"passPromille"`
-	Type         UpdateFlagSegment200JSONResponseBody0DataRulesOutcome1Type `json:"type"`
-}
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesOutcome1BaseType defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesOutcome1BaseType string
-
-// UpdateFlagSegment200JSONResponseBody0DataRulesOutcome1Type defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0DataRulesOutcome1Type string
-
-// UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Outcome defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody_0_Data_Rules_Outcome struct {
-	union json.RawMessage
-}
-
-// UpdateFlagSegment200JSONResponseBody0TypeName defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody0TypeName string
-
-// UpdateFlagSegment200JSONResponseBody defines parameters for UpdateFlagSegment.
-type UpdateFlagSegment200JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetFlagSettingsParams defines parameters for GetFlagSettings.
-type GetFlagSettingsParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetFlagSettings200JSONResponseBodyEnabled defines parameters for GetFlagSettings.
-type GetFlagSettings200JSONResponseBodyEnabled bool
-
-// GetFlagSettings200JSONResponseBodyTypeName defines parameters for GetFlagSettings.
-type GetFlagSettings200JSONResponseBodyTypeName string
-
-// UpdateFlagSettingsJSONBody defines parameters for UpdateFlagSettings.
-type UpdateFlagSettingsJSONBody struct {
-	Entities *[]struct {
-		Attributes []struct {
-			Key    string `json:"key"`
-			Labels *[]struct {
-				Label string `json:"label"`
-				Value string `json:"value"`
-			} `json:"labels,omitempty"`
-			Type string `json:"type"`
-		} `json:"attributes"`
-		Kind  string `json:"kind"`
-		Label string `json:"label"`
-	} `json:"entities,omitempty"`
-
-	// Environments The environments to sync
-	Environments *[]string `json:"environments,omitempty"`
-}
-
-// UpdateFlagSettingsParams defines parameters for UpdateFlagSettings.
-type UpdateFlagSettingsParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateFlagSettings200JSONResponseBodyEnabled defines parameters for UpdateFlagSettings.
-type UpdateFlagSettings200JSONResponseBodyEnabled bool
-
-// UpdateFlagSettings200JSONResponseBodyTypeName defines parameters for UpdateFlagSettings.
-type UpdateFlagSettings200JSONResponseBodyTypeName string
-
-// UpdateFlagSettings201JSONResponseBodyEnabled defines parameters for UpdateFlagSettings.
-type UpdateFlagSettings201JSONResponseBodyEnabled bool
-
-// UpdateFlagSettings201JSONResponseBodyTypeName defines parameters for UpdateFlagSettings.
-type UpdateFlagSettings201JSONResponseBodyTypeName string
-
-// GetRuntimeLogsParams defines parameters for GetRuntimeLogs.
-type GetRuntimeLogsParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodyLevel defines parameters for GetRuntimeLogs.
-type GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodyLevel string
-
-// GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodyMessageTruncated defines parameters for GetRuntimeLogs.
-type GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodyMessageTruncated bool
-
-// GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodySource defines parameters for GetRuntimeLogs.
-type GetRuntimeLogs200ApplicationStreamPlusJSONResponseBodySource string
-
-// UpdateMicrofrontendsJSONBody defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontendsJSONBody struct {
-	// DefaultRoute The default route used for screenshots and preview links for the project
-	//
-	// Example: /home
-	DefaultRoute *string `json:"defaultRoute,omitempty"`
-
-	// DoNotInheritDefaultAppManagedRules Whether requests routed to this project skip the default application's managed rulesets, so only this project's own managed rulesets apply. Can only be set for child applications.
-	DoNotInheritDefaultAppManagedRules *bool `json:"doNotInheritDefaultAppManagedRules,omitempty"`
-
-	// DoNotRouteWithMicrofrontendsRouting Whether domains in this project should route as a microfrontend. Can only be set for child applications.
-	DoNotRouteWithMicrofrontendsRouting *bool `json:"doNotRouteWithMicrofrontendsRouting,omitempty"`
-
-	// Enabled Enable or disable microfrontends for the project
-	//
-	// Example: true
-	Enabled *bool `json:"enabled,omitempty"`
-
-	// InheritStandardProtectionAsAll Whether the default application's Standard Protection also protects this project's production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. Can only be set for child applications.
-	InheritStandardProtectionAsAll *bool `json:"inheritStandardProtectionAsAll,omitempty"`
-
-	// IsDefaultApp Whether the application is the default application for the microfrontends group
-	//
-	// Example: true
-	IsDefaultApp *bool `json:"isDefaultApp,omitempty"`
-
-	// MicrofrontendsGroupId The unique group identifier to add this microfrontend to
-	//
-	// Example: mfe_12HKQaOmR5t5Uy6vdcQsNIiZgHGB
-	MicrofrontendsGroupId *string `json:"microfrontendsGroupId,omitempty"`
-
-	// RouteObservabilityToThisProject Whether observability data should be routed to this project or a root project. Can only be set for child applications.
-	RouteObservabilityToThisProject *bool `json:"routeObservabilityToThisProject,omitempty"`
-}
-
-// UpdateMicrofrontendsParams defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontendsParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateMicrofrontends200JSONResponseBodyAliasConfiguredBy defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasConfiguredBy string
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentAliasAssigned0 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentAliasAssigned0 = float32
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentAliasAssigned1 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentAliasAssigned1 bool
-
-// UpdateMicrofrontends200JSONResponseBody_Alias_Deployment_AliasAssigned defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBody_Alias_Deployment_AliasAssigned struct {
-	union json.RawMessage
-}
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentBranchMatcherType defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentBranchMatcherType string
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentChecksConclusion defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentChecksConclusion string
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentChecksState defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentChecksState string
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentConnectBuildsEnabled defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentConnectBuildsEnabled bool
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentForced defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentForced bool
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentPlan defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentPlan string
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled bool
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentPrivate defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentPrivate bool
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentReadyState defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentReadyState string
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentReadySubstate defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentReadySubstate string
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentType defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentType string
-
-// UpdateMicrofrontends200JSONResponseBodyAliasDeploymentWithCache defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasDeploymentWithCache bool
-
-// UpdateMicrofrontends200JSONResponseBodyAliasEnvironment defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasEnvironment string
-
-// UpdateMicrofrontends200JSONResponseBodyAliasRedirectStatusCode defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasRedirectStatusCode float32
-
-// UpdateMicrofrontends200JSONResponseBodyAliasTarget defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAliasTarget string
-
-// UpdateMicrofrontends200JSONResponseBodyAppliedCve55182Migration defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAppliedCve55182Migration bool
-
-// UpdateMicrofrontends200JSONResponseBodyAutoAssignCustomDomains defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAutoAssignCustomDomains bool
-
-// UpdateMicrofrontends200JSONResponseBodyAutoExposeSystemEnvs defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyAutoExposeSystemEnvs bool
-
-// UpdateMicrofrontends200JSONResponseBodyBlobsIsDefaultApp defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyBlobsIsDefaultApp bool
-
-// UpdateMicrofrontends200JSONResponseBodyConnectBuildsEnabled defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyConnectBuildsEnabled bool
-
-// UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsBuildsEnabled defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsBuildsEnabled bool
-
-// UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsEnvId0 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsEnvId0 = string
-
-// UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsEnvId1 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsEnvId1 string
-
-// UpdateMicrofrontends200JSONResponseBody_ConnectConfigurations_EnvId defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBody_ConnectConfigurations_EnvId struct {
-	union json.RawMessage
-}
-
-// UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsPassive defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyConnectConfigurationsPassive bool
-
-// UpdateMicrofrontends200JSONResponseBodyCreator0 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator0 struct {
-	Type UpdateMicrofrontends200JSONResponseBodyCreator0Type `json:"type"`
-	User struct {
-		Id string `json:"id"`
-	} `json:"user"`
-	Via *UpdateMicrofrontends200JSONResponseBody_Creator_0_Via `json:"via"`
-}
-
-// UpdateMicrofrontends200JSONResponseBodyCreator0Type defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator0Type string
-
-// UpdateMicrofrontends200JSONResponseBodyCreator0Via0 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator0Via0 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type UpdateMicrofrontends200JSONResponseBodyCreator0Via0Type `json:"type"`
-}
-
-// UpdateMicrofrontends200JSONResponseBodyCreator0Via0Type defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator0Via0Type string
-
-// UpdateMicrofrontends200JSONResponseBodyCreator0Via1 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator0Via1 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type UpdateMicrofrontends200JSONResponseBodyCreator0Via1Type `json:"type"`
-}
-
-// UpdateMicrofrontends200JSONResponseBodyCreator0Via1Type defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator0Via1Type string
-
-// UpdateMicrofrontends200JSONResponseBody_Creator_0_Via defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBody_Creator_0_Via struct {
-	union json.RawMessage
-}
-
-// UpdateMicrofrontends200JSONResponseBodyCreator1 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator1 struct {
-	Project struct {
-		Id string `json:"id"`
-	} `json:"project"`
-	Type UpdateMicrofrontends200JSONResponseBodyCreator1Type `json:"type"`
-}
-
-// UpdateMicrofrontends200JSONResponseBodyCreator1Type defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator1Type string
-
-// UpdateMicrofrontends200JSONResponseBodyCreator2 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator2 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type UpdateMicrofrontends200JSONResponseBodyCreator2Type `json:"type"`
-}
-
-// UpdateMicrofrontends200JSONResponseBodyCreator2Type defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator2Type string
-
-// UpdateMicrofrontends200JSONResponseBodyCreator3 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator3 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type UpdateMicrofrontends200JSONResponseBodyCreator3Type `json:"type"`
-}
-
-// UpdateMicrofrontends200JSONResponseBodyCreator3Type defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator3Type string
-
-// UpdateMicrofrontends200JSONResponseBodyCreator4 defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator4 struct {
-	Type UpdateMicrofrontends200JSONResponseBodyCreator4Type `json:"type"`
-}
-
-// UpdateMicrofrontends200JSONResponseBodyCreator4Type defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCreator4Type string
-
-// UpdateMicrofrontends200JSONResponseBody_Creator defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBody_Creator struct {
-	union json.RawMessage
-}
-
-// UpdateMicrofrontends200JSONResponseBodyCronsDefinitionsHostInferred defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCronsDefinitionsHostInferred bool
-
-// UpdateMicrofrontends200JSONResponseBodyCronsDefinitionsSource defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCronsDefinitionsSource string
-
-// UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsBranchMatcherType defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsBranchMatcherType string
-
-// UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsDomainsRedirectStatusCode defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsDomainsRedirectStatusCode float32
-
-// UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsDomainsVerified defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsDomainsVerified bool
-
-// UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsType defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCustomEnvironmentsType string
-
-// UpdateMicrofrontends200JSONResponseBodyCustomerSupportCodeVisibility defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyCustomerSupportCodeVisibility bool
-
-// UpdateMicrofrontends200JSONResponseBodyDataCacheUnlimited defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyDataCacheUnlimited bool
-
-// UpdateMicrofrontends200JSONResponseBodyDataCacheUserDisabled defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyDataCacheUserDisabled bool
-
-// UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason string
-
-// UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineElasticTransitionDirection defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineElasticTransitionDirection string
-
-// UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineSelection defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineSelection string
-
-// UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineType defines parameters for UpdateMicrofrontends.
-type UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineType string
