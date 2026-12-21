@@ -11,6 +11,2623 @@ import (
 	"time"
 )
 
+// ParseGetProjectBoxesResponse parses an HTTP response from a GetProjectBoxesWithResponse call
+func ParseGetProjectBoxesResponse(rsp *http.Response) (*GetProjectBoxesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProjectBoxesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Daemons []struct {
+				Config struct {
+					// Architecture Target CPU architecture. Defaults to amd64.
+					Architecture        *GetProjectBoxes200JSONResponseBodyDaemonsConfigArchitecture           `json:"architecture,omitempty"`
+					Command             *[]string                                                              `json:"command,omitempty"`
+					ConfiguredInstances *GetProjectBoxes200JSONResponseBody_Daemons_Config_ConfiguredInstances `json:"configuredInstances,omitempty"`
+					Image               struct {
+						Requested string `json:"requested"`
+						Resolved  string `json:"resolved"`
+					} `json:"image"`
+					Instances     GetProjectBoxes200JSONResponseBody_Daemons_Config_Instances `json:"instances"`
+					LivenessProbe *struct {
+						FailureThreshold *float32 `json:"failureThreshold,omitempty"`
+						HttpGet          struct {
+							Host        *string `json:"host,omitempty"`
+							HttpHeaders *[]struct {
+								Name  string `json:"name"`
+								Value string `json:"value"`
+							} `json:"httpHeaders,omitempty"`
+							Path   string                                                                    `json:"path"`
+							Port   float32                                                                   `json:"port"`
+							Scheme GetProjectBoxes200JSONResponseBodyDaemonsConfigLivenessProbeHttpGetScheme `json:"scheme"`
+						} `json:"httpGet"`
+						InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
+						PeriodSeconds       *float32 `json:"periodSeconds,omitempty"`
+						SuccessThreshold    *float32 `json:"successThreshold,omitempty"`
+						TimeoutSeconds      *float32 `json:"timeoutSeconds,omitempty"`
+					} `json:"livenessProbe,omitempty"`
+
+					// Perimeter ID of the perimeter the daemon runs in. Absent when it runs in none.
+					Perimeter *string `json:"perimeter,omitempty"`
+					Resources struct {
+						Requests struct {
+							Memory string `json:"memory"`
+						} `json:"requests"`
+					} `json:"resources"`
+					TerminationGracePeriodSeconds *float32 `json:"terminationGracePeriodSeconds,omitempty"`
+				} `json:"config"`
+				CreatedAt string `json:"createdAt"`
+
+				// DeploymentId The deployment whose daemons this configuration comes from. Absent for daemons managed through the daemons API.
+				DeploymentId *string `json:"deploymentId,omitempty"`
+				Instances    struct {
+					Desired float32 `json:"desired"`
+					Items   []struct {
+						Alive *GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsAlive `json:"alive,omitempty"`
+
+						// Architecture CPU architecture at launch. Defaults to amd64.
+						Architecture  *GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsArchitecture `json:"architecture,omitempty"`
+						Id            string                                                               `json:"id"`
+						Image         *string                                                              `json:"image,omitempty"`
+						LastCheckedAt *string                                                              `json:"lastCheckedAt,omitempty"`
+						MemoryMiB     *float32                                                             `json:"memoryMiB,omitempty"`
+
+						// Process Quick restarts of the user container in a row. Absent when there are none.
+						Process *struct {
+							CrashLooping GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsProcessCrashLooping `json:"crashLooping"`
+							LastExitCode *float32                                                                   `json:"lastExitCode,omitempty"`
+							Restarts     float32                                                                    `json:"restarts"`
+						} `json:"process,omitempty"`
+						Region    string  `json:"region"`
+						StartedAt string  `json:"startedAt"`
+						StoppedAt *string `json:"stoppedAt,omitempty"`
+					} `json:"items"`
+					Ready float32 `json:"ready"`
+					Total float32 `json:"total"`
+				} `json:"instances"`
+				Name      string                                           `json:"name"`
+				Scope     GetProjectBoxes200JSONResponseBody_Daemons_Scope `json:"scope"`
+				Status    GetProjectBoxes200JSONResponseBodyDaemonsStatus  `json:"status"`
+				UpdatedAt string                                           `json:"updatedAt"`
+			} `json:"daemons"`
+			Pagination struct {
+				Count float32 `json:"count"`
+				Next  *string `json:"next,omitempty"`
+			} `json:"pagination"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParsePutProjectDaemonInstancesResponse parses an HTTP response from a PutProjectDaemonInstancesWithResponse call
+func ParsePutProjectDaemonInstancesResponse(rsp *http.Response) (*PutProjectDaemonInstancesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutProjectDaemonInstancesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Ok PutProjectDaemonInstances200JSONResponseBodyOk `json:"ok"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseRestartProjectDaemonInstanceResponse parses an HTTP response from a RestartProjectDaemonInstanceWithResponse call
+func ParseRestartProjectDaemonInstanceResponse(rsp *http.Response) (*RestartProjectDaemonInstanceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RestartProjectDaemonInstanceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest struct {
+			Ok RestartProjectDaemonInstance202JSONResponseBodyOk `json:"ok"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseMoveProjectDomainResponse parses an HTTP response from a MoveProjectDomainWithResponse call
+func ParseMoveProjectDomainResponse(rsp *http.Response) (*MoveProjectDomainResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MoveProjectDomainResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			ApexName            string                                                  `json:"apexName"`
+			CreatedAt           *float32                                                `json:"createdAt,omitempty"`
+			CustomEnvironmentId *string                                                 `json:"customEnvironmentId,omitempty"`
+			GitBranch           *string                                                 `json:"gitBranch,omitempty"`
+			Name                string                                                  `json:"name"`
+			ProjectId           string                                                  `json:"projectId"`
+			Redirect            *string                                                 `json:"redirect,omitempty"`
+			RedirectStatusCode  *MoveProjectDomain200JSONResponseBodyRedirectStatusCode `json:"redirectStatusCode,omitempty"`
+			UpdatedAt           *float32                                                `json:"updatedAt,omitempty"`
+
+			// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
+			Verification *[]struct {
+				Domain string `json:"domain"`
+				Reason string `json:"reason"`
+				Type   string `json:"type"`
+				Value  string `json:"value"`
+			} `json:"verification,omitempty"`
+
+			// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
+			Verified MoveProjectDomain200JSONResponseBodyVerified `json:"verified"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 502:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseBatchRemoveProjectEnvResponse parses an HTTP response from a BatchRemoveProjectEnvWithResponse call
+func ParseBatchRemoveProjectEnvResponse(rsp *http.Response) (*BatchRemoveProjectEnvResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BatchRemoveProjectEnvResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Deleted float32  `json:"deleted"`
+			Ids     []string `json:"ids"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProjectEnvResponse parses an HTTP response from a GetProjectEnvWithResponse call
+func ParseGetProjectEnvResponse(rsp *http.Response) (*GetProjectEnvResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProjectEnvResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetProjectEnv200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProjectMembersResponse parses an HTTP response from a GetProjectMembersWithResponse call
+func ParseGetProjectMembersResponse(rsp *http.Response) (*GetProjectMembersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProjectMembersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetProjectMembers200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseAddProjectMemberResponse parses an HTTP response from a AddProjectMemberWithResponse call
+func ParseAddProjectMemberResponse(rsp *http.Response) (*AddProjectMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddProjectMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Id string `json:"id"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveProjectMemberResponse parses an HTTP response from a RemoveProjectMemberWithResponse call
+func ParseRemoveProjectMemberResponse(rsp *http.Response) (*RemoveProjectMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveProjectMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Id string `json:"id"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateProjectProtectionBypassResponse parses an HTTP response from a UpdateProjectProtectionBypassWithResponse call
+func ParseUpdateProjectProtectionBypassResponse(rsp *http.Response) (*UpdateProjectProtectionBypassResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateProjectProtectionBypassResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			ProtectionBypass *map[string]UpdateProjectProtectionBypass200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRollingReleaseResponse parses an HTTP response from a GetRollingReleaseWithResponse call
+func ParseGetRollingReleaseResponse(rsp *http.Response) (*GetRollingReleaseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRollingReleaseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
+			RollingRelease *struct {
+				// ActiveStage The currently active stage, null if the rollout is aborted
+				//
+				// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
+				ActiveStage *struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"activeStage"`
+
+				// AdvancementType The advancement type of the rolling release
+				//
+				// Example: manual-approval
+				AdvancementType GetRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
+
+				// CanaryDeployment The canary deployment being rolled out
+				//
+				// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
+				CanaryDeployment *struct {
+					// CreatedAt A number containing the date when the deployment was created in milliseconds
+					//
+					// Example: 1540257589405
+					CreatedAt float32 `json:"createdAt"`
+
+					// Id A string holding the unique ID of the deployment
+					//
+					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					Id string `json:"id"`
+
+					// Name The name of the project associated with the deployment at the time that the deployment was created
+					//
+					// Example: my-project
+					Name string `json:"name"`
+
+					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					//
+					// Example: READY
+					ReadyState   GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
+					ReadyStateAt *float32                                                                     `json:"readyStateAt,omitempty"`
+
+					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					//
+					// Example: cli
+					Source *GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
+
+					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					Target *GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
+
+					// Url A string with the unique URL of the deployment
+					//
+					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
+					Url string `json:"url"`
+				} `json:"canaryDeployment"`
+
+				// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
+				CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
+
+				// CurrentDeployment The current deployment receiving production traffic
+				//
+				// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
+				CurrentDeployment *struct {
+					// CreatedAt A number containing the date when the deployment was created in milliseconds
+					//
+					// Example: 1540257589405
+					CreatedAt float32 `json:"createdAt"`
+
+					// Id A string holding the unique ID of the deployment
+					//
+					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					Id string `json:"id"`
+
+					// Name The name of the project associated with the deployment at the time that the deployment was created
+					//
+					// Example: my-project
+					Name string `json:"name"`
+
+					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					//
+					// Example: READY
+					ReadyState   GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
+					ReadyStateAt *float32                                                                      `json:"readyStateAt,omitempty"`
+
+					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					//
+					// Example: cli
+					Source *GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
+
+					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					Target *GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
+
+					// Url A string with the unique URL of the deployment
+					//
+					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
+					Url string `json:"url"`
+				} `json:"currentDeployment"`
+
+				// NextStage The next stage to be activated, null if not in ACTIVE state
+				//
+				// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
+				NextStage *struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"nextStage"`
+
+				// QueuedDeploymentId The ID of a deployment queued for the next rolling release
+				//
+				// Example: dpl_ghi789
+				QueuedDeploymentId *string `json:"queuedDeploymentId"`
+
+				// Stages All stages configured for this rolling release
+				//
+				// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
+				Stages []struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"stages"`
+
+				// StartedAt Unix timestamp in milliseconds when the rolling release started
+				//
+				// Example: 1716210500000
+				StartedAt float32 `json:"startedAt"`
+
+				// State The current state of the rolling release
+				//
+				// Example: ACTIVE
+				State GetRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
+
+				// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
+				Substate *GetRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
+
+				// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
+				//
+				// Example: 1716210600000
+				UpdatedAt float32 `json:"updatedAt"`
+			} `json:"rollingRelease"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseApproveRollingReleaseStageResponse parses an HTTP response from a ApproveRollingReleaseStageWithResponse call
+func ParseApproveRollingReleaseStageResponse(rsp *http.Response) (*ApproveRollingReleaseStageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApproveRollingReleaseStageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
+			RollingRelease *struct {
+				// ActiveStage The currently active stage, null if the rollout is aborted
+				//
+				// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
+				ActiveStage *struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"activeStage"`
+
+				// AdvancementType The advancement type of the rolling release
+				//
+				// Example: manual-approval
+				AdvancementType ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
+
+				// CanaryDeployment The canary deployment being rolled out
+				//
+				// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
+				CanaryDeployment *struct {
+					// CreatedAt A number containing the date when the deployment was created in milliseconds
+					//
+					// Example: 1540257589405
+					CreatedAt float32 `json:"createdAt"`
+
+					// Id A string holding the unique ID of the deployment
+					//
+					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					Id string `json:"id"`
+
+					// Name The name of the project associated with the deployment at the time that the deployment was created
+					//
+					// Example: my-project
+					Name string `json:"name"`
+
+					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					//
+					// Example: READY
+					ReadyState   ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
+					ReadyStateAt *float32                                                                              `json:"readyStateAt,omitempty"`
+
+					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					//
+					// Example: cli
+					Source *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
+
+					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					Target *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
+
+					// Url A string with the unique URL of the deployment
+					//
+					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
+					Url string `json:"url"`
+				} `json:"canaryDeployment"`
+
+				// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
+				CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
+
+				// CurrentDeployment The current deployment receiving production traffic
+				//
+				// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
+				CurrentDeployment *struct {
+					// CreatedAt A number containing the date when the deployment was created in milliseconds
+					//
+					// Example: 1540257589405
+					CreatedAt float32 `json:"createdAt"`
+
+					// Id A string holding the unique ID of the deployment
+					//
+					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					Id string `json:"id"`
+
+					// Name The name of the project associated with the deployment at the time that the deployment was created
+					//
+					// Example: my-project
+					Name string `json:"name"`
+
+					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					//
+					// Example: READY
+					ReadyState   ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
+					ReadyStateAt *float32                                                                               `json:"readyStateAt,omitempty"`
+
+					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					//
+					// Example: cli
+					Source *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
+
+					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					Target *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
+
+					// Url A string with the unique URL of the deployment
+					//
+					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
+					Url string `json:"url"`
+				} `json:"currentDeployment"`
+
+				// NextStage The next stage to be activated, null if not in ACTIVE state
+				//
+				// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
+				NextStage *struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"nextStage"`
+
+				// QueuedDeploymentId The ID of a deployment queued for the next rolling release
+				//
+				// Example: dpl_ghi789
+				QueuedDeploymentId *string `json:"queuedDeploymentId"`
+
+				// Stages All stages configured for this rolling release
+				//
+				// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
+				Stages []struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"stages"`
+
+				// StartedAt Unix timestamp in milliseconds when the rolling release started
+				//
+				// Example: 1716210500000
+				StartedAt float32 `json:"startedAt"`
+
+				// State The current state of the rolling release
+				//
+				// Example: ACTIVE
+				State ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseState `json:"state"`
+
+				// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
+				Substate *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
+
+				// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
+				//
+				// Example: 1716210600000
+				UpdatedAt float32 `json:"updatedAt"`
+			} `json:"rollingRelease"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRollingReleaseBillingStatusResponse parses an HTTP response from a GetRollingReleaseBillingStatusWithResponse call
+func ParseGetRollingReleaseBillingStatusResponse(rsp *http.Response) (*GetRollingReleaseBillingStatusResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRollingReleaseBillingStatusResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetRollingReleaseBillingStatus200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCompleteRollingReleaseResponse parses an HTTP response from a CompleteRollingReleaseWithResponse call
+func ParseCompleteRollingReleaseResponse(rsp *http.Response) (*CompleteRollingReleaseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CompleteRollingReleaseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
+			RollingRelease *struct {
+				// ActiveStage The currently active stage, null if the rollout is aborted
+				//
+				// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
+				ActiveStage *struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"activeStage"`
+
+				// AdvancementType The advancement type of the rolling release
+				//
+				// Example: manual-approval
+				AdvancementType CompleteRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
+
+				// CanaryDeployment The canary deployment being rolled out
+				//
+				// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
+				CanaryDeployment *struct {
+					// CreatedAt A number containing the date when the deployment was created in milliseconds
+					//
+					// Example: 1540257589405
+					CreatedAt float32 `json:"createdAt"`
+
+					// Id A string holding the unique ID of the deployment
+					//
+					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					Id string `json:"id"`
+
+					// Name The name of the project associated with the deployment at the time that the deployment was created
+					//
+					// Example: my-project
+					Name string `json:"name"`
+
+					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					//
+					// Example: READY
+					ReadyState   CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
+					ReadyStateAt *float32                                                                          `json:"readyStateAt,omitempty"`
+
+					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					//
+					// Example: cli
+					Source *CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
+
+					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					Target *CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
+
+					// Url A string with the unique URL of the deployment
+					//
+					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
+					Url string `json:"url"`
+				} `json:"canaryDeployment"`
+
+				// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
+				CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
+
+				// CurrentDeployment The current deployment receiving production traffic
+				//
+				// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
+				CurrentDeployment *struct {
+					// CreatedAt A number containing the date when the deployment was created in milliseconds
+					//
+					// Example: 1540257589405
+					CreatedAt float32 `json:"createdAt"`
+
+					// Id A string holding the unique ID of the deployment
+					//
+					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					Id string `json:"id"`
+
+					// Name The name of the project associated with the deployment at the time that the deployment was created
+					//
+					// Example: my-project
+					Name string `json:"name"`
+
+					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					//
+					// Example: READY
+					ReadyState   CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
+					ReadyStateAt *float32                                                                           `json:"readyStateAt,omitempty"`
+
+					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					//
+					// Example: cli
+					Source *CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
+
+					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					Target *CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
+
+					// Url A string with the unique URL of the deployment
+					//
+					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
+					Url string `json:"url"`
+				} `json:"currentDeployment"`
+
+				// NextStage The next stage to be activated, null if not in ACTIVE state
+				//
+				// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
+				NextStage *struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"nextStage"`
+
+				// QueuedDeploymentId The ID of a deployment queued for the next rolling release
+				//
+				// Example: dpl_ghi789
+				QueuedDeploymentId *string `json:"queuedDeploymentId"`
+
+				// Stages All stages configured for this rolling release
+				//
+				// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
+				Stages []struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"stages"`
+
+				// StartedAt Unix timestamp in milliseconds when the rolling release started
+				//
+				// Example: 1716210500000
+				StartedAt float32 `json:"startedAt"`
+
+				// State The current state of the rolling release
+				//
+				// Example: ACTIVE
+				State CompleteRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
+
+				// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
+				Substate *CompleteRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
+
+				// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
+				//
+				// Example: 1716210600000
+				UpdatedAt float32 `json:"updatedAt"`
+			} `json:"rollingRelease"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteRollingReleaseConfigResponse parses an HTTP response from a DeleteRollingReleaseConfigWithResponse call
+func ParseDeleteRollingReleaseConfigResponse(rsp *http.Response) (*DeleteRollingReleaseConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteRollingReleaseConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			RollingRelease interface{} `json:"rollingRelease"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetRollingReleaseConfigResponse parses an HTTP response from a GetRollingReleaseConfigWithResponse call
+func ParseGetRollingReleaseConfigResponse(rsp *http.Response) (*GetRollingReleaseConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetRollingReleaseConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// RollingRelease Project-level rolling release configuration that defines how deployments should be gradually rolled out
+			RollingRelease *struct {
+				// CanaryResponseHeader Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted.
+				//
+				// Example: false
+				CanaryResponseHeader *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseCanaryResponseHeader `json:"canaryResponseHeader,omitempty"`
+
+				// Stages An array of all the stages required during a deployment release. Each stage defines a target percentage and advancement rules. The final stage must always have targetPercentage: 100.
+				Stages *[]struct {
+					// Duration Duration in minutes for automatic advancement to the next stage
+					//
+					// Example: 600
+					Duration *float32 `json:"duration,omitempty"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					//
+					// Example: false
+					RequireApproval *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval,omitempty"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"stages,omitempty"`
+
+				// Target The environment that the release targets, currently only supports production. Adding in case we want to configure with alias groups or custom environments.
+				//
+				// Example: production
+				Target string `json:"target"`
+			} `json:"rollingRelease"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateRollingReleaseConfigResponse parses an HTTP response from a UpdateRollingReleaseConfigWithResponse call
+func ParseUpdateRollingReleaseConfigResponse(rsp *http.Response) (*UpdateRollingReleaseConfigResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateRollingReleaseConfigResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UpdateRollingReleaseConfig200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseStartRollingReleaseResponse parses an HTTP response from a StartRollingReleaseWithResponse call
+func ParseStartRollingReleaseResponse(rsp *http.Response) (*StartRollingReleaseResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StartRollingReleaseResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
+			RollingRelease *struct {
+				// ActiveStage The currently active stage, null if the rollout is aborted
+				//
+				// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
+				ActiveStage *struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"activeStage"`
+
+				// AdvancementType The advancement type of the rolling release
+				//
+				// Example: manual-approval
+				AdvancementType StartRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
+
+				// CanaryDeployment The canary deployment being rolled out
+				//
+				// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
+				CanaryDeployment *struct {
+					// CreatedAt A number containing the date when the deployment was created in milliseconds
+					//
+					// Example: 1540257589405
+					CreatedAt float32 `json:"createdAt"`
+
+					// Id A string holding the unique ID of the deployment
+					//
+					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					Id string `json:"id"`
+
+					// Name The name of the project associated with the deployment at the time that the deployment was created
+					//
+					// Example: my-project
+					Name string `json:"name"`
+
+					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					//
+					// Example: READY
+					ReadyState   StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
+					ReadyStateAt *float32                                                                       `json:"readyStateAt,omitempty"`
+
+					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					//
+					// Example: cli
+					Source *StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
+
+					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					Target *StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
+
+					// Url A string with the unique URL of the deployment
+					//
+					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
+					Url string `json:"url"`
+				} `json:"canaryDeployment"`
+
+				// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
+				CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
+
+				// CurrentDeployment The current deployment receiving production traffic
+				//
+				// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
+				CurrentDeployment *struct {
+					// CreatedAt A number containing the date when the deployment was created in milliseconds
+					//
+					// Example: 1540257589405
+					CreatedAt float32 `json:"createdAt"`
+
+					// Id A string holding the unique ID of the deployment
+					//
+					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+					Id string `json:"id"`
+
+					// Name The name of the project associated with the deployment at the time that the deployment was created
+					//
+					// Example: my-project
+					Name string `json:"name"`
+
+					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+					//
+					// Example: READY
+					ReadyState   StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
+					ReadyStateAt *float32                                                                        `json:"readyStateAt,omitempty"`
+
+					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+					//
+					// Example: cli
+					Source *StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
+
+					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+					Target *StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
+
+					// Url A string with the unique URL of the deployment
+					//
+					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
+					Url string `json:"url"`
+				} `json:"currentDeployment"`
+
+				// NextStage The next stage to be activated, null if not in ACTIVE state
+				//
+				// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
+				NextStage *struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"nextStage"`
+
+				// QueuedDeploymentId The ID of a deployment queued for the next rolling release
+				//
+				// Example: dpl_ghi789
+				QueuedDeploymentId *string `json:"queuedDeploymentId"`
+
+				// Stages All stages configured for this rolling release
+				//
+				// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
+				Stages []struct {
+					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
+					Duration *float32 `json:"duration"`
+
+					// Index The zero-based index of the stage
+					//
+					// Example: 0
+					Index float32 `json:"index"`
+
+					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
+					//
+					// Example: false
+					IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
+
+					// LinearShift Whether to linearly shift traffic over the duration of this stage
+					//
+					// Example: false
+					LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
+
+					// RequireApproval Whether or not this stage requires manual approval to proceed
+					RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
+
+					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
+					//
+					// Example: 25
+					TargetPercentage float32 `json:"targetPercentage"`
+				} `json:"stages"`
+
+				// StartedAt Unix timestamp in milliseconds when the rolling release started
+				//
+				// Example: 1716210500000
+				StartedAt float32 `json:"startedAt"`
+
+				// State The current state of the rolling release
+				//
+				// Example: ACTIVE
+				State StartRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
+
+				// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
+				Substate *StartRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
+
+				// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
+				//
+				// Example: 1716210600000
+				UpdatedAt float32 `json:"updatedAt"`
+			} `json:"rollingRelease"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 422:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateStaticIpsResponse parses an HTTP response from a UpdateStaticIpsWithResponse call
+func ParseUpdateStaticIpsResponse(rsp *http.Response) (*UpdateStaticIpsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateStaticIpsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []struct {
+			Aws *struct {
+				SecurityGroupId *string  `json:"securityGroupId,omitempty"`
+				SubnetIds       []string `json:"subnetIds"`
+			} `json:"aws,omitempty"`
+			BuildsEnabled          UpdateStaticIps200JSONResponseBodyBuildsEnabled `json:"buildsEnabled"`
+			ConnectConfigurationId string                                          `json:"connectConfigurationId"`
+			CreatedAt              float32                                         `json:"createdAt"`
+			Dc                     *string                                         `json:"dc,omitempty"`
+			EnvId                  UpdateStaticIps200JSONResponseBody_EnvId        `json:"envId"`
+			Passive                UpdateStaticIps200JSONResponseBodyPassive       `json:"passive"`
+			UpdatedAt              float32                                         `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProjectTokenResponse parses an HTTP response from a GetProjectTokenWithResponse call
+func ParseGetProjectTokenResponse(rsp *http.Response) (*GetProjectTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProjectTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Token string `json:"token"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProjectTrustedSourcesResponse parses an HTTP response from a GetProjectTrustedSourcesWithResponse call
+func ParseGetProjectTrustedSourcesResponse(rsp *http.Response) (*GetProjectTrustedSourcesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProjectTrustedSourcesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			TrustedSources *struct {
+				// EnableVercelCiSameRepository Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
+				EnableVercelCiSameRepository *GetProjectTrustedSources200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository `json:"enableVercelCiSameRepository,omitempty"`
+				OidcProviders                *map[string][]struct {
+					Claims map[string][]string                                                         `json:"claims"`
+					Label  *string                                                                     `json:"label,omitempty"`
+					To     GetProjectTrustedSources200JSONResponseBody_TrustedSources_OidcProviders_To `json:"to"`
+				} `json:"oidcProviders,omitempty"`
+				Projects *map[string]struct {
+					// CustomAllow Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
+					CustomAllow *[]struct {
+						From GetProjectTrustedSources200JSONResponseBody_TrustedSources_Projects_CustomAllow_From `json:"from"`
+						To   GetProjectTrustedSources200JSONResponseBody_TrustedSources_Projects_CustomAllow_To   `json:"to"`
+					} `json:"customAllow,omitempty"`
+					Label *string `json:"label,omitempty"`
+				} `json:"projects,omitempty"`
+			} `json:"trustedSources"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateProjectTrustedSourcesResponse parses an HTTP response from a UpdateProjectTrustedSourcesWithResponse call
+func ParseUpdateProjectTrustedSourcesResponse(rsp *http.Response) (*UpdateProjectTrustedSourcesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateProjectTrustedSourcesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			TrustedSources *struct {
+				// EnableVercelCiSameRepository Allow same-team Vercel CI access to preview and production deployments built from the CI run's repository, using the deployment source rather than the current project repository link. Defaults to enabled when not stored; omitted or null Trusted Sources updates preserve the stored value.
+				EnableVercelCiSameRepository *UpdateProjectTrustedSources200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository `json:"enableVercelCiSameRepository,omitempty"`
+				OidcProviders                *map[string][]struct {
+					Claims map[string][]string                                                            `json:"claims"`
+					Label  *string                                                                        `json:"label,omitempty"`
+					To     UpdateProjectTrustedSources200JSONResponseBody_TrustedSources_OidcProviders_To `json:"to"`
+				} `json:"oidcProviders,omitempty"`
+				Projects *map[string]struct {
+					// CustomAllow Optional overrides for the default same-env-by-slug matching. Provide explicit rules to allow cross-env access or presets. An empty array denies all access and is only allowed for the current project.
+					CustomAllow *[]struct {
+						From UpdateProjectTrustedSources200JSONResponseBody_TrustedSources_Projects_CustomAllow_From `json:"from"`
+						To   UpdateProjectTrustedSources200JSONResponseBody_TrustedSources_Projects_CustomAllow_To   `json:"to"`
+					} `json:"customAllow,omitempty"`
+					Label *string `json:"label,omitempty"`
+				} `json:"projects,omitempty"`
+			} `json:"trustedSources"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetFlagsProjectConnectionsResponse parses an HTTP response from a GetFlagsProjectConnectionsWithResponse call
+func ParseGetFlagsProjectConnectionsResponse(rsp *http.Response) (*GetFlagsProjectConnectionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetFlagsProjectConnectionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetFlagsProjectConnections200JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateFlagsProjectConnectionResponse parses an HTTP response from a CreateFlagsProjectConnectionWithResponse call
+func ParseCreateFlagsProjectConnectionResponse(rsp *http.Response) (*CreateFlagsProjectConnectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateFlagsProjectConnectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			ConsumerProjectId   string  `json:"consumerProjectId"`
+			ConsumerProjectName string  `json:"consumerProjectName"`
+			CreatedAt           float32 `json:"createdAt"`
+			CreatedBy           string  `json:"createdBy"`
+			SourceProjectId     string  `json:"sourceProjectId"`
+			SourceProjectName   string  `json:"sourceProjectName"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteFlagsProjectConnectionResponse parses an HTTP response from a DeleteFlagsProjectConnectionWithResponse call
+func ParseDeleteFlagsProjectConnectionResponse(rsp *http.Response) (*DeleteFlagsProjectConnectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteFlagsProjectConnectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseListFlagsResponse parses an HTTP response from a ListFlagsWithResponse call
+func ParseListFlagsResponse(rsp *http.Response) (*ListFlagsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFlagsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data       []Flag `json:"data"`
+			Pagination struct {
+				Next *string `json:"next"`
+			} `json:"pagination"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateFlagResponse parses an HTTP response from a CreateFlagWithResponse call
+func ParseCreateFlagResponse(rsp *http.Response) (*CreateFlagResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateFlagResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest struct {
+			CreatedAt    float32 `json:"createdAt"`
+			CreatedBy    string  `json:"createdBy"`
+			Description  *string `json:"description,omitempty"`
+			Environments map[string]struct {
+				Active        CreateFlag201JSONResponseBodyEnvironmentsActive        `json:"active"`
+				Fallthrough   CreateFlag201JSONResponseBody_Environments_Fallthrough `json:"fallthrough"`
+				PausedOutcome struct {
+					Type      CreateFlag201JSONResponseBodyEnvironmentsPausedOutcomeType `json:"type"`
+					VariantId string                                                     `json:"variantId"`
+				} `json:"pausedOutcome"`
+				Reuse *struct {
+					Active      CreateFlag201JSONResponseBodyEnvironmentsReuseActive `json:"active"`
+					Environment string                                               `json:"environment"`
+				} `json:"reuse,omitempty"`
+				Revision *float32 `json:"revision,omitempty"`
+				Rules    []struct {
+					Conditions []struct {
+						Cmp        CreateFlag201JSONResponseBodyEnvironmentsRulesConditionsCmp `json:"cmp"`
+						CmpOptions *struct {
+							IgnoreCase *CreateFlag201JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
+						} `json:"cmpOptions,omitempty"`
+						Lhs CreateFlag201JSONResponseBody_Environments_Rules_Conditions_Lhs  `json:"lhs"`
+						Rhs *CreateFlag201JSONResponseBody_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
+					} `json:"conditions"`
+					Id      string                                                   `json:"id"`
+					Outcome CreateFlag201JSONResponseBody_Environments_Rules_Outcome `json:"outcome"`
+				} `json:"rules"`
+				Targets *map[string]map[string]map[string][]struct {
+					Note  *string `json:"note,omitempty"`
+					Value string  `json:"value"`
+				} `json:"targets,omitempty"`
+			} `json:"environments"`
+			Id               string                                         `json:"id"`
+			Kind             CreateFlag201JSONResponseBodyKind              `json:"kind"`
+			MaintainerIds    *[]string                                      `json:"maintainerIds,omitempty"`
+			OwnerId          string                                         `json:"ownerId"`
+			Permanent        *CreateFlag201JSONResponseBodyPermanent        `json:"permanent,omitempty"`
+			ProjectId        string                                         `json:"projectId"`
+			Revision         float32                                        `json:"revision"`
+			Seed             float32                                        `json:"seed"`
+			SeenInProduction *CreateFlag201JSONResponseBodySeenInProduction `json:"seenInProduction,omitempty"`
+			Slug             string                                         `json:"slug"`
+			State            CreateFlag201JSONResponseBodyState             `json:"state"`
+			Tags             *[]string                                      `json:"tags,omitempty"`
+			TypeName         CreateFlag201JSONResponseBodyTypeName          `json:"typeName"`
+			UpdatedAt        float32                                        `json:"updatedAt"`
+			UpdatedBy        *string                                        `json:"updatedBy,omitempty"`
+			Variants         []struct {
+				Description *string                                       `json:"description,omitempty"`
+				Id          string                                        `json:"id"`
+				Label       *string                                       `json:"label,omitempty"`
+				Value       *CreateFlag201JSONResponseBody_Variants_Value `json:"value"`
+			} `json:"variants"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteFlagResponse parses an HTTP response from a DeleteFlagWithResponse call
+func ParseDeleteFlagResponse(rsp *http.Response) (*DeleteFlagResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteFlagResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseGetFlagResponse parses an HTTP response from a GetFlagWithResponse call
+func ParseGetFlagResponse(rsp *http.Response) (*GetFlagResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetFlagResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Flag
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 304:
+		break // No content-type
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateFlagResponse parses an HTTP response from a UpdateFlagWithResponse call
+func ParseUpdateFlagResponse(rsp *http.Response) (*UpdateFlagResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateFlagResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			CreatedAt    float32 `json:"createdAt"`
+			CreatedBy    string  `json:"createdBy"`
+			Description  *string `json:"description,omitempty"`
+			Environments map[string]struct {
+				Active        UpdateFlag200JSONResponseBodyEnvironmentsActive        `json:"active"`
+				Fallthrough   UpdateFlag200JSONResponseBody_Environments_Fallthrough `json:"fallthrough"`
+				PausedOutcome struct {
+					Type      UpdateFlag200JSONResponseBodyEnvironmentsPausedOutcomeType `json:"type"`
+					VariantId string                                                     `json:"variantId"`
+				} `json:"pausedOutcome"`
+				Reuse *struct {
+					Active      UpdateFlag200JSONResponseBodyEnvironmentsReuseActive `json:"active"`
+					Environment string                                               `json:"environment"`
+				} `json:"reuse,omitempty"`
+				Revision *float32 `json:"revision,omitempty"`
+				Rules    []struct {
+					Conditions []struct {
+						Cmp        UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmp `json:"cmp"`
+						CmpOptions *struct {
+							IgnoreCase *UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
+						} `json:"cmpOptions,omitempty"`
+						Lhs UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Lhs  `json:"lhs"`
+						Rhs *UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
+					} `json:"conditions"`
+					Id      string                                                   `json:"id"`
+					Outcome UpdateFlag200JSONResponseBody_Environments_Rules_Outcome `json:"outcome"`
+				} `json:"rules"`
+				Targets *map[string]map[string]map[string][]struct {
+					Note  *string `json:"note,omitempty"`
+					Value string  `json:"value"`
+				} `json:"targets,omitempty"`
+			} `json:"environments"`
+			Id               string                                         `json:"id"`
+			Kind             UpdateFlag200JSONResponseBodyKind              `json:"kind"`
+			MaintainerIds    *[]string                                      `json:"maintainerIds,omitempty"`
+			OwnerId          string                                         `json:"ownerId"`
+			Permanent        *UpdateFlag200JSONResponseBodyPermanent        `json:"permanent,omitempty"`
+			ProjectId        string                                         `json:"projectId"`
+			Revision         float32                                        `json:"revision"`
+			Seed             float32                                        `json:"seed"`
+			SeenInProduction *UpdateFlag200JSONResponseBodySeenInProduction `json:"seenInProduction,omitempty"`
+			Slug             string                                         `json:"slug"`
+			State            UpdateFlag200JSONResponseBodyState             `json:"state"`
+			Tags             *[]string                                      `json:"tags,omitempty"`
+			TypeName         UpdateFlag200JSONResponseBodyTypeName          `json:"typeName"`
+			UpdatedAt        float32                                        `json:"updatedAt"`
+			UpdatedBy        *string                                        `json:"updatedBy,omitempty"`
+			Variants         []struct {
+				Description *string                                       `json:"description,omitempty"`
+				Id          string                                        `json:"id"`
+				Label       *string                                       `json:"label,omitempty"`
+				Value       *UpdateFlag200JSONResponseBody_Variants_Value `json:"value"`
+			} `json:"variants"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 304:
+		break // No content-type
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseListFlagVersionsResponse parses an HTTP response from a ListFlagVersionsWithResponse call
+func ParseListFlagVersionsResponse(rsp *http.Response) (*ListFlagVersionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFlagVersionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Pagination map[string]interface{} `json:"pagination"`
+			Versions   []struct {
+				ChangedEnvironments []string `json:"changedEnvironments"`
+				CreatedAt           float32  `json:"createdAt"`
+				CreatedBy           *string  `json:"createdBy,omitempty"`
+				Data                struct {
+					Description  *string `json:"description,omitempty"`
+					Environments map[string]struct {
+						Active        ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsActive          `json:"active"`
+						Fallthrough   ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Fallthrough `json:"fallthrough"`
+						PausedOutcome struct {
+							Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsPausedOutcomeType `json:"type"`
+							VariantId string                                                                       `json:"variantId"`
+						} `json:"pausedOutcome"`
+						Reuse *struct {
+							Active      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsReuseActive `json:"active"`
+							Environment string                                                                 `json:"environment"`
+						} `json:"reuse,omitempty"`
+						Revision *float32 `json:"revision,omitempty"`
+						Rules    []struct {
+							Conditions []struct {
+								Cmp        ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmp `json:"cmp"`
+								CmpOptions *struct {
+									IgnoreCase *ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
+								} `json:"cmpOptions,omitempty"`
+								Lhs ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Lhs  `json:"lhs"`
+								Rhs *ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
+							} `json:"conditions"`
+							Id      string                                                                       `json:"id"`
+							Outcome ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Outcome `json:"outcome"`
+						} `json:"rules"`
+						Targets *map[string]map[string]map[string][]struct {
+							Note  *string `json:"note,omitempty"`
+							Value string  `json:"value"`
+						} `json:"targets,omitempty"`
+					} `json:"environments"`
+					MaintainerIds *[]string                                                 `json:"maintainerIds,omitempty"`
+					Permanent     *ListFlagVersions200JSONResponseBodyVersionsDataPermanent `json:"permanent,omitempty"`
+					Seed          float32                                                   `json:"seed"`
+					State         ListFlagVersions200JSONResponseBodyVersionsDataState      `json:"state"`
+					Tags          *[]string                                                 `json:"tags,omitempty"`
+					Variants      []struct {
+						Description *string                                                           `json:"description,omitempty"`
+						Id          string                                                            `json:"id"`
+						Label       *string                                                           `json:"label,omitempty"`
+						Value       *ListFlagVersions200JSONResponseBody_Versions_Data_Variants_Value `json:"value"`
+					} `json:"variants"`
+				} `json:"data"`
+				FlagId   string  `json:"flagId"`
+				Id       string  `json:"id"`
+				Message  *string `json:"message,omitempty"`
+				Metadata *struct {
+					Creator *struct {
+						Id   string `json:"id"`
+						Name string `json:"name"`
+					} `json:"creator,omitempty"`
+				} `json:"metadata,omitempty"`
+				Revision float32 `json:"revision"`
+			} `json:"versions"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 304:
+		break // No content-type
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseListFlagLabelsResponse parses an HTTP response from a ListFlagLabelsWithResponse call
+func ParseListFlagLabelsResponse(rsp *http.Response) (*ListFlagLabelsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFlagLabelsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data []struct {
+				AttributeKey string `json:"attributeKey"`
+				EntityKind   string `json:"entityKind"`
+				Label        string `json:"label"`
+				Value        string `json:"value"`
+			} `json:"data"`
+			Pagination struct {
+				Next *string `json:"next"`
+			} `json:"pagination"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseListFlagLabelCountsResponse parses an HTTP response from a ListFlagLabelCountsWithResponse call
+func ParseListFlagLabelCountsResponse(rsp *http.Response) (*ListFlagLabelCountsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFlagLabelCountsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data []struct {
+				AttributeKey string  `json:"attributeKey"`
+				Count        float32 `json:"count"`
+				EntityKind   string  `json:"entityKind"`
+			} `json:"data"`
+			Pagination struct {
+				Next *string `json:"next"`
+			} `json:"pagination"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseLookupFlagLabelsResponse parses an HTTP response from a LookupFlagLabelsWithResponse call
 func ParseLookupFlagLabelsResponse(rsp *http.Response) (*LookupFlagLabelsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -957,6 +3574,9 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 
 			// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			DefaultResourceConfig struct {
+				BuildMachine *struct {
+					Architecture *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+				} `json:"buildMachine,omitempty"`
 				BuildMachineElasticLastUpdated *float32                                                                               `json:"buildMachineElasticLastUpdated,omitempty"`
 				BuildMachineElasticReason      *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 				BuildMachineElasticTransition  *struct {
@@ -2208,6 +4828,9 @@ func ParseUpdateMicrofrontendsResponse(rsp *http.Response) (*UpdateMicrofrontend
 
 			// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			ResourceConfig struct {
+				BuildMachine *struct {
+					Architecture *UpdateMicrofrontends200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+				} `json:"buildMachine,omitempty"`
 				BuildMachineElasticLastUpdated *float32                                                                        `json:"buildMachineElasticLastUpdated,omitempty"`
 				BuildMachineElasticReason      *UpdateMicrofrontends200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 				BuildMachineElasticTransition  *struct {
@@ -13472,6 +16095,9 @@ func ParseCreateProjectResponse(rsp *http.Response) (*CreateProjectResponse, err
 
 			// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			DefaultResourceConfig struct {
+				BuildMachine *struct {
+					Architecture *CreateProject200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+				} `json:"buildMachine,omitempty"`
 				BuildMachineElasticLastUpdated *float32                                                                        `json:"buildMachineElasticLastUpdated,omitempty"`
 				BuildMachineElasticReason      *CreateProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 				BuildMachineElasticTransition  *struct {
@@ -14723,6 +17349,9 @@ func ParseCreateProjectResponse(rsp *http.Response) (*CreateProjectResponse, err
 
 			// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			ResourceConfig struct {
+				BuildMachine *struct {
+					Architecture *CreateProject200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+				} `json:"buildMachine,omitempty"`
 				BuildMachineElasticLastUpdated *float32                                                                 `json:"buildMachineElasticLastUpdated,omitempty"`
 				BuildMachineElasticReason      *CreateProject200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 				BuildMachineElasticTransition  *struct {
@@ -15082,6 +17711,9 @@ func ParseCreateProjectResponse(rsp *http.Response) (*CreateProjectResponse, err
 		break // No content-type
 
 	case rsp.StatusCode == 502:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -17408,2628 +20040,6 @@ func ParseGetProjectCheckResponse(rsp *http.Response) (*GetProjectCheckResponse,
 		break // No content-type
 
 	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateProjectCheckResponse parses an HTTP response from a UpdateProjectCheckWithResponse call
-func ParseUpdateProjectCheckResponse(rsp *http.Response) (*UpdateProjectCheckResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateProjectCheckResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Blocks                           UpdateProjectCheck200JSONResponseBodyBlocks          `json:"blocks"`
-			CreatedAt                        float32                                              `json:"createdAt"`
-			DeletedAt                        *float32                                             `json:"deletedAt,omitempty"`
-			Id                               string                                               `json:"id"`
-			IsRerequestable                  UpdateProjectCheck200JSONResponseBodyIsRerequestable `json:"isRerequestable"`
-			Name                             string                                               `json:"name"`
-			OwnerId                          string                                               `json:"ownerId"`
-			ProjectId                        string                                               `json:"projectId"`
-			Requires                         UpdateProjectCheck200JSONResponseBodyRequires        `json:"requires"`
-			Source                           UpdateProjectCheck200JSONResponseBody_Source         `json:"source"`
-			SourceIntegrationConfigurationId *string                                              `json:"sourceIntegrationConfigurationId,omitempty"`
-			SourceKind                       UpdateProjectCheck200JSONResponseBodySourceKind      `json:"sourceKind"`
-			Targets                          []string                                             `json:"targets"`
-			Timeout                          float32                                              `json:"timeout"`
-			UpdatedAt                        float32                                              `json:"updatedAt"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListCheckRunsResponse parses an HTTP response from a ListCheckRunsWithResponse call
-func ParseListCheckRunsResponse(rsp *http.Response) (*ListCheckRunsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListCheckRunsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Runs []ListCheckRuns200JSONResponseBody_Runs_Item `json:"runs"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListFlagsV2Response parses an HTTP response from a ListFlagsV2WithResponse call
-func ParseListFlagsV2Response(rsp *http.Response) (*ListFlagsV2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListFlagsV2Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Data       []ListFlagsV2200JSONResponseBody_Data_Item `json:"data"`
-			Pagination struct {
-				Next *string `json:"next"`
-			} `json:"pagination"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListNamedSandboxesResponse parses an HTTP response from a ListNamedSandboxesWithResponse call
-func ParseListNamedSandboxesResponse(rsp *http.Response) (*ListNamedSandboxesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListNamedSandboxesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Pagination struct {
-				Count float32 `json:"count"`
-				Next  *string `json:"next"`
-			} `json:"pagination"`
-			Sandboxes []NamedSandbox `json:"sandboxes"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateSandboxesV2Response parses an HTTP response from a CreateSandboxesV2WithResponse call
-func ParseCreateSandboxesV2Response(rsp *http.Response) (*CreateSandboxesV2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateSandboxesV2Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Routes []SandboxPublicRoute `json:"routes"`
-
-			// Sandbox This object contains information related to a Vercel NamedSandbox.
-			Sandbox NamedSandbox `json:"sandbox"`
-
-			// Session This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of "sandbox" as the response wrapper key.
-			Session Session `json:"session"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListDrivesResponse parses an HTTP response from a ListDrivesWithResponse call
-func ParseListDrivesResponse(rsp *http.Response) (*ListDrivesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListDrivesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Drives     []Drive `json:"drives"`
-			Pagination struct {
-				Count float32 `json:"count"`
-				Next  *string `json:"next"`
-			} `json:"pagination"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteDriveResponse parses an HTTP response from a DeleteDriveWithResponse call
-func ParseDeleteDriveResponse(rsp *http.Response) (*DeleteDriveResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteDriveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Drive This object contains information related to a Vercel Sandbox Drive.
-			Drive Drive `json:"drive"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetDriveResponse parses an HTTP response from a GetDriveWithResponse call
-func ParseGetDriveResponse(rsp *http.Response) (*GetDriveResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetDriveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Drive This object contains information related to a Vercel Sandbox Drive.
-			Drive Drive `json:"drive"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetOrCreateDriveResponse parses an HTTP response from a GetOrCreateDriveWithResponse call
-func ParseGetOrCreateDriveResponse(rsp *http.Response) (*GetOrCreateDriveResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetOrCreateDriveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Drive This object contains information related to a Vercel Sandbox Drive.
-			Drive Drive `json:"drive"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest struct {
-			// Drive This object contains information related to a Vercel Sandbox Drive.
-			Drive Drive `json:"drive"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseForkDriveResponse parses an HTTP response from a ForkDriveWithResponse call
-func ParseForkDriveResponse(rsp *http.Response) (*ForkDriveResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ForkDriveResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest struct {
-			// Drive This object contains information related to a Vercel Sandbox Drive.
-			Drive Drive `json:"drive"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListSessionsResponse parses an HTTP response from a ListSessionsWithResponse call
-func ParseListSessionsResponse(rsp *http.Response) (*ListSessionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListSessionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ListSessions200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetSessionResponse parses an HTTP response from a GetSessionWithResponse call
-func ParseGetSessionResponse(rsp *http.Response) (*GetSessionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetSessionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Routes []SandboxPublicRoute `json:"routes"`
-
-			// Session This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of "sandbox" as the response wrapper key.
-			Session Session `json:"session"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListSessionCommandsResponse parses an HTTP response from a ListSessionCommandsWithResponse call
-func ParseListSessionCommandsResponse(rsp *http.Response) (*ListSessionCommandsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListSessionCommandsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Commands []SessionCommand `json:"commands"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseRunSessionCommandResponse parses an HTTP response from a RunSessionCommandWithResponse call
-func ParseRunSessionCommandResponse(rsp *http.Response) (*RunSessionCommandResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RunSessionCommandResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Command This object represents a command run in a Vercel Sandbox session (v2 API).
-			Command SessionCommand `json:"command"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 200:
-		// Content-type (application/x-ndjson) unsupported
-
-	}
-
-	return response, nil
-}
-
-// ParseGetSessionCommandResponse parses an HTTP response from a GetSessionCommandWithResponse call
-func ParseGetSessionCommandResponse(rsp *http.Response) (*GetSessionCommandResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetSessionCommandResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Command This object represents a command run in a Vercel Sandbox session (v2 API).
-			Command SessionCommand `json:"command"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseKillSessionCommandResponse parses an HTTP response from a KillSessionCommandWithResponse call
-func ParseKillSessionCommandResponse(rsp *http.Response) (*KillSessionCommandResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &KillSessionCommandResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Command This object represents a command run in a Vercel Sandbox session (v2 API).
-			Command SessionCommand `json:"command"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetSessionCommandLogsResponse parses an HTTP response from a GetSessionCommandLogsWithResponse call
-func ParseGetSessionCommandLogsResponse(rsp *http.Response) (*GetSessionCommandLogsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetSessionCommandLogsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseWriteSessionCommandStdinResponse parses an HTTP response from a WriteSessionCommandStdinWithResponse call
-func ParseWriteSessionCommandStdinResponse(rsp *http.Response) (*WriteSessionCommandStdinResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &WriteSessionCommandStdinResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			BytesWritten *float32 `json:"bytesWritten,omitempty"`
-
-			// Command This object represents a command run in a Vercel Sandbox session (v2 API).
-			Command SessionCommand `json:"command"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 502:
-		break // No content-type
-
-	case rsp.StatusCode == 504:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseExtendSessionTimeoutResponse parses an HTTP response from a ExtendSessionTimeoutWithResponse call
-func ParseExtendSessionTimeoutResponse(rsp *http.Response) (*ExtendSessionTimeoutResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ExtendSessionTimeoutResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Session This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of "sandbox" as the response wrapper key.
-			Session Session `json:"session"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateSessionDirectoryResponse parses an HTTP response from a CreateSessionDirectoryWithResponse call
-func ParseCreateSessionDirectoryResponse(rsp *http.Response) (*CreateSessionDirectoryResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateSessionDirectoryResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest map[string]interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseReadSessionFileResponse parses an HTTP response from a ReadSessionFileWithResponse call
-func ParseReadSessionFileResponse(rsp *http.Response) (*ReadSessionFileResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ReadSessionFileResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseWriteSessionFilesResponse parses an HTTP response from a WriteSessionFilesWithResponse call
-func ParseWriteSessionFilesResponse(rsp *http.Response) (*WriteSessionFilesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &WriteSessionFilesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest map[string]interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateSessionNetworkPolicyResponse parses an HTTP response from a UpdateSessionNetworkPolicyWithResponse call
-func ParseUpdateSessionNetworkPolicyResponse(rsp *http.Response) (*UpdateSessionNetworkPolicyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateSessionNetworkPolicyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Session This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of "sandbox" as the response wrapper key.
-			Session Session `json:"session"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateSandboxesSessionsBySessionIdSnapshotV2Response parses an HTTP response from a CreateSandboxesSessionsBySessionIdSnapshotV2WithResponse call
-func ParseCreateSandboxesSessionsBySessionIdSnapshotV2Response(rsp *http.Response) (*CreateSandboxesSessionsBySessionIdSnapshotV2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateSandboxesSessionsBySessionIdSnapshotV2Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest struct {
-			// Session This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of "sandbox" as the response wrapper key.
-			Session Session `json:"session"`
-
-			// Snapshot This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API).
-			Snapshot Snapshot `json:"snapshot"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	case rsp.StatusCode == 504:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseStopSessionResponse parses an HTTP response from a StopSessionWithResponse call
-func ParseStopSessionResponse(rsp *http.Response) (*StopSessionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &StopSessionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest StopSession200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListSessionSnapshotsResponse parses an HTTP response from a ListSessionSnapshotsWithResponse call
-func ParseListSessionSnapshotsResponse(rsp *http.Response) (*ListSessionSnapshotsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListSessionSnapshotsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ListSessionSnapshots200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteSessionSnapshotResponse parses an HTTP response from a DeleteSessionSnapshotWithResponse call
-func ParseDeleteSessionSnapshotResponse(rsp *http.Response) (*DeleteSessionSnapshotResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteSessionSnapshotResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Snapshot This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API).
-			Snapshot Snapshot `json:"snapshot"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetSessionSnapshotResponse parses an HTTP response from a GetSessionSnapshotWithResponse call
-func ParseGetSessionSnapshotResponse(rsp *http.Response) (*GetSessionSnapshotResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetSessionSnapshotResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Snapshot This object contains information related to a Snapshot of a Vercel Sandbox session (v2 API).
-			Snapshot Snapshot `json:"snapshot"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteSandboxResponse parses an HTTP response from a DeleteSandboxWithResponse call
-func ParseDeleteSandboxResponse(rsp *http.Response) (*DeleteSandboxResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteSandboxResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// Sandbox This object contains information related to a Vercel NamedSandbox.
-			Sandbox NamedSandbox `json:"sandbox"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 504:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetNamedSandboxResponse parses an HTTP response from a GetNamedSandboxWithResponse call
-func ParseGetNamedSandboxResponse(rsp *http.Response) (*GetNamedSandboxResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetNamedSandboxResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Resumed GetNamedSandbox200JSONResponseBodyResumed `json:"resumed"`
-			Routes  []SandboxPublicRoute                      `json:"routes"`
-
-			// Sandbox This object contains information related to a Vercel NamedSandbox.
-			Sandbox NamedSandbox `json:"sandbox"`
-
-			// Session This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of "sandbox" as the response wrapper key.
-			Session Session `json:"session"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	case rsp.StatusCode == 502:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateSandboxResponse parses an HTTP response from a UpdateSandboxWithResponse call
-func ParseUpdateSandboxResponse(rsp *http.Response) (*UpdateSandboxResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateSandboxResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest UpdateSandbox200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateSandboxesByNameForkV2Response parses an HTTP response from a CreateSandboxesByNameForkV2WithResponse call
-func ParseCreateSandboxesByNameForkV2Response(rsp *http.Response) (*CreateSandboxesByNameForkV2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateSandboxesByNameForkV2Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Routes []SandboxPublicRoute `json:"routes"`
-
-			// Sandbox This object contains information related to a Vercel NamedSandbox.
-			Sandbox NamedSandbox `json:"sandbox"`
-
-			// Session This object contains information related to a Vercel Sandbox Session. v2 endpoints return "session" instead of "sandbox" as the response wrapper key.
-			Session Session `json:"session"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetTeamsResponse parses an HTTP response from a GetTeamsWithResponse call
-func ParseGetTeamsResponse(rsp *http.Response) (*GetTeamsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetTeamsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetTeams200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetTeamResponse parses an HTTP response from a GetTeamWithResponse call
-func ParseGetTeamResponse(rsp *http.Response) (*GetTeamResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetTeamResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Team
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParsePatchTeamResponse parses an HTTP response from a PatchTeamWithResponse call
-func ParsePatchTeamResponse(rsp *http.Response) (*PatchTeamResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PatchTeamResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Team
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 428:
-		break // No content-type
-
-	case rsp.StatusCode == 502:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListTeamFlagsV2Response parses an HTTP response from a ListTeamFlagsV2WithResponse call
-func ParseListTeamFlagsV2Response(rsp *http.Response) (*ListTeamFlagsV2Response, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListTeamFlagsV2Response{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Data       []ListTeamFlagsV2200JSONResponseBody_Data_Item `json:"data"`
-			Pagination struct {
-				Next *string `json:"next"`
-			} `json:"pagination"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseInviteUserToTeamResponse parses an HTTP response from a InviteUserToTeamWithResponse call
-func ParseInviteUserToTeamResponse(rsp *http.Response) (*InviteUserToTeamResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &InviteUserToTeamResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest InvitedTeamMember
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetAuthUserResponse parses an HTTP response from a GetAuthUserWithResponse call
-func ParseGetAuthUserResponse(rsp *http.Response) (*GetAuthUserResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetAuthUserResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			User GetAuthUser200JSONResponseBody_User `json:"user"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 302:
-		break // No content-type
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListVercelCiBranchesResponse parses an HTTP response from a ListVercelCiBranchesWithResponse call
-func ParseListVercelCiBranchesResponse(rsp *http.Response) (*ListVercelCiBranchesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListVercelCiBranchesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Branches []struct {
-				Count float32 `json:"count"`
-				Name  string  `json:"name"`
-			} `json:"branches"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListVercelCiInvocationsResponse parses an HTTP response from a ListVercelCiInvocationsWithResponse call
-func ParseListVercelCiInvocationsResponse(rsp *http.Response) (*ListVercelCiInvocationsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListVercelCiInvocationsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Invocations []struct {
-				Attempt             float32 `json:"attempt"`
-				BootstrappingFailed *struct {
-					Reason string `json:"reason"`
-				} `json:"bootstrappingFailed,omitempty"`
-				BootstrappingStarted *struct {
-					StartedAt float32 `json:"startedAt"`
-				} `json:"bootstrappingStarted,omitempty"`
-
-				// Cancellation Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
-				Cancellation *struct {
-					// Mode "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
-					Mode ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_Mode `json:"mode"`
-
-					// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
-					RaisedToStop *struct {
-						RaisedAt float32 `json:"raisedAt"`
-
-						// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
-						RaisedBy ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
-					} `json:"raisedToStop,omitempty"`
-					RequestedAt float32 `json:"requestedAt"`
-
-					// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
-					RequestedBy ListVercelCiInvocations200JSONResponseBody_Invocations_Cancellation_RequestedBy `json:"requestedBy"`
-				} `json:"cancellation,omitempty"`
-				CommitSha string `json:"commitSha"`
-				Completed *struct {
-					CompletedAt float32                                                                      `json:"completedAt"`
-					Conclusion  *ListVercelCiInvocations200JSONResponseBody_Invocations_Completed_Conclusion `json:"conclusion,omitempty"`
-				} `json:"completed,omitempty"`
-				CreatedAt             float32 `json:"createdAt"`
-				InvocationId          string  `json:"invocationId"`
-				JobDefinitionsCreated *struct {
-					Names       []string                                                                             `json:"names"`
-					ScheduledAt *float32                                                                             `json:"scheduledAt,omitempty"`
-					Source      *ListVercelCiInvocations200JSONResponseBody_Invocations_JobDefinitionsCreated_Source `json:"source,omitempty"`
-				} `json:"jobDefinitionsCreated,omitempty"`
-				Ref           string `json:"ref"`
-				RepositoryKey string `json:"repositoryKey"`
-
-				// RunConclusion The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → "canceled"; else any failed job → "failed"; any (non-cascade) skipped job → "skipped"; else "succeeded". Present on completed invocations written after the field shipped; absent on older rows.
-				RunConclusion *struct {
-					Result ListVercelCiInvocations200JSONResponseBody_Invocations_RunConclusion_Result `json:"result"`
-				} `json:"runConclusion,omitempty"`
-				SandboxNamed *struct {
-					ReadyAt          *float32 `json:"readyAt,omitempty"`
-					SandboxName      string   `json:"sandboxName"`
-					WorkingDirectory string   `json:"workingDirectory"`
-				} `json:"sandboxNamed,omitempty"`
-				SandboxSnapshotted *struct {
-					SandboxSnapshotId string   `json:"sandboxSnapshotId"`
-					SnapshottedAt     *float32 `json:"snapshottedAt,omitempty"`
-					WorkingDirectory  string   `json:"workingDirectory"`
-				} `json:"sandboxSnapshotted,omitempty"`
-
-				// SetupConclusion The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished.
-				SetupConclusion *struct {
-					Result ListVercelCiInvocations200JSONResponseBody_Invocations_SetupConclusion_Result `json:"result"`
-				} `json:"setupConclusion,omitempty"`
-				Skipped *struct {
-					Reason string `json:"reason"`
-				} `json:"skipped,omitempty"`
-				Source ListVercelCiInvocations200JSONResponseBody_Invocations_Source `json:"source"`
-				Status ListVercelCiInvocations200JSONResponseBody_Invocations_Status `json:"status"`
-				TeamId string                                                        `json:"teamId"`
-			} `json:"invocations"`
-			Pagination struct {
-				NextCursor *string `json:"nextCursor,omitempty"`
-			} `json:"pagination"`
-			Repositories map[string]interface{} `json:"repositories"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest struct {
-			Error struct {
-				Code    string  `json:"code"`
-				Limit   float32 `json:"limit"`
-				Message string  `json:"message"`
-				Name    string  `json:"name"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest struct {
-			Error struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"error"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse parses an HTTP response from a CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithResponse call
-func ParseCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse(rsp *http.Response) (*CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse parses an HTTP response from a DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse call
-func ParseDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp *http.Response) (*DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 204:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON204 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse parses an HTTP response from a GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse call
-func ParseGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp *http.Response) (*GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 204:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON204 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse parses an HTTP response from a UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse call
-func ParseUpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp *http.Response) (*UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 408:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 413:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse parses an HTTP response from a ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse call
-func ParseReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp *http.Response) (*ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 408:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 413:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse parses an HTTP response from a DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse call
-func ParseDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp *http.Response) (*DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse parses an HTTP response from a GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse call
-func ParseGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp *http.Response) (*GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse parses an HTTP response from a HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse call
-func ParseHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp *http.Response) (*HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse parses an HTTP response from a DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse call
-func ParseDeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp *http.Response) (*DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse parses an HTTP response from a GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse call
-func ParseGetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp *http.Response) (*GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseHeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse parses an HTTP response from a HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse call
-func ParseHeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp *http.Response) (*HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
 		break // No content-type
 
 	}

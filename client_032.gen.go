@@ -10,7 +10,2206 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/oapi-codegen/runtime"
 )
+
+// GetObservabilitySchemaByMetricIdWithResponse Deprecated: Use GET /v1/observability/metrics/schema instead. Get observability metric schema detail
+//
+// Returns the dimensions, unit, and aggregations for one or more observability metrics matching `metricId`. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/observability/schema/{metricId} (the `GetObservabilitySchemaByMetricId` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) GetObservabilitySchemaByMetricIdWithResponse(ctx context.Context, metricId string, params *GetObservabilitySchemaByMetricIdParams, reqEditors ...RequestEditorFn) (*GetObservabilitySchemaByMetricIdResponse, error) {
+	rsp, err := c.GetObservabilitySchemaByMetricId(ctx, metricId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetObservabilitySchemaByMetricIdResponse(rsp)
+}
+
+// GetRollingReleaseV2WithResponse Get the rolling release for a project
+//
+// Return the project's most recent rolling release, from whichever rolling releases version owns the project.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/projects/{idOrName}/rolling-release (the `GetRollingReleaseV2` operationId).
+func (c *ClientWithResponses) GetRollingReleaseV2WithResponse(ctx context.Context, idOrName string, params *GetRollingReleaseV2Params, reqEditors ...RequestEditorFn) (*GetRollingReleaseV2Response, error) {
+	rsp, err := c.GetRollingReleaseV2(ctx, idOrName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRollingReleaseV2Response(rsp)
+}
+
+// GetRollingReleaseHealthChecksWithResponse List the health checks of a rolling release stage
+//
+// Return the health-check runs of one stage of a rolling releases v2 release, newest first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/projects/{idOrName}/rolling-release/{releaseId}/stages/{stageIndex}/health-checks (the `GetRollingReleaseHealthChecks` operationId).
+func (c *ClientWithResponses) GetRollingReleaseHealthChecksWithResponse(ctx context.Context, idOrName string, releaseId string, stageIndex int, params *GetRollingReleaseHealthChecksParams, reqEditors ...RequestEditorFn) (*GetRollingReleaseHealthChecksResponse, error) {
+	rsp, err := c.GetRollingReleaseHealthChecks(ctx, idOrName, releaseId, stageIndex, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRollingReleaseHealthChecksResponse(rsp)
+}
+
+// ListProjectChecksWithResponse List all checks for a project
+//
+// List all checks for a project, optionally filtered by target.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/projects/{projectIdOrName}/checks (the `ListProjectChecks` operationId).
+func (c *ClientWithResponses) ListProjectChecksWithResponse(ctx context.Context, projectIdOrName string, params *ListProjectChecksParams, reqEditors ...RequestEditorFn) (*ListProjectChecksResponse, error) {
+	rsp, err := c.ListProjectChecks(ctx, projectIdOrName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListProjectChecksResponse(rsp)
+}
+
+// CreateProjectCheckWithBodyWithResponse Create a check
+//
+// Creates a new check for a project.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/projects/{projectIdOrName}/checks (the `CreateProjectCheck` operationId).
+func (c *ClientWithResponses) CreateProjectCheckWithBodyWithResponse(ctx context.Context, projectIdOrName string, params *CreateProjectCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProjectCheckResponse, error) {
+	rsp, err := c.CreateProjectCheckWithBody(ctx, projectIdOrName, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateProjectCheckResponse(rsp)
+}
+
+// CreateProjectCheckWithResponse Create a check
+//
+// Creates a new check for a project.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/projects/{projectIdOrName}/checks (the `CreateProjectCheck` operationId).
+func (c *ClientWithResponses) CreateProjectCheckWithResponse(ctx context.Context, projectIdOrName string, params *CreateProjectCheckParams, body CreateProjectCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProjectCheckResponse, error) {
+	rsp, err := c.CreateProjectCheck(ctx, projectIdOrName, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateProjectCheckResponse(rsp)
+}
+
+// DeleteProjectCheckWithResponse Delete a check
+//
+// Delete an existing check and all of its runs.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/projects/{projectIdOrName}/checks/{checkId} (the `DeleteProjectCheck` operationId).
+func (c *ClientWithResponses) DeleteProjectCheckWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *DeleteProjectCheckParams, reqEditors ...RequestEditorFn) (*DeleteProjectCheckResponse, error) {
+	rsp, err := c.DeleteProjectCheck(ctx, projectIdOrName, checkId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteProjectCheckResponse(rsp)
+}
+
+// GetProjectCheckWithResponse Get a check
+//
+// Return a detailed response for a single check.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/projects/{projectIdOrName}/checks/{checkId} (the `GetProjectCheck` operationId).
+func (c *ClientWithResponses) GetProjectCheckWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *GetProjectCheckParams, reqEditors ...RequestEditorFn) (*GetProjectCheckResponse, error) {
+	rsp, err := c.GetProjectCheck(ctx, projectIdOrName, checkId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProjectCheckResponse(rsp)
+}
+
+// UpdateProjectCheckWithBodyWithResponse Update a check
+//
+// Update an existing check.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/projects/{projectIdOrName}/checks/{checkId} (the `UpdateProjectCheck` operationId).
+func (c *ClientWithResponses) UpdateProjectCheckWithBodyWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *UpdateProjectCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectCheckResponse, error) {
+	rsp, err := c.UpdateProjectCheckWithBody(ctx, projectIdOrName, checkId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProjectCheckResponse(rsp)
+}
+
+// UpdateProjectCheckWithResponse Update a check
+//
+// Update an existing check.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/projects/{projectIdOrName}/checks/{checkId} (the `UpdateProjectCheck` operationId).
+func (c *ClientWithResponses) UpdateProjectCheckWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *UpdateProjectCheckParams, body UpdateProjectCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectCheckResponse, error) {
+	rsp, err := c.UpdateProjectCheck(ctx, projectIdOrName, checkId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProjectCheckResponse(rsp)
+}
+
+// ListCheckRunsWithResponse List runs for a check
+//
+// List all runs associated with a given check.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/projects/{projectIdOrName}/checks/{checkId}/runs (the `ListCheckRuns` operationId).
+func (c *ClientWithResponses) ListCheckRunsWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *ListCheckRunsParams, reqEditors ...RequestEditorFn) (*ListCheckRunsResponse, error) {
+	rsp, err := c.ListCheckRuns(ctx, projectIdOrName, checkId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListCheckRunsResponse(rsp)
+}
+
+// ListFlagsV2WithResponse List flags
+//
+// Retrieve feature flags for a project. Returns an opaque cursor for pagination.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/projects/{projectIdOrName}/feature-flags/flags (the `ListFlagsV2` operationId).
+func (c *ClientWithResponses) ListFlagsV2WithResponse(ctx context.Context, projectIdOrName string, params *ListFlagsV2Params, reqEditors ...RequestEditorFn) (*ListFlagsV2Response, error) {
+	rsp, err := c.ListFlagsV2(ctx, projectIdOrName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListFlagsV2Response(rsp)
+}
+
+// ListNamedSandboxesWithResponse List sandboxes
+//
+// Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be sorted by creation time or name, and optionally filtered by name prefix or status. Overdue sessions for running and stopping sandboxes are recovered before returning the page, so an entry may no longer match its queried status after recovery.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes (the `ListNamedSandboxes` operationId).
+func (c *ClientWithResponses) ListNamedSandboxesWithResponse(ctx context.Context, params *ListNamedSandboxesParams, reqEditors ...RequestEditorFn) (*ListNamedSandboxesResponse, error) {
+	rsp, err := c.ListNamedSandboxes(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListNamedSandboxesResponse(rsp)
+}
+
+// CreateSandboxesV2WithBodyWithResponse Create a named sandbox
+//
+// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes (the `CreateSandboxesV2` operationId).
+func (c *ClientWithResponses) CreateSandboxesV2WithBodyWithResponse(ctx context.Context, params *CreateSandboxesV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesV2Response, error) {
+	rsp, err := c.CreateSandboxesV2WithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesV2Response(rsp)
+}
+
+// CreateSandboxesV2WithResponse Create a named sandbox
+//
+// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes (the `CreateSandboxesV2` operationId).
+func (c *ClientWithResponses) CreateSandboxesV2WithResponse(ctx context.Context, params *CreateSandboxesV2Params, body CreateSandboxesV2JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesV2Response, error) {
+	rsp, err := c.CreateSandboxesV2(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesV2Response(rsp)
+}
+
+// ListDrivesWithResponse Deprecated: Use GET /v1/drives. Requires the read:drive app scope instead of read:sandbox, and drive:list instead of vercelRun:read. List drives
+//
+// Retrieves a paginated list of drives belonging to a specific project.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/drives (the `ListDrives` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) ListDrivesWithResponse(ctx context.Context, params *ListDrivesParams, reqEditors ...RequestEditorFn) (*ListDrivesResponse, error) {
+	rsp, err := c.ListDrives(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDrivesResponse(rsp)
+}
+
+// DeleteDriveWithResponse Deprecated: Use DELETE /v1/drives/:nameOrId. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:delete instead of vercelRun:delete.
+// Emits drive-deleted activity events instead of sandbox-drive-deleted. Delete a drive
+//
+// Deletes a drive by project and name or drive ID. Attached drives cannot be deleted. Stop or replace the session currently using the drive before retrying deletion.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/sandboxes/drives/{nameOrId} (the `DeleteDrive` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) DeleteDriveWithResponse(ctx context.Context, nameOrId string, params *DeleteDriveParams, reqEditors ...RequestEditorFn) (*DeleteDriveResponse, error) {
+	rsp, err := c.DeleteDrive(ctx, nameOrId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDriveResponse(rsp)
+}
+
+// GetDriveWithResponse Deprecated: Use GET /v1/drives/:nameOrId. Requires the read:drive app scope instead of read:sandbox, and drive:read instead of vercelRun:read. Get a drive
+//
+// Gets an existing drive by project and name or drive ID. Returns 404 if doesn't exist.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/drives/{nameOrId} (the `GetDrive` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) GetDriveWithResponse(ctx context.Context, nameOrId string, params *GetDriveParams, reqEditors ...RequestEditorFn) (*GetDriveResponse, error) {
+	rsp, err := c.GetDrive(ctx, nameOrId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDriveResponse(rsp)
+}
+
+// GetOrCreateDriveWithBodyWithResponse Deprecated: Use POST /v1/drives/:name. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:create instead of vercelRun:create.
+// Emits drive-created activity events instead of sandbox-drive-created. Get or create a drive
+//
+// Gets an existing drive by project and name, or creates it when it does not exist.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/drives/{name} (the `GetOrCreateDrive` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) GetOrCreateDriveWithBodyWithResponse(ctx context.Context, name string, params *GetOrCreateDriveParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetOrCreateDriveResponse, error) {
+	rsp, err := c.GetOrCreateDriveWithBody(ctx, name, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOrCreateDriveResponse(rsp)
+}
+
+// GetOrCreateDriveWithResponse Deprecated: Use POST /v1/drives/:name. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:create instead of vercelRun:create.
+// Emits drive-created activity events instead of sandbox-drive-created. Get or create a drive
+//
+// Gets an existing drive by project and name, or creates it when it does not exist.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/drives/{name} (the `GetOrCreateDrive` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) GetOrCreateDriveWithResponse(ctx context.Context, name string, params *GetOrCreateDriveParams, body GetOrCreateDriveJSONRequestBody, reqEditors ...RequestEditorFn) (*GetOrCreateDriveResponse, error) {
+	rsp, err := c.GetOrCreateDrive(ctx, name, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetOrCreateDriveResponse(rsp)
+}
+
+// ForkDriveWithBodyWithResponse Deprecated: Use POST /v1/drives/:name/fork. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:read and drive:create instead of vercelRun:read and vercelRun:create.
+// Emits drive-created activity events instead of sandbox-drive-created. Fork a drive
+//
+// Fork the provided drive into a new one with the provided name, inheriting the region and max size.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/drives/{name}/fork (the `ForkDrive` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) ForkDriveWithBodyWithResponse(ctx context.Context, name string, params *ForkDriveParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ForkDriveResponse, error) {
+	rsp, err := c.ForkDriveWithBody(ctx, name, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseForkDriveResponse(rsp)
+}
+
+// ForkDriveWithResponse Deprecated: Use POST /v1/drives/:name/fork. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:read and drive:create instead of vercelRun:read and vercelRun:create.
+// Emits drive-created activity events instead of sandbox-drive-created. Fork a drive
+//
+// Fork the provided drive into a new one with the provided name, inheriting the region and max size.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/drives/{name}/fork (the `ForkDrive` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) ForkDriveWithResponse(ctx context.Context, name string, params *ForkDriveParams, body ForkDriveJSONRequestBody, reqEditors ...RequestEditorFn) (*ForkDriveResponse, error) {
+	rsp, err := c.ForkDrive(ctx, name, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseForkDriveResponse(rsp)
+}
+
+// ListSessionsWithResponse List sessions
+//
+// Retrieves a paginated list of sessions belonging to a specific sandbox. Results are sorted by creation time and paginated using an opaque cursor.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/sessions (the `ListSessions` operationId).
+func (c *ClientWithResponses) ListSessionsWithResponse(ctx context.Context, params *ListSessionsParams, reqEditors ...RequestEditorFn) (*ListSessionsResponse, error) {
+	rsp, err := c.ListSessions(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSessionsResponse(rsp)
+}
+
+// GetSessionWithResponse Get a session
+//
+// Retrieves detailed information about a specific session, including its current status, resource configuration, and exposed routes.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/sessions/{sessionId} (the `GetSession` operationId).
+func (c *ClientWithResponses) GetSessionWithResponse(ctx context.Context, sessionId string, params *GetSessionParams, reqEditors ...RequestEditorFn) (*GetSessionResponse, error) {
+	rsp, err := c.GetSession(ctx, sessionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSessionResponse(rsp)
+}
+
+// ListSessionCommandsWithResponse List commands
+//
+// Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/sessions/{sessionId}/cmd (the `ListSessionCommands` operationId).
+func (c *ClientWithResponses) ListSessionCommandsWithResponse(ctx context.Context, sessionId string, params *ListSessionCommandsParams, reqEditors ...RequestEditorFn) (*ListSessionCommandsResponse, error) {
+	rsp, err := c.ListSessionCommands(ctx, sessionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSessionCommandsResponse(rsp)
+}
+
+// RunSessionCommandWithBodyWithResponse Execute a command
+//
+// Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter to stream the command status until completion. When `wait` is true, send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the stream as a CBOR Sequence (RFC 8742) instead of ND-JSON. Each item is a two-element array `[TYPE, PAYLOAD]`. `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, `3` for a stream failure with a `{ code, message }` map, or `128` for the `SessionCommand` as a map, sent when the command starts and again when it finishes.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd (the `RunSessionCommand` operationId).
+func (c *ClientWithResponses) RunSessionCommandWithBodyWithResponse(ctx context.Context, sessionId string, params *RunSessionCommandParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RunSessionCommandResponse, error) {
+	rsp, err := c.RunSessionCommandWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRunSessionCommandResponse(rsp)
+}
+
+// RunSessionCommandWithResponse Execute a command
+//
+// Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter to stream the command status until completion. When `wait` is true, send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the stream as a CBOR Sequence (RFC 8742) instead of ND-JSON. Each item is a two-element array `[TYPE, PAYLOAD]`. `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, `3` for a stream failure with a `{ code, message }` map, or `128` for the `SessionCommand` as a map, sent when the command starts and again when it finishes.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd (the `RunSessionCommand` operationId).
+func (c *ClientWithResponses) RunSessionCommandWithResponse(ctx context.Context, sessionId string, params *RunSessionCommandParams, body RunSessionCommandJSONRequestBody, reqEditors ...RequestEditorFn) (*RunSessionCommandResponse, error) {
+	rsp, err := c.RunSessionCommand(ctx, sessionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRunSessionCommandResponse(rsp)
+}
+
+// GetSessionCommandWithResponse Get a command
+//
+// Retrieves the current status and details of a command executed in a session. Without `wait`, the stored command is returned as-is: its `exitCode` is `null` unless a previous request waited for the command to finish. Set `wait` to `true` to block until the command finishes and get its exit code.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId} (the `GetSessionCommand` operationId).
+func (c *ClientWithResponses) GetSessionCommandWithResponse(ctx context.Context, sessionId string, cmdId string, params *GetSessionCommandParams, reqEditors ...RequestEditorFn) (*GetSessionCommandResponse, error) {
+	rsp, err := c.GetSessionCommand(ctx, sessionId, cmdId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSessionCommandResponse(rsp)
+}
+
+// KillSessionCommandWithBodyWithResponse Kill a command
+//
+// Sends a signal to terminate a running command in a session. The signal can be used to gracefully stop (SIGTERM) or forcefully kill (SIGKILL) the process. The command must still be running for this operation to succeed.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/kill (the `KillSessionCommand` operationId).
+func (c *ClientWithResponses) KillSessionCommandWithBodyWithResponse(ctx context.Context, sessionId string, cmdId string, params *KillSessionCommandParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KillSessionCommandResponse, error) {
+	rsp, err := c.KillSessionCommandWithBody(ctx, sessionId, cmdId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKillSessionCommandResponse(rsp)
+}
+
+// KillSessionCommandWithResponse Kill a command
+//
+// Sends a signal to terminate a running command in a session. The signal can be used to gracefully stop (SIGTERM) or forcefully kill (SIGKILL) the process. The command must still be running for this operation to succeed.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/kill (the `KillSessionCommand` operationId).
+func (c *ClientWithResponses) KillSessionCommandWithResponse(ctx context.Context, sessionId string, cmdId string, params *KillSessionCommandParams, body KillSessionCommandJSONRequestBody, reqEditors ...RequestEditorFn) (*KillSessionCommandResponse, error) {
+	rsp, err := c.KillSessionCommand(ctx, sessionId, cmdId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKillSessionCommandResponse(rsp)
+}
+
+// GetSessionCommandLogsWithResponse Stream command logs
+//
+// Streams the output of a command in real-time using newline-delimited JSON (ND-JSON). Each entry includes the output data and stream type. Stream types include `stdout`, `stderr`, and `error` (for stream failures). Send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the raw output bytes as a CBOR Sequence (RFC 8742) instead. Each item is a two-element array `[TYPE, PAYLOAD]`, where `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, or `3` for a stream failure with a `{ code, message }` map.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/logs (the `GetSessionCommandLogs` operationId).
+func (c *ClientWithResponses) GetSessionCommandLogsWithResponse(ctx context.Context, sessionId string, cmdId string, params *GetSessionCommandLogsParams, reqEditors ...RequestEditorFn) (*GetSessionCommandLogsResponse, error) {
+	rsp, err := c.GetSessionCommandLogs(ctx, sessionId, cmdId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSessionCommandLogsResponse(rsp)
+}
+
+// WriteSessionCommandStdinWithBodyWithResponse Write to command stdin
+//
+// Writes data to the stdin of a running command, and optionally closes it. The command must have been started with `attachStdin` set to true. Writes are applied in the order they are received. Send them one at a time to keep the data in order. A write returns once the command has accepted the data, and fails with a 504 after 30 seconds if the command is not reading stdin. Each write counts against the sandbox control plane rate limit, so batch small writes where possible. Set `offset` to the position in stdin where `data` starts to make a request safe to resend, for example after a 502 or 504: bytes the command has already received are skipped, and an offset past them fails with a 409. The response returns `bytesWritten`, the total written so far, and a 504 includes it in the error when the sandbox reports it. A request with no `data` and no `close` writes nothing and returns it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/stdin (the `WriteSessionCommandStdin` operationId).
+func (c *ClientWithResponses) WriteSessionCommandStdinWithBodyWithResponse(ctx context.Context, sessionId string, cmdId string, params *WriteSessionCommandStdinParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*WriteSessionCommandStdinResponse, error) {
+	rsp, err := c.WriteSessionCommandStdinWithBody(ctx, sessionId, cmdId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseWriteSessionCommandStdinResponse(rsp)
+}
+
+// WriteSessionCommandStdinWithResponse Write to command stdin
+//
+// Writes data to the stdin of a running command, and optionally closes it. The command must have been started with `attachStdin` set to true. Writes are applied in the order they are received. Send them one at a time to keep the data in order. A write returns once the command has accepted the data, and fails with a 504 after 30 seconds if the command is not reading stdin. Each write counts against the sandbox control plane rate limit, so batch small writes where possible. Set `offset` to the position in stdin where `data` starts to make a request safe to resend, for example after a 502 or 504: bytes the command has already received are skipped, and an offset past them fails with a 409. The response returns `bytesWritten`, the total written so far, and a 504 includes it in the error when the sandbox reports it. A request with no `data` and no `close` writes nothing and returns it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/stdin (the `WriteSessionCommandStdin` operationId).
+func (c *ClientWithResponses) WriteSessionCommandStdinWithResponse(ctx context.Context, sessionId string, cmdId string, params *WriteSessionCommandStdinParams, body WriteSessionCommandStdinJSONRequestBody, reqEditors ...RequestEditorFn) (*WriteSessionCommandStdinResponse, error) {
+	rsp, err := c.WriteSessionCommandStdin(ctx, sessionId, cmdId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseWriteSessionCommandStdinResponse(rsp)
+}
+
+// ExtendSessionTimeoutWithBodyWithResponse Extend session timeout
+//
+// Extends the maximum execution time of a running session. The session must be active and able to accept commands. The total timeout cannot exceed the maximum allowed limit for your account.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/extend-timeout (the `ExtendSessionTimeout` operationId).
+func (c *ClientWithResponses) ExtendSessionTimeoutWithBodyWithResponse(ctx context.Context, sessionId string, params *ExtendSessionTimeoutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendSessionTimeoutResponse, error) {
+	rsp, err := c.ExtendSessionTimeoutWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExtendSessionTimeoutResponse(rsp)
+}
+
+// ExtendSessionTimeoutWithResponse Extend session timeout
+//
+// Extends the maximum execution time of a running session. The session must be active and able to accept commands. The total timeout cannot exceed the maximum allowed limit for your account.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/extend-timeout (the `ExtendSessionTimeout` operationId).
+func (c *ClientWithResponses) ExtendSessionTimeoutWithResponse(ctx context.Context, sessionId string, params *ExtendSessionTimeoutParams, body ExtendSessionTimeoutJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendSessionTimeoutResponse, error) {
+	rsp, err := c.ExtendSessionTimeout(ctx, sessionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseExtendSessionTimeoutResponse(rsp)
+}
+
+// CreateSessionDirectoryWithBodyWithResponse Create a directory
+//
+// Creates a new directory in a session's filesystem. By default, parent directories are created recursively if they don't exist (similar to `mkdir -p`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/mkdir (the `CreateSessionDirectory` operationId).
+func (c *ClientWithResponses) CreateSessionDirectoryWithBodyWithResponse(ctx context.Context, sessionId string, params *CreateSessionDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSessionDirectoryResponse, error) {
+	rsp, err := c.CreateSessionDirectoryWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSessionDirectoryResponse(rsp)
+}
+
+// CreateSessionDirectoryWithResponse Create a directory
+//
+// Creates a new directory in a session's filesystem. By default, parent directories are created recursively if they don't exist (similar to `mkdir -p`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/mkdir (the `CreateSessionDirectory` operationId).
+func (c *ClientWithResponses) CreateSessionDirectoryWithResponse(ctx context.Context, sessionId string, params *CreateSessionDirectoryParams, body CreateSessionDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSessionDirectoryResponse, error) {
+	rsp, err := c.CreateSessionDirectory(ctx, sessionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSessionDirectoryResponse(rsp)
+}
+
+// ReadSessionFileWithBodyWithResponse Read a file
+//
+// Downloads the contents of a file from a session's filesystem. The file content is returned as a binary stream with appropriate Content-Disposition headers for file download.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/read (the `ReadSessionFile` operationId).
+func (c *ClientWithResponses) ReadSessionFileWithBodyWithResponse(ctx context.Context, sessionId string, params *ReadSessionFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReadSessionFileResponse, error) {
+	rsp, err := c.ReadSessionFileWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadSessionFileResponse(rsp)
+}
+
+// ReadSessionFileWithResponse Read a file
+//
+// Downloads the contents of a file from a session's filesystem. The file content is returned as a binary stream with appropriate Content-Disposition headers for file download.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/read (the `ReadSessionFile` operationId).
+func (c *ClientWithResponses) ReadSessionFileWithResponse(ctx context.Context, sessionId string, params *ReadSessionFileParams, body ReadSessionFileJSONRequestBody, reqEditors ...RequestEditorFn) (*ReadSessionFileResponse, error) {
+	rsp, err := c.ReadSessionFile(ctx, sessionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadSessionFileResponse(rsp)
+}
+
+// WriteSessionFilesWithResponse Write files
+//
+// Uploads and extracts files to a session's filesystem. Files must be uploaded as a gzipped tarball (`.tar.gz`) with the `Content-Type` header set to `application/gzip`. The tarball contents are extracted to the session's working directory, or to a custom directory specified via the `x-cwd` header.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/write (the `WriteSessionFiles` operationId).
+func (c *ClientWithResponses) WriteSessionFilesWithResponse(ctx context.Context, sessionId string, params *WriteSessionFilesParams, reqEditors ...RequestEditorFn) (*WriteSessionFilesResponse, error) {
+	rsp, err := c.WriteSessionFiles(ctx, sessionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseWriteSessionFilesResponse(rsp)
+}
+
+// UpdateSessionNetworkPolicyWithBodyWithResponse Update network policy
+//
+// Replaces the network access policy of a running session. Use this to control which external hosts the session can communicate with. This is a full replacement. Any previously configured network rules will be overwritten.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/network-policy (the `UpdateSessionNetworkPolicy` operationId).
+func (c *ClientWithResponses) UpdateSessionNetworkPolicyWithBodyWithResponse(ctx context.Context, sessionId string, params *UpdateSessionNetworkPolicyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSessionNetworkPolicyResponse, error) {
+	rsp, err := c.UpdateSessionNetworkPolicyWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateSessionNetworkPolicyResponse(rsp)
+}
+
+// UpdateSessionNetworkPolicyWithResponse Update network policy
+//
+// Replaces the network access policy of a running session. Use this to control which external hosts the session can communicate with. This is a full replacement. Any previously configured network rules will be overwritten.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/network-policy (the `UpdateSessionNetworkPolicy` operationId).
+func (c *ClientWithResponses) UpdateSessionNetworkPolicyWithResponse(ctx context.Context, sessionId string, params *UpdateSessionNetworkPolicyParams, body UpdateSessionNetworkPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSessionNetworkPolicyResponse, error) {
+	rsp, err := c.UpdateSessionNetworkPolicy(ctx, sessionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateSessionNetworkPolicyResponse(rsp)
+}
+
+// CreateSandboxesSessionsBySessionIdSnapshotV2WithBodyWithResponse Create a snapshot
+//
+// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV2` operationId).
+func (c *ClientWithResponses) CreateSandboxesSessionsBySessionIdSnapshotV2WithBodyWithResponse(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesSessionsBySessionIdSnapshotV2Response, error) {
+	rsp, err := c.CreateSandboxesSessionsBySessionIdSnapshotV2WithBody(ctx, sessionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesSessionsBySessionIdSnapshotV2Response(rsp)
+}
+
+// CreateSandboxesSessionsBySessionIdSnapshotV2WithResponse Create a snapshot
+//
+// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV2` operationId).
+func (c *ClientWithResponses) CreateSandboxesSessionsBySessionIdSnapshotV2WithResponse(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV2Params, body CreateSandboxesSessionsBySessionIdSnapshotV2JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesSessionsBySessionIdSnapshotV2Response, error) {
+	rsp, err := c.CreateSandboxesSessionsBySessionIdSnapshotV2(ctx, sessionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesSessionsBySessionIdSnapshotV2Response(rsp)
+}
+
+// StopSessionWithResponse Stop a session
+//
+// Stops a running session and releases its allocated resources. All running processes within the session will be terminated. This action cannot be undone. A stopped session cannot be restarted.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/stop (the `StopSession` operationId).
+func (c *ClientWithResponses) StopSessionWithResponse(ctx context.Context, sessionId string, params *StopSessionParams, reqEditors ...RequestEditorFn) (*StopSessionResponse, error) {
+	rsp, err := c.StopSession(ctx, sessionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStopSessionResponse(rsp)
+}
+
+// ListSessionSnapshotsWithResponse List snapshots
+//
+// Retrieves a paginated list of snapshots for a specific project.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/snapshots (the `ListSessionSnapshots` operationId).
+func (c *ClientWithResponses) ListSessionSnapshotsWithResponse(ctx context.Context, params *ListSessionSnapshotsParams, reqEditors ...RequestEditorFn) (*ListSessionSnapshotsResponse, error) {
+	rsp, err := c.ListSessionSnapshots(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSessionSnapshotsResponse(rsp)
+}
+
+// DeleteSessionSnapshotWithResponse Delete a snapshot
+//
+// Permanently deletes a snapshot and frees its associated storage. This action cannot be undone. After deletion, the snapshot can no longer be used to create new sessions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/sandboxes/snapshots/{snapshotId} (the `DeleteSessionSnapshot` operationId).
+func (c *ClientWithResponses) DeleteSessionSnapshotWithResponse(ctx context.Context, snapshotId string, params *DeleteSessionSnapshotParams, reqEditors ...RequestEditorFn) (*DeleteSessionSnapshotResponse, error) {
+	rsp, err := c.DeleteSessionSnapshot(ctx, snapshotId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteSessionSnapshotResponse(rsp)
+}
+
+// GetSessionSnapshotWithResponse Get a snapshot
+//
+// Retrieves detailed information about a specific snapshot, including its creation time, size, expiration date, and the source session it was created from.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/snapshots/{snapshotId} (the `GetSessionSnapshot` operationId).
+func (c *ClientWithResponses) GetSessionSnapshotWithResponse(ctx context.Context, snapshotId string, params *GetSessionSnapshotParams, reqEditors ...RequestEditorFn) (*GetSessionSnapshotResponse, error) {
+	rsp, err := c.GetSessionSnapshot(ctx, snapshotId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetSessionSnapshotResponse(rsp)
+}
+
+// DeleteSandboxWithResponse Delete a sandbox
+//
+// Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/sandboxes/{name} (the `DeleteSandbox` operationId).
+func (c *ClientWithResponses) DeleteSandboxWithResponse(ctx context.Context, name string, params *DeleteSandboxParams, reqEditors ...RequestEditorFn) (*DeleteSandboxResponse, error) {
+	rsp, err := c.DeleteSandbox(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteSandboxResponse(rsp)
+}
+
+// GetNamedSandboxWithResponse Get a named sandbox
+//
+// Retrieves a named sandbox by name, including its current sandbox and routes. If the sandbox is stopped and resume is true, a new sandbox will be created from the most recent snapshot. Returns 404 if the named sandbox or its configuration no longer exists.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/sandboxes/{name} (the `GetNamedSandbox` operationId).
+func (c *ClientWithResponses) GetNamedSandboxWithResponse(ctx context.Context, name string, params *GetNamedSandboxParams, reqEditors ...RequestEditorFn) (*GetNamedSandboxResponse, error) {
+	rsp, err := c.GetNamedSandbox(ctx, name, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetNamedSandboxResponse(rsp)
+}
+
+// UpdateSandboxWithBodyWithResponse Update a sandbox
+//
+// Updates the configuration of a sandbox. Only the provided fields will be modified; omitted fields remain unchanged.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/sandboxes/{name} (the `UpdateSandbox` operationId).
+func (c *ClientWithResponses) UpdateSandboxWithBodyWithResponse(ctx context.Context, name string, params *UpdateSandboxParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSandboxResponse, error) {
+	rsp, err := c.UpdateSandboxWithBody(ctx, name, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateSandboxResponse(rsp)
+}
+
+// UpdateSandboxWithResponse Update a sandbox
+//
+// Updates the configuration of a sandbox. Only the provided fields will be modified; omitted fields remain unchanged.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/sandboxes/{name} (the `UpdateSandbox` operationId).
+func (c *ClientWithResponses) UpdateSandboxWithResponse(ctx context.Context, name string, params *UpdateSandboxParams, body UpdateSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSandboxResponse, error) {
+	rsp, err := c.UpdateSandbox(ctx, name, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateSandboxResponse(rsp)
+}
+
+// CreateSandboxesByNameForkV2WithBodyWithResponse Fork a named sandbox
+//
+// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV2` operationId).
+func (c *ClientWithResponses) CreateSandboxesByNameForkV2WithBodyWithResponse(ctx context.Context, name string, params *CreateSandboxesByNameForkV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesByNameForkV2Response, error) {
+	rsp, err := c.CreateSandboxesByNameForkV2WithBody(ctx, name, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesByNameForkV2Response(rsp)
+}
+
+// CreateSandboxesByNameForkV2WithResponse Fork a named sandbox
+//
+// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV2` operationId).
+func (c *ClientWithResponses) CreateSandboxesByNameForkV2WithResponse(ctx context.Context, name string, params *CreateSandboxesByNameForkV2Params, body CreateSandboxesByNameForkV2JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesByNameForkV2Response, error) {
+	rsp, err := c.CreateSandboxesByNameForkV2(ctx, name, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesByNameForkV2Response(rsp)
+}
+
+// GetTeamsWithResponse List all teams
+//
+// Get a paginated list of all the Teams the authenticated User is a member of. An app-principal token needs `read:team` and lists only the team it is bound to.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/teams (the `GetTeams` operationId).
+func (c *ClientWithResponses) GetTeamsWithResponse(ctx context.Context, params *GetTeamsParams, reqEditors ...RequestEditorFn) (*GetTeamsResponse, error) {
+	rsp, err := c.GetTeams(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTeamsResponse(rsp)
+}
+
+// GetTeamWithResponse Get a Team
+//
+// Get information for the Team specified by the `teamId` parameter.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/teams/{teamId} (the `GetTeam` operationId).
+func (c *ClientWithResponses) GetTeamWithResponse(ctx context.Context, teamId string, params *GetTeamParams, reqEditors ...RequestEditorFn) (*GetTeamResponse, error) {
+	rsp, err := c.GetTeam(ctx, teamId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTeamResponse(rsp)
+}
+
+// PatchTeamWithBodyWithResponse Update a Team
+//
+// Update the information of a Team specified by the `teamId` parameter. The request body should contain the information that will be updated on the Team.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/teams/{teamId} (the `PatchTeam` operationId).
+func (c *ClientWithResponses) PatchTeamWithBodyWithResponse(ctx context.Context, teamId string, params *PatchTeamParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchTeamResponse, error) {
+	rsp, err := c.PatchTeamWithBody(ctx, teamId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchTeamResponse(rsp)
+}
+
+// PatchTeamWithResponse Update a Team
+//
+// Update the information of a Team specified by the `teamId` parameter. The request body should contain the information that will be updated on the Team.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/teams/{teamId} (the `PatchTeam` operationId).
+func (c *ClientWithResponses) PatchTeamWithResponse(ctx context.Context, teamId string, params *PatchTeamParams, body PatchTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchTeamResponse, error) {
+	rsp, err := c.PatchTeam(ctx, teamId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchTeamResponse(rsp)
+}
+
+// ListTeamFlagsV2WithResponse List all flags for a team
+//
+// Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/teams/{teamId}/feature-flags/flags (the `ListTeamFlagsV2` operationId).
+func (c *ClientWithResponses) ListTeamFlagsV2WithResponse(ctx context.Context, teamId string, params *ListTeamFlagsV2Params, reqEditors ...RequestEditorFn) (*ListTeamFlagsV2Response, error) {
+	rsp, err := c.ListTeamFlagsV2(ctx, teamId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTeamFlagsV2Response(rsp)
+}
+
+// InviteUserToTeamWithBodyWithResponse Invite a user
+//
+// Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to successfully invoke this endpoint. The user to be invited must be specified by email.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/teams/{teamId}/members (the `InviteUserToTeam` operationId).
+func (c *ClientWithResponses) InviteUserToTeamWithBodyWithResponse(ctx context.Context, teamId string, params *InviteUserToTeamParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InviteUserToTeamResponse, error) {
+	rsp, err := c.InviteUserToTeamWithBody(ctx, teamId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInviteUserToTeamResponse(rsp)
+}
+
+// InviteUserToTeamWithResponse Invite a user
+//
+// Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to successfully invoke this endpoint. The user to be invited must be specified by email.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/teams/{teamId}/members (the `InviteUserToTeam` operationId).
+func (c *ClientWithResponses) InviteUserToTeamWithResponse(ctx context.Context, teamId string, params *InviteUserToTeamParams, body InviteUserToTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*InviteUserToTeamResponse, error) {
+	rsp, err := c.InviteUserToTeam(ctx, teamId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInviteUserToTeamResponse(rsp)
+}
+
+// GetAuthUserWithResponse Get the User
+//
+// Retrieves information related to the currently authenticated User.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/user (the `GetAuthUser` operationId).
+func (c *ClientWithResponses) GetAuthUserWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetAuthUserResponse, error) {
+	rsp, err := c.GetAuthUser(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAuthUserResponse(rsp)
+}
+
+// ListVercelCiBranchesWithResponse List Vercel CI branch suggestions for a team
+//
+// List branches.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/vercel-ci/branches (the `ListVercelCiBranches` operationId).
+func (c *ClientWithResponses) ListVercelCiBranchesWithResponse(ctx context.Context, params *ListVercelCiBranchesParams, reqEditors ...RequestEditorFn) (*ListVercelCiBranchesResponse, error) {
+	rsp, err := c.ListVercelCiBranches(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListVercelCiBranchesResponse(rsp)
+}
+
+// ListVercelCiInvocationsWithResponse List invocations for a team, optionally filtered by repository and invocation metadata
+//
+// List Invocations.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/vercel-ci/invocations (the `ListVercelCiInvocations` operationId).
+func (c *ClientWithResponses) ListVercelCiInvocationsWithResponse(ctx context.Context, params *ListVercelCiInvocationsParams, reqEditors ...RequestEditorFn) (*ListVercelCiInvocationsResponse, error) {
+	rsp, err := c.ListVercelCiInvocations(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListVercelCiInvocationsResponse(rsp)
+}
+
+// CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithResponse Start a blob upload
+//
+// POST /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/[?mount=<digest>&from=<repo>] Initiate a blob upload. Returns a UUID in the Location header that the client uses for subsequent PATCH (chunk) and PUT (complete) requests.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/ (the `CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads` operationId).
+func (c *ClientWithResponses) CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, params *CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsParams, reqEditors ...RequestEditorFn) (*CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse, error) {
+	rsp, err := c.CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(ctx, teamSlug, projectSlug, repositoryName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse(rsp)
+}
+
+// DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse Cancel a blob upload
+//
+// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Cancel an in-flight blob upload. Aborts the underlying S3 multipart upload (if one was started) and discards the session.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
+func (c *ClientWithResponses) DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, reqEditors ...RequestEditorFn) (*DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
+	rsp, err := c.DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx, teamSlug, projectSlug, repositoryName, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp)
+}
+
+// GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse Get blob upload status
+//
+// GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Query the status of an in-progress blob upload. Used by clients to resume a partial upload after an interruption.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
+func (c *ClientWithResponses) GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, reqEditors ...RequestEditorFn) (*GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
+	rsp, err := c.GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx, teamSlug, projectSlug, repositoryName, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp)
+}
+
+// UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse Upload a blob chunk
+//
+// PATCH /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Upload a chunk of blob data. The request body is streamed directly to S3 as a multipart upload part while hashing incrementally. The client may call this multiple times for chunked uploads.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
+func (c *ClientWithResponses) UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, reqEditors ...RequestEditorFn) (*UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
+	rsp, err := c.UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx, teamSlug, projectSlug, repositoryName, uuid, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp)
+}
+
+// ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse Complete a blob upload
+//
+// PUT /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid?digest=<digest> Complete the blob upload. This may include a final chunk of data in the request body (monolithic upload) or just finalize a previous chunked upload.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
+func (c *ClientWithResponses) ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, params *ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidParams, reqEditors ...RequestEditorFn) (*ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
+	rsp, err := c.ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx, teamSlug, projectSlug, repositoryName, uuid, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp)
+}
+
+// DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse Delete a blob
+//
+// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Blob deletion is intentionally not supported. Matches the behaviour of most public registries.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest} (the `DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest` operationId).
+func (c *ClientWithResponses) DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, digest string, reqEditors ...RequestEditorFn) (*DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse, error) {
+	rsp, err := c.DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(ctx, teamSlug, projectSlug, repositoryName, digest, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp)
+}
+
+// GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse Download a blob
+//
+// GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Fetch a blob by digest.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest} (the `GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest` operationId).
+func (c *ClientWithResponses) GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, digest string, reqEditors ...RequestEditorFn) (*GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse, error) {
+	rsp, err := c.GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(ctx, teamSlug, projectSlug, repositoryName, digest, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp)
+}
+
+// HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse Check if a blob exists
+//
+// HEAD /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Check whether a blob exists. Used by the Docker client before pushing a layer to avoid re-uploading content that already exists.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest} (the `HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest` operationId).
+func (c *ClientWithResponses) HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, digest string, reqEditors ...RequestEditorFn) (*HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse, error) {
+	rsp, err := c.HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(ctx, teamSlug, projectSlug, repositoryName, digest, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp)
+}
+
+// DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse Delete an image manifest
+//
+// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Reference must be a digest.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
+func (c *ClientWithResponses) DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
+	rsp, err := c.DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx, teamSlug, projectSlug, repositoryName, reference, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp)
+}
+
+// GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse Pull an image manifest
+//
+// GET /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Fetch a manifest by tag or digest.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
+func (c *ClientWithResponses) GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
+	rsp, err := c.GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx, teamSlug, projectSlug, repositoryName, reference, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp)
+}
+
+// HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse Check if a manifest exists
+//
+// HEAD /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Check whether a manifest exists. Used by Docker client during push to determine if a manifest (or config blob referenced by digest) is already present.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
+func (c *ClientWithResponses) HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
+	rsp, err := c.HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx, teamSlug, projectSlug, repositoryName, reference, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseHeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp)
+}
+
+// ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse Push an image manifest
+//
+// PUT /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Upload an image manifest. The digest is computed from the body and returned in the Docker-Content-Digest header.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
+func (c *ClientWithResponses) ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
+	rsp, err := c.ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx, teamSlug, projectSlug, repositoryName, reference, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp)
+}
+
+// GetByTeamSlugByProjectSlugByRepositoryNameTagsListWithResponse List image tags
+//
+// GET /v2/:teamSlug/:projectSlug/:repositoryName/tags/list List the tags in a repository. The `last` parameter accepts the opaque cursor from a previous response's `Link` header. Unparseable cursors return HTTP 400 with code `invalid_cursor`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/tags/list (the `GetByTeamSlugByProjectSlugByRepositoryNameTagsList` operationId).
+func (c *ClientWithResponses) GetByTeamSlugByProjectSlugByRepositoryNameTagsListWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, params *GetByTeamSlugByProjectSlugByRepositoryNameTagsListParams, reqEditors ...RequestEditorFn) (*GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse, error) {
+	rsp, err := c.GetByTeamSlugByProjectSlugByRepositoryNameTagsList(ctx, teamSlug, projectSlug, repositoryName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse(rsp)
+}
+
+// GetDeploymentEventsWithResponse Get deployment events
+//
+// Get the build logs of a deployment by deployment ID and build ID. It can work as an infinite stream of logs or as a JSON endpoint depending on the input parameters.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v3/deployments/{idOrUrl}/events (the `GetDeploymentEvents` operationId).
+func (c *ClientWithResponses) GetDeploymentEventsWithResponse(ctx context.Context, idOrUrl string, params *GetDeploymentEventsParams, reqEditors ...RequestEditorFn) (*GetDeploymentEventsResponse, error) {
+	rsp, err := c.GetDeploymentEvents(ctx, idOrUrl, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDeploymentEventsResponse(rsp)
+}
+
+// PatchDomainWithBodyWithResponse Update or move apex domain
+//
+// Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For this, please use the endpoints [Update auto-renew for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-auto-renew-for-a-domain) and [Update nameservers for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-nameservers-for-a-domain).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v3/domains/{domain} (the `PatchDomain` operationId).
+func (c *ClientWithResponses) PatchDomainWithBodyWithResponse(ctx context.Context, domain string, params *PatchDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDomainResponse, error) {
+	rsp, err := c.PatchDomainWithBody(ctx, domain, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchDomainResponse(rsp)
+}
+
+// PatchDomainWithResponse Update or move apex domain
+//
+// Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For this, please use the endpoints [Update auto-renew for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-auto-renew-for-a-domain) and [Update nameservers for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-nameservers-for-a-domain).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v3/domains/{domain} (the `PatchDomain` operationId).
+func (c *ClientWithResponses) PatchDomainWithResponse(ctx context.Context, domain string, params *PatchDomainParams, body PatchDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDomainResponse, error) {
+	rsp, err := c.PatchDomain(ctx, domain, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchDomainResponse(rsp)
+}
+
+// ListUserEventsWithResponse List User Events
+//
+// Retrieves a list of "events" generated by the User on Vercel. Events are generated when the User performs a particular action, such as logging in, creating a deployment, and joining a Team (just to name a few). When the `teamId` parameter is supplied, then the events that are returned will be in relation to the Team that was specified.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v3/events (the `ListUserEvents` operationId).
+func (c *ClientWithResponses) ListUserEventsWithResponse(ctx context.Context, params *ListUserEventsParams, reqEditors ...RequestEditorFn) (*ListUserEventsResponse, error) {
+	rsp, err := c.ListUserEvents(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListUserEventsResponse(rsp)
+}
+
+// CreateSandboxesV3WithBodyWithResponse Create a named sandbox
+//
+// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. Unlike v2, this version has no `runtime` parameter: when no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/sandboxes (the `CreateSandboxesV3` operationId).
+func (c *ClientWithResponses) CreateSandboxesV3WithBodyWithResponse(ctx context.Context, params *CreateSandboxesV3Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesV3Response, error) {
+	rsp, err := c.CreateSandboxesV3WithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesV3Response(rsp)
+}
+
+// CreateSandboxesV3WithResponse Create a named sandbox
+//
+// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. Unlike v2, this version has no `runtime` parameter: when no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/sandboxes (the `CreateSandboxesV3` operationId).
+func (c *ClientWithResponses) CreateSandboxesV3WithResponse(ctx context.Context, params *CreateSandboxesV3Params, body CreateSandboxesV3JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesV3Response, error) {
+	rsp, err := c.CreateSandboxesV3(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesV3Response(rsp)
+}
+
+// CreateSandboxesSessionsBySessionIdSnapshotV3WithBodyWithResponse Create a snapshot
+//
+// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created. Unlike v2, snapshots expire after 7 days when neither the request nor the sandbox configuration specifies an expiration.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV3` operationId).
+func (c *ClientWithResponses) CreateSandboxesSessionsBySessionIdSnapshotV3WithBodyWithResponse(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV3Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesSessionsBySessionIdSnapshotV3Response, error) {
+	rsp, err := c.CreateSandboxesSessionsBySessionIdSnapshotV3WithBody(ctx, sessionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesSessionsBySessionIdSnapshotV3Response(rsp)
+}
+
+// CreateSandboxesSessionsBySessionIdSnapshotV3WithResponse Create a snapshot
+//
+// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created. Unlike v2, snapshots expire after 7 days when neither the request nor the sandbox configuration specifies an expiration.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV3` operationId).
+func (c *ClientWithResponses) CreateSandboxesSessionsBySessionIdSnapshotV3WithResponse(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV3Params, body CreateSandboxesSessionsBySessionIdSnapshotV3JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesSessionsBySessionIdSnapshotV3Response, error) {
+	rsp, err := c.CreateSandboxesSessionsBySessionIdSnapshotV3(ctx, sessionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesSessionsBySessionIdSnapshotV3Response(rsp)
+}
+
+// CreateSandboxesByNameForkV3WithBodyWithResponse Fork a named sandbox
+//
+// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV3` operationId).
+func (c *ClientWithResponses) CreateSandboxesByNameForkV3WithBodyWithResponse(ctx context.Context, name string, params *CreateSandboxesByNameForkV3Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesByNameForkV3Response, error) {
+	rsp, err := c.CreateSandboxesByNameForkV3WithBody(ctx, name, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesByNameForkV3Response(rsp)
+}
+
+// CreateSandboxesByNameForkV3WithResponse Fork a named sandbox
+//
+// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV3` operationId).
+func (c *ClientWithResponses) CreateSandboxesByNameForkV3WithResponse(ctx context.Context, name string, params *CreateSandboxesByNameForkV3Params, body CreateSandboxesByNameForkV3JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesByNameForkV3Response, error) {
+	rsp, err := c.CreateSandboxesByNameForkV3(ctx, name, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesByNameForkV3Response(rsp)
+}
+
+// GetTeamMembersWithResponse List team members
+//
+// Get a paginated list of team members for the provided team.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v3/teams/{teamId}/members (the `GetTeamMembers` operationId).
+func (c *ClientWithResponses) GetTeamMembersWithResponse(ctx context.Context, teamId string, params *GetTeamMembersParams, reqEditors ...RequestEditorFn) (*GetTeamMembersResponse, error) {
+	rsp, err := c.GetTeamMembers(ctx, teamId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTeamMembersResponse(rsp)
+}
+
+// CreateAuthTokenWithBodyWithResponse Create an Auth Token
+//
+// Creates and returns a new authentication token for the currently authenticated User. The `bearerToken` property is only provided once, in the response body, so be sure to save it on the client for use with API requests.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/user/tokens (the `CreateAuthToken` operationId).
+func (c *ClientWithResponses) CreateAuthTokenWithBodyWithResponse(ctx context.Context, params *CreateAuthTokenParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAuthTokenResponse, error) {
+	rsp, err := c.CreateAuthTokenWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAuthTokenResponse(rsp)
+}
+
+// CreateAuthTokenWithResponse Create an Auth Token
+//
+// Creates and returns a new authentication token for the currently authenticated User. The `bearerToken` property is only provided once, in the response body, so be sure to save it on the client for use with API requests.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/user/tokens (the `CreateAuthToken` operationId).
+func (c *ClientWithResponses) CreateAuthTokenWithResponse(ctx context.Context, params *CreateAuthTokenParams, body CreateAuthTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAuthTokenResponse, error) {
+	rsp, err := c.CreateAuthToken(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAuthTokenResponse(rsp)
+}
+
+// DeleteAuthTokenWithResponse Delete an authentication token
+//
+// Invalidate an authentication token, such that it will no longer be valid for future HTTP requests.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v3/user/tokens/{tokenId} (the `DeleteAuthToken` operationId).
+func (c *ClientWithResponses) DeleteAuthTokenWithResponse(ctx context.Context, tokenId string, params *DeleteAuthTokenParams, reqEditors ...RequestEditorFn) (*DeleteAuthTokenResponse, error) {
+	rsp, err := c.DeleteAuthToken(ctx, tokenId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAuthTokenResponse(rsp)
+}
+
+// ListAliasesWithResponse List aliases
+//
+// Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided, only aliases for that domain will be returned. When `projectId` is provided, it will only return the given project aliases.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v4/aliases (the `ListAliases` operationId).
+func (c *ClientWithResponses) ListAliasesWithResponse(ctx context.Context, params *ListAliasesParams, reqEditors ...RequestEditorFn) (*ListAliasesResponse, error) {
+	rsp, err := c.ListAliases(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAliasesResponse(rsp)
+}
+
+// GetAliasWithResponse Get an Alias
+//
+// Retrieves an Alias for the given host name or alias ID.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v4/aliases/{idOrAlias} (the `GetAlias` operationId).
+func (c *ClientWithResponses) GetAliasWithResponse(ctx context.Context, idOrAlias string, params *GetAliasParams, reqEditors ...RequestEditorFn) (*GetAliasResponse, error) {
+	rsp, err := c.GetAlias(ctx, idOrAlias, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAliasResponse(rsp)
+}
+
+// CreateSandboxesV4WithBodyWithResponse Create a named sandbox
+//
+// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. When no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. Unlike v3, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot unless `keepLastSnapshots` is configured otherwise (or set to `null` to disable the limit).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v4/sandboxes (the `CreateSandboxesV4` operationId).
+func (c *ClientWithResponses) CreateSandboxesV4WithBodyWithResponse(ctx context.Context, params *CreateSandboxesV4Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesV4Response, error) {
+	rsp, err := c.CreateSandboxesV4WithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesV4Response(rsp)
+}
+
+// CreateSandboxesV4WithResponse Create a named sandbox
+//
+// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. When no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. Unlike v3, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot unless `keepLastSnapshots` is configured otherwise (or set to `null` to disable the limit).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v4/sandboxes (the `CreateSandboxesV4` operationId).
+func (c *ClientWithResponses) CreateSandboxesV4WithResponse(ctx context.Context, params *CreateSandboxesV4Params, body CreateSandboxesV4JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesV4Response, error) {
+	rsp, err := c.CreateSandboxesV4(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSandboxesV4Response(rsp)
+}
+
+// GetDomainsWithResponse List all the domains
+//
+// Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20 domains if no limit is provided.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v5/domains (the `GetDomains` operationId).
+func (c *ClientWithResponses) GetDomainsWithResponse(ctx context.Context, params *GetDomainsParams, reqEditors ...RequestEditorFn) (*GetDomainsResponse, error) {
+	rsp, err := c.GetDomains(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDomainsResponse(rsp)
+}
+
+// GetDomainWithResponse Get Information for a Single Domain
+//
+// Get information for a single domain in an account or team.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v5/domains/{domain} (the `GetDomain` operationId).
+func (c *ClientWithResponses) GetDomainWithResponse(ctx context.Context, domain string, params *GetDomainParams, reqEditors ...RequestEditorFn) (*GetDomainResponse, error) {
+	rsp, err := c.GetDomain(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDomainResponse(rsp)
+}
+
+// GetRecordsWithResponse List existing DNS records
+//
+// Retrieves a list of DNS records created for a domain name. By default it returns 20 records if no limit is provided. The rest can be retrieved using the pagination options.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v5/domains/{domain}/records (the `GetRecords` operationId).
+func (c *ClientWithResponses) GetRecordsWithResponse(ctx context.Context, domain string, params *GetRecordsParams, reqEditors ...RequestEditorFn) (*GetRecordsResponse, error) {
+	rsp, err := c.GetRecords(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetRecordsResponse(rsp)
+}
+
+// GetAuthTokenWithResponse Get Auth Token Metadata
+//
+// Retrieve metadata about an authentication token belonging to the currently authenticated User.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v5/user/tokens/{tokenId} (the `GetAuthToken` operationId).
+func (c *ClientWithResponses) GetAuthTokenWithResponse(ctx context.Context, tokenId string, reqEditors ...RequestEditorFn) (*GetAuthTokenResponse, error) {
+	rsp, err := c.GetAuthToken(ctx, tokenId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAuthTokenResponse(rsp)
+}
+
+// ListDeploymentFilesWithResponse List Deployment Files
+//
+// Allows to retrieve the file structure of the source code of a deployment by supplying the deployment unique identifier. If the deployment was created with the Vercel CLI or the API directly with the `files` key, it will have a file tree that can be retrievable.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v6/deployments/{id}/files (the `ListDeploymentFiles` operationId).
+func (c *ClientWithResponses) ListDeploymentFilesWithResponse(ctx context.Context, id string, params *ListDeploymentFilesParams, reqEditors ...RequestEditorFn) (*ListDeploymentFilesResponse, error) {
+	rsp, err := c.ListDeploymentFiles(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDeploymentFilesResponse(rsp)
+}
+
+// DeleteDomainWithResponse Remove a domain by name
+//
+// Delete a previously registered domain name from Vercel. Deleting a domain will automatically remove any associated aliases.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v6/domains/{domain} (the `DeleteDomain` operationId).
+func (c *ClientWithResponses) DeleteDomainWithResponse(ctx context.Context, domain string, params *DeleteDomainParams, reqEditors ...RequestEditorFn) (*DeleteDomainResponse, error) {
+	rsp, err := c.DeleteDomain(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDomainResponse(rsp)
+}
+
+// GetDomainConfigWithResponse Get a Domain's configuration
+//
+// Get a Domain's configuration.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v6/domains/{domain}/config (the `GetDomainConfig` operationId).
+func (c *ClientWithResponses) GetDomainConfigWithResponse(ctx context.Context, domain string, params *GetDomainConfigParams, reqEditors ...RequestEditorFn) (*GetDomainConfigResponse, error) {
+	rsp, err := c.GetDomainConfig(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDomainConfigResponse(rsp)
+}
+
+// ListAuthTokensWithResponse List Auth Tokens
+//
+// Retrieve a list of the current User's authentication tokens.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v6/user/tokens (the `ListAuthTokens` operationId).
+func (c *ClientWithResponses) ListAuthTokensWithResponse(ctx context.Context, params *ListAuthTokensParams, reqEditors ...RequestEditorFn) (*ListAuthTokensResponse, error) {
+	rsp, err := c.ListAuthTokens(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAuthTokensResponse(rsp)
+}
+
+// GetDeploymentsWithResponse List deployments
+//
+// List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v7/deployments (the `GetDeployments` operationId).
+func (c *ClientWithResponses) GetDeploymentsWithResponse(ctx context.Context, params *GetDeploymentsParams, reqEditors ...RequestEditorFn) (*GetDeploymentsResponse, error) {
+	rsp, err := c.GetDeployments(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDeploymentsResponse(rsp)
+}
+
+// CreateOrTransferDomainWithBodyWithResponse Add an existing domain to the Vercel platform
+//
+// This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this, please use the endpoint [Transfer-in a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/transfer-in-a-domain).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v7/domains (the `CreateOrTransferDomain` operationId).
+func (c *ClientWithResponses) CreateOrTransferDomainWithBodyWithResponse(ctx context.Context, params *CreateOrTransferDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrTransferDomainResponse, error) {
+	rsp, err := c.CreateOrTransferDomainWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateOrTransferDomainResponse(rsp)
+}
+
+// CreateOrTransferDomainWithResponse Add an existing domain to the Vercel platform
+//
+// This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this, please use the endpoint [Transfer-in a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/transfer-in-a-domain).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v7/domains (the `CreateOrTransferDomain` operationId).
+func (c *ClientWithResponses) CreateOrTransferDomainWithResponse(ctx context.Context, params *CreateOrTransferDomainParams, body CreateOrTransferDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrTransferDomainResponse, error) {
+	rsp, err := c.CreateOrTransferDomain(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateOrTransferDomainResponse(rsp)
+}
+
+// DeleteAllArtifactsWithResponse Delete all cache artifacts
+//
+// Deletes all cache artifacts stored for the authenticated team or user, clearing the Remote Cache. Subsequent builds will re-populate the cache.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v8/artifacts (the `DeleteAllArtifacts` operationId).
+func (c *ClientWithResponses) DeleteAllArtifactsWithResponse(ctx context.Context, params *DeleteAllArtifactsParams, reqEditors ...RequestEditorFn) (*DeleteAllArtifactsResponse, error) {
+	rsp, err := c.DeleteAllArtifacts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAllArtifactsResponse(rsp)
+}
+
+// ArtifactQueryWithBodyWithResponse Query information about an artifact
+//
+// Query information about an array of artifacts.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v8/artifacts (the `ArtifactQuery` operationId).
+func (c *ClientWithResponses) ArtifactQueryWithBodyWithResponse(ctx context.Context, params *ArtifactQueryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArtifactQueryResponse, error) {
+	rsp, err := c.ArtifactQueryWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseArtifactQueryResponse(rsp)
+}
+
+// ArtifactQueryWithResponse Query information about an artifact
+//
+// Query information about an array of artifacts.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v8/artifacts (the `ArtifactQuery` operationId).
+func (c *ClientWithResponses) ArtifactQueryWithResponse(ctx context.Context, params *ArtifactQueryParams, body ArtifactQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*ArtifactQueryResponse, error) {
+	rsp, err := c.ArtifactQuery(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseArtifactQueryResponse(rsp)
+}
+
+// RecordEventsWithBodyWithResponse Record an artifacts cache usage event
+//
+// Records an artifacts cache usage event. The body of this request is an array of cache usage events. The supported event types are `HIT` and `MISS`. The source is either `LOCAL` the cache event was on the users filesystem cache or `REMOTE` if the cache event is for a remote cache. When the event is a `HIT` the request also accepts a number `duration` which is the time taken to generate the artifact in the cache.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v8/artifacts/events (the `RecordEvents` operationId).
+func (c *ClientWithResponses) RecordEventsWithBodyWithResponse(ctx context.Context, params *RecordEventsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RecordEventsResponse, error) {
+	rsp, err := c.RecordEventsWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRecordEventsResponse(rsp)
+}
+
+// RecordEventsWithResponse Record an artifacts cache usage event
+//
+// Records an artifacts cache usage event. The body of this request is an array of cache usage events. The supported event types are `HIT` and `MISS`. The source is either `LOCAL` the cache event was on the users filesystem cache or `REMOTE` if the cache event is for a remote cache. When the event is a `HIT` the request also accepts a number `duration` which is the time taken to generate the artifact in the cache.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v8/artifacts/events (the `RecordEvents` operationId).
+func (c *ClientWithResponses) RecordEventsWithResponse(ctx context.Context, params *RecordEventsParams, body RecordEventsJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordEventsResponse, error) {
+	rsp, err := c.RecordEvents(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRecordEventsResponse(rsp)
+}
+
+// StatusWithResponse Get status of Remote Caching for this principal
+//
+// Check the status of Remote Caching for this principal. Returns a JSON-encoded status indicating if Remote Caching is enabled, disabled, or disabled due to usage limits.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v8/artifacts/status (the `Status` operationId).
+func (c *ClientWithResponses) StatusWithResponse(ctx context.Context, params *StatusParams, reqEditors ...RequestEditorFn) (*StatusResponse, error) {
+	rsp, err := c.Status(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStatusResponse(rsp)
+}
+
+// DownloadArtifactWithResponse Download a cache artifact
+//
+// Downloads a cache artifact indentified by its `hash` specified on the request path. The artifact is downloaded as an octet-stream. The client should verify the content-length header and response body.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v8/artifacts/{hash} (the `DownloadArtifact` operationId).
+func (c *ClientWithResponses) DownloadArtifactWithResponse(ctx context.Context, hash string, params *DownloadArtifactParams, reqEditors ...RequestEditorFn) (*DownloadArtifactResponse, error) {
+	rsp, err := c.DownloadArtifact(ctx, hash, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadArtifactResponse(rsp)
+}
+
+// ArtifactExistsWithResponse Check if a cache artifact exists
+//
+// Check that a cache artifact with the given `hash` exists. This request returns response headers only and is equivalent to a `GET` request to this endpoint where the response contains no body.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with HEAD /v8/artifacts/{hash} (the `ArtifactExists` operationId).
+func (c *ClientWithResponses) ArtifactExistsWithResponse(ctx context.Context, hash string, params *ArtifactExistsParams, reqEditors ...RequestEditorFn) (*ArtifactExistsResponse, error) {
+	rsp, err := c.ArtifactExists(ctx, hash, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseArtifactExistsResponse(rsp)
+}
+
+// UploadArtifactWithBodyWithResponse Upload a cache artifact
+//
+// Uploads a cache artifact identified by the `hash` specified on the path. The cache artifact can then be downloaded with the provided `hash`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v8/artifacts/{hash} (the `UploadArtifact` operationId).
+func (c *ClientWithResponses) UploadArtifactWithBodyWithResponse(ctx context.Context, hash string, params *UploadArtifactParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadArtifactResponse, error) {
+	rsp, err := c.UploadArtifactWithBody(ctx, hash, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUploadArtifactResponse(rsp)
+}
+
+// GetCertsWithResponse Get certs
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v8/certs (the `GetCerts` operationId).
+func (c *ClientWithResponses) GetCertsWithResponse(ctx context.Context, params *GetCertsParams, reqEditors ...RequestEditorFn) (*GetCertsResponse, error) {
+	rsp, err := c.GetCerts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCertsResponse(rsp)
+}
+
+// IssueCertWithBodyWithResponse Issue a new cert
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v8/certs (the `IssueCert` operationId).
+func (c *ClientWithResponses) IssueCertWithBodyWithResponse(ctx context.Context, params *IssueCertParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IssueCertResponse, error) {
+	rsp, err := c.IssueCertWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueCertResponse(rsp)
+}
+
+// IssueCertWithResponse Issue a new cert
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v8/certs (the `IssueCert` operationId).
+func (c *ClientWithResponses) IssueCertWithResponse(ctx context.Context, params *IssueCertParams, body IssueCertJSONRequestBody, reqEditors ...RequestEditorFn) (*IssueCertResponse, error) {
+	rsp, err := c.IssueCert(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseIssueCertResponse(rsp)
+}
+
+// UploadCertWithBodyWithResponse Upload a cert
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v8/certs (the `UploadCert` operationId).
+func (c *ClientWithResponses) UploadCertWithBodyWithResponse(ctx context.Context, params *UploadCertParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadCertResponse, error) {
+	rsp, err := c.UploadCertWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUploadCertResponse(rsp)
+}
+
+// UploadCertWithResponse Upload a cert
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v8/certs (the `UploadCert` operationId).
+func (c *ClientWithResponses) UploadCertWithResponse(ctx context.Context, params *UploadCertParams, body UploadCertJSONRequestBody, reqEditors ...RequestEditorFn) (*UploadCertResponse, error) {
+	rsp, err := c.UploadCert(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUploadCertResponse(rsp)
+}
+
+// RemoveCertWithResponse Remove cert
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v8/certs/{id} (the `RemoveCert` operationId).
+func (c *ClientWithResponses) RemoveCertWithResponse(ctx context.Context, id string, params *RemoveCertParams, reqEditors ...RequestEditorFn) (*RemoveCertResponse, error) {
+	rsp, err := c.RemoveCert(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveCertResponse(rsp)
+}
+
+// GetCertByIdWithResponse Get cert by id
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v8/certs/{id} (the `GetCertById` operationId).
+func (c *ClientWithResponses) GetCertByIdWithResponse(ctx context.Context, id string, params *GetCertByIdParams, reqEditors ...RequestEditorFn) (*GetCertByIdResponse, error) {
+	rsp, err := c.GetCertById(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCertByIdResponse(rsp)
+}
+
+// GetDeploymentFileContentsWithResponse Get Deployment File Contents
+//
+// Allows to retrieve the content of a file by supplying the file identifier and the deployment unique identifier. The response body will contain a JSON response containing the contents of the file encoded as base64.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v8/deployments/{id}/files/{fileId} (the `GetDeploymentFileContents` operationId).
+func (c *ClientWithResponses) GetDeploymentFileContentsWithResponse(ctx context.Context, id string, fileId string, params *GetDeploymentFileContentsParams, reqEditors ...RequestEditorFn) (*GetDeploymentFileContentsResponse, error) {
+	rsp, err := c.GetDeploymentFileContents(ctx, id, fileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDeploymentFileContentsResponse(rsp)
+}
+
+// ClaimDomainOwnershipWithResponse Claim Domain Ownership
+//
+// Claim ownership of a domain for the authenticated team by verifying a TXT record. The caller must first add a TXT record to `_vercel.{domain}` (obtained from GET /domains/:domain/verification), then call this endpoint to complete the ownership transfer. Proof must be unexpired and issued for the domain's current ownership. If the TXT record is verified, the domain ownership will be transferred to the caller's team, even if the domain is currently owned by another user or team.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v9/domains/{domain}/claim (the `ClaimDomainOwnership` operationId).
+func (c *ClientWithResponses) ClaimDomainOwnershipWithResponse(ctx context.Context, domain string, params *ClaimDomainOwnershipParams, reqEditors ...RequestEditorFn) (*ClaimDomainOwnershipResponse, error) {
+	rsp, err := c.ClaimDomainOwnership(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseClaimDomainOwnershipResponse(rsp)
+}
+
+// GetDomainVerificationRecordWithResponse Get Domain Verification Record
+//
+// Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller must add this TXT record to `_vercel.{domain}` in their DNS configuration, then call POST /domains/:domain/claim to complete the ownership transfer. Records expire at the returned expiresAt (at most 24 hours) or when ownership changes.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v9/domains/{domain}/verification (the `GetDomainVerificationRecord` operationId).
+func (c *ClientWithResponses) GetDomainVerificationRecordWithResponse(ctx context.Context, domain string, params *GetDomainVerificationRecordParams, reqEditors ...RequestEditorFn) (*GetDomainVerificationRecordResponse, error) {
+	rsp, err := c.GetDomainVerificationRecord(ctx, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDomainVerificationRecordResponse(rsp)
+}
+
+// DeleteProjectWithResponse Delete a Project
+//
+// Delete a specific project by passing either the project `id` or `name` in the URL.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v9/projects/{idOrName} (the `DeleteProject` operationId).
+func (c *ClientWithResponses) DeleteProjectWithResponse(ctx context.Context, idOrName string, params *DeleteProjectParams, reqEditors ...RequestEditorFn) (*DeleteProjectResponse, error) {
+	rsp, err := c.DeleteProject(ctx, idOrName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteProjectResponse(rsp)
+}
+
+// GetProjectWithResponse Find a project by id or name
+//
+// Get the information for a specific project by passing either the project `id` or `name` in the URL.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v9/projects/{idOrName} (the `GetProject` operationId).
+func (c *ClientWithResponses) GetProjectWithResponse(ctx context.Context, idOrName string, params *GetProjectParams, reqEditors ...RequestEditorFn) (*GetProjectResponse, error) {
+	rsp, err := c.GetProject(ctx, idOrName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProjectResponse(rsp)
+}
+
+// UpdateProjectWithBodyWithResponse Update an existing project
+//
+// Update the fields of a project using either its `name` or `id`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v9/projects/{idOrName} (the `UpdateProject` operationId).
+func (c *ClientWithResponses) UpdateProjectWithBodyWithResponse(ctx context.Context, idOrName string, params *UpdateProjectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectResponse, error) {
+	rsp, err := c.UpdateProjectWithBody(ctx, idOrName, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProjectResponse(rsp)
+}
+
+// UpdateProjectWithResponse Update an existing project
+//
+// Update the fields of a project using either its `name` or `id`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v9/projects/{idOrName} (the `UpdateProject` operationId).
+func (c *ClientWithResponses) UpdateProjectWithResponse(ctx context.Context, idOrName string, params *UpdateProjectParams, body UpdateProjectJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectResponse, error) {
+	rsp, err := c.UpdateProject(ctx, idOrName, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProjectResponse(rsp)
+}
+
+// GetProjectsByIdOrNameCustomEnvironmentsWithResponse Retrieve custom environments
+//
+// Retrieve custom environments for the project. Must not be named 'Production' or 'Preview'.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v9/projects/{idOrName}/custom-environments (the `GetProjectsByIdOrNameCustomEnvironments` operationId).
+func (c *ClientWithResponses) GetProjectsByIdOrNameCustomEnvironmentsWithResponse(ctx context.Context, idOrName string, params *GetProjectsByIdOrNameCustomEnvironmentsParams, reqEditors ...RequestEditorFn) (*GetProjectsByIdOrNameCustomEnvironmentsResponse, error) {
+	rsp, err := c.GetProjectsByIdOrNameCustomEnvironments(ctx, idOrName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProjectsByIdOrNameCustomEnvironmentsResponse(rsp)
+}
+
+// CreateCustomEnvironmentWithBodyWithResponse Create a custom environment for the current project.
+//
+// Creates a custom environment for the current project. Cannot be named 'Production' or 'Preview'.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v9/projects/{idOrName}/custom-environments (the `CreateCustomEnvironment` operationId).
+func (c *ClientWithResponses) CreateCustomEnvironmentWithBodyWithResponse(ctx context.Context, idOrName string, params *CreateCustomEnvironmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomEnvironmentResponse, error) {
+	rsp, err := c.CreateCustomEnvironmentWithBody(ctx, idOrName, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCustomEnvironmentResponse(rsp)
+}
+
+// CreateCustomEnvironmentWithResponse Create a custom environment for the current project.
+//
+// Creates a custom environment for the current project. Cannot be named 'Production' or 'Preview'.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v9/projects/{idOrName}/custom-environments (the `CreateCustomEnvironment` operationId).
+func (c *ClientWithResponses) CreateCustomEnvironmentWithResponse(ctx context.Context, idOrName string, params *CreateCustomEnvironmentParams, body CreateCustomEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomEnvironmentResponse, error) {
+	rsp, err := c.CreateCustomEnvironment(ctx, idOrName, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCustomEnvironmentResponse(rsp)
+}
+
+// RemoveCustomEnvironmentWithBodyWithResponse Remove a custom environment
+//
+// Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `RemoveCustomEnvironment` operationId).
+func (c *ClientWithResponses) RemoveCustomEnvironmentWithBodyWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *RemoveCustomEnvironmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RemoveCustomEnvironmentResponse, error) {
+	rsp, err := c.RemoveCustomEnvironmentWithBody(ctx, idOrName, environmentSlugOrId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveCustomEnvironmentResponse(rsp)
+}
+
+// RemoveCustomEnvironmentWithResponse Remove a custom environment
+//
+// Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `RemoveCustomEnvironment` operationId).
+func (c *ClientWithResponses) RemoveCustomEnvironmentWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *RemoveCustomEnvironmentParams, body RemoveCustomEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*RemoveCustomEnvironmentResponse, error) {
+	rsp, err := c.RemoveCustomEnvironment(ctx, idOrName, environmentSlugOrId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveCustomEnvironmentResponse(rsp)
+}
+
+// GetCustomEnvironmentWithResponse Retrieve a custom environment
+//
+// Retrieve a custom environment for the project. Must not be named 'Production' or 'Preview'.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `GetCustomEnvironment` operationId).
+func (c *ClientWithResponses) GetCustomEnvironmentWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *GetCustomEnvironmentParams, reqEditors ...RequestEditorFn) (*GetCustomEnvironmentResponse, error) {
+	rsp, err := c.GetCustomEnvironment(ctx, idOrName, environmentSlugOrId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCustomEnvironmentResponse(rsp)
+}
+
+// UpdateCustomEnvironmentWithBodyWithResponse Update a custom environment
+//
+// Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `UpdateCustomEnvironment` operationId).
+func (c *ClientWithResponses) UpdateCustomEnvironmentWithBodyWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *UpdateCustomEnvironmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomEnvironmentResponse, error) {
+	rsp, err := c.UpdateCustomEnvironmentWithBody(ctx, idOrName, environmentSlugOrId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateCustomEnvironmentResponse(rsp)
+}
+
+// UpdateCustomEnvironmentWithResponse Update a custom environment
+//
+// Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `UpdateCustomEnvironment` operationId).
+func (c *ClientWithResponses) UpdateCustomEnvironmentWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *UpdateCustomEnvironmentParams, body UpdateCustomEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomEnvironmentResponse, error) {
+	rsp, err := c.UpdateCustomEnvironment(ctx, idOrName, environmentSlugOrId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateCustomEnvironmentResponse(rsp)
+}
+
+// GetProjectDomainsWithResponse Retrieve project domains by project by id or name
+//
+// Retrieve the domains associated with a given project by passing either the project `id` or `name` in the URL.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v9/projects/{idOrName}/domains (the `GetProjectDomains` operationId).
+func (c *ClientWithResponses) GetProjectDomainsWithResponse(ctx context.Context, idOrName struct {
+	union json.RawMessage
+}, params *GetProjectDomainsParams, reqEditors ...RequestEditorFn) (*GetProjectDomainsResponse, error) {
+	rsp, err := c.GetProjectDomains(ctx, idOrName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProjectDomainsResponse(rsp)
+}
+
+// RemoveProjectDomainWithBodyWithResponse Remove a domain from a project
+//
+// Remove a domain from a project by passing the domain name and by specifying the project by either passing the project `id` or `name` in the URL.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v9/projects/{idOrName}/domains/{domain} (the `RemoveProjectDomain` operationId).
+func (c *ClientWithResponses) RemoveProjectDomainWithBodyWithResponse(ctx context.Context, idOrName string, domain string, params *RemoveProjectDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RemoveProjectDomainResponse, error) {
+	rsp, err := c.RemoveProjectDomainWithBody(ctx, idOrName, domain, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveProjectDomainResponse(rsp)
+}
+
+// RemoveProjectDomainWithResponse Remove a domain from a project
+//
+// Remove a domain from a project by passing the domain name and by specifying the project by either passing the project `id` or `name` in the URL.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v9/projects/{idOrName}/domains/{domain} (the `RemoveProjectDomain` operationId).
+func (c *ClientWithResponses) RemoveProjectDomainWithResponse(ctx context.Context, idOrName string, domain string, params *RemoveProjectDomainParams, body RemoveProjectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*RemoveProjectDomainResponse, error) {
+	rsp, err := c.RemoveProjectDomain(ctx, idOrName, domain, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveProjectDomainResponse(rsp)
+}
+
+// GetProjectDomainWithResponse Get a project domain
+//
+// Get project domain by project id/name and domain name.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v9/projects/{idOrName}/domains/{domain} (the `GetProjectDomain` operationId).
+func (c *ClientWithResponses) GetProjectDomainWithResponse(ctx context.Context, idOrName string, domain string, params *GetProjectDomainParams, reqEditors ...RequestEditorFn) (*GetProjectDomainResponse, error) {
+	rsp, err := c.GetProjectDomain(ctx, idOrName, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProjectDomainResponse(rsp)
+}
+
+// UpdateProjectDomainWithBodyWithResponse Update a project domain
+//
+// Update a project domain's configuration, including the name, git branch and redirect of the domain.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v9/projects/{idOrName}/domains/{domain} (the `UpdateProjectDomain` operationId).
+func (c *ClientWithResponses) UpdateProjectDomainWithBodyWithResponse(ctx context.Context, idOrName string, domain string, params *UpdateProjectDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectDomainResponse, error) {
+	rsp, err := c.UpdateProjectDomainWithBody(ctx, idOrName, domain, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProjectDomainResponse(rsp)
+}
+
+// UpdateProjectDomainWithResponse Update a project domain
+//
+// Update a project domain's configuration, including the name, git branch and redirect of the domain.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v9/projects/{idOrName}/domains/{domain} (the `UpdateProjectDomain` operationId).
+func (c *ClientWithResponses) UpdateProjectDomainWithResponse(ctx context.Context, idOrName string, domain string, params *UpdateProjectDomainParams, body UpdateProjectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectDomainResponse, error) {
+	rsp, err := c.UpdateProjectDomain(ctx, idOrName, domain, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProjectDomainResponse(rsp)
+}
+
+// VerifyProjectDomainWithResponse Verify project domain
+//
+// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v9/projects/{idOrName}/domains/{domain}/verify (the `VerifyProjectDomain` operationId).
+func (c *ClientWithResponses) VerifyProjectDomainWithResponse(ctx context.Context, idOrName string, domain string, params *VerifyProjectDomainParams, reqEditors ...RequestEditorFn) (*VerifyProjectDomainResponse, error) {
+	rsp, err := c.VerifyProjectDomain(ctx, idOrName, domain, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseVerifyProjectDomainResponse(rsp)
+}
+
+// RemoveProjectEnvWithResponse Remove an environment variable
+//
+// Delete a specific environment variable for a given project by passing the environment variable identifier and either passing the project `id` or `name` in the URL.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v9/projects/{idOrName}/env/{id} (the `RemoveProjectEnv` operationId).
+func (c *ClientWithResponses) RemoveProjectEnvWithResponse(ctx context.Context, idOrName string, id string, params *RemoveProjectEnvParams, reqEditors ...RequestEditorFn) (*RemoveProjectEnvResponse, error) {
+	rsp, err := c.RemoveProjectEnv(ctx, idOrName, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveProjectEnvResponse(rsp)
+}
+
+// EditProjectEnvWithBodyWithResponse Edit an environment variable
+//
+// Edit a specific environment variable for a given project by passing the environment variable identifier and either passing the project `id` or `name` in the URL.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v9/projects/{idOrName}/env/{id} (the `EditProjectEnv` operationId).
+func (c *ClientWithResponses) EditProjectEnvWithBodyWithResponse(ctx context.Context, idOrName string, id string, params *EditProjectEnvParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditProjectEnvResponse, error) {
+	rsp, err := c.EditProjectEnvWithBody(ctx, idOrName, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditProjectEnvResponse(rsp)
+}
 
 // EditProjectEnvWithResponse Edit an environment variable
 //
@@ -1441,7 +3640,7 @@ func ParseCreateStorageStoresBlobResponse(rsp *http.Response) (*CreateStorageSto
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Store OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above).
+			// Store The newly created Blob store.
 			Store *struct {
 				Access            *CreateStorageStoresBlob200JSONResponseBodyStoreAccess        `json:"access,omitempty"`
 				BillingState      CreateStorageStoresBlob200JSONResponseBodyStoreBillingState   `json:"billingState"`
@@ -1592,7 +3791,7 @@ func ParseGetStorageStoresByIdResponse(rsp *http.Response) (*GetStorageStoresByI
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Store The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record.
+			// Store The requested store.
 			Store struct {
 				BillingState      GetStorageStoresById200JSONResponseBodyStoreBillingState `json:"billingState"`
 				CreatedAt         float32                                                  `json:"createdAt"`
@@ -2514,6 +4713,9 @@ func ParseBuyCreditsResponse(rsp *http.Response) (*BuyCreditsResponse, error) {
 		break // No content-type
 
 	case rsp.StatusCode == 500:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -10592,6 +12794,9 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 
 				// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 				DefaultResourceConfig struct {
+					BuildMachine *struct {
+						Architecture *GetMicrofrontendsInGroup200JSONResponseBodyProjectsDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+					} `json:"buildMachine,omitempty"`
 					BuildMachineElasticLastUpdated *float32                                                                                           `json:"buildMachineElasticLastUpdated,omitempty"`
 					BuildMachineElasticReason      *GetMicrofrontendsInGroup200JSONResponseBodyProjectsDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 					BuildMachineElasticTransition  *struct {
@@ -11807,6 +14012,9 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 
 				// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 				ResourceConfig struct {
+					BuildMachine *struct {
+						Architecture *GetMicrofrontendsInGroup200JSONResponseBodyProjectsResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+					} `json:"buildMachine,omitempty"`
 					BuildMachineElasticLastUpdated *float32                                                                                    `json:"buildMachineElasticLastUpdated,omitempty"`
 					BuildMachineElasticReason      *GetMicrofrontendsInGroup200JSONResponseBodyProjectsResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 					BuildMachineElasticTransition  *struct {
@@ -12804,6 +15012,898 @@ func ParseUpdateObservabilityConfigurationProjectResponse(rsp *http.Response) (*
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	}
+
+	return response, nil
+}
+
+// ParseQueryObservabilityMetricsResponse parses an HTTP response from a QueryObservabilityMetricsWithResponse call
+func ParseQueryObservabilityMetricsResponse(rsp *http.Response) (*QueryObservabilityMetricsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryObservabilityMetricsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Meta Information about the outputs, data sources and time range covered by the query.
+			Meta struct {
+				// EffectiveTimeRange Time range used to calculate the results after alignment to bucket boundaries.
+				EffectiveTimeRange *struct {
+					End   time.Time `json:"end"`
+					Start time.Time `json:"start"`
+				} `json:"effectiveTimeRange,omitempty"`
+
+				// ExcludedIntervals Periods within the query window excluded from the results by access restrictions.
+				ExcludedIntervals *[]struct {
+					End   time.Time `json:"end"`
+					Start time.Time `json:"start"`
+				} `json:"excludedIntervals,omitempty"`
+
+				// Outputs Metadata for each output alias, including the unit for a metric or the inputs for a formula.
+				Outputs map[string]QueryObservabilityMetrics200JSONResponseBody_Meta_Outputs_AdditionalProperties `json:"outputs"`
+
+				// Projects IDs and names of projects identified by `projectId` or `reportingProjectId` in the result rows. Omitted if no names resolve. Grouping by `projectId` gives a project breakdown. Filtering by `scope.projectIds` alone does not.
+				Projects *[]struct {
+					Id   string `json:"id"`
+					Name string `json:"name"`
+				} `json:"projects,omitempty"`
+
+				// Sources Data sources used to calculate the results. A sampled source can produce estimates.
+				Sources []struct {
+					Event      string                                                          `json:"event"`
+					Kind       QueryObservabilityMetrics200JSONResponseBodyMetaSourcesKind     `json:"kind"`
+					Sampled    *QueryObservabilityMetrics200JSONResponseBodyMetaSourcesSampled `json:"sampled,omitempty"`
+					Statistics struct {
+						BytesRead         float32 `json:"bytesRead"`
+						DatabaseElapsedMs float32 `json:"databaseElapsedMs"`
+						ElapsedMs         float32 `json:"elapsedMs"`
+						RowsRead          float32 `json:"rowsRead"`
+					} `json:"statistics"`
+				} `json:"sources"`
+
+				// Statistics Query duration and the number of rows and bytes read across all sources.
+				Statistics *struct {
+					BytesRead         float32 `json:"bytesRead"`
+					DatabaseElapsedMs float32 `json:"databaseElapsedMs"`
+					ElapsedMs         float32 `json:"elapsedMs"`
+					RowsRead          float32 `json:"rowsRead"`
+				} `json:"statistics,omitempty"`
+			} `json:"meta"`
+
+			// Pagination Pagination for summaries without `seriesSelection`. Sorting, per-group limits and percent normalization prevent cursor paging.
+			Pagination *struct {
+				// HasMore Whether the row limit excluded additional groups from this page.
+				HasMore bool `json:"hasMore"`
+
+				// NextCursor Opaque cursor for the next page. If `hasMore` is true and this value is null, the result is truncated and cannot be resumed.
+				NextCursor *string `json:"nextCursor"`
+			} `json:"pagination,omitempty"`
+
+			// QueryId Unique identifier for this query, used for troubleshooting.
+			QueryId string `json:"queryId"`
+
+			// Series Data points per group and time bucket, only for bucketed queries. In complete, fully covered buckets, gaps in `count` and `sum` use zero unless normalized to percentages. Undefined percentiles remain null. Empty buckets that are incomplete or overlap excluded intervals can contain nulls.
+			Series *[]struct {
+				// Dimensions Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null.
+				Dimensions map[string]*string `json:"dimensions"`
+
+				// IsRemainder True for the row that combines groups outside the selection. Null dimensions alone do not identify this row.
+				IsRemainder *bool `json:"isRemainder,omitempty"`
+
+				// Timestamp Start of the time bucket in UTC.
+				Timestamp time.Time `json:"timestamp"`
+
+				// Values Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined.
+				Values map[string]*float32 `json:"values"`
+			} `json:"series,omitempty"`
+
+			// Summary Aggregated values per group over the full time range, independent of the buckets. An ungrouped count with no matches returns `summary: []`, even when `series` contains zero-filled buckets.
+			Summary []struct {
+				// Dimensions Dimension values keyed by the names used in `groupBy`, including the requested spelling of custom attributes. Values are strings or null.
+				Dimensions map[string]*string `json:"dimensions"`
+
+				// IsRemainder True for the row that combines groups outside the selection. Null dimensions alone do not identify this row.
+				IsRemainder *bool `json:"isRemainder,omitempty"`
+
+				// Values Metric and formula results keyed by alias. A count or sum can be zero when no observations match that metric in a group. A null value means the result is unavailable or undefined.
+				Values map[string]*float32 `json:"values"`
+			} `json:"summary"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 415:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON415 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON504 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers QueryObservabilityMetricsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitReset = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseListObservabilityMetricAttributesResponse parses an HTTP response from a ListObservabilityMetricAttributesWithResponse call
+func ParseListObservabilityMetricAttributesResponse(rsp *http.Response) (*ListObservabilityMetricAttributesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListObservabilityMetricAttributesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Attributes Attribute keys observed for the metric in the selected projects and activity window.
+			Attributes []string `json:"attributes"`
+
+			// Metric Name of the custom metric.
+			Metric string `json:"metric"`
+
+			// Pagination Pagination details for this page of results.
+			Pagination struct {
+				// HasMore Whether more results are available.
+				HasMore bool `json:"hasMore"`
+
+				// NextCursor Value of `cursor` for the next page, or null on the last page.
+				NextCursor *string `json:"nextCursor"`
+			} `json:"pagination"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON504 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers ListObservabilityMetricAttributesResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitReset = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseDeleteObservabilityMetricMetadataResponse parses an HTTP response from a DeleteObservabilityMetricMetadataWithResponse call
+func ParseDeleteObservabilityMetricMetadataResponse(rsp *http.Response) (*DeleteObservabilityMetricMetadataResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteObservabilityMetricMetadataResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Deleted Whether this request removed stored metadata.
+			Deleted bool `json:"deleted"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers DeleteObservabilityMetricMetadataResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitReset = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetObservabilityMetricMetadataResponse parses an HTTP response from a GetObservabilityMetricMetadataWithResponse call
+func ParseGetObservabilityMetricMetadataResponse(rsp *http.Response) (*GetObservabilityMetricMetadataResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetObservabilityMetricMetadataResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Metadata Team-wide metadata for the metric, or null if none is configured.
+			Metadata *struct {
+				// CreatedAt Time the metadata was first saved.
+				CreatedAt string `json:"createdAt"`
+
+				// Description Team-defined explanation of what the metric measures.
+				Description *string `json:"description,omitempty"`
+
+				// Metric Name of the custom metric.
+				Metric string `json:"metric"`
+
+				// Unit Display unit for the metric.
+				Unit GetObservabilityMetricMetadata200JSONResponseBodyMetadataUnit `json:"unit"`
+
+				// UpdatedAt Time the metadata was last updated.
+				UpdatedAt string `json:"updatedAt"`
+			} `json:"metadata"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers GetObservabilityMetricMetadataResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitReset = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseUpdateObservabilityMetricMetadataResponse parses an HTTP response from a UpdateObservabilityMetricMetadataWithResponse call
+func ParseUpdateObservabilityMetricMetadataResponse(rsp *http.Response) (*UpdateObservabilityMetricMetadataResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateObservabilityMetricMetadataResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Metadata Team-wide metadata after the update.
+			Metadata struct {
+				// CreatedAt Time the metadata was first saved.
+				CreatedAt string `json:"createdAt"`
+
+				// Description Team-defined explanation of what the metric measures.
+				Description *string `json:"description,omitempty"`
+
+				// Metric Name of the custom metric.
+				Metric string `json:"metric"`
+
+				// Unit Display unit for the metric.
+				Unit UpdateObservabilityMetricMetadata200JSONResponseBodyMetadataUnit `json:"unit"`
+
+				// UpdatedAt Time the metadata was last updated.
+				UpdatedAt string `json:"updatedAt"`
+			} `json:"metadata"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 415:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON415 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers UpdateObservabilityMetricMetadataResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitReset = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseListObservabilityMetricsResponse parses an HTTP response from a ListObservabilityMetricsWithResponse call
+func ParseListObservabilityMetricsResponse(rsp *http.Response) (*ListObservabilityMetricsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListObservabilityMetricsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// Metrics Metrics matching the filters on this page.
+			Metrics []struct {
+				// Aggregations Calculations supported by this metric.
+				Aggregations []string `json:"aggregations"`
+
+				// Description What the metric measures.
+				Description string `json:"description"`
+
+				// Dimensions Fields available for grouping and filtering. For custom metrics, this list combines built-in dimensions with observed attribute keys. The `/attributes` endpoint lists only the keys.
+				Dimensions []string `json:"dimensions"`
+
+				// Id Metric identifier accepted by the `metric` field of a query.
+				Id string `json:"id"`
+
+				// Kind Whether Vercel provides the metric or the team reports it.
+				Kind ListObservabilityMetrics200JSONResponseBodyMetricsKind `json:"kind"`
+
+				// Unit Unit of the underlying metric, before aggregation or normalization.
+				Unit string `json:"unit"`
+			} `json:"metrics"`
+
+			// Pagination Pagination details for this page of results.
+			Pagination struct {
+				// HasMore Whether more results are available.
+				HasMore bool `json:"hasMore"`
+
+				// NextCursor Value of `cursor` for the next page, or null on the last page.
+				NextCursor *string `json:"nextCursor"`
+			} `json:"pagination"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 504:
+		var dest ObservabilityApiErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON504 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 429:
+		var headers ListObservabilityMetricsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Reset"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Reset", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitReset = &value
+		}
+		response.Headers429 = &headers
 	}
 
 	return response, nil
@@ -14066,6 +17166,9 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 
 			// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			DefaultResourceConfig struct {
+				BuildMachine *struct {
+					Architecture *DeleteProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+				} `json:"buildMachine,omitempty"`
 				BuildMachineElasticLastUpdated *float32                                                                              `json:"buildMachineElasticLastUpdated,omitempty"`
 				BuildMachineElasticReason      *DeleteProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 				BuildMachineElasticTransition  *struct {
@@ -15317,6 +18420,9 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 
 			// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			ResourceConfig struct {
+				BuildMachine *struct {
+					Architecture *DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+				} `json:"buildMachine,omitempty"`
 				BuildMachineElasticLastUpdated *float32                                                                       `json:"buildMachineElasticLastUpdated,omitempty"`
 				BuildMachineElasticReason      *DeleteProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 				BuildMachineElasticTransition  *struct {
@@ -15911,6 +19017,9 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 
 			// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			DefaultResourceConfig struct {
+				BuildMachine *struct {
+					Architecture *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+				} `json:"buildMachine,omitempty"`
 				BuildMachineElasticLastUpdated *float32                                                                              `json:"buildMachineElasticLastUpdated,omitempty"`
 				BuildMachineElasticReason      *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 				BuildMachineElasticTransition  *struct {
@@ -17162,6 +20271,9 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 
 			// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 			ResourceConfig struct {
+				BuildMachine *struct {
+					Architecture *UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+				} `json:"buildMachine,omitempty"`
 				BuildMachineElasticLastUpdated *float32                                                                       `json:"buildMachineElasticLastUpdated,omitempty"`
 				BuildMachineElasticReason      *UploadProjectAvatar200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 				BuildMachineElasticTransition  *struct {
@@ -17509,2502 +20621,6 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 		break // No content-type
 
 	case rsp.StatusCode == 415:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetProjectBoxesResponse parses an HTTP response from a GetProjectBoxesWithResponse call
-func ParseGetProjectBoxesResponse(rsp *http.Response) (*GetProjectBoxesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetProjectBoxesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Daemons []struct {
-				Config struct {
-					// Architecture Target CPU architecture. Defaults to amd64.
-					Architecture        *GetProjectBoxes200JSONResponseBodyDaemonsConfigArchitecture           `json:"architecture,omitempty"`
-					Command             *[]string                                                              `json:"command,omitempty"`
-					ConfiguredInstances *GetProjectBoxes200JSONResponseBody_Daemons_Config_ConfiguredInstances `json:"configuredInstances,omitempty"`
-					Image               struct {
-						Requested string `json:"requested"`
-						Resolved  string `json:"resolved"`
-					} `json:"image"`
-					Instances     GetProjectBoxes200JSONResponseBody_Daemons_Config_Instances `json:"instances"`
-					LivenessProbe *struct {
-						FailureThreshold *float32 `json:"failureThreshold,omitempty"`
-						HttpGet          struct {
-							Host        *string `json:"host,omitempty"`
-							HttpHeaders *[]struct {
-								Name  string `json:"name"`
-								Value string `json:"value"`
-							} `json:"httpHeaders,omitempty"`
-							Path   string                                                                    `json:"path"`
-							Port   float32                                                                   `json:"port"`
-							Scheme GetProjectBoxes200JSONResponseBodyDaemonsConfigLivenessProbeHttpGetScheme `json:"scheme"`
-						} `json:"httpGet"`
-						InitialDelaySeconds *float32 `json:"initialDelaySeconds,omitempty"`
-						PeriodSeconds       *float32 `json:"periodSeconds,omitempty"`
-						SuccessThreshold    *float32 `json:"successThreshold,omitempty"`
-						TimeoutSeconds      *float32 `json:"timeoutSeconds,omitempty"`
-					} `json:"livenessProbe,omitempty"`
-
-					// Perimeter ID of the perimeter the daemon runs in. Absent when it runs in none.
-					Perimeter *string `json:"perimeter,omitempty"`
-					Resources struct {
-						Requests struct {
-							Memory string `json:"memory"`
-						} `json:"requests"`
-					} `json:"resources"`
-					TerminationGracePeriodSeconds *float32 `json:"terminationGracePeriodSeconds,omitempty"`
-				} `json:"config"`
-				CreatedAt string `json:"createdAt"`
-
-				// DeploymentId The deployment whose daemons this configuration comes from. Absent for daemons managed through the daemons API.
-				DeploymentId *string `json:"deploymentId,omitempty"`
-				Instances    struct {
-					Desired float32 `json:"desired"`
-					Items   []struct {
-						Alive *GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsAlive `json:"alive,omitempty"`
-
-						// Architecture CPU architecture at launch. Defaults to amd64.
-						Architecture  *GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsArchitecture `json:"architecture,omitempty"`
-						Id            string                                                               `json:"id"`
-						Image         *string                                                              `json:"image,omitempty"`
-						LastCheckedAt *string                                                              `json:"lastCheckedAt,omitempty"`
-						MemoryMiB     *float32                                                             `json:"memoryMiB,omitempty"`
-
-						// Process Quick restarts of the user container in a row. Absent when there are none.
-						Process *struct {
-							CrashLooping GetProjectBoxes200JSONResponseBodyDaemonsInstancesItemsProcessCrashLooping `json:"crashLooping"`
-							LastExitCode *float32                                                                   `json:"lastExitCode,omitempty"`
-							Restarts     float32                                                                    `json:"restarts"`
-						} `json:"process,omitempty"`
-						Region    string  `json:"region"`
-						StartedAt string  `json:"startedAt"`
-						StoppedAt *string `json:"stoppedAt,omitempty"`
-					} `json:"items"`
-					Ready float32 `json:"ready"`
-					Total float32 `json:"total"`
-				} `json:"instances"`
-				Name      string                                           `json:"name"`
-				Scope     GetProjectBoxes200JSONResponseBody_Daemons_Scope `json:"scope"`
-				Status    GetProjectBoxes200JSONResponseBodyDaemonsStatus  `json:"status"`
-				UpdatedAt string                                           `json:"updatedAt"`
-			} `json:"daemons"`
-			Pagination struct {
-				Count float32 `json:"count"`
-				Next  *string `json:"next,omitempty"`
-			} `json:"pagination"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParsePutProjectDaemonInstancesResponse parses an HTTP response from a PutProjectDaemonInstancesWithResponse call
-func ParsePutProjectDaemonInstancesResponse(rsp *http.Response) (*PutProjectDaemonInstancesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PutProjectDaemonInstancesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Ok PutProjectDaemonInstances200JSONResponseBodyOk `json:"ok"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseRestartProjectDaemonInstanceResponse parses an HTTP response from a RestartProjectDaemonInstanceWithResponse call
-func ParseRestartProjectDaemonInstanceResponse(rsp *http.Response) (*RestartProjectDaemonInstanceResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RestartProjectDaemonInstanceResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest struct {
-			Ok RestartProjectDaemonInstance202JSONResponseBodyOk `json:"ok"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON202 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseMoveProjectDomainResponse parses an HTTP response from a MoveProjectDomainWithResponse call
-func ParseMoveProjectDomainResponse(rsp *http.Response) (*MoveProjectDomainResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &MoveProjectDomainResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			ApexName            string                                                  `json:"apexName"`
-			CreatedAt           *float32                                                `json:"createdAt,omitempty"`
-			CustomEnvironmentId *string                                                 `json:"customEnvironmentId,omitempty"`
-			GitBranch           *string                                                 `json:"gitBranch,omitempty"`
-			Name                string                                                  `json:"name"`
-			ProjectId           string                                                  `json:"projectId"`
-			Redirect            *string                                                 `json:"redirect,omitempty"`
-			RedirectStatusCode  *MoveProjectDomain200JSONResponseBodyRedirectStatusCode `json:"redirectStatusCode,omitempty"`
-			UpdatedAt           *float32                                                `json:"updatedAt,omitempty"`
-
-			// Verification A list of verification challenges, one of which must be completed to verify the domain for use on the project. After the challenge is complete `POST /projects/:idOrName/domains/:domain/verify` to verify the domain. Possible challenges: - If `verification.type = TXT` the `verification.domain` will be checked for a TXT record matching `verification.value`.
-			Verification *[]struct {
-				Domain string `json:"domain"`
-				Reason string `json:"reason"`
-				Type   string `json:"type"`
-				Value  string `json:"value"`
-			} `json:"verification,omitempty"`
-
-			// Verified `true` if the domain is verified for use with the project. If `false` it will not be used as an alias on this project until the challenge in `verification` is completed.
-			Verified MoveProjectDomain200JSONResponseBodyVerified `json:"verified"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 429:
-		break // No content-type
-
-	case rsp.StatusCode == 502:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseBatchRemoveProjectEnvResponse parses an HTTP response from a BatchRemoveProjectEnvWithResponse call
-func ParseBatchRemoveProjectEnvResponse(rsp *http.Response) (*BatchRemoveProjectEnvResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &BatchRemoveProjectEnvResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Deleted float32  `json:"deleted"`
-			Ids     []string `json:"ids"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetProjectEnvResponse parses an HTTP response from a GetProjectEnvWithResponse call
-func ParseGetProjectEnvResponse(rsp *http.Response) (*GetProjectEnvResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetProjectEnvResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetProjectEnv200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetProjectMembersResponse parses an HTTP response from a GetProjectMembersWithResponse call
-func ParseGetProjectMembersResponse(rsp *http.Response) (*GetProjectMembersResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetProjectMembersResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetProjectMembers200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseAddProjectMemberResponse parses an HTTP response from a AddProjectMemberWithResponse call
-func ParseAddProjectMemberResponse(rsp *http.Response) (*AddProjectMemberResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AddProjectMemberResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Id string `json:"id"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseRemoveProjectMemberResponse parses an HTTP response from a RemoveProjectMemberWithResponse call
-func ParseRemoveProjectMemberResponse(rsp *http.Response) (*RemoveProjectMemberResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RemoveProjectMemberResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Id string `json:"id"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateProjectProtectionBypassResponse parses an HTTP response from a UpdateProjectProtectionBypassWithResponse call
-func ParseUpdateProjectProtectionBypassResponse(rsp *http.Response) (*UpdateProjectProtectionBypassResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateProjectProtectionBypassResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			ProtectionBypass *map[string]UpdateProjectProtectionBypass200JSONResponseBody_ProtectionBypass_AdditionalProperties `json:"protectionBypass,omitempty"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetRollingReleaseResponse parses an HTTP response from a GetRollingReleaseWithResponse call
-func ParseGetRollingReleaseResponse(rsp *http.Response) (*GetRollingReleaseResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetRollingReleaseResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-			RollingRelease *struct {
-				// ActiveStage The currently active stage, null if the rollout is aborted
-				//
-				// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-				ActiveStage *struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"activeStage"`
-
-				// AdvancementType The advancement type of the rolling release
-				//
-				// Example: manual-approval
-				AdvancementType GetRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-				// CanaryDeployment The canary deployment being rolled out
-				//
-				// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-				CanaryDeployment *struct {
-					// CreatedAt A number containing the date when the deployment was created in milliseconds
-					//
-					// Example: 1540257589405
-					CreatedAt float32 `json:"createdAt"`
-
-					// Id A string holding the unique ID of the deployment
-					//
-					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-					Id string `json:"id"`
-
-					// Name The name of the project associated with the deployment at the time that the deployment was created
-					//
-					// Example: my-project
-					Name string `json:"name"`
-
-					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-					//
-					// Example: READY
-					ReadyState   GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-					ReadyStateAt *float32                                                                     `json:"readyStateAt,omitempty"`
-
-					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-					//
-					// Example: cli
-					Source *GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-					Target *GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-					// Url A string with the unique URL of the deployment
-					//
-					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-					Url string `json:"url"`
-				} `json:"canaryDeployment"`
-
-				// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-				CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-				// CurrentDeployment The current deployment receiving production traffic
-				//
-				// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-				CurrentDeployment *struct {
-					// CreatedAt A number containing the date when the deployment was created in milliseconds
-					//
-					// Example: 1540257589405
-					CreatedAt float32 `json:"createdAt"`
-
-					// Id A string holding the unique ID of the deployment
-					//
-					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-					Id string `json:"id"`
-
-					// Name The name of the project associated with the deployment at the time that the deployment was created
-					//
-					// Example: my-project
-					Name string `json:"name"`
-
-					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-					//
-					// Example: READY
-					ReadyState   GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-					ReadyStateAt *float32                                                                      `json:"readyStateAt,omitempty"`
-
-					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-					//
-					// Example: cli
-					Source *GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-					Target *GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-					// Url A string with the unique URL of the deployment
-					//
-					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-					Url string `json:"url"`
-				} `json:"currentDeployment"`
-
-				// NextStage The next stage to be activated, null if not in ACTIVE state
-				//
-				// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-				NextStage *struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"nextStage"`
-
-				// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-				//
-				// Example: dpl_ghi789
-				QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-				// Stages All stages configured for this rolling release
-				//
-				// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-				Stages []struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage GetRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *GetRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval GetRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"stages"`
-
-				// StartedAt Unix timestamp in milliseconds when the rolling release started
-				//
-				// Example: 1716210500000
-				StartedAt float32 `json:"startedAt"`
-
-				// State The current state of the rolling release
-				//
-				// Example: ACTIVE
-				State GetRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
-
-				// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-				Substate *GetRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-				// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-				//
-				// Example: 1716210600000
-				UpdatedAt float32 `json:"updatedAt"`
-			} `json:"rollingRelease"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseApproveRollingReleaseStageResponse parses an HTTP response from a ApproveRollingReleaseStageWithResponse call
-func ParseApproveRollingReleaseStageResponse(rsp *http.Response) (*ApproveRollingReleaseStageResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ApproveRollingReleaseStageResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-			RollingRelease *struct {
-				// ActiveStage The currently active stage, null if the rollout is aborted
-				//
-				// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-				ActiveStage *struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"activeStage"`
-
-				// AdvancementType The advancement type of the rolling release
-				//
-				// Example: manual-approval
-				AdvancementType ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-				// CanaryDeployment The canary deployment being rolled out
-				//
-				// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-				CanaryDeployment *struct {
-					// CreatedAt A number containing the date when the deployment was created in milliseconds
-					//
-					// Example: 1540257589405
-					CreatedAt float32 `json:"createdAt"`
-
-					// Id A string holding the unique ID of the deployment
-					//
-					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-					Id string `json:"id"`
-
-					// Name The name of the project associated with the deployment at the time that the deployment was created
-					//
-					// Example: my-project
-					Name string `json:"name"`
-
-					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-					//
-					// Example: READY
-					ReadyState   ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-					ReadyStateAt *float32                                                                              `json:"readyStateAt,omitempty"`
-
-					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-					//
-					// Example: cli
-					Source *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-					Target *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-					// Url A string with the unique URL of the deployment
-					//
-					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-					Url string `json:"url"`
-				} `json:"canaryDeployment"`
-
-				// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-				CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-				// CurrentDeployment The current deployment receiving production traffic
-				//
-				// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-				CurrentDeployment *struct {
-					// CreatedAt A number containing the date when the deployment was created in milliseconds
-					//
-					// Example: 1540257589405
-					CreatedAt float32 `json:"createdAt"`
-
-					// Id A string holding the unique ID of the deployment
-					//
-					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-					Id string `json:"id"`
-
-					// Name The name of the project associated with the deployment at the time that the deployment was created
-					//
-					// Example: my-project
-					Name string `json:"name"`
-
-					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-					//
-					// Example: READY
-					ReadyState   ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-					ReadyStateAt *float32                                                                               `json:"readyStateAt,omitempty"`
-
-					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-					//
-					// Example: cli
-					Source *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-					Target *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-					// Url A string with the unique URL of the deployment
-					//
-					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-					Url string `json:"url"`
-				} `json:"currentDeployment"`
-
-				// NextStage The next stage to be activated, null if not in ACTIVE state
-				//
-				// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-				NextStage *struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"nextStage"`
-
-				// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-				//
-				// Example: dpl_ghi789
-				QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-				// Stages All stages configured for this rolling release
-				//
-				// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-				Stages []struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"stages"`
-
-				// StartedAt Unix timestamp in milliseconds when the rolling release started
-				//
-				// Example: 1716210500000
-				StartedAt float32 `json:"startedAt"`
-
-				// State The current state of the rolling release
-				//
-				// Example: ACTIVE
-				State ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseState `json:"state"`
-
-				// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-				Substate *ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-				// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-				//
-				// Example: 1716210600000
-				UpdatedAt float32 `json:"updatedAt"`
-			} `json:"rollingRelease"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetRollingReleaseBillingStatusResponse parses an HTTP response from a GetRollingReleaseBillingStatusWithResponse call
-func ParseGetRollingReleaseBillingStatusResponse(rsp *http.Response) (*GetRollingReleaseBillingStatusResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetRollingReleaseBillingStatusResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetRollingReleaseBillingStatus200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCompleteRollingReleaseResponse parses an HTTP response from a CompleteRollingReleaseWithResponse call
-func ParseCompleteRollingReleaseResponse(rsp *http.Response) (*CompleteRollingReleaseResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CompleteRollingReleaseResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-			RollingRelease *struct {
-				// ActiveStage The currently active stage, null if the rollout is aborted
-				//
-				// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-				ActiveStage *struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"activeStage"`
-
-				// AdvancementType The advancement type of the rolling release
-				//
-				// Example: manual-approval
-				AdvancementType CompleteRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-				// CanaryDeployment The canary deployment being rolled out
-				//
-				// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-				CanaryDeployment *struct {
-					// CreatedAt A number containing the date when the deployment was created in milliseconds
-					//
-					// Example: 1540257589405
-					CreatedAt float32 `json:"createdAt"`
-
-					// Id A string holding the unique ID of the deployment
-					//
-					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-					Id string `json:"id"`
-
-					// Name The name of the project associated with the deployment at the time that the deployment was created
-					//
-					// Example: my-project
-					Name string `json:"name"`
-
-					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-					//
-					// Example: READY
-					ReadyState   CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-					ReadyStateAt *float32                                                                          `json:"readyStateAt,omitempty"`
-
-					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-					//
-					// Example: cli
-					Source *CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-					Target *CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-					// Url A string with the unique URL of the deployment
-					//
-					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-					Url string `json:"url"`
-				} `json:"canaryDeployment"`
-
-				// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-				CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-				// CurrentDeployment The current deployment receiving production traffic
-				//
-				// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-				CurrentDeployment *struct {
-					// CreatedAt A number containing the date when the deployment was created in milliseconds
-					//
-					// Example: 1540257589405
-					CreatedAt float32 `json:"createdAt"`
-
-					// Id A string holding the unique ID of the deployment
-					//
-					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-					Id string `json:"id"`
-
-					// Name The name of the project associated with the deployment at the time that the deployment was created
-					//
-					// Example: my-project
-					Name string `json:"name"`
-
-					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-					//
-					// Example: READY
-					ReadyState   CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-					ReadyStateAt *float32                                                                           `json:"readyStateAt,omitempty"`
-
-					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-					//
-					// Example: cli
-					Source *CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-					Target *CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-					// Url A string with the unique URL of the deployment
-					//
-					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-					Url string `json:"url"`
-				} `json:"currentDeployment"`
-
-				// NextStage The next stage to be activated, null if not in ACTIVE state
-				//
-				// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-				NextStage *struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"nextStage"`
-
-				// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-				//
-				// Example: dpl_ghi789
-				QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-				// Stages All stages configured for this rolling release
-				//
-				// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-				Stages []struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"stages"`
-
-				// StartedAt Unix timestamp in milliseconds when the rolling release started
-				//
-				// Example: 1716210500000
-				StartedAt float32 `json:"startedAt"`
-
-				// State The current state of the rolling release
-				//
-				// Example: ACTIVE
-				State CompleteRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
-
-				// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-				Substate *CompleteRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-				// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-				//
-				// Example: 1716210600000
-				UpdatedAt float32 `json:"updatedAt"`
-			} `json:"rollingRelease"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteRollingReleaseConfigResponse parses an HTTP response from a DeleteRollingReleaseConfigWithResponse call
-func ParseDeleteRollingReleaseConfigResponse(rsp *http.Response) (*DeleteRollingReleaseConfigResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteRollingReleaseConfigResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			RollingRelease interface{} `json:"rollingRelease"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetRollingReleaseConfigResponse parses an HTTP response from a GetRollingReleaseConfigWithResponse call
-func ParseGetRollingReleaseConfigResponse(rsp *http.Response) (*GetRollingReleaseConfigResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetRollingReleaseConfigResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// RollingRelease Project-level rolling release configuration that defines how deployments should be gradually rolled out
-			RollingRelease *struct {
-				// CanaryResponseHeader Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted.
-				//
-				// Example: false
-				CanaryResponseHeader *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseCanaryResponseHeader `json:"canaryResponseHeader,omitempty"`
-
-				// Stages An array of all the stages required during a deployment release. Each stage defines a target percentage and advancement rules. The final stage must always have targetPercentage: 100.
-				Stages *[]struct {
-					// Duration Duration in minutes for automatic advancement to the next stage
-					//
-					// Example: 600
-					Duration *float32 `json:"duration,omitempty"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					//
-					// Example: false
-					RequireApproval *GetRollingReleaseConfig200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval,omitempty"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"stages,omitempty"`
-
-				// Target The environment that the release targets, currently only supports production. Adding in case we want to configure with alias groups or custom environments.
-				//
-				// Example: production
-				Target string `json:"target"`
-			} `json:"rollingRelease"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateRollingReleaseConfigResponse parses an HTTP response from a UpdateRollingReleaseConfigWithResponse call
-func ParseUpdateRollingReleaseConfigResponse(rsp *http.Response) (*UpdateRollingReleaseConfigResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateRollingReleaseConfigResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest UpdateRollingReleaseConfig200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseStartRollingReleaseResponse parses an HTTP response from a StartRollingReleaseWithResponse call
-func ParseStartRollingReleaseResponse(rsp *http.Response) (*StartRollingReleaseResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &StartRollingReleaseResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			// RollingRelease Rolling release information including configuration and document details, or null if no rolling release exists
-			RollingRelease *struct {
-				// ActiveStage The currently active stage, null if the rollout is aborted
-				//
-				// Example: {"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25}
-				ActiveStage *struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"activeStage"`
-
-				// AdvancementType The advancement type of the rolling release
-				//
-				// Example: manual-approval
-				AdvancementType StartRollingRelease200JSONResponseBodyRollingReleaseAdvancementType `json:"advancementType"`
-
-				// CanaryDeployment The canary deployment being rolled out
-				//
-				// Example: {"createdAt":1716210100000,"id":"dpl_def456","name":"my-shop@9c7e2f4","readyState":"READY","readyStateAt":1716210400000,"source":"git","target":"production","url":"9c7e2f4-my-shop.vercel.app"}
-				CanaryDeployment *struct {
-					// CreatedAt A number containing the date when the deployment was created in milliseconds
-					//
-					// Example: 1540257589405
-					CreatedAt float32 `json:"createdAt"`
-
-					// Id A string holding the unique ID of the deployment
-					//
-					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-					Id string `json:"id"`
-
-					// Name The name of the project associated with the deployment at the time that the deployment was created
-					//
-					// Example: my-project
-					Name string `json:"name"`
-
-					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-					//
-					// Example: READY
-					ReadyState   StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState `json:"readyState"`
-					ReadyStateAt *float32                                                                       `json:"readyStateAt,omitempty"`
-
-					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-					//
-					// Example: cli
-					Source *StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource `json:"source,omitempty"`
-
-					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-					Target *StartRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget `json:"target,omitempty"`
-
-					// Url A string with the unique URL of the deployment
-					//
-					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-					Url string `json:"url"`
-				} `json:"canaryDeployment"`
-
-				// CurrentCanaryPercentage When set (for example while {@link substate} is `PAUSED`), the canary traffic percentage persisted on the rollout document — use for dashboard display when linear shift is active.
-				CurrentCanaryPercentage *float32 `json:"currentCanaryPercentage,omitempty"`
-
-				// CurrentDeployment The current deployment receiving production traffic
-				//
-				// Example: {"createdAt":1716206500000,"id":"dpl_abc123","name":"my-shop@main","readyState":"READY","readyStateAt":1716206800000,"source":"git","target":"production","url":"my-shop.vercel.app"}
-				CurrentDeployment *struct {
-					// CreatedAt A number containing the date when the deployment was created in milliseconds
-					//
-					// Example: 1540257589405
-					CreatedAt float32 `json:"createdAt"`
-
-					// Id A string holding the unique ID of the deployment
-					//
-					// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-					Id string `json:"id"`
-
-					// Name The name of the project associated with the deployment at the time that the deployment was created
-					//
-					// Example: my-project
-					Name string `json:"name"`
-
-					// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-					//
-					// Example: READY
-					ReadyState   StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState `json:"readyState"`
-					ReadyStateAt *float32                                                                        `json:"readyStateAt,omitempty"`
-
-					// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-					//
-					// Example: cli
-					Source *StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource `json:"source,omitempty"`
-
-					// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-					Target *StartRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget `json:"target,omitempty"`
-
-					// Url A string with the unique URL of the deployment
-					//
-					// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-					Url string `json:"url"`
-				} `json:"currentDeployment"`
-
-				// NextStage The next stage to be activated, null if not in ACTIVE state
-				//
-				// Example: {"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60}
-				NextStage *struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"nextStage"`
-
-				// QueuedDeploymentId The ID of a deployment queued for the next rolling release
-				//
-				// Example: dpl_ghi789
-				QueuedDeploymentId *string `json:"queuedDeploymentId"`
-
-				// Stages All stages configured for this rolling release
-				//
-				// Example: [{"duration":null,"index":0,"isFinalStage":false,"requireApproval":true,"targetPercentage":5},{"duration":null,"index":1,"isFinalStage":false,"requireApproval":true,"targetPercentage":25},{"duration":null,"index":2,"isFinalStage":false,"requireApproval":true,"targetPercentage":60},{"duration":null,"index":3,"isFinalStage":true,"requireApproval":false,"targetPercentage":100}]
-				Stages []struct {
-					// Duration Duration in seconds for automatic advancement, null for manual stages or the final stage
-					Duration *float32 `json:"duration"`
-
-					// Index The zero-based index of the stage
-					//
-					// Example: 0
-					Index float32 `json:"index"`
-
-					// IsFinalStage Whether or not this stage is the final stage (targetPercentage === 100)
-					//
-					// Example: false
-					IsFinalStage StartRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage `json:"isFinalStage"`
-
-					// LinearShift Whether to linearly shift traffic over the duration of this stage
-					//
-					// Example: false
-					LinearShift *StartRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift `json:"linearShift,omitempty"`
-
-					// RequireApproval Whether or not this stage requires manual approval to proceed
-					RequireApproval StartRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval `json:"requireApproval"`
-
-					// TargetPercentage The percentage of traffic to serve to the canary deployment (0-100)
-					//
-					// Example: 25
-					TargetPercentage float32 `json:"targetPercentage"`
-				} `json:"stages"`
-
-				// StartedAt Unix timestamp in milliseconds when the rolling release started
-				//
-				// Example: 1716210500000
-				StartedAt float32 `json:"startedAt"`
-
-				// State The current state of the rolling release
-				//
-				// Example: ACTIVE
-				State StartRollingRelease200JSONResponseBodyRollingReleaseState `json:"state"`
-
-				// Substate When set to `PAUSED`, the rollout is frozen at the current percentage until continued.
-				Substate *StartRollingRelease200JSONResponseBodyRollingReleaseSubstate `json:"substate"`
-
-				// UpdatedAt Unix timestamp in milliseconds when the rolling release was last updated
-				//
-				// Example: 1716210600000
-				UpdatedAt float32 `json:"updatedAt"`
-			} `json:"rollingRelease"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 422:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateStaticIpsResponse parses an HTTP response from a UpdateStaticIpsWithResponse call
-func ParseUpdateStaticIpsResponse(rsp *http.Response) (*UpdateStaticIpsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateStaticIpsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []struct {
-			Aws *struct {
-				SecurityGroupId *string  `json:"securityGroupId,omitempty"`
-				SubnetIds       []string `json:"subnetIds"`
-			} `json:"aws,omitempty"`
-			BuildsEnabled          UpdateStaticIps200JSONResponseBodyBuildsEnabled `json:"buildsEnabled"`
-			ConnectConfigurationId string                                          `json:"connectConfigurationId"`
-			CreatedAt              float32                                         `json:"createdAt"`
-			Dc                     *string                                         `json:"dc,omitempty"`
-			EnvId                  UpdateStaticIps200JSONResponseBody_EnvId        `json:"envId"`
-			Passive                UpdateStaticIps200JSONResponseBodyPassive       `json:"passive"`
-			UpdatedAt              float32                                         `json:"updatedAt"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetProjectTokenResponse parses an HTTP response from a GetProjectTokenWithResponse call
-func ParseGetProjectTokenResponse(rsp *http.Response) (*GetProjectTokenResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetProjectTokenResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Token string `json:"token"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetFlagsProjectConnectionsResponse parses an HTTP response from a GetFlagsProjectConnectionsWithResponse call
-func ParseGetFlagsProjectConnectionsResponse(rsp *http.Response) (*GetFlagsProjectConnectionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetFlagsProjectConnectionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetFlagsProjectConnections200JSONResponseBody
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateFlagsProjectConnectionResponse parses an HTTP response from a CreateFlagsProjectConnectionWithResponse call
-func ParseCreateFlagsProjectConnectionResponse(rsp *http.Response) (*CreateFlagsProjectConnectionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateFlagsProjectConnectionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			ConsumerProjectId   string  `json:"consumerProjectId"`
-			ConsumerProjectName string  `json:"consumerProjectName"`
-			CreatedAt           float32 `json:"createdAt"`
-			CreatedBy           string  `json:"createdBy"`
-			SourceProjectId     string  `json:"sourceProjectId"`
-			SourceProjectName   string  `json:"sourceProjectName"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 503:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteFlagsProjectConnectionResponse parses an HTTP response from a DeleteFlagsProjectConnectionWithResponse call
-func ParseDeleteFlagsProjectConnectionResponse(rsp *http.Response) (*DeleteFlagsProjectConnectionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteFlagsProjectConnectionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseListFlagsResponse parses an HTTP response from a ListFlagsWithResponse call
-func ParseListFlagsResponse(rsp *http.Response) (*ListFlagsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListFlagsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Data       []Flag `json:"data"`
-			Pagination struct {
-				Next *string `json:"next"`
-			} `json:"pagination"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateFlagResponse parses an HTTP response from a CreateFlagWithResponse call
-func ParseCreateFlagResponse(rsp *http.Response) (*CreateFlagResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateFlagResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest struct {
-			CreatedAt    float32 `json:"createdAt"`
-			CreatedBy    string  `json:"createdBy"`
-			Description  *string `json:"description,omitempty"`
-			Environments map[string]struct {
-				Active        CreateFlag201JSONResponseBodyEnvironmentsActive        `json:"active"`
-				Fallthrough   CreateFlag201JSONResponseBody_Environments_Fallthrough `json:"fallthrough"`
-				PausedOutcome struct {
-					Type      CreateFlag201JSONResponseBodyEnvironmentsPausedOutcomeType `json:"type"`
-					VariantId string                                                     `json:"variantId"`
-				} `json:"pausedOutcome"`
-				Reuse *struct {
-					Active      CreateFlag201JSONResponseBodyEnvironmentsReuseActive `json:"active"`
-					Environment string                                               `json:"environment"`
-				} `json:"reuse,omitempty"`
-				Revision *float32 `json:"revision,omitempty"`
-				Rules    []struct {
-					Conditions []struct {
-						Cmp        CreateFlag201JSONResponseBodyEnvironmentsRulesConditionsCmp `json:"cmp"`
-						CmpOptions *struct {
-							IgnoreCase *CreateFlag201JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-						} `json:"cmpOptions,omitempty"`
-						Lhs CreateFlag201JSONResponseBody_Environments_Rules_Conditions_Lhs  `json:"lhs"`
-						Rhs *CreateFlag201JSONResponseBody_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-					} `json:"conditions"`
-					Id      string                                                   `json:"id"`
-					Outcome CreateFlag201JSONResponseBody_Environments_Rules_Outcome `json:"outcome"`
-				} `json:"rules"`
-				Targets *map[string]map[string]map[string][]struct {
-					Note  *string `json:"note,omitempty"`
-					Value string  `json:"value"`
-				} `json:"targets,omitempty"`
-			} `json:"environments"`
-			Id               string                                         `json:"id"`
-			Kind             CreateFlag201JSONResponseBodyKind              `json:"kind"`
-			MaintainerIds    *[]string                                      `json:"maintainerIds,omitempty"`
-			OwnerId          string                                         `json:"ownerId"`
-			Permanent        *CreateFlag201JSONResponseBodyPermanent        `json:"permanent,omitempty"`
-			ProjectId        string                                         `json:"projectId"`
-			Revision         float32                                        `json:"revision"`
-			Seed             float32                                        `json:"seed"`
-			SeenInProduction *CreateFlag201JSONResponseBodySeenInProduction `json:"seenInProduction,omitempty"`
-			Slug             string                                         `json:"slug"`
-			State            CreateFlag201JSONResponseBodyState             `json:"state"`
-			Tags             *[]string                                      `json:"tags,omitempty"`
-			TypeName         CreateFlag201JSONResponseBodyTypeName          `json:"typeName"`
-			UpdatedAt        float32                                        `json:"updatedAt"`
-			UpdatedBy        *string                                        `json:"updatedBy,omitempty"`
-			Variants         []struct {
-				Description *string                                       `json:"description,omitempty"`
-				Id          string                                        `json:"id"`
-				Label       *string                                       `json:"label,omitempty"`
-				Value       *CreateFlag201JSONResponseBody_Variants_Value `json:"value"`
-			} `json:"variants"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteFlagResponse parses an HTTP response from a DeleteFlagWithResponse call
-func ParseDeleteFlagResponse(rsp *http.Response) (*DeleteFlagResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteFlagResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetFlagResponse parses an HTTP response from a GetFlagWithResponse call
-func ParseGetFlagResponse(rsp *http.Response) (*GetFlagResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetFlagResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Flag
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 304:
-		break // No content-type
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateFlagResponse parses an HTTP response from a UpdateFlagWithResponse call
-func ParseUpdateFlagResponse(rsp *http.Response) (*UpdateFlagResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateFlagResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			CreatedAt    float32 `json:"createdAt"`
-			CreatedBy    string  `json:"createdBy"`
-			Description  *string `json:"description,omitempty"`
-			Environments map[string]struct {
-				Active        UpdateFlag200JSONResponseBodyEnvironmentsActive        `json:"active"`
-				Fallthrough   UpdateFlag200JSONResponseBody_Environments_Fallthrough `json:"fallthrough"`
-				PausedOutcome struct {
-					Type      UpdateFlag200JSONResponseBodyEnvironmentsPausedOutcomeType `json:"type"`
-					VariantId string                                                     `json:"variantId"`
-				} `json:"pausedOutcome"`
-				Reuse *struct {
-					Active      UpdateFlag200JSONResponseBodyEnvironmentsReuseActive `json:"active"`
-					Environment string                                               `json:"environment"`
-				} `json:"reuse,omitempty"`
-				Revision *float32 `json:"revision,omitempty"`
-				Rules    []struct {
-					Conditions []struct {
-						Cmp        UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmp `json:"cmp"`
-						CmpOptions *struct {
-							IgnoreCase *UpdateFlag200JSONResponseBodyEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-						} `json:"cmpOptions,omitempty"`
-						Lhs UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Lhs  `json:"lhs"`
-						Rhs *UpdateFlag200JSONResponseBody_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-					} `json:"conditions"`
-					Id      string                                                   `json:"id"`
-					Outcome UpdateFlag200JSONResponseBody_Environments_Rules_Outcome `json:"outcome"`
-				} `json:"rules"`
-				Targets *map[string]map[string]map[string][]struct {
-					Note  *string `json:"note,omitempty"`
-					Value string  `json:"value"`
-				} `json:"targets,omitempty"`
-			} `json:"environments"`
-			Id               string                                         `json:"id"`
-			Kind             UpdateFlag200JSONResponseBodyKind              `json:"kind"`
-			MaintainerIds    *[]string                                      `json:"maintainerIds,omitempty"`
-			OwnerId          string                                         `json:"ownerId"`
-			Permanent        *UpdateFlag200JSONResponseBodyPermanent        `json:"permanent,omitempty"`
-			ProjectId        string                                         `json:"projectId"`
-			Revision         float32                                        `json:"revision"`
-			Seed             float32                                        `json:"seed"`
-			SeenInProduction *UpdateFlag200JSONResponseBodySeenInProduction `json:"seenInProduction,omitempty"`
-			Slug             string                                         `json:"slug"`
-			State            UpdateFlag200JSONResponseBodyState             `json:"state"`
-			Tags             *[]string                                      `json:"tags,omitempty"`
-			TypeName         UpdateFlag200JSONResponseBodyTypeName          `json:"typeName"`
-			UpdatedAt        float32                                        `json:"updatedAt"`
-			UpdatedBy        *string                                        `json:"updatedBy,omitempty"`
-			Variants         []struct {
-				Description *string                                       `json:"description,omitempty"`
-				Id          string                                        `json:"id"`
-				Label       *string                                       `json:"label,omitempty"`
-				Value       *UpdateFlag200JSONResponseBody_Variants_Value `json:"value"`
-			} `json:"variants"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 304:
-		break // No content-type
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 409:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListFlagVersionsResponse parses an HTTP response from a ListFlagVersionsWithResponse call
-func ParseListFlagVersionsResponse(rsp *http.Response) (*ListFlagVersionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListFlagVersionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Pagination map[string]interface{} `json:"pagination"`
-			Versions   []struct {
-				ChangedEnvironments []string `json:"changedEnvironments"`
-				CreatedAt           float32  `json:"createdAt"`
-				CreatedBy           *string  `json:"createdBy,omitempty"`
-				Data                struct {
-					Description  *string `json:"description,omitempty"`
-					Environments map[string]struct {
-						Active        ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsActive          `json:"active"`
-						Fallthrough   ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Fallthrough `json:"fallthrough"`
-						PausedOutcome struct {
-							Type      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsPausedOutcomeType `json:"type"`
-							VariantId string                                                                       `json:"variantId"`
-						} `json:"pausedOutcome"`
-						Reuse *struct {
-							Active      ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsReuseActive `json:"active"`
-							Environment string                                                                 `json:"environment"`
-						} `json:"reuse,omitempty"`
-						Revision *float32 `json:"revision,omitempty"`
-						Rules    []struct {
-							Conditions []struct {
-								Cmp        ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmp `json:"cmp"`
-								CmpOptions *struct {
-									IgnoreCase *ListFlagVersions200JSONResponseBodyVersionsDataEnvironmentsRulesConditionsCmpOptionsIgnoreCase `json:"ignoreCase,omitempty"`
-								} `json:"cmpOptions,omitempty"`
-								Lhs ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Lhs  `json:"lhs"`
-								Rhs *ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Conditions_Rhs `json:"rhs,omitempty"`
-							} `json:"conditions"`
-							Id      string                                                                       `json:"id"`
-							Outcome ListFlagVersions200JSONResponseBody_Versions_Data_Environments_Rules_Outcome `json:"outcome"`
-						} `json:"rules"`
-						Targets *map[string]map[string]map[string][]struct {
-							Note  *string `json:"note,omitempty"`
-							Value string  `json:"value"`
-						} `json:"targets,omitempty"`
-					} `json:"environments"`
-					MaintainerIds *[]string                                                 `json:"maintainerIds,omitempty"`
-					Permanent     *ListFlagVersions200JSONResponseBodyVersionsDataPermanent `json:"permanent,omitempty"`
-					Seed          float32                                                   `json:"seed"`
-					State         ListFlagVersions200JSONResponseBodyVersionsDataState      `json:"state"`
-					Tags          *[]string                                                 `json:"tags,omitempty"`
-					Variants      []struct {
-						Description *string                                                           `json:"description,omitempty"`
-						Id          string                                                            `json:"id"`
-						Label       *string                                                           `json:"label,omitempty"`
-						Value       *ListFlagVersions200JSONResponseBody_Versions_Data_Variants_Value `json:"value"`
-					} `json:"variants"`
-				} `json:"data"`
-				FlagId   string  `json:"flagId"`
-				Id       string  `json:"id"`
-				Message  *string `json:"message,omitempty"`
-				Metadata *struct {
-					Creator *struct {
-						Id   string `json:"id"`
-						Name string `json:"name"`
-					} `json:"creator,omitempty"`
-				} `json:"metadata,omitempty"`
-				Revision float32 `json:"revision"`
-			} `json:"versions"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 304:
-		break // No content-type
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListFlagLabelsResponse parses an HTTP response from a ListFlagLabelsWithResponse call
-func ParseListFlagLabelsResponse(rsp *http.Response) (*ListFlagLabelsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListFlagLabelsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Data []struct {
-				AttributeKey string `json:"attributeKey"`
-				EntityKind   string `json:"entityKind"`
-				Label        string `json:"label"`
-				Value        string `json:"value"`
-			} `json:"data"`
-			Pagination struct {
-				Next *string `json:"next"`
-			} `json:"pagination"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListFlagLabelCountsResponse parses an HTTP response from a ListFlagLabelCountsWithResponse call
-func ParseListFlagLabelCountsResponse(rsp *http.Response) (*ListFlagLabelCountsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListFlagLabelCountsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Data []struct {
-				AttributeKey string  `json:"attributeKey"`
-				Count        float32 `json:"count"`
-				EntityKind   string  `json:"entityKind"`
-			} `json:"data"`
-			Pagination struct {
-				Next *string `json:"next"`
-			} `json:"pagination"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 402:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
 		break // No content-type
 
 	}

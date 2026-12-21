@@ -6,9 +6,1896 @@ package vercel
 import (
 	"net/http"
 	"time"
-
-	openapi_types "github.com/oapi-codegen/runtime/types"
 )
+
+// GetBody returns the raw response body bytes
+func (r ListTeamFirewallConfigsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTeamFirewallConfigsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTeamFirewallConfigsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTeamFirewallConfigsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateTeamFirewallConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		BotIdEnabled *UpdateTeamFirewallConfig200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
+		BotIdRoutes  *[]struct {
+			Id     string                                                       `json:"id"`
+			Method UpdateTeamFirewallConfig200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+			Path   string                                                       `json:"path"`
+		} `json:"botIdRoutes,omitempty"`
+		Changes []struct {
+			// Creator Who made the change. Unset on changes recorded without a creator.
+			Creator *struct {
+				// Id The principal's ID; for an integration, its configuration ID.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration creator, when available.
+				Name *string                                                       `json:"name,omitempty"`
+				Type UpdateTeamFirewallConfig200JSONResponseBodyChangesCreatorType `json:"type"`
+			} `json:"creator,omitempty"`
+		} `json:"changes"`
+		Conditions *[]struct {
+			Active         UpdateTeamFirewallConfig200JSONResponseBodyConditionsActive `json:"active"`
+			ConditionGroup []struct {
+				Conditions []struct {
+					Key   *string                                                                                 `json:"key,omitempty"`
+					Neg   *UpdateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsNeg       `json:"neg,omitempty"`
+					Op    UpdateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsOp         `json:"op"`
+					Type  UpdateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsType       `json:"type"`
+					Value *UpdateTeamFirewallConfig200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+				} `json:"conditions"`
+			} `json:"conditionGroup"`
+			Description *string `json:"description,omitempty"`
+			Id          string  `json:"id"`
+			Name        string  `json:"name"`
+		} `json:"conditions,omitempty"`
+		Crs *struct {
+			Gen struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsGenAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsGenActive `json:"active"`
+			} `json:"gen"`
+			Java struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsJavaAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsJavaActive `json:"active"`
+			} `json:"java"`
+			Lfi struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsLfiAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsLfiActive `json:"active"`
+			} `json:"lfi"`
+			Ma struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsMaAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsMaActive `json:"active"`
+			} `json:"ma"`
+			Php struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsPhpAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsPhpActive `json:"active"`
+			} `json:"php"`
+			Rce struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsRceAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsRceActive `json:"active"`
+			} `json:"rce"`
+			Rfi struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsRfiAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsRfiActive `json:"active"`
+			} `json:"rfi"`
+			Sd struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsSdAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsSdActive `json:"active"`
+			} `json:"sd"`
+			Sf struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsSfAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsSfActive `json:"active"`
+			} `json:"sf"`
+			Sqli struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsSqliAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsSqliActive `json:"active"`
+			} `json:"sqli"`
+			Xss struct {
+				Action UpdateTeamFirewallConfig200JSONResponseBodyCrsXssAction `json:"action"`
+				Active UpdateTeamFirewallConfig200JSONResponseBodyCrsXssActive `json:"active"`
+			} `json:"xss"`
+		} `json:"crs,omitempty"`
+		FirewallEnabled UpdateTeamFirewallConfig200JSONResponseBodyFirewallEnabled `json:"firewallEnabled"`
+		Id              string                                                     `json:"id"`
+		Ips             []struct {
+			Action   UpdateTeamFirewallConfig200JSONResponseBodyIpsAction `json:"action"`
+			Hostname string                                               `json:"hostname"`
+			Id       string                                               `json:"id"`
+			Ip       string                                               `json:"ip"`
+			Notes    *string                                              `json:"notes,omitempty"`
+		} `json:"ips"`
+		LogHeaders   *UpdateTeamFirewallConfig200JSONResponseBody_LogHeaders `json:"logHeaders,omitempty"`
+		ManagedRules *struct {
+			AiBots *struct {
+				Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsAction `json:"action,omitempty"`
+				Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsActive  `json:"active"`
+				UpdatedAt *string                                                              `json:"updatedAt,omitempty"`
+				UserId    *string                                                              `json:"userId,omitempty"`
+				Username  *string                                                              `json:"username,omitempty"`
+			} `json:"ai_bots,omitempty"`
+			BotProtection *struct {
+				Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionAction `json:"action,omitempty"`
+				Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionActive  `json:"active"`
+				UpdatedAt *string                                                                     `json:"updatedAt,omitempty"`
+				UserId    *string                                                                     `json:"userId,omitempty"`
+				Username  *string                                                                     `json:"username,omitempty"`
+			} `json:"bot_protection,omitempty"`
+			Owasp *struct {
+				Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspAction `json:"action,omitempty"`
+				Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspActive  `json:"active"`
+				UpdatedAt *string                                                             `json:"updatedAt,omitempty"`
+				UserId    *string                                                             `json:"userId,omitempty"`
+				Username  *string                                                             `json:"username,omitempty"`
+			} `json:"owasp,omitempty"`
+			TrafficSources *struct {
+				Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+				Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesActive  `json:"active"`
+				UpdatedAt *string                                                                      `json:"updatedAt,omitempty"`
+				UserId    *string                                                                      `json:"userId,omitempty"`
+				Username  *string                                                                      `json:"username,omitempty"`
+			} `json:"traffic_sources,omitempty"`
+			VercelRuleset *struct {
+				Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetAction `json:"action,omitempty"`
+				Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetActive  `json:"active"`
+				UpdatedAt *string                                                                     `json:"updatedAt,omitempty"`
+				UserId    *string                                                                     `json:"userId,omitempty"`
+				Username  *string                                                                     `json:"username,omitempty"`
+			} `json:"vercel_ruleset,omitempty"`
+		} `json:"managedRules,omitempty"`
+		OwnerId    string                                                   `json:"ownerId"`
+		ProjectKey string                                                   `json:"projectKey"`
+		Rules      []UpdateTeamFirewallConfig200JSONResponseBody_Rules_Item `json:"rules"`
+		Rulesets   *UpdateTeamFirewallConfig200JSONResponseBody_Rulesets    `json:"rulesets,omitempty"`
+		UpdatedAt  string                                                   `json:"updatedAt"`
+		Version    float32                                                  `json:"version"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateTeamFirewallConfigResponse) GetJSON200() *struct {
+	BotIdEnabled *UpdateTeamFirewallConfig200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
+	BotIdRoutes  *[]struct {
+		Id     string                                                       `json:"id"`
+		Method UpdateTeamFirewallConfig200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+		Path   string                                                       `json:"path"`
+	} `json:"botIdRoutes,omitempty"`
+	Changes []struct {
+		// Creator Who made the change. Unset on changes recorded without a creator.
+		Creator *struct {
+			// Id The principal's ID; for an integration, its configuration ID.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration creator, when available.
+			Name *string                                                       `json:"name,omitempty"`
+			Type UpdateTeamFirewallConfig200JSONResponseBodyChangesCreatorType `json:"type"`
+		} `json:"creator,omitempty"`
+	} `json:"changes"`
+	Conditions *[]struct {
+		Active         UpdateTeamFirewallConfig200JSONResponseBodyConditionsActive `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                                                 `json:"key,omitempty"`
+				Neg   *UpdateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsNeg       `json:"neg,omitempty"`
+				Op    UpdateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsOp         `json:"op"`
+				Type  UpdateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsType       `json:"type"`
+				Value *UpdateTeamFirewallConfig200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description *string `json:"description,omitempty"`
+		Id          string  `json:"id"`
+		Name        string  `json:"name"`
+	} `json:"conditions,omitempty"`
+	Crs *struct {
+		Gen struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsGenAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsGenActive `json:"active"`
+		} `json:"gen"`
+		Java struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsJavaAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsJavaActive `json:"active"`
+		} `json:"java"`
+		Lfi struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsLfiAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsLfiActive `json:"active"`
+		} `json:"lfi"`
+		Ma struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsMaAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsMaActive `json:"active"`
+		} `json:"ma"`
+		Php struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsPhpAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsPhpActive `json:"active"`
+		} `json:"php"`
+		Rce struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsRceAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsRceActive `json:"active"`
+		} `json:"rce"`
+		Rfi struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsRfiAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsRfiActive `json:"active"`
+		} `json:"rfi"`
+		Sd struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsSdAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsSdActive `json:"active"`
+		} `json:"sd"`
+		Sf struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsSfAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsSfActive `json:"active"`
+		} `json:"sf"`
+		Sqli struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsSqliAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsSqliActive `json:"active"`
+		} `json:"sqli"`
+		Xss struct {
+			Action UpdateTeamFirewallConfig200JSONResponseBodyCrsXssAction `json:"action"`
+			Active UpdateTeamFirewallConfig200JSONResponseBodyCrsXssActive `json:"active"`
+		} `json:"xss"`
+	} `json:"crs,omitempty"`
+	FirewallEnabled UpdateTeamFirewallConfig200JSONResponseBodyFirewallEnabled `json:"firewallEnabled"`
+	Id              string                                                     `json:"id"`
+	Ips             []struct {
+		Action   UpdateTeamFirewallConfig200JSONResponseBodyIpsAction `json:"action"`
+		Hostname string                                               `json:"hostname"`
+		Id       string                                               `json:"id"`
+		Ip       string                                               `json:"ip"`
+		Notes    *string                                              `json:"notes,omitempty"`
+	} `json:"ips"`
+	LogHeaders   *UpdateTeamFirewallConfig200JSONResponseBody_LogHeaders `json:"logHeaders,omitempty"`
+	ManagedRules *struct {
+		AiBots *struct {
+			Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsAction `json:"action,omitempty"`
+			Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsActive  `json:"active"`
+			UpdatedAt *string                                                              `json:"updatedAt,omitempty"`
+			UserId    *string                                                              `json:"userId,omitempty"`
+			Username  *string                                                              `json:"username,omitempty"`
+		} `json:"ai_bots,omitempty"`
+		BotProtection *struct {
+			Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionAction `json:"action,omitempty"`
+			Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionActive  `json:"active"`
+			UpdatedAt *string                                                                     `json:"updatedAt,omitempty"`
+			UserId    *string                                                                     `json:"userId,omitempty"`
+			Username  *string                                                                     `json:"username,omitempty"`
+		} `json:"bot_protection,omitempty"`
+		Owasp *struct {
+			Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspAction `json:"action,omitempty"`
+			Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspActive  `json:"active"`
+			UpdatedAt *string                                                             `json:"updatedAt,omitempty"`
+			UserId    *string                                                             `json:"userId,omitempty"`
+			Username  *string                                                             `json:"username,omitempty"`
+		} `json:"owasp,omitempty"`
+		TrafficSources *struct {
+			Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+			Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesActive  `json:"active"`
+			UpdatedAt *string                                                                      `json:"updatedAt,omitempty"`
+			UserId    *string                                                                      `json:"userId,omitempty"`
+			Username  *string                                                                      `json:"username,omitempty"`
+		} `json:"traffic_sources,omitempty"`
+		VercelRuleset *struct {
+			Action    *UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetAction `json:"action,omitempty"`
+			Active    UpdateTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetActive  `json:"active"`
+			UpdatedAt *string                                                                     `json:"updatedAt,omitempty"`
+			UserId    *string                                                                     `json:"userId,omitempty"`
+			Username  *string                                                                     `json:"username,omitempty"`
+		} `json:"vercel_ruleset,omitempty"`
+	} `json:"managedRules,omitempty"`
+	OwnerId    string                                                   `json:"ownerId"`
+	ProjectKey string                                                   `json:"projectKey"`
+	Rules      []UpdateTeamFirewallConfig200JSONResponseBody_Rules_Item `json:"rules"`
+	Rulesets   *UpdateTeamFirewallConfig200JSONResponseBody_Rulesets    `json:"rulesets,omitempty"`
+	UpdatedAt  string                                                   `json:"updatedAt"`
+	Version    float32                                                  `json:"version"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateTeamFirewallConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateTeamFirewallConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateTeamFirewallConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateTeamFirewallConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutTeamFirewallConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Active struct {
+			BotIdEnabled *PutTeamFirewallConfig200JSONResponseBodyActiveBotIdEnabled `json:"botIdEnabled,omitempty"`
+			BotIdRoutes  *[]struct {
+				Id     string                                                          `json:"id"`
+				Method PutTeamFirewallConfig200JSONResponseBodyActiveBotIdRoutesMethod `json:"method"`
+				Path   string                                                          `json:"path"`
+			} `json:"botIdRoutes,omitempty"`
+			Changes []struct {
+				// Creator Who made the change. Unset on changes recorded without a creator.
+				Creator *struct {
+					// Id The principal's ID; for an integration, its configuration ID.
+					Id string `json:"id"`
+
+					// Name The display name of an app or integration creator, when available.
+					Name *string                                                          `json:"name,omitempty"`
+					Type PutTeamFirewallConfig200JSONResponseBodyActiveChangesCreatorType `json:"type"`
+				} `json:"creator,omitempty"`
+			} `json:"changes"`
+			Conditions *[]struct {
+				Active         PutTeamFirewallConfig200JSONResponseBodyActiveConditionsActive `json:"active"`
+				ConditionGroup []struct {
+					Conditions []struct {
+						Key   *string                                                                                     `json:"key,omitempty"`
+						Neg   *PutTeamFirewallConfig200JSONResponseBodyActiveConditionsConditionGroupConditionsNeg        `json:"neg,omitempty"`
+						Op    PutTeamFirewallConfig200JSONResponseBodyActiveConditionsConditionGroupConditionsOp          `json:"op"`
+						Type  PutTeamFirewallConfig200JSONResponseBodyActiveConditionsConditionGroupConditionsType        `json:"type"`
+						Value *PutTeamFirewallConfig200JSONResponseBody_Active_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+					} `json:"conditions"`
+				} `json:"conditionGroup"`
+				Description *string `json:"description,omitempty"`
+				Id          string  `json:"id"`
+				Name        string  `json:"name"`
+			} `json:"conditions,omitempty"`
+			Crs *struct {
+				Gen struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsGenAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsGenActive `json:"active"`
+				} `json:"gen"`
+				Java struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsJavaAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsJavaActive `json:"active"`
+				} `json:"java"`
+				Lfi struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsLfiAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsLfiActive `json:"active"`
+				} `json:"lfi"`
+				Ma struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsMaAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsMaActive `json:"active"`
+				} `json:"ma"`
+				Php struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsPhpAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsPhpActive `json:"active"`
+				} `json:"php"`
+				Rce struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsRceAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsRceActive `json:"active"`
+				} `json:"rce"`
+				Rfi struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsRfiAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsRfiActive `json:"active"`
+				} `json:"rfi"`
+				Sd struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsSdAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsSdActive `json:"active"`
+				} `json:"sd"`
+				Sf struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsSfAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsSfActive `json:"active"`
+				} `json:"sf"`
+				Sqli struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsSqliAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsSqliActive `json:"active"`
+				} `json:"sqli"`
+				Xss struct {
+					Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsXssAction `json:"action"`
+					Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsXssActive `json:"active"`
+				} `json:"xss"`
+			} `json:"crs,omitempty"`
+			FirewallEnabled PutTeamFirewallConfig200JSONResponseBodyActiveFirewallEnabled `json:"firewallEnabled"`
+			Id              string                                                        `json:"id"`
+			Ips             []struct {
+				Action   PutTeamFirewallConfig200JSONResponseBodyActiveIpsAction `json:"action"`
+				Hostname string                                                  `json:"hostname"`
+				Id       string                                                  `json:"id"`
+				Ip       string                                                  `json:"ip"`
+				Notes    *string                                                 `json:"notes,omitempty"`
+			} `json:"ips"`
+			LogHeaders   *PutTeamFirewallConfig200JSONResponseBody_Active_LogHeaders `json:"logHeaders,omitempty"`
+			ManagedRules *struct {
+				AiBots *struct {
+					Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesAiBotsAction `json:"action,omitempty"`
+					Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesAiBotsActive  `json:"active"`
+					UpdatedAt *string                                                                 `json:"updatedAt,omitempty"`
+					UserId    *string                                                                 `json:"userId,omitempty"`
+					Username  *string                                                                 `json:"username,omitempty"`
+				} `json:"ai_bots,omitempty"`
+				BotProtection *struct {
+					Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesBotProtectionAction `json:"action,omitempty"`
+					Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesBotProtectionActive  `json:"active"`
+					UpdatedAt *string                                                                        `json:"updatedAt,omitempty"`
+					UserId    *string                                                                        `json:"userId,omitempty"`
+					Username  *string                                                                        `json:"username,omitempty"`
+				} `json:"bot_protection,omitempty"`
+				Owasp *struct {
+					Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesOwaspAction `json:"action,omitempty"`
+					Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesOwaspActive  `json:"active"`
+					UpdatedAt *string                                                                `json:"updatedAt,omitempty"`
+					UserId    *string                                                                `json:"userId,omitempty"`
+					Username  *string                                                                `json:"username,omitempty"`
+				} `json:"owasp,omitempty"`
+				TrafficSources *struct {
+					Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+					Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesTrafficSourcesActive  `json:"active"`
+					UpdatedAt *string                                                                         `json:"updatedAt,omitempty"`
+					UserId    *string                                                                         `json:"userId,omitempty"`
+					Username  *string                                                                         `json:"username,omitempty"`
+				} `json:"traffic_sources,omitempty"`
+				VercelRuleset *struct {
+					Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesVercelRulesetAction `json:"action,omitempty"`
+					Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesVercelRulesetActive  `json:"active"`
+					UpdatedAt *string                                                                        `json:"updatedAt,omitempty"`
+					UserId    *string                                                                        `json:"userId,omitempty"`
+					Username  *string                                                                        `json:"username,omitempty"`
+				} `json:"vercel_ruleset,omitempty"`
+			} `json:"managedRules,omitempty"`
+			OwnerId    string                                                       `json:"ownerId"`
+			ProjectKey string                                                       `json:"projectKey"`
+			Rules      []PutTeamFirewallConfig200JSONResponseBody_Active_Rules_Item `json:"rules"`
+			Rulesets   *PutTeamFirewallConfig200JSONResponseBody_Active_Rulesets    `json:"rulesets,omitempty"`
+			UpdatedAt  string                                                       `json:"updatedAt"`
+			Version    float32                                                      `json:"version"`
+		} `json:"active"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutTeamFirewallConfigResponse) GetJSON200() *struct {
+	Active struct {
+		BotIdEnabled *PutTeamFirewallConfig200JSONResponseBodyActiveBotIdEnabled `json:"botIdEnabled,omitempty"`
+		BotIdRoutes  *[]struct {
+			Id     string                                                          `json:"id"`
+			Method PutTeamFirewallConfig200JSONResponseBodyActiveBotIdRoutesMethod `json:"method"`
+			Path   string                                                          `json:"path"`
+		} `json:"botIdRoutes,omitempty"`
+		Changes []struct {
+			// Creator Who made the change. Unset on changes recorded without a creator.
+			Creator *struct {
+				// Id The principal's ID; for an integration, its configuration ID.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration creator, when available.
+				Name *string                                                          `json:"name,omitempty"`
+				Type PutTeamFirewallConfig200JSONResponseBodyActiveChangesCreatorType `json:"type"`
+			} `json:"creator,omitempty"`
+		} `json:"changes"`
+		Conditions *[]struct {
+			Active         PutTeamFirewallConfig200JSONResponseBodyActiveConditionsActive `json:"active"`
+			ConditionGroup []struct {
+				Conditions []struct {
+					Key   *string                                                                                     `json:"key,omitempty"`
+					Neg   *PutTeamFirewallConfig200JSONResponseBodyActiveConditionsConditionGroupConditionsNeg        `json:"neg,omitempty"`
+					Op    PutTeamFirewallConfig200JSONResponseBodyActiveConditionsConditionGroupConditionsOp          `json:"op"`
+					Type  PutTeamFirewallConfig200JSONResponseBodyActiveConditionsConditionGroupConditionsType        `json:"type"`
+					Value *PutTeamFirewallConfig200JSONResponseBody_Active_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+				} `json:"conditions"`
+			} `json:"conditionGroup"`
+			Description *string `json:"description,omitempty"`
+			Id          string  `json:"id"`
+			Name        string  `json:"name"`
+		} `json:"conditions,omitempty"`
+		Crs *struct {
+			Gen struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsGenAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsGenActive `json:"active"`
+			} `json:"gen"`
+			Java struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsJavaAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsJavaActive `json:"active"`
+			} `json:"java"`
+			Lfi struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsLfiAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsLfiActive `json:"active"`
+			} `json:"lfi"`
+			Ma struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsMaAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsMaActive `json:"active"`
+			} `json:"ma"`
+			Php struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsPhpAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsPhpActive `json:"active"`
+			} `json:"php"`
+			Rce struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsRceAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsRceActive `json:"active"`
+			} `json:"rce"`
+			Rfi struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsRfiAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsRfiActive `json:"active"`
+			} `json:"rfi"`
+			Sd struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsSdAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsSdActive `json:"active"`
+			} `json:"sd"`
+			Sf struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsSfAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsSfActive `json:"active"`
+			} `json:"sf"`
+			Sqli struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsSqliAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsSqliActive `json:"active"`
+			} `json:"sqli"`
+			Xss struct {
+				Action PutTeamFirewallConfig200JSONResponseBodyActiveCrsXssAction `json:"action"`
+				Active PutTeamFirewallConfig200JSONResponseBodyActiveCrsXssActive `json:"active"`
+			} `json:"xss"`
+		} `json:"crs,omitempty"`
+		FirewallEnabled PutTeamFirewallConfig200JSONResponseBodyActiveFirewallEnabled `json:"firewallEnabled"`
+		Id              string                                                        `json:"id"`
+		Ips             []struct {
+			Action   PutTeamFirewallConfig200JSONResponseBodyActiveIpsAction `json:"action"`
+			Hostname string                                                  `json:"hostname"`
+			Id       string                                                  `json:"id"`
+			Ip       string                                                  `json:"ip"`
+			Notes    *string                                                 `json:"notes,omitempty"`
+		} `json:"ips"`
+		LogHeaders   *PutTeamFirewallConfig200JSONResponseBody_Active_LogHeaders `json:"logHeaders,omitempty"`
+		ManagedRules *struct {
+			AiBots *struct {
+				Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesAiBotsAction `json:"action,omitempty"`
+				Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesAiBotsActive  `json:"active"`
+				UpdatedAt *string                                                                 `json:"updatedAt,omitempty"`
+				UserId    *string                                                                 `json:"userId,omitempty"`
+				Username  *string                                                                 `json:"username,omitempty"`
+			} `json:"ai_bots,omitempty"`
+			BotProtection *struct {
+				Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesBotProtectionAction `json:"action,omitempty"`
+				Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesBotProtectionActive  `json:"active"`
+				UpdatedAt *string                                                                        `json:"updatedAt,omitempty"`
+				UserId    *string                                                                        `json:"userId,omitempty"`
+				Username  *string                                                                        `json:"username,omitempty"`
+			} `json:"bot_protection,omitempty"`
+			Owasp *struct {
+				Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesOwaspAction `json:"action,omitempty"`
+				Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesOwaspActive  `json:"active"`
+				UpdatedAt *string                                                                `json:"updatedAt,omitempty"`
+				UserId    *string                                                                `json:"userId,omitempty"`
+				Username  *string                                                                `json:"username,omitempty"`
+			} `json:"owasp,omitempty"`
+			TrafficSources *struct {
+				Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+				Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesTrafficSourcesActive  `json:"active"`
+				UpdatedAt *string                                                                         `json:"updatedAt,omitempty"`
+				UserId    *string                                                                         `json:"userId,omitempty"`
+				Username  *string                                                                         `json:"username,omitempty"`
+			} `json:"traffic_sources,omitempty"`
+			VercelRuleset *struct {
+				Action    *PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesVercelRulesetAction `json:"action,omitempty"`
+				Active    PutTeamFirewallConfig200JSONResponseBodyActiveManagedRulesVercelRulesetActive  `json:"active"`
+				UpdatedAt *string                                                                        `json:"updatedAt,omitempty"`
+				UserId    *string                                                                        `json:"userId,omitempty"`
+				Username  *string                                                                        `json:"username,omitempty"`
+			} `json:"vercel_ruleset,omitempty"`
+		} `json:"managedRules,omitempty"`
+		OwnerId    string                                                       `json:"ownerId"`
+		ProjectKey string                                                       `json:"projectKey"`
+		Rules      []PutTeamFirewallConfig200JSONResponseBody_Active_Rules_Item `json:"rules"`
+		Rulesets   *PutTeamFirewallConfig200JSONResponseBody_Active_Rulesets    `json:"rulesets,omitempty"`
+		UpdatedAt  string                                                       `json:"updatedAt"`
+		Version    float32                                                      `json:"version"`
+	} `json:"active"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r PutTeamFirewallConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutTeamFirewallConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutTeamFirewallConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutTeamFirewallConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetTeamFirewallConfigProjectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]struct {
+		AvatarDarkModeUrl *string `json:"avatarDarkModeUrl,omitempty"`
+		AvatarUrl         *string `json:"avatarUrl"`
+		Config            *struct {
+			BotIdEnabled *GetTeamFirewallConfigProjects200JSONResponseBodyConfigBotIdEnabled `json:"botIdEnabled,omitempty"`
+			BotIdRoutes  *[]struct {
+				Id     string                                                                  `json:"id"`
+				Method GetTeamFirewallConfigProjects200JSONResponseBodyConfigBotIdRoutesMethod `json:"method"`
+				Path   string                                                                  `json:"path"`
+			} `json:"botIdRoutes,omitempty"`
+			Changes []struct {
+				// Creator Who made the change. Unset on changes recorded without a creator.
+				Creator *struct {
+					// Id The principal's ID; for an integration, its configuration ID.
+					Id string `json:"id"`
+
+					// Name The display name of an app or integration creator, when available.
+					Name *string                                                                  `json:"name,omitempty"`
+					Type GetTeamFirewallConfigProjects200JSONResponseBodyConfigChangesCreatorType `json:"type"`
+				} `json:"creator,omitempty"`
+			} `json:"changes"`
+			Conditions *[]struct {
+				Active         GetTeamFirewallConfigProjects200JSONResponseBodyConfigConditionsActive `json:"active"`
+				ConditionGroup []struct {
+					Conditions []struct {
+						Key   *string                                                                                             `json:"key,omitempty"`
+						Neg   *GetTeamFirewallConfigProjects200JSONResponseBodyConfigConditionsConditionGroupConditionsNeg        `json:"neg,omitempty"`
+						Op    GetTeamFirewallConfigProjects200JSONResponseBodyConfigConditionsConditionGroupConditionsOp          `json:"op"`
+						Type  GetTeamFirewallConfigProjects200JSONResponseBodyConfigConditionsConditionGroupConditionsType        `json:"type"`
+						Value *GetTeamFirewallConfigProjects200JSONResponseBody_Config_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+					} `json:"conditions"`
+				} `json:"conditionGroup"`
+				Description *string `json:"description,omitempty"`
+				Id          string  `json:"id"`
+				Name        string  `json:"name"`
+			} `json:"conditions,omitempty"`
+			Crs *struct {
+				Gen struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsGenAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsGenActive `json:"active"`
+				} `json:"gen"`
+				Java struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsJavaAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsJavaActive `json:"active"`
+				} `json:"java"`
+				Lfi struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsLfiAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsLfiActive `json:"active"`
+				} `json:"lfi"`
+				Ma struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsMaAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsMaActive `json:"active"`
+				} `json:"ma"`
+				Php struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsPhpAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsPhpActive `json:"active"`
+				} `json:"php"`
+				Rce struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsRceAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsRceActive `json:"active"`
+				} `json:"rce"`
+				Rfi struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsRfiAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsRfiActive `json:"active"`
+				} `json:"rfi"`
+				Sd struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSdAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSdActive `json:"active"`
+				} `json:"sd"`
+				Sf struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSfAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSfActive `json:"active"`
+				} `json:"sf"`
+				Sqli struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSqliAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSqliActive `json:"active"`
+				} `json:"sqli"`
+				Xss struct {
+					Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsXssAction `json:"action"`
+					Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsXssActive `json:"active"`
+				} `json:"xss"`
+			} `json:"crs,omitempty"`
+			FirewallEnabled GetTeamFirewallConfigProjects200JSONResponseBodyConfigFirewallEnabled `json:"firewallEnabled"`
+			Id              string                                                                `json:"id"`
+			Ips             []struct {
+				Action   GetTeamFirewallConfigProjects200JSONResponseBodyConfigIpsAction `json:"action"`
+				Hostname string                                                          `json:"hostname"`
+				Id       string                                                          `json:"id"`
+				Ip       string                                                          `json:"ip"`
+				Notes    *string                                                         `json:"notes,omitempty"`
+			} `json:"ips"`
+			LogHeaders   *GetTeamFirewallConfigProjects200JSONResponseBody_Config_LogHeaders `json:"logHeaders,omitempty"`
+			ManagedRules *struct {
+				AiBots *struct {
+					Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesAiBotsAction `json:"action,omitempty"`
+					Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesAiBotsActive  `json:"active"`
+					UpdatedAt *string                                                                         `json:"updatedAt,omitempty"`
+					UserId    *string                                                                         `json:"userId,omitempty"`
+					Username  *string                                                                         `json:"username,omitempty"`
+				} `json:"ai_bots,omitempty"`
+				BotProtection *struct {
+					Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesBotProtectionAction `json:"action,omitempty"`
+					Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesBotProtectionActive  `json:"active"`
+					UpdatedAt *string                                                                                `json:"updatedAt,omitempty"`
+					UserId    *string                                                                                `json:"userId,omitempty"`
+					Username  *string                                                                                `json:"username,omitempty"`
+				} `json:"bot_protection,omitempty"`
+				Owasp *struct {
+					Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesOwaspAction `json:"action,omitempty"`
+					Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesOwaspActive  `json:"active"`
+					UpdatedAt *string                                                                        `json:"updatedAt,omitempty"`
+					UserId    *string                                                                        `json:"userId,omitempty"`
+					Username  *string                                                                        `json:"username,omitempty"`
+				} `json:"owasp,omitempty"`
+				TrafficSources *struct {
+					Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+					Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesTrafficSourcesActive  `json:"active"`
+					UpdatedAt *string                                                                                 `json:"updatedAt,omitempty"`
+					UserId    *string                                                                                 `json:"userId,omitempty"`
+					Username  *string                                                                                 `json:"username,omitempty"`
+				} `json:"traffic_sources,omitempty"`
+				VercelRuleset *struct {
+					Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesVercelRulesetAction `json:"action,omitempty"`
+					Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesVercelRulesetActive  `json:"active"`
+					UpdatedAt *string                                                                                `json:"updatedAt,omitempty"`
+					UserId    *string                                                                                `json:"userId,omitempty"`
+					Username  *string                                                                                `json:"username,omitempty"`
+				} `json:"vercel_ruleset,omitempty"`
+			} `json:"managedRules,omitempty"`
+			OwnerId    string                                                               `json:"ownerId"`
+			ProjectKey string                                                               `json:"projectKey"`
+			Rules      []GetTeamFirewallConfigProjects200JSONResponseBody_Config_Rules_Item `json:"rules"`
+			Rulesets   *GetTeamFirewallConfigProjects200JSONResponseBody_Config_Rulesets    `json:"rulesets,omitempty"`
+			UpdatedAt  string                                                               `json:"updatedAt"`
+			Version    float32                                                              `json:"version"`
+		} `json:"config"`
+		Id   string `json:"id"`
+		Name string `json:"name"`
+		Slug string `json:"slug"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTeamFirewallConfigProjectsResponse) GetJSON200() *map[string]struct {
+	AvatarDarkModeUrl *string `json:"avatarDarkModeUrl,omitempty"`
+	AvatarUrl         *string `json:"avatarUrl"`
+	Config            *struct {
+		BotIdEnabled *GetTeamFirewallConfigProjects200JSONResponseBodyConfigBotIdEnabled `json:"botIdEnabled,omitempty"`
+		BotIdRoutes  *[]struct {
+			Id     string                                                                  `json:"id"`
+			Method GetTeamFirewallConfigProjects200JSONResponseBodyConfigBotIdRoutesMethod `json:"method"`
+			Path   string                                                                  `json:"path"`
+		} `json:"botIdRoutes,omitempty"`
+		Changes []struct {
+			// Creator Who made the change. Unset on changes recorded without a creator.
+			Creator *struct {
+				// Id The principal's ID; for an integration, its configuration ID.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration creator, when available.
+				Name *string                                                                  `json:"name,omitempty"`
+				Type GetTeamFirewallConfigProjects200JSONResponseBodyConfigChangesCreatorType `json:"type"`
+			} `json:"creator,omitempty"`
+		} `json:"changes"`
+		Conditions *[]struct {
+			Active         GetTeamFirewallConfigProjects200JSONResponseBodyConfigConditionsActive `json:"active"`
+			ConditionGroup []struct {
+				Conditions []struct {
+					Key   *string                                                                                             `json:"key,omitempty"`
+					Neg   *GetTeamFirewallConfigProjects200JSONResponseBodyConfigConditionsConditionGroupConditionsNeg        `json:"neg,omitempty"`
+					Op    GetTeamFirewallConfigProjects200JSONResponseBodyConfigConditionsConditionGroupConditionsOp          `json:"op"`
+					Type  GetTeamFirewallConfigProjects200JSONResponseBodyConfigConditionsConditionGroupConditionsType        `json:"type"`
+					Value *GetTeamFirewallConfigProjects200JSONResponseBody_Config_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+				} `json:"conditions"`
+			} `json:"conditionGroup"`
+			Description *string `json:"description,omitempty"`
+			Id          string  `json:"id"`
+			Name        string  `json:"name"`
+		} `json:"conditions,omitempty"`
+		Crs *struct {
+			Gen struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsGenAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsGenActive `json:"active"`
+			} `json:"gen"`
+			Java struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsJavaAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsJavaActive `json:"active"`
+			} `json:"java"`
+			Lfi struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsLfiAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsLfiActive `json:"active"`
+			} `json:"lfi"`
+			Ma struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsMaAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsMaActive `json:"active"`
+			} `json:"ma"`
+			Php struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsPhpAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsPhpActive `json:"active"`
+			} `json:"php"`
+			Rce struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsRceAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsRceActive `json:"active"`
+			} `json:"rce"`
+			Rfi struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsRfiAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsRfiActive `json:"active"`
+			} `json:"rfi"`
+			Sd struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSdAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSdActive `json:"active"`
+			} `json:"sd"`
+			Sf struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSfAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSfActive `json:"active"`
+			} `json:"sf"`
+			Sqli struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSqliAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsSqliActive `json:"active"`
+			} `json:"sqli"`
+			Xss struct {
+				Action GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsXssAction `json:"action"`
+				Active GetTeamFirewallConfigProjects200JSONResponseBodyConfigCrsXssActive `json:"active"`
+			} `json:"xss"`
+		} `json:"crs,omitempty"`
+		FirewallEnabled GetTeamFirewallConfigProjects200JSONResponseBodyConfigFirewallEnabled `json:"firewallEnabled"`
+		Id              string                                                                `json:"id"`
+		Ips             []struct {
+			Action   GetTeamFirewallConfigProjects200JSONResponseBodyConfigIpsAction `json:"action"`
+			Hostname string                                                          `json:"hostname"`
+			Id       string                                                          `json:"id"`
+			Ip       string                                                          `json:"ip"`
+			Notes    *string                                                         `json:"notes,omitempty"`
+		} `json:"ips"`
+		LogHeaders   *GetTeamFirewallConfigProjects200JSONResponseBody_Config_LogHeaders `json:"logHeaders,omitempty"`
+		ManagedRules *struct {
+			AiBots *struct {
+				Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesAiBotsAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesAiBotsActive  `json:"active"`
+				UpdatedAt *string                                                                         `json:"updatedAt,omitempty"`
+				UserId    *string                                                                         `json:"userId,omitempty"`
+				Username  *string                                                                         `json:"username,omitempty"`
+			} `json:"ai_bots,omitempty"`
+			BotProtection *struct {
+				Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesBotProtectionAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesBotProtectionActive  `json:"active"`
+				UpdatedAt *string                                                                                `json:"updatedAt,omitempty"`
+				UserId    *string                                                                                `json:"userId,omitempty"`
+				Username  *string                                                                                `json:"username,omitempty"`
+			} `json:"bot_protection,omitempty"`
+			Owasp *struct {
+				Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesOwaspAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesOwaspActive  `json:"active"`
+				UpdatedAt *string                                                                        `json:"updatedAt,omitempty"`
+				UserId    *string                                                                        `json:"userId,omitempty"`
+				Username  *string                                                                        `json:"username,omitempty"`
+			} `json:"owasp,omitempty"`
+			TrafficSources *struct {
+				Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesTrafficSourcesActive  `json:"active"`
+				UpdatedAt *string                                                                                 `json:"updatedAt,omitempty"`
+				UserId    *string                                                                                 `json:"userId,omitempty"`
+				Username  *string                                                                                 `json:"username,omitempty"`
+			} `json:"traffic_sources,omitempty"`
+			VercelRuleset *struct {
+				Action    *GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesVercelRulesetAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfigProjects200JSONResponseBodyConfigManagedRulesVercelRulesetActive  `json:"active"`
+				UpdatedAt *string                                                                                `json:"updatedAt,omitempty"`
+				UserId    *string                                                                                `json:"userId,omitempty"`
+				Username  *string                                                                                `json:"username,omitempty"`
+			} `json:"vercel_ruleset,omitempty"`
+		} `json:"managedRules,omitempty"`
+		OwnerId    string                                                               `json:"ownerId"`
+		ProjectKey string                                                               `json:"projectKey"`
+		Rules      []GetTeamFirewallConfigProjects200JSONResponseBody_Config_Rules_Item `json:"rules"`
+		Rulesets   *GetTeamFirewallConfigProjects200JSONResponseBody_Config_Rulesets    `json:"rulesets,omitempty"`
+		UpdatedAt  string                                                               `json:"updatedAt"`
+		Version    float32                                                              `json:"version"`
+	} `json:"config"`
+	Id   string `json:"id"`
+	Name string `json:"name"`
+	Slug string `json:"slug"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTeamFirewallConfigProjectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTeamFirewallConfigProjectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTeamFirewallConfigProjectsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTeamFirewallConfigProjectsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteTeamFirewallConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON204 the response for an HTTP 204 `application/json` response
+	JSON204 *string
+}
+
+// GetJSON204 returns the response for an HTTP 204 `application/json` response
+func (r DeleteTeamFirewallConfigResponse) GetJSON204() *string {
+	return r.JSON204
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteTeamFirewallConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteTeamFirewallConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteTeamFirewallConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteTeamFirewallConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetTeamFirewallConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		BotIdEnabled *GetTeamFirewallConfig200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
+		BotIdRoutes  *[]struct {
+			Id     string                                                    `json:"id"`
+			Method GetTeamFirewallConfig200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+			Path   string                                                    `json:"path"`
+		} `json:"botIdRoutes,omitempty"`
+		Changes []struct {
+			// Creator Who made the change. Unset on changes recorded without a creator.
+			Creator *struct {
+				// Id The principal's ID; for an integration, its configuration ID.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration creator, when available.
+				Name *string                                                    `json:"name,omitempty"`
+				Type GetTeamFirewallConfig200JSONResponseBodyChangesCreatorType `json:"type"`
+			} `json:"creator,omitempty"`
+		} `json:"changes"`
+		Conditions *[]struct {
+			Active         GetTeamFirewallConfig200JSONResponseBodyConditionsActive `json:"active"`
+			ConditionGroup []struct {
+				Conditions []struct {
+					Key   *string                                                                              `json:"key,omitempty"`
+					Neg   *GetTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsNeg       `json:"neg,omitempty"`
+					Op    GetTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsOp         `json:"op"`
+					Type  GetTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsType       `json:"type"`
+					Value *GetTeamFirewallConfig200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+				} `json:"conditions"`
+			} `json:"conditionGroup"`
+			Description *string `json:"description,omitempty"`
+			Id          string  `json:"id"`
+			Name        string  `json:"name"`
+		} `json:"conditions,omitempty"`
+		Crs *struct {
+			Gen struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsGenAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsGenActive `json:"active"`
+			} `json:"gen"`
+			Java struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsJavaAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsJavaActive `json:"active"`
+			} `json:"java"`
+			Lfi struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsLfiAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsLfiActive `json:"active"`
+			} `json:"lfi"`
+			Ma struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsMaAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsMaActive `json:"active"`
+			} `json:"ma"`
+			Php struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsPhpAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsPhpActive `json:"active"`
+			} `json:"php"`
+			Rce struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsRceAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsRceActive `json:"active"`
+			} `json:"rce"`
+			Rfi struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsRfiAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsRfiActive `json:"active"`
+			} `json:"rfi"`
+			Sd struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsSdAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsSdActive `json:"active"`
+			} `json:"sd"`
+			Sf struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsSfAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsSfActive `json:"active"`
+			} `json:"sf"`
+			Sqli struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsSqliAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsSqliActive `json:"active"`
+			} `json:"sqli"`
+			Xss struct {
+				Action GetTeamFirewallConfig200JSONResponseBodyCrsXssAction `json:"action"`
+				Active GetTeamFirewallConfig200JSONResponseBodyCrsXssActive `json:"active"`
+			} `json:"xss"`
+		} `json:"crs,omitempty"`
+		FirewallEnabled GetTeamFirewallConfig200JSONResponseBodyFirewallEnabled `json:"firewallEnabled"`
+		Id              string                                                  `json:"id"`
+		Ips             []struct {
+			Action   GetTeamFirewallConfig200JSONResponseBodyIpsAction `json:"action"`
+			Hostname string                                            `json:"hostname"`
+			Id       string                                            `json:"id"`
+			Ip       string                                            `json:"ip"`
+			Notes    *string                                           `json:"notes,omitempty"`
+		} `json:"ips"`
+		LogHeaders   *GetTeamFirewallConfig200JSONResponseBody_LogHeaders `json:"logHeaders,omitempty"`
+		ManagedRules *struct {
+			AiBots *struct {
+				Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsActive  `json:"active"`
+				UpdatedAt *string                                                           `json:"updatedAt,omitempty"`
+				UserId    *string                                                           `json:"userId,omitempty"`
+				Username  *string                                                           `json:"username,omitempty"`
+			} `json:"ai_bots,omitempty"`
+			BotProtection *struct {
+				Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionActive  `json:"active"`
+				UpdatedAt *string                                                                  `json:"updatedAt,omitempty"`
+				UserId    *string                                                                  `json:"userId,omitempty"`
+				Username  *string                                                                  `json:"username,omitempty"`
+			} `json:"bot_protection,omitempty"`
+			Owasp *struct {
+				Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspActive  `json:"active"`
+				UpdatedAt *string                                                          `json:"updatedAt,omitempty"`
+				UserId    *string                                                          `json:"userId,omitempty"`
+				Username  *string                                                          `json:"username,omitempty"`
+			} `json:"owasp,omitempty"`
+			TrafficSources *struct {
+				Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesActive  `json:"active"`
+				UpdatedAt *string                                                                   `json:"updatedAt,omitempty"`
+				UserId    *string                                                                   `json:"userId,omitempty"`
+				Username  *string                                                                   `json:"username,omitempty"`
+			} `json:"traffic_sources,omitempty"`
+			VercelRuleset *struct {
+				Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetAction `json:"action,omitempty"`
+				Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetActive  `json:"active"`
+				UpdatedAt *string                                                                  `json:"updatedAt,omitempty"`
+				UserId    *string                                                                  `json:"userId,omitempty"`
+				Username  *string                                                                  `json:"username,omitempty"`
+			} `json:"vercel_ruleset,omitempty"`
+		} `json:"managedRules,omitempty"`
+		OwnerId    string                                                `json:"ownerId"`
+		ProjectKey string                                                `json:"projectKey"`
+		Rules      []GetTeamFirewallConfig200JSONResponseBody_Rules_Item `json:"rules"`
+		Rulesets   *GetTeamFirewallConfig200JSONResponseBody_Rulesets    `json:"rulesets,omitempty"`
+		UpdatedAt  string                                                `json:"updatedAt"`
+		Version    float32                                               `json:"version"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTeamFirewallConfigResponse) GetJSON200() *struct {
+	BotIdEnabled *GetTeamFirewallConfig200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
+	BotIdRoutes  *[]struct {
+		Id     string                                                    `json:"id"`
+		Method GetTeamFirewallConfig200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+		Path   string                                                    `json:"path"`
+	} `json:"botIdRoutes,omitempty"`
+	Changes []struct {
+		// Creator Who made the change. Unset on changes recorded without a creator.
+		Creator *struct {
+			// Id The principal's ID; for an integration, its configuration ID.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration creator, when available.
+			Name *string                                                    `json:"name,omitempty"`
+			Type GetTeamFirewallConfig200JSONResponseBodyChangesCreatorType `json:"type"`
+		} `json:"creator,omitempty"`
+	} `json:"changes"`
+	Conditions *[]struct {
+		Active         GetTeamFirewallConfig200JSONResponseBodyConditionsActive `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                                              `json:"key,omitempty"`
+				Neg   *GetTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsNeg       `json:"neg,omitempty"`
+				Op    GetTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsOp         `json:"op"`
+				Type  GetTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsType       `json:"type"`
+				Value *GetTeamFirewallConfig200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description *string `json:"description,omitempty"`
+		Id          string  `json:"id"`
+		Name        string  `json:"name"`
+	} `json:"conditions,omitempty"`
+	Crs *struct {
+		Gen struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsGenAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsGenActive `json:"active"`
+		} `json:"gen"`
+		Java struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsJavaAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsJavaActive `json:"active"`
+		} `json:"java"`
+		Lfi struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsLfiAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsLfiActive `json:"active"`
+		} `json:"lfi"`
+		Ma struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsMaAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsMaActive `json:"active"`
+		} `json:"ma"`
+		Php struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsPhpAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsPhpActive `json:"active"`
+		} `json:"php"`
+		Rce struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsRceAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsRceActive `json:"active"`
+		} `json:"rce"`
+		Rfi struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsRfiAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsRfiActive `json:"active"`
+		} `json:"rfi"`
+		Sd struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsSdAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsSdActive `json:"active"`
+		} `json:"sd"`
+		Sf struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsSfAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsSfActive `json:"active"`
+		} `json:"sf"`
+		Sqli struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsSqliAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsSqliActive `json:"active"`
+		} `json:"sqli"`
+		Xss struct {
+			Action GetTeamFirewallConfig200JSONResponseBodyCrsXssAction `json:"action"`
+			Active GetTeamFirewallConfig200JSONResponseBodyCrsXssActive `json:"active"`
+		} `json:"xss"`
+	} `json:"crs,omitempty"`
+	FirewallEnabled GetTeamFirewallConfig200JSONResponseBodyFirewallEnabled `json:"firewallEnabled"`
+	Id              string                                                  `json:"id"`
+	Ips             []struct {
+		Action   GetTeamFirewallConfig200JSONResponseBodyIpsAction `json:"action"`
+		Hostname string                                            `json:"hostname"`
+		Id       string                                            `json:"id"`
+		Ip       string                                            `json:"ip"`
+		Notes    *string                                           `json:"notes,omitempty"`
+	} `json:"ips"`
+	LogHeaders   *GetTeamFirewallConfig200JSONResponseBody_LogHeaders `json:"logHeaders,omitempty"`
+	ManagedRules *struct {
+		AiBots *struct {
+			Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsAction `json:"action,omitempty"`
+			Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsActive  `json:"active"`
+			UpdatedAt *string                                                           `json:"updatedAt,omitempty"`
+			UserId    *string                                                           `json:"userId,omitempty"`
+			Username  *string                                                           `json:"username,omitempty"`
+		} `json:"ai_bots,omitempty"`
+		BotProtection *struct {
+			Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionAction `json:"action,omitempty"`
+			Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionActive  `json:"active"`
+			UpdatedAt *string                                                                  `json:"updatedAt,omitempty"`
+			UserId    *string                                                                  `json:"userId,omitempty"`
+			Username  *string                                                                  `json:"username,omitempty"`
+		} `json:"bot_protection,omitempty"`
+		Owasp *struct {
+			Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspAction `json:"action,omitempty"`
+			Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspActive  `json:"active"`
+			UpdatedAt *string                                                          `json:"updatedAt,omitempty"`
+			UserId    *string                                                          `json:"userId,omitempty"`
+			Username  *string                                                          `json:"username,omitempty"`
+		} `json:"owasp,omitempty"`
+		TrafficSources *struct {
+			Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+			Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesActive  `json:"active"`
+			UpdatedAt *string                                                                   `json:"updatedAt,omitempty"`
+			UserId    *string                                                                   `json:"userId,omitempty"`
+			Username  *string                                                                   `json:"username,omitempty"`
+		} `json:"traffic_sources,omitempty"`
+		VercelRuleset *struct {
+			Action    *GetTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetAction `json:"action,omitempty"`
+			Active    GetTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetActive  `json:"active"`
+			UpdatedAt *string                                                                  `json:"updatedAt,omitempty"`
+			UserId    *string                                                                  `json:"userId,omitempty"`
+			Username  *string                                                                  `json:"username,omitempty"`
+		} `json:"vercel_ruleset,omitempty"`
+	} `json:"managedRules,omitempty"`
+	OwnerId    string                                                `json:"ownerId"`
+	ProjectKey string                                                `json:"projectKey"`
+	Rules      []GetTeamFirewallConfig200JSONResponseBody_Rules_Item `json:"rules"`
+	Rulesets   *GetTeamFirewallConfig200JSONResponseBody_Rulesets    `json:"rulesets,omitempty"`
+	UpdatedAt  string                                                `json:"updatedAt"`
+	Version    float32                                               `json:"version"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTeamFirewallConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTeamFirewallConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTeamFirewallConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTeamFirewallConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ModifyTeamFirewallConfigDraftResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		BotIdEnabled *ModifyTeamFirewallConfigDraft200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
+		BotIdRoutes  *[]struct {
+			Id     string                                                            `json:"id"`
+			Method ModifyTeamFirewallConfigDraft200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+			Path   string                                                            `json:"path"`
+		} `json:"botIdRoutes,omitempty"`
+		Changes []struct {
+			// Creator Who made the change. Unset on changes recorded without a creator.
+			Creator *struct {
+				// Id The principal's ID; for an integration, its configuration ID.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration creator, when available.
+				Name *string                                                            `json:"name,omitempty"`
+				Type ModifyTeamFirewallConfigDraft200JSONResponseBodyChangesCreatorType `json:"type"`
+			} `json:"creator,omitempty"`
+		} `json:"changes"`
+		Conditions *[]struct {
+			Active         ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsActive `json:"active"`
+			ConditionGroup []struct {
+				Conditions []struct {
+					Key   *string                                                                                      `json:"key,omitempty"`
+					Neg   *ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsNeg       `json:"neg,omitempty"`
+					Op    ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsOp         `json:"op"`
+					Type  ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsType       `json:"type"`
+					Value *ModifyTeamFirewallConfigDraft200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+				} `json:"conditions"`
+			} `json:"conditionGroup"`
+			Description *string `json:"description,omitempty"`
+			Id          string  `json:"id"`
+			Name        string  `json:"name"`
+		} `json:"conditions,omitempty"`
+		Crs *struct {
+			Gen struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsGenAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsGenActive `json:"active"`
+			} `json:"gen"`
+			Java struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsJavaAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsJavaActive `json:"active"`
+			} `json:"java"`
+			Lfi struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsLfiAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsLfiActive `json:"active"`
+			} `json:"lfi"`
+			Ma struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsMaAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsMaActive `json:"active"`
+			} `json:"ma"`
+			Php struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsPhpAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsPhpActive `json:"active"`
+			} `json:"php"`
+			Rce struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsRceAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsRceActive `json:"active"`
+			} `json:"rce"`
+			Rfi struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsRfiAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsRfiActive `json:"active"`
+			} `json:"rfi"`
+			Sd struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSdAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSdActive `json:"active"`
+			} `json:"sd"`
+			Sf struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSfAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSfActive `json:"active"`
+			} `json:"sf"`
+			Sqli struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSqliAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSqliActive `json:"active"`
+			} `json:"sqli"`
+			Xss struct {
+				Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsXssAction `json:"action"`
+				Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsXssActive `json:"active"`
+			} `json:"xss"`
+		} `json:"crs,omitempty"`
+		FirewallEnabled ModifyTeamFirewallConfigDraft200JSONResponseBodyFirewallEnabled `json:"firewallEnabled"`
+		Id              string                                                          `json:"id"`
+		Ips             []struct {
+			Action   ModifyTeamFirewallConfigDraft200JSONResponseBodyIpsAction `json:"action"`
+			Hostname string                                                    `json:"hostname"`
+			Id       string                                                    `json:"id"`
+			Ip       string                                                    `json:"ip"`
+			Notes    *string                                                   `json:"notes,omitempty"`
+		} `json:"ips"`
+		LogHeaders   *ModifyTeamFirewallConfigDraft200JSONResponseBody_LogHeaders `json:"logHeaders,omitempty"`
+		ManagedRules *struct {
+			AiBots *struct {
+				Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesAiBotsAction `json:"action,omitempty"`
+				Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesAiBotsActive  `json:"active"`
+				UpdatedAt *string                                                                   `json:"updatedAt,omitempty"`
+				UserId    *string                                                                   `json:"userId,omitempty"`
+				Username  *string                                                                   `json:"username,omitempty"`
+			} `json:"ai_bots,omitempty"`
+			BotProtection *struct {
+				Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesBotProtectionAction `json:"action,omitempty"`
+				Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesBotProtectionActive  `json:"active"`
+				UpdatedAt *string                                                                          `json:"updatedAt,omitempty"`
+				UserId    *string                                                                          `json:"userId,omitempty"`
+				Username  *string                                                                          `json:"username,omitempty"`
+			} `json:"bot_protection,omitempty"`
+			Owasp *struct {
+				Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesOwaspAction `json:"action,omitempty"`
+				Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesOwaspActive  `json:"active"`
+				UpdatedAt *string                                                                  `json:"updatedAt,omitempty"`
+				UserId    *string                                                                  `json:"userId,omitempty"`
+				Username  *string                                                                  `json:"username,omitempty"`
+			} `json:"owasp,omitempty"`
+			TrafficSources *struct {
+				Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+				Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesTrafficSourcesActive  `json:"active"`
+				UpdatedAt *string                                                                           `json:"updatedAt,omitempty"`
+				UserId    *string                                                                           `json:"userId,omitempty"`
+				Username  *string                                                                           `json:"username,omitempty"`
+			} `json:"traffic_sources,omitempty"`
+			VercelRuleset *struct {
+				Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesVercelRulesetAction `json:"action,omitempty"`
+				Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesVercelRulesetActive  `json:"active"`
+				UpdatedAt *string                                                                          `json:"updatedAt,omitempty"`
+				UserId    *string                                                                          `json:"userId,omitempty"`
+				Username  *string                                                                          `json:"username,omitempty"`
+			} `json:"vercel_ruleset,omitempty"`
+		} `json:"managedRules,omitempty"`
+		OwnerId    string                                                        `json:"ownerId"`
+		ProjectKey string                                                        `json:"projectKey"`
+		Rules      []ModifyTeamFirewallConfigDraft200JSONResponseBody_Rules_Item `json:"rules"`
+		Rulesets   *ModifyTeamFirewallConfigDraft200JSONResponseBody_Rulesets    `json:"rulesets,omitempty"`
+		UpdatedAt  string                                                        `json:"updatedAt"`
+		Version    float32                                                       `json:"version"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ModifyTeamFirewallConfigDraftResponse) GetJSON200() *struct {
+	BotIdEnabled *ModifyTeamFirewallConfigDraft200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
+	BotIdRoutes  *[]struct {
+		Id     string                                                            `json:"id"`
+		Method ModifyTeamFirewallConfigDraft200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+		Path   string                                                            `json:"path"`
+	} `json:"botIdRoutes,omitempty"`
+	Changes []struct {
+		// Creator Who made the change. Unset on changes recorded without a creator.
+		Creator *struct {
+			// Id The principal's ID; for an integration, its configuration ID.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration creator, when available.
+			Name *string                                                            `json:"name,omitempty"`
+			Type ModifyTeamFirewallConfigDraft200JSONResponseBodyChangesCreatorType `json:"type"`
+		} `json:"creator,omitempty"`
+	} `json:"changes"`
+	Conditions *[]struct {
+		Active         ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsActive `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                                                      `json:"key,omitempty"`
+				Neg   *ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsNeg       `json:"neg,omitempty"`
+				Op    ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsOp         `json:"op"`
+				Type  ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsType       `json:"type"`
+				Value *ModifyTeamFirewallConfigDraft200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description *string `json:"description,omitempty"`
+		Id          string  `json:"id"`
+		Name        string  `json:"name"`
+	} `json:"conditions,omitempty"`
+	Crs *struct {
+		Gen struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsGenAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsGenActive `json:"active"`
+		} `json:"gen"`
+		Java struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsJavaAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsJavaActive `json:"active"`
+		} `json:"java"`
+		Lfi struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsLfiAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsLfiActive `json:"active"`
+		} `json:"lfi"`
+		Ma struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsMaAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsMaActive `json:"active"`
+		} `json:"ma"`
+		Php struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsPhpAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsPhpActive `json:"active"`
+		} `json:"php"`
+		Rce struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsRceAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsRceActive `json:"active"`
+		} `json:"rce"`
+		Rfi struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsRfiAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsRfiActive `json:"active"`
+		} `json:"rfi"`
+		Sd struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSdAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSdActive `json:"active"`
+		} `json:"sd"`
+		Sf struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSfAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSfActive `json:"active"`
+		} `json:"sf"`
+		Sqli struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSqliAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsSqliActive `json:"active"`
+		} `json:"sqli"`
+		Xss struct {
+			Action ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsXssAction `json:"action"`
+			Active ModifyTeamFirewallConfigDraft200JSONResponseBodyCrsXssActive `json:"active"`
+		} `json:"xss"`
+	} `json:"crs,omitempty"`
+	FirewallEnabled ModifyTeamFirewallConfigDraft200JSONResponseBodyFirewallEnabled `json:"firewallEnabled"`
+	Id              string                                                          `json:"id"`
+	Ips             []struct {
+		Action   ModifyTeamFirewallConfigDraft200JSONResponseBodyIpsAction `json:"action"`
+		Hostname string                                                    `json:"hostname"`
+		Id       string                                                    `json:"id"`
+		Ip       string                                                    `json:"ip"`
+		Notes    *string                                                   `json:"notes,omitempty"`
+	} `json:"ips"`
+	LogHeaders   *ModifyTeamFirewallConfigDraft200JSONResponseBody_LogHeaders `json:"logHeaders,omitempty"`
+	ManagedRules *struct {
+		AiBots *struct {
+			Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesAiBotsAction `json:"action,omitempty"`
+			Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesAiBotsActive  `json:"active"`
+			UpdatedAt *string                                                                   `json:"updatedAt,omitempty"`
+			UserId    *string                                                                   `json:"userId,omitempty"`
+			Username  *string                                                                   `json:"username,omitempty"`
+		} `json:"ai_bots,omitempty"`
+		BotProtection *struct {
+			Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesBotProtectionAction `json:"action,omitempty"`
+			Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesBotProtectionActive  `json:"active"`
+			UpdatedAt *string                                                                          `json:"updatedAt,omitempty"`
+			UserId    *string                                                                          `json:"userId,omitempty"`
+			Username  *string                                                                          `json:"username,omitempty"`
+		} `json:"bot_protection,omitempty"`
+		Owasp *struct {
+			Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesOwaspAction `json:"action,omitempty"`
+			Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesOwaspActive  `json:"active"`
+			UpdatedAt *string                                                                  `json:"updatedAt,omitempty"`
+			UserId    *string                                                                  `json:"userId,omitempty"`
+			Username  *string                                                                  `json:"username,omitempty"`
+		} `json:"owasp,omitempty"`
+		TrafficSources *struct {
+			Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+			Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesTrafficSourcesActive  `json:"active"`
+			UpdatedAt *string                                                                           `json:"updatedAt,omitempty"`
+			UserId    *string                                                                           `json:"userId,omitempty"`
+			Username  *string                                                                           `json:"username,omitempty"`
+		} `json:"traffic_sources,omitempty"`
+		VercelRuleset *struct {
+			Action    *ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesVercelRulesetAction `json:"action,omitempty"`
+			Active    ModifyTeamFirewallConfigDraft200JSONResponseBodyManagedRulesVercelRulesetActive  `json:"active"`
+			UpdatedAt *string                                                                          `json:"updatedAt,omitempty"`
+			UserId    *string                                                                          `json:"userId,omitempty"`
+			Username  *string                                                                          `json:"username,omitempty"`
+		} `json:"vercel_ruleset,omitempty"`
+	} `json:"managedRules,omitempty"`
+	OwnerId    string                                                        `json:"ownerId"`
+	ProjectKey string                                                        `json:"projectKey"`
+	Rules      []ModifyTeamFirewallConfigDraft200JSONResponseBody_Rules_Item `json:"rules"`
+	Rulesets   *ModifyTeamFirewallConfigDraft200JSONResponseBody_Rulesets    `json:"rulesets,omitempty"`
+	UpdatedAt  string                                                        `json:"updatedAt"`
+	Version    float32                                                       `json:"version"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ModifyTeamFirewallConfigDraftResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ModifyTeamFirewallConfigDraftResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ModifyTeamFirewallConfigDraftResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ModifyTeamFirewallConfigDraftResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ActivateTeamFirewallConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		BotIdEnabled *ActivateTeamFirewallConfig200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
+		BotIdRoutes  *[]struct {
+			Id     string                                                         `json:"id"`
+			Method ActivateTeamFirewallConfig200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+			Path   string                                                         `json:"path"`
+		} `json:"botIdRoutes,omitempty"`
+		Changes []struct {
+			// Creator Who made the change. Unset on changes recorded without a creator.
+			Creator *struct {
+				// Id The principal's ID; for an integration, its configuration ID.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration creator, when available.
+				Name *string                                                         `json:"name,omitempty"`
+				Type ActivateTeamFirewallConfig200JSONResponseBodyChangesCreatorType `json:"type"`
+			} `json:"creator,omitempty"`
+		} `json:"changes"`
+		Conditions *[]struct {
+			Active         ActivateTeamFirewallConfig200JSONResponseBodyConditionsActive `json:"active"`
+			ConditionGroup []struct {
+				Conditions []struct {
+					Key   *string                                                                                   `json:"key,omitempty"`
+					Neg   *ActivateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsNeg       `json:"neg,omitempty"`
+					Op    ActivateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsOp         `json:"op"`
+					Type  ActivateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsType       `json:"type"`
+					Value *ActivateTeamFirewallConfig200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+				} `json:"conditions"`
+			} `json:"conditionGroup"`
+			Description *string `json:"description,omitempty"`
+			Id          string  `json:"id"`
+			Name        string  `json:"name"`
+		} `json:"conditions,omitempty"`
+		Crs *struct {
+			Gen struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsGenAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsGenActive `json:"active"`
+			} `json:"gen"`
+			Java struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsJavaAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsJavaActive `json:"active"`
+			} `json:"java"`
+			Lfi struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsLfiAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsLfiActive `json:"active"`
+			} `json:"lfi"`
+			Ma struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsMaAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsMaActive `json:"active"`
+			} `json:"ma"`
+			Php struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsPhpAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsPhpActive `json:"active"`
+			} `json:"php"`
+			Rce struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsRceAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsRceActive `json:"active"`
+			} `json:"rce"`
+			Rfi struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsRfiAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsRfiActive `json:"active"`
+			} `json:"rfi"`
+			Sd struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsSdAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsSdActive `json:"active"`
+			} `json:"sd"`
+			Sf struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsSfAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsSfActive `json:"active"`
+			} `json:"sf"`
+			Sqli struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsSqliAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsSqliActive `json:"active"`
+			} `json:"sqli"`
+			Xss struct {
+				Action ActivateTeamFirewallConfig200JSONResponseBodyCrsXssAction `json:"action"`
+				Active ActivateTeamFirewallConfig200JSONResponseBodyCrsXssActive `json:"active"`
+			} `json:"xss"`
+		} `json:"crs,omitempty"`
+		FirewallEnabled ActivateTeamFirewallConfig200JSONResponseBodyFirewallEnabled `json:"firewallEnabled"`
+		Id              string                                                       `json:"id"`
+		Ips             []struct {
+			Action   ActivateTeamFirewallConfig200JSONResponseBodyIpsAction `json:"action"`
+			Hostname string                                                 `json:"hostname"`
+			Id       string                                                 `json:"id"`
+			Ip       string                                                 `json:"ip"`
+			Notes    *string                                                `json:"notes,omitempty"`
+		} `json:"ips"`
+		LogHeaders   *ActivateTeamFirewallConfig200JSONResponseBody_LogHeaders `json:"logHeaders,omitempty"`
+		ManagedRules *struct {
+			AiBots *struct {
+				Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsAction `json:"action,omitempty"`
+				Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsActive  `json:"active"`
+				UpdatedAt *string                                                                `json:"updatedAt,omitempty"`
+				UserId    *string                                                                `json:"userId,omitempty"`
+				Username  *string                                                                `json:"username,omitempty"`
+			} `json:"ai_bots,omitempty"`
+			BotProtection *struct {
+				Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionAction `json:"action,omitempty"`
+				Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionActive  `json:"active"`
+				UpdatedAt *string                                                                       `json:"updatedAt,omitempty"`
+				UserId    *string                                                                       `json:"userId,omitempty"`
+				Username  *string                                                                       `json:"username,omitempty"`
+			} `json:"bot_protection,omitempty"`
+			Owasp *struct {
+				Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspAction `json:"action,omitempty"`
+				Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspActive  `json:"active"`
+				UpdatedAt *string                                                               `json:"updatedAt,omitempty"`
+				UserId    *string                                                               `json:"userId,omitempty"`
+				Username  *string                                                               `json:"username,omitempty"`
+			} `json:"owasp,omitempty"`
+			TrafficSources *struct {
+				Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+				Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesActive  `json:"active"`
+				UpdatedAt *string                                                                        `json:"updatedAt,omitempty"`
+				UserId    *string                                                                        `json:"userId,omitempty"`
+				Username  *string                                                                        `json:"username,omitempty"`
+			} `json:"traffic_sources,omitempty"`
+			VercelRuleset *struct {
+				Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetAction `json:"action,omitempty"`
+				Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetActive  `json:"active"`
+				UpdatedAt *string                                                                       `json:"updatedAt,omitempty"`
+				UserId    *string                                                                       `json:"userId,omitempty"`
+				Username  *string                                                                       `json:"username,omitempty"`
+			} `json:"vercel_ruleset,omitempty"`
+		} `json:"managedRules,omitempty"`
+		OwnerId    string                                                     `json:"ownerId"`
+		ProjectKey string                                                     `json:"projectKey"`
+		Rules      []ActivateTeamFirewallConfig200JSONResponseBody_Rules_Item `json:"rules"`
+		Rulesets   *ActivateTeamFirewallConfig200JSONResponseBody_Rulesets    `json:"rulesets,omitempty"`
+		UpdatedAt  string                                                     `json:"updatedAt"`
+		Version    float32                                                    `json:"version"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ActivateTeamFirewallConfigResponse) GetJSON200() *struct {
+	BotIdEnabled *ActivateTeamFirewallConfig200JSONResponseBodyBotIdEnabled `json:"botIdEnabled,omitempty"`
+	BotIdRoutes  *[]struct {
+		Id     string                                                         `json:"id"`
+		Method ActivateTeamFirewallConfig200JSONResponseBodyBotIdRoutesMethod `json:"method"`
+		Path   string                                                         `json:"path"`
+	} `json:"botIdRoutes,omitempty"`
+	Changes []struct {
+		// Creator Who made the change. Unset on changes recorded without a creator.
+		Creator *struct {
+			// Id The principal's ID; for an integration, its configuration ID.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration creator, when available.
+			Name *string                                                         `json:"name,omitempty"`
+			Type ActivateTeamFirewallConfig200JSONResponseBodyChangesCreatorType `json:"type"`
+		} `json:"creator,omitempty"`
+	} `json:"changes"`
+	Conditions *[]struct {
+		Active         ActivateTeamFirewallConfig200JSONResponseBodyConditionsActive `json:"active"`
+		ConditionGroup []struct {
+			Conditions []struct {
+				Key   *string                                                                                   `json:"key,omitempty"`
+				Neg   *ActivateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsNeg       `json:"neg,omitempty"`
+				Op    ActivateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsOp         `json:"op"`
+				Type  ActivateTeamFirewallConfig200JSONResponseBodyConditionsConditionGroupConditionsType       `json:"type"`
+				Value *ActivateTeamFirewallConfig200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value `json:"value,omitempty"`
+			} `json:"conditions"`
+		} `json:"conditionGroup"`
+		Description *string `json:"description,omitempty"`
+		Id          string  `json:"id"`
+		Name        string  `json:"name"`
+	} `json:"conditions,omitempty"`
+	Crs *struct {
+		Gen struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsGenAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsGenActive `json:"active"`
+		} `json:"gen"`
+		Java struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsJavaAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsJavaActive `json:"active"`
+		} `json:"java"`
+		Lfi struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsLfiAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsLfiActive `json:"active"`
+		} `json:"lfi"`
+		Ma struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsMaAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsMaActive `json:"active"`
+		} `json:"ma"`
+		Php struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsPhpAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsPhpActive `json:"active"`
+		} `json:"php"`
+		Rce struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsRceAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsRceActive `json:"active"`
+		} `json:"rce"`
+		Rfi struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsRfiAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsRfiActive `json:"active"`
+		} `json:"rfi"`
+		Sd struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsSdAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsSdActive `json:"active"`
+		} `json:"sd"`
+		Sf struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsSfAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsSfActive `json:"active"`
+		} `json:"sf"`
+		Sqli struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsSqliAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsSqliActive `json:"active"`
+		} `json:"sqli"`
+		Xss struct {
+			Action ActivateTeamFirewallConfig200JSONResponseBodyCrsXssAction `json:"action"`
+			Active ActivateTeamFirewallConfig200JSONResponseBodyCrsXssActive `json:"active"`
+		} `json:"xss"`
+	} `json:"crs,omitempty"`
+	FirewallEnabled ActivateTeamFirewallConfig200JSONResponseBodyFirewallEnabled `json:"firewallEnabled"`
+	Id              string                                                       `json:"id"`
+	Ips             []struct {
+		Action   ActivateTeamFirewallConfig200JSONResponseBodyIpsAction `json:"action"`
+		Hostname string                                                 `json:"hostname"`
+		Id       string                                                 `json:"id"`
+		Ip       string                                                 `json:"ip"`
+		Notes    *string                                                `json:"notes,omitempty"`
+	} `json:"ips"`
+	LogHeaders   *ActivateTeamFirewallConfig200JSONResponseBody_LogHeaders `json:"logHeaders,omitempty"`
+	ManagedRules *struct {
+		AiBots *struct {
+			Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsAction `json:"action,omitempty"`
+			Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesAiBotsActive  `json:"active"`
+			UpdatedAt *string                                                                `json:"updatedAt,omitempty"`
+			UserId    *string                                                                `json:"userId,omitempty"`
+			Username  *string                                                                `json:"username,omitempty"`
+		} `json:"ai_bots,omitempty"`
+		BotProtection *struct {
+			Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionAction `json:"action,omitempty"`
+			Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesBotProtectionActive  `json:"active"`
+			UpdatedAt *string                                                                       `json:"updatedAt,omitempty"`
+			UserId    *string                                                                       `json:"userId,omitempty"`
+			Username  *string                                                                       `json:"username,omitempty"`
+		} `json:"bot_protection,omitempty"`
+		Owasp *struct {
+			Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspAction `json:"action,omitempty"`
+			Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesOwaspActive  `json:"active"`
+			UpdatedAt *string                                                               `json:"updatedAt,omitempty"`
+			UserId    *string                                                               `json:"userId,omitempty"`
+			Username  *string                                                               `json:"username,omitempty"`
+		} `json:"owasp,omitempty"`
+		TrafficSources *struct {
+			Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesAction `json:"action,omitempty"`
+			Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesTrafficSourcesActive  `json:"active"`
+			UpdatedAt *string                                                                        `json:"updatedAt,omitempty"`
+			UserId    *string                                                                        `json:"userId,omitempty"`
+			Username  *string                                                                        `json:"username,omitempty"`
+		} `json:"traffic_sources,omitempty"`
+		VercelRuleset *struct {
+			Action    *ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetAction `json:"action,omitempty"`
+			Active    ActivateTeamFirewallConfig200JSONResponseBodyManagedRulesVercelRulesetActive  `json:"active"`
+			UpdatedAt *string                                                                       `json:"updatedAt,omitempty"`
+			UserId    *string                                                                       `json:"userId,omitempty"`
+			Username  *string                                                                       `json:"username,omitempty"`
+		} `json:"vercel_ruleset,omitempty"`
+	} `json:"managedRules,omitempty"`
+	OwnerId    string                                                     `json:"ownerId"`
+	ProjectKey string                                                     `json:"projectKey"`
+	Rules      []ActivateTeamFirewallConfig200JSONResponseBody_Rules_Item `json:"rules"`
+	Rulesets   *ActivateTeamFirewallConfig200JSONResponseBody_Rulesets    `json:"rulesets,omitempty"`
+	UpdatedAt  string                                                     `json:"updatedAt"`
+	Version    float32                                                    `json:"version"`
+} {
+	return r.JSON200
+}
 
 // GetBody returns the raw response body bytes
 func (r ActivateTeamFirewallConfigResponse) GetBody() []byte {
@@ -7165,6 +9052,9 @@ type CreateProjectResponse struct {
 
 		// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 		DefaultResourceConfig struct {
+			BuildMachine *struct {
+				Architecture *CreateProject200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+			} `json:"buildMachine,omitempty"`
 			BuildMachineElasticLastUpdated *float32                                                                        `json:"buildMachineElasticLastUpdated,omitempty"`
 			BuildMachineElasticReason      *CreateProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 			BuildMachineElasticTransition  *struct {
@@ -8416,6 +10306,9 @@ type CreateProjectResponse struct {
 
 		// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 		ResourceConfig struct {
+			BuildMachine *struct {
+				Architecture *CreateProject200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+			} `json:"buildMachine,omitempty"`
 			BuildMachineElasticLastUpdated *float32                                                                 `json:"buildMachineElasticLastUpdated,omitempty"`
 			BuildMachineElasticReason      *CreateProject200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 			BuildMachineElasticTransition  *struct {
@@ -8973,6 +10866,9 @@ func (r CreateProjectResponse) GetJSON200() *struct {
 
 	// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	DefaultResourceConfig struct {
+		BuildMachine *struct {
+			Architecture *CreateProject200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+		} `json:"buildMachine,omitempty"`
 		BuildMachineElasticLastUpdated *float32                                                                        `json:"buildMachineElasticLastUpdated,omitempty"`
 		BuildMachineElasticReason      *CreateProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 		BuildMachineElasticTransition  *struct {
@@ -10224,6 +12120,9 @@ func (r CreateProjectResponse) GetJSON200() *struct {
 
 	// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	ResourceConfig struct {
+		BuildMachine *struct {
+			Architecture *CreateProject200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+		} `json:"buildMachine,omitempty"`
 		BuildMachineElasticLastUpdated *float32                                                                 `json:"buildMachineElasticLastUpdated,omitempty"`
 		BuildMachineElasticReason      *CreateProject200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 		BuildMachineElasticTransition  *struct {
@@ -18105,1963 +20004,6 @@ type GetAuthTokenResponse struct {
 func (r GetAuthTokenResponse) GetJSON200() *struct {
 	// Token Authentication token metadata.
 	Token AuthToken `json:"token"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetAuthTokenResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetAuthTokenResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetAuthTokenResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetAuthTokenResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListDeploymentFilesResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]FileTree
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListDeploymentFilesResponse) GetJSON200() *[]FileTree {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ListDeploymentFilesResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListDeploymentFilesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListDeploymentFilesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListDeploymentFilesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteDomainResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Uid string `json:"uid"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DeleteDomainResponse) GetJSON200() *struct {
-	Uid string `json:"uid"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteDomainResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteDomainResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteDomainResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteDomainResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetDomainConfigResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// AcceptedChallenges Which challenge types the domain can use for issuing certs.
-		AcceptedChallenges []GetDomainConfig200JSONResponseBodyAcceptedChallenges `json:"acceptedChallenges"`
-
-		// ConfiguredBy How we see the domain's configuration. - `CNAME`: Domain has a CNAME pointing to Vercel. - `A`: Domain's A record is resolving to Vercel. - `http`: Domain is resolving to Vercel but may be behind a Proxy. - `dns-01`: Domain is not resolving to Vercel but dns-01 challenge is enabled. - `null`: Domain is not resolving to Vercel.
-		ConfiguredBy *GetDomainConfig200JSONResponseBodyConfiguredBy `json:"configuredBy"`
-
-		// Misconfigured Whether or not the domain is configured AND we can automatically generate a TLS certificate.
-		Misconfigured GetDomainConfig200JSONResponseBodyMisconfigured `json:"misconfigured"`
-
-		// RecommendedCNAME Recommended CNAMEs for the domain. rank=1 is the preferred value to use.
-		RecommendedCNAME []struct {
-			Rank  float32 `json:"rank"`
-			Value string  `json:"value"`
-		} `json:"recommendedCNAME"`
-
-		// RecommendedIPv4 Recommended IPv4s for the domain. rank=1 is the preferred value(s) to use. Only using 1 ip value is acceptable.
-		RecommendedIPv4 []struct {
-			Rank  float32  `json:"rank"`
-			Value []string `json:"value"`
-		} `json:"recommendedIPv4"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetDomainConfigResponse) GetJSON200() *struct {
-	// AcceptedChallenges Which challenge types the domain can use for issuing certs.
-	AcceptedChallenges []GetDomainConfig200JSONResponseBodyAcceptedChallenges `json:"acceptedChallenges"`
-
-	// ConfiguredBy How we see the domain's configuration. - `CNAME`: Domain has a CNAME pointing to Vercel. - `A`: Domain's A record is resolving to Vercel. - `http`: Domain is resolving to Vercel but may be behind a Proxy. - `dns-01`: Domain is not resolving to Vercel but dns-01 challenge is enabled. - `null`: Domain is not resolving to Vercel.
-	ConfiguredBy *GetDomainConfig200JSONResponseBodyConfiguredBy `json:"configuredBy"`
-
-	// Misconfigured Whether or not the domain is configured AND we can automatically generate a TLS certificate.
-	Misconfigured GetDomainConfig200JSONResponseBodyMisconfigured `json:"misconfigured"`
-
-	// RecommendedCNAME Recommended CNAMEs for the domain. rank=1 is the preferred value to use.
-	RecommendedCNAME []struct {
-		Rank  float32 `json:"rank"`
-		Value string  `json:"value"`
-	} `json:"recommendedCNAME"`
-
-	// RecommendedIPv4 Recommended IPv4s for the domain. rank=1 is the preferred value(s) to use. Only using 1 ip value is acceptable.
-	RecommendedIPv4 []struct {
-		Rank  float32  `json:"rank"`
-		Value []string `json:"value"`
-	} `json:"recommendedIPv4"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetDomainConfigResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetDomainConfigResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetDomainConfigResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetDomainConfigResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListAuthTokensResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ListAuthTokens200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListAuthTokensResponse) GetJSON200() *ListAuthTokens200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ListAuthTokensResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListAuthTokensResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListAuthTokensResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListAuthTokensResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetDeploymentsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Deployments []struct {
-			AliasAssigned *GetDeployments200JSONResponseBody_Deployments_AliasAssigned `json:"aliasAssigned,omitempty"`
-
-			// AliasError An error object in case aliasing of the deployment failed.
-			AliasError *struct {
-				Code    string `json:"code"`
-				Message string `json:"message"`
-			} `json:"aliasError,omitempty"`
-
-			// Attribution Commit attribution metadata
-			Attribution *struct {
-				// CommitMeta Commit metadata from the git commit author
-				CommitMeta *struct {
-					// Email Email from git commit author
-					Email *string `json:"email,omitempty"`
-
-					// IsVerified Whether the commit was signed/verified (GitHub only, others return undefined)
-					IsVerified *GetDeployments200JSONResponseBodyDeploymentsAttributionCommitMetaIsVerified `json:"isVerified,omitempty"`
-
-					// Name Name from git commit author
-					Name *string `json:"name,omitempty"`
-				} `json:"commitMeta,omitempty"`
-
-				// GitUser Git provider user associated with the commit author email (only set if resolved)
-				GitUser *struct {
-					Id GetDeployments200JSONResponseBody_Deployments_Attribution_GitUser_Id `json:"id"`
-
-					// Login Git provider username/login
-					Login string `json:"login"`
-
-					// Provider The git provider (github, gitlab, bitbucket)
-					Provider *string `json:"provider,omitempty"`
-
-					// Type User type
-					Type *string `json:"type,omitempty"`
-				} `json:"gitUser,omitempty"`
-
-				// VercelUser Vercel user linked to the git provider account (only set if resolved)
-				VercelUser *struct {
-					// Id Vercel user ID
-					Id string `json:"id"`
-
-					// TeamRoles Team roles at time of deployment
-					TeamRoles *[]string `json:"teamRoles,omitempty"`
-
-					// Username Vercel username
-					Username string `json:"username"`
-				} `json:"vercelUser,omitempty"`
-			} `json:"attribution,omitempty"`
-
-			// BuildingAt Timestamp of when the deployment started building at.
-			//
-			// Example: 1609492210000
-			BuildingAt *float32 `json:"buildingAt,omitempty"`
-
-			// Checks Detailed information about v2 deployment checks. Includes information about blocked workflows in the deployment lifecycle.
-			Checks *struct {
-				DeploymentAlias struct {
-					CompletedAt *float32                                                               `json:"completedAt,omitempty"`
-					StartedAt   float32                                                                `json:"startedAt"`
-					State       GetDeployments200JSONResponseBodyDeploymentsChecksDeploymentAliasState `json:"state"`
-				} `json:"deployment-alias"`
-			} `json:"checks,omitempty"`
-
-			// ChecksConclusion Conclusion for checks
-			ChecksConclusion *GetDeployments200JSONResponseBodyDeploymentsChecksConclusion `json:"checksConclusion,omitempty"`
-
-			// ChecksState State of all registered checks
-			ChecksState *GetDeployments200JSONResponseBodyDeploymentsChecksState `json:"checksState,omitempty"`
-
-			// ConnectBuildsEnabled The flag saying if Secure Compute network is used for builds
-			ConnectBuildsEnabled *GetDeployments200JSONResponseBodyDeploymentsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-
-			// ConnectConfigurationId The ID of Secure Compute network used for this deployment
-			ConnectConfigurationId *string `json:"connectConfigurationId,omitempty"`
-
-			// Created Timestamp of when the deployment got created.
-			//
-			// Example: 1609492210000
-			Created   float32 `json:"created"`
-			CreatedAt float32 `json:"createdAt"`
-
-			// Creator Metadata information of the deployment creator.
-			Creator struct {
-				// Email The email address of the user.
-				//
-				// Example: example@example.com
-				Email *string `json:"email,omitempty"`
-
-				// GithubLogin The GitHub login of the user.
-				//
-				// Example: johndoe
-				GithubLogin *string `json:"githubLogin,omitempty"`
-
-				// GitlabLogin The GitLab login of the user.
-				//
-				// Example: johndoe
-				GitlabLogin *string `json:"gitlabLogin,omitempty"`
-
-				// Name The display name of an app or integration creator. Not set for users; use `username`.
-				//
-				// Example: Vercel CLI
-				Name *string `json:"name,omitempty"`
-
-				// Type Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal attribution was recorded).
-				Type *GetDeployments200JSONResponseBodyDeploymentsCreatorType `json:"type,omitempty"`
-
-				// Uid Stable creator id across principal types. This may be a user ID, an app ID, an integration configuration ID, or `system`.
-				//
-				// Example: eLrCnEgbKhsHyfbiNR7E8496
-				Uid string `json:"uid"`
-
-				// Username The username of the user.
-				//
-				// Example: johndoe
-				Username *string `json:"username,omitempty"`
-			} `json:"creator"`
-
-			// CustomEnvironment The custom environment used for this deployment, if any
-			CustomEnvironment *struct {
-				Id   string  `json:"id"`
-				Slug *string `json:"slug,omitempty"`
-			} `json:"customEnvironment,omitempty"`
-
-			// DefaultRoute The default route that should be used for screenshots and links if configured with microfrontends.
-			//
-			// Example: /docs
-			DefaultRoute *string `json:"defaultRoute,omitempty"`
-
-			// Deleted Timestamp of when the deployment got deleted.
-			//
-			// Example: 1609492210000
-			Deleted *float32 `json:"deleted,omitempty"`
-
-			// ErrorCode Error code when the deployment is in an error state.
-			//
-			// Example: BUILD_FAILED
-			ErrorCode *string `json:"errorCode,omitempty"`
-
-			// ErrorMessage Error message when the deployment is in an canceled or error state.
-			//
-			// Example: The Deployment has been canceled because this project was not affected
-			ErrorMessage *string `json:"errorMessage,omitempty"`
-
-			// Expiration The expiration configured by the project retention policy
-			Expiration *float32                                                 `json:"expiration,omitempty"`
-			GitSource  *GetDeployments200JSONResponseBody_Deployments_GitSource `json:"gitSource,omitempty"`
-
-			// Id The unique identifier of the deployment. Same value as `uid`.
-			//
-			// Example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa
-			Id string `json:"id"`
-
-			// InspectorUrl Vercel URL to inspect the deployment.
-			//
-			// Example: https://vercel.com/acme/nextjs/J1hXN00qjUeoYfpEEf7dnDtpSiVq
-			InspectorUrl *string `json:"inspectorUrl"`
-
-			// IsRollbackCandidate Deployment can be used for instant rollback
-			IsRollbackCandidate *GetDeployments200JSONResponseBodyDeploymentsIsRollbackCandidate `json:"isRollbackCandidate,omitempty"`
-			ManualProvisioning  *struct {
-				// CompletedAt Timestamp when manual provisioning completed
-				CompletedAt *float32 `json:"completedAt,omitempty"`
-
-				// State Current provisioning state
-				State GetDeployments200JSONResponseBodyDeploymentsManualProvisioningState `json:"state"`
-			} `json:"manualProvisioning,omitempty"`
-
-			// Meta Metadata information from the Git provider.
-			Meta *map[string]string `json:"meta,omitempty"`
-
-			// Name The name of the deployment.
-			//
-			// Example: docs
-			Name string `json:"name"`
-
-			// OomReport Indicates if the deployment encountered an out-of-memory error.
-			//
-			// Example: out-of-memory
-			OomReport *GetDeployments200JSONResponseBodyDeploymentsOomReport `json:"oomReport,omitempty"`
-
-			// OwnerId The unique ID of the user or team the deployment belongs to.
-			//
-			// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
-			OwnerId string `json:"ownerId"`
-
-			// PassiveConnectConfigurationId The ID of Secure Compute network used for this deployment's passive functions
-			PassiveConnectConfigurationId *string `json:"passiveConnectConfigurationId,omitempty"`
-
-			// Platform Metadata about the source platform that triggered the deployment.
-			Platform *struct {
-				// Creator The user on the external platform who triggered the deployment.
-				Creator struct {
-					// Avatar URL of the platform user's avatar image.
-					Avatar *string `json:"avatar,omitempty"`
-
-					// Name Display name of the platform user.
-					Name string `json:"name"`
-				} `json:"creator"`
-
-				// Meta Arbitrary key-value metadata provided by the platform.
-				Meta *map[string]string `json:"meta,omitempty"`
-
-				// Origin Reference back to the entity on the platform that initiated the deployment.
-				Origin struct {
-					// Type Whether the value is an opaque identifier or a URL.
-					Type GetDeployments200JSONResponseBodyDeploymentsPlatformOriginType `json:"type"`
-
-					// Value The identifier or URL pointing to the originating entity.
-					Value string `json:"value"`
-				} `json:"origin"`
-
-				// Source The external platform that created the deployment (e.g. its display name).
-				Source struct {
-					// Name Display name of the platform.
-					Name string `json:"name"`
-				} `json:"source"`
-			} `json:"platform,omitempty"`
-			Prebuilt *GetDeployments200JSONResponseBodyDeploymentsPrebuilt `json:"prebuilt,omitempty"`
-
-			// ProjectId The project ID of the deployment
-			ProjectId string `json:"projectId"`
-
-			// ProjectSettings The project settings which was used for this deployment
-			ProjectSettings *struct {
-				BuildCommand                  *string                                                                                   `json:"buildCommand,omitempty"`
-				CommandForIgnoringBuildStep   *string                                                                                   `json:"commandForIgnoringBuildStep,omitempty"`
-				CreatedAt                     *float32                                                                                  `json:"createdAt,omitempty"`
-				CustomerSupportCodeVisibility *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsCustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
-				DevCommand                    *string                                                                                   `json:"devCommand,omitempty"`
-				Framework                     *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsFramework                     `json:"framework,omitempty"`
-
-				// GitComments Since June '23
-				GitComments *struct {
-					// OnCommit Whether the Vercel bot should comment on commits
-					OnCommit GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitCommentsOnCommit `json:"onCommit"`
-
-					// OnPullRequest Whether the Vercel bot should comment on PRs
-					OnPullRequest GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitCommentsOnPullRequest `json:"onPullRequest"`
-				} `json:"gitComments,omitempty"`
-				GitForkProtection               *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitForkProtection               `json:"gitForkProtection,omitempty"`
-				GitLFS                          *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitLFS                          `json:"gitLFS,omitempty"`
-				InstallCommand                  *string                                                                                     `json:"installCommand,omitempty"`
-				NodeVersion                     *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsNodeVersion                     `json:"nodeVersion,omitempty"`
-				OutputDirectory                 *string                                                                                     `json:"outputDirectory,omitempty"`
-				RootDirectory                   *string                                                                                     `json:"rootDirectory,omitempty"`
-				SkipGitConnectDuringLink        *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSkipGitConnectDuringLink        `json:"skipGitConnectDuringLink,omitempty"`
-				SourceFilesOutsideRootDirectory *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
-				SpeedInsights                   *struct {
-					CanceledAt *float32 `json:"canceledAt,omitempty"`
-
-					// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
-					DataReceivedAt *float32                                                                         `json:"dataReceivedAt,omitempty"`
-					DisabledAt     *float32                                                                         `json:"disabledAt,omitempty"`
-					EnabledAt      *float32                                                                         `json:"enabledAt,omitempty"`
-					HasData        *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSpeedInsightsHasData `json:"hasData,omitempty"`
-					Id             string                                                                           `json:"id"`
-					PaidAt         *float32                                                                         `json:"paidAt,omitempty"`
-				} `json:"speedInsights,omitempty"`
-
-				// VercelFlags Vercel Flags activation metadata copied from the project at deployment creation.
-				VercelFlags *struct {
-					EnabledAt *float32 `json:"enabledAt,omitempty"`
-				} `json:"vercelFlags,omitempty"`
-				WebAnalytics *struct {
-					CanceledAt *float32                                                                        `json:"canceledAt,omitempty"`
-					DisabledAt *float32                                                                        `json:"disabledAt,omitempty"`
-					EnabledAt  *float32                                                                        `json:"enabledAt,omitempty"`
-					HasData    *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsWebAnalyticsHasData `json:"hasData,omitempty"`
-					Id         string                                                                          `json:"id"`
-				} `json:"webAnalytics,omitempty"`
-			} `json:"projectSettings,omitempty"`
-
-			// ProposedExpiration The expiration proposed to replace the existing expiration
-			ProposedExpiration *float32 `json:"proposedExpiration,omitempty"`
-
-			// Ready Timestamp of when the deployment got ready.
-			//
-			// Example: 1609492210000
-			Ready *float32 `json:"ready,omitempty"`
-
-			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-			//
-			// Example: READY
-			ReadyState GetDeployments200JSONResponseBodyDeploymentsReadyState `json:"readyState"`
-
-			// ReadySubstate The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
-			ReadySubstate *GetDeployments200JSONResponseBodyDeploymentsReadySubstate `json:"readySubstate,omitempty"`
-
-			// SeatBlock NSNB Blocked metadata
-			SeatBlock *struct {
-				// BlockCode The NSNB decision code for the seat block. TODO: We should consolidate block types.
-				BlockCode GetDeployments200JSONResponseBodyDeploymentsSeatBlockBlockCode `json:"blockCode"`
-
-				// GitProvider The git provider type associated with gitUserId.
-				GitProvider *GetDeployments200JSONResponseBodyDeploymentsSeatBlockGitProvider  `json:"gitProvider,omitempty"`
-				GitUserId   *GetDeployments200JSONResponseBody_Deployments_SeatBlock_GitUserId `json:"gitUserId,omitempty"`
-
-				// IsVerified Determines if the user was verified during the block. In the git integration case, the commit sender was the author.
-				IsVerified *GetDeployments200JSONResponseBodyDeploymentsSeatBlockIsVerified `json:"isVerified,omitempty"`
-
-				// UserId The blocked vercel user ID.
-				UserId *string `json:"userId,omitempty"`
-			} `json:"seatBlock,omitempty"`
-
-			// SoftDeletedByRetention Optional flag to indicate if the deployment was soft deleted by retention policy.
-			//
-			// Example: true
-			SoftDeletedByRetention *GetDeployments200JSONResponseBodyDeploymentsSoftDeletedByRetention `json:"softDeletedByRetention,omitempty"`
-
-			// Source The source of the deployment.
-			//
-			// Example: cli
-			Source *GetDeployments200JSONResponseBodyDeploymentsSource `json:"source,omitempty"`
-
-			// State In which state is the deployment.
-			//
-			// Example: READY
-			State *GetDeployments200JSONResponseBodyDeploymentsState `json:"state,omitempty"`
-
-			// Target On which environment has the deployment been deployed to.
-			//
-			// Example: production
-			Target *GetDeployments200JSONResponseBodyDeploymentsTarget `json:"target,omitempty"`
-
-			// Team The team the deployment belongs to.
-			Team struct {
-				Avatar *string `json:"avatar,omitempty"`
-				Id     string  `json:"id"`
-				Name   string  `json:"name"`
-				Slug   string  `json:"slug"`
-			} `json:"team"`
-
-			// Type The type of the deployment.
-			//
-			// Example: LAMBDAS
-			Type GetDeployments200JSONResponseBodyDeploymentsType `json:"type"`
-
-			// Uid The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID.
-			//
-			// Example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa
-			Uid string `json:"uid"`
-
-			// Undeleted Timestamp of when the deployment was undeleted.
-			//
-			// Example: 1609492210000
-			Undeleted *float32 `json:"undeleted,omitempty"`
-
-			// Url The URL of the deployment.
-			//
-			// Example: docs-9jaeg38me.vercel.app
-			Url string `json:"url"`
-		} `json:"deployments"`
-
-		// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
-		Pagination Pagination `json:"pagination"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetDeploymentsResponse) GetJSON200() *struct {
-	Deployments []struct {
-		AliasAssigned *GetDeployments200JSONResponseBody_Deployments_AliasAssigned `json:"aliasAssigned,omitempty"`
-
-		// AliasError An error object in case aliasing of the deployment failed.
-		AliasError *struct {
-			Code    string `json:"code"`
-			Message string `json:"message"`
-		} `json:"aliasError,omitempty"`
-
-		// Attribution Commit attribution metadata
-		Attribution *struct {
-			// CommitMeta Commit metadata from the git commit author
-			CommitMeta *struct {
-				// Email Email from git commit author
-				Email *string `json:"email,omitempty"`
-
-				// IsVerified Whether the commit was signed/verified (GitHub only, others return undefined)
-				IsVerified *GetDeployments200JSONResponseBodyDeploymentsAttributionCommitMetaIsVerified `json:"isVerified,omitempty"`
-
-				// Name Name from git commit author
-				Name *string `json:"name,omitempty"`
-			} `json:"commitMeta,omitempty"`
-
-			// GitUser Git provider user associated with the commit author email (only set if resolved)
-			GitUser *struct {
-				Id GetDeployments200JSONResponseBody_Deployments_Attribution_GitUser_Id `json:"id"`
-
-				// Login Git provider username/login
-				Login string `json:"login"`
-
-				// Provider The git provider (github, gitlab, bitbucket)
-				Provider *string `json:"provider,omitempty"`
-
-				// Type User type
-				Type *string `json:"type,omitempty"`
-			} `json:"gitUser,omitempty"`
-
-			// VercelUser Vercel user linked to the git provider account (only set if resolved)
-			VercelUser *struct {
-				// Id Vercel user ID
-				Id string `json:"id"`
-
-				// TeamRoles Team roles at time of deployment
-				TeamRoles *[]string `json:"teamRoles,omitempty"`
-
-				// Username Vercel username
-				Username string `json:"username"`
-			} `json:"vercelUser,omitempty"`
-		} `json:"attribution,omitempty"`
-
-		// BuildingAt Timestamp of when the deployment started building at.
-		//
-		// Example: 1609492210000
-		BuildingAt *float32 `json:"buildingAt,omitempty"`
-
-		// Checks Detailed information about v2 deployment checks. Includes information about blocked workflows in the deployment lifecycle.
-		Checks *struct {
-			DeploymentAlias struct {
-				CompletedAt *float32                                                               `json:"completedAt,omitempty"`
-				StartedAt   float32                                                                `json:"startedAt"`
-				State       GetDeployments200JSONResponseBodyDeploymentsChecksDeploymentAliasState `json:"state"`
-			} `json:"deployment-alias"`
-		} `json:"checks,omitempty"`
-
-		// ChecksConclusion Conclusion for checks
-		ChecksConclusion *GetDeployments200JSONResponseBodyDeploymentsChecksConclusion `json:"checksConclusion,omitempty"`
-
-		// ChecksState State of all registered checks
-		ChecksState *GetDeployments200JSONResponseBodyDeploymentsChecksState `json:"checksState,omitempty"`
-
-		// ConnectBuildsEnabled The flag saying if Secure Compute network is used for builds
-		ConnectBuildsEnabled *GetDeployments200JSONResponseBodyDeploymentsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-
-		// ConnectConfigurationId The ID of Secure Compute network used for this deployment
-		ConnectConfigurationId *string `json:"connectConfigurationId,omitempty"`
-
-		// Created Timestamp of when the deployment got created.
-		//
-		// Example: 1609492210000
-		Created   float32 `json:"created"`
-		CreatedAt float32 `json:"createdAt"`
-
-		// Creator Metadata information of the deployment creator.
-		Creator struct {
-			// Email The email address of the user.
-			//
-			// Example: example@example.com
-			Email *string `json:"email,omitempty"`
-
-			// GithubLogin The GitHub login of the user.
-			//
-			// Example: johndoe
-			GithubLogin *string `json:"githubLogin,omitempty"`
-
-			// GitlabLogin The GitLab login of the user.
-			//
-			// Example: johndoe
-			GitlabLogin *string `json:"gitlabLogin,omitempty"`
-
-			// Name The display name of an app or integration creator. Not set for users; use `username`.
-			//
-			// Example: Vercel CLI
-			Name *string `json:"name,omitempty"`
-
-			// Type Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal attribution was recorded).
-			Type *GetDeployments200JSONResponseBodyDeploymentsCreatorType `json:"type,omitempty"`
-
-			// Uid Stable creator id across principal types. This may be a user ID, an app ID, an integration configuration ID, or `system`.
-			//
-			// Example: eLrCnEgbKhsHyfbiNR7E8496
-			Uid string `json:"uid"`
-
-			// Username The username of the user.
-			//
-			// Example: johndoe
-			Username *string `json:"username,omitempty"`
-		} `json:"creator"`
-
-		// CustomEnvironment The custom environment used for this deployment, if any
-		CustomEnvironment *struct {
-			Id   string  `json:"id"`
-			Slug *string `json:"slug,omitempty"`
-		} `json:"customEnvironment,omitempty"`
-
-		// DefaultRoute The default route that should be used for screenshots and links if configured with microfrontends.
-		//
-		// Example: /docs
-		DefaultRoute *string `json:"defaultRoute,omitempty"`
-
-		// Deleted Timestamp of when the deployment got deleted.
-		//
-		// Example: 1609492210000
-		Deleted *float32 `json:"deleted,omitempty"`
-
-		// ErrorCode Error code when the deployment is in an error state.
-		//
-		// Example: BUILD_FAILED
-		ErrorCode *string `json:"errorCode,omitempty"`
-
-		// ErrorMessage Error message when the deployment is in an canceled or error state.
-		//
-		// Example: The Deployment has been canceled because this project was not affected
-		ErrorMessage *string `json:"errorMessage,omitempty"`
-
-		// Expiration The expiration configured by the project retention policy
-		Expiration *float32                                                 `json:"expiration,omitempty"`
-		GitSource  *GetDeployments200JSONResponseBody_Deployments_GitSource `json:"gitSource,omitempty"`
-
-		// Id The unique identifier of the deployment. Same value as `uid`.
-		//
-		// Example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa
-		Id string `json:"id"`
-
-		// InspectorUrl Vercel URL to inspect the deployment.
-		//
-		// Example: https://vercel.com/acme/nextjs/J1hXN00qjUeoYfpEEf7dnDtpSiVq
-		InspectorUrl *string `json:"inspectorUrl"`
-
-		// IsRollbackCandidate Deployment can be used for instant rollback
-		IsRollbackCandidate *GetDeployments200JSONResponseBodyDeploymentsIsRollbackCandidate `json:"isRollbackCandidate,omitempty"`
-		ManualProvisioning  *struct {
-			// CompletedAt Timestamp when manual provisioning completed
-			CompletedAt *float32 `json:"completedAt,omitempty"`
-
-			// State Current provisioning state
-			State GetDeployments200JSONResponseBodyDeploymentsManualProvisioningState `json:"state"`
-		} `json:"manualProvisioning,omitempty"`
-
-		// Meta Metadata information from the Git provider.
-		Meta *map[string]string `json:"meta,omitempty"`
-
-		// Name The name of the deployment.
-		//
-		// Example: docs
-		Name string `json:"name"`
-
-		// OomReport Indicates if the deployment encountered an out-of-memory error.
-		//
-		// Example: out-of-memory
-		OomReport *GetDeployments200JSONResponseBodyDeploymentsOomReport `json:"oomReport,omitempty"`
-
-		// OwnerId The unique ID of the user or team the deployment belongs to.
-		//
-		// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
-		OwnerId string `json:"ownerId"`
-
-		// PassiveConnectConfigurationId The ID of Secure Compute network used for this deployment's passive functions
-		PassiveConnectConfigurationId *string `json:"passiveConnectConfigurationId,omitempty"`
-
-		// Platform Metadata about the source platform that triggered the deployment.
-		Platform *struct {
-			// Creator The user on the external platform who triggered the deployment.
-			Creator struct {
-				// Avatar URL of the platform user's avatar image.
-				Avatar *string `json:"avatar,omitempty"`
-
-				// Name Display name of the platform user.
-				Name string `json:"name"`
-			} `json:"creator"`
-
-			// Meta Arbitrary key-value metadata provided by the platform.
-			Meta *map[string]string `json:"meta,omitempty"`
-
-			// Origin Reference back to the entity on the platform that initiated the deployment.
-			Origin struct {
-				// Type Whether the value is an opaque identifier or a URL.
-				Type GetDeployments200JSONResponseBodyDeploymentsPlatformOriginType `json:"type"`
-
-				// Value The identifier or URL pointing to the originating entity.
-				Value string `json:"value"`
-			} `json:"origin"`
-
-			// Source The external platform that created the deployment (e.g. its display name).
-			Source struct {
-				// Name Display name of the platform.
-				Name string `json:"name"`
-			} `json:"source"`
-		} `json:"platform,omitempty"`
-		Prebuilt *GetDeployments200JSONResponseBodyDeploymentsPrebuilt `json:"prebuilt,omitempty"`
-
-		// ProjectId The project ID of the deployment
-		ProjectId string `json:"projectId"`
-
-		// ProjectSettings The project settings which was used for this deployment
-		ProjectSettings *struct {
-			BuildCommand                  *string                                                                                   `json:"buildCommand,omitempty"`
-			CommandForIgnoringBuildStep   *string                                                                                   `json:"commandForIgnoringBuildStep,omitempty"`
-			CreatedAt                     *float32                                                                                  `json:"createdAt,omitempty"`
-			CustomerSupportCodeVisibility *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsCustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
-			DevCommand                    *string                                                                                   `json:"devCommand,omitempty"`
-			Framework                     *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsFramework                     `json:"framework,omitempty"`
-
-			// GitComments Since June '23
-			GitComments *struct {
-				// OnCommit Whether the Vercel bot should comment on commits
-				OnCommit GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitCommentsOnCommit `json:"onCommit"`
-
-				// OnPullRequest Whether the Vercel bot should comment on PRs
-				OnPullRequest GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitCommentsOnPullRequest `json:"onPullRequest"`
-			} `json:"gitComments,omitempty"`
-			GitForkProtection               *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitForkProtection               `json:"gitForkProtection,omitempty"`
-			GitLFS                          *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitLFS                          `json:"gitLFS,omitempty"`
-			InstallCommand                  *string                                                                                     `json:"installCommand,omitempty"`
-			NodeVersion                     *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsNodeVersion                     `json:"nodeVersion,omitempty"`
-			OutputDirectory                 *string                                                                                     `json:"outputDirectory,omitempty"`
-			RootDirectory                   *string                                                                                     `json:"rootDirectory,omitempty"`
-			SkipGitConnectDuringLink        *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSkipGitConnectDuringLink        `json:"skipGitConnectDuringLink,omitempty"`
-			SourceFilesOutsideRootDirectory *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
-			SpeedInsights                   *struct {
-				CanceledAt *float32 `json:"canceledAt,omitempty"`
-
-				// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
-				DataReceivedAt *float32                                                                         `json:"dataReceivedAt,omitempty"`
-				DisabledAt     *float32                                                                         `json:"disabledAt,omitempty"`
-				EnabledAt      *float32                                                                         `json:"enabledAt,omitempty"`
-				HasData        *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSpeedInsightsHasData `json:"hasData,omitempty"`
-				Id             string                                                                           `json:"id"`
-				PaidAt         *float32                                                                         `json:"paidAt,omitempty"`
-			} `json:"speedInsights,omitempty"`
-
-			// VercelFlags Vercel Flags activation metadata copied from the project at deployment creation.
-			VercelFlags *struct {
-				EnabledAt *float32 `json:"enabledAt,omitempty"`
-			} `json:"vercelFlags,omitempty"`
-			WebAnalytics *struct {
-				CanceledAt *float32                                                                        `json:"canceledAt,omitempty"`
-				DisabledAt *float32                                                                        `json:"disabledAt,omitempty"`
-				EnabledAt  *float32                                                                        `json:"enabledAt,omitempty"`
-				HasData    *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsWebAnalyticsHasData `json:"hasData,omitempty"`
-				Id         string                                                                          `json:"id"`
-			} `json:"webAnalytics,omitempty"`
-		} `json:"projectSettings,omitempty"`
-
-		// ProposedExpiration The expiration proposed to replace the existing expiration
-		ProposedExpiration *float32 `json:"proposedExpiration,omitempty"`
-
-		// Ready Timestamp of when the deployment got ready.
-		//
-		// Example: 1609492210000
-		Ready *float32 `json:"ready,omitempty"`
-
-		// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-		//
-		// Example: READY
-		ReadyState GetDeployments200JSONResponseBodyDeploymentsReadyState `json:"readyState"`
-
-		// ReadySubstate The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
-		ReadySubstate *GetDeployments200JSONResponseBodyDeploymentsReadySubstate `json:"readySubstate,omitempty"`
-
-		// SeatBlock NSNB Blocked metadata
-		SeatBlock *struct {
-			// BlockCode The NSNB decision code for the seat block. TODO: We should consolidate block types.
-			BlockCode GetDeployments200JSONResponseBodyDeploymentsSeatBlockBlockCode `json:"blockCode"`
-
-			// GitProvider The git provider type associated with gitUserId.
-			GitProvider *GetDeployments200JSONResponseBodyDeploymentsSeatBlockGitProvider  `json:"gitProvider,omitempty"`
-			GitUserId   *GetDeployments200JSONResponseBody_Deployments_SeatBlock_GitUserId `json:"gitUserId,omitempty"`
-
-			// IsVerified Determines if the user was verified during the block. In the git integration case, the commit sender was the author.
-			IsVerified *GetDeployments200JSONResponseBodyDeploymentsSeatBlockIsVerified `json:"isVerified,omitempty"`
-
-			// UserId The blocked vercel user ID.
-			UserId *string `json:"userId,omitempty"`
-		} `json:"seatBlock,omitempty"`
-
-		// SoftDeletedByRetention Optional flag to indicate if the deployment was soft deleted by retention policy.
-		//
-		// Example: true
-		SoftDeletedByRetention *GetDeployments200JSONResponseBodyDeploymentsSoftDeletedByRetention `json:"softDeletedByRetention,omitempty"`
-
-		// Source The source of the deployment.
-		//
-		// Example: cli
-		Source *GetDeployments200JSONResponseBodyDeploymentsSource `json:"source,omitempty"`
-
-		// State In which state is the deployment.
-		//
-		// Example: READY
-		State *GetDeployments200JSONResponseBodyDeploymentsState `json:"state,omitempty"`
-
-		// Target On which environment has the deployment been deployed to.
-		//
-		// Example: production
-		Target *GetDeployments200JSONResponseBodyDeploymentsTarget `json:"target,omitempty"`
-
-		// Team The team the deployment belongs to.
-		Team struct {
-			Avatar *string `json:"avatar,omitempty"`
-			Id     string  `json:"id"`
-			Name   string  `json:"name"`
-			Slug   string  `json:"slug"`
-		} `json:"team"`
-
-		// Type The type of the deployment.
-		//
-		// Example: LAMBDAS
-		Type GetDeployments200JSONResponseBodyDeploymentsType `json:"type"`
-
-		// Uid The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID.
-		//
-		// Example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa
-		Uid string `json:"uid"`
-
-		// Undeleted Timestamp of when the deployment was undeleted.
-		//
-		// Example: 1609492210000
-		Undeleted *float32 `json:"undeleted,omitempty"`
-
-		// Url The URL of the deployment.
-		//
-		// Example: docs-9jaeg38me.vercel.app
-		Url string `json:"url"`
-	} `json:"deployments"`
-
-	// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
-	Pagination Pagination `json:"pagination"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetDeploymentsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetDeploymentsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetDeploymentsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetDeploymentsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateOrTransferDomainResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Domain struct {
-			// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
-			//
-			// Example: 1613602938882
-			BoughtAt *float32 `json:"boughtAt"`
-
-			// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
-			//
-			// Example: 1613602938882
-			CreatedAt float32 `json:"createdAt"`
-
-			// Creator An object containing information of the domain creator, including the user's id, username, and email.
-			//
-			// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
-			Creator struct {
-				CustomerId       *string                                                                 `json:"customerId,omitempty"`
-				Email            string                                                                  `json:"email"`
-				Id               string                                                                  `json:"id"`
-				IsDomainReseller *CreateOrTransferDomain200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
-				Username         string                                                                  `json:"username"`
-			} `json:"creator"`
-
-			// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
-			//
-			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-			CustomNameservers *[]string `json:"customNameservers,omitempty"`
-
-			// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
-			//
-			// Example: auto
-			EchMode CreateOrTransferDomain200JSONResponseBodyDomainEchMode `json:"echMode"`
-
-			// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
-			ExpiresAt *float32 `json:"expiresAt"`
-
-			// Id The unique identifier of the domain.
-			//
-			// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
-			Id string `json:"id"`
-
-			// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
-			//
-			// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
-			IntendedNameservers []string `json:"intendedNameservers"`
-
-			// Name The domain name.
-			//
-			// Example: example.com
-			Name string `json:"name"`
-
-			// Nameservers A list of the current nameservers of the domain.
-			//
-			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-			Nameservers []string `json:"nameservers"`
-
-			// Renew Indicates whether the domain is set to automatically renew.
-			//
-			// Example: true
-			Renew *CreateOrTransferDomain200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
-
-			// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
-			//
-			// Example: zeit.world
-			ServiceType CreateOrTransferDomain200JSONResponseBodyDomainServiceType `json:"serviceType"`
-			TeamId      *string                                                    `json:"teamId"`
-
-			// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
-			//
-			// Example: 1613602938882
-			TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
-
-			// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
-			//
-			// Example: 1613602938882
-			TransferredAt *float32 `json:"transferredAt,omitempty"`
-			UserId        string   `json:"userId"`
-
-			// Verified If the domain has the ownership verified.
-			//
-			// Example: true
-			Verified CreateOrTransferDomain200JSONResponseBodyDomainVerified `json:"verified"`
-		} `json:"domain"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateOrTransferDomainResponse) GetJSON200() *struct {
-	Domain struct {
-		// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
-		//
-		// Example: 1613602938882
-		BoughtAt *float32 `json:"boughtAt"`
-
-		// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
-		//
-		// Example: 1613602938882
-		CreatedAt float32 `json:"createdAt"`
-
-		// Creator An object containing information of the domain creator, including the user's id, username, and email.
-		//
-		// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
-		Creator struct {
-			CustomerId       *string                                                                 `json:"customerId,omitempty"`
-			Email            string                                                                  `json:"email"`
-			Id               string                                                                  `json:"id"`
-			IsDomainReseller *CreateOrTransferDomain200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
-			Username         string                                                                  `json:"username"`
-		} `json:"creator"`
-
-		// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
-		//
-		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-		CustomNameservers *[]string `json:"customNameservers,omitempty"`
-
-		// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
-		//
-		// Example: auto
-		EchMode CreateOrTransferDomain200JSONResponseBodyDomainEchMode `json:"echMode"`
-
-		// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
-		ExpiresAt *float32 `json:"expiresAt"`
-
-		// Id The unique identifier of the domain.
-		//
-		// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
-		Id string `json:"id"`
-
-		// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
-		//
-		// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
-		IntendedNameservers []string `json:"intendedNameservers"`
-
-		// Name The domain name.
-		//
-		// Example: example.com
-		Name string `json:"name"`
-
-		// Nameservers A list of the current nameservers of the domain.
-		//
-		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-		Nameservers []string `json:"nameservers"`
-
-		// Renew Indicates whether the domain is set to automatically renew.
-		//
-		// Example: true
-		Renew *CreateOrTransferDomain200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
-
-		// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
-		//
-		// Example: zeit.world
-		ServiceType CreateOrTransferDomain200JSONResponseBodyDomainServiceType `json:"serviceType"`
-		TeamId      *string                                                    `json:"teamId"`
-
-		// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
-		//
-		// Example: 1613602938882
-		TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
-
-		// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
-		//
-		// Example: 1613602938882
-		TransferredAt *float32 `json:"transferredAt,omitempty"`
-		UserId        string   `json:"userId"`
-
-		// Verified If the domain has the ownership verified.
-		//
-		// Example: true
-		Verified CreateOrTransferDomain200JSONResponseBodyDomainVerified `json:"verified"`
-	} `json:"domain"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateOrTransferDomainResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateOrTransferDomainResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateOrTransferDomainResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateOrTransferDomainResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteAllArtifactsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		DeletedCount float32 `json:"deletedCount"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DeleteAllArtifactsResponse) GetJSON200() *struct {
-	DeletedCount float32 `json:"deletedCount"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteAllArtifactsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteAllArtifactsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteAllArtifactsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteAllArtifactsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ArtifactQueryResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *map[string]*ArtifactQuery200JSONResponseBody_AdditionalProperties
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ArtifactQueryResponse) GetJSON200() *map[string]*ArtifactQuery200JSONResponseBody_AdditionalProperties {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ArtifactQueryResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ArtifactQueryResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ArtifactQueryResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ArtifactQueryResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RecordEventsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r RecordEventsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RecordEventsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RecordEventsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RecordEventsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type StatusResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *Status200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r StatusResponse) GetJSON200() *Status200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r StatusResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r StatusResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r StatusResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r StatusResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DownloadArtifactResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *openapi_types.File
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DownloadArtifactResponse) GetJSON200() *openapi_types.File {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r DownloadArtifactResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DownloadArtifactResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DownloadArtifactResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DownloadArtifactResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ArtifactExistsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r ArtifactExistsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ArtifactExistsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ArtifactExistsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ArtifactExistsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UploadArtifactResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON202 the response for an HTTP 202 `application/json` response
-	JSON202 *struct {
-		Urls []string `json:"urls"`
-	}
-}
-
-// GetJSON202 returns the response for an HTTP 202 `application/json` response
-func (r UploadArtifactResponse) GetJSON202() *struct {
-	Urls []string `json:"urls"`
-} {
-	return r.JSON202
-}
-
-// GetBody returns the raw response body bytes
-func (r UploadArtifactResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UploadArtifactResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UploadArtifactResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UploadArtifactResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetCertsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Certs []struct {
-			AutoRenew GetCerts200JSONResponseBodyCertsAutoRenew `json:"autoRenew"`
-			Cns       []string                                  `json:"cns"`
-			CreatedAt float32                                   `json:"createdAt"`
-			ExpiresAt float32                                   `json:"expiresAt"`
-			Id        string                                    `json:"id"`
-		} `json:"certs"`
-
-		// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
-		Pagination Pagination `json:"pagination"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetCertsResponse) GetJSON200() *struct {
-	Certs []struct {
-		AutoRenew GetCerts200JSONResponseBodyCertsAutoRenew `json:"autoRenew"`
-		Cns       []string                                  `json:"cns"`
-		CreatedAt float32                                   `json:"createdAt"`
-		ExpiresAt float32                                   `json:"expiresAt"`
-		Id        string                                    `json:"id"`
-	} `json:"certs"`
-
-	// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
-	Pagination Pagination `json:"pagination"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetCertsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetCertsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetCertsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetCertsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type IssueCertResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		AutoRenew IssueCert200JSONResponseBodyAutoRenew `json:"autoRenew"`
-		Cns       []string                              `json:"cns"`
-		CreatedAt float32                               `json:"createdAt"`
-		ExpiresAt float32                               `json:"expiresAt"`
-		Id        string                                `json:"id"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r IssueCertResponse) GetJSON200() *struct {
-	AutoRenew IssueCert200JSONResponseBodyAutoRenew `json:"autoRenew"`
-	Cns       []string                              `json:"cns"`
-	CreatedAt float32                               `json:"createdAt"`
-	ExpiresAt float32                               `json:"expiresAt"`
-	Id        string                                `json:"id"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r IssueCertResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r IssueCertResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r IssueCertResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r IssueCertResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UploadCertResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		AutoRenew UploadCert200JSONResponseBodyAutoRenew `json:"autoRenew"`
-		Cns       []string                               `json:"cns"`
-		CreatedAt float32                                `json:"createdAt"`
-		ExpiresAt float32                                `json:"expiresAt"`
-		Id        string                                 `json:"id"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UploadCertResponse) GetJSON200() *struct {
-	AutoRenew UploadCert200JSONResponseBodyAutoRenew `json:"autoRenew"`
-	Cns       []string                               `json:"cns"`
-	CreatedAt float32                                `json:"createdAt"`
-	ExpiresAt float32                                `json:"expiresAt"`
-	Id        string                                 `json:"id"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r UploadCertResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UploadCertResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UploadCertResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UploadCertResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RemoveCertResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *map[string]interface{}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RemoveCertResponse) GetJSON200() *map[string]interface{} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r RemoveCertResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RemoveCertResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RemoveCertResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RemoveCertResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetCertByIdResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		AutoRenew GetCertById200JSONResponseBodyAutoRenew `json:"autoRenew"`
-		Cns       []string                                `json:"cns"`
-		CreatedAt float32                                 `json:"createdAt"`
-		ExpiresAt float32                                 `json:"expiresAt"`
-		Id        string                                  `json:"id"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetCertByIdResponse) GetJSON200() *struct {
-	AutoRenew GetCertById200JSONResponseBodyAutoRenew `json:"autoRenew"`
-	Cns       []string                                `json:"cns"`
-	CreatedAt float32                                 `json:"createdAt"`
-	ExpiresAt float32                                 `json:"expiresAt"`
-	Id        string                                  `json:"id"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetCertByIdResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetCertByIdResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetCertByIdResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetCertByIdResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetDeploymentFileContentsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// GetBody returns the raw response body bytes
-func (r GetDeploymentFileContentsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetDeploymentFileContentsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetDeploymentFileContentsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetDeploymentFileContentsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ClaimDomainOwnershipResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Domain struct {
-			// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
-			//
-			// Example: 1613602938882
-			BoughtAt *float32 `json:"boughtAt"`
-
-			// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
-			//
-			// Example: 1613602938882
-			CreatedAt float32 `json:"createdAt"`
-
-			// Creator An object containing information of the domain creator, including the user's id, username, and email.
-			//
-			// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
-			Creator struct {
-				CustomerId       *string                                                               `json:"customerId,omitempty"`
-				Email            string                                                                `json:"email"`
-				Id               string                                                                `json:"id"`
-				IsDomainReseller *ClaimDomainOwnership200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
-				Username         string                                                                `json:"username"`
-			} `json:"creator"`
-
-			// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
-			//
-			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-			CustomNameservers *[]string `json:"customNameservers,omitempty"`
-
-			// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
-			//
-			// Example: auto
-			EchMode ClaimDomainOwnership200JSONResponseBodyDomainEchMode `json:"echMode"`
-
-			// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
-			ExpiresAt *float32 `json:"expiresAt"`
-
-			// Id The unique identifier of the domain.
-			//
-			// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
-			Id string `json:"id"`
-
-			// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
-			//
-			// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
-			IntendedNameservers []string `json:"intendedNameservers"`
-
-			// Name The domain name.
-			//
-			// Example: example.com
-			Name string `json:"name"`
-
-			// Nameservers A list of the current nameservers of the domain.
-			//
-			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-			Nameservers []string `json:"nameservers"`
-
-			// Renew Indicates whether the domain is set to automatically renew.
-			//
-			// Example: true
-			Renew *ClaimDomainOwnership200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
-
-			// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
-			//
-			// Example: zeit.world
-			ServiceType ClaimDomainOwnership200JSONResponseBodyDomainServiceType `json:"serviceType"`
-			TeamId      *string                                                  `json:"teamId"`
-
-			// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
-			//
-			// Example: 1613602938882
-			TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
-
-			// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
-			//
-			// Example: 1613602938882
-			TransferredAt *float32 `json:"transferredAt,omitempty"`
-			UserId        string   `json:"userId"`
-
-			// Verified If the domain has the ownership verified.
-			//
-			// Example: true
-			Verified ClaimDomainOwnership200JSONResponseBodyDomainVerified `json:"verified"`
-		} `json:"domain"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ClaimDomainOwnershipResponse) GetJSON200() *struct {
-	Domain struct {
-		// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
-		//
-		// Example: 1613602938882
-		BoughtAt *float32 `json:"boughtAt"`
-
-		// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
-		//
-		// Example: 1613602938882
-		CreatedAt float32 `json:"createdAt"`
-
-		// Creator An object containing information of the domain creator, including the user's id, username, and email.
-		//
-		// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
-		Creator struct {
-			CustomerId       *string                                                               `json:"customerId,omitempty"`
-			Email            string                                                                `json:"email"`
-			Id               string                                                                `json:"id"`
-			IsDomainReseller *ClaimDomainOwnership200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
-			Username         string                                                                `json:"username"`
-		} `json:"creator"`
-
-		// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
-		//
-		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-		CustomNameservers *[]string `json:"customNameservers,omitempty"`
-
-		// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
-		//
-		// Example: auto
-		EchMode ClaimDomainOwnership200JSONResponseBodyDomainEchMode `json:"echMode"`
-
-		// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
-		ExpiresAt *float32 `json:"expiresAt"`
-
-		// Id The unique identifier of the domain.
-		//
-		// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
-		Id string `json:"id"`
-
-		// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
-		//
-		// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
-		IntendedNameservers []string `json:"intendedNameservers"`
-
-		// Name The domain name.
-		//
-		// Example: example.com
-		Name string `json:"name"`
-
-		// Nameservers A list of the current nameservers of the domain.
-		//
-		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-		Nameservers []string `json:"nameservers"`
-
-		// Renew Indicates whether the domain is set to automatically renew.
-		//
-		// Example: true
-		Renew *ClaimDomainOwnership200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
-
-		// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
-		//
-		// Example: zeit.world
-		ServiceType ClaimDomainOwnership200JSONResponseBodyDomainServiceType `json:"serviceType"`
-		TeamId      *string                                                  `json:"teamId"`
-
-		// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
-		//
-		// Example: 1613602938882
-		TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
-
-		// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
-		//
-		// Example: 1613602938882
-		TransferredAt *float32 `json:"transferredAt,omitempty"`
-		UserId        string   `json:"userId"`
-
-		// Verified If the domain has the ownership verified.
-		//
-		// Example: true
-		Verified ClaimDomainOwnership200JSONResponseBodyDomainVerified `json:"verified"`
-	} `json:"domain"`
 } {
 	return r.JSON200
 }

@@ -8,7 +8,1966 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+
+	openapi_types "github.com/oapi-codegen/runtime/types"
 )
+
+// GetBody returns the raw response body bytes
+func (r GetAuthTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAuthTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAuthTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAuthTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListDeploymentFilesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]FileTree
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListDeploymentFilesResponse) GetJSON200() *[]FileTree {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListDeploymentFilesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDeploymentFilesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDeploymentFilesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListDeploymentFilesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Uid string `json:"uid"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteDomainResponse) GetJSON200() *struct {
+	Uid string `json:"uid"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDomainConfigResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// AcceptedChallenges Which challenge types the domain can use for issuing certs.
+		AcceptedChallenges []GetDomainConfig200JSONResponseBodyAcceptedChallenges `json:"acceptedChallenges"`
+
+		// ConfiguredBy How we see the domain's configuration. - `CNAME`: Domain has a CNAME pointing to Vercel. - `A`: Domain's A record is resolving to Vercel. - `http`: Domain is resolving to Vercel but may be behind a Proxy. - `dns-01`: Domain is not resolving to Vercel but dns-01 challenge is enabled. - `null`: Domain is not resolving to Vercel.
+		ConfiguredBy *GetDomainConfig200JSONResponseBodyConfiguredBy `json:"configuredBy"`
+
+		// Misconfigured Whether or not the domain is configured AND we can automatically generate a TLS certificate.
+		Misconfigured GetDomainConfig200JSONResponseBodyMisconfigured `json:"misconfigured"`
+
+		// RecommendedCNAME Recommended CNAMEs for the domain. rank=1 is the preferred value to use.
+		RecommendedCNAME []struct {
+			Rank  float32 `json:"rank"`
+			Value string  `json:"value"`
+		} `json:"recommendedCNAME"`
+
+		// RecommendedIPv4 Recommended IPv4s for the domain. rank=1 is the preferred value(s) to use. Only using 1 ip value is acceptable.
+		RecommendedIPv4 []struct {
+			Rank  float32  `json:"rank"`
+			Value []string `json:"value"`
+		} `json:"recommendedIPv4"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDomainConfigResponse) GetJSON200() *struct {
+	// AcceptedChallenges Which challenge types the domain can use for issuing certs.
+	AcceptedChallenges []GetDomainConfig200JSONResponseBodyAcceptedChallenges `json:"acceptedChallenges"`
+
+	// ConfiguredBy How we see the domain's configuration. - `CNAME`: Domain has a CNAME pointing to Vercel. - `A`: Domain's A record is resolving to Vercel. - `http`: Domain is resolving to Vercel but may be behind a Proxy. - `dns-01`: Domain is not resolving to Vercel but dns-01 challenge is enabled. - `null`: Domain is not resolving to Vercel.
+	ConfiguredBy *GetDomainConfig200JSONResponseBodyConfiguredBy `json:"configuredBy"`
+
+	// Misconfigured Whether or not the domain is configured AND we can automatically generate a TLS certificate.
+	Misconfigured GetDomainConfig200JSONResponseBodyMisconfigured `json:"misconfigured"`
+
+	// RecommendedCNAME Recommended CNAMEs for the domain. rank=1 is the preferred value to use.
+	RecommendedCNAME []struct {
+		Rank  float32 `json:"rank"`
+		Value string  `json:"value"`
+	} `json:"recommendedCNAME"`
+
+	// RecommendedIPv4 Recommended IPv4s for the domain. rank=1 is the preferred value(s) to use. Only using 1 ip value is acceptable.
+	RecommendedIPv4 []struct {
+		Rank  float32  `json:"rank"`
+		Value []string `json:"value"`
+	} `json:"recommendedIPv4"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDomainConfigResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDomainConfigResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDomainConfigResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDomainConfigResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAuthTokensResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListAuthTokens200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAuthTokensResponse) GetJSON200() *ListAuthTokens200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAuthTokensResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAuthTokensResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAuthTokensResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAuthTokensResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDeploymentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Deployments []struct {
+			AliasAssigned *GetDeployments200JSONResponseBody_Deployments_AliasAssigned `json:"aliasAssigned,omitempty"`
+
+			// AliasError An error object in case aliasing of the deployment failed.
+			AliasError *struct {
+				Code    string `json:"code"`
+				Message string `json:"message"`
+			} `json:"aliasError,omitempty"`
+
+			// Attribution Commit attribution metadata
+			Attribution *struct {
+				// CommitMeta Commit metadata from the git commit author
+				CommitMeta *struct {
+					// Email Email from git commit author
+					Email *string `json:"email,omitempty"`
+
+					// IsVerified Whether the commit was signed/verified (GitHub only, others return undefined)
+					IsVerified *GetDeployments200JSONResponseBodyDeploymentsAttributionCommitMetaIsVerified `json:"isVerified,omitempty"`
+
+					// Name Name from git commit author
+					Name *string `json:"name,omitempty"`
+				} `json:"commitMeta,omitempty"`
+
+				// GitUser Git provider user associated with the commit author email (only set if resolved)
+				GitUser *struct {
+					Id GetDeployments200JSONResponseBody_Deployments_Attribution_GitUser_Id `json:"id"`
+
+					// Login Git provider username/login
+					Login string `json:"login"`
+
+					// Provider The git provider (github, gitlab, bitbucket)
+					Provider *string `json:"provider,omitempty"`
+
+					// Type User type
+					Type *string `json:"type,omitempty"`
+				} `json:"gitUser,omitempty"`
+
+				// VercelUser Vercel user linked to the git provider account (only set if resolved)
+				VercelUser *struct {
+					// Id Vercel user ID
+					Id string `json:"id"`
+
+					// TeamRoles Team roles at time of deployment
+					TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+					// Username Vercel username
+					Username string `json:"username"`
+				} `json:"vercelUser,omitempty"`
+			} `json:"attribution,omitempty"`
+
+			// BuildingAt Timestamp of when the deployment started building at.
+			//
+			// Example: 1609492210000
+			BuildingAt *float32 `json:"buildingAt,omitempty"`
+
+			// Checks Detailed information about v2 deployment checks. Includes information about blocked workflows in the deployment lifecycle.
+			Checks *struct {
+				DeploymentAlias struct {
+					CompletedAt *float32                                                               `json:"completedAt,omitempty"`
+					StartedAt   float32                                                                `json:"startedAt"`
+					State       GetDeployments200JSONResponseBodyDeploymentsChecksDeploymentAliasState `json:"state"`
+				} `json:"deployment-alias"`
+			} `json:"checks,omitempty"`
+
+			// ChecksConclusion Conclusion for checks
+			ChecksConclusion *GetDeployments200JSONResponseBodyDeploymentsChecksConclusion `json:"checksConclusion,omitempty"`
+
+			// ChecksState State of all registered checks
+			ChecksState *GetDeployments200JSONResponseBodyDeploymentsChecksState `json:"checksState,omitempty"`
+
+			// ConnectBuildsEnabled The flag saying if Secure Compute network is used for builds
+			ConnectBuildsEnabled *GetDeployments200JSONResponseBodyDeploymentsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
+
+			// ConnectConfigurationId The ID of Secure Compute network used for this deployment
+			ConnectConfigurationId *string `json:"connectConfigurationId,omitempty"`
+
+			// Created Timestamp of when the deployment got created.
+			//
+			// Example: 1609492210000
+			Created   float32 `json:"created"`
+			CreatedAt float32 `json:"createdAt"`
+
+			// Creator Metadata information of the deployment creator.
+			Creator struct {
+				// Email The email address of the user.
+				//
+				// Example: example@example.com
+				Email *string `json:"email,omitempty"`
+
+				// GithubLogin The GitHub login of the user.
+				//
+				// Example: johndoe
+				GithubLogin *string `json:"githubLogin,omitempty"`
+
+				// GitlabLogin The GitLab login of the user.
+				//
+				// Example: johndoe
+				GitlabLogin *string `json:"gitlabLogin,omitempty"`
+
+				// Name The display name of an app or integration creator. Not set for users; use `username`.
+				//
+				// Example: Vercel CLI
+				Name *string `json:"name,omitempty"`
+
+				// Type Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal attribution was recorded).
+				Type *GetDeployments200JSONResponseBodyDeploymentsCreatorType `json:"type,omitempty"`
+
+				// Uid Stable creator id across principal types. This may be a user ID, an app ID, an integration configuration ID, or `system`.
+				//
+				// Example: eLrCnEgbKhsHyfbiNR7E8496
+				Uid string `json:"uid"`
+
+				// Username The username of the user.
+				//
+				// Example: johndoe
+				Username *string `json:"username,omitempty"`
+			} `json:"creator"`
+
+			// CustomEnvironment The custom environment used for this deployment, if any
+			CustomEnvironment *struct {
+				Id   string  `json:"id"`
+				Slug *string `json:"slug,omitempty"`
+			} `json:"customEnvironment,omitempty"`
+
+			// DefaultRoute The default route that should be used for screenshots and links if configured with microfrontends.
+			//
+			// Example: /docs
+			DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+			// Deleted Timestamp of when the deployment got deleted.
+			//
+			// Example: 1609492210000
+			Deleted *float32 `json:"deleted,omitempty"`
+
+			// ErrorCode Error code when the deployment is in an error state.
+			//
+			// Example: BUILD_FAILED
+			ErrorCode *string `json:"errorCode,omitempty"`
+
+			// ErrorMessage Error message when the deployment is in an canceled or error state.
+			//
+			// Example: The Deployment has been canceled because this project was not affected
+			ErrorMessage *string `json:"errorMessage,omitempty"`
+
+			// Expiration The expiration configured by the project retention policy
+			Expiration *float32                                                 `json:"expiration,omitempty"`
+			GitSource  *GetDeployments200JSONResponseBody_Deployments_GitSource `json:"gitSource,omitempty"`
+
+			// Id The unique identifier of the deployment. Same value as `uid`.
+			//
+			// Example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa
+			Id string `json:"id"`
+
+			// InspectorUrl Vercel URL to inspect the deployment.
+			//
+			// Example: https://vercel.com/acme/nextjs/J1hXN00qjUeoYfpEEf7dnDtpSiVq
+			InspectorUrl *string `json:"inspectorUrl"`
+
+			// IsRollbackCandidate Deployment can be used for instant rollback
+			IsRollbackCandidate *GetDeployments200JSONResponseBodyDeploymentsIsRollbackCandidate `json:"isRollbackCandidate,omitempty"`
+			ManualProvisioning  *struct {
+				// CompletedAt Timestamp when manual provisioning completed
+				CompletedAt *float32 `json:"completedAt,omitempty"`
+
+				// State Current provisioning state
+				State GetDeployments200JSONResponseBodyDeploymentsManualProvisioningState `json:"state"`
+			} `json:"manualProvisioning,omitempty"`
+
+			// Meta Metadata information from the Git provider.
+			Meta *map[string]string `json:"meta,omitempty"`
+
+			// Name The name of the deployment.
+			//
+			// Example: docs
+			Name string `json:"name"`
+
+			// OomReport Indicates if the deployment encountered an out-of-memory error.
+			//
+			// Example: out-of-memory
+			OomReport *GetDeployments200JSONResponseBodyDeploymentsOomReport `json:"oomReport,omitempty"`
+
+			// OwnerId The unique ID of the user or team the deployment belongs to.
+			//
+			// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+			OwnerId string `json:"ownerId"`
+
+			// PassiveConnectConfigurationId The ID of Secure Compute network used for this deployment's passive functions
+			PassiveConnectConfigurationId *string `json:"passiveConnectConfigurationId,omitempty"`
+
+			// Platform Metadata about the source platform that triggered the deployment.
+			Platform *struct {
+				// Creator The user on the external platform who triggered the deployment.
+				Creator struct {
+					// Avatar URL of the platform user's avatar image.
+					Avatar *string `json:"avatar,omitempty"`
+
+					// Name Display name of the platform user.
+					Name string `json:"name"`
+				} `json:"creator"`
+
+				// Meta Arbitrary key-value metadata provided by the platform.
+				Meta *map[string]string `json:"meta,omitempty"`
+
+				// Origin Reference back to the entity on the platform that initiated the deployment.
+				Origin struct {
+					// Type Whether the value is an opaque identifier or a URL.
+					Type GetDeployments200JSONResponseBodyDeploymentsPlatformOriginType `json:"type"`
+
+					// Value The identifier or URL pointing to the originating entity.
+					Value string `json:"value"`
+				} `json:"origin"`
+
+				// Source The external platform that created the deployment (e.g. its display name).
+				Source struct {
+					// Name Display name of the platform.
+					Name string `json:"name"`
+				} `json:"source"`
+			} `json:"platform,omitempty"`
+			Prebuilt *GetDeployments200JSONResponseBodyDeploymentsPrebuilt `json:"prebuilt,omitempty"`
+
+			// ProjectId The project ID of the deployment
+			ProjectId string `json:"projectId"`
+
+			// ProjectSettings The project settings which was used for this deployment
+			ProjectSettings *struct {
+				BuildCommand                  *string                                                                                   `json:"buildCommand,omitempty"`
+				CommandForIgnoringBuildStep   *string                                                                                   `json:"commandForIgnoringBuildStep,omitempty"`
+				CreatedAt                     *float32                                                                                  `json:"createdAt,omitempty"`
+				CustomerSupportCodeVisibility *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsCustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
+				DevCommand                    *string                                                                                   `json:"devCommand,omitempty"`
+				Framework                     *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsFramework                     `json:"framework,omitempty"`
+
+				// GitComments Since June '23
+				GitComments *struct {
+					// OnCommit Whether the Vercel bot should comment on commits
+					OnCommit GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitCommentsOnCommit `json:"onCommit"`
+
+					// OnPullRequest Whether the Vercel bot should comment on PRs
+					OnPullRequest GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitCommentsOnPullRequest `json:"onPullRequest"`
+				} `json:"gitComments,omitempty"`
+				GitForkProtection               *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitForkProtection               `json:"gitForkProtection,omitempty"`
+				GitLFS                          *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitLFS                          `json:"gitLFS,omitempty"`
+				InstallCommand                  *string                                                                                     `json:"installCommand,omitempty"`
+				NodeVersion                     *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsNodeVersion                     `json:"nodeVersion,omitempty"`
+				OutputDirectory                 *string                                                                                     `json:"outputDirectory,omitempty"`
+				RootDirectory                   *string                                                                                     `json:"rootDirectory,omitempty"`
+				SkipGitConnectDuringLink        *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSkipGitConnectDuringLink        `json:"skipGitConnectDuringLink,omitempty"`
+				SourceFilesOutsideRootDirectory *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
+				SpeedInsights                   *struct {
+					CanceledAt *float32 `json:"canceledAt,omitempty"`
+
+					// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
+					DataReceivedAt *float32                                                                         `json:"dataReceivedAt,omitempty"`
+					DisabledAt     *float32                                                                         `json:"disabledAt,omitempty"`
+					EnabledAt      *float32                                                                         `json:"enabledAt,omitempty"`
+					HasData        *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSpeedInsightsHasData `json:"hasData,omitempty"`
+					Id             string                                                                           `json:"id"`
+					PaidAt         *float32                                                                         `json:"paidAt,omitempty"`
+				} `json:"speedInsights,omitempty"`
+
+				// VercelFlags Vercel Flags activation metadata copied from the project at deployment creation.
+				VercelFlags *struct {
+					EnabledAt *float32 `json:"enabledAt,omitempty"`
+				} `json:"vercelFlags,omitempty"`
+				WebAnalytics *struct {
+					CanceledAt *float32                                                                        `json:"canceledAt,omitempty"`
+					DisabledAt *float32                                                                        `json:"disabledAt,omitempty"`
+					EnabledAt  *float32                                                                        `json:"enabledAt,omitempty"`
+					HasData    *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsWebAnalyticsHasData `json:"hasData,omitempty"`
+					Id         string                                                                          `json:"id"`
+				} `json:"webAnalytics,omitempty"`
+			} `json:"projectSettings,omitempty"`
+
+			// ProposedExpiration The expiration proposed to replace the existing expiration
+			ProposedExpiration *float32 `json:"proposedExpiration,omitempty"`
+
+			// Ready Timestamp of when the deployment got ready.
+			//
+			// Example: 1609492210000
+			Ready *float32 `json:"ready,omitempty"`
+
+			// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+			//
+			// Example: READY
+			ReadyState GetDeployments200JSONResponseBodyDeploymentsReadyState `json:"readyState"`
+
+			// ReadySubstate The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
+			ReadySubstate *GetDeployments200JSONResponseBodyDeploymentsReadySubstate `json:"readySubstate,omitempty"`
+
+			// SeatBlock NSNB Blocked metadata
+			SeatBlock *struct {
+				// BlockCode The NSNB decision code for the seat block. TODO: We should consolidate block types.
+				BlockCode GetDeployments200JSONResponseBodyDeploymentsSeatBlockBlockCode `json:"blockCode"`
+
+				// GitProvider The git provider type associated with gitUserId.
+				GitProvider *GetDeployments200JSONResponseBodyDeploymentsSeatBlockGitProvider  `json:"gitProvider,omitempty"`
+				GitUserId   *GetDeployments200JSONResponseBody_Deployments_SeatBlock_GitUserId `json:"gitUserId,omitempty"`
+
+				// IsVerified Determines if the user was verified during the block. In the git integration case, the commit sender was the author.
+				IsVerified *GetDeployments200JSONResponseBodyDeploymentsSeatBlockIsVerified `json:"isVerified,omitempty"`
+
+				// UserId The blocked vercel user ID.
+				UserId *string `json:"userId,omitempty"`
+			} `json:"seatBlock,omitempty"`
+
+			// SoftDeletedByRetention Optional flag to indicate if the deployment was soft deleted by retention policy.
+			//
+			// Example: true
+			SoftDeletedByRetention *GetDeployments200JSONResponseBodyDeploymentsSoftDeletedByRetention `json:"softDeletedByRetention,omitempty"`
+
+			// Source The source of the deployment.
+			//
+			// Example: cli
+			Source *GetDeployments200JSONResponseBodyDeploymentsSource `json:"source,omitempty"`
+
+			// State In which state is the deployment.
+			//
+			// Example: READY
+			State *GetDeployments200JSONResponseBodyDeploymentsState `json:"state,omitempty"`
+
+			// Target On which environment has the deployment been deployed to.
+			//
+			// Example: production
+			Target *GetDeployments200JSONResponseBodyDeploymentsTarget `json:"target,omitempty"`
+
+			// Team The team the deployment belongs to.
+			Team struct {
+				Avatar *string `json:"avatar,omitempty"`
+				Id     string  `json:"id"`
+				Name   string  `json:"name"`
+				Slug   string  `json:"slug"`
+			} `json:"team"`
+
+			// Type The type of the deployment.
+			//
+			// Example: LAMBDAS
+			Type GetDeployments200JSONResponseBodyDeploymentsType `json:"type"`
+
+			// Uid The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID.
+			//
+			// Example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa
+			Uid string `json:"uid"`
+
+			// Undeleted Timestamp of when the deployment was undeleted.
+			//
+			// Example: 1609492210000
+			Undeleted *float32 `json:"undeleted,omitempty"`
+
+			// Url The URL of the deployment.
+			//
+			// Example: docs-9jaeg38me.vercel.app
+			Url string `json:"url"`
+		} `json:"deployments"`
+
+		// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+		Pagination Pagination `json:"pagination"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetDeploymentsResponse) GetJSON200() *struct {
+	Deployments []struct {
+		AliasAssigned *GetDeployments200JSONResponseBody_Deployments_AliasAssigned `json:"aliasAssigned,omitempty"`
+
+		// AliasError An error object in case aliasing of the deployment failed.
+		AliasError *struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+		} `json:"aliasError,omitempty"`
+
+		// Attribution Commit attribution metadata
+		Attribution *struct {
+			// CommitMeta Commit metadata from the git commit author
+			CommitMeta *struct {
+				// Email Email from git commit author
+				Email *string `json:"email,omitempty"`
+
+				// IsVerified Whether the commit was signed/verified (GitHub only, others return undefined)
+				IsVerified *GetDeployments200JSONResponseBodyDeploymentsAttributionCommitMetaIsVerified `json:"isVerified,omitempty"`
+
+				// Name Name from git commit author
+				Name *string `json:"name,omitempty"`
+			} `json:"commitMeta,omitempty"`
+
+			// GitUser Git provider user associated with the commit author email (only set if resolved)
+			GitUser *struct {
+				Id GetDeployments200JSONResponseBody_Deployments_Attribution_GitUser_Id `json:"id"`
+
+				// Login Git provider username/login
+				Login string `json:"login"`
+
+				// Provider The git provider (github, gitlab, bitbucket)
+				Provider *string `json:"provider,omitempty"`
+
+				// Type User type
+				Type *string `json:"type,omitempty"`
+			} `json:"gitUser,omitempty"`
+
+			// VercelUser Vercel user linked to the git provider account (only set if resolved)
+			VercelUser *struct {
+				// Id Vercel user ID
+				Id string `json:"id"`
+
+				// TeamRoles Team roles at time of deployment
+				TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+				// Username Vercel username
+				Username string `json:"username"`
+			} `json:"vercelUser,omitempty"`
+		} `json:"attribution,omitempty"`
+
+		// BuildingAt Timestamp of when the deployment started building at.
+		//
+		// Example: 1609492210000
+		BuildingAt *float32 `json:"buildingAt,omitempty"`
+
+		// Checks Detailed information about v2 deployment checks. Includes information about blocked workflows in the deployment lifecycle.
+		Checks *struct {
+			DeploymentAlias struct {
+				CompletedAt *float32                                                               `json:"completedAt,omitempty"`
+				StartedAt   float32                                                                `json:"startedAt"`
+				State       GetDeployments200JSONResponseBodyDeploymentsChecksDeploymentAliasState `json:"state"`
+			} `json:"deployment-alias"`
+		} `json:"checks,omitempty"`
+
+		// ChecksConclusion Conclusion for checks
+		ChecksConclusion *GetDeployments200JSONResponseBodyDeploymentsChecksConclusion `json:"checksConclusion,omitempty"`
+
+		// ChecksState State of all registered checks
+		ChecksState *GetDeployments200JSONResponseBodyDeploymentsChecksState `json:"checksState,omitempty"`
+
+		// ConnectBuildsEnabled The flag saying if Secure Compute network is used for builds
+		ConnectBuildsEnabled *GetDeployments200JSONResponseBodyDeploymentsConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
+
+		// ConnectConfigurationId The ID of Secure Compute network used for this deployment
+		ConnectConfigurationId *string `json:"connectConfigurationId,omitempty"`
+
+		// Created Timestamp of when the deployment got created.
+		//
+		// Example: 1609492210000
+		Created   float32 `json:"created"`
+		CreatedAt float32 `json:"createdAt"`
+
+		// Creator Metadata information of the deployment creator.
+		Creator struct {
+			// Email The email address of the user.
+			//
+			// Example: example@example.com
+			Email *string `json:"email,omitempty"`
+
+			// GithubLogin The GitHub login of the user.
+			//
+			// Example: johndoe
+			GithubLogin *string `json:"githubLogin,omitempty"`
+
+			// GitlabLogin The GitLab login of the user.
+			//
+			// Example: johndoe
+			GitlabLogin *string `json:"gitlabLogin,omitempty"`
+
+			// Name The display name of an app or integration creator. Not set for users; use `username`.
+			//
+			// Example: Vercel CLI
+			Name *string `json:"name,omitempty"`
+
+			// Type Principal type of the deployment creator. Defaults to `"user"` if absent (legacy deployments created before principal attribution was recorded).
+			Type *GetDeployments200JSONResponseBodyDeploymentsCreatorType `json:"type,omitempty"`
+
+			// Uid Stable creator id across principal types. This may be a user ID, an app ID, an integration configuration ID, or `system`.
+			//
+			// Example: eLrCnEgbKhsHyfbiNR7E8496
+			Uid string `json:"uid"`
+
+			// Username The username of the user.
+			//
+			// Example: johndoe
+			Username *string `json:"username,omitempty"`
+		} `json:"creator"`
+
+		// CustomEnvironment The custom environment used for this deployment, if any
+		CustomEnvironment *struct {
+			Id   string  `json:"id"`
+			Slug *string `json:"slug,omitempty"`
+		} `json:"customEnvironment,omitempty"`
+
+		// DefaultRoute The default route that should be used for screenshots and links if configured with microfrontends.
+		//
+		// Example: /docs
+		DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+		// Deleted Timestamp of when the deployment got deleted.
+		//
+		// Example: 1609492210000
+		Deleted *float32 `json:"deleted,omitempty"`
+
+		// ErrorCode Error code when the deployment is in an error state.
+		//
+		// Example: BUILD_FAILED
+		ErrorCode *string `json:"errorCode,omitempty"`
+
+		// ErrorMessage Error message when the deployment is in an canceled or error state.
+		//
+		// Example: The Deployment has been canceled because this project was not affected
+		ErrorMessage *string `json:"errorMessage,omitempty"`
+
+		// Expiration The expiration configured by the project retention policy
+		Expiration *float32                                                 `json:"expiration,omitempty"`
+		GitSource  *GetDeployments200JSONResponseBody_Deployments_GitSource `json:"gitSource,omitempty"`
+
+		// Id The unique identifier of the deployment. Same value as `uid`.
+		//
+		// Example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa
+		Id string `json:"id"`
+
+		// InspectorUrl Vercel URL to inspect the deployment.
+		//
+		// Example: https://vercel.com/acme/nextjs/J1hXN00qjUeoYfpEEf7dnDtpSiVq
+		InspectorUrl *string `json:"inspectorUrl"`
+
+		// IsRollbackCandidate Deployment can be used for instant rollback
+		IsRollbackCandidate *GetDeployments200JSONResponseBodyDeploymentsIsRollbackCandidate `json:"isRollbackCandidate,omitempty"`
+		ManualProvisioning  *struct {
+			// CompletedAt Timestamp when manual provisioning completed
+			CompletedAt *float32 `json:"completedAt,omitempty"`
+
+			// State Current provisioning state
+			State GetDeployments200JSONResponseBodyDeploymentsManualProvisioningState `json:"state"`
+		} `json:"manualProvisioning,omitempty"`
+
+		// Meta Metadata information from the Git provider.
+		Meta *map[string]string `json:"meta,omitempty"`
+
+		// Name The name of the deployment.
+		//
+		// Example: docs
+		Name string `json:"name"`
+
+		// OomReport Indicates if the deployment encountered an out-of-memory error.
+		//
+		// Example: out-of-memory
+		OomReport *GetDeployments200JSONResponseBodyDeploymentsOomReport `json:"oomReport,omitempty"`
+
+		// OwnerId The unique ID of the user or team the deployment belongs to.
+		//
+		// Example: team_LLHUOMOoDlqOp8wPE4kFo9pE
+		OwnerId string `json:"ownerId"`
+
+		// PassiveConnectConfigurationId The ID of Secure Compute network used for this deployment's passive functions
+		PassiveConnectConfigurationId *string `json:"passiveConnectConfigurationId,omitempty"`
+
+		// Platform Metadata about the source platform that triggered the deployment.
+		Platform *struct {
+			// Creator The user on the external platform who triggered the deployment.
+			Creator struct {
+				// Avatar URL of the platform user's avatar image.
+				Avatar *string `json:"avatar,omitempty"`
+
+				// Name Display name of the platform user.
+				Name string `json:"name"`
+			} `json:"creator"`
+
+			// Meta Arbitrary key-value metadata provided by the platform.
+			Meta *map[string]string `json:"meta,omitempty"`
+
+			// Origin Reference back to the entity on the platform that initiated the deployment.
+			Origin struct {
+				// Type Whether the value is an opaque identifier or a URL.
+				Type GetDeployments200JSONResponseBodyDeploymentsPlatformOriginType `json:"type"`
+
+				// Value The identifier or URL pointing to the originating entity.
+				Value string `json:"value"`
+			} `json:"origin"`
+
+			// Source The external platform that created the deployment (e.g. its display name).
+			Source struct {
+				// Name Display name of the platform.
+				Name string `json:"name"`
+			} `json:"source"`
+		} `json:"platform,omitempty"`
+		Prebuilt *GetDeployments200JSONResponseBodyDeploymentsPrebuilt `json:"prebuilt,omitempty"`
+
+		// ProjectId The project ID of the deployment
+		ProjectId string `json:"projectId"`
+
+		// ProjectSettings The project settings which was used for this deployment
+		ProjectSettings *struct {
+			BuildCommand                  *string                                                                                   `json:"buildCommand,omitempty"`
+			CommandForIgnoringBuildStep   *string                                                                                   `json:"commandForIgnoringBuildStep,omitempty"`
+			CreatedAt                     *float32                                                                                  `json:"createdAt,omitempty"`
+			CustomerSupportCodeVisibility *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsCustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
+			DevCommand                    *string                                                                                   `json:"devCommand,omitempty"`
+			Framework                     *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsFramework                     `json:"framework,omitempty"`
+
+			// GitComments Since June '23
+			GitComments *struct {
+				// OnCommit Whether the Vercel bot should comment on commits
+				OnCommit GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitCommentsOnCommit `json:"onCommit"`
+
+				// OnPullRequest Whether the Vercel bot should comment on PRs
+				OnPullRequest GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitCommentsOnPullRequest `json:"onPullRequest"`
+			} `json:"gitComments,omitempty"`
+			GitForkProtection               *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitForkProtection               `json:"gitForkProtection,omitempty"`
+			GitLFS                          *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsGitLFS                          `json:"gitLFS,omitempty"`
+			InstallCommand                  *string                                                                                     `json:"installCommand,omitempty"`
+			NodeVersion                     *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsNodeVersion                     `json:"nodeVersion,omitempty"`
+			OutputDirectory                 *string                                                                                     `json:"outputDirectory,omitempty"`
+			RootDirectory                   *string                                                                                     `json:"rootDirectory,omitempty"`
+			SkipGitConnectDuringLink        *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSkipGitConnectDuringLink        `json:"skipGitConnectDuringLink,omitempty"`
+			SourceFilesOutsideRootDirectory *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory,omitempty"`
+			SpeedInsights                   *struct {
+				CanceledAt *float32 `json:"canceledAt,omitempty"`
+
+				// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
+				DataReceivedAt *float32                                                                         `json:"dataReceivedAt,omitempty"`
+				DisabledAt     *float32                                                                         `json:"disabledAt,omitempty"`
+				EnabledAt      *float32                                                                         `json:"enabledAt,omitempty"`
+				HasData        *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsSpeedInsightsHasData `json:"hasData,omitempty"`
+				Id             string                                                                           `json:"id"`
+				PaidAt         *float32                                                                         `json:"paidAt,omitempty"`
+			} `json:"speedInsights,omitempty"`
+
+			// VercelFlags Vercel Flags activation metadata copied from the project at deployment creation.
+			VercelFlags *struct {
+				EnabledAt *float32 `json:"enabledAt,omitempty"`
+			} `json:"vercelFlags,omitempty"`
+			WebAnalytics *struct {
+				CanceledAt *float32                                                                        `json:"canceledAt,omitempty"`
+				DisabledAt *float32                                                                        `json:"disabledAt,omitempty"`
+				EnabledAt  *float32                                                                        `json:"enabledAt,omitempty"`
+				HasData    *GetDeployments200JSONResponseBodyDeploymentsProjectSettingsWebAnalyticsHasData `json:"hasData,omitempty"`
+				Id         string                                                                          `json:"id"`
+			} `json:"webAnalytics,omitempty"`
+		} `json:"projectSettings,omitempty"`
+
+		// ProposedExpiration The expiration proposed to replace the existing expiration
+		ProposedExpiration *float32 `json:"proposedExpiration,omitempty"`
+
+		// Ready Timestamp of when the deployment got ready.
+		//
+		// Example: 1609492210000
+		Ready *float32 `json:"ready,omitempty"`
+
+		// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+		//
+		// Example: READY
+		ReadyState GetDeployments200JSONResponseBodyDeploymentsReadyState `json:"readyState"`
+
+		// ReadySubstate The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
+		ReadySubstate *GetDeployments200JSONResponseBodyDeploymentsReadySubstate `json:"readySubstate,omitempty"`
+
+		// SeatBlock NSNB Blocked metadata
+		SeatBlock *struct {
+			// BlockCode The NSNB decision code for the seat block. TODO: We should consolidate block types.
+			BlockCode GetDeployments200JSONResponseBodyDeploymentsSeatBlockBlockCode `json:"blockCode"`
+
+			// GitProvider The git provider type associated with gitUserId.
+			GitProvider *GetDeployments200JSONResponseBodyDeploymentsSeatBlockGitProvider  `json:"gitProvider,omitempty"`
+			GitUserId   *GetDeployments200JSONResponseBody_Deployments_SeatBlock_GitUserId `json:"gitUserId,omitempty"`
+
+			// IsVerified Determines if the user was verified during the block. In the git integration case, the commit sender was the author.
+			IsVerified *GetDeployments200JSONResponseBodyDeploymentsSeatBlockIsVerified `json:"isVerified,omitempty"`
+
+			// UserId The blocked vercel user ID.
+			UserId *string `json:"userId,omitempty"`
+		} `json:"seatBlock,omitempty"`
+
+		// SoftDeletedByRetention Optional flag to indicate if the deployment was soft deleted by retention policy.
+		//
+		// Example: true
+		SoftDeletedByRetention *GetDeployments200JSONResponseBodyDeploymentsSoftDeletedByRetention `json:"softDeletedByRetention,omitempty"`
+
+		// Source The source of the deployment.
+		//
+		// Example: cli
+		Source *GetDeployments200JSONResponseBodyDeploymentsSource `json:"source,omitempty"`
+
+		// State In which state is the deployment.
+		//
+		// Example: READY
+		State *GetDeployments200JSONResponseBodyDeploymentsState `json:"state,omitempty"`
+
+		// Target On which environment has the deployment been deployed to.
+		//
+		// Example: production
+		Target *GetDeployments200JSONResponseBodyDeploymentsTarget `json:"target,omitempty"`
+
+		// Team The team the deployment belongs to.
+		Team struct {
+			Avatar *string `json:"avatar,omitempty"`
+			Id     string  `json:"id"`
+			Name   string  `json:"name"`
+			Slug   string  `json:"slug"`
+		} `json:"team"`
+
+		// Type The type of the deployment.
+		//
+		// Example: LAMBDAS
+		Type GetDeployments200JSONResponseBodyDeploymentsType `json:"type"`
+
+		// Uid The deployment ID. `GET /v13/deployments/{idOrUrl}` and `POST /v13/deployments` return this value in the `id` field. Send this value where other deployment endpoints ask for a deployment ID.
+		//
+		// Example: dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa
+		Uid string `json:"uid"`
+
+		// Undeleted Timestamp of when the deployment was undeleted.
+		//
+		// Example: 1609492210000
+		Undeleted *float32 `json:"undeleted,omitempty"`
+
+		// Url The URL of the deployment.
+		//
+		// Example: docs-9jaeg38me.vercel.app
+		Url string `json:"url"`
+	} `json:"deployments"`
+
+	// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+	Pagination Pagination `json:"pagination"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDeploymentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDeploymentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDeploymentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDeploymentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateOrTransferDomainResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Domain struct {
+			// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
+			//
+			// Example: 1613602938882
+			BoughtAt *float32 `json:"boughtAt"`
+
+			// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
+			//
+			// Example: 1613602938882
+			CreatedAt float32 `json:"createdAt"`
+
+			// Creator An object containing information of the domain creator, including the user's id, username, and email.
+			//
+			// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
+			Creator struct {
+				CustomerId       *string                                                                 `json:"customerId,omitempty"`
+				Email            string                                                                  `json:"email"`
+				Id               string                                                                  `json:"id"`
+				IsDomainReseller *CreateOrTransferDomain200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
+				Username         string                                                                  `json:"username"`
+			} `json:"creator"`
+
+			// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
+			//
+			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
+			CustomNameservers *[]string `json:"customNameservers,omitempty"`
+
+			// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+			//
+			// Example: auto
+			EchMode CreateOrTransferDomain200JSONResponseBodyDomainEchMode `json:"echMode"`
+
+			// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
+			ExpiresAt *float32 `json:"expiresAt"`
+
+			// Id The unique identifier of the domain.
+			//
+			// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
+			Id string `json:"id"`
+
+			// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
+			//
+			// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
+			IntendedNameservers []string `json:"intendedNameservers"`
+
+			// Name The domain name.
+			//
+			// Example: example.com
+			Name string `json:"name"`
+
+			// Nameservers A list of the current nameservers of the domain.
+			//
+			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
+			Nameservers []string `json:"nameservers"`
+
+			// Renew Indicates whether the domain is set to automatically renew.
+			//
+			// Example: true
+			Renew *CreateOrTransferDomain200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
+
+			// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
+			//
+			// Example: zeit.world
+			ServiceType CreateOrTransferDomain200JSONResponseBodyDomainServiceType `json:"serviceType"`
+			TeamId      *string                                                    `json:"teamId"`
+
+			// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
+			//
+			// Example: 1613602938882
+			TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
+
+			// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
+			//
+			// Example: 1613602938882
+			TransferredAt *float32 `json:"transferredAt,omitempty"`
+			UserId        string   `json:"userId"`
+
+			// Verified If the domain has the ownership verified.
+			//
+			// Example: true
+			Verified CreateOrTransferDomain200JSONResponseBodyDomainVerified `json:"verified"`
+		} `json:"domain"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateOrTransferDomainResponse) GetJSON200() *struct {
+	Domain struct {
+		// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
+		//
+		// Example: 1613602938882
+		BoughtAt *float32 `json:"boughtAt"`
+
+		// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
+		//
+		// Example: 1613602938882
+		CreatedAt float32 `json:"createdAt"`
+
+		// Creator An object containing information of the domain creator, including the user's id, username, and email.
+		//
+		// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
+		Creator struct {
+			CustomerId       *string                                                                 `json:"customerId,omitempty"`
+			Email            string                                                                  `json:"email"`
+			Id               string                                                                  `json:"id"`
+			IsDomainReseller *CreateOrTransferDomain200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
+			Username         string                                                                  `json:"username"`
+		} `json:"creator"`
+
+		// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
+		//
+		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
+		CustomNameservers *[]string `json:"customNameservers,omitempty"`
+
+		// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+		//
+		// Example: auto
+		EchMode CreateOrTransferDomain200JSONResponseBodyDomainEchMode `json:"echMode"`
+
+		// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
+		ExpiresAt *float32 `json:"expiresAt"`
+
+		// Id The unique identifier of the domain.
+		//
+		// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
+		Id string `json:"id"`
+
+		// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
+		//
+		// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
+		IntendedNameservers []string `json:"intendedNameservers"`
+
+		// Name The domain name.
+		//
+		// Example: example.com
+		Name string `json:"name"`
+
+		// Nameservers A list of the current nameservers of the domain.
+		//
+		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
+		Nameservers []string `json:"nameservers"`
+
+		// Renew Indicates whether the domain is set to automatically renew.
+		//
+		// Example: true
+		Renew *CreateOrTransferDomain200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
+
+		// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
+		//
+		// Example: zeit.world
+		ServiceType CreateOrTransferDomain200JSONResponseBodyDomainServiceType `json:"serviceType"`
+		TeamId      *string                                                    `json:"teamId"`
+
+		// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
+		//
+		// Example: 1613602938882
+		TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
+
+		// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
+		//
+		// Example: 1613602938882
+		TransferredAt *float32 `json:"transferredAt,omitempty"`
+		UserId        string   `json:"userId"`
+
+		// Verified If the domain has the ownership verified.
+		//
+		// Example: true
+		Verified CreateOrTransferDomain200JSONResponseBodyDomainVerified `json:"verified"`
+	} `json:"domain"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateOrTransferDomainResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateOrTransferDomainResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateOrTransferDomainResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateOrTransferDomainResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAllArtifactsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		DeletedCount float32 `json:"deletedCount"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteAllArtifactsResponse) GetJSON200() *struct {
+	DeletedCount float32 `json:"deletedCount"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAllArtifactsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAllArtifactsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAllArtifactsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAllArtifactsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ArtifactQueryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]*ArtifactQuery200JSONResponseBody_AdditionalProperties
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ArtifactQueryResponse) GetJSON200() *map[string]*ArtifactQuery200JSONResponseBody_AdditionalProperties {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ArtifactQueryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ArtifactQueryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ArtifactQueryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ArtifactQueryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RecordEventsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r RecordEventsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RecordEventsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RecordEventsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RecordEventsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StatusResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Status200JSONResponseBody
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r StatusResponse) GetJSON200() *Status200JSONResponseBody {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r StatusResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StatusResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StatusResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StatusResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DownloadArtifactResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *openapi_types.File
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DownloadArtifactResponse) GetJSON200() *openapi_types.File {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadArtifactResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadArtifactResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadArtifactResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadArtifactResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ArtifactExistsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r ArtifactExistsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ArtifactExistsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ArtifactExistsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ArtifactExistsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UploadArtifactResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *struct {
+		Urls []string `json:"urls"`
+	}
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r UploadArtifactResponse) GetJSON202() *struct {
+	Urls []string `json:"urls"`
+} {
+	return r.JSON202
+}
+
+// GetBody returns the raw response body bytes
+func (r UploadArtifactResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UploadArtifactResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UploadArtifactResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UploadArtifactResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCertsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Certs []struct {
+			AutoRenew GetCerts200JSONResponseBodyCertsAutoRenew `json:"autoRenew"`
+			Cns       []string                                  `json:"cns"`
+			CreatedAt float32                                   `json:"createdAt"`
+			ExpiresAt float32                                   `json:"expiresAt"`
+			Id        string                                    `json:"id"`
+		} `json:"certs"`
+
+		// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+		Pagination Pagination `json:"pagination"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCertsResponse) GetJSON200() *struct {
+	Certs []struct {
+		AutoRenew GetCerts200JSONResponseBodyCertsAutoRenew `json:"autoRenew"`
+		Cns       []string                                  `json:"cns"`
+		CreatedAt float32                                   `json:"createdAt"`
+		ExpiresAt float32                                   `json:"expiresAt"`
+		Id        string                                    `json:"id"`
+	} `json:"certs"`
+
+	// Pagination This object contains information related to the pagination of the current request, including the necessary parameters to get the next or previous page of data.
+	Pagination Pagination `json:"pagination"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCertsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCertsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCertsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCertsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type IssueCertResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		AutoRenew IssueCert200JSONResponseBodyAutoRenew `json:"autoRenew"`
+		Cns       []string                              `json:"cns"`
+		CreatedAt float32                               `json:"createdAt"`
+		ExpiresAt float32                               `json:"expiresAt"`
+		Id        string                                `json:"id"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r IssueCertResponse) GetJSON200() *struct {
+	AutoRenew IssueCert200JSONResponseBodyAutoRenew `json:"autoRenew"`
+	Cns       []string                              `json:"cns"`
+	CreatedAt float32                               `json:"createdAt"`
+	ExpiresAt float32                               `json:"expiresAt"`
+	Id        string                                `json:"id"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r IssueCertResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r IssueCertResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r IssueCertResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r IssueCertResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UploadCertResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		AutoRenew UploadCert200JSONResponseBodyAutoRenew `json:"autoRenew"`
+		Cns       []string                               `json:"cns"`
+		CreatedAt float32                                `json:"createdAt"`
+		ExpiresAt float32                                `json:"expiresAt"`
+		Id        string                                 `json:"id"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UploadCertResponse) GetJSON200() *struct {
+	AutoRenew UploadCert200JSONResponseBodyAutoRenew `json:"autoRenew"`
+	Cns       []string                               `json:"cns"`
+	CreatedAt float32                                `json:"createdAt"`
+	ExpiresAt float32                                `json:"expiresAt"`
+	Id        string                                 `json:"id"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r UploadCertResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UploadCertResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UploadCertResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UploadCertResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveCertResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *map[string]interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RemoveCertResponse) GetJSON200() *map[string]interface{} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveCertResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveCertResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveCertResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveCertResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCertByIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		AutoRenew GetCertById200JSONResponseBodyAutoRenew `json:"autoRenew"`
+		Cns       []string                                `json:"cns"`
+		CreatedAt float32                                 `json:"createdAt"`
+		ExpiresAt float32                                 `json:"expiresAt"`
+		Id        string                                  `json:"id"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCertByIdResponse) GetJSON200() *struct {
+	AutoRenew GetCertById200JSONResponseBodyAutoRenew `json:"autoRenew"`
+	Cns       []string                                `json:"cns"`
+	CreatedAt float32                                 `json:"createdAt"`
+	ExpiresAt float32                                 `json:"expiresAt"`
+	Id        string                                  `json:"id"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCertByIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCertByIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCertByIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCertByIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetDeploymentFileContentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r GetDeploymentFileContentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDeploymentFileContentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDeploymentFileContentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetDeploymentFileContentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ClaimDomainOwnershipResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Domain struct {
+			// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
+			//
+			// Example: 1613602938882
+			BoughtAt *float32 `json:"boughtAt"`
+
+			// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
+			//
+			// Example: 1613602938882
+			CreatedAt float32 `json:"createdAt"`
+
+			// Creator An object containing information of the domain creator, including the user's id, username, and email.
+			//
+			// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
+			Creator struct {
+				CustomerId       *string                                                               `json:"customerId,omitempty"`
+				Email            string                                                                `json:"email"`
+				Id               string                                                                `json:"id"`
+				IsDomainReseller *ClaimDomainOwnership200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
+				Username         string                                                                `json:"username"`
+			} `json:"creator"`
+
+			// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
+			//
+			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
+			CustomNameservers *[]string `json:"customNameservers,omitempty"`
+
+			// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+			//
+			// Example: auto
+			EchMode ClaimDomainOwnership200JSONResponseBodyDomainEchMode `json:"echMode"`
+
+			// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
+			ExpiresAt *float32 `json:"expiresAt"`
+
+			// Id The unique identifier of the domain.
+			//
+			// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
+			Id string `json:"id"`
+
+			// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
+			//
+			// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
+			IntendedNameservers []string `json:"intendedNameservers"`
+
+			// Name The domain name.
+			//
+			// Example: example.com
+			Name string `json:"name"`
+
+			// Nameservers A list of the current nameservers of the domain.
+			//
+			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
+			Nameservers []string `json:"nameservers"`
+
+			// Renew Indicates whether the domain is set to automatically renew.
+			//
+			// Example: true
+			Renew *ClaimDomainOwnership200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
+
+			// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
+			//
+			// Example: zeit.world
+			ServiceType ClaimDomainOwnership200JSONResponseBodyDomainServiceType `json:"serviceType"`
+			TeamId      *string                                                  `json:"teamId"`
+
+			// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
+			//
+			// Example: 1613602938882
+			TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
+
+			// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
+			//
+			// Example: 1613602938882
+			TransferredAt *float32 `json:"transferredAt,omitempty"`
+			UserId        string   `json:"userId"`
+
+			// Verified If the domain has the ownership verified.
+			//
+			// Example: true
+			Verified ClaimDomainOwnership200JSONResponseBodyDomainVerified `json:"verified"`
+		} `json:"domain"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ClaimDomainOwnershipResponse) GetJSON200() *struct {
+	Domain struct {
+		// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
+		//
+		// Example: 1613602938882
+		BoughtAt *float32 `json:"boughtAt"`
+
+		// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
+		//
+		// Example: 1613602938882
+		CreatedAt float32 `json:"createdAt"`
+
+		// Creator An object containing information of the domain creator, including the user's id, username, and email.
+		//
+		// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
+		Creator struct {
+			CustomerId       *string                                                               `json:"customerId,omitempty"`
+			Email            string                                                                `json:"email"`
+			Id               string                                                                `json:"id"`
+			IsDomainReseller *ClaimDomainOwnership200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
+			Username         string                                                                `json:"username"`
+		} `json:"creator"`
+
+		// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
+		//
+		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
+		CustomNameservers *[]string `json:"customNameservers,omitempty"`
+
+		// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
+		//
+		// Example: auto
+		EchMode ClaimDomainOwnership200JSONResponseBodyDomainEchMode `json:"echMode"`
+
+		// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
+		ExpiresAt *float32 `json:"expiresAt"`
+
+		// Id The unique identifier of the domain.
+		//
+		// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
+		Id string `json:"id"`
+
+		// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
+		//
+		// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
+		IntendedNameservers []string `json:"intendedNameservers"`
+
+		// Name The domain name.
+		//
+		// Example: example.com
+		Name string `json:"name"`
+
+		// Nameservers A list of the current nameservers of the domain.
+		//
+		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
+		Nameservers []string `json:"nameservers"`
+
+		// Renew Indicates whether the domain is set to automatically renew.
+		//
+		// Example: true
+		Renew *ClaimDomainOwnership200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
+
+		// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
+		//
+		// Example: zeit.world
+		ServiceType ClaimDomainOwnership200JSONResponseBodyDomainServiceType `json:"serviceType"`
+		TeamId      *string                                                  `json:"teamId"`
+
+		// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
+		//
+		// Example: 1613602938882
+		TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
+
+		// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
+		//
+		// Example: 1613602938882
+		TransferredAt *float32 `json:"transferredAt,omitempty"`
+		UserId        string   `json:"userId"`
+
+		// Verified If the domain has the ownership verified.
+		//
+		// Example: true
+		Verified ClaimDomainOwnership200JSONResponseBodyDomainVerified `json:"verified"`
+	} `json:"domain"`
+} {
+	return r.JSON200
+}
 
 // GetBody returns the raw response body bytes
 func (r ClaimDomainOwnershipResponse) GetBody() []byte {
@@ -357,6 +2316,9 @@ type GetProjectResponse struct {
 
 		// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 		DefaultResourceConfig struct {
+			BuildMachine *struct {
+				Architecture *GetProject200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+			} `json:"buildMachine,omitempty"`
 			BuildMachineElasticLastUpdated *float32                                                                     `json:"buildMachineElasticLastUpdated,omitempty"`
 			BuildMachineElasticReason      *GetProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 			BuildMachineElasticTransition  *struct {
@@ -1619,6 +3581,9 @@ type GetProjectResponse struct {
 
 		// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 		ResourceConfig struct {
+			BuildMachine *struct {
+				Architecture *GetProject200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+			} `json:"buildMachine,omitempty"`
 			BuildMachineElasticLastUpdated *float32                                                              `json:"buildMachineElasticLastUpdated,omitempty"`
 			BuildMachineElasticReason      *GetProject200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 			BuildMachineElasticTransition  *struct {
@@ -2176,6 +4141,9 @@ func (r GetProjectResponse) GetJSON200() *struct {
 
 	// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	DefaultResourceConfig struct {
+		BuildMachine *struct {
+			Architecture *GetProject200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+		} `json:"buildMachine,omitempty"`
 		BuildMachineElasticLastUpdated *float32                                                                     `json:"buildMachineElasticLastUpdated,omitempty"`
 		BuildMachineElasticReason      *GetProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 		BuildMachineElasticTransition  *struct {
@@ -3438,6 +5406,9 @@ func (r GetProjectResponse) GetJSON200() *struct {
 
 	// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	ResourceConfig struct {
+		BuildMachine *struct {
+			Architecture *GetProject200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+		} `json:"buildMachine,omitempty"`
 		BuildMachineElasticLastUpdated *float32                                                              `json:"buildMachineElasticLastUpdated,omitempty"`
 		BuildMachineElasticReason      *GetProject200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 		BuildMachineElasticTransition  *struct {
@@ -4028,6 +5999,9 @@ type UpdateProjectResponse struct {
 
 		// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 		DefaultResourceConfig struct {
+			BuildMachine *struct {
+				Architecture *UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+			} `json:"buildMachine,omitempty"`
 			BuildMachineElasticLastUpdated *float32                                                                        `json:"buildMachineElasticLastUpdated,omitempty"`
 			BuildMachineElasticReason      *UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 			BuildMachineElasticTransition  *struct {
@@ -5279,6 +7253,9 @@ type UpdateProjectResponse struct {
 
 		// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 		ResourceConfig struct {
+			BuildMachine *struct {
+				Architecture *UpdateProject200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+			} `json:"buildMachine,omitempty"`
 			BuildMachineElasticLastUpdated *float32                                                                 `json:"buildMachineElasticLastUpdated,omitempty"`
 			BuildMachineElasticReason      *UpdateProject200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 			BuildMachineElasticTransition  *struct {
@@ -5836,6 +7813,9 @@ func (r UpdateProjectResponse) GetJSON200() *struct {
 
 	// DefaultResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	DefaultResourceConfig struct {
+		BuildMachine *struct {
+			Architecture *UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+		} `json:"buildMachine,omitempty"`
 		BuildMachineElasticLastUpdated *float32                                                                        `json:"buildMachineElasticLastUpdated,omitempty"`
 		BuildMachineElasticReason      *UpdateProject200JSONResponseBodyDefaultResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 		BuildMachineElasticTransition  *struct {
@@ -7087,6 +9067,9 @@ func (r UpdateProjectResponse) GetJSON200() *struct {
 
 	// ResourceConfig Project resource config returned by the API. `buildMachineType` is a fixed machine type or `elastic`; the active Elastic machine is reported through `elasticBuildMachine`.
 	ResourceConfig struct {
+		BuildMachine *struct {
+			Architecture *UpdateProject200JSONResponseBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
+		} `json:"buildMachine,omitempty"`
 		BuildMachineElasticLastUpdated *float32                                                                 `json:"buildMachineElasticLastUpdated,omitempty"`
 		BuildMachineElasticReason      *UpdateProject200JSONResponseBodyResourceConfigBuildMachineElasticReason `json:"buildMachineElasticReason,omitempty"`
 		BuildMachineElasticTransition  *struct {
@@ -13188,6 +15171,148 @@ func (c *ClientWithResponses) UpdateObservabilityConfigurationProjectWithRespons
 	return ParseUpdateObservabilityConfigurationProjectResponse(rsp)
 }
 
+// QueryObservabilityMetricsWithBodyWithResponse Query metrics
+//
+// Calculates one or more system or custom metrics over a time range for a team or selected projects.
+//
+// Queries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route.
+//
+// The response includes a summary for the full time range. Setting `bucketSeconds` or `calendarBucket` also returns a time series. Groups can be ranked by their values over the full range.
+//
+// When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.
+//
+// See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/observability/metrics (the `QueryObservabilityMetrics` operationId).
+func (c *ClientWithResponses) QueryObservabilityMetricsWithBodyWithResponse(ctx context.Context, params *QueryObservabilityMetricsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*QueryObservabilityMetricsResponse, error) {
+	rsp, err := c.QueryObservabilityMetricsWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryObservabilityMetricsResponse(rsp)
+}
+
+// QueryObservabilityMetricsWithResponse Query metrics
+//
+// Calculates one or more system or custom metrics over a time range for a team or selected projects.
+//
+// Queries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route.
+//
+// The response includes a summary for the full time range. Setting `bucketSeconds` or `calendarBucket` also returns a time series. Groups can be ranked by their values over the full range.
+//
+// When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.
+//
+// See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/observability/metrics (the `QueryObservabilityMetrics` operationId).
+func (c *ClientWithResponses) QueryObservabilityMetricsWithResponse(ctx context.Context, params *QueryObservabilityMetricsParams, body QueryObservabilityMetricsJSONRequestBody, reqEditors ...RequestEditorFn) (*QueryObservabilityMetricsResponse, error) {
+	rsp, err := c.QueryObservabilityMetrics(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryObservabilityMetricsResponse(rsp)
+}
+
+// ListObservabilityMetricAttributesWithResponse List custom metric attributes
+//
+// Returns the attribute keys recently observed for a custom metric. `GET /v1/observability/metrics/schema` already includes these keys in `dimensions` for grouping and filtering. This endpoint searches just the attribute keys.
+//
+// For example, a `checkout.latency` metric might have `region`, `plan` and `paymentMethod` attributes. Results are paginated and include keys, not values.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/observability/metrics/attributes (the `ListObservabilityMetricAttributes` operationId).
+func (c *ClientWithResponses) ListObservabilityMetricAttributesWithResponse(ctx context.Context, params *ListObservabilityMetricAttributesParams, reqEditors ...RequestEditorFn) (*ListObservabilityMetricAttributesResponse, error) {
+	rsp, err := c.ListObservabilityMetricAttributes(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListObservabilityMetricAttributesResponse(rsp)
+}
+
+// DeleteObservabilityMetricMetadataWithResponse Delete custom metric metadata
+//
+// Removes the description and unit configured for a custom metric across all projects in the team. The metric and its recorded observations are not deleted. Requires permission to update Observability notebooks.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/observability/metrics/metadata (the `DeleteObservabilityMetricMetadata` operationId).
+func (c *ClientWithResponses) DeleteObservabilityMetricMetadataWithResponse(ctx context.Context, params *DeleteObservabilityMetricMetadataParams, reqEditors ...RequestEditorFn) (*DeleteObservabilityMetricMetadataResponse, error) {
+	rsp, err := c.DeleteObservabilityMetricMetadata(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteObservabilityMetricMetadataResponse(rsp)
+}
+
+// GetObservabilityMetricMetadataWithResponse Get custom metric metadata
+//
+// Returns the description and unit configured for a custom metric across the team. A null `metadata` field means no metadata is configured, not that the metric is unknown. Requires permission to read Observability data.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/observability/metrics/metadata (the `GetObservabilityMetricMetadata` operationId).
+func (c *ClientWithResponses) GetObservabilityMetricMetadataWithResponse(ctx context.Context, params *GetObservabilityMetricMetadataParams, reqEditors ...RequestEditorFn) (*GetObservabilityMetricMetadataResponse, error) {
+	rsp, err := c.GetObservabilityMetricMetadata(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetObservabilityMetricMetadataResponse(rsp)
+}
+
+// UpdateObservabilityMetricMetadataWithBodyWithResponse Set custom metric metadata
+//
+// Creates or replaces the description and unit of a custom metric for the team without changing recorded observations. Omitting `description` removes the previous description. Requires permission to update Observability notebooks.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/observability/metrics/metadata (the `UpdateObservabilityMetricMetadata` operationId).
+func (c *ClientWithResponses) UpdateObservabilityMetricMetadataWithBodyWithResponse(ctx context.Context, params *UpdateObservabilityMetricMetadataParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateObservabilityMetricMetadataResponse, error) {
+	rsp, err := c.UpdateObservabilityMetricMetadataWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateObservabilityMetricMetadataResponse(rsp)
+}
+
+// UpdateObservabilityMetricMetadataWithResponse Set custom metric metadata
+//
+// Creates or replaces the description and unit of a custom metric for the team without changing recorded observations. Omitting `description` removes the previous description. Requires permission to update Observability notebooks.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/observability/metrics/metadata (the `UpdateObservabilityMetricMetadata` operationId).
+func (c *ClientWithResponses) UpdateObservabilityMetricMetadataWithResponse(ctx context.Context, params *UpdateObservabilityMetricMetadataParams, body UpdateObservabilityMetricMetadataJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateObservabilityMetricMetadataResponse, error) {
+	rsp, err := c.UpdateObservabilityMetricMetadata(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateObservabilityMetricMetadataResponse(rsp)
+}
+
+// ListObservabilityMetricsWithResponse List metrics
+//
+// Returns the system metrics available to a team and the custom metrics recently observed for its projects.
+//
+// Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.
+//
+// Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/observability/metrics/schema (the `ListObservabilityMetrics` operationId).
+func (c *ClientWithResponses) ListObservabilityMetricsWithResponse(ctx context.Context, params *ListObservabilityMetricsParams, reqEditors ...RequestEditorFn) (*ListObservabilityMetricsResponse, error) {
+	rsp, err := c.ListObservabilityMetrics(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListObservabilityMetricsResponse(rsp)
+}
+
 // ListOrganizationsWithResponse List Organizations
 //
 // List the organizations where the authenticated user holds the OrgAdmin or OrgViewer permission on the organization's root or backing team — the same criteria as GET /v1/organizations/:organizationId/teams. A token without user scope, such as a team SSO session, lists only the organizations where it is authenticated to at least one team of the organization: the root team, the backing team, or a child team. This endpoint is in private beta. Contact your Vercel account team for access.
@@ -14161,6 +16286,51 @@ func (c *ClientWithResponses) GetProjectTokenWithResponse(ctx context.Context, i
 		return nil, err
 	}
 	return ParseGetProjectTokenResponse(rsp)
+}
+
+// GetProjectTrustedSourcesWithResponse Get Trusted Sources
+//
+// Get the Deployment Protection Trusted Sources of a project.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/projects/{idOrName}/trusted-sources (the `GetProjectTrustedSources` operationId).
+func (c *ClientWithResponses) GetProjectTrustedSourcesWithResponse(ctx context.Context, idOrName string, params *GetProjectTrustedSourcesParams, reqEditors ...RequestEditorFn) (*GetProjectTrustedSourcesResponse, error) {
+	rsp, err := c.GetProjectTrustedSources(ctx, idOrName, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetProjectTrustedSourcesResponse(rsp)
+}
+
+// UpdateProjectTrustedSourcesWithBodyWithResponse Update Trusted Sources
+//
+// Replace the Deployment Protection Trusted Sources of a project. Send `null` to clear them.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/projects/{idOrName}/trusted-sources (the `UpdateProjectTrustedSources` operationId).
+func (c *ClientWithResponses) UpdateProjectTrustedSourcesWithBodyWithResponse(ctx context.Context, idOrName string, params *UpdateProjectTrustedSourcesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectTrustedSourcesResponse, error) {
+	rsp, err := c.UpdateProjectTrustedSourcesWithBody(ctx, idOrName, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProjectTrustedSourcesResponse(rsp)
+}
+
+// UpdateProjectTrustedSourcesWithResponse Update Trusted Sources
+//
+// Replace the Deployment Protection Trusted Sources of a project. Send `null` to clear them.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/projects/{idOrName}/trusted-sources (the `UpdateProjectTrustedSources` operationId).
+func (c *ClientWithResponses) UpdateProjectTrustedSourcesWithResponse(ctx context.Context, idOrName string, params *UpdateProjectTrustedSourcesParams, body UpdateProjectTrustedSourcesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectTrustedSourcesResponse, error) {
+	rsp, err := c.UpdateProjectTrustedSources(ctx, idOrName, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateProjectTrustedSourcesResponse(rsp)
 }
 
 // GetFlagsProjectConnectionsWithResponse List flags project connections
@@ -15256,7 +17426,7 @@ func (c *ClientWithResponses) BuySingleDomainWithResponse(ctx context.Context, d
 
 // GetContactInfoSchemaWithResponse Get contact info schema
 //
-// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain.
+// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -17796,2226 +19966,52 @@ func (c *ClientWithResponses) CreateLogDrainWithResponse(ctx context.Context, pa
 	return ParseCreateLogDrainResponse(rsp)
 }
 
-// CreateObservabilityQueryWithBodyWithResponse performs a POST /v2/observability/query (the `CreateObservabilityQuery` operationId) request,
-// with any type of body and a specified content type.
+// CreateObservabilityQueryWithBodyWithResponse Deprecated: Use POST /v1/observability/metrics instead. Query observability metrics
 //
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CreateObservabilityQueryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateObservabilityQueryResponse, error) {
-	rsp, err := c.CreateObservabilityQueryWithBody(ctx, contentType, body, reqEditors...)
+// Runs a legacy observability metrics query for a team or project. This endpoint is deprecated. Use `POST /v1/observability/metrics` instead.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/observability/query (the `CreateObservabilityQuery` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) CreateObservabilityQueryWithBodyWithResponse(ctx context.Context, params *CreateObservabilityQueryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateObservabilityQueryResponse, error) {
+	rsp, err := c.CreateObservabilityQueryWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateObservabilityQueryResponse(rsp)
 }
 
-// CreateObservabilityQueryWithResponse performs a POST /v2/observability/query (the `CreateObservabilityQuery` operationId) request.
+// CreateObservabilityQueryWithResponse Deprecated: Use POST /v1/observability/metrics instead. Query observability metrics
+//
+// Runs a legacy observability metrics query for a team or project. This endpoint is deprecated. Use `POST /v1/observability/metrics` instead.
+//
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CreateObservabilityQueryWithResponse(ctx context.Context, body CreateObservabilityQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateObservabilityQueryResponse, error) {
-	rsp, err := c.CreateObservabilityQuery(ctx, body, reqEditors...)
+//
+// Corresponds with POST /v2/observability/query (the `CreateObservabilityQuery` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) CreateObservabilityQueryWithResponse(ctx context.Context, params *CreateObservabilityQueryParams, body CreateObservabilityQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateObservabilityQueryResponse, error) {
+	rsp, err := c.CreateObservabilityQuery(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseCreateObservabilityQueryResponse(rsp)
 }
 
-// GetObservabilitySchemaWithResponse performs a GET /v2/observability/schema (the `GetObservabilitySchema` operationId) request.
+// GetObservabilitySchemaWithResponse Deprecated: Use GET /v1/observability/metrics/schema instead. List observability metrics schema
+//
+// Lists the queryable observability metrics for a team. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetObservabilitySchemaWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetObservabilitySchemaResponse, error) {
-	rsp, err := c.GetObservabilitySchema(ctx, reqEditors...)
+//
+// Corresponds with GET /v2/observability/schema (the `GetObservabilitySchema` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) GetObservabilitySchemaWithResponse(ctx context.Context, params *GetObservabilitySchemaParams, reqEditors ...RequestEditorFn) (*GetObservabilitySchemaResponse, error) {
+	rsp, err := c.GetObservabilitySchema(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseGetObservabilitySchemaResponse(rsp)
-}
-
-// GetObservabilitySchemaByMetricIdWithResponse performs a GET /v2/observability/schema/{metricId} (the `GetObservabilitySchemaByMetricId` operationId) request.
-//
-// Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) GetObservabilitySchemaByMetricIdWithResponse(ctx context.Context, metricId string, reqEditors ...RequestEditorFn) (*GetObservabilitySchemaByMetricIdResponse, error) {
-	rsp, err := c.GetObservabilitySchemaByMetricId(ctx, metricId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetObservabilitySchemaByMetricIdResponse(rsp)
-}
-
-// GetRollingReleaseV2WithResponse Get the rolling release for a project
-//
-// Return the project's most recent rolling release, from whichever rolling releases version owns the project.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/projects/{idOrName}/rolling-release (the `GetRollingReleaseV2` operationId).
-func (c *ClientWithResponses) GetRollingReleaseV2WithResponse(ctx context.Context, idOrName string, params *GetRollingReleaseV2Params, reqEditors ...RequestEditorFn) (*GetRollingReleaseV2Response, error) {
-	rsp, err := c.GetRollingReleaseV2(ctx, idOrName, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetRollingReleaseV2Response(rsp)
-}
-
-// GetRollingReleaseHealthChecksWithResponse List the health checks of a rolling release stage
-//
-// Return the health-check runs of one stage of a rolling releases v2 release, newest first.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/projects/{idOrName}/rolling-release/{releaseId}/stages/{stageIndex}/health-checks (the `GetRollingReleaseHealthChecks` operationId).
-func (c *ClientWithResponses) GetRollingReleaseHealthChecksWithResponse(ctx context.Context, idOrName string, releaseId string, stageIndex int, params *GetRollingReleaseHealthChecksParams, reqEditors ...RequestEditorFn) (*GetRollingReleaseHealthChecksResponse, error) {
-	rsp, err := c.GetRollingReleaseHealthChecks(ctx, idOrName, releaseId, stageIndex, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetRollingReleaseHealthChecksResponse(rsp)
-}
-
-// ListProjectChecksWithResponse List all checks for a project
-//
-// List all checks for a project, optionally filtered by target.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/projects/{projectIdOrName}/checks (the `ListProjectChecks` operationId).
-func (c *ClientWithResponses) ListProjectChecksWithResponse(ctx context.Context, projectIdOrName string, params *ListProjectChecksParams, reqEditors ...RequestEditorFn) (*ListProjectChecksResponse, error) {
-	rsp, err := c.ListProjectChecks(ctx, projectIdOrName, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListProjectChecksResponse(rsp)
-}
-
-// CreateProjectCheckWithBodyWithResponse Create a check
-//
-// Creates a new check for a project.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/projects/{projectIdOrName}/checks (the `CreateProjectCheck` operationId).
-func (c *ClientWithResponses) CreateProjectCheckWithBodyWithResponse(ctx context.Context, projectIdOrName string, params *CreateProjectCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProjectCheckResponse, error) {
-	rsp, err := c.CreateProjectCheckWithBody(ctx, projectIdOrName, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateProjectCheckResponse(rsp)
-}
-
-// CreateProjectCheckWithResponse Create a check
-//
-// Creates a new check for a project.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/projects/{projectIdOrName}/checks (the `CreateProjectCheck` operationId).
-func (c *ClientWithResponses) CreateProjectCheckWithResponse(ctx context.Context, projectIdOrName string, params *CreateProjectCheckParams, body CreateProjectCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProjectCheckResponse, error) {
-	rsp, err := c.CreateProjectCheck(ctx, projectIdOrName, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateProjectCheckResponse(rsp)
-}
-
-// DeleteProjectCheckWithResponse Delete a check
-//
-// Delete an existing check and all of its runs.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/projects/{projectIdOrName}/checks/{checkId} (the `DeleteProjectCheck` operationId).
-func (c *ClientWithResponses) DeleteProjectCheckWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *DeleteProjectCheckParams, reqEditors ...RequestEditorFn) (*DeleteProjectCheckResponse, error) {
-	rsp, err := c.DeleteProjectCheck(ctx, projectIdOrName, checkId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteProjectCheckResponse(rsp)
-}
-
-// GetProjectCheckWithResponse Get a check
-//
-// Return a detailed response for a single check.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/projects/{projectIdOrName}/checks/{checkId} (the `GetProjectCheck` operationId).
-func (c *ClientWithResponses) GetProjectCheckWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *GetProjectCheckParams, reqEditors ...RequestEditorFn) (*GetProjectCheckResponse, error) {
-	rsp, err := c.GetProjectCheck(ctx, projectIdOrName, checkId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetProjectCheckResponse(rsp)
-}
-
-// UpdateProjectCheckWithBodyWithResponse Update a check
-//
-// Update an existing check.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v2/projects/{projectIdOrName}/checks/{checkId} (the `UpdateProjectCheck` operationId).
-func (c *ClientWithResponses) UpdateProjectCheckWithBodyWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *UpdateProjectCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectCheckResponse, error) {
-	rsp, err := c.UpdateProjectCheckWithBody(ctx, projectIdOrName, checkId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateProjectCheckResponse(rsp)
-}
-
-// UpdateProjectCheckWithResponse Update a check
-//
-// Update an existing check.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v2/projects/{projectIdOrName}/checks/{checkId} (the `UpdateProjectCheck` operationId).
-func (c *ClientWithResponses) UpdateProjectCheckWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *UpdateProjectCheckParams, body UpdateProjectCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectCheckResponse, error) {
-	rsp, err := c.UpdateProjectCheck(ctx, projectIdOrName, checkId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateProjectCheckResponse(rsp)
-}
-
-// ListCheckRunsWithResponse List runs for a check
-//
-// List all runs associated with a given check.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/projects/{projectIdOrName}/checks/{checkId}/runs (the `ListCheckRuns` operationId).
-func (c *ClientWithResponses) ListCheckRunsWithResponse(ctx context.Context, projectIdOrName string, checkId string, params *ListCheckRunsParams, reqEditors ...RequestEditorFn) (*ListCheckRunsResponse, error) {
-	rsp, err := c.ListCheckRuns(ctx, projectIdOrName, checkId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListCheckRunsResponse(rsp)
-}
-
-// ListFlagsV2WithResponse List flags
-//
-// Retrieve feature flags for a project. Returns an opaque cursor for pagination.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/projects/{projectIdOrName}/feature-flags/flags (the `ListFlagsV2` operationId).
-func (c *ClientWithResponses) ListFlagsV2WithResponse(ctx context.Context, projectIdOrName string, params *ListFlagsV2Params, reqEditors ...RequestEditorFn) (*ListFlagsV2Response, error) {
-	rsp, err := c.ListFlagsV2(ctx, projectIdOrName, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListFlagsV2Response(rsp)
-}
-
-// ListNamedSandboxesWithResponse List sandboxes
-//
-// Retrieves a paginated list of named sandboxes belonging to a specific project. Results can be sorted by creation time or name, and optionally filtered by name prefix or status. Overdue sessions for running and stopping sandboxes are recovered before returning the page, so an entry may no longer match its queried status after recovery.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes (the `ListNamedSandboxes` operationId).
-func (c *ClientWithResponses) ListNamedSandboxesWithResponse(ctx context.Context, params *ListNamedSandboxesParams, reqEditors ...RequestEditorFn) (*ListNamedSandboxesResponse, error) {
-	rsp, err := c.ListNamedSandboxes(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListNamedSandboxesResponse(rsp)
-}
-
-// CreateSandboxesV2WithBodyWithResponse Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes (the `CreateSandboxesV2` operationId).
-func (c *ClientWithResponses) CreateSandboxesV2WithBodyWithResponse(ctx context.Context, params *CreateSandboxesV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesV2Response, error) {
-	rsp, err := c.CreateSandboxesV2WithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesV2Response(rsp)
-}
-
-// CreateSandboxesV2WithResponse Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes (the `CreateSandboxesV2` operationId).
-func (c *ClientWithResponses) CreateSandboxesV2WithResponse(ctx context.Context, params *CreateSandboxesV2Params, body CreateSandboxesV2JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesV2Response, error) {
-	rsp, err := c.CreateSandboxesV2(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesV2Response(rsp)
-}
-
-// ListDrivesWithResponse Deprecated: Use GET /v1/drives. Requires the read:drive app scope instead of read:sandbox, and drive:list instead of vercelRun:read. List drives
-//
-// Retrieves a paginated list of drives belonging to a specific project.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/drives (the `ListDrives` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) ListDrivesWithResponse(ctx context.Context, params *ListDrivesParams, reqEditors ...RequestEditorFn) (*ListDrivesResponse, error) {
-	rsp, err := c.ListDrives(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListDrivesResponse(rsp)
-}
-
-// DeleteDriveWithResponse Deprecated: Use DELETE /v1/drives/:nameOrId. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:delete instead of vercelRun:delete.
-// Emits drive-deleted activity events instead of sandbox-drive-deleted. Delete a drive
-//
-// Deletes a drive by project and name or drive ID. Attached drives cannot be deleted. Stop or replace the session currently using the drive before retrying deletion.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/sandboxes/drives/{nameOrId} (the `DeleteDrive` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) DeleteDriveWithResponse(ctx context.Context, nameOrId string, params *DeleteDriveParams, reqEditors ...RequestEditorFn) (*DeleteDriveResponse, error) {
-	rsp, err := c.DeleteDrive(ctx, nameOrId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteDriveResponse(rsp)
-}
-
-// GetDriveWithResponse Deprecated: Use GET /v1/drives/:nameOrId. Requires the read:drive app scope instead of read:sandbox, and drive:read instead of vercelRun:read. Get a drive
-//
-// Gets an existing drive by project and name or drive ID. Returns 404 if doesn't exist.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/drives/{nameOrId} (the `GetDrive` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) GetDriveWithResponse(ctx context.Context, nameOrId string, params *GetDriveParams, reqEditors ...RequestEditorFn) (*GetDriveResponse, error) {
-	rsp, err := c.GetDrive(ctx, nameOrId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetDriveResponse(rsp)
-}
-
-// GetOrCreateDriveWithBodyWithResponse Deprecated: Use POST /v1/drives/:name. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:create instead of vercelRun:create.
-// Emits drive-created activity events instead of sandbox-drive-created. Get or create a drive
-//
-// Gets an existing drive by project and name, or creates it when it does not exist.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/drives/{name} (the `GetOrCreateDrive` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) GetOrCreateDriveWithBodyWithResponse(ctx context.Context, name string, params *GetOrCreateDriveParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*GetOrCreateDriveResponse, error) {
-	rsp, err := c.GetOrCreateDriveWithBody(ctx, name, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetOrCreateDriveResponse(rsp)
-}
-
-// GetOrCreateDriveWithResponse Deprecated: Use POST /v1/drives/:name. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:create instead of vercelRun:create.
-// Emits drive-created activity events instead of sandbox-drive-created. Get or create a drive
-//
-// Gets an existing drive by project and name, or creates it when it does not exist.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/drives/{name} (the `GetOrCreateDrive` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) GetOrCreateDriveWithResponse(ctx context.Context, name string, params *GetOrCreateDriveParams, body GetOrCreateDriveJSONRequestBody, reqEditors ...RequestEditorFn) (*GetOrCreateDriveResponse, error) {
-	rsp, err := c.GetOrCreateDrive(ctx, name, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetOrCreateDriveResponse(rsp)
-}
-
-// ForkDriveWithBodyWithResponse Deprecated: Use POST /v1/drives/:name/fork. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:read and drive:create instead of vercelRun:read and vercelRun:create.
-// Emits drive-created activity events instead of sandbox-drive-created. Fork a drive
-//
-// Fork the provided drive into a new one with the provided name, inheriting the region and max size.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/drives/{name}/fork (the `ForkDrive` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) ForkDriveWithBodyWithResponse(ctx context.Context, name string, params *ForkDriveParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ForkDriveResponse, error) {
-	rsp, err := c.ForkDriveWithBody(ctx, name, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseForkDriveResponse(rsp)
-}
-
-// ForkDriveWithResponse Deprecated: Use POST /v1/drives/:name/fork. Requires the read-write:drive app scope instead of read-write:sandbox, and drive:read and drive:create instead of vercelRun:read and vercelRun:create.
-// Emits drive-created activity events instead of sandbox-drive-created. Fork a drive
-//
-// Fork the provided drive into a new one with the provided name, inheriting the region and max size.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/drives/{name}/fork (the `ForkDrive` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) ForkDriveWithResponse(ctx context.Context, name string, params *ForkDriveParams, body ForkDriveJSONRequestBody, reqEditors ...RequestEditorFn) (*ForkDriveResponse, error) {
-	rsp, err := c.ForkDrive(ctx, name, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseForkDriveResponse(rsp)
-}
-
-// ListSessionsWithResponse List sessions
-//
-// Retrieves a paginated list of sessions belonging to a specific sandbox. Results are sorted by creation time and paginated using an opaque cursor.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/sessions (the `ListSessions` operationId).
-func (c *ClientWithResponses) ListSessionsWithResponse(ctx context.Context, params *ListSessionsParams, reqEditors ...RequestEditorFn) (*ListSessionsResponse, error) {
-	rsp, err := c.ListSessions(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListSessionsResponse(rsp)
-}
-
-// GetSessionWithResponse Get a session
-//
-// Retrieves detailed information about a specific session, including its current status, resource configuration, and exposed routes.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/sessions/{sessionId} (the `GetSession` operationId).
-func (c *ClientWithResponses) GetSessionWithResponse(ctx context.Context, sessionId string, params *GetSessionParams, reqEditors ...RequestEditorFn) (*GetSessionResponse, error) {
-	rsp, err := c.GetSession(ctx, sessionId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetSessionResponse(rsp)
-}
-
-// ListSessionCommandsWithResponse List commands
-//
-// Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/sessions/{sessionId}/cmd (the `ListSessionCommands` operationId).
-func (c *ClientWithResponses) ListSessionCommandsWithResponse(ctx context.Context, sessionId string, params *ListSessionCommandsParams, reqEditors ...RequestEditorFn) (*ListSessionCommandsResponse, error) {
-	rsp, err := c.ListSessionCommands(ctx, sessionId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListSessionCommandsResponse(rsp)
-}
-
-// RunSessionCommandWithBodyWithResponse Execute a command
-//
-// Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter to stream the command status until completion. When `wait` is true, send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the stream as a CBOR Sequence (RFC 8742) instead of ND-JSON. Each item is a two-element array `[TYPE, PAYLOAD]`. `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, `3` for a stream failure with a `{ code, message }` map, or `128` for the `SessionCommand` as a map, sent when the command starts and again when it finishes.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd (the `RunSessionCommand` operationId).
-func (c *ClientWithResponses) RunSessionCommandWithBodyWithResponse(ctx context.Context, sessionId string, params *RunSessionCommandParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RunSessionCommandResponse, error) {
-	rsp, err := c.RunSessionCommandWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRunSessionCommandResponse(rsp)
-}
-
-// RunSessionCommandWithResponse Execute a command
-//
-// Executes a shell command inside a running session. The command runs asynchronously and returns immediately with a command ID that can be used to track its progress and retrieve its output. Optionally, use the `wait` parameter to stream the command status until completion. When `wait` is true, send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the stream as a CBOR Sequence (RFC 8742) instead of ND-JSON. Each item is a two-element array `[TYPE, PAYLOAD]`. `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, `3` for a stream failure with a `{ code, message }` map, or `128` for the `SessionCommand` as a map, sent when the command starts and again when it finishes.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd (the `RunSessionCommand` operationId).
-func (c *ClientWithResponses) RunSessionCommandWithResponse(ctx context.Context, sessionId string, params *RunSessionCommandParams, body RunSessionCommandJSONRequestBody, reqEditors ...RequestEditorFn) (*RunSessionCommandResponse, error) {
-	rsp, err := c.RunSessionCommand(ctx, sessionId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRunSessionCommandResponse(rsp)
-}
-
-// GetSessionCommandWithResponse Get a command
-//
-// Retrieves the current status and details of a command executed in a session. Without `wait`, the stored command is returned as-is: its `exitCode` is `null` unless a previous request waited for the command to finish. Set `wait` to `true` to block until the command finishes and get its exit code.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId} (the `GetSessionCommand` operationId).
-func (c *ClientWithResponses) GetSessionCommandWithResponse(ctx context.Context, sessionId string, cmdId string, params *GetSessionCommandParams, reqEditors ...RequestEditorFn) (*GetSessionCommandResponse, error) {
-	rsp, err := c.GetSessionCommand(ctx, sessionId, cmdId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetSessionCommandResponse(rsp)
-}
-
-// KillSessionCommandWithBodyWithResponse Kill a command
-//
-// Sends a signal to terminate a running command in a session. The signal can be used to gracefully stop (SIGTERM) or forcefully kill (SIGKILL) the process. The command must still be running for this operation to succeed.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/kill (the `KillSessionCommand` operationId).
-func (c *ClientWithResponses) KillSessionCommandWithBodyWithResponse(ctx context.Context, sessionId string, cmdId string, params *KillSessionCommandParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KillSessionCommandResponse, error) {
-	rsp, err := c.KillSessionCommandWithBody(ctx, sessionId, cmdId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseKillSessionCommandResponse(rsp)
-}
-
-// KillSessionCommandWithResponse Kill a command
-//
-// Sends a signal to terminate a running command in a session. The signal can be used to gracefully stop (SIGTERM) or forcefully kill (SIGKILL) the process. The command must still be running for this operation to succeed.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/kill (the `KillSessionCommand` operationId).
-func (c *ClientWithResponses) KillSessionCommandWithResponse(ctx context.Context, sessionId string, cmdId string, params *KillSessionCommandParams, body KillSessionCommandJSONRequestBody, reqEditors ...RequestEditorFn) (*KillSessionCommandResponse, error) {
-	rsp, err := c.KillSessionCommand(ctx, sessionId, cmdId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseKillSessionCommandResponse(rsp)
-}
-
-// GetSessionCommandLogsWithResponse Stream command logs
-//
-// Streams the output of a command in real-time using newline-delimited JSON (ND-JSON). Each entry includes the output data and stream type. Stream types include `stdout`, `stderr`, and `error` (for stream failures). Send `Accept: application/vnd.vercel.sandbox.command-stream+cbor-seq` to receive the raw output bytes as a CBOR Sequence (RFC 8742) instead. Each item is a two-element array `[TYPE, PAYLOAD]`, where `TYPE` is `1` for stdout or `2` for stderr with the raw output as a byte string, or `3` for a stream failure with a `{ code, message }` map.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/logs (the `GetSessionCommandLogs` operationId).
-func (c *ClientWithResponses) GetSessionCommandLogsWithResponse(ctx context.Context, sessionId string, cmdId string, params *GetSessionCommandLogsParams, reqEditors ...RequestEditorFn) (*GetSessionCommandLogsResponse, error) {
-	rsp, err := c.GetSessionCommandLogs(ctx, sessionId, cmdId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetSessionCommandLogsResponse(rsp)
-}
-
-// WriteSessionCommandStdinWithBodyWithResponse Write to command stdin
-//
-// Writes data to the stdin of a running command, and optionally closes it. The command must have been started with `attachStdin` set to true. Writes are applied in the order they are received. Send them one at a time to keep the data in order. A write returns once the command has accepted the data, and fails with a 504 after 30 seconds if the command is not reading stdin. Each write counts against the sandbox control plane rate limit, so batch small writes where possible. Set `offset` to the position in stdin where `data` starts to make a request safe to resend, for example after a 502 or 504: bytes the command has already received are skipped, and an offset past them fails with a 409. The response returns `bytesWritten`, the total written so far, and a 504 includes it in the error when the sandbox reports it. A request with no `data` and no `close` writes nothing and returns it.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/stdin (the `WriteSessionCommandStdin` operationId).
-func (c *ClientWithResponses) WriteSessionCommandStdinWithBodyWithResponse(ctx context.Context, sessionId string, cmdId string, params *WriteSessionCommandStdinParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*WriteSessionCommandStdinResponse, error) {
-	rsp, err := c.WriteSessionCommandStdinWithBody(ctx, sessionId, cmdId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseWriteSessionCommandStdinResponse(rsp)
-}
-
-// WriteSessionCommandStdinWithResponse Write to command stdin
-//
-// Writes data to the stdin of a running command, and optionally closes it. The command must have been started with `attachStdin` set to true. Writes are applied in the order they are received. Send them one at a time to keep the data in order. A write returns once the command has accepted the data, and fails with a 504 after 30 seconds if the command is not reading stdin. Each write counts against the sandbox control plane rate limit, so batch small writes where possible. Set `offset` to the position in stdin where `data` starts to make a request safe to resend, for example after a 502 or 504: bytes the command has already received are skipped, and an offset past them fails with a 409. The response returns `bytesWritten`, the total written so far, and a 504 includes it in the error when the sandbox reports it. A request with no `data` and no `close` writes nothing and returns it.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/stdin (the `WriteSessionCommandStdin` operationId).
-func (c *ClientWithResponses) WriteSessionCommandStdinWithResponse(ctx context.Context, sessionId string, cmdId string, params *WriteSessionCommandStdinParams, body WriteSessionCommandStdinJSONRequestBody, reqEditors ...RequestEditorFn) (*WriteSessionCommandStdinResponse, error) {
-	rsp, err := c.WriteSessionCommandStdin(ctx, sessionId, cmdId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseWriteSessionCommandStdinResponse(rsp)
-}
-
-// ExtendSessionTimeoutWithBodyWithResponse Extend session timeout
-//
-// Extends the maximum execution time of a running session. The session must be active and able to accept commands. The total timeout cannot exceed the maximum allowed limit for your account.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/extend-timeout (the `ExtendSessionTimeout` operationId).
-func (c *ClientWithResponses) ExtendSessionTimeoutWithBodyWithResponse(ctx context.Context, sessionId string, params *ExtendSessionTimeoutParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExtendSessionTimeoutResponse, error) {
-	rsp, err := c.ExtendSessionTimeoutWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseExtendSessionTimeoutResponse(rsp)
-}
-
-// ExtendSessionTimeoutWithResponse Extend session timeout
-//
-// Extends the maximum execution time of a running session. The session must be active and able to accept commands. The total timeout cannot exceed the maximum allowed limit for your account.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/extend-timeout (the `ExtendSessionTimeout` operationId).
-func (c *ClientWithResponses) ExtendSessionTimeoutWithResponse(ctx context.Context, sessionId string, params *ExtendSessionTimeoutParams, body ExtendSessionTimeoutJSONRequestBody, reqEditors ...RequestEditorFn) (*ExtendSessionTimeoutResponse, error) {
-	rsp, err := c.ExtendSessionTimeout(ctx, sessionId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseExtendSessionTimeoutResponse(rsp)
-}
-
-// CreateSessionDirectoryWithBodyWithResponse Create a directory
-//
-// Creates a new directory in a session's filesystem. By default, parent directories are created recursively if they don't exist (similar to `mkdir -p`).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/mkdir (the `CreateSessionDirectory` operationId).
-func (c *ClientWithResponses) CreateSessionDirectoryWithBodyWithResponse(ctx context.Context, sessionId string, params *CreateSessionDirectoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSessionDirectoryResponse, error) {
-	rsp, err := c.CreateSessionDirectoryWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSessionDirectoryResponse(rsp)
-}
-
-// CreateSessionDirectoryWithResponse Create a directory
-//
-// Creates a new directory in a session's filesystem. By default, parent directories are created recursively if they don't exist (similar to `mkdir -p`).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/mkdir (the `CreateSessionDirectory` operationId).
-func (c *ClientWithResponses) CreateSessionDirectoryWithResponse(ctx context.Context, sessionId string, params *CreateSessionDirectoryParams, body CreateSessionDirectoryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSessionDirectoryResponse, error) {
-	rsp, err := c.CreateSessionDirectory(ctx, sessionId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSessionDirectoryResponse(rsp)
-}
-
-// ReadSessionFileWithBodyWithResponse Read a file
-//
-// Downloads the contents of a file from a session's filesystem. The file content is returned as a binary stream with appropriate Content-Disposition headers for file download.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/read (the `ReadSessionFile` operationId).
-func (c *ClientWithResponses) ReadSessionFileWithBodyWithResponse(ctx context.Context, sessionId string, params *ReadSessionFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReadSessionFileResponse, error) {
-	rsp, err := c.ReadSessionFileWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReadSessionFileResponse(rsp)
-}
-
-// ReadSessionFileWithResponse Read a file
-//
-// Downloads the contents of a file from a session's filesystem. The file content is returned as a binary stream with appropriate Content-Disposition headers for file download.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/read (the `ReadSessionFile` operationId).
-func (c *ClientWithResponses) ReadSessionFileWithResponse(ctx context.Context, sessionId string, params *ReadSessionFileParams, body ReadSessionFileJSONRequestBody, reqEditors ...RequestEditorFn) (*ReadSessionFileResponse, error) {
-	rsp, err := c.ReadSessionFile(ctx, sessionId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReadSessionFileResponse(rsp)
-}
-
-// WriteSessionFilesWithResponse Write files
-//
-// Uploads and extracts files to a session's filesystem. Files must be uploaded as a gzipped tarball (`.tar.gz`) with the `Content-Type` header set to `application/gzip`. The tarball contents are extracted to the session's working directory, or to a custom directory specified via the `x-cwd` header.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/fs/write (the `WriteSessionFiles` operationId).
-func (c *ClientWithResponses) WriteSessionFilesWithResponse(ctx context.Context, sessionId string, params *WriteSessionFilesParams, reqEditors ...RequestEditorFn) (*WriteSessionFilesResponse, error) {
-	rsp, err := c.WriteSessionFiles(ctx, sessionId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseWriteSessionFilesResponse(rsp)
-}
-
-// UpdateSessionNetworkPolicyWithBodyWithResponse Update network policy
-//
-// Replaces the network access policy of a running session. Use this to control which external hosts the session can communicate with. This is a full replacement. Any previously configured network rules will be overwritten.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/network-policy (the `UpdateSessionNetworkPolicy` operationId).
-func (c *ClientWithResponses) UpdateSessionNetworkPolicyWithBodyWithResponse(ctx context.Context, sessionId string, params *UpdateSessionNetworkPolicyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSessionNetworkPolicyResponse, error) {
-	rsp, err := c.UpdateSessionNetworkPolicyWithBody(ctx, sessionId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateSessionNetworkPolicyResponse(rsp)
-}
-
-// UpdateSessionNetworkPolicyWithResponse Update network policy
-//
-// Replaces the network access policy of a running session. Use this to control which external hosts the session can communicate with. This is a full replacement. Any previously configured network rules will be overwritten.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/network-policy (the `UpdateSessionNetworkPolicy` operationId).
-func (c *ClientWithResponses) UpdateSessionNetworkPolicyWithResponse(ctx context.Context, sessionId string, params *UpdateSessionNetworkPolicyParams, body UpdateSessionNetworkPolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSessionNetworkPolicyResponse, error) {
-	rsp, err := c.UpdateSessionNetworkPolicy(ctx, sessionId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateSessionNetworkPolicyResponse(rsp)
-}
-
-// CreateSandboxesSessionsBySessionIdSnapshotV2WithBodyWithResponse Create a snapshot
-//
-// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV2` operationId).
-func (c *ClientWithResponses) CreateSandboxesSessionsBySessionIdSnapshotV2WithBodyWithResponse(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesSessionsBySessionIdSnapshotV2Response, error) {
-	rsp, err := c.CreateSandboxesSessionsBySessionIdSnapshotV2WithBody(ctx, sessionId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesSessionsBySessionIdSnapshotV2Response(rsp)
-}
-
-// CreateSandboxesSessionsBySessionIdSnapshotV2WithResponse Create a snapshot
-//
-// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV2` operationId).
-func (c *ClientWithResponses) CreateSandboxesSessionsBySessionIdSnapshotV2WithResponse(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV2Params, body CreateSandboxesSessionsBySessionIdSnapshotV2JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesSessionsBySessionIdSnapshotV2Response, error) {
-	rsp, err := c.CreateSandboxesSessionsBySessionIdSnapshotV2(ctx, sessionId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesSessionsBySessionIdSnapshotV2Response(rsp)
-}
-
-// StopSessionWithResponse Stop a session
-//
-// Stops a running session and releases its allocated resources. All running processes within the session will be terminated. This action cannot be undone. A stopped session cannot be restarted.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/sessions/{sessionId}/stop (the `StopSession` operationId).
-func (c *ClientWithResponses) StopSessionWithResponse(ctx context.Context, sessionId string, params *StopSessionParams, reqEditors ...RequestEditorFn) (*StopSessionResponse, error) {
-	rsp, err := c.StopSession(ctx, sessionId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseStopSessionResponse(rsp)
-}
-
-// ListSessionSnapshotsWithResponse List snapshots
-//
-// Retrieves a paginated list of snapshots for a specific project.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/snapshots (the `ListSessionSnapshots` operationId).
-func (c *ClientWithResponses) ListSessionSnapshotsWithResponse(ctx context.Context, params *ListSessionSnapshotsParams, reqEditors ...RequestEditorFn) (*ListSessionSnapshotsResponse, error) {
-	rsp, err := c.ListSessionSnapshots(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListSessionSnapshotsResponse(rsp)
-}
-
-// DeleteSessionSnapshotWithResponse Delete a snapshot
-//
-// Permanently deletes a snapshot and frees its associated storage. This action cannot be undone. After deletion, the snapshot can no longer be used to create new sessions.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/sandboxes/snapshots/{snapshotId} (the `DeleteSessionSnapshot` operationId).
-func (c *ClientWithResponses) DeleteSessionSnapshotWithResponse(ctx context.Context, snapshotId string, params *DeleteSessionSnapshotParams, reqEditors ...RequestEditorFn) (*DeleteSessionSnapshotResponse, error) {
-	rsp, err := c.DeleteSessionSnapshot(ctx, snapshotId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteSessionSnapshotResponse(rsp)
-}
-
-// GetSessionSnapshotWithResponse Get a snapshot
-//
-// Retrieves detailed information about a specific snapshot, including its creation time, size, expiration date, and the source session it was created from.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/snapshots/{snapshotId} (the `GetSessionSnapshot` operationId).
-func (c *ClientWithResponses) GetSessionSnapshotWithResponse(ctx context.Context, snapshotId string, params *GetSessionSnapshotParams, reqEditors ...RequestEditorFn) (*GetSessionSnapshotResponse, error) {
-	rsp, err := c.GetSessionSnapshot(ctx, snapshotId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetSessionSnapshotResponse(rsp)
-}
-
-// DeleteSandboxWithResponse Delete a sandbox
-//
-// Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/sandboxes/{name} (the `DeleteSandbox` operationId).
-func (c *ClientWithResponses) DeleteSandboxWithResponse(ctx context.Context, name string, params *DeleteSandboxParams, reqEditors ...RequestEditorFn) (*DeleteSandboxResponse, error) {
-	rsp, err := c.DeleteSandbox(ctx, name, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteSandboxResponse(rsp)
-}
-
-// GetNamedSandboxWithResponse Get a named sandbox
-//
-// Retrieves a named sandbox by name, including its current sandbox and routes. If the sandbox is stopped and resume is true, a new sandbox will be created from the most recent snapshot. Returns 404 if the named sandbox or its configuration no longer exists.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/sandboxes/{name} (the `GetNamedSandbox` operationId).
-func (c *ClientWithResponses) GetNamedSandboxWithResponse(ctx context.Context, name string, params *GetNamedSandboxParams, reqEditors ...RequestEditorFn) (*GetNamedSandboxResponse, error) {
-	rsp, err := c.GetNamedSandbox(ctx, name, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetNamedSandboxResponse(rsp)
-}
-
-// UpdateSandboxWithBodyWithResponse Update a sandbox
-//
-// Updates the configuration of a sandbox. Only the provided fields will be modified; omitted fields remain unchanged.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v2/sandboxes/{name} (the `UpdateSandbox` operationId).
-func (c *ClientWithResponses) UpdateSandboxWithBodyWithResponse(ctx context.Context, name string, params *UpdateSandboxParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSandboxResponse, error) {
-	rsp, err := c.UpdateSandboxWithBody(ctx, name, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateSandboxResponse(rsp)
-}
-
-// UpdateSandboxWithResponse Update a sandbox
-//
-// Updates the configuration of a sandbox. Only the provided fields will be modified; omitted fields remain unchanged.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v2/sandboxes/{name} (the `UpdateSandbox` operationId).
-func (c *ClientWithResponses) UpdateSandboxWithResponse(ctx context.Context, name string, params *UpdateSandboxParams, body UpdateSandboxJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSandboxResponse, error) {
-	rsp, err := c.UpdateSandbox(ctx, name, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateSandboxResponse(rsp)
-}
-
-// CreateSandboxesByNameForkV2WithBodyWithResponse Fork a named sandbox
-//
-// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV2` operationId).
-func (c *ClientWithResponses) CreateSandboxesByNameForkV2WithBodyWithResponse(ctx context.Context, name string, params *CreateSandboxesByNameForkV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesByNameForkV2Response, error) {
-	rsp, err := c.CreateSandboxesByNameForkV2WithBody(ctx, name, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesByNameForkV2Response(rsp)
-}
-
-// CreateSandboxesByNameForkV2WithResponse Fork a named sandbox
-//
-// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV2` operationId).
-func (c *ClientWithResponses) CreateSandboxesByNameForkV2WithResponse(ctx context.Context, name string, params *CreateSandboxesByNameForkV2Params, body CreateSandboxesByNameForkV2JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesByNameForkV2Response, error) {
-	rsp, err := c.CreateSandboxesByNameForkV2(ctx, name, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesByNameForkV2Response(rsp)
-}
-
-// GetTeamsWithResponse List all teams
-//
-// Get a paginated list of all the Teams the authenticated User is a member of. An app-principal token needs `read:team` and lists only the team it is bound to.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/teams (the `GetTeams` operationId).
-func (c *ClientWithResponses) GetTeamsWithResponse(ctx context.Context, params *GetTeamsParams, reqEditors ...RequestEditorFn) (*GetTeamsResponse, error) {
-	rsp, err := c.GetTeams(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetTeamsResponse(rsp)
-}
-
-// GetTeamWithResponse Get a Team
-//
-// Get information for the Team specified by the `teamId` parameter.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/teams/{teamId} (the `GetTeam` operationId).
-func (c *ClientWithResponses) GetTeamWithResponse(ctx context.Context, teamId string, params *GetTeamParams, reqEditors ...RequestEditorFn) (*GetTeamResponse, error) {
-	rsp, err := c.GetTeam(ctx, teamId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetTeamResponse(rsp)
-}
-
-// PatchTeamWithBodyWithResponse Update a Team
-//
-// Update the information of a Team specified by the `teamId` parameter. The request body should contain the information that will be updated on the Team.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v2/teams/{teamId} (the `PatchTeam` operationId).
-func (c *ClientWithResponses) PatchTeamWithBodyWithResponse(ctx context.Context, teamId string, params *PatchTeamParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchTeamResponse, error) {
-	rsp, err := c.PatchTeamWithBody(ctx, teamId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchTeamResponse(rsp)
-}
-
-// PatchTeamWithResponse Update a Team
-//
-// Update the information of a Team specified by the `teamId` parameter. The request body should contain the information that will be updated on the Team.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v2/teams/{teamId} (the `PatchTeam` operationId).
-func (c *ClientWithResponses) PatchTeamWithResponse(ctx context.Context, teamId string, params *PatchTeamParams, body PatchTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchTeamResponse, error) {
-	rsp, err := c.PatchTeam(ctx, teamId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchTeamResponse(rsp)
-}
-
-// ListTeamFlagsV2WithResponse List all flags for a team
-//
-// Retrieve all feature flags for a team across all projects. Returns an opaque cursor for pagination.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/teams/{teamId}/feature-flags/flags (the `ListTeamFlagsV2` operationId).
-func (c *ClientWithResponses) ListTeamFlagsV2WithResponse(ctx context.Context, teamId string, params *ListTeamFlagsV2Params, reqEditors ...RequestEditorFn) (*ListTeamFlagsV2Response, error) {
-	rsp, err := c.ListTeamFlagsV2(ctx, teamId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListTeamFlagsV2Response(rsp)
-}
-
-// InviteUserToTeamWithBodyWithResponse Invite a user
-//
-// Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to successfully invoke this endpoint. The user to be invited must be specified by email.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/teams/{teamId}/members (the `InviteUserToTeam` operationId).
-func (c *ClientWithResponses) InviteUserToTeamWithBodyWithResponse(ctx context.Context, teamId string, params *InviteUserToTeamParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InviteUserToTeamResponse, error) {
-	rsp, err := c.InviteUserToTeamWithBody(ctx, teamId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseInviteUserToTeamResponse(rsp)
-}
-
-// InviteUserToTeamWithResponse Invite a user
-//
-// Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to successfully invoke this endpoint. The user to be invited must be specified by email.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/teams/{teamId}/members (the `InviteUserToTeam` operationId).
-func (c *ClientWithResponses) InviteUserToTeamWithResponse(ctx context.Context, teamId string, params *InviteUserToTeamParams, body InviteUserToTeamJSONRequestBody, reqEditors ...RequestEditorFn) (*InviteUserToTeamResponse, error) {
-	rsp, err := c.InviteUserToTeam(ctx, teamId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseInviteUserToTeamResponse(rsp)
-}
-
-// GetAuthUserWithResponse Get the User
-//
-// Retrieves information related to the currently authenticated User.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/user (the `GetAuthUser` operationId).
-func (c *ClientWithResponses) GetAuthUserWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetAuthUserResponse, error) {
-	rsp, err := c.GetAuthUser(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAuthUserResponse(rsp)
-}
-
-// ListVercelCiBranchesWithResponse List Vercel CI branch suggestions for a team
-//
-// List branches.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/vercel-ci/branches (the `ListVercelCiBranches` operationId).
-func (c *ClientWithResponses) ListVercelCiBranchesWithResponse(ctx context.Context, params *ListVercelCiBranchesParams, reqEditors ...RequestEditorFn) (*ListVercelCiBranchesResponse, error) {
-	rsp, err := c.ListVercelCiBranches(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListVercelCiBranchesResponse(rsp)
-}
-
-// ListVercelCiInvocationsWithResponse List invocations for a team, optionally filtered by repository and invocation metadata
-//
-// List Invocations.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/vercel-ci/invocations (the `ListVercelCiInvocations` operationId).
-func (c *ClientWithResponses) ListVercelCiInvocationsWithResponse(ctx context.Context, params *ListVercelCiInvocationsParams, reqEditors ...RequestEditorFn) (*ListVercelCiInvocationsResponse, error) {
-	rsp, err := c.ListVercelCiInvocations(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListVercelCiInvocationsResponse(rsp)
-}
-
-// CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithResponse Start a blob upload
-//
-// POST /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/[?mount=<digest>&from=<repo>] Initiate a blob upload. Returns a UUID in the Location header that the client uses for subsequent PATCH (chunk) and PUT (complete) requests.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/ (the `CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads` operationId).
-func (c *ClientWithResponses) CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, params *CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsParams, reqEditors ...RequestEditorFn) (*CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse, error) {
-	rsp, err := c.CreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploads(ctx, teamSlug, projectSlug, repositoryName, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse(rsp)
-}
-
-// DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse Cancel a blob upload
-//
-// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Cancel an in-flight blob upload. Aborts the underlying S3 multipart upload (if one was started) and discards the session.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
-func (c *ClientWithResponses) DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, reqEditors ...RequestEditorFn) (*DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
-	rsp, err := c.DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx, teamSlug, projectSlug, repositoryName, uuid, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp)
-}
-
-// GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse Get blob upload status
-//
-// GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Query the status of an in-progress blob upload. Used by clients to resume a partial upload after an interruption.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
-func (c *ClientWithResponses) GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, reqEditors ...RequestEditorFn) (*GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
-	rsp, err := c.GetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx, teamSlug, projectSlug, repositoryName, uuid, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp)
-}
-
-// UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse Upload a blob chunk
-//
-// PATCH /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid Upload a chunk of blob data. The request body is streamed directly to S3 as a multipart upload part while hashing incrementally. The client may call this multiple times for chunked uploads.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
-func (c *ClientWithResponses) UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, reqEditors ...RequestEditorFn) (*UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
-	rsp, err := c.UpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx, teamSlug, projectSlug, repositoryName, uuid, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp)
-}
-
-// ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse Complete a blob upload
-//
-// PUT /v2/:teamSlug/:projectSlug/:repositoryName/blobs/uploads/:uuid?digest=<digest> Complete the blob upload. This may include a final chunk of data in the request body (monolithic upload) or just finalize a previous chunked upload.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/uploads/{uuid} (the `ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid` operationId).
-func (c *ClientWithResponses) ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, uuid string, params *ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidParams, reqEditors ...RequestEditorFn) (*ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse, error) {
-	rsp, err := c.ReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuid(ctx, teamSlug, projectSlug, repositoryName, uuid, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(rsp)
-}
-
-// DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse Delete a blob
-//
-// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Blob deletion is intentionally not supported. Matches the behaviour of most public registries.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest} (the `DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest` operationId).
-func (c *ClientWithResponses) DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, digest string, reqEditors ...RequestEditorFn) (*DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse, error) {
-	rsp, err := c.DeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(ctx, teamSlug, projectSlug, repositoryName, digest, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp)
-}
-
-// GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse Download a blob
-//
-// GET /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Fetch a blob by digest.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest} (the `GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest` operationId).
-func (c *ClientWithResponses) GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, digest string, reqEditors ...RequestEditorFn) (*GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse, error) {
-	rsp, err := c.GetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(ctx, teamSlug, projectSlug, repositoryName, digest, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp)
-}
-
-// HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse Check if a blob exists
-//
-// HEAD /v2/:teamSlug/:projectSlug/:repositoryName/blobs/:digest Check whether a blob exists. Used by the Docker client before pushing a layer to avoid re-uploading content that already exists.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with HEAD /v2/{teamSlug}/{projectSlug}/{repositoryName}/blobs/{digest} (the `HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest` operationId).
-func (c *ClientWithResponses) HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, digest string, reqEditors ...RequestEditorFn) (*HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse, error) {
-	rsp, err := c.HeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigest(ctx, teamSlug, projectSlug, repositoryName, digest, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp)
-}
-
-// DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse Delete an image manifest
-//
-// DELETE /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Reference must be a digest.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
-func (c *ClientWithResponses) DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
-	rsp, err := c.DeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx, teamSlug, projectSlug, repositoryName, reference, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp)
-}
-
-// GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse Pull an image manifest
-//
-// GET /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Fetch a manifest by tag or digest.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
-func (c *ClientWithResponses) GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
-	rsp, err := c.GetByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx, teamSlug, projectSlug, repositoryName, reference, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp)
-}
-
-// HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse Check if a manifest exists
-//
-// HEAD /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Check whether a manifest exists. Used by Docker client during push to determine if a manifest (or config blob referenced by digest) is already present.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with HEAD /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
-func (c *ClientWithResponses) HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
-	rsp, err := c.HeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx, teamSlug, projectSlug, repositoryName, reference, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseHeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp)
-}
-
-// ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse Push an image manifest
-//
-// PUT /v2/:teamSlug/:projectSlug/:repositoryName/manifests/:reference Upload an image manifest. The digest is computed from the body and returned in the Docker-Content-Digest header.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v2/{teamSlug}/{projectSlug}/{repositoryName}/manifests/{reference} (the `ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference` operationId).
-func (c *ClientWithResponses) ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, reference string, reqEditors ...RequestEditorFn) (*ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse, error) {
-	rsp, err := c.ReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReference(ctx, teamSlug, projectSlug, repositoryName, reference, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResponse(rsp)
-}
-
-// GetByTeamSlugByProjectSlugByRepositoryNameTagsListWithResponse List image tags
-//
-// GET /v2/:teamSlug/:projectSlug/:repositoryName/tags/list List the tags in a repository. The `last` parameter accepts the opaque cursor from a previous response's `Link` header. Unparseable cursors return HTTP 400 with code `invalid_cursor`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/{teamSlug}/{projectSlug}/{repositoryName}/tags/list (the `GetByTeamSlugByProjectSlugByRepositoryNameTagsList` operationId).
-func (c *ClientWithResponses) GetByTeamSlugByProjectSlugByRepositoryNameTagsListWithResponse(ctx context.Context, teamSlug string, projectSlug string, repositoryName string, params *GetByTeamSlugByProjectSlugByRepositoryNameTagsListParams, reqEditors ...RequestEditorFn) (*GetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse, error) {
-	rsp, err := c.GetByTeamSlugByProjectSlugByRepositoryNameTagsList(ctx, teamSlug, projectSlug, repositoryName, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse(rsp)
-}
-
-// GetDeploymentEventsWithResponse Get deployment events
-//
-// Get the build logs of a deployment by deployment ID and build ID. It can work as an infinite stream of logs or as a JSON endpoint depending on the input parameters.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v3/deployments/{idOrUrl}/events (the `GetDeploymentEvents` operationId).
-func (c *ClientWithResponses) GetDeploymentEventsWithResponse(ctx context.Context, idOrUrl string, params *GetDeploymentEventsParams, reqEditors ...RequestEditorFn) (*GetDeploymentEventsResponse, error) {
-	rsp, err := c.GetDeploymentEvents(ctx, idOrUrl, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetDeploymentEventsResponse(rsp)
-}
-
-// PatchDomainWithBodyWithResponse Update or move apex domain
-//
-// Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For this, please use the endpoints [Update auto-renew for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-auto-renew-for-a-domain) and [Update nameservers for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-nameservers-for-a-domain).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v3/domains/{domain} (the `PatchDomain` operationId).
-func (c *ClientWithResponses) PatchDomainWithBodyWithResponse(ctx context.Context, domain string, params *PatchDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDomainResponse, error) {
-	rsp, err := c.PatchDomainWithBody(ctx, domain, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchDomainResponse(rsp)
-}
-
-// PatchDomainWithResponse Update or move apex domain
-//
-// Update or move apex domain. Note: This endpoint is no longer used for updating auto-renew or nameservers. For this, please use the endpoints [Update auto-renew for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-auto-renew-for-a-domain) and [Update nameservers for a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/update-nameservers-for-a-domain).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v3/domains/{domain} (the `PatchDomain` operationId).
-func (c *ClientWithResponses) PatchDomainWithResponse(ctx context.Context, domain string, params *PatchDomainParams, body PatchDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchDomainResponse, error) {
-	rsp, err := c.PatchDomain(ctx, domain, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchDomainResponse(rsp)
-}
-
-// ListUserEventsWithResponse List User Events
-//
-// Retrieves a list of "events" generated by the User on Vercel. Events are generated when the User performs a particular action, such as logging in, creating a deployment, and joining a Team (just to name a few). When the `teamId` parameter is supplied, then the events that are returned will be in relation to the Team that was specified.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v3/events (the `ListUserEvents` operationId).
-func (c *ClientWithResponses) ListUserEventsWithResponse(ctx context.Context, params *ListUserEventsParams, reqEditors ...RequestEditorFn) (*ListUserEventsResponse, error) {
-	rsp, err := c.ListUserEvents(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListUserEventsResponse(rsp)
-}
-
-// CreateSandboxesV3WithBodyWithResponse Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. Unlike v2, this version has no `runtime` parameter: when no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v3/sandboxes (the `CreateSandboxesV3` operationId).
-func (c *ClientWithResponses) CreateSandboxesV3WithBodyWithResponse(ctx context.Context, params *CreateSandboxesV3Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesV3Response, error) {
-	rsp, err := c.CreateSandboxesV3WithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesV3Response(rsp)
-}
-
-// CreateSandboxesV3WithResponse Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. Unlike v2, this version has no `runtime` parameter: when no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v3/sandboxes (the `CreateSandboxesV3` operationId).
-func (c *ClientWithResponses) CreateSandboxesV3WithResponse(ctx context.Context, params *CreateSandboxesV3Params, body CreateSandboxesV3JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesV3Response, error) {
-	rsp, err := c.CreateSandboxesV3(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesV3Response(rsp)
-}
-
-// CreateSandboxesSessionsBySessionIdSnapshotV3WithBodyWithResponse Create a snapshot
-//
-// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created. Unlike v2, snapshots expire after 7 days when neither the request nor the sandbox configuration specifies an expiration.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v3/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV3` operationId).
-func (c *ClientWithResponses) CreateSandboxesSessionsBySessionIdSnapshotV3WithBodyWithResponse(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV3Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesSessionsBySessionIdSnapshotV3Response, error) {
-	rsp, err := c.CreateSandboxesSessionsBySessionIdSnapshotV3WithBody(ctx, sessionId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesSessionsBySessionIdSnapshotV3Response(rsp)
-}
-
-// CreateSandboxesSessionsBySessionIdSnapshotV3WithResponse Create a snapshot
-//
-// Creates a point-in-time snapshot of a running session's filesystem. Snapshots can be used to quickly restore a session to a previous state or to create new sessions with pre-configured environments. The session must be running and able to accept commands for a snapshot to be created. The session will be terminated after the snapshot is created. Unlike v2, snapshots expire after 7 days when neither the request nor the sandbox configuration specifies an expiration.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v3/sandboxes/sessions/{sessionId}/snapshot (the `CreateSandboxesSessionsBySessionIdSnapshotV3` operationId).
-func (c *ClientWithResponses) CreateSandboxesSessionsBySessionIdSnapshotV3WithResponse(ctx context.Context, sessionId string, params *CreateSandboxesSessionsBySessionIdSnapshotV3Params, body CreateSandboxesSessionsBySessionIdSnapshotV3JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesSessionsBySessionIdSnapshotV3Response, error) {
-	rsp, err := c.CreateSandboxesSessionsBySessionIdSnapshotV3(ctx, sessionId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesSessionsBySessionIdSnapshotV3Response(rsp)
-}
-
-// CreateSandboxesByNameForkV3WithBodyWithResponse Fork a named sandbox
-//
-// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v3/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV3` operationId).
-func (c *ClientWithResponses) CreateSandboxesByNameForkV3WithBodyWithResponse(ctx context.Context, name string, params *CreateSandboxesByNameForkV3Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesByNameForkV3Response, error) {
-	rsp, err := c.CreateSandboxesByNameForkV3WithBody(ctx, name, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesByNameForkV3Response(rsp)
-}
-
-// CreateSandboxesByNameForkV3WithResponse Fork a named sandbox
-//
-// Forks a named sandbox, creating a new named sandbox from the source's configuration. Resources, timeout, ports, tags, network policy, mounts, Connect network, image, persistence, snapshot settings and — unlike the SDK-side fork — environment variables are copied from the source automatically (`interactive` is not). When the source has a snapshot the fork starts from it; otherwise it starts from the source's runtime/image. Any field provided in the request body overrides the value copied from the source. Forking requires Sandbox Read and Create in the project. The caller must be allowed by any stored source principals policy, which the fork inherits. Private image overrides require registry read access unless the repository is shared with the team. Connect networks must be actively linked to the project. Unlike v2, when neither the body nor the source provides a value, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot (`keepLastSnapshots: null` disables the limit).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v3/sandboxes/{name}/fork (the `CreateSandboxesByNameForkV3` operationId).
-func (c *ClientWithResponses) CreateSandboxesByNameForkV3WithResponse(ctx context.Context, name string, params *CreateSandboxesByNameForkV3Params, body CreateSandboxesByNameForkV3JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesByNameForkV3Response, error) {
-	rsp, err := c.CreateSandboxesByNameForkV3(ctx, name, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesByNameForkV3Response(rsp)
-}
-
-// GetTeamMembersWithResponse List team members
-//
-// Get a paginated list of team members for the provided team.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v3/teams/{teamId}/members (the `GetTeamMembers` operationId).
-func (c *ClientWithResponses) GetTeamMembersWithResponse(ctx context.Context, teamId string, params *GetTeamMembersParams, reqEditors ...RequestEditorFn) (*GetTeamMembersResponse, error) {
-	rsp, err := c.GetTeamMembers(ctx, teamId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetTeamMembersResponse(rsp)
-}
-
-// CreateAuthTokenWithBodyWithResponse Create an Auth Token
-//
-// Creates and returns a new authentication token for the currently authenticated User. The `bearerToken` property is only provided once, in the response body, so be sure to save it on the client for use with API requests.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v3/user/tokens (the `CreateAuthToken` operationId).
-func (c *ClientWithResponses) CreateAuthTokenWithBodyWithResponse(ctx context.Context, params *CreateAuthTokenParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAuthTokenResponse, error) {
-	rsp, err := c.CreateAuthTokenWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateAuthTokenResponse(rsp)
-}
-
-// CreateAuthTokenWithResponse Create an Auth Token
-//
-// Creates and returns a new authentication token for the currently authenticated User. The `bearerToken` property is only provided once, in the response body, so be sure to save it on the client for use with API requests.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v3/user/tokens (the `CreateAuthToken` operationId).
-func (c *ClientWithResponses) CreateAuthTokenWithResponse(ctx context.Context, params *CreateAuthTokenParams, body CreateAuthTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAuthTokenResponse, error) {
-	rsp, err := c.CreateAuthToken(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateAuthTokenResponse(rsp)
-}
-
-// DeleteAuthTokenWithResponse Delete an authentication token
-//
-// Invalidate an authentication token, such that it will no longer be valid for future HTTP requests.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v3/user/tokens/{tokenId} (the `DeleteAuthToken` operationId).
-func (c *ClientWithResponses) DeleteAuthTokenWithResponse(ctx context.Context, tokenId string, params *DeleteAuthTokenParams, reqEditors ...RequestEditorFn) (*DeleteAuthTokenResponse, error) {
-	rsp, err := c.DeleteAuthToken(ctx, tokenId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteAuthTokenResponse(rsp)
-}
-
-// ListAliasesWithResponse List aliases
-//
-// Retrieves a list of aliases for the authenticated User or Team. When `domain` is provided, only aliases for that domain will be returned. When `projectId` is provided, it will only return the given project aliases.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v4/aliases (the `ListAliases` operationId).
-func (c *ClientWithResponses) ListAliasesWithResponse(ctx context.Context, params *ListAliasesParams, reqEditors ...RequestEditorFn) (*ListAliasesResponse, error) {
-	rsp, err := c.ListAliases(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListAliasesResponse(rsp)
-}
-
-// GetAliasWithResponse Get an Alias
-//
-// Retrieves an Alias for the given host name or alias ID.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v4/aliases/{idOrAlias} (the `GetAlias` operationId).
-func (c *ClientWithResponses) GetAliasWithResponse(ctx context.Context, idOrAlias string, params *GetAliasParams, reqEditors ...RequestEditorFn) (*GetAliasResponse, error) {
-	rsp, err := c.GetAlias(ctx, idOrAlias, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAliasResponse(rsp)
-}
-
-// CreateSandboxesV4WithBodyWithResponse Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. When no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. Unlike v3, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot unless `keepLastSnapshots` is configured otherwise (or set to `null` to disable the limit).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v4/sandboxes (the `CreateSandboxesV4` operationId).
-func (c *ClientWithResponses) CreateSandboxesV4WithBodyWithResponse(ctx context.Context, params *CreateSandboxesV4Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSandboxesV4Response, error) {
-	rsp, err := c.CreateSandboxesV4WithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesV4Response(rsp)
-}
-
-// CreateSandboxesV4WithResponse Create a named sandbox
-//
-// Creates a named sandbox environment. Named sandboxes have a unique name within a project and support automatic snapshotting on shutdown. When no `image` is provided (and the sandbox is not restored from a snapshot), the sandbox is created from the default universal image. Unlike v3, snapshots expire after 7 days by default and persistent sandboxes keep only their most recent snapshot unless `keepLastSnapshots` is configured otherwise (or set to `null` to disable the limit).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v4/sandboxes (the `CreateSandboxesV4` operationId).
-func (c *ClientWithResponses) CreateSandboxesV4WithResponse(ctx context.Context, params *CreateSandboxesV4Params, body CreateSandboxesV4JSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSandboxesV4Response, error) {
-	rsp, err := c.CreateSandboxesV4(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateSandboxesV4Response(rsp)
-}
-
-// GetDomainsWithResponse List all the domains
-//
-// Retrieves a list of domains registered for the authenticated user or team. By default it returns the last 20 domains if no limit is provided.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v5/domains (the `GetDomains` operationId).
-func (c *ClientWithResponses) GetDomainsWithResponse(ctx context.Context, params *GetDomainsParams, reqEditors ...RequestEditorFn) (*GetDomainsResponse, error) {
-	rsp, err := c.GetDomains(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetDomainsResponse(rsp)
-}
-
-// GetDomainWithResponse Get Information for a Single Domain
-//
-// Get information for a single domain in an account or team.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v5/domains/{domain} (the `GetDomain` operationId).
-func (c *ClientWithResponses) GetDomainWithResponse(ctx context.Context, domain string, params *GetDomainParams, reqEditors ...RequestEditorFn) (*GetDomainResponse, error) {
-	rsp, err := c.GetDomain(ctx, domain, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetDomainResponse(rsp)
-}
-
-// GetRecordsWithResponse List existing DNS records
-//
-// Retrieves a list of DNS records created for a domain name. By default it returns 20 records if no limit is provided. The rest can be retrieved using the pagination options.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v5/domains/{domain}/records (the `GetRecords` operationId).
-func (c *ClientWithResponses) GetRecordsWithResponse(ctx context.Context, domain string, params *GetRecordsParams, reqEditors ...RequestEditorFn) (*GetRecordsResponse, error) {
-	rsp, err := c.GetRecords(ctx, domain, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetRecordsResponse(rsp)
-}
-
-// GetAuthTokenWithResponse Get Auth Token Metadata
-//
-// Retrieve metadata about an authentication token belonging to the currently authenticated User.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v5/user/tokens/{tokenId} (the `GetAuthToken` operationId).
-func (c *ClientWithResponses) GetAuthTokenWithResponse(ctx context.Context, tokenId string, reqEditors ...RequestEditorFn) (*GetAuthTokenResponse, error) {
-	rsp, err := c.GetAuthToken(ctx, tokenId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAuthTokenResponse(rsp)
-}
-
-// ListDeploymentFilesWithResponse List Deployment Files
-//
-// Allows to retrieve the file structure of the source code of a deployment by supplying the deployment unique identifier. If the deployment was created with the Vercel CLI or the API directly with the `files` key, it will have a file tree that can be retrievable.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v6/deployments/{id}/files (the `ListDeploymentFiles` operationId).
-func (c *ClientWithResponses) ListDeploymentFilesWithResponse(ctx context.Context, id string, params *ListDeploymentFilesParams, reqEditors ...RequestEditorFn) (*ListDeploymentFilesResponse, error) {
-	rsp, err := c.ListDeploymentFiles(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListDeploymentFilesResponse(rsp)
-}
-
-// DeleteDomainWithResponse Remove a domain by name
-//
-// Delete a previously registered domain name from Vercel. Deleting a domain will automatically remove any associated aliases.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v6/domains/{domain} (the `DeleteDomain` operationId).
-func (c *ClientWithResponses) DeleteDomainWithResponse(ctx context.Context, domain string, params *DeleteDomainParams, reqEditors ...RequestEditorFn) (*DeleteDomainResponse, error) {
-	rsp, err := c.DeleteDomain(ctx, domain, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteDomainResponse(rsp)
-}
-
-// GetDomainConfigWithResponse Get a Domain's configuration
-//
-// Get a Domain's configuration.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v6/domains/{domain}/config (the `GetDomainConfig` operationId).
-func (c *ClientWithResponses) GetDomainConfigWithResponse(ctx context.Context, domain string, params *GetDomainConfigParams, reqEditors ...RequestEditorFn) (*GetDomainConfigResponse, error) {
-	rsp, err := c.GetDomainConfig(ctx, domain, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetDomainConfigResponse(rsp)
-}
-
-// ListAuthTokensWithResponse List Auth Tokens
-//
-// Retrieve a list of the current User's authentication tokens.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v6/user/tokens (the `ListAuthTokens` operationId).
-func (c *ClientWithResponses) ListAuthTokensWithResponse(ctx context.Context, params *ListAuthTokensParams, reqEditors ...RequestEditorFn) (*ListAuthTokensResponse, error) {
-	rsp, err := c.ListAuthTokens(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListAuthTokensResponse(rsp)
-}
-
-// GetDeploymentsWithResponse List deployments
-//
-// List deployments under the authenticated user or team. If a deployment hasn't finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-<key>=<value>` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `"42"`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v7/deployments (the `GetDeployments` operationId).
-func (c *ClientWithResponses) GetDeploymentsWithResponse(ctx context.Context, params *GetDeploymentsParams, reqEditors ...RequestEditorFn) (*GetDeploymentsResponse, error) {
-	rsp, err := c.GetDeployments(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetDeploymentsResponse(rsp)
-}
-
-// CreateOrTransferDomainWithBodyWithResponse Add an existing domain to the Vercel platform
-//
-// This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this, please use the endpoint [Transfer-in a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/transfer-in-a-domain).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v7/domains (the `CreateOrTransferDomain` operationId).
-func (c *ClientWithResponses) CreateOrTransferDomainWithBodyWithResponse(ctx context.Context, params *CreateOrTransferDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrTransferDomainResponse, error) {
-	rsp, err := c.CreateOrTransferDomainWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOrTransferDomainResponse(rsp)
-}
-
-// CreateOrTransferDomainWithResponse Add an existing domain to the Vercel platform
-//
-// This endpoint is used for adding a new apex domain name with Vercel for the authenticating user. Note: This endpoint is no longer used for initiating domain transfers from external registrars to Vercel. For this, please use the endpoint [Transfer-in a domain](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/transfer-in-a-domain).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v7/domains (the `CreateOrTransferDomain` operationId).
-func (c *ClientWithResponses) CreateOrTransferDomainWithResponse(ctx context.Context, params *CreateOrTransferDomainParams, body CreateOrTransferDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrTransferDomainResponse, error) {
-	rsp, err := c.CreateOrTransferDomain(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOrTransferDomainResponse(rsp)
-}
-
-// DeleteAllArtifactsWithResponse Delete all cache artifacts
-//
-// Deletes all cache artifacts stored for the authenticated team or user, clearing the Remote Cache. Subsequent builds will re-populate the cache.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v8/artifacts (the `DeleteAllArtifacts` operationId).
-func (c *ClientWithResponses) DeleteAllArtifactsWithResponse(ctx context.Context, params *DeleteAllArtifactsParams, reqEditors ...RequestEditorFn) (*DeleteAllArtifactsResponse, error) {
-	rsp, err := c.DeleteAllArtifacts(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteAllArtifactsResponse(rsp)
-}
-
-// ArtifactQueryWithBodyWithResponse Query information about an artifact
-//
-// Query information about an array of artifacts.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v8/artifacts (the `ArtifactQuery` operationId).
-func (c *ClientWithResponses) ArtifactQueryWithBodyWithResponse(ctx context.Context, params *ArtifactQueryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ArtifactQueryResponse, error) {
-	rsp, err := c.ArtifactQueryWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseArtifactQueryResponse(rsp)
-}
-
-// ArtifactQueryWithResponse Query information about an artifact
-//
-// Query information about an array of artifacts.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v8/artifacts (the `ArtifactQuery` operationId).
-func (c *ClientWithResponses) ArtifactQueryWithResponse(ctx context.Context, params *ArtifactQueryParams, body ArtifactQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*ArtifactQueryResponse, error) {
-	rsp, err := c.ArtifactQuery(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseArtifactQueryResponse(rsp)
-}
-
-// RecordEventsWithBodyWithResponse Record an artifacts cache usage event
-//
-// Records an artifacts cache usage event. The body of this request is an array of cache usage events. The supported event types are `HIT` and `MISS`. The source is either `LOCAL` the cache event was on the users filesystem cache or `REMOTE` if the cache event is for a remote cache. When the event is a `HIT` the request also accepts a number `duration` which is the time taken to generate the artifact in the cache.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v8/artifacts/events (the `RecordEvents` operationId).
-func (c *ClientWithResponses) RecordEventsWithBodyWithResponse(ctx context.Context, params *RecordEventsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RecordEventsResponse, error) {
-	rsp, err := c.RecordEventsWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRecordEventsResponse(rsp)
-}
-
-// RecordEventsWithResponse Record an artifacts cache usage event
-//
-// Records an artifacts cache usage event. The body of this request is an array of cache usage events. The supported event types are `HIT` and `MISS`. The source is either `LOCAL` the cache event was on the users filesystem cache or `REMOTE` if the cache event is for a remote cache. When the event is a `HIT` the request also accepts a number `duration` which is the time taken to generate the artifact in the cache.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v8/artifacts/events (the `RecordEvents` operationId).
-func (c *ClientWithResponses) RecordEventsWithResponse(ctx context.Context, params *RecordEventsParams, body RecordEventsJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordEventsResponse, error) {
-	rsp, err := c.RecordEvents(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRecordEventsResponse(rsp)
-}
-
-// StatusWithResponse Get status of Remote Caching for this principal
-//
-// Check the status of Remote Caching for this principal. Returns a JSON-encoded status indicating if Remote Caching is enabled, disabled, or disabled due to usage limits.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v8/artifacts/status (the `Status` operationId).
-func (c *ClientWithResponses) StatusWithResponse(ctx context.Context, params *StatusParams, reqEditors ...RequestEditorFn) (*StatusResponse, error) {
-	rsp, err := c.Status(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseStatusResponse(rsp)
-}
-
-// DownloadArtifactWithResponse Download a cache artifact
-//
-// Downloads a cache artifact indentified by its `hash` specified on the request path. The artifact is downloaded as an octet-stream. The client should verify the content-length header and response body.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v8/artifacts/{hash} (the `DownloadArtifact` operationId).
-func (c *ClientWithResponses) DownloadArtifactWithResponse(ctx context.Context, hash string, params *DownloadArtifactParams, reqEditors ...RequestEditorFn) (*DownloadArtifactResponse, error) {
-	rsp, err := c.DownloadArtifact(ctx, hash, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDownloadArtifactResponse(rsp)
-}
-
-// ArtifactExistsWithResponse Check if a cache artifact exists
-//
-// Check that a cache artifact with the given `hash` exists. This request returns response headers only and is equivalent to a `GET` request to this endpoint where the response contains no body.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with HEAD /v8/artifacts/{hash} (the `ArtifactExists` operationId).
-func (c *ClientWithResponses) ArtifactExistsWithResponse(ctx context.Context, hash string, params *ArtifactExistsParams, reqEditors ...RequestEditorFn) (*ArtifactExistsResponse, error) {
-	rsp, err := c.ArtifactExists(ctx, hash, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseArtifactExistsResponse(rsp)
-}
-
-// UploadArtifactWithBodyWithResponse Upload a cache artifact
-//
-// Uploads a cache artifact identified by the `hash` specified on the path. The cache artifact can then be downloaded with the provided `hash`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v8/artifacts/{hash} (the `UploadArtifact` operationId).
-func (c *ClientWithResponses) UploadArtifactWithBodyWithResponse(ctx context.Context, hash string, params *UploadArtifactParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadArtifactResponse, error) {
-	rsp, err := c.UploadArtifactWithBody(ctx, hash, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUploadArtifactResponse(rsp)
-}
-
-// GetCertsWithResponse Get certs
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v8/certs (the `GetCerts` operationId).
-func (c *ClientWithResponses) GetCertsWithResponse(ctx context.Context, params *GetCertsParams, reqEditors ...RequestEditorFn) (*GetCertsResponse, error) {
-	rsp, err := c.GetCerts(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetCertsResponse(rsp)
-}
-
-// IssueCertWithBodyWithResponse Issue a new cert
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v8/certs (the `IssueCert` operationId).
-func (c *ClientWithResponses) IssueCertWithBodyWithResponse(ctx context.Context, params *IssueCertParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*IssueCertResponse, error) {
-	rsp, err := c.IssueCertWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseIssueCertResponse(rsp)
-}
-
-// IssueCertWithResponse Issue a new cert
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v8/certs (the `IssueCert` operationId).
-func (c *ClientWithResponses) IssueCertWithResponse(ctx context.Context, params *IssueCertParams, body IssueCertJSONRequestBody, reqEditors ...RequestEditorFn) (*IssueCertResponse, error) {
-	rsp, err := c.IssueCert(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseIssueCertResponse(rsp)
-}
-
-// UploadCertWithBodyWithResponse Upload a cert
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v8/certs (the `UploadCert` operationId).
-func (c *ClientWithResponses) UploadCertWithBodyWithResponse(ctx context.Context, params *UploadCertParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadCertResponse, error) {
-	rsp, err := c.UploadCertWithBody(ctx, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUploadCertResponse(rsp)
-}
-
-// UploadCertWithResponse Upload a cert
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /v8/certs (the `UploadCert` operationId).
-func (c *ClientWithResponses) UploadCertWithResponse(ctx context.Context, params *UploadCertParams, body UploadCertJSONRequestBody, reqEditors ...RequestEditorFn) (*UploadCertResponse, error) {
-	rsp, err := c.UploadCert(ctx, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUploadCertResponse(rsp)
-}
-
-// RemoveCertWithResponse Remove cert
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v8/certs/{id} (the `RemoveCert` operationId).
-func (c *ClientWithResponses) RemoveCertWithResponse(ctx context.Context, id string, params *RemoveCertParams, reqEditors ...RequestEditorFn) (*RemoveCertResponse, error) {
-	rsp, err := c.RemoveCert(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRemoveCertResponse(rsp)
-}
-
-// GetCertByIdWithResponse Get cert by id
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v8/certs/{id} (the `GetCertById` operationId).
-func (c *ClientWithResponses) GetCertByIdWithResponse(ctx context.Context, id string, params *GetCertByIdParams, reqEditors ...RequestEditorFn) (*GetCertByIdResponse, error) {
-	rsp, err := c.GetCertById(ctx, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetCertByIdResponse(rsp)
-}
-
-// GetDeploymentFileContentsWithResponse Get Deployment File Contents
-//
-// Allows to retrieve the content of a file by supplying the file identifier and the deployment unique identifier. The response body will contain a JSON response containing the contents of the file encoded as base64.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v8/deployments/{id}/files/{fileId} (the `GetDeploymentFileContents` operationId).
-func (c *ClientWithResponses) GetDeploymentFileContentsWithResponse(ctx context.Context, id string, fileId string, params *GetDeploymentFileContentsParams, reqEditors ...RequestEditorFn) (*GetDeploymentFileContentsResponse, error) {
-	rsp, err := c.GetDeploymentFileContents(ctx, id, fileId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetDeploymentFileContentsResponse(rsp)
-}
-
-// ClaimDomainOwnershipWithResponse Claim Domain Ownership
-//
-// Claim ownership of a domain for the authenticated team by verifying a TXT record. The caller must first add a TXT record to `_vercel.{domain}` (obtained from GET /domains/:domain/verification), then call this endpoint to complete the ownership transfer. Proof must be unexpired and issued for the domain's current ownership. If the TXT record is verified, the domain ownership will be transferred to the caller's team, even if the domain is currently owned by another user or team.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v9/domains/{domain}/claim (the `ClaimDomainOwnership` operationId).
-func (c *ClientWithResponses) ClaimDomainOwnershipWithResponse(ctx context.Context, domain string, params *ClaimDomainOwnershipParams, reqEditors ...RequestEditorFn) (*ClaimDomainOwnershipResponse, error) {
-	rsp, err := c.ClaimDomainOwnership(ctx, domain, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseClaimDomainOwnershipResponse(rsp)
-}
-
-// GetDomainVerificationRecordWithResponse Get Domain Verification Record
-//
-// Get the TXT verification record needed to claim ownership of a domain for the authenticated team. The caller must add this TXT record to `_vercel.{domain}` in their DNS configuration, then call POST /domains/:domain/claim to complete the ownership transfer. Records expire at the returned expiresAt (at most 24 hours) or when ownership changes.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v9/domains/{domain}/verification (the `GetDomainVerificationRecord` operationId).
-func (c *ClientWithResponses) GetDomainVerificationRecordWithResponse(ctx context.Context, domain string, params *GetDomainVerificationRecordParams, reqEditors ...RequestEditorFn) (*GetDomainVerificationRecordResponse, error) {
-	rsp, err := c.GetDomainVerificationRecord(ctx, domain, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetDomainVerificationRecordResponse(rsp)
-}
-
-// DeleteProjectWithResponse Delete a Project
-//
-// Delete a specific project by passing either the project `id` or `name` in the URL.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v9/projects/{idOrName} (the `DeleteProject` operationId).
-func (c *ClientWithResponses) DeleteProjectWithResponse(ctx context.Context, idOrName string, params *DeleteProjectParams, reqEditors ...RequestEditorFn) (*DeleteProjectResponse, error) {
-	rsp, err := c.DeleteProject(ctx, idOrName, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteProjectResponse(rsp)
-}
-
-// GetProjectWithResponse Find a project by id or name
-//
-// Get the information for a specific project by passing either the project `id` or `name` in the URL.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v9/projects/{idOrName} (the `GetProject` operationId).
-func (c *ClientWithResponses) GetProjectWithResponse(ctx context.Context, idOrName string, params *GetProjectParams, reqEditors ...RequestEditorFn) (*GetProjectResponse, error) {
-	rsp, err := c.GetProject(ctx, idOrName, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetProjectResponse(rsp)
-}
-
-// UpdateProjectWithBodyWithResponse Update an existing project
-//
-// Update the fields of a project using either its `name` or `id`.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v9/projects/{idOrName} (the `UpdateProject` operationId).
-func (c *ClientWithResponses) UpdateProjectWithBodyWithResponse(ctx context.Context, idOrName string, params *UpdateProjectParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectResponse, error) {
-	rsp, err := c.UpdateProjectWithBody(ctx, idOrName, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateProjectResponse(rsp)
-}
-
-// UpdateProjectWithResponse Update an existing project
-//
-// Update the fields of a project using either its `name` or `id`.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v9/projects/{idOrName} (the `UpdateProject` operationId).
-func (c *ClientWithResponses) UpdateProjectWithResponse(ctx context.Context, idOrName string, params *UpdateProjectParams, body UpdateProjectJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectResponse, error) {
-	rsp, err := c.UpdateProject(ctx, idOrName, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateProjectResponse(rsp)
-}
-
-// GetProjectsByIdOrNameCustomEnvironmentsWithResponse Retrieve custom environments
-//
-// Retrieve custom environments for the project. Must not be named 'Production' or 'Preview'.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v9/projects/{idOrName}/custom-environments (the `GetProjectsByIdOrNameCustomEnvironments` operationId).
-func (c *ClientWithResponses) GetProjectsByIdOrNameCustomEnvironmentsWithResponse(ctx context.Context, idOrName string, params *GetProjectsByIdOrNameCustomEnvironmentsParams, reqEditors ...RequestEditorFn) (*GetProjectsByIdOrNameCustomEnvironmentsResponse, error) {
-	rsp, err := c.GetProjectsByIdOrNameCustomEnvironments(ctx, idOrName, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetProjectsByIdOrNameCustomEnvironmentsResponse(rsp)
-}
-
-// CreateCustomEnvironmentWithBodyWithResponse Create a custom environment for the current project.
-//
-// Creates a custom environment for the current project. Cannot be named 'Production' or 'Preview'.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v9/projects/{idOrName}/custom-environments (the `CreateCustomEnvironment` operationId).
-func (c *ClientWithResponses) CreateCustomEnvironmentWithBodyWithResponse(ctx context.Context, idOrName string, params *CreateCustomEnvironmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomEnvironmentResponse, error) {
-	rsp, err := c.CreateCustomEnvironmentWithBody(ctx, idOrName, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateCustomEnvironmentResponse(rsp)
-}
-
-// CreateCustomEnvironmentWithResponse Create a custom environment for the current project.
-//
-// Creates a custom environment for the current project. Cannot be named 'Production' or 'Preview'.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v9/projects/{idOrName}/custom-environments (the `CreateCustomEnvironment` operationId).
-func (c *ClientWithResponses) CreateCustomEnvironmentWithResponse(ctx context.Context, idOrName string, params *CreateCustomEnvironmentParams, body CreateCustomEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomEnvironmentResponse, error) {
-	rsp, err := c.CreateCustomEnvironment(ctx, idOrName, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateCustomEnvironmentResponse(rsp)
-}
-
-// RemoveCustomEnvironmentWithBodyWithResponse Remove a custom environment
-//
-// Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `RemoveCustomEnvironment` operationId).
-func (c *ClientWithResponses) RemoveCustomEnvironmentWithBodyWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *RemoveCustomEnvironmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RemoveCustomEnvironmentResponse, error) {
-	rsp, err := c.RemoveCustomEnvironmentWithBody(ctx, idOrName, environmentSlugOrId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRemoveCustomEnvironmentResponse(rsp)
-}
-
-// RemoveCustomEnvironmentWithResponse Remove a custom environment
-//
-// Remove a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `RemoveCustomEnvironment` operationId).
-func (c *ClientWithResponses) RemoveCustomEnvironmentWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *RemoveCustomEnvironmentParams, body RemoveCustomEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*RemoveCustomEnvironmentResponse, error) {
-	rsp, err := c.RemoveCustomEnvironment(ctx, idOrName, environmentSlugOrId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRemoveCustomEnvironmentResponse(rsp)
-}
-
-// GetCustomEnvironmentWithResponse Retrieve a custom environment
-//
-// Retrieve a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `GetCustomEnvironment` operationId).
-func (c *ClientWithResponses) GetCustomEnvironmentWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *GetCustomEnvironmentParams, reqEditors ...RequestEditorFn) (*GetCustomEnvironmentResponse, error) {
-	rsp, err := c.GetCustomEnvironment(ctx, idOrName, environmentSlugOrId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetCustomEnvironmentResponse(rsp)
-}
-
-// UpdateCustomEnvironmentWithBodyWithResponse Update a custom environment
-//
-// Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `UpdateCustomEnvironment` operationId).
-func (c *ClientWithResponses) UpdateCustomEnvironmentWithBodyWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *UpdateCustomEnvironmentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomEnvironmentResponse, error) {
-	rsp, err := c.UpdateCustomEnvironmentWithBody(ctx, idOrName, environmentSlugOrId, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateCustomEnvironmentResponse(rsp)
-}
-
-// UpdateCustomEnvironmentWithResponse Update a custom environment
-//
-// Update a custom environment for the project. Must not be named 'Production' or 'Preview'.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/custom-environments/{environmentSlugOrId} (the `UpdateCustomEnvironment` operationId).
-func (c *ClientWithResponses) UpdateCustomEnvironmentWithResponse(ctx context.Context, idOrName string, environmentSlugOrId string, params *UpdateCustomEnvironmentParams, body UpdateCustomEnvironmentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomEnvironmentResponse, error) {
-	rsp, err := c.UpdateCustomEnvironment(ctx, idOrName, environmentSlugOrId, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateCustomEnvironmentResponse(rsp)
-}
-
-// GetProjectDomainsWithResponse Retrieve project domains by project by id or name
-//
-// Retrieve the domains associated with a given project by passing either the project `id` or `name` in the URL.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v9/projects/{idOrName}/domains (the `GetProjectDomains` operationId).
-func (c *ClientWithResponses) GetProjectDomainsWithResponse(ctx context.Context, idOrName struct {
-	union json.RawMessage
-}, params *GetProjectDomainsParams, reqEditors ...RequestEditorFn) (*GetProjectDomainsResponse, error) {
-	rsp, err := c.GetProjectDomains(ctx, idOrName, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetProjectDomainsResponse(rsp)
-}
-
-// RemoveProjectDomainWithBodyWithResponse Remove a domain from a project
-//
-// Remove a domain from a project by passing the domain name and by specifying the project by either passing the project `id` or `name` in the URL.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/domains/{domain} (the `RemoveProjectDomain` operationId).
-func (c *ClientWithResponses) RemoveProjectDomainWithBodyWithResponse(ctx context.Context, idOrName string, domain string, params *RemoveProjectDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RemoveProjectDomainResponse, error) {
-	rsp, err := c.RemoveProjectDomainWithBody(ctx, idOrName, domain, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRemoveProjectDomainResponse(rsp)
-}
-
-// RemoveProjectDomainWithResponse Remove a domain from a project
-//
-// Remove a domain from a project by passing the domain name and by specifying the project by either passing the project `id` or `name` in the URL.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/domains/{domain} (the `RemoveProjectDomain` operationId).
-func (c *ClientWithResponses) RemoveProjectDomainWithResponse(ctx context.Context, idOrName string, domain string, params *RemoveProjectDomainParams, body RemoveProjectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*RemoveProjectDomainResponse, error) {
-	rsp, err := c.RemoveProjectDomain(ctx, idOrName, domain, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRemoveProjectDomainResponse(rsp)
-}
-
-// GetProjectDomainWithResponse Get a project domain
-//
-// Get project domain by project id/name and domain name.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v9/projects/{idOrName}/domains/{domain} (the `GetProjectDomain` operationId).
-func (c *ClientWithResponses) GetProjectDomainWithResponse(ctx context.Context, idOrName string, domain string, params *GetProjectDomainParams, reqEditors ...RequestEditorFn) (*GetProjectDomainResponse, error) {
-	rsp, err := c.GetProjectDomain(ctx, idOrName, domain, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetProjectDomainResponse(rsp)
-}
-
-// UpdateProjectDomainWithBodyWithResponse Update a project domain
-//
-// Update a project domain's configuration, including the name, git branch and redirect of the domain.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/domains/{domain} (the `UpdateProjectDomain` operationId).
-func (c *ClientWithResponses) UpdateProjectDomainWithBodyWithResponse(ctx context.Context, idOrName string, domain string, params *UpdateProjectDomainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProjectDomainResponse, error) {
-	rsp, err := c.UpdateProjectDomainWithBody(ctx, idOrName, domain, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateProjectDomainResponse(rsp)
-}
-
-// UpdateProjectDomainWithResponse Update a project domain
-//
-// Update a project domain's configuration, including the name, git branch and redirect of the domain.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/domains/{domain} (the `UpdateProjectDomain` operationId).
-func (c *ClientWithResponses) UpdateProjectDomainWithResponse(ctx context.Context, idOrName string, domain string, params *UpdateProjectDomainParams, body UpdateProjectDomainJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProjectDomainResponse, error) {
-	rsp, err := c.UpdateProjectDomain(ctx, idOrName, domain, params, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateProjectDomainResponse(rsp)
-}
-
-// VerifyProjectDomainWithResponse Verify project domain
-//
-// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /v9/projects/{idOrName}/domains/{domain}/verify (the `VerifyProjectDomain` operationId).
-func (c *ClientWithResponses) VerifyProjectDomainWithResponse(ctx context.Context, idOrName string, domain string, params *VerifyProjectDomainParams, reqEditors ...RequestEditorFn) (*VerifyProjectDomainResponse, error) {
-	rsp, err := c.VerifyProjectDomain(ctx, idOrName, domain, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseVerifyProjectDomainResponse(rsp)
-}
-
-// RemoveProjectEnvWithResponse Remove an environment variable
-//
-// Delete a specific environment variable for a given project by passing the environment variable identifier and either passing the project `id` or `name` in the URL.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v9/projects/{idOrName}/env/{id} (the `RemoveProjectEnv` operationId).
-func (c *ClientWithResponses) RemoveProjectEnvWithResponse(ctx context.Context, idOrName string, id string, params *RemoveProjectEnvParams, reqEditors ...RequestEditorFn) (*RemoveProjectEnvResponse, error) {
-	rsp, err := c.RemoveProjectEnv(ctx, idOrName, id, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRemoveProjectEnvResponse(rsp)
-}
-
-// EditProjectEnvWithBodyWithResponse Edit an environment variable
-//
-// Edit a specific environment variable for a given project by passing the environment variable identifier and either passing the project `id` or `name` in the URL.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /v9/projects/{idOrName}/env/{id} (the `EditProjectEnv` operationId).
-func (c *ClientWithResponses) EditProjectEnvWithBodyWithResponse(ctx context.Context, idOrName string, id string, params *EditProjectEnvParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditProjectEnvResponse, error) {
-	rsp, err := c.EditProjectEnvWithBody(ctx, idOrName, id, params, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseEditProjectEnvResponse(rsp)
 }

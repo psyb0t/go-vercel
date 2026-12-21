@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.55.0, 2026-12-21
+
+- Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1). About 5,200 exported identifiers were removed and about 5,700 added, so existing callers may need edits.
+- Changed the signatures of `CreateObservabilityQuery`, `CreateObservabilityQueryWithBody`, `GetObservabilitySchema` and `GetObservabilitySchemaByMetricId` on `(*Client)` and `ClientInterface`. Each now takes a params argument (`*CreateObservabilityQueryParams`, `*GetObservabilitySchemaParams`, `*GetObservabilitySchemaByMetricIdParams`) after the context. The `WithResponse` variants on `(*ClientWithResponses)` and `ClientWithResponsesInterface` changed the same way.
+- Added observability methods: `ListObservabilityMetrics`, `ListObservabilityMetricAttributes`, `QueryObservabilityMetrics`, `GetObservabilityMetricMetadata`, `UpdateObservabilityMetricMetadata` and `DeleteObservabilityMetricMetadata`, with `WithBody` and `WithResponse` variants where they apply.
+- Added project trusted sources methods `GetProjectTrustedSources` and `UpdateProjectTrustedSources`, with `WithBody` and `WithResponse` variants.
+- Changed the type of `BuyDomainsJSONBody.ContactInformation.Additional` and `BuyDomainsJSONRequestBody.ContactInformation.Additional` from `*map[string]interface{}` to `*map[string]map[string]string`.
+- Removed `(*UserEvent_Payload).FromUserEventPayload287` and `MergeUserEventPayload287`, and `Set` and `UnmarshalJSON` on `UserEventPayload124` and `UserEventPayload551`.
+- The numbered `UserEventPayload` types are renumbered by the generator, so the same name can now mean a different event.
+
 ## v0.54.0, 2026-12-19
 
 - Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1). About 2,500 exported identifiers were removed and about 2,700 added, so existing callers may need edits.
