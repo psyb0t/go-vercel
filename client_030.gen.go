@@ -3076,10 +3076,13 @@ type CreateIntegrationStoreDirectResponse struct {
 						UpdateConfiguration       *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesUpdateConfiguration       `json:"updateConfiguration,omitempty"`
 						V0Flavors                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesV0Flavors                 `json:"v0Flavors,omitempty"`
 					} `json:"capabilities,omitempty"`
-					Flags                            *[]string                                                                                               `json:"flags,omitempty"`
-					Icon                             string                                                                                                  `json:"icon"`
-					Id                               string                                                                                                  `json:"id"`
-					Name                             string                                                                                                  `json:"name"`
+					Flags              *[]string `json:"flags,omitempty"`
+					Icon               string    `json:"icon"`
+					Id                 string    `json:"id"`
+					Name               string    `json:"name"`
+					OidcResourceTokens *struct {
+						Beta CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBeta `json:"beta"`
+					} `json:"oidcResourceTokens,omitempty"`
 					Slug                             string                                                                                                  `json:"slug"`
 					SupportsInstallationBillingPlans *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationSupportsInstallationBillingPlans `json:"supportsInstallationBillingPlans,omitempty"`
 				} `json:"integration"`
@@ -3327,10 +3330,13 @@ func (r CreateIntegrationStoreDirectResponse) GetJSON200() *struct {
 					UpdateConfiguration       *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesUpdateConfiguration       `json:"updateConfiguration,omitempty"`
 					V0Flavors                 *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesV0Flavors                 `json:"v0Flavors,omitempty"`
 				} `json:"capabilities,omitempty"`
-				Flags                            *[]string                                                                                               `json:"flags,omitempty"`
-				Icon                             string                                                                                                  `json:"icon"`
-				Id                               string                                                                                                  `json:"id"`
-				Name                             string                                                                                                  `json:"name"`
+				Flags              *[]string `json:"flags,omitempty"`
+				Icon               string    `json:"icon"`
+				Id                 string    `json:"id"`
+				Name               string    `json:"name"`
+				OidcResourceTokens *struct {
+					Beta CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBeta `json:"beta"`
+				} `json:"oidcResourceTokens,omitempty"`
 				Slug                             string                                                                                                  `json:"slug"`
 				SupportsInstallationBillingPlans *CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationSupportsInstallationBillingPlans `json:"supportsInstallationBillingPlans,omitempty"`
 			} `json:"integration"`
@@ -9078,7 +9084,8 @@ type CreateProjectResponse struct {
 			IsNSNBDisabled             *CreateProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 		} `json:"defaultResourceConfig"`
 
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		DeploymentExpiration struct {
 			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -10892,7 +10899,8 @@ func (r CreateProjectResponse) GetJSON200() *struct {
 		IsNSNBDisabled             *CreateProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 	} `json:"defaultResourceConfig"`
 
-	// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeploymentExpiration struct {
 		// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 		DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -12744,12 +12752,15 @@ type CancelDeploymentResponse struct {
 		InitReadyAt  *float32 `json:"initReadyAt,omitempty"`
 		InspectorUrl *string  `json:"inspectorUrl"`
 		Integrations *struct {
-			ClaimedAt   *float32                                              `json:"claimedAt,omitempty"`
-			CompletedAt *float32                                              `json:"completedAt,omitempty"`
-			SkippedAt   *float32                                              `json:"skippedAt,omitempty"`
-			SkippedBy   *string                                               `json:"skippedBy,omitempty"`
-			StartedAt   float32                                               `json:"startedAt"`
-			Status      CancelDeployment200JSONResponseBodyIntegrationsStatus `json:"status"`
+			ClaimedAt   *float32 `json:"claimedAt,omitempty"`
+			CompletedAt *float32 `json:"completedAt,omitempty"`
+
+			// EnvVarWarning Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+			EnvVarWarning *string                                               `json:"envVarWarning,omitempty"`
+			SkippedAt     *float32                                              `json:"skippedAt,omitempty"`
+			SkippedBy     *string                                               `json:"skippedBy,omitempty"`
+			StartedAt     float32                                               `json:"startedAt"`
+			Status        CancelDeployment200JSONResponseBodyIntegrationsStatus `json:"status"`
 		} `json:"integrations,omitempty"`
 		IsFirstBranchDeployment   *CancelDeployment200JSONResponseBodyIsFirstBranchDeployment  `json:"isFirstBranchDeployment,omitempty"`
 		IsInConcurrentBuildsQueue CancelDeployment200JSONResponseBodyIsInConcurrentBuildsQueue `json:"isInConcurrentBuildsQueue"`
@@ -13247,12 +13258,15 @@ func (r CancelDeploymentResponse) GetJSON200() *struct {
 	InitReadyAt  *float32 `json:"initReadyAt,omitempty"`
 	InspectorUrl *string  `json:"inspectorUrl"`
 	Integrations *struct {
-		ClaimedAt   *float32                                              `json:"claimedAt,omitempty"`
-		CompletedAt *float32                                              `json:"completedAt,omitempty"`
-		SkippedAt   *float32                                              `json:"skippedAt,omitempty"`
-		SkippedBy   *string                                               `json:"skippedBy,omitempty"`
-		StartedAt   float32                                               `json:"startedAt"`
-		Status      CancelDeployment200JSONResponseBodyIntegrationsStatus `json:"status"`
+		ClaimedAt   *float32 `json:"claimedAt,omitempty"`
+		CompletedAt *float32 `json:"completedAt,omitempty"`
+
+		// EnvVarWarning Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+		EnvVarWarning *string                                               `json:"envVarWarning,omitempty"`
+		SkippedAt     *float32                                              `json:"skippedAt,omitempty"`
+		SkippedBy     *string                                               `json:"skippedBy,omitempty"`
+		StartedAt     float32                                               `json:"startedAt"`
+		Status        CancelDeployment200JSONResponseBodyIntegrationsStatus `json:"status"`
 	} `json:"integrations,omitempty"`
 	IsFirstBranchDeployment   *CancelDeployment200JSONResponseBodyIsFirstBranchDeployment  `json:"isFirstBranchDeployment,omitempty"`
 	IsInConcurrentBuildsQueue CancelDeployment200JSONResponseBodyIsInConcurrentBuildsQueue `json:"isInConcurrentBuildsQueue"`
@@ -19998,12 +20012,4 @@ type GetAuthTokenResponse struct {
 		// Token Authentication token metadata.
 		Token AuthToken `json:"token"`
 	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetAuthTokenResponse) GetJSON200() *struct {
-	// Token Authentication token metadata.
-	Token AuthToken `json:"token"`
-} {
-	return r.JSON200
 }

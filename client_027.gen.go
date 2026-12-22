@@ -16,6 +16,93 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// NewBatchRejectPageIntegrityItemsRequest calls the generic BatchRejectPageIntegrityItems builder with application/json body
+func NewBatchRejectPageIntegrityItemsRequest(server string, params *BatchRejectPageIntegrityItemsParams, body BatchRejectPageIntegrityItemsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewBatchRejectPageIntegrityItemsRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewBatchRejectPageIntegrityItemsRequestWithBody constructs an http.Request for the BatchRejectPageIntegrityItems method, with any body, and a specified content type
+func NewBatchRejectPageIntegrityItemsRequestWithBody(server string, params *BatchRejectPageIntegrityItemsParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/security/page-integrity/resources/reject/batch")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "projectId", params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.TeamId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "teamId", *params.TeamId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Slug != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "slug", *params.Slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListSuggestedScriptApprovalPatternsRequest constructs an http.Request for the ListSuggestedScriptApprovalPatterns method
 func NewListSuggestedScriptApprovalPatternsRequest(server string, params *ListSuggestedScriptApprovalPatternsParams) (*http.Request, error) {
 	var err error
@@ -19876,6 +19963,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /v1/integrations/log-drains/{id} (the `DeleteIntegrationLogDrain` operationId).
 	DeleteIntegrationLogDrainWithResponse(ctx context.Context, id string, params *DeleteIntegrationLogDrainParams, reqEditors ...RequestEditorFn) (*DeleteIntegrationLogDrainResponse, error)
 
+	// MintIntegrationResourceTokenWithResponse Mint an integration resource token
+	//
+	// Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/integrations/resources/{resource}/token (the `MintIntegrationResourceToken` operationId).
+	MintIntegrationResourceTokenWithResponse(ctx context.Context, resource string, params *MintIntegrationResourceTokenParams, reqEditors ...RequestEditorFn) (*MintIntegrationResourceTokenResponse, error)
+
 	// SearchRepoWithResponse List git repositories linked to namespace by provider
 	//
 	// Lists git repositories linked to a namespace `id` for a supported provider. A specific namespace `id` can be obtained via the `git-namespaces`  endpoint. Supported providers are `github`, `gitlab` and `bitbucket`. If the provider or namespace is not provided, it will try to obtain it from the user that authenticated the request.
@@ -20435,7 +20531,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.
 	//
-	// Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+	// Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//

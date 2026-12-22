@@ -10,6 +10,39 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// FromUploadProjectAvatar200JSONResponseBodyEnvContentHint11 overwrites any union data inside the UploadProjectAvatar200JSONResponseBody_Env_ContentHint as the provided UploadProjectAvatar200JSONResponseBodyEnvContentHint11
+func (t *UploadProjectAvatar200JSONResponseBody_Env_ContentHint) FromUploadProjectAvatar200JSONResponseBodyEnvContentHint11(v UploadProjectAvatar200JSONResponseBodyEnvContentHint11) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUploadProjectAvatar200JSONResponseBodyEnvContentHint11 performs a merge with any union data inside the UploadProjectAvatar200JSONResponseBody_Env_ContentHint, using the provided UploadProjectAvatar200JSONResponseBodyEnvContentHint11
+func (t *UploadProjectAvatar200JSONResponseBody_Env_ContentHint) MergeUploadProjectAvatar200JSONResponseBodyEnvContentHint11(v UploadProjectAvatar200JSONResponseBodyEnvContentHint11) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUploadProjectAvatar200JSONResponseBodyEnvContentHint12 returns the union data inside the UploadProjectAvatar200JSONResponseBody_Env_ContentHint as a UploadProjectAvatar200JSONResponseBodyEnvContentHint12
+func (t UploadProjectAvatar200JSONResponseBody_Env_ContentHint) AsUploadProjectAvatar200JSONResponseBodyEnvContentHint12() (UploadProjectAvatar200JSONResponseBodyEnvContentHint12, error) {
+	var body UploadProjectAvatar200JSONResponseBodyEnvContentHint12
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUploadProjectAvatar200JSONResponseBodyEnvContentHint12 overwrites any union data inside the UploadProjectAvatar200JSONResponseBody_Env_ContentHint as the provided UploadProjectAvatar200JSONResponseBodyEnvContentHint12
+func (t *UploadProjectAvatar200JSONResponseBody_Env_ContentHint) FromUploadProjectAvatar200JSONResponseBodyEnvContentHint12(v UploadProjectAvatar200JSONResponseBodyEnvContentHint12) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
 // MergeUploadProjectAvatar200JSONResponseBodyEnvContentHint12 performs a merge with any union data inside the UploadProjectAvatar200JSONResponseBody_Env_ContentHint, using the provided UploadProjectAvatar200JSONResponseBodyEnvContentHint12
 func (t *UploadProjectAvatar200JSONResponseBody_Env_ContentHint) MergeUploadProjectAvatar200JSONResponseBodyEnvContentHint12(v UploadProjectAvatar200JSONResponseBodyEnvContentHint12) error {
 	b, err := json.Marshal(v)
@@ -19973,42 +20006,6 @@ func (t GetDomainPrice200JSONResponseBody_PurchasePrice) AsGetDomainPrice200JSON
 
 // FromGetDomainPrice200JSONResponseBodyPurchasePrice1 overwrites any union data inside the GetDomainPrice200JSONResponseBody_PurchasePrice as the provided GetDomainPrice200JSONResponseBodyPurchasePrice1
 func (t *GetDomainPrice200JSONResponseBody_PurchasePrice) FromGetDomainPrice200JSONResponseBodyPurchasePrice1(v GetDomainPrice200JSONResponseBodyPurchasePrice1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeGetDomainPrice200JSONResponseBodyPurchasePrice1 performs a merge with any union data inside the GetDomainPrice200JSONResponseBody_PurchasePrice, using the provided GetDomainPrice200JSONResponseBodyPurchasePrice1
-func (t *GetDomainPrice200JSONResponseBody_PurchasePrice) MergeGetDomainPrice200JSONResponseBodyPurchasePrice1(v GetDomainPrice200JSONResponseBodyPurchasePrice1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t GetDomainPrice200JSONResponseBody_PurchasePrice) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *GetDomainPrice200JSONResponseBody_PurchasePrice) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsGetDomainPrice200JSONResponseBodyRenewalPrice0 returns the union data inside the GetDomainPrice200JSONResponseBody_RenewalPrice as a GetDomainPrice200JSONResponseBodyRenewalPrice0
-func (t GetDomainPrice200JSONResponseBody_RenewalPrice) AsGetDomainPrice200JSONResponseBodyRenewalPrice0() (GetDomainPrice200JSONResponseBodyRenewalPrice0, error) {
-	var body GetDomainPrice200JSONResponseBodyRenewalPrice0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromGetDomainPrice200JSONResponseBodyRenewalPrice0 overwrites any union data inside the GetDomainPrice200JSONResponseBody_RenewalPrice as the provided GetDomainPrice200JSONResponseBodyRenewalPrice0
-func (t *GetDomainPrice200JSONResponseBody_RenewalPrice) FromGetDomainPrice200JSONResponseBodyRenewalPrice0(v GetDomainPrice200JSONResponseBodyRenewalPrice0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err

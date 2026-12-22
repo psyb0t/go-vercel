@@ -12,6 +12,14 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAuthTokenResponse) GetJSON200() *struct {
+	// Token Authentication token metadata.
+	Token AuthToken `json:"token"`
+} {
+	return r.JSON200
+}
+
 // GetBody returns the raw response body bytes
 func (r GetAuthTokenResponse) GetBody() []byte {
 	return r.Body
@@ -2342,7 +2350,8 @@ type GetProjectResponse struct {
 			IsNSNBDisabled             *GetProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 		} `json:"defaultResourceConfig"`
 
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		DeploymentExpiration struct {
 			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -4167,7 +4176,8 @@ func (r GetProjectResponse) GetJSON200() *struct {
 		IsNSNBDisabled             *GetProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 	} `json:"defaultResourceConfig"`
 
-	// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeploymentExpiration struct {
 		// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 		DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -6025,7 +6035,8 @@ type UpdateProjectResponse struct {
 			IsNSNBDisabled             *UpdateProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 		} `json:"defaultResourceConfig"`
 
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		DeploymentExpiration struct {
 			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -7839,7 +7850,8 @@ func (r UpdateProjectResponse) GetJSON200() *struct {
 		IsNSNBDisabled             *UpdateProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 	} `json:"defaultResourceConfig"`
 
-	// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeploymentExpiration struct {
 		// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 		DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -14388,6 +14400,21 @@ func (c *ClientWithResponses) DeleteIntegrationLogDrainWithResponse(ctx context.
 	return ParseDeleteIntegrationLogDrainResponse(rsp)
 }
 
+// MintIntegrationResourceTokenWithResponse Mint an integration resource token
+//
+// Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/integrations/resources/{resource}/token (the `MintIntegrationResourceToken` operationId).
+func (c *ClientWithResponses) MintIntegrationResourceTokenWithResponse(ctx context.Context, resource string, params *MintIntegrationResourceTokenParams, reqEditors ...RequestEditorFn) (*MintIntegrationResourceTokenResponse, error) {
+	rsp, err := c.MintIntegrationResourceToken(ctx, resource, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMintIntegrationResourceTokenResponse(rsp)
+}
+
 // SearchRepoWithResponse List git repositories linked to namespace by provider
 //
 // Lists git repositories linked to a namespace `id` for a supported provider. A specific namespace `id` can be obtained via the `git-namespaces`  endpoint. Supported providers are `github`, `gitlab` and `bitbucket`. If the provider or namespace is not provided, it will try to obtain it from the user that authenticated the request.
@@ -15300,7 +15327,7 @@ func (c *ClientWithResponses) UpdateObservabilityMetricMetadataWithResponse(ctx 
 //
 // Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.
 //
-// Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+// Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19997,21 +20024,4 @@ func (c *ClientWithResponses) CreateObservabilityQueryWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseCreateObservabilityQueryResponse(rsp)
-}
-
-// GetObservabilitySchemaWithResponse Deprecated: Use GET /v1/observability/metrics/schema instead. List observability metrics schema
-//
-// Lists the queryable observability metrics for a team. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/observability/schema (the `GetObservabilitySchema` operationId).
-//
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *ClientWithResponses) GetObservabilitySchemaWithResponse(ctx context.Context, params *GetObservabilitySchemaParams, reqEditors ...RequestEditorFn) (*GetObservabilitySchemaResponse, error) {
-	rsp, err := c.GetObservabilitySchema(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetObservabilitySchemaResponse(rsp)
 }

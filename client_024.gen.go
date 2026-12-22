@@ -14,6 +14,37 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// AsGetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1 returns the union data inside the GetDeployments200JSONResponseBody_Deployments_GitSource_2_RepoId as a GetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1
+func (t GetDeployments200JSONResponseBody_Deployments_GitSource_2_RepoId) AsGetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1() (GetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1, error) {
+	var body GetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1 overwrites any union data inside the GetDeployments200JSONResponseBody_Deployments_GitSource_2_RepoId as the provided GetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1
+func (t *GetDeployments200JSONResponseBody_Deployments_GitSource_2_RepoId) FromGetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1(v GetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1 performs a merge with any union data inside the GetDeployments200JSONResponseBody_Deployments_GitSource_2_RepoId, using the provided GetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1
+func (t *GetDeployments200JSONResponseBody_Deployments_GitSource_2_RepoId) MergeGetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1(v GetDeployments200JSONResponseBodyDeploymentsGitSource2RepoId1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetDeployments200JSONResponseBody_Deployments_GitSource_2_RepoId) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
 func (t *GetDeployments200JSONResponseBody_Deployments_GitSource_2_RepoId) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
@@ -12096,6 +12127,13 @@ type ClientInterface interface {
 	// Corresponds with DELETE /v1/integrations/log-drains/{id} (the `DeleteIntegrationLogDrain` operationId).
 	DeleteIntegrationLogDrain(ctx context.Context, id string, params *DeleteIntegrationLogDrainParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MintIntegrationResourceToken Mint an integration resource token
+	//
+	// Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.
+	//
+	// Corresponds with POST /v1/integrations/resources/{resource}/token (the `MintIntegrationResourceToken` operationId).
+	MintIntegrationResourceToken(ctx context.Context, resource string, params *MintIntegrationResourceTokenParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SearchRepo List git repositories linked to namespace by provider
 	//
 	// Lists git repositories linked to a namespace `id` for a supported provider. A specific namespace `id` can be obtained via the `git-namespaces`  endpoint. Supported providers are `github`, `gitlab` and `bitbucket`. If the provider or namespace is not provided, it will try to obtain it from the user that authenticated the request.
@@ -12609,7 +12647,7 @@ type ClientInterface interface {
 	//
 	// Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.
 	//
-	// Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+	// Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
 	//
 	// Corresponds with GET /v1/observability/metrics/schema (the `ListObservabilityMetrics` operationId).
 	ListObservabilityMetrics(ctx context.Context, params *ListObservabilityMetricsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -19966,44 +20004,6 @@ func (c *Client) UpdateInstallation(ctx context.Context, integrationConfiguratio
 // Corresponds with GET /v1/installations/{integrationConfigurationId}/account (the `GetAccountInfo` operationId).
 func (c *Client) GetAccountInfo(ctx context.Context, integrationConfigurationId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAccountInfoRequest(c.Server, integrationConfigurationId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SubmitBillingDataWithBody Submit Billing Data
-//
-// Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/installations/{integrationConfigurationId}/billing (the `SubmitBillingData` operationId).
-func (c *Client) SubmitBillingDataWithBody(ctx context.Context, integrationConfigurationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSubmitBillingDataRequestWithBody(c.Server, integrationConfigurationId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SubmitBillingData Submit Billing Data
-//
-// Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/installations/{integrationConfigurationId}/billing (the `SubmitBillingData` operationId).
-func (c *Client) SubmitBillingData(ctx context.Context, integrationConfigurationId string, body SubmitBillingDataJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSubmitBillingDataRequest(c.Server, integrationConfigurationId, body)
 	if err != nil {
 		return nil, err
 	}

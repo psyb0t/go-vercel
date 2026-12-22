@@ -14,6 +14,23 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// GetObservabilitySchemaWithResponse Deprecated: Use GET /v1/observability/metrics/schema instead. List observability metrics schema
+//
+// Lists the queryable observability metrics for a team. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/observability/schema (the `GetObservabilitySchema` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) GetObservabilitySchemaWithResponse(ctx context.Context, params *GetObservabilitySchemaParams, reqEditors ...RequestEditorFn) (*GetObservabilitySchemaResponse, error) {
+	rsp, err := c.GetObservabilitySchema(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetObservabilitySchemaResponse(rsp)
+}
+
 // GetObservabilitySchemaByMetricIdWithResponse Deprecated: Use GET /v1/observability/metrics/schema instead. Get observability metric schema detail
 //
 // Returns the dimensions, unit, and aggregations for one or more observability metrics matching `metricId`. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
@@ -7045,7 +7062,7 @@ func ParseGetDrainResponse(rsp *http.Response) (*GetDrainResponse, error) {
 			CreatedAt float32                              `json:"createdAt"`
 			Delivery  GetDrain200JSONResponseBody_Delivery `json:"delivery"`
 
-			// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+			// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 			DeliveryStats *struct {
 				// Attempts Finished deliveries in the window: delivered plus finally failed.
 				Attempts float32 `json:"attempts"`
@@ -11213,6 +11230,66 @@ func ParseDeleteIntegrationLogDrainResponse(rsp *http.Response) (*DeleteIntegrat
 	return response, nil
 }
 
+// ParseMintIntegrationResourceTokenResponse parses an HTTP response from a MintIntegrationResourceTokenWithResponse call
+func ParseMintIntegrationResourceTokenResponse(rsp *http.Response) (*MintIntegrationResourceTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MintIntegrationResourceTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			// ExpiresAt When the token expires, in milliseconds since the Unix epoch.
+			ExpiresAt float32 `json:"expiresAt"`
+
+			// ExpiresIn Seconds until the token expires.
+			ExpiresIn float32 `json:"expiresIn"`
+
+			// Token The signed JWT to send to the resource's provider.
+			Token     string                                                   `json:"token"`
+			TokenType MintIntegrationResourceToken200JSONResponseBodyTokenType `json:"tokenType"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseSearchRepoResponse parses an HTTP response from a SearchRepoWithResponse call
 func ParseSearchRepoResponse(rsp *http.Response) (*SearchRepoResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -12820,7 +12897,8 @@ func ParseGetMicrofrontendsInGroupResponse(rsp *http.Response) (*GetMicrofronten
 					IsNSNBDisabled             *GetMicrofrontendsInGroup200JSONResponseBodyProjectsDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 				} `json:"defaultResourceConfig"`
 
-				// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+				// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+				// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 				DeploymentExpiration struct {
 					// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 					DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -17192,7 +17270,8 @@ func ParseDeleteProjectAvatarResponse(rsp *http.Response) (*DeleteProjectAvatarR
 				IsNSNBDisabled             *DeleteProjectAvatar200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 			} `json:"defaultResourceConfig"`
 
-			// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+			// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 			DeploymentExpiration struct {
 				// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 				DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -19043,7 +19122,8 @@ func ParseUploadProjectAvatarResponse(rsp *http.Response) (*UploadProjectAvatarR
 				IsNSNBDisabled             *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 			} `json:"defaultResourceConfig"`
 
-			// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+			// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 			DeploymentExpiration struct {
 				// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 				DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`

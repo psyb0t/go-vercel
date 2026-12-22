@@ -11268,6 +11268,21 @@ func (e CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCa
 	}
 }
 
+// Defines values for CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBeta.
+const (
+	CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBetaTrue CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBeta = true
+)
+
+// Valid indicates whether the value is a known member of the CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBeta enum.
+func (e CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBeta) Valid() bool {
+	switch e {
+	case CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBetaTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationSupportsInstallationBillingPlans.
 const (
 	CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationSupportsInstallationBillingPlansFalse CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationSupportsInstallationBillingPlans = false
@@ -19997,9 +20012,3 @@ func (e GetProjects200JSONResponseBody0Paused) Valid() bool {
 		return false
 	}
 }
-
-// Defines values for GetProjects200JSONResponseBody0ResourceConfigBuildMachineArchitecture.
-const (
-	GetProjects200JSONResponseBody0ResourceConfigBuildMachineArchitectureArm64 GetProjects200JSONResponseBody0ResourceConfigBuildMachineArchitecture = "arm64"
-	GetProjects200JSONResponseBody0ResourceConfigBuildMachineArchitectureX8664 GetProjects200JSONResponseBody0ResourceConfigBuildMachineArchitecture = "x86_64"
-)

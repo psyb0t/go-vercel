@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.56.0, 2026-12-22
+
+- Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1). Many numbered `UserEventPayload` types and `UserEvent_Payload_*` helper types were removed, added or renumbered, so existing callers may need edits.
+- Added `MintIntegrationResourceToken` on `ClientInterface` and `(*Client)`, and `MintIntegrationResourceTokenWithResponse` on `ClientWithResponsesInterface` and `(*ClientWithResponses)`. Added the supporting `MintIntegrationResourceTokenParams`, `MintIntegrationResourceTokenResponse`, `NewMintIntegrationResourceTokenRequest` and `ParseMintIntegrationResourceTokenResponse`.
+- Added the `UserEventTypeVercelPostgresConnectionLimitChanged` event type, plus `ListEventTypeNameVercelPostgresConnectionLimitChanged` and `ListEventTypeReplacedByVercelPostgresConnectionLimitChanged`.
+- Added the `OidcResourceTokensBeta` flag to the `CreateIntegrationStoreDirect` response store product integration.
+- Changed the response body types behind `CancelDeploymentResponse.JSON200` and `GetJSON200`, `CreateIntegrationStoreDirectResponse.JSON200` and `GetJSON200`, and the `Integrations` field of `CreateDeployment200JSONResponseBody1` and `GetDeployment200JSONResponseBody1`.
+- Removed `Set` and `UnmarshalJSON` on `UserEventPayload554`, and fields such as `UserEventPayload355.SrcImages`, `UserEventPayload356.Tags`, `UserEventPayload359.ExpiresAt` and `UserEventPayload361.ConfigVersion`, with their related constants.
+- The numbered `UserEventPayload` types are renumbered by the generator, so the same name can now mean a different event.
+
 ## v0.55.0, 2026-12-21
 
 - Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1). About 5,200 exported identifiers were removed and about 5,700 added, so existing callers may need edits.

@@ -5677,7 +5677,8 @@ func ParseGetProjectResponse(rsp *http.Response) (*GetProjectResponse, error) {
 				IsNSNBDisabled             *GetProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 			} `json:"defaultResourceConfig"`
 
-			// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+			// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 			DeploymentExpiration struct {
 				// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 				DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -7539,7 +7540,8 @@ func ParseUpdateProjectResponse(rsp *http.Response) (*UpdateProjectResponse, err
 				IsNSNBDisabled             *UpdateProject200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 			} `json:"defaultResourceConfig"`
 
-			// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+			// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 			DeploymentExpiration struct {
 				// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 				DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`

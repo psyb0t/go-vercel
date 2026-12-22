@@ -13133,6 +13133,32 @@ func (t *UserEvent_Payload) MergeUserEventPayload609(v UserEventPayload609) erro
 	return err
 }
 
+// AsUserEventPayload610 returns the union data inside the UserEvent_Payload as a UserEventPayload610
+func (t UserEvent_Payload) AsUserEventPayload610() (UserEventPayload610, error) {
+	var body UserEventPayload610
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserEventPayload610 overwrites any union data inside the UserEvent_Payload as the provided UserEventPayload610
+func (t *UserEvent_Payload) FromUserEventPayload610(v UserEventPayload610) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserEventPayload610 performs a merge with any union data inside the UserEvent_Payload, using the provided UserEventPayload610
+func (t *UserEvent_Payload) MergeUserEventPayload610(v UserEventPayload610) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t UserEvent_Payload) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -19984,35 +20010,4 @@ func (t *UpdateDrainJSONBody_Delivery_1_Auth) MergeUpdateDrainJSONBodyDelivery1A
 func (t UpdateDrainJSONBody_Delivery_1_Auth) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
-}
-
-func (t *UpdateDrainJSONBody_Delivery_1_Auth) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsUpdateDrainJSONBodyDelivery1Endpoint0 returns the union data inside the UpdateDrainJSONBody_Delivery_1_Endpoint as a UpdateDrainJSONBodyDelivery1Endpoint0
-func (t UpdateDrainJSONBody_Delivery_1_Endpoint) AsUpdateDrainJSONBodyDelivery1Endpoint0() (UpdateDrainJSONBodyDelivery1Endpoint0, error) {
-	var body UpdateDrainJSONBodyDelivery1Endpoint0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromUpdateDrainJSONBodyDelivery1Endpoint0 overwrites any union data inside the UpdateDrainJSONBody_Delivery_1_Endpoint as the provided UpdateDrainJSONBodyDelivery1Endpoint0
-func (t *UpdateDrainJSONBody_Delivery_1_Endpoint) FromUpdateDrainJSONBodyDelivery1Endpoint0(v UpdateDrainJSONBodyDelivery1Endpoint0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeUpdateDrainJSONBodyDelivery1Endpoint0 performs a merge with any union data inside the UpdateDrainJSONBody_Delivery_1_Endpoint, using the provided UpdateDrainJSONBodyDelivery1Endpoint0
-func (t *UpdateDrainJSONBody_Delivery_1_Endpoint) MergeUpdateDrainJSONBodyDelivery1Endpoint0(v UpdateDrainJSONBodyDelivery1Endpoint0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
 }

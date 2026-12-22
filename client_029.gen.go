@@ -265,7 +265,8 @@ func (r DeleteProjectAvatarResponse) GetJSON200() *struct {
 		IsNSNBDisabled             *DeleteProjectAvatar200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 	} `json:"defaultResourceConfig"`
 
-	// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeploymentExpiration struct {
 		// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 		DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -2112,7 +2113,8 @@ type UploadProjectAvatarResponse struct {
 			IsNSNBDisabled             *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 		} `json:"defaultResourceConfig"`
 
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		DeploymentExpiration struct {
 			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -3926,7 +3928,8 @@ func (r UploadProjectAvatarResponse) GetJSON200() *struct {
 		IsNSNBDisabled             *UploadProjectAvatar200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 	} `json:"defaultResourceConfig"`
 
-	// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeploymentExpiration struct {
 		// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 		DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -10398,7 +10401,8 @@ type UpdateMicrofrontendsResponse struct {
 			IsNSNBDisabled             *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 		} `json:"defaultResourceConfig"`
 
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		DeploymentExpiration struct {
 			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -12212,7 +12216,8 @@ func (r UpdateMicrofrontendsResponse) GetJSON200() *struct {
 		IsNSNBDisabled             *UpdateMicrofrontends200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 	} `json:"defaultResourceConfig"`
 
-	// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeploymentExpiration struct {
 		// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 		DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`

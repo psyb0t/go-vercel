@@ -957,7 +957,7 @@ type CreateDeployment200JSONResponseBody1ReadySubstate string
 
 // CreateDeployment200JSONResponseBody1ResourceConfigBuildMachine0 defines parameters for CreateDeployment.
 type CreateDeployment200JSONResponseBody1ResourceConfigBuildMachine0 struct {
-	// Architecture Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+	// Architecture Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 	Architecture *CreateDeployment200JSONResponseBody1ResourceConfigBuildMachine0Architecture `json:"architecture,omitempty"`
 
 	// Cores Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
@@ -996,7 +996,7 @@ type CreateDeployment200JSONResponseBody1ResourceConfigBuildMachine0SelectionSou
 
 // CreateDeployment200JSONResponseBody1ResourceConfigBuildMachine1 defines parameters for CreateDeployment.
 type CreateDeployment200JSONResponseBody1ResourceConfigBuildMachine1 struct {
-	// Architecture Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+	// Architecture Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 	Architecture *CreateDeployment200JSONResponseBody1ResourceConfigBuildMachine1Architecture `json:"architecture,omitempty"`
 
 	// Cores Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
@@ -3929,12 +3929,15 @@ type GetDeployment200JSONResponseBody1 struct {
 	InitReadyAt  *float32 `json:"initReadyAt,omitempty"`
 	InspectorUrl *string  `json:"inspectorUrl"`
 	Integrations *struct {
-		ClaimedAt   *float32                                            `json:"claimedAt,omitempty"`
-		CompletedAt *float32                                            `json:"completedAt,omitempty"`
-		SkippedAt   *float32                                            `json:"skippedAt,omitempty"`
-		SkippedBy   *string                                             `json:"skippedBy,omitempty"`
-		StartedAt   float32                                             `json:"startedAt"`
-		Status      GetDeployment200JSONResponseBody1IntegrationsStatus `json:"status"`
+		ClaimedAt   *float32 `json:"claimedAt,omitempty"`
+		CompletedAt *float32 `json:"completedAt,omitempty"`
+
+		// EnvVarWarning Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+		EnvVarWarning *string                                             `json:"envVarWarning,omitempty"`
+		SkippedAt     *float32                                            `json:"skippedAt,omitempty"`
+		SkippedBy     *string                                             `json:"skippedBy,omitempty"`
+		StartedAt     float32                                             `json:"startedAt"`
+		Status        GetDeployment200JSONResponseBody1IntegrationsStatus `json:"status"`
 	} `json:"integrations,omitempty"`
 	IsFirstBranchDeployment   *GetDeployment200JSONResponseBody1IsFirstBranchDeployment  `json:"isFirstBranchDeployment,omitempty"`
 	IsInConcurrentBuildsQueue GetDeployment200JSONResponseBody1IsInConcurrentBuildsQueue `json:"isInConcurrentBuildsQueue"`
@@ -5116,7 +5119,7 @@ type GetDeployment200JSONResponseBody1ReadySubstate string
 
 // GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0 struct {
-	// Architecture Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+	// Architecture Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 	Architecture *GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0Architecture `json:"architecture,omitempty"`
 
 	// Cores Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
@@ -5155,7 +5158,7 @@ type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine0SelectionSource
 
 // GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1 defines parameters for GetDeployment.
 type GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1 struct {
-	// Architecture Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+	// Architecture Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 	Architecture *GetDeployment200JSONResponseBody1ResourceConfigBuildMachine1Architecture `json:"architecture,omitempty"`
 
 	// Cores Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
@@ -13467,6 +13470,9 @@ type PatchTeamJSONBody struct {
 			DeploymentType PatchTeamJSONBodyDefaultDeploymentProtectionSsoProtectionDeploymentType `json:"deploymentType"`
 		} `json:"ssoProtection,omitempty"`
 	} `json:"defaultDeploymentProtection,omitempty"`
+
+	// DefaultExpirationSettings Deprecated. Use /v1/settings/deployment-retention instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DefaultExpirationSettings *struct {
 		// AcknowledgeStorageBilling Required with keepCurrentRetention for unmetered Pro teams; acknowledges that keeping current retention will incur storage billing on a later date.
 		AcknowledgeStorageBilling *bool `json:"acknowledgeStorageBilling,omitempty"`

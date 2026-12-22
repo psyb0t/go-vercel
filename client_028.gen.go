@@ -5677,7 +5677,7 @@ type GetDrainResponse struct {
 		CreatedAt float32                              `json:"createdAt"`
 		Delivery  GetDrain200JSONResponseBody_Delivery `json:"delivery"`
 
-		// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+		// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 		DeliveryStats *struct {
 			// Attempts Finished deliveries in the window: delivered plus finally failed.
 			Attempts float32 `json:"attempts"`
@@ -5739,7 +5739,7 @@ func (r GetDrainResponse) GetJSON200() *struct {
 	CreatedAt float32                              `json:"createdAt"`
 	Delivery  GetDrain200JSONResponseBody_Delivery `json:"delivery"`
 
-	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 	DeliveryStats *struct {
 		// Attempts Finished deliveries in the window: delivered plus finally failed.
 		Attempts float32 `json:"attempts"`
@@ -11075,6 +11075,67 @@ func (r DeleteIntegrationLogDrainResponse) ContentType() string {
 	return ""
 }
 
+type MintIntegrationResourceTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		// ExpiresAt When the token expires, in milliseconds since the Unix epoch.
+		ExpiresAt float32 `json:"expiresAt"`
+
+		// ExpiresIn Seconds until the token expires.
+		ExpiresIn float32 `json:"expiresIn"`
+
+		// Token The signed JWT to send to the resource's provider.
+		Token     string                                                   `json:"token"`
+		TokenType MintIntegrationResourceToken200JSONResponseBodyTokenType `json:"tokenType"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MintIntegrationResourceTokenResponse) GetJSON200() *struct {
+	// ExpiresAt When the token expires, in milliseconds since the Unix epoch.
+	ExpiresAt float32 `json:"expiresAt"`
+
+	// ExpiresIn Seconds until the token expires.
+	ExpiresIn float32 `json:"expiresIn"`
+
+	// Token The signed JWT to send to the resource's provider.
+	Token     string                                                   `json:"token"`
+	TokenType MintIntegrationResourceToken200JSONResponseBodyTokenType `json:"tokenType"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r MintIntegrationResourceTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MintIntegrationResourceTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MintIntegrationResourceTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MintIntegrationResourceTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SearchRepoResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -13141,7 +13202,8 @@ type GetMicrofrontendsInGroupResponse struct {
 				IsNSNBDisabled             *GetMicrofrontendsInGroup200JSONResponseBodyProjectsDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 			} `json:"defaultResourceConfig"`
 
-			// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+			// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 			DeploymentExpiration struct {
 				// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 				DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -14921,7 +14983,8 @@ func (r GetMicrofrontendsInGroupResponse) GetJSON200() *struct {
 			IsNSNBDisabled             *GetMicrofrontendsInGroup200JSONResponseBodyProjectsDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 		} `json:"defaultResourceConfig"`
 
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		DeploymentExpiration struct {
 			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -19499,7 +19562,8 @@ type DeleteProjectAvatarResponse struct {
 			IsNSNBDisabled             *DeleteProjectAvatar200JSONResponseBodyDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 		} `json:"defaultResourceConfig"`
 
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		DeploymentExpiration struct {
 			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`

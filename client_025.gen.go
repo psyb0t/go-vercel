@@ -16,6 +16,44 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// SubmitBillingDataWithBody Submit Billing Data
+//
+// Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/installations/{integrationConfigurationId}/billing (the `SubmitBillingData` operationId).
+func (c *Client) SubmitBillingDataWithBody(ctx context.Context, integrationConfigurationId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitBillingDataRequestWithBody(c.Server, integrationConfigurationId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SubmitBillingData Submit Billing Data
+//
+// Sends the billing and usage data. The partner should do this at least once a day and ideally once per hour.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/installations/{integrationConfigurationId}/billing (the `SubmitBillingData` operationId).
+func (c *Client) SubmitBillingData(ctx context.Context, integrationConfigurationId string, body SubmitBillingDataJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSubmitBillingDataRequest(c.Server, integrationConfigurationId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SubmitPrepaymentBalancesWithBody Submit Prepayment Balances
 //
 // Sends the prepayment balances. The partner should do this at least once a day and ideally once per hour.
@@ -840,6 +878,23 @@ func (c *Client) GetBillingPlans(ctx context.Context, integrationIdOrSlug string
 // Corresponds with DELETE /v1/integrations/log-drains/{id} (the `DeleteIntegrationLogDrain` operationId).
 func (c *Client) DeleteIntegrationLogDrain(ctx context.Context, id string, params *DeleteIntegrationLogDrainParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteIntegrationLogDrainRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MintIntegrationResourceToken Mint an integration resource token
+//
+// Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.
+//
+// Corresponds with POST /v1/integrations/resources/{resource}/token (the `MintIntegrationResourceToken` operationId).
+func (c *Client) MintIntegrationResourceToken(ctx context.Context, resource string, params *MintIntegrationResourceTokenParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMintIntegrationResourceTokenRequest(c.Server, resource, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1951,7 +2006,7 @@ func (c *Client) UpdateObservabilityMetricMetadata(ctx context.Context, params *
 //
 // Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.
 //
-// Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+// Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
 //
 // Corresponds with GET /v1/observability/metrics/schema (the `ListObservabilityMetrics` operationId).
 func (c *Client) ListObservabilityMetrics(ctx context.Context, params *ListObservabilityMetricsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {

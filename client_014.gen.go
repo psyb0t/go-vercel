@@ -1292,6 +1292,9 @@ type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapab
 // CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesV0Flavors defines parameters for CreateIntegrationStoreDirect.
 type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationCapabilitiesV0Flavors bool
 
+// CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBeta defines parameters for CreateIntegrationStoreDirect.
+type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationOidcResourceTokensBeta bool
+
 // CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationSupportsInstallationBillingPlans defines parameters for CreateIntegrationStoreDirect.
 type CreateIntegrationStoreDirect200JSONResponseBodyStoreProductIntegrationSupportsInstallationBillingPlans bool
 
@@ -4968,7 +4971,8 @@ type GetProjects200JSONResponseBody0 = []struct {
 	Creator                          *GetProjects200JSONResponseBody_0_Creator                     `json:"creator,omitempty"`
 	CustomerSupportCodeVisibility    *GetProjects200JSONResponseBody0CustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
 
-	// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+	// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeploymentExpiration struct {
 		// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 		DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -6903,7 +6907,8 @@ type GetProjects200JSONResponseBody1 struct {
 		Creator                          *GetProjects200JSONResponseBody_1_Projects_Creator                    `json:"creator,omitempty"`
 		CustomerSupportCodeVisibility    *GetProjects200JSONResponseBody1ProjectsCustomerSupportCodeVisibility `json:"customerSupportCodeVisibility,omitempty"`
 
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		DeploymentExpiration struct {
 			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -9004,7 +9009,8 @@ type GetProjects200JSONResponseBody2 struct {
 			IsNSNBDisabled             *GetProjects200JSONResponseBody2ProjectsDefaultResourceConfigIsNSNBDisabled             `json:"isNSNBDisabled,omitempty"`
 		} `json:"defaultResourceConfig"`
 
-		// DeploymentExpiration Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.
+		// DeploymentExpiration Deprecated. Use /v1/settings/deployment-retention instead.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		DeploymentExpiration struct {
 			// DeploymentsToKeep Minimum number of production deployments to keep for this project, even if they are over the production expiration limit.
 			DeploymentsToKeep *float32 `json:"deploymentsToKeep,omitempty"`
@@ -16687,7 +16693,7 @@ type CancelDeployment200JSONResponseBodyReadySubstate string
 
 // CancelDeployment200JSONResponseBodyResourceConfigBuildMachine0 defines parameters for CancelDeployment.
 type CancelDeployment200JSONResponseBodyResourceConfigBuildMachine0 struct {
-	// Architecture Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+	// Architecture Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 	Architecture *CancelDeployment200JSONResponseBodyResourceConfigBuildMachine0Architecture `json:"architecture,omitempty"`
 
 	// Cores Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
@@ -16726,7 +16732,7 @@ type CancelDeployment200JSONResponseBodyResourceConfigBuildMachine0SelectionSour
 
 // CancelDeployment200JSONResponseBodyResourceConfigBuildMachine1 defines parameters for CancelDeployment.
 type CancelDeployment200JSONResponseBodyResourceConfigBuildMachine1 struct {
-	// Architecture Only `arm64` is recorded, from the project's `resourceConfig.buildMachine.architecture`. Absent means x86_64.
+	// Architecture Recorded on every deployment created since December 2026, from the project's `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.
 	Architecture *CancelDeployment200JSONResponseBodyResourceConfigBuildMachine1Architecture `json:"architecture,omitempty"`
 
 	// Cores Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.
@@ -20093,12 +20099,15 @@ type CreateDeployment200JSONResponseBody1 struct {
 	InitReadyAt  *float32 `json:"initReadyAt,omitempty"`
 	InspectorUrl *string  `json:"inspectorUrl"`
 	Integrations *struct {
-		ClaimedAt   *float32                                               `json:"claimedAt,omitempty"`
-		CompletedAt *float32                                               `json:"completedAt,omitempty"`
-		SkippedAt   *float32                                               `json:"skippedAt,omitempty"`
-		SkippedBy   *string                                                `json:"skippedBy,omitempty"`
-		StartedAt   float32                                                `json:"startedAt"`
-		Status      CreateDeployment200JSONResponseBody1IntegrationsStatus `json:"status"`
+		ClaimedAt   *float32 `json:"claimedAt,omitempty"`
+		CompletedAt *float32 `json:"completedAt,omitempty"`
+
+		// EnvVarWarning Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+		EnvVarWarning *string                                                `json:"envVarWarning,omitempty"`
+		SkippedAt     *float32                                               `json:"skippedAt,omitempty"`
+		SkippedBy     *string                                                `json:"skippedBy,omitempty"`
+		StartedAt     float32                                                `json:"startedAt"`
+		Status        CreateDeployment200JSONResponseBody1IntegrationsStatus `json:"status"`
 	} `json:"integrations,omitempty"`
 	IsFirstBranchDeployment   *CreateDeployment200JSONResponseBody1IsFirstBranchDeployment  `json:"isFirstBranchDeployment,omitempty"`
 	IsInConcurrentBuildsQueue CreateDeployment200JSONResponseBody1IsInConcurrentBuildsQueue `json:"isInConcurrentBuildsQueue"`

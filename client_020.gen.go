@@ -10,6 +10,42 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// MergeGetDomainPrice200JSONResponseBodyPurchasePrice1 performs a merge with any union data inside the GetDomainPrice200JSONResponseBody_PurchasePrice, using the provided GetDomainPrice200JSONResponseBodyPurchasePrice1
+func (t *GetDomainPrice200JSONResponseBody_PurchasePrice) MergeGetDomainPrice200JSONResponseBodyPurchasePrice1(v GetDomainPrice200JSONResponseBodyPurchasePrice1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetDomainPrice200JSONResponseBody_PurchasePrice) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetDomainPrice200JSONResponseBody_PurchasePrice) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsGetDomainPrice200JSONResponseBodyRenewalPrice0 returns the union data inside the GetDomainPrice200JSONResponseBody_RenewalPrice as a GetDomainPrice200JSONResponseBodyRenewalPrice0
+func (t GetDomainPrice200JSONResponseBody_RenewalPrice) AsGetDomainPrice200JSONResponseBodyRenewalPrice0() (GetDomainPrice200JSONResponseBodyRenewalPrice0, error) {
+	var body GetDomainPrice200JSONResponseBodyRenewalPrice0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetDomainPrice200JSONResponseBodyRenewalPrice0 overwrites any union data inside the GetDomainPrice200JSONResponseBody_RenewalPrice as the provided GetDomainPrice200JSONResponseBodyRenewalPrice0
+func (t *GetDomainPrice200JSONResponseBody_RenewalPrice) FromGetDomainPrice200JSONResponseBodyRenewalPrice0(v GetDomainPrice200JSONResponseBodyRenewalPrice0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
 // MergeGetDomainPrice200JSONResponseBodyRenewalPrice0 performs a merge with any union data inside the GetDomainPrice200JSONResponseBody_RenewalPrice, using the provided GetDomainPrice200JSONResponseBodyRenewalPrice0
 func (t *GetDomainPrice200JSONResponseBody_RenewalPrice) MergeGetDomainPrice200JSONResponseBodyRenewalPrice0(v GetDomainPrice200JSONResponseBodyRenewalPrice0) error {
 	b, err := json.Marshal(v)
@@ -19969,42 +20005,6 @@ func (t ModifyTeamFirewallConfigDraft200JSONResponseBody_Conditions_ConditionGro
 
 // FromModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsValue2 overwrites any union data inside the ModifyTeamFirewallConfigDraft200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value as the provided ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsValue2
 func (t *ModifyTeamFirewallConfigDraft200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value) FromModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsValue2(v ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsValue2) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsValue2 performs a merge with any union data inside the ModifyTeamFirewallConfigDraft200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value, using the provided ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsValue2
-func (t *ModifyTeamFirewallConfigDraft200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value) MergeModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsValue2(v ModifyTeamFirewallConfigDraft200JSONResponseBodyConditionsConditionGroupConditionsValue2) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t ModifyTeamFirewallConfigDraft200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *ModifyTeamFirewallConfigDraft200JSONResponseBody_Conditions_ConditionGroup_Conditions_Value) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsModifyTeamFirewallConfigDraft200JSONResponseBodyLogHeaders0 returns the union data inside the ModifyTeamFirewallConfigDraft200JSONResponseBody_LogHeaders as a ModifyTeamFirewallConfigDraft200JSONResponseBodyLogHeaders0
-func (t ModifyTeamFirewallConfigDraft200JSONResponseBody_LogHeaders) AsModifyTeamFirewallConfigDraft200JSONResponseBodyLogHeaders0() (ModifyTeamFirewallConfigDraft200JSONResponseBodyLogHeaders0, error) {
-	var body ModifyTeamFirewallConfigDraft200JSONResponseBodyLogHeaders0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromModifyTeamFirewallConfigDraft200JSONResponseBodyLogHeaders0 overwrites any union data inside the ModifyTeamFirewallConfigDraft200JSONResponseBody_LogHeaders as the provided ModifyTeamFirewallConfigDraft200JSONResponseBodyLogHeaders0
-func (t *ModifyTeamFirewallConfigDraft200JSONResponseBody_LogHeaders) FromModifyTeamFirewallConfigDraft200JSONResponseBodyLogHeaders0(v ModifyTeamFirewallConfigDraft200JSONResponseBodyLogHeaders0) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err

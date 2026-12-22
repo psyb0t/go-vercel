@@ -5207,6 +5207,7 @@ const (
 	ListEventTypeNameVercelCiRunApproved                                 ListEventTypeName = "vercel-ci-run-approved"
 	ListEventTypeNameVercelCiRunCanceled                                 ListEventTypeName = "vercel-ci-run-canceled"
 	ListEventTypeNameVercelCiTaskAnalysisCreated                         ListEventTypeName = "vercel-ci-task-analysis-created"
+	ListEventTypeNameVercelPostgresConnectionLimitChanged                ListEventTypeName = "vercel-postgres-connection-limit-changed"
 	ListEventTypeNameVercelPostgresDatabaseCreated                       ListEventTypeName = "vercel-postgres-database-created"
 	ListEventTypeNameVercelPostgresDatabaseDeleted                       ListEventTypeName = "vercel-postgres-database-deleted"
 	ListEventTypeNameVercelPostgresDatabaseTokenCreated                  ListEventTypeName = "vercel-postgres-database-token-created"
@@ -7019,6 +7020,8 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameVercelCiTaskAnalysisCreated:
 		return true
+	case ListEventTypeNameVercelPostgresConnectionLimitChanged:
+		return true
 	case ListEventTypeNameVercelPostgresDatabaseCreated:
 		return true
 	case ListEventTypeNameVercelPostgresDatabaseDeleted:
@@ -7958,6 +7961,7 @@ const (
 	ListEventTypeReplacedByVercelCiRunApproved                                 ListEventTypeReplacedBy = "vercel-ci-run-approved"
 	ListEventTypeReplacedByVercelCiRunCanceled                                 ListEventTypeReplacedBy = "vercel-ci-run-canceled"
 	ListEventTypeReplacedByVercelCiTaskAnalysisCreated                         ListEventTypeReplacedBy = "vercel-ci-task-analysis-created"
+	ListEventTypeReplacedByVercelPostgresConnectionLimitChanged                ListEventTypeReplacedBy = "vercel-postgres-connection-limit-changed"
 	ListEventTypeReplacedByVercelPostgresDatabaseCreated                       ListEventTypeReplacedBy = "vercel-postgres-database-created"
 	ListEventTypeReplacedByVercelPostgresDatabaseDeleted                       ListEventTypeReplacedBy = "vercel-postgres-database-deleted"
 	ListEventTypeReplacedByVercelPostgresDatabaseTokenCreated                  ListEventTypeReplacedBy = "vercel-postgres-database-token-created"
@@ -9769,6 +9773,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByVercelCiRunCanceled:
 		return true
 	case ListEventTypeReplacedByVercelCiTaskAnalysisCreated:
+		return true
+	case ListEventTypeReplacedByVercelPostgresConnectionLimitChanged:
 		return true
 	case ListEventTypeReplacedByVercelPostgresDatabaseCreated:
 		return true
@@ -19996,19 +20002,3 @@ const (
 	UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromPreview                          UserEventPayload212SsoProtection0Cve55182MigrationAppliedFrom = "preview"
 	UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload212SsoProtection0Cve55182MigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
 )
-
-// Valid indicates whether the value is a known member of the UserEventPayload212SsoProtection0Cve55182MigrationAppliedFrom enum.
-func (e UserEventPayload212SsoProtection0Cve55182MigrationAppliedFrom) Valid() bool {
-	switch e {
-	case UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromAll:
-		return true
-	case UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromAllExceptCustomDomains:
-		return true
-	case UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromPreview:
-		return true
-	case UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
-		return true
-	default:
-		return false
-	}
-}

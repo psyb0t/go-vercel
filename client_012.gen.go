@@ -2758,7 +2758,7 @@ type GetDrains200JSONResponseBodyDrains0 = []struct {
 	CreatedAt float32                                        `json:"createdAt"`
 	Delivery  GetDrains200JSONResponseBody_Drains_0_Delivery `json:"delivery"`
 
-	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 	DeliveryStats *struct {
 		// Attempts Finished deliveries in the window: delivered plus finally failed.
 		Attempts float32 `json:"attempts"`
@@ -3144,7 +3144,7 @@ type GetDrains200JSONResponseBodyDrains1 = []struct {
 	CreatedAt float32                                        `json:"createdAt"`
 	Delivery  GetDrains200JSONResponseBody_Drains_1_Delivery `json:"delivery"`
 
-	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 	DeliveryStats *struct {
 		// Attempts Finished deliveries in the window: delivered plus finally failed.
 		Attempts float32 `json:"attempts"`
@@ -3811,7 +3811,7 @@ type CreateDrain200JSONResponseBody0 struct {
 	CreatedAt float32                                   `json:"createdAt"`
 	Delivery  CreateDrain200JSONResponseBody_0_Delivery `json:"delivery"`
 
-	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 	DeliveryStats *struct {
 		// Attempts Finished deliveries in the window: delivered plus finally failed.
 		Attempts float32 `json:"attempts"`
@@ -4197,7 +4197,7 @@ type CreateDrain200JSONResponseBody1 struct {
 	CreatedAt float32                                   `json:"createdAt"`
 	Delivery  CreateDrain200JSONResponseBody_1_Delivery `json:"delivery"`
 
-	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 	DeliveryStats *struct {
 		// Attempts Finished deliveries in the window: delivered plus finally failed.
 		Attempts float32 `json:"attempts"`
@@ -5384,7 +5384,7 @@ type UpdateDrain200JSONResponseBody0 struct {
 	CreatedAt float32                                   `json:"createdAt"`
 	Delivery  UpdateDrain200JSONResponseBody_0_Delivery `json:"delivery"`
 
-	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 	DeliveryStats *struct {
 		// Attempts Finished deliveries in the window: delivered plus finally failed.
 		Attempts float32 `json:"attempts"`
@@ -5770,7 +5770,7 @@ type UpdateDrain200JSONResponseBody1 struct {
 	CreatedAt float32                                   `json:"createdAt"`
 	Delivery  UpdateDrain200JSONResponseBody_1_Delivery `json:"delivery"`
 
-	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
+	// DeliveryStats Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window.
 	DeliveryStats *struct {
 		// Attempts Finished deliveries in the window: delivered plus finally failed.
 		Attempts float32 `json:"attempts"`
@@ -10625,6 +10625,21 @@ type DeleteIntegrationLogDrainParams struct {
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 }
 
+// MintIntegrationResourceTokenParams defines parameters for MintIntegrationResourceToken.
+type MintIntegrationResourceTokenParams struct {
+	// Role One of the roles the resource defines. Defaults to the resource’s default role.
+	Role *string `form:"role,omitempty" json:"role,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// MintIntegrationResourceToken200JSONResponseBodyTokenType defines parameters for MintIntegrationResourceToken.
+type MintIntegrationResourceToken200JSONResponseBodyTokenType string
+
 // SearchRepoParams defines parameters for SearchRepo.
 type SearchRepoParams struct {
 	Query       *string `form:"query,omitempty" json:"query,omitempty"`
@@ -14461,7 +14476,7 @@ type ListObservabilityMetricsParams struct {
 	// ProjectId Projects included in custom metric discovery. Repeat the parameter for up to 20 distinct projects (`projectId=prj_a&projectId=prj_b`).
 	ProjectId *[]string `form:"projectId,omitempty" json:"projectId,omitempty"`
 
-	// Search Case-insensitive substring of the metric ID, not its description.
+	// Search Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only).
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 
 	// ActiveSince Start of the discovery window for custom metrics and attributes, not a limit on historical queries. Defaults to 24 hours ago. Accepts an RFC 3339 timestamp in the past 90 days with up to millisecond precision. Includes overlapping hourly windows.
@@ -19996,18 +20011,3 @@ type CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTar
 
 // CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage defines parameters for CompleteRollingRelease.
 type CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage bool
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift bool
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval bool
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage bool
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift bool
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval bool
