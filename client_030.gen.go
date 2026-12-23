@@ -5457,6 +5457,161 @@ func (r GetVercelCiInvocationResponse) ContentType() string {
 	return ""
 }
 
+type CancelVercelCiInvocationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Attempt float32 `json:"attempt"`
+
+		// Cancellation Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+		Cancellation struct {
+			// Mode "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+			Mode CancelVercelCiInvocation200JSONResponseBody_Cancellation_Mode `json:"mode"`
+
+			// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+			RaisedToStop *struct {
+				RaisedAt float32 `json:"raisedAt"`
+
+				// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RaisedBy CancelVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
+			} `json:"raisedToStop,omitempty"`
+			RequestedAt float32 `json:"requestedAt"`
+
+			// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+			RequestedBy CancelVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy `json:"requestedBy"`
+		} `json:"cancellation"`
+		InvocationId string `json:"invocationId"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *struct {
+		Error struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *struct {
+		Error struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *struct {
+		Error struct {
+			Code    string  `json:"code"`
+			Limit   float32 `json:"limit"`
+			Message string  `json:"message"`
+			Name    string  `json:"name"`
+		} `json:"error"`
+	}
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *struct {
+		Error struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CancelVercelCiInvocationResponse) GetJSON200() *struct {
+	Attempt float32 `json:"attempt"`
+
+	// Cancellation Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+	Cancellation struct {
+		// Mode "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+		Mode CancelVercelCiInvocation200JSONResponseBody_Cancellation_Mode `json:"mode"`
+
+		// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+		RaisedToStop *struct {
+			RaisedAt float32 `json:"raisedAt"`
+
+			// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+			RaisedBy CancelVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
+		} `json:"raisedToStop,omitempty"`
+		RequestedAt float32 `json:"requestedAt"`
+
+		// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+		RequestedBy CancelVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy `json:"requestedBy"`
+	} `json:"cancellation"`
+	InvocationId string `json:"invocationId"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CancelVercelCiInvocationResponse) GetJSON401() *struct {
+	Error struct {
+		Code    string `json:"code"`
+		Message string `json:"message"`
+	} `json:"error"`
+} {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CancelVercelCiInvocationResponse) GetJSON403() *struct {
+	Error struct {
+		Code    string `json:"code"`
+		Message string `json:"message"`
+	} `json:"error"`
+} {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r CancelVercelCiInvocationResponse) GetJSON429() *struct {
+	Error struct {
+		Code    string  `json:"code"`
+		Limit   float32 `json:"limit"`
+		Message string  `json:"message"`
+		Name    string  `json:"name"`
+	} `json:"error"`
+} {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r CancelVercelCiInvocationResponse) GetJSON500() *struct {
+	Error struct {
+		Code    string `json:"code"`
+		Message string `json:"message"`
+	} `json:"error"`
+} {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CancelVercelCiInvocationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CancelVercelCiInvocationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CancelVercelCiInvocationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CancelVercelCiInvocationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListVercelCiJobDefinitionsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -6795,6 +6950,161 @@ func (r RetryVercelCiInvocationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RetryVercelCiInvocationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StopVercelCiInvocationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Attempt float32 `json:"attempt"`
+
+		// Cancellation Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+		Cancellation struct {
+			// Mode "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+			Mode StopVercelCiInvocation200JSONResponseBody_Cancellation_Mode `json:"mode"`
+
+			// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+			RaisedToStop *struct {
+				RaisedAt float32 `json:"raisedAt"`
+
+				// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RaisedBy StopVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
+			} `json:"raisedToStop,omitempty"`
+			RequestedAt float32 `json:"requestedAt"`
+
+			// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+			RequestedBy StopVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy `json:"requestedBy"`
+		} `json:"cancellation"`
+		InvocationId string `json:"invocationId"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *struct {
+		Error struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *struct {
+		Error struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *struct {
+		Error struct {
+			Code    string  `json:"code"`
+			Limit   float32 `json:"limit"`
+			Message string  `json:"message"`
+			Name    string  `json:"name"`
+		} `json:"error"`
+	}
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *struct {
+		Error struct {
+			Code    string `json:"code"`
+			Message string `json:"message"`
+		} `json:"error"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r StopVercelCiInvocationResponse) GetJSON200() *struct {
+	Attempt float32 `json:"attempt"`
+
+	// Cancellation Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+	Cancellation struct {
+		// Mode "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+		Mode StopVercelCiInvocation200JSONResponseBody_Cancellation_Mode `json:"mode"`
+
+		// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+		RaisedToStop *struct {
+			RaisedAt float32 `json:"raisedAt"`
+
+			// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+			RaisedBy StopVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
+		} `json:"raisedToStop,omitempty"`
+		RequestedAt float32 `json:"requestedAt"`
+
+		// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+		RequestedBy StopVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy `json:"requestedBy"`
+	} `json:"cancellation"`
+	InvocationId string `json:"invocationId"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r StopVercelCiInvocationResponse) GetJSON401() *struct {
+	Error struct {
+		Code    string `json:"code"`
+		Message string `json:"message"`
+	} `json:"error"`
+} {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r StopVercelCiInvocationResponse) GetJSON403() *struct {
+	Error struct {
+		Code    string `json:"code"`
+		Message string `json:"message"`
+	} `json:"error"`
+} {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r StopVercelCiInvocationResponse) GetJSON429() *struct {
+	Error struct {
+		Code    string  `json:"code"`
+		Limit   float32 `json:"limit"`
+		Message string  `json:"message"`
+		Name    string  `json:"name"`
+	} `json:"error"`
+} {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r StopVercelCiInvocationResponse) GetJSON500() *struct {
+	Error struct {
+		Code    string `json:"code"`
+		Message string `json:"message"`
+	} `json:"error"`
+} {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r StopVercelCiInvocationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r StopVercelCiInvocationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StopVercelCiInvocationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StopVercelCiInvocationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -19723,293 +20033,4 @@ func (r GetDomainsResponse) GetJSON200() *struct {
 	Pagination Pagination `json:"pagination"`
 } {
 	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetDomainsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetDomainsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetDomainsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetDomainsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetDomainResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		Domain struct {
-			// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
-			//
-			// Example: 1613602938882
-			BoughtAt *float32 `json:"boughtAt"`
-
-			// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
-			//
-			// Example: 1613602938882
-			CreatedAt float32 `json:"createdAt"`
-
-			// Creator An object containing information of the domain creator, including the user's id, username, and email.
-			//
-			// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
-			Creator struct {
-				CustomerId       *string                                                    `json:"customerId,omitempty"`
-				Email            string                                                     `json:"email"`
-				Id               string                                                     `json:"id"`
-				IsDomainReseller *GetDomain200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
-				Username         string                                                     `json:"username"`
-			} `json:"creator"`
-
-			// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
-			//
-			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-			CustomNameservers *[]string `json:"customNameservers,omitempty"`
-
-			// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
-			//
-			// Example: auto
-			EchMode GetDomain200JSONResponseBodyDomainEchMode `json:"echMode"`
-
-			// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
-			ExpiresAt *float32 `json:"expiresAt"`
-
-			// Id The unique identifier of the domain.
-			//
-			// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
-			Id string `json:"id"`
-
-			// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
-			//
-			// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
-			IntendedNameservers []string `json:"intendedNameservers"`
-
-			// Name The domain name.
-			//
-			// Example: example.com
-			Name string `json:"name"`
-
-			// Nameservers A list of the current nameservers of the domain.
-			//
-			// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-			Nameservers []string `json:"nameservers"`
-
-			// Renew Indicates whether the domain is set to automatically renew.
-			//
-			// Example: true
-			Renew *GetDomain200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
-
-			// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
-			//
-			// Example: zeit.world
-			ServiceType GetDomain200JSONResponseBodyDomainServiceType `json:"serviceType"`
-			Suffix      GetDomain200JSONResponseBodyDomainSuffix      `json:"suffix"`
-			TeamId      *string                                       `json:"teamId"`
-
-			// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
-			//
-			// Example: 1613602938882
-			TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
-
-			// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
-			//
-			// Example: 1613602938882
-			TransferredAt *float32 `json:"transferredAt,omitempty"`
-			UserId        string   `json:"userId"`
-
-			// Verified If the domain has the ownership verified.
-			//
-			// Example: true
-			Verified GetDomain200JSONResponseBodyDomainVerified `json:"verified"`
-		} `json:"domain"`
-	}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetDomainResponse) GetJSON200() *struct {
-	Domain struct {
-		// BoughtAt If it was purchased through Vercel, the timestamp in milliseconds when it was purchased.
-		//
-		// Example: 1613602938882
-		BoughtAt *float32 `json:"boughtAt"`
-
-		// CreatedAt Timestamp in milliseconds when the domain was created in the registry.
-		//
-		// Example: 1613602938882
-		CreatedAt float32 `json:"createdAt"`
-
-		// Creator An object containing information of the domain creator, including the user's id, username, and email.
-		//
-		// Example: {"email":"demo@example.com","id":"ZspSRT4ljIEEmMHgoDwKWDei","username":"vercel_user"}
-		Creator struct {
-			CustomerId       *string                                                    `json:"customerId,omitempty"`
-			Email            string                                                     `json:"email"`
-			Id               string                                                     `json:"id"`
-			IsDomainReseller *GetDomain200JSONResponseBodyDomainCreatorIsDomainReseller `json:"isDomainReseller,omitempty"`
-			Username         string                                                     `json:"username"`
-		} `json:"creator"`
-
-		// CustomNameservers A list of custom nameservers for the domain to point to. Only applies to domains purchased with Vercel.
-		//
-		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-		CustomNameservers *[]string `json:"customNameservers,omitempty"`
-
-		// EchMode Whether the domain is enrolled in Encrypted Client Hello. `auto` leaves the decision to Vercel, `enabled` always enrolls, and `disabled` never enrolls and opts out of automatic enrollment.
-		//
-		// Example: auto
-		EchMode GetDomain200JSONResponseBodyDomainEchMode `json:"echMode"`
-
-		// ExpiresAt Timestamp in milliseconds at which the domain is set to expire. null if not bought with Vercel.
-		ExpiresAt *float32 `json:"expiresAt"`
-
-		// Id The unique identifier of the domain.
-		//
-		// Example: EmTbe5CEJyTk2yVAHBUWy4A3sRusca3GCwRjTC1bpeVnt1
-		Id string `json:"id"`
-
-		// IntendedNameservers A list of the intended nameservers for the domain to point to Vercel DNS.
-		//
-		// Example: ["ns1.vercel-dns.com","ns2.vercel-dns.com"]
-		IntendedNameservers []string `json:"intendedNameservers"`
-
-		// Name The domain name.
-		//
-		// Example: example.com
-		Name string `json:"name"`
-
-		// Nameservers A list of the current nameservers of the domain.
-		//
-		// Example: ["ns1.nameserver.net","ns2.nameserver.net"]
-		Nameservers []string `json:"nameservers"`
-
-		// Renew Indicates whether the domain is set to automatically renew.
-		//
-		// Example: true
-		Renew *GetDomain200JSONResponseBodyDomainRenew `json:"renew,omitempty"`
-
-		// ServiceType The type of service the domain is handled by. `external` if the DNS is externally handled, `zeit.world` if handled with Vercel, or `na` if the service is not available.
-		//
-		// Example: zeit.world
-		ServiceType GetDomain200JSONResponseBodyDomainServiceType `json:"serviceType"`
-		Suffix      GetDomain200JSONResponseBodyDomainSuffix      `json:"suffix"`
-		TeamId      *string                                       `json:"teamId"`
-
-		// TransferStartedAt If transferred into Vercel, timestamp in milliseconds when the domain transfer was initiated.
-		//
-		// Example: 1613602938882
-		TransferStartedAt *float32 `json:"transferStartedAt,omitempty"`
-
-		// TransferredAt Timestamp in milliseconds at which the domain was successfully transferred into Vercel. `null` if the transfer is still processing or was never transferred in.
-		//
-		// Example: 1613602938882
-		TransferredAt *float32 `json:"transferredAt,omitempty"`
-		UserId        string   `json:"userId"`
-
-		// Verified If the domain has the ownership verified.
-		//
-		// Example: true
-		Verified GetDomain200JSONResponseBodyDomainVerified `json:"verified"`
-	} `json:"domain"`
-} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetDomainResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetDomainResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetDomainResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetDomainResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetRecordsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetRecords200JSONResponseBody
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetRecordsResponse) GetJSON200() *GetRecords200JSONResponseBody {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r GetRecordsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetRecordsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetRecordsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetRecordsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetAuthTokenResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *struct {
-		// Token Authentication token metadata.
-		Token AuthToken `json:"token"`
-	}
 }

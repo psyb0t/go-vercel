@@ -13439,6 +13439,115 @@ func ParseGetVercelCiInvocationResponse(rsp *http.Response) (*GetVercelCiInvocat
 	return response, nil
 }
 
+// ParseCancelVercelCiInvocationResponse parses an HTTP response from a CancelVercelCiInvocationWithResponse call
+func ParseCancelVercelCiInvocationResponse(rsp *http.Response) (*CancelVercelCiInvocationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CancelVercelCiInvocationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Attempt float32 `json:"attempt"`
+
+			// Cancellation Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+			Cancellation struct {
+				// Mode "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+				Mode CancelVercelCiInvocation200JSONResponseBody_Cancellation_Mode `json:"mode"`
+
+				// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+				RaisedToStop *struct {
+					RaisedAt float32 `json:"raisedAt"`
+
+					// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RaisedBy CancelVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
+				} `json:"raisedToStop,omitempty"`
+				RequestedAt float32 `json:"requestedAt"`
+
+				// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RequestedBy CancelVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy `json:"requestedBy"`
+			} `json:"cancellation"`
+			InvocationId string `json:"invocationId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				Code    string `json:"code"`
+				Message string `json:"message"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Code    string `json:"code"`
+				Message string `json:"message"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			Error struct {
+				Code    string  `json:"code"`
+				Limit   float32 `json:"limit"`
+				Message string  `json:"message"`
+				Name    string  `json:"name"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				Code    string `json:"code"`
+				Message string `json:"message"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListVercelCiJobDefinitionsResponse parses an HTTP response from a ListVercelCiJobDefinitionsWithResponse call
 func ParseListVercelCiJobDefinitionsResponse(rsp *http.Response) (*ListVercelCiJobDefinitionsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -14347,6 +14456,118 @@ func ParseRetryVercelCiInvocationResponse(rsp *http.Response) (*RetryVercelCiInv
 		}
 		response.JSON401 = &dest
 
+	case rsp.StatusCode == 402:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest struct {
+			Error struct {
+				Code    string `json:"code"`
+				Message string `json:"message"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest struct {
+			Error struct {
+				Code    string  `json:"code"`
+				Limit   float32 `json:"limit"`
+				Message string  `json:"message"`
+				Name    string  `json:"name"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest struct {
+			Error struct {
+				Code    string `json:"code"`
+				Message string `json:"message"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStopVercelCiInvocationResponse parses an HTTP response from a StopVercelCiInvocationWithResponse call
+func ParseStopVercelCiInvocationResponse(rsp *http.Response) (*StopVercelCiInvocationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StopVercelCiInvocationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Attempt float32 `json:"attempt"`
+
+			// Cancellation Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.
+			Cancellation struct {
+				// Mode "cancel" starts no new work and lets work that is already running finish. "stop" also interrupts the work that is running.
+				Mode StopVercelCiInvocation200JSONResponseBody_Cancellation_Mode `json:"mode"`
+
+				// RaisedToStop Present when the invocation was canceled first and stopped later. `requestedAt` and `requestedBy` then describe the cancel.
+				RaisedToStop *struct {
+					RaisedAt float32 `json:"raisedAt"`
+
+					// RaisedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+					RaisedBy StopVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy `json:"raisedBy"`
+				} `json:"raisedToStop,omitempty"`
+				RequestedAt float32 `json:"requestedAt"`
+
+				// RequestedBy The team user who asked, or `{ "staff": true }` when Vercel staff asked.
+				RequestedBy StopVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy `json:"requestedBy"`
+			} `json:"cancellation"`
+			InvocationId string `json:"invocationId"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest struct {
+			Error struct {
+				Code    string `json:"code"`
+				Message string `json:"message"`
+			} `json:"error"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest struct {
 			Error struct {
@@ -15059,6 +15280,9 @@ func ParseCreateVercelCiTaskAnalysisResponse(rsp *http.Response) (*CreateVercelC
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case rsp.StatusCode == 402:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest struct {
@@ -19819,235 +20043,6 @@ func ParseGetRollingReleaseHealthChecksResponse(rsp *http.Response) (*GetRolling
 		break // No content-type
 
 	case rsp.StatusCode == 410:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseListProjectChecksResponse parses an HTTP response from a ListProjectChecksWithResponse call
-func ParseListProjectChecksResponse(rsp *http.Response) (*ListProjectChecksResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListProjectChecksResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			AvailableNativeChecks []string `json:"availableNativeChecks"`
-			Checks                []struct {
-				Blocks                           ListProjectChecks200JSONResponseBodyChecksBlocks          `json:"blocks"`
-				CreatedAt                        float32                                                   `json:"createdAt"`
-				DeletedAt                        *float32                                                  `json:"deletedAt,omitempty"`
-				Id                               string                                                    `json:"id"`
-				IsRerequestable                  ListProjectChecks200JSONResponseBodyChecksIsRerequestable `json:"isRerequestable"`
-				Name                             string                                                    `json:"name"`
-				OwnerId                          string                                                    `json:"ownerId"`
-				ProjectId                        string                                                    `json:"projectId"`
-				Requires                         ListProjectChecks200JSONResponseBodyChecksRequires        `json:"requires"`
-				Source                           ListProjectChecks200JSONResponseBody_Checks_Source        `json:"source"`
-				SourceIntegrationConfigurationId *string                                                   `json:"sourceIntegrationConfigurationId,omitempty"`
-				SourceKind                       ListProjectChecks200JSONResponseBodyChecksSourceKind      `json:"sourceKind"`
-				Targets                          []string                                                  `json:"targets"`
-				Timeout                          float32                                                   `json:"timeout"`
-				UpdatedAt                        float32                                                   `json:"updatedAt"`
-			} `json:"checks"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateProjectCheckResponse parses an HTTP response from a CreateProjectCheckWithResponse call
-func ParseCreateProjectCheckResponse(rsp *http.Response) (*CreateProjectCheckResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateProjectCheckResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Blocks                           CreateProjectCheck200JSONResponseBodyBlocks          `json:"blocks"`
-			CreatedAt                        float32                                              `json:"createdAt"`
-			DeletedAt                        *float32                                             `json:"deletedAt,omitempty"`
-			Id                               string                                               `json:"id"`
-			IsRerequestable                  CreateProjectCheck200JSONResponseBodyIsRerequestable `json:"isRerequestable"`
-			Name                             string                                               `json:"name"`
-			OwnerId                          string                                               `json:"ownerId"`
-			ProjectId                        string                                               `json:"projectId"`
-			Requires                         CreateProjectCheck200JSONResponseBodyRequires        `json:"requires"`
-			Source                           CreateProjectCheck200JSONResponseBody_Source         `json:"source"`
-			SourceIntegrationConfigurationId *string                                              `json:"sourceIntegrationConfigurationId,omitempty"`
-			SourceKind                       CreateProjectCheck200JSONResponseBodySourceKind      `json:"sourceKind"`
-			Targets                          []string                                             `json:"targets"`
-			Timeout                          float32                                              `json:"timeout"`
-			UpdatedAt                        float32                                              `json:"updatedAt"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteProjectCheckResponse parses an HTTP response from a DeleteProjectCheckWithResponse call
-func ParseDeleteProjectCheckResponse(rsp *http.Response) (*DeleteProjectCheckResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteProjectCheckResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Success DeleteProjectCheck200JSONResponseBodySuccess `json:"success"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
-		break // No content-type
-
-	}
-
-	return response, nil
-}
-
-// ParseGetProjectCheckResponse parses an HTTP response from a GetProjectCheckWithResponse call
-func ParseGetProjectCheckResponse(rsp *http.Response) (*GetProjectCheckResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetProjectCheckResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest struct {
-			Blocks                           GetProjectCheck200JSONResponseBodyBlocks          `json:"blocks"`
-			CreatedAt                        float32                                           `json:"createdAt"`
-			DeletedAt                        *float32                                          `json:"deletedAt,omitempty"`
-			Id                               string                                            `json:"id"`
-			IsRerequestable                  GetProjectCheck200JSONResponseBodyIsRerequestable `json:"isRerequestable"`
-			Name                             string                                            `json:"name"`
-			OwnerId                          string                                            `json:"ownerId"`
-			ProjectId                        string                                            `json:"projectId"`
-			Requires                         GetProjectCheck200JSONResponseBodyRequires        `json:"requires"`
-			Source                           GetProjectCheck200JSONResponseBody_Source         `json:"source"`
-			SourceIntegrationConfigurationId *string                                           `json:"sourceIntegrationConfigurationId,omitempty"`
-			SourceKind                       GetProjectCheck200JSONResponseBodySourceKind      `json:"sourceKind"`
-			Targets                          []string                                          `json:"targets"`
-			Timeout                          float32                                           `json:"timeout"`
-			UpdatedAt                        float32                                           `json:"updatedAt"`
-		}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case rsp.StatusCode == 400:
-		break // No content-type
-
-	case rsp.StatusCode == 401:
-		break // No content-type
-
-	case rsp.StatusCode == 403:
-		break // No content-type
-
-	case rsp.StatusCode == 404:
-		break // No content-type
-
-	case rsp.StatusCode == 410:
-		break // No content-type
-
-	case rsp.StatusCode == 500:
 		break // No content-type
 
 	}

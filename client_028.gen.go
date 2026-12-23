@@ -9955,6 +9955,16 @@ type GetIntegrationResourceResponse struct {
 		// BillingPlanId The ID of the billing plan the resource is subscribed to, if applicable
 		BillingPlanId *string `json:"billingPlanId,omitempty"`
 
+		// CallerClaims The rules for the claims a team member may set when minting a resource token for this resource with a user token
+		CallerClaims *struct {
+			ClaimRules *[]struct {
+				AllowedClaims []string `json:"allowedClaims"`
+				When          *struct {
+					UserRole *[]GetIntegrationResource200JSONResponseBodyCallerClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
+				} `json:"when,omitempty"`
+			} `json:"claimRules,omitempty"`
+		} `json:"callerClaims,omitempty"`
+
 		// CredentialTypes The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
 		CredentialTypes []GetIntegrationResource200JSONResponseBodyCredentialTypes `json:"credentialTypes"`
 
@@ -9966,8 +9976,9 @@ type GetIntegrationResourceResponse struct {
 			ClaimRules *[]struct {
 				Claims map[string]*GetIntegrationResource200JSONResponseBody_CustomClaims_ClaimRules_Claims_AdditionalProperties `json:"claims"`
 				When   *struct {
-					Environment *[]string `json:"environment,omitempty"`
-					Role        *[]string `json:"role,omitempty"`
+					Environment *[]string                                                                      `json:"environment,omitempty"`
+					Role        *[]string                                                                      `json:"role,omitempty"`
+					UserRole    *[]GetIntegrationResource200JSONResponseBodyCustomClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
 				} `json:"when,omitempty"`
 			} `json:"claimRules,omitempty"`
 			DefaultRole *string   `json:"defaultRole,omitempty"`
@@ -10021,6 +10032,16 @@ func (r GetIntegrationResourceResponse) GetJSON200() *struct {
 	// BillingPlanId The ID of the billing plan the resource is subscribed to, if applicable
 	BillingPlanId *string `json:"billingPlanId,omitempty"`
 
+	// CallerClaims The rules for the claims a team member may set when minting a resource token for this resource with a user token
+	CallerClaims *struct {
+		ClaimRules *[]struct {
+			AllowedClaims []string `json:"allowedClaims"`
+			When          *struct {
+				UserRole *[]GetIntegrationResource200JSONResponseBodyCallerClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
+			} `json:"when,omitempty"`
+		} `json:"claimRules,omitempty"`
+	} `json:"callerClaims,omitempty"`
+
 	// CredentialTypes The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
 	CredentialTypes []GetIntegrationResource200JSONResponseBodyCredentialTypes `json:"credentialTypes"`
 
@@ -10032,8 +10053,9 @@ func (r GetIntegrationResourceResponse) GetJSON200() *struct {
 		ClaimRules *[]struct {
 			Claims map[string]*GetIntegrationResource200JSONResponseBody_CustomClaims_ClaimRules_Claims_AdditionalProperties `json:"claims"`
 			When   *struct {
-				Environment *[]string `json:"environment,omitempty"`
-				Role        *[]string `json:"role,omitempty"`
+				Environment *[]string                                                                      `json:"environment,omitempty"`
+				Role        *[]string                                                                      `json:"role,omitempty"`
+				UserRole    *[]GetIntegrationResource200JSONResponseBodyCustomClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
 			} `json:"when,omitempty"`
 		} `json:"claimRules,omitempty"`
 		DefaultRole *string   `json:"defaultRole,omitempty"`

@@ -6,9 +6,334 @@ package vercel
 import (
 	"encoding/json"
 	"time"
-
-	openapi_types "github.com/oapi-codegen/runtime/types"
 )
+
+// PatchUrlProtectionBypassJSONBody2 defines parameters for PatchUrlProtectionBypass.
+type PatchUrlProtectionBypassJSONBody2 struct {
+	Override struct {
+		Action interface{} `json:"action"`
+		Scope  interface{} `json:"scope"`
+	} `json:"override"`
+}
+
+// GetDomainsRecordsByRecordIdParams defines parameters for GetDomainsRecordsByRecordId.
+type GetDomainsRecordsByRecordIdParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetDomainsRecordsByRecordId200JSONResponseBodyRecordType defines parameters for GetDomainsRecordsByRecordId.
+type GetDomainsRecordsByRecordId200JSONResponseBodyRecordType string
+
+// GetDomainsRecordsByRecordId200JSONResponseBodyType defines parameters for GetDomainsRecordsByRecordId.
+type GetDomainsRecordsByRecordId200JSONResponseBodyType string
+
+// ReplaceDomainsByDomainRecordsParams defines parameters for ReplaceDomainsByDomainRecords.
+type ReplaceDomainsByDomainRecordsParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// AcceptProjectTransferRequestJSONBody defines parameters for AcceptProjectTransferRequest.
+type AcceptProjectTransferRequestJSONBody struct {
+	AcceptedPolicies *map[string]AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties `json:"acceptedPolicies,omitempty"`
+
+	// NewProjectName The desired name for the project
+	//
+	// Example: a-project-name
+	NewProjectName *string `json:"newProjectName,omitempty"`
+	PaidFeatures   *struct {
+		ConcurrentBuilds        *int  `json:"concurrentBuilds,omitempty"`
+		PasswordProtection      *bool `json:"passwordProtection,omitempty"`
+		PreviewDeploymentSuffix *bool `json:"previewDeploymentSuffix,omitempty"`
+	} `json:"paidFeatures,omitempty"`
+}
+
+// AcceptProjectTransferRequestParams defines parameters for AcceptProjectTransferRequest.
+type AcceptProjectTransferRequestParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties defines parameters for AcceptProjectTransferRequest.
+type AcceptProjectTransferRequestJSONBody_AcceptedPolicies_AdditionalProperties struct {
+	Eula                 time.Time            `json:"eula"`
+	Privacy              time.Time            `json:"privacy"`
+	AdditionalProperties map[string]time.Time `json:"-"`
+}
+
+// AcceptProjectTransferRequest202JSONResponseBodyPartnerCallsResultStatus defines parameters for AcceptProjectTransferRequest.
+type AcceptProjectTransferRequest202JSONResponseBodyPartnerCallsResultStatus string
+
+// CreateProjectTransferRequestJSONBody defines parameters for CreateProjectTransferRequest.
+type CreateProjectTransferRequestJSONBody struct {
+	// AppId The ID of the App that initiated the transfer.
+	AppId *string `json:"appId,omitempty"`
+
+	// CallbackSecret The secret to use to sign the webhook payload with HMAC-SHA256.
+	CallbackSecret *string `json:"callbackSecret,omitempty"`
+
+	// CallbackUrl The URL to send a webhook to when the transfer is accepted.
+	CallbackUrl *string `json:"callbackUrl,omitempty"`
+
+	// ClientId Legacy alias for "appId". When both are provided they must be equal.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	ClientId *string `json:"clientId,omitempty"`
+}
+
+// CreateProjectTransferRequestParams defines parameters for CreateProjectTransferRequest.
+type CreateProjectTransferRequestParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateSpeedInsightsToggleJSONBody defines parameters for CreateSpeedInsightsToggle.
+type CreateSpeedInsightsToggleJSONBody struct {
+	Value bool `json:"value"`
+}
+
+// CreateSpeedInsightsToggleParams defines parameters for CreateSpeedInsightsToggle.
+type CreateSpeedInsightsToggleParams struct {
+	ProjectId string `form:"projectId" json:"projectId"`
+}
+
+// CreateSpeedInsightsToggle200JSONResponseBodyChanged defines parameters for CreateSpeedInsightsToggle.
+type CreateSpeedInsightsToggle200JSONResponseBodyChanged bool
+
+// CreateSpeedInsightsToggle200JSONResponseBodyValue defines parameters for CreateSpeedInsightsToggle.
+type CreateSpeedInsightsToggle200JSONResponseBodyValue bool
+
+// CreateStorageStoresBlobJSONBody defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlobJSONBody struct {
+	Access *CreateStorageStoresBlobJSONBodyAccess `json:"access,omitempty"`
+
+	// Name Name of the Blob store. It must be 5 to 70 characters long and unique within the team, ignoring case.
+	Name string `json:"name"`
+
+	// ProjectId ID of a project to connect to the new store in the Production, Preview, and Development environments. This connection adds the Blob environment variables of the store to the project. To see the connection, call `GET /storage/stores/{id}` with the ID of the new store and read `projectsMetadata`.
+	ProjectId *string                                `json:"projectId,omitempty"`
+	Region    *CreateStorageStoresBlobJSONBodyRegion `json:"region,omitempty"`
+}
+
+// CreateStorageStoresBlobParams defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlobParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateStorageStoresBlobJSONBodyAccess defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlobJSONBodyAccess string
+
+// CreateStorageStoresBlobJSONBodyRegion defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlobJSONBodyRegion string
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreAccess defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreAccess string
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreBillingState defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreBillingState string
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreIsTokenExpired defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreIsTokenExpired bool
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreKind defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreKind string
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreLocked defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreLocked bool
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreProjectFilterGitProviders0 defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreProjectFilterGitProviders0 = []string
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreProjectFilterGitProviders1 defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreProjectFilterGitProviders1 string
+
+// CreateStorageStoresBlob200JSONResponseBody_Store_ProjectFilter_Git_Providers defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBody_Store_ProjectFilter_Git_Providers struct {
+	union json.RawMessage
+}
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired bool
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataFramework defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataFramework string
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive bool
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataSecretsOutdated defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreProjectsMetadataSecretsOutdated bool
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreRegion defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreRegion string
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreStatus defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreStatus string
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreType defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreType string
+
+// CreateStorageStoresBlob200JSONResponseBodyStoreUsageQuotaExceeded defines parameters for CreateStorageStoresBlob.
+type CreateStorageStoresBlob200JSONResponseBodyStoreUsageQuotaExceeded bool
+
+// DeleteStorageStoresBlobByIdParams defines parameters for DeleteStorageStoresBlobById.
+type DeleteStorageStoresBlobByIdParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetStorageStoresByIdParams defines parameters for GetStorageStoresById.
+type GetStorageStoresByIdParams struct {
+	SkipMetadata  *bool `form:"skip-metadata,omitempty" json:"skip-metadata,omitempty"`
+	IncludeGuides *bool `form:"include-guides,omitempty" json:"include-guides,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetStorageStoresById200JSONResponseBodyStoreBillingState defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreBillingState string
+
+// GetStorageStoresById200JSONResponseBodyStoreLocked defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreLocked bool
+
+// GetStorageStoresById200JSONResponseBodyStoreProjectFilterGitProviders0 defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreProjectFilterGitProviders0 = []string
+
+// GetStorageStoresById200JSONResponseBodyStoreProjectFilterGitProviders1 defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreProjectFilterGitProviders1 string
+
+// GetStorageStoresById200JSONResponseBody_Store_ProjectFilter_Git_Providers defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBody_Store_ProjectFilter_Git_Providers struct {
+	union json.RawMessage
+}
+
+// GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataDeploymentsRequired bool
+
+// GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataFramework defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataFramework string
+
+// GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataMakeEnvVarsSensitive bool
+
+// GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataSecretsOutdated defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreProjectsMetadataSecretsOutdated bool
+
+// GetStorageStoresById200JSONResponseBodyStoreStatus defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreStatus string
+
+// GetStorageStoresById200JSONResponseBodyStoreType defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreType string
+
+// GetStorageStoresById200JSONResponseBodyStoreUsageQuotaExceeded defines parameters for GetStorageStoresById.
+type GetStorageStoresById200JSONResponseBodyStoreUsageQuotaExceeded bool
+
+// ListAccessGroupsParams defines parameters for ListAccessGroups.
+type ListAccessGroupsParams struct {
+	// ProjectId Filter access groups by project.
+	ProjectId *string `form:"projectId,omitempty" json:"projectId,omitempty"`
+
+	// Search Search for access groups by name.
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// MembersLimit Number of members to include in the response.
+	MembersLimit *int `form:"membersLimit,omitempty" json:"membersLimit,omitempty"`
+
+	// ProjectsLimit Number of projects to include in the response.
+	ProjectsLimit *int `form:"projectsLimit,omitempty" json:"projectsLimit,omitempty"`
+
+	// Limit Limit how many access group should be returned.
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Next Continuation cursor to retrieve the next page of results.
+	Next *string `form:"next,omitempty" json:"next,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ListAccessGroups200JSONResponseBody0 defines parameters for ListAccessGroups.
+type ListAccessGroups200JSONResponseBody0 = map[string]interface{}
+
+// ListAccessGroups200JSONResponseBody1 defines parameters for ListAccessGroups.
+type ListAccessGroups200JSONResponseBody1 struct {
+	AccessGroups []struct {
+		// AccessGroupId ID of the access group.
+		//
+		// Example: ag_123a6c5209bc3778245d011443644c8d27dc2c50
+		AccessGroupId string `json:"accessGroupId"`
+
+		// CreatedAt Timestamp in milliseconds when the access group was created.
+		//
+		// Example: 1588720733602
+		CreatedAt      string                                                         `json:"createdAt"`
+		Entitlements   *[]string                                                      `json:"entitlements,omitempty"`
+		IsDsyncManaged ListAccessGroups200JSONResponseBody1AccessGroupsIsDsyncManaged `json:"isDsyncManaged"`
+		Members        *[]string                                                      `json:"members,omitempty"`
+
+		// MembersCount Number of members in the access group.
+		//
+		// Example: 5
+		MembersCount float32 `json:"membersCount"`
+
+		// Name The name of this access group.
+		//
+		// Example: my-access-group
+		Name     string    `json:"name"`
+		Projects *[]string `json:"projects,omitempty"`
+
+		// ProjectsCount Number of projects in the access group.
+		//
+		// Example: 2
+		ProjectsCount float32 `json:"projectsCount"`
+
+		// TeamId ID of the team that this access group belongs to.
+		//
+		// Example: team_123a6c5209bc3778245d011443644c8d27dc2c50
+		TeamId          string    `json:"teamId"`
+		TeamPermissions *[]string `json:"teamPermissions,omitempty"`
+
+		// TeamRoles Roles that the team has in the access group.
+		//
+		// Example: ["DEVELOPER","BILLING"]
+		TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+		// UpdatedAt Timestamp in milliseconds when the access group was last updated.
+		//
+		// Example: 1588720733602
+		UpdatedAt string `json:"updatedAt"`
+	} `json:"accessGroups"`
+	Pagination struct {
+		Count float32 `json:"count"`
+		Next  *string `json:"next"`
+	} `json:"pagination"`
+}
 
 // ListAccessGroups200JSONResponseBody1AccessGroupsIsDsyncManaged defines parameters for ListAccessGroups.
 type ListAccessGroups200JSONResponseBody1AccessGroupsIsDsyncManaged bool
@@ -271,7 +596,7 @@ type CreateApiKeysJSONBody struct {
 	// ExpiresAt The API key's expiration, expressed as a UNIX timestamp in milliseconds.
 	ExpiresAt *float32 `json:"expiresAt,omitempty"`
 
-	// Metadata Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment`.
+	// Metadata Optional generic metadata for the API key. The accepted shape depends on the key's `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment` and `budgetGroupId`. `budgetGroupId` is the ID of a budget group in the key's team (`grp_` followed by a 26-character ULID). Once group budgets are on for the team, the key's spend counts toward that group's budget, in addition to the key's other budgets. A change to a key's group can take a few minutes to apply. Setting it requires permission to manage AI Gateway budgets, the group must exist and not be archived, and it can't be set when `exchange` is true.
 	Metadata *map[string]interface{} `json:"metadata,omitempty"`
 
 	// Name An optional name for the API key.
@@ -747,6 +1072,17 @@ type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6 struct {
 
 // BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0 defines parameters for BuyCredits.
 type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0 struct {
+	// Discounts Discounts for the initial purchase and recurring billing. Requires subscription_price_write.
+	Discounts *[]struct {
+		AppliesTo BuyCredits200JSONResponseBody_1_PurchaseIntent_Configuration_6_Options_0_Discounts_AppliesTo `json:"appliesTo"`
+		Discount  struct {
+			// Percentage The percentage reduction, from 0 to 100
+			Percentage string                                                                                  `json:"percentage"`
+			Type       BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDiscountType `json:"type"`
+		} `json:"discount"`
+		Duration BuyCredits200JSONResponseBody_1_PurchaseIntent_Configuration_6_Options_0_Discounts_Duration `json:"duration"`
+	} `json:"discounts,omitempty"`
+
 	// FromPlan The current plan being replaced by this purchase
 	FromPlan *struct {
 		// AdditionalSubscriptions Additional source subscriptions replaced by this purchase
@@ -836,6 +1172,55 @@ type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0 struct {
 	Transition *struct {
 		Type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0TransitionType `json:"type"`
 	} `json:"transition,omitempty"`
+}
+
+// BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo0 defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo0 struct {
+	Type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo0Type `json:"type"`
+}
+
+// BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo0Type defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo0Type string
+
+// BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo1 defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo1 struct {
+	// ProductAliases Product aliases identifying items on the selected Plan
+	ProductAliases []string                                                                                  `json:"productAliases"`
+	Type           BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo1Type `json:"type"`
+}
+
+// BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo1Type defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsAppliesTo1Type string
+
+// BuyCredits200JSONResponseBody_1_PurchaseIntent_Configuration_6_Options_0_Discounts_AppliesTo defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody_1_PurchaseIntent_Configuration_6_Options_0_Discounts_AppliesTo struct {
+	union json.RawMessage
+}
+
+// BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDiscountType defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDiscountType string
+
+// BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration0 defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration0 struct {
+	// Count The number of billing cycles, including the initial cycle
+	Count float32                                                                                  `json:"count"`
+	Type  BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration0Type `json:"type"`
+}
+
+// BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration0Type defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration0Type string
+
+// BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration1 defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration1 struct {
+	Type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration1Type `json:"type"`
+}
+
+// BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration1Type defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration1Type string
+
+// BuyCredits200JSONResponseBody_1_PurchaseIntent_Configuration_6_Options_0_Discounts_Duration defines parameters for BuyCredits.
+type BuyCredits200JSONResponseBody_1_PurchaseIntent_Configuration_6_Options_0_Discounts_Duration struct {
+	union json.RawMessage
 }
 
 // BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0FromPlanPlanItemPricesPriceModel defines parameters for BuyCredits.
@@ -2611,7 +2996,8 @@ type UpdateIntegrationDeploymentActionJSONBodyOutcomes1 struct {
 			Environment *[]string `json:"environment,omitempty"`
 
 			// Role Applies only when the token is minted for one of these roles.
-			Role *[]string `json:"role,omitempty"`
+			Role     *[]string                                                                   `json:"role,omitempty"`
+			UserRole *[]UpdateIntegrationDeploymentActionJSONBodyOutcomes1ClaimRulesWhenUserRole `json:"user_role,omitempty"`
 		} `json:"when,omitempty"`
 	} `json:"claimRules"`
 	Kind string `json:"kind"`
@@ -2638,6 +3024,9 @@ type UpdateIntegrationDeploymentActionJSONBodyOutcomes1ClaimRulesClaims1 = []str
 type UpdateIntegrationDeploymentActionJSONBody_Outcomes_1_ClaimRules_Claims_AdditionalProperties struct {
 	union json.RawMessage
 }
+
+// UpdateIntegrationDeploymentActionJSONBodyOutcomes1ClaimRulesWhenUserRole defines parameters for UpdateIntegrationDeploymentAction.
+type UpdateIntegrationDeploymentActionJSONBodyOutcomes1ClaimRulesWhenUserRole string
 
 // UpdateIntegrationDeploymentActionJSONBody_Outcomes_Item defines parameters for UpdateIntegrationDeploymentAction.
 type UpdateIntegrationDeploymentActionJSONBody_Outcomes_Item struct {
@@ -8013,6 +8402,9 @@ type GetIntegrationResources200JSONResponseBodyResourcesProtocolSettingsExperime
 // GetIntegrationResources200JSONResponseBodyResourcesStatus defines parameters for GetIntegrationResources.
 type GetIntegrationResources200JSONResponseBodyResourcesStatus string
 
+// GetIntegrationResource200JSONResponseBodyCallerClaimsClaimRulesWhenUserRole defines parameters for GetIntegrationResource.
+type GetIntegrationResource200JSONResponseBodyCallerClaimsClaimRulesWhenUserRole string
+
 // GetIntegrationResource200JSONResponseBodyCredentialTypes defines parameters for GetIntegrationResource.
 type GetIntegrationResource200JSONResponseBodyCredentialTypes string
 
@@ -8035,6 +8427,9 @@ type GetIntegrationResource200JSONResponseBodyCustomClaimsClaimRulesClaims3 bool
 type GetIntegrationResource200JSONResponseBody_CustomClaims_ClaimRules_Claims_AdditionalProperties struct {
 	union json.RawMessage
 }
+
+// GetIntegrationResource200JSONResponseBodyCustomClaimsClaimRulesWhenUserRole defines parameters for GetIntegrationResource.
+type GetIntegrationResource200JSONResponseBodyCustomClaimsClaimRulesWhenUserRole string
 
 // GetIntegrationResource200JSONResponseBodyMetadata0 defines parameters for GetIntegrationResource.
 type GetIntegrationResource200JSONResponseBodyMetadata0 = string
@@ -8069,6 +8464,18 @@ type GetIntegrationResource200JSONResponseBodyStatus string
 type UpdateResourceJSONBody struct {
 	BillingPlan *UpdateResourceJSONBody_BillingPlan `json:"billingPlan,omitempty"`
 
+	// CallerClaims Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+	CallerClaims *struct {
+		// ClaimRules Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation.
+		ClaimRules *[]struct {
+			// AllowedClaims Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed.
+			AllowedClaims []string `json:"allowedClaims"`
+			When          *struct {
+				UserRole *[]UpdateResourceJSONBodyCallerClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
+			} `json:"when,omitempty"`
+		} `json:"claimRules,omitempty"`
+	} `json:"callerClaims,omitempty"`
+
 	// CredentialTypes The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens. Can be set freely while the resource has none. After that, only to confirm a change Vercel requested with a secrets rotation, once it is complete. Without `static`, all long-lived secrets must be expired and removed, and no new ones minted or injected.
 	CredentialTypes *[]UpdateResourceJSONBodyCredentialTypes `json:"credentialTypes,omitempty"`
 
@@ -8083,7 +8490,8 @@ type UpdateResourceJSONBody struct {
 				Environment *[]string `json:"environment,omitempty"`
 
 				// Role Applies only when the token is minted for one of these roles.
-				Role *[]string `json:"role,omitempty"`
+				Role     *[]string                                                   `json:"role,omitempty"`
+				UserRole *[]UpdateResourceJSONBodyCustomClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
 			} `json:"when,omitempty"`
 		} `json:"claimRules,omitempty"`
 
@@ -8125,6 +8533,9 @@ type UpdateResourceJSONBody_BillingPlan struct {
 	AdditionalProperties  map[string]interface{}                `json:"-"`
 }
 
+// UpdateResourceJSONBodyCallerClaimsClaimRulesWhenUserRole defines parameters for UpdateResource.
+type UpdateResourceJSONBodyCallerClaimsClaimRulesWhenUserRole string
+
 // UpdateResourceJSONBodyCredentialTypes defines parameters for UpdateResource.
 type UpdateResourceJSONBodyCredentialTypes string
 
@@ -8149,6 +8560,9 @@ type UpdateResourceJSONBodyCustomClaimsClaimRulesClaims1 = []string
 type UpdateResourceJSONBody_CustomClaims_ClaimRules_Claims_AdditionalProperties struct {
 	union json.RawMessage
 }
+
+// UpdateResourceJSONBodyCustomClaimsClaimRulesWhenUserRole defines parameters for UpdateResource.
+type UpdateResourceJSONBodyCustomClaimsClaimRulesWhenUserRole string
 
 // UpdateResourceJSONBodyNotification0 defines parameters for UpdateResource.
 type UpdateResourceJSONBodyNotification0 struct {
@@ -8224,6 +8638,18 @@ type UpdateResourceJSONBodyStatus string
 type ImportResourceJSONBody struct {
 	BillingPlan *ImportResourceJSONBody_BillingPlan `json:"billingPlan,omitempty"`
 
+	// CallerClaims Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.
+	CallerClaims *struct {
+		// ClaimRules Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation.
+		ClaimRules *[]struct {
+			// AllowedClaims Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed.
+			AllowedClaims []string `json:"allowedClaims"`
+			When          *struct {
+				UserRole *[]ImportResourceJSONBodyCallerClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
+			} `json:"when,omitempty"`
+		} `json:"claimRules,omitempty"`
+	} `json:"callerClaims,omitempty"`
+
 	// CustomClaims Custom claims embedded in the resource tokens Vercel mints for this resource.
 	CustomClaims *struct {
 		// ClaimRules Ordered rules resolved at mint time. Later rules win and shallow-merge over earlier ones.
@@ -8235,7 +8661,8 @@ type ImportResourceJSONBody struct {
 				Environment *[]string `json:"environment,omitempty"`
 
 				// Role Applies only when the token is minted for one of these roles.
-				Role *[]string `json:"role,omitempty"`
+				Role     *[]string                                                   `json:"role,omitempty"`
+				UserRole *[]ImportResourceJSONBodyCustomClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
 			} `json:"when,omitempty"`
 		} `json:"claimRules,omitempty"`
 
@@ -8298,6 +8725,9 @@ type ImportResourceJSONBody_BillingPlan struct {
 	AdditionalProperties  map[string]interface{}                `json:"-"`
 }
 
+// ImportResourceJSONBodyCallerClaimsClaimRulesWhenUserRole defines parameters for ImportResource.
+type ImportResourceJSONBodyCallerClaimsClaimRulesWhenUserRole string
+
 // ImportResourceJSONBodyCustomClaimsClaimRulesClaims0 defines parameters for ImportResource.
 type ImportResourceJSONBodyCustomClaimsClaimRulesClaims0 struct {
 	union json.RawMessage
@@ -8319,6 +8749,9 @@ type ImportResourceJSONBodyCustomClaimsClaimRulesClaims1 = []string
 type ImportResourceJSONBody_CustomClaims_ClaimRules_Claims_AdditionalProperties struct {
 	union json.RawMessage
 }
+
+// ImportResourceJSONBodyCustomClaimsClaimRulesWhenUserRole defines parameters for ImportResource.
+type ImportResourceJSONBodyCustomClaimsClaimRulesWhenUserRole string
 
 // ImportResourceJSONBodyNotificationLevel defines parameters for ImportResource.
 type ImportResourceJSONBodyNotificationLevel string
@@ -10623,6 +11056,12 @@ type DeleteIntegrationLogDrainParams struct {
 
 	// Slug The Team slug to perform the request on behalf of.
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// MintIntegrationResourceTokenJSONBody defines parameters for MintIntegrationResourceToken.
+type MintIntegrationResourceTokenJSONBody struct {
+	// Claims Claims to set on the token, by name. Only when minting with a user token, and only the claims the resource lets callers set. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be set.
+	Claims *map[string]string `json:"claims,omitempty"`
 }
 
 // MintIntegrationResourceTokenParams defines parameters for MintIntegrationResourceToken.
@@ -19598,416 +20037,3 @@ type GetProjectMembers200JSONResponseBody1 struct {
 		Prev *float32 `json:"prev"`
 	} `json:"pagination"`
 }
-
-// GetProjectMembers200JSONResponseBody1MembersComputedProjectRole defines parameters for GetProjectMembers.
-type GetProjectMembers200JSONResponseBody1MembersComputedProjectRole string
-
-// GetProjectMembers200JSONResponseBody1MembersRole defines parameters for GetProjectMembers.
-type GetProjectMembers200JSONResponseBody1MembersRole string
-
-// GetProjectMembers200JSONResponseBody1MembersTeamRole defines parameters for GetProjectMembers.
-type GetProjectMembers200JSONResponseBody1MembersTeamRole string
-
-// GetProjectMembers200JSONResponseBody1PaginationHasNext defines parameters for GetProjectMembers.
-type GetProjectMembers200JSONResponseBody1PaginationHasNext bool
-
-// GetProjectMembers200JSONResponseBody defines parameters for GetProjectMembers.
-type GetProjectMembers200JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// AddProjectMemberJSONBody defines parameters for AddProjectMember.
-type AddProjectMemberJSONBody struct {
-	// Email The email of the team member that should be added to this project.
-	//
-	// Example: entity@example.com
-	Email *openapi_types.Email `json:"email,omitempty"`
-
-	// Role The project role of the member that will be added.
-	//
-	// Example: ADMIN
-	Role AddProjectMemberJSONBodyRole `json:"role"`
-
-	// Uid The ID of the team member that should be added to this project.
-	//
-	// Example: ndlgr43fadlPyCtREAqxxdyFK
-	Uid *string `json:"uid,omitempty"`
-
-	// Username The username of the team member that should be added to this project.
-	//
-	// Example: example
-	Username *string `json:"username,omitempty"`
-	union    json.RawMessage
-}
-
-// AddProjectMemberParams defines parameters for AddProjectMember.
-type AddProjectMemberParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// AddProjectMemberJSONBodyRole defines parameters for AddProjectMember.
-type AddProjectMemberJSONBodyRole string
-
-// AddProjectMemberJSONBody0 defines parameters for AddProjectMember.
-type AddProjectMemberJSONBody0 = interface{}
-
-// AddProjectMemberJSONBody1 defines parameters for AddProjectMember.
-type AddProjectMemberJSONBody1 = interface{}
-
-// AddProjectMemberJSONBody2 defines parameters for AddProjectMember.
-type AddProjectMemberJSONBody2 = interface{}
-
-// RemoveProjectMemberParams defines parameters for RemoveProjectMember.
-type RemoveProjectMemberParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateProjectProtectionBypassJSONBody defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypassJSONBody struct {
-	// Generate Generate a new secret. If neither generate or revoke are provided, a new random secret will be generated.
-	Generate *struct {
-		// Note Note to be displayed in the UI for this bypass
-		Note *string `json:"note,omitempty"`
-
-		// Secret Optional value of the secret to generate, don't send it for oauth2 tokens
-		Secret *string `json:"secret,omitempty"`
-	} `json:"generate,omitempty"`
-
-	// Revoke Optional instructions for revoking and regenerating a automation bypass
-	Revoke *struct {
-		// Regenerate Whether or not a new automation bypass should be created after the provided secret is revoked
-		Regenerate bool `json:"regenerate"`
-
-		// Secret Automation bypass to revoked
-		Secret string `json:"secret"`
-	} `json:"revoke,omitempty"`
-
-	// Update Update an existing bypass
-	Update *struct {
-		// IsEnvVar Whether or not this bypass is set as the VERCEL_AUTOMATION_BYPASS_SECRET environment variable on deployments
-		IsEnvVar *bool `json:"isEnvVar,omitempty"`
-
-		// Note Note to be displayed in the UI for this bypass
-		Note *string `json:"note,omitempty"`
-
-		// Secret Automation bypass to updated
-		Secret string `json:"secret"`
-	} `json:"update,omitempty"`
-}
-
-// UpdateProjectProtectionBypassParams defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypassParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0 defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0 struct {
-	ConfigurationId string                                                                 `json:"configurationId"`
-	CreatedAt       float32                                                                `json:"createdAt"`
-	CreatedBy       string                                                                 `json:"createdBy"`
-	IntegrationId   string                                                                 `json:"integrationId"`
-	Scope           UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0Scope `json:"scope"`
-}
-
-// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0Scope defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0Scope string
-
-// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1 defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1 struct {
-	AppId     string                                                                 `json:"appId"`
-	CreatedAt float32                                                                `json:"createdAt"`
-	CreatedBy string                                                                 `json:"createdBy"`
-	Scope     UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
-}
-
-// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1Scope defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1Scope string
-
-// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2 defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2 struct {
-	CreatedAt float32 `json:"createdAt"`
-	CreatedBy string  `json:"createdBy"`
-
-	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
-	IsEnvVar *UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2IsEnvVar `json:"isEnvVar,omitempty"`
-
-	// Note Optional note about the bypass to be displayed in the UI
-	Note  *string                                                                `json:"note,omitempty"`
-	Scope UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2Scope `json:"scope"`
-}
-
-// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2IsEnvVar defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2IsEnvVar bool
-
-// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2Scope defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2Scope string
-
-// UpdateProjectProtectionBypass200JSONResponseBody_ProtectionBypass_AdditionalProperties defines parameters for UpdateProjectProtectionBypass.
-type UpdateProjectProtectionBypass200JSONResponseBody_ProtectionBypass_AdditionalProperties struct {
-	union json.RawMessage
-}
-
-// GetRollingReleaseParams defines parameters for GetRollingRelease.
-type GetRollingReleaseParams struct {
-	// State Filter by rolling release state
-	State *GetRollingReleaseParamsState `form:"state,omitempty" json:"state,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetRollingReleaseParamsState defines parameters for GetRollingRelease.
-type GetRollingReleaseParamsState string
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage bool
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift bool
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval bool
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseAdvancementType defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseAdvancementType string
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState string
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource string
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget string
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState string
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource string
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget string
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage bool
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift bool
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval bool
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage bool
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift bool
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval bool
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseState defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseState string
-
-// GetRollingRelease200JSONResponseBodyRollingReleaseSubstate defines parameters for GetRollingRelease.
-type GetRollingRelease200JSONResponseBodyRollingReleaseSubstate string
-
-// ApproveRollingReleaseStageJSONBody defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStageJSONBody struct {
-	// CanaryDeploymentId The id of the canary deployment to approve for the next stage
-	CanaryDeploymentId string `json:"canaryDeploymentId"`
-
-	// NextStageIndex The index of the stage to transition to
-	NextStageIndex float32 `json:"nextStageIndex"`
-}
-
-// ApproveRollingReleaseStageParams defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStageParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageIsFinalStage defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageIsFinalStage bool
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageLinearShift defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageLinearShift bool
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageRequireApproval defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageRequireApproval bool
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseAdvancementType defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseAdvancementType string
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState string
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentSource defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentSource string
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentTarget defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentTarget string
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState string
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentSource defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentSource string
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentTarget defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentTarget string
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageIsFinalStage defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageIsFinalStage bool
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageLinearShift defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageLinearShift bool
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageRequireApproval defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageRequireApproval bool
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesIsFinalStage defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesIsFinalStage bool
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesLinearShift bool
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesRequireApproval bool
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseState defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseState string
-
-// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseSubstate defines parameters for ApproveRollingReleaseStage.
-type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseSubstate string
-
-// GetRollingReleaseBillingStatusParams defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatusParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetRollingReleaseBillingStatus200JSONResponseBody0 defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody0 struct {
-	AvailableSlots GetRollingReleaseBillingStatus200JSONResponseBody0AvailableSlots `json:"availableSlots"`
-	Message        string                                                           `json:"message"`
-	Reason         GetRollingReleaseBillingStatus200JSONResponseBody0Reason         `json:"reason"`
-}
-
-// GetRollingReleaseBillingStatus200JSONResponseBody0AvailableSlots defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody0AvailableSlots float32
-
-// GetRollingReleaseBillingStatus200JSONResponseBody0Reason defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody0Reason string
-
-// GetRollingReleaseBillingStatus200JSONResponseBody1 defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody1 struct {
-	AvailableSlots GetRollingReleaseBillingStatus200JSONResponseBody1AvailableSlots `json:"availableSlots"`
-	Message        string                                                           `json:"message"`
-	Reason         GetRollingReleaseBillingStatus200JSONResponseBody1Reason         `json:"reason"`
-}
-
-// GetRollingReleaseBillingStatus200JSONResponseBody1AvailableSlots defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody1AvailableSlots string
-
-// GetRollingReleaseBillingStatus200JSONResponseBody1Reason defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody1Reason string
-
-// GetRollingReleaseBillingStatus200JSONResponseBody2 defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody2 struct {
-	AvailableSlots  GetRollingReleaseBillingStatus200JSONResponseBody2AvailableSlots `json:"availableSlots"`
-	EnabledProjects []string                                                         `json:"enabledProjects"`
-	Message         string                                                           `json:"message"`
-	Reason          GetRollingReleaseBillingStatus200JSONResponseBody2Reason         `json:"reason"`
-}
-
-// GetRollingReleaseBillingStatus200JSONResponseBody2AvailableSlots defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody2AvailableSlots float32
-
-// GetRollingReleaseBillingStatus200JSONResponseBody2Reason defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody2Reason string
-
-// GetRollingReleaseBillingStatus200JSONResponseBody3 defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody3 struct {
-	AvailableSlots float32                                                  `json:"availableSlots"`
-	Message        string                                                   `json:"message"`
-	Reason         GetRollingReleaseBillingStatus200JSONResponseBody3Reason `json:"reason"`
-}
-
-// GetRollingReleaseBillingStatus200JSONResponseBody3Reason defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody3Reason string
-
-// GetRollingReleaseBillingStatus200JSONResponseBody defines parameters for GetRollingReleaseBillingStatus.
-type GetRollingReleaseBillingStatus200JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// CompleteRollingReleaseJSONBody defines parameters for CompleteRollingRelease.
-type CompleteRollingReleaseJSONBody struct {
-	// CanaryDeploymentId The ID of the canary deployment to complete
-	CanaryDeploymentId string `json:"canaryDeploymentId"`
-}
-
-// CompleteRollingReleaseParams defines parameters for CompleteRollingRelease.
-type CompleteRollingReleaseParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage bool
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift bool
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval bool
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseAdvancementType defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseAdvancementType string
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState string
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource string
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget string
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState string
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource string
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget string
-
-// CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage defines parameters for CompleteRollingRelease.
-type CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage bool

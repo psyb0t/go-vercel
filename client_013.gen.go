@@ -6,7 +6,422 @@ package vercel
 import (
 	"encoding/json"
 	"time"
+
+	openapi_types "github.com/oapi-codegen/runtime/types"
 )
+
+// GetProjectMembers200JSONResponseBody1MembersComputedProjectRole defines parameters for GetProjectMembers.
+type GetProjectMembers200JSONResponseBody1MembersComputedProjectRole string
+
+// GetProjectMembers200JSONResponseBody1MembersRole defines parameters for GetProjectMembers.
+type GetProjectMembers200JSONResponseBody1MembersRole string
+
+// GetProjectMembers200JSONResponseBody1MembersTeamRole defines parameters for GetProjectMembers.
+type GetProjectMembers200JSONResponseBody1MembersTeamRole string
+
+// GetProjectMembers200JSONResponseBody1PaginationHasNext defines parameters for GetProjectMembers.
+type GetProjectMembers200JSONResponseBody1PaginationHasNext bool
+
+// GetProjectMembers200JSONResponseBody defines parameters for GetProjectMembers.
+type GetProjectMembers200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// AddProjectMemberJSONBody defines parameters for AddProjectMember.
+type AddProjectMemberJSONBody struct {
+	// Email The email of the team member that should be added to this project.
+	//
+	// Example: entity@example.com
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// Role The project role of the member that will be added.
+	//
+	// Example: ADMIN
+	Role AddProjectMemberJSONBodyRole `json:"role"`
+
+	// Uid The ID of the team member that should be added to this project.
+	//
+	// Example: ndlgr43fadlPyCtREAqxxdyFK
+	Uid *string `json:"uid,omitempty"`
+
+	// Username The username of the team member that should be added to this project.
+	//
+	// Example: example
+	Username *string `json:"username,omitempty"`
+	union    json.RawMessage
+}
+
+// AddProjectMemberParams defines parameters for AddProjectMember.
+type AddProjectMemberParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// AddProjectMemberJSONBodyRole defines parameters for AddProjectMember.
+type AddProjectMemberJSONBodyRole string
+
+// AddProjectMemberJSONBody0 defines parameters for AddProjectMember.
+type AddProjectMemberJSONBody0 = interface{}
+
+// AddProjectMemberJSONBody1 defines parameters for AddProjectMember.
+type AddProjectMemberJSONBody1 = interface{}
+
+// AddProjectMemberJSONBody2 defines parameters for AddProjectMember.
+type AddProjectMemberJSONBody2 = interface{}
+
+// RemoveProjectMemberParams defines parameters for RemoveProjectMember.
+type RemoveProjectMemberParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateProjectProtectionBypassJSONBody defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypassJSONBody struct {
+	// Generate Generate a new secret. If neither generate or revoke are provided, a new random secret will be generated.
+	Generate *struct {
+		// Note Note to be displayed in the UI for this bypass
+		Note *string `json:"note,omitempty"`
+
+		// Secret Optional value of the secret to generate, don't send it for oauth2 tokens
+		Secret *string `json:"secret,omitempty"`
+	} `json:"generate,omitempty"`
+
+	// Revoke Optional instructions for revoking and regenerating a automation bypass
+	Revoke *struct {
+		// Regenerate Whether or not a new automation bypass should be created after the provided secret is revoked
+		Regenerate bool `json:"regenerate"`
+
+		// Secret Automation bypass to revoked
+		Secret string `json:"secret"`
+	} `json:"revoke,omitempty"`
+
+	// Update Update an existing bypass
+	Update *struct {
+		// IsEnvVar Whether or not this bypass is set as the VERCEL_AUTOMATION_BYPASS_SECRET environment variable on deployments
+		IsEnvVar *bool `json:"isEnvVar,omitempty"`
+
+		// Note Note to be displayed in the UI for this bypass
+		Note *string `json:"note,omitempty"`
+
+		// Secret Automation bypass to updated
+		Secret string `json:"secret"`
+	} `json:"update,omitempty"`
+}
+
+// UpdateProjectProtectionBypassParams defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypassParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0 defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0 struct {
+	ConfigurationId string                                                                 `json:"configurationId"`
+	CreatedAt       float32                                                                `json:"createdAt"`
+	CreatedBy       string                                                                 `json:"createdBy"`
+	IntegrationId   string                                                                 `json:"integrationId"`
+	Scope           UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0Scope `json:"scope"`
+}
+
+// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0Scope defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass0Scope string
+
+// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1 defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1 struct {
+	AppId     string                                                                 `json:"appId"`
+	CreatedAt float32                                                                `json:"createdAt"`
+	CreatedBy string                                                                 `json:"createdBy"`
+	Scope     UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1Scope `json:"scope"`
+}
+
+// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1Scope defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass1Scope string
+
+// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2 defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2 struct {
+	CreatedAt float32 `json:"createdAt"`
+	CreatedBy string  `json:"createdBy"`
+
+	// IsEnvVar When there was only one bypass, it was automatically set as an env var on deployments. With multiple bypasses, there is always one bypass that is selected as the default, and gets set as an env var on deployments. As this is a new field, undefined means that the bypass is the env var. If there are any automation bypasses, exactly one must be the env var.
+	IsEnvVar *UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2IsEnvVar `json:"isEnvVar,omitempty"`
+
+	// Note Optional note about the bypass to be displayed in the UI
+	Note  *string                                                                `json:"note,omitempty"`
+	Scope UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2Scope `json:"scope"`
+}
+
+// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2IsEnvVar defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2IsEnvVar bool
+
+// UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2Scope defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypass200JSONResponseBodyProtectionBypass2Scope string
+
+// UpdateProjectProtectionBypass200JSONResponseBody_ProtectionBypass_AdditionalProperties defines parameters for UpdateProjectProtectionBypass.
+type UpdateProjectProtectionBypass200JSONResponseBody_ProtectionBypass_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// GetRollingReleaseParams defines parameters for GetRollingRelease.
+type GetRollingReleaseParams struct {
+	// State Filter by rolling release state
+	State *GetRollingReleaseParamsState `form:"state,omitempty" json:"state,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetRollingReleaseParamsState defines parameters for GetRollingRelease.
+type GetRollingReleaseParamsState string
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage bool
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift bool
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval bool
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseAdvancementType defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseAdvancementType string
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState string
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource string
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget string
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState string
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource string
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget string
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage bool
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift bool
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseNextStageRequireApproval bool
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseStagesIsFinalStage bool
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseStagesLinearShift bool
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseStagesRequireApproval bool
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseState defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseState string
+
+// GetRollingRelease200JSONResponseBodyRollingReleaseSubstate defines parameters for GetRollingRelease.
+type GetRollingRelease200JSONResponseBodyRollingReleaseSubstate string
+
+// ApproveRollingReleaseStageJSONBody defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStageJSONBody struct {
+	// CanaryDeploymentId The id of the canary deployment to approve for the next stage
+	CanaryDeploymentId string `json:"canaryDeploymentId"`
+
+	// NextStageIndex The index of the stage to transition to
+	NextStageIndex float32 `json:"nextStageIndex"`
+}
+
+// ApproveRollingReleaseStageParams defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStageParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageIsFinalStage defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageIsFinalStage bool
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageLinearShift defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageLinearShift bool
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageRequireApproval defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseActiveStageRequireApproval bool
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseAdvancementType defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseAdvancementType string
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState string
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentSource defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentSource string
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentTarget defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCanaryDeploymentTarget string
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState string
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentSource defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentSource string
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentTarget defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseCurrentDeploymentTarget string
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageIsFinalStage defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageIsFinalStage bool
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageLinearShift defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageLinearShift bool
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageRequireApproval defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseNextStageRequireApproval bool
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesIsFinalStage defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesIsFinalStage bool
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesLinearShift bool
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseStagesRequireApproval bool
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseState defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseState string
+
+// ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseSubstate defines parameters for ApproveRollingReleaseStage.
+type ApproveRollingReleaseStage200JSONResponseBodyRollingReleaseSubstate string
+
+// GetRollingReleaseBillingStatusParams defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatusParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetRollingReleaseBillingStatus200JSONResponseBody0 defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody0 struct {
+	AvailableSlots GetRollingReleaseBillingStatus200JSONResponseBody0AvailableSlots `json:"availableSlots"`
+	Message        string                                                           `json:"message"`
+	Reason         GetRollingReleaseBillingStatus200JSONResponseBody0Reason         `json:"reason"`
+}
+
+// GetRollingReleaseBillingStatus200JSONResponseBody0AvailableSlots defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody0AvailableSlots float32
+
+// GetRollingReleaseBillingStatus200JSONResponseBody0Reason defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody0Reason string
+
+// GetRollingReleaseBillingStatus200JSONResponseBody1 defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody1 struct {
+	AvailableSlots GetRollingReleaseBillingStatus200JSONResponseBody1AvailableSlots `json:"availableSlots"`
+	Message        string                                                           `json:"message"`
+	Reason         GetRollingReleaseBillingStatus200JSONResponseBody1Reason         `json:"reason"`
+}
+
+// GetRollingReleaseBillingStatus200JSONResponseBody1AvailableSlots defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody1AvailableSlots string
+
+// GetRollingReleaseBillingStatus200JSONResponseBody1Reason defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody1Reason string
+
+// GetRollingReleaseBillingStatus200JSONResponseBody2 defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody2 struct {
+	AvailableSlots  GetRollingReleaseBillingStatus200JSONResponseBody2AvailableSlots `json:"availableSlots"`
+	EnabledProjects []string                                                         `json:"enabledProjects"`
+	Message         string                                                           `json:"message"`
+	Reason          GetRollingReleaseBillingStatus200JSONResponseBody2Reason         `json:"reason"`
+}
+
+// GetRollingReleaseBillingStatus200JSONResponseBody2AvailableSlots defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody2AvailableSlots float32
+
+// GetRollingReleaseBillingStatus200JSONResponseBody2Reason defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody2Reason string
+
+// GetRollingReleaseBillingStatus200JSONResponseBody3 defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody3 struct {
+	AvailableSlots float32                                                  `json:"availableSlots"`
+	Message        string                                                   `json:"message"`
+	Reason         GetRollingReleaseBillingStatus200JSONResponseBody3Reason `json:"reason"`
+}
+
+// GetRollingReleaseBillingStatus200JSONResponseBody3Reason defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody3Reason string
+
+// GetRollingReleaseBillingStatus200JSONResponseBody defines parameters for GetRollingReleaseBillingStatus.
+type GetRollingReleaseBillingStatus200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// CompleteRollingReleaseJSONBody defines parameters for CompleteRollingRelease.
+type CompleteRollingReleaseJSONBody struct {
+	// CanaryDeploymentId The ID of the canary deployment to complete
+	CanaryDeploymentId string `json:"canaryDeploymentId"`
+}
+
+// CompleteRollingReleaseParams defines parameters for CompleteRollingRelease.
+type CompleteRollingReleaseParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageIsFinalStage bool
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageLinearShift bool
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseActiveStageRequireApproval bool
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseAdvancementType defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseAdvancementType string
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentReadyState string
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentSource string
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseCanaryDeploymentTarget string
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentReadyState string
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentSource string
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseCurrentDeploymentTarget string
+
+// CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage defines parameters for CompleteRollingRelease.
+type CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageIsFinalStage bool
 
 // CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift defines parameters for CompleteRollingRelease.
 type CompleteRollingRelease200JSONResponseBodyRollingReleaseNextStageLinearShift bool
@@ -19663,469 +20078,6 @@ type ListPageIntegrityItems200JSONResponseBody01 struct {
 
 			// Type The type of the actor.
 			Type ListPageIntegrityItems200JSONResponseBody01RejectedModifierType `json:"type"`
-		} `json:"modifier,omitempty"`
-		Value *string `json:"value"`
-	} `json:"rejected"`
-}
-
-// ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryActorType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryActorType string
-
-// ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistorySource defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistorySource string
-
-// ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryStatus defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryStatus string
-
-// ListPageIntegrityItems200JSONResponseBody01ApprovedModifierType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01ApprovedModifierType string
-
-// ListPageIntegrityItems200JSONResponseBody01Kind defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01Kind string
-
-// ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryActorType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryActorType string
-
-// ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistorySource defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistorySource string
-
-// ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryStatus defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryStatus string
-
-// ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryActorType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryActorType string
-
-// ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistorySource defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistorySource string
-
-// ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryStatus defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryStatus string
-
-// ListPageIntegrityItems200JSONResponseBody01RejectedModifierType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01RejectedModifierType string
-
-// ListPageIntegrityItems200JSONResponseBody02 defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02 struct {
-	AllowlistScope   *ListPageIntegrityItems200JSONResponseBody02AllowlistScope `json:"allowlistScope,omitempty"`
-	AllowlistedValue *string                                                    `json:"allowlistedValue"`
-	ApprovalScope    *ListPageIntegrityItems200JSONResponseBody02ApprovalScope  `json:"approvalScope"`
-	DecisionHistory  []struct {
-		Actor struct {
-			// Id The ID of the actor.
-			Id string `json:"id"`
-
-			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the actor.
-			Type ListPageIntegrityItems200JSONResponseBody02DecisionHistoryActorType `json:"type"`
-		} `json:"actor"`
-
-		// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
-		ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
-
-		// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
-		Hash *string `json:"hash"`
-
-		// Justification Justification supplied by the caller.
-		Justification *string `json:"justification"`
-
-		// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
-		RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
-
-		// Source Optional provenance for decisions automated by a standing script rule.
-		Source *ListPageIntegrityItems200JSONResponseBody02DecisionHistorySource `json:"source,omitempty"`
-
-		// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
-		Status ListPageIntegrityItems200JSONResponseBody02DecisionHistoryStatus `json:"status"`
-
-		// Timestamp Epoch ms at which the action committed.
-		Timestamp float32 `json:"timestamp"`
-
-		// UserId User who performed the action.
-		UserId string `json:"userId"`
-	} `json:"decisionHistory"`
-	FirstSeen float32 `json:"firstSeen"`
-	Id        string  `json:"id"`
-
-	// InitiatingScripts Recent distinct scripts that initiated connections to this target (CSP `source-file`), newest-first: a third-party URL or the `FIRST_PARTY_INITIATING_SCRIPT` marker. `[]` on legacy rows.
-	InitiatingScripts []string                                        `json:"initiatingScripts"`
-	Justification     *string                                         `json:"justification"`
-	Kind              ListPageIntegrityItems200JSONResponseBody02Kind `json:"kind"`
-	LastSeen          float32                                         `json:"lastSeen"`
-	ModifiedAt        *float32                                        `json:"modifiedAt"`
-	ModifiedBy        *string                                         `json:"modifiedBy"`
-
-	// Modifier Who last approved or rejected the item, when recorded.
-	Modifier *struct {
-		// Id The ID of the actor.
-		Id string `json:"id"`
-
-		// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-		Name *string `json:"name,omitempty"`
-
-		// Type The type of the actor.
-		Type ListPageIntegrityItems200JSONResponseBody02ModifierType `json:"type"`
-	} `json:"modifier,omitempty"`
-
-	// Normalization Provenance recorded on a ConnectSrc row describing the normalization that produced its stored (canonical) URL. Absent on rows written before normalization shipped or while the rollout flag is off; treat absent as "not normalized".
-	Normalization *struct {
-		// AppliedDomain Host of the domain rule applied, or null if only the generic sanitizer ran.
-		AppliedDomain *string `json:"appliedDomain"`
-
-		// Justification Justification of the applied rule (for display in the UI / export reports), or null when no domain rule applied.
-		Justification *string `json:"justification"`
-
-		// Normalized True when the stored URL differs from the observed URL.
-		Normalized ListPageIntegrityItems200JSONResponseBody02NormalizationNormalized `json:"normalized"`
-
-		// PathPattern Path-pattern of the applied user rule (its `pathPattern`), or null for a default rule / no rule. With `appliedDomain` + `ruleSource` this identifies the rule that owns the row, so a collapsed row can be found and deleted when its rule is removed. Absent on rows written before this shipped.
-		PathPattern *string `json:"pathPattern,omitempty"`
-
-		// RuleSource Source of the applied domain rule, or null when no domain rule matched.
-		RuleSource *ListPageIntegrityItems200JSONResponseBody02NormalizationRuleSource `json:"ruleSource"`
-	} `json:"normalization"`
-	SeenInPreview    ListPageIntegrityItems200JSONResponseBody02SeenInPreview    `json:"seenInPreview"`
-	SeenInProduction ListPageIntegrityItems200JSONResponseBody02SeenInProduction `json:"seenInProduction"`
-
-	// SeenOnPages Recent distinct page paths this connect-src target was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
-	SeenOnPages []string                                          `json:"seenOnPages"`
-	Source      ListPageIntegrityItems200JSONResponseBody02Source `json:"source"`
-	Status      ListPageIntegrityItems200JSONResponseBody02Status `json:"status"`
-}
-
-// ListPageIntegrityItems200JSONResponseBody02AllowlistScope defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02AllowlistScope string
-
-// ListPageIntegrityItems200JSONResponseBody02ApprovalScope defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02ApprovalScope string
-
-// ListPageIntegrityItems200JSONResponseBody02DecisionHistoryActorType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02DecisionHistoryActorType string
-
-// ListPageIntegrityItems200JSONResponseBody02DecisionHistorySource defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02DecisionHistorySource string
-
-// ListPageIntegrityItems200JSONResponseBody02DecisionHistoryStatus defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02DecisionHistoryStatus string
-
-// ListPageIntegrityItems200JSONResponseBody02Kind defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02Kind string
-
-// ListPageIntegrityItems200JSONResponseBody02ModifierType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02ModifierType string
-
-// ListPageIntegrityItems200JSONResponseBody02NormalizationNormalized defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02NormalizationNormalized bool
-
-// ListPageIntegrityItems200JSONResponseBody02NormalizationRuleSource defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02NormalizationRuleSource string
-
-// ListPageIntegrityItems200JSONResponseBody02SeenInPreview defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02SeenInPreview bool
-
-// ListPageIntegrityItems200JSONResponseBody02SeenInProduction defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02SeenInProduction bool
-
-// ListPageIntegrityItems200JSONResponseBody02Source defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02Source string
-
-// ListPageIntegrityItems200JSONResponseBody02Status defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody02Status string
-
-// ListPageIntegrityItems200JSONResponseBody_0_Item defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody_0_Item struct {
-	union json.RawMessage
-}
-
-// ListPageIntegrityItems200JSONResponseBody1 defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1 struct {
-	Items      []ListPageIntegrityItems200JSONResponseBody_1_Items_Item `json:"items"`
-	Pagination struct {
-		Count float32 `json:"count"`
-		Next  *string `json:"next"`
-		Total float32 `json:"total"`
-	} `json:"pagination"`
-}
-
-// ListPageIntegrityItems200JSONResponseBody1Items0 defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0 struct {
-	ApprovalRuleKey *string                                                        `json:"approvalRuleKey,omitempty"`
-	ApprovalScope   *ListPageIntegrityItems200JSONResponseBody1Items0ApprovalScope `json:"approvalScope"`
-	AstHash         *string                                                        `json:"astHash"`
-	ContentHash     *string                                                        `json:"contentHash"`
-	DecisionHistory []struct {
-		Actor struct {
-			// Id The ID of the actor.
-			Id string `json:"id"`
-
-			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the actor.
-			Type ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryActorType `json:"type"`
-		} `json:"actor"`
-
-		// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
-		ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
-
-		// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
-		Hash *string `json:"hash"`
-
-		// Justification Justification supplied by the caller.
-		Justification *string `json:"justification"`
-
-		// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
-		RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
-
-		// Source Optional provenance for decisions automated by a standing script rule.
-		Source *ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistorySource `json:"source,omitempty"`
-
-		// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
-		Status ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryStatus `json:"status"`
-
-		// Timestamp Epoch ms at which the action committed.
-		Timestamp float32 `json:"timestamp"`
-
-		// UserId User who performed the action.
-		UserId string `json:"userId"`
-	} `json:"decisionHistory"`
-	FirstSeen     float32                                              `json:"firstSeen"`
-	Id            string                                               `json:"id"`
-	Justification *string                                              `json:"justification"`
-	Kind          ListPageIntegrityItems200JSONResponseBody1Items0Kind `json:"kind"`
-	LastChecked   float32                                              `json:"lastChecked"`
-	LastSeen      float32                                              `json:"lastSeen"`
-	ModifiedAt    *float32                                             `json:"modifiedAt"`
-	ModifiedBy    *string                                              `json:"modifiedBy"`
-
-	// Modifier Who last approved or rejected the item, when recorded.
-	Modifier *struct {
-		// Id The ID of the actor.
-		Id string `json:"id"`
-
-		// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-		Name *string `json:"name,omitempty"`
-
-		// Type The type of the actor.
-		Type ListPageIntegrityItems200JSONResponseBody1Items0ModifierType `json:"type"`
-	} `json:"modifier,omitempty"`
-	SeenInPreview    ListPageIntegrityItems200JSONResponseBody1Items0SeenInPreview    `json:"seenInPreview"`
-	SeenInProduction ListPageIntegrityItems200JSONResponseBody1Items0SeenInProduction `json:"seenInProduction"`
-
-	// SeenOnPages Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
-	SeenOnPages []string                                               `json:"seenOnPages"`
-	Source      ListPageIntegrityItems200JSONResponseBody1Items0Source `json:"source"`
-
-	// StaticSignals Static capability signals extracted from a script body at scan time.
-	StaticSignals *struct {
-		DestinationHosts       []string                                                                            `json:"destinationHosts"`
-		HasDynamicDestinations ListPageIntegrityItems200JSONResponseBody1Items0StaticSignalsHasDynamicDestinations `json:"hasDynamicDestinations"`
-		InputCapture           []string                                                                            `json:"inputCapture"`
-		NetworkApis            []string                                                                            `json:"networkApis"`
-
-		// Obfuscation Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped — treat absent as "not assessed", never "clean".
-		Obfuscation *struct {
-			ComputedMemberRatio     float32 `json:"computedMemberRatio"`
-			EncodedExecutionDensity float32 `json:"encodedExecutionDensity"`
-			HexIdentifierRatio      float32 `json:"hexIdentifierRatio"`
-			HighEntropyLiteralRatio float32 `json:"highEntropyLiteralRatio"`
-			IndirectExecutionChain  float32 `json:"indirectExecutionChain"`
-			StringArrayIndirection  float32 `json:"stringArrayIndirection"`
-		} `json:"obfuscation,omitempty"`
-		TargetingKeywords []string `json:"targetingKeywords"`
-	} `json:"staticSignals"`
-	Status ListPageIntegrityItems200JSONResponseBody1Items0Status `json:"status"`
-}
-
-// ListPageIntegrityItems200JSONResponseBody1Items0ApprovalScope defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0ApprovalScope string
-
-// ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryActorType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryActorType string
-
-// ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistorySource defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistorySource string
-
-// ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryStatus defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryStatus string
-
-// ListPageIntegrityItems200JSONResponseBody1Items0Kind defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0Kind string
-
-// ListPageIntegrityItems200JSONResponseBody1Items0ModifierType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0ModifierType string
-
-// ListPageIntegrityItems200JSONResponseBody1Items0SeenInPreview defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0SeenInPreview bool
-
-// ListPageIntegrityItems200JSONResponseBody1Items0SeenInProduction defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0SeenInProduction bool
-
-// ListPageIntegrityItems200JSONResponseBody1Items0Source defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0Source string
-
-// ListPageIntegrityItems200JSONResponseBody1Items0StaticSignalsHasDynamicDestinations defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0StaticSignalsHasDynamicDestinations bool
-
-// ListPageIntegrityItems200JSONResponseBody1Items0Status defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items0Status string
-
-// ListPageIntegrityItems200JSONResponseBody1Items1 defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody1Items1 struct {
-	Approved []struct {
-		DecisionHistory []struct {
-			Actor struct {
-				// Id The ID of the actor.
-				Id string `json:"id"`
-
-				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the actor.
-				Type ListPageIntegrityItems200JSONResponseBody1Items1ApprovedDecisionHistoryActorType `json:"type"`
-			} `json:"actor"`
-
-			// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
-			ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
-
-			// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
-			Hash *string `json:"hash"`
-
-			// Justification Justification supplied by the caller.
-			Justification *string `json:"justification"`
-
-			// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
-			RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
-
-			// Source Optional provenance for decisions automated by a standing script rule.
-			Source *ListPageIntegrityItems200JSONResponseBody1Items1ApprovedDecisionHistorySource `json:"source,omitempty"`
-
-			// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
-			Status ListPageIntegrityItems200JSONResponseBody1Items1ApprovedDecisionHistoryStatus `json:"status"`
-
-			// Timestamp Epoch ms at which the action committed.
-			Timestamp float32 `json:"timestamp"`
-
-			// UserId User who performed the action.
-			UserId string `json:"userId"`
-		} `json:"decisionHistory"`
-		Hash       string   `json:"hash"`
-		ModifiedAt *float32 `json:"modifiedAt"`
-		ModifiedBy *string  `json:"modifiedBy"`
-
-		// Modifier Who last approved or rejected the item, when recorded.
-		Modifier *struct {
-			// Id The ID of the actor.
-			Id string `json:"id"`
-
-			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the actor.
-			Type ListPageIntegrityItems200JSONResponseBody1Items1ApprovedModifierType `json:"type"`
-		} `json:"modifier,omitempty"`
-		Value *string `json:"value"`
-	} `json:"approved"`
-	HeaderName string                                               `json:"headerName"`
-	Id         string                                               `json:"id"`
-	Kind       ListPageIntegrityItems200JSONResponseBody1Items1Kind `json:"kind"`
-	Pending    []struct {
-		DecisionHistory []struct {
-			Actor struct {
-				// Id The ID of the actor.
-				Id string `json:"id"`
-
-				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the actor.
-				Type ListPageIntegrityItems200JSONResponseBody1Items1PendingDecisionHistoryActorType `json:"type"`
-			} `json:"actor"`
-
-			// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
-			ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
-
-			// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
-			Hash *string `json:"hash"`
-
-			// Justification Justification supplied by the caller.
-			Justification *string `json:"justification"`
-
-			// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
-			RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
-
-			// Source Optional provenance for decisions automated by a standing script rule.
-			Source *ListPageIntegrityItems200JSONResponseBody1Items1PendingDecisionHistorySource `json:"source,omitempty"`
-
-			// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
-			Status ListPageIntegrityItems200JSONResponseBody1Items1PendingDecisionHistoryStatus `json:"status"`
-
-			// Timestamp Epoch ms at which the action committed.
-			Timestamp float32 `json:"timestamp"`
-
-			// UserId User who performed the action.
-			UserId string `json:"userId"`
-		} `json:"decisionHistory"`
-		FirstSeen          float32 `json:"firstSeen"`
-		Hash               string  `json:"hash"`
-		LastSeen           float32 `json:"lastSeen"`
-		ObservationCount   float32 `json:"observationCount"`
-		SampleDeploymentId *string `json:"sampleDeploymentId"`
-		SamplePath         *string `json:"samplePath"`
-		Value              *string `json:"value"`
-	} `json:"pending"`
-	Rejected []struct {
-		DecisionHistory []struct {
-			Actor struct {
-				// Id The ID of the actor.
-				Id string `json:"id"`
-
-				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the actor.
-				Type ListPageIntegrityItems200JSONResponseBody1Items1RejectedDecisionHistoryActorType `json:"type"`
-			} `json:"actor"`
-
-			// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
-			ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
-
-			// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
-			Hash *string `json:"hash"`
-
-			// Justification Justification supplied by the caller.
-			Justification *string `json:"justification"`
-
-			// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
-			RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
-
-			// Source Optional provenance for decisions automated by a standing script rule.
-			Source *ListPageIntegrityItems200JSONResponseBody1Items1RejectedDecisionHistorySource `json:"source,omitempty"`
-
-			// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
-			Status ListPageIntegrityItems200JSONResponseBody1Items1RejectedDecisionHistoryStatus `json:"status"`
-
-			// Timestamp Epoch ms at which the action committed.
-			Timestamp float32 `json:"timestamp"`
-
-			// UserId User who performed the action.
-			UserId string `json:"userId"`
-		} `json:"decisionHistory"`
-		Hash       string   `json:"hash"`
-		ModifiedAt *float32 `json:"modifiedAt"`
-		ModifiedBy *string  `json:"modifiedBy"`
-
-		// Modifier Who last approved or rejected the item, when recorded.
-		Modifier *struct {
-			// Id The ID of the actor.
-			Id string `json:"id"`
-
-			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the actor.
-			Type ListPageIntegrityItems200JSONResponseBody1Items1RejectedModifierType `json:"type"`
 		} `json:"modifier,omitempty"`
 		Value *string `json:"value"`
 	} `json:"rejected"`

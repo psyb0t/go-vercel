@@ -9,6 +9,873 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// CreateDeploymentParams defines parameters for CreateDeployment.
+type CreateDeploymentParams struct {
+	// ForceNew Forces a new deployment even if there is a previous similar deployment. Set to `1` to bypass deployment deduplication and always trigger a fresh build.
+	ForceNew interface{} `form:"forceNew,omitempty" json:"forceNew,omitempty"`
+
+	// SkipAutoDetectionConfirmation Set to `1` to skip framework auto-detection and proceed without confirmation. By default, if Vercel detects a framework that differs from the project setting, the API returns a `400` asking you to confirm. Use this to suppress that check in automated pipelines.
+	SkipAutoDetectionConfirmation interface{} `form:"skipAutoDetectionConfirmation,omitempty" json:"skipAutoDetectionConfirmation,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// CreateDeploymentJSONBodyBuildMachine defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyBuildMachine string
+
+// CreateDeploymentJSONBodyFiles0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyFiles0 struct {
+	// Data The file content, it could be either a `base64` (useful for images, etc.) of the files or the plain content for source code
+	Data string `json:"data"`
+
+	// Encoding The file content encoding, it could be either a base64 (useful for images, etc.) of the files or the plain text for source code.
+	Encoding interface{} `json:"encoding,omitempty"`
+
+	// File The file name including the whole path
+	//
+	// Example: folder/file.js
+	File string `json:"file"`
+}
+
+// CreateDeploymentJSONBodyFiles1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyFiles1 struct {
+	// File The file path relative to the project root
+	//
+	// Example: folder/file.js
+	File string `json:"file"`
+
+	// Sha The file contents hashed with SHA1, used to check the integrity
+	Sha *string `json:"sha,omitempty"`
+
+	// Size The file size in bytes
+	Size *int `json:"size,omitempty"`
+}
+
+// CreateDeploymentJSONBody_Files_Item defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody_Files_Item struct {
+	union json.RawMessage
+}
+
+// CreateDeploymentJSONBodyGitSource0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource0 struct {
+	// RepoId The stable Vercel Git repository ID.
+	//
+	// Example: 123456789
+	RepoId string `json:"repoId"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  string                                 `json:"sha"`
+	Type CreateDeploymentJSONBodyGitSource0Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource0Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource0Type string
+
+// CreateDeploymentJSONBodyGitSource1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource1 struct {
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// RepoId Example: 123456789
+	RepoId CreateDeploymentJSONBody_GitSource_1_RepoId `json:"repoId"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource1Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource1RepoId0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource1RepoId0 = float32
+
+// CreateDeploymentJSONBodyGitSource1RepoId1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource1RepoId1 = string
+
+// CreateDeploymentJSONBody_GitSource_1_RepoId defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody_GitSource_1_RepoId struct {
+	union json.RawMessage
+}
+
+// CreateDeploymentJSONBodyGitSource1Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource1Type string
+
+// CreateDeploymentJSONBodyGitSource2 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource2 struct {
+	// Org Example: vercel
+	Org string `json:"org"`
+
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// Repo Example: next.js
+	Repo string `json:"repo"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource2Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource2Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource2Type string
+
+// CreateDeploymentJSONBodyGitSource3 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource3 struct {
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// RepoId Example: 123456789
+	RepoId CreateDeploymentJSONBody_GitSource_3_RepoId `json:"repoId"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource3Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource3RepoId0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource3RepoId0 = float32
+
+// CreateDeploymentJSONBodyGitSource3RepoId1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource3RepoId1 = string
+
+// CreateDeploymentJSONBody_GitSource_3_RepoId defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody_GitSource_3_RepoId struct {
+	union json.RawMessage
+}
+
+// CreateDeploymentJSONBodyGitSource3Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource3Type string
+
+// CreateDeploymentJSONBodyGitSource4 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource4 struct {
+	// Org Example: vercel
+	Org string `json:"org"`
+
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// Repo Example: next.js
+	Repo string `json:"repo"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource4Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource4Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource4Type string
+
+// CreateDeploymentJSONBodyGitSource5 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource5 struct {
+	// ProjectId Example: 987654321
+	ProjectId CreateDeploymentJSONBody_GitSource_5_ProjectId `json:"projectId"`
+
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource5Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource5ProjectId0 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource5ProjectId0 = float32
+
+// CreateDeploymentJSONBodyGitSource5ProjectId1 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource5ProjectId1 = string
+
+// CreateDeploymentJSONBody_GitSource_5_ProjectId defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody_GitSource_5_ProjectId struct {
+	union json.RawMessage
+}
+
+// CreateDeploymentJSONBodyGitSource5Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource5Type string
+
+// CreateDeploymentJSONBodyGitSource6 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource6 struct {
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// RepoUuid Example: 123e4567-e89b-12d3-a456-426614174000
+	RepoUuid string `json:"repoUuid"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource6Type `json:"type"`
+
+	// WorkspaceUuid Example: 987e6543-e21b-12d3-a456-426614174000
+	WorkspaceUuid *string `json:"workspaceUuid,omitempty"`
+}
+
+// CreateDeploymentJSONBodyGitSource6Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource6Type string
+
+// CreateDeploymentJSONBodyGitSource7 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource7 struct {
+	// Owner Example: bitbucket_user
+	Owner string `json:"owner"`
+
+	// Ref Example: main
+	Ref string `json:"ref"`
+
+	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha *string `json:"sha,omitempty"`
+
+	// Slug Example: my-awesome-project
+	Slug string                                 `json:"slug"`
+	Type CreateDeploymentJSONBodyGitSource7Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource7Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource7Type string
+
+// CreateDeploymentJSONBodyGitSource8 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource8 struct {
+	// Owner The Origin workspace slug. Optional because Vercel resolves it from the linked project.
+	//
+	// Example: bitbucket_user
+	Owner *string `json:"owner,omitempty"`
+
+	// Ref The branch or Git reference to deploy.
+	//
+	// Example: main
+	Ref string `json:"ref"`
+
+	// Repo The Origin repository name. Optional because Vercel resolves it from the linked project.
+	//
+	// Example: next.js
+	Repo *string `json:"repo,omitempty"`
+
+	// RepoId The stable Origin repository ID. Read it from the `link.repoId` field returned by the project API.
+	//
+	// Example: 123456789
+	RepoId string `json:"repoId"`
+
+	// Sha The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`.
+	//
+	// Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource8Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource8Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource8Type string
+
+// CreateDeploymentJSONBodyGitSource9 defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource9 struct {
+	// Owner The Entire project/repository owner slug. Optional because Vercel resolves it from the linked project.
+	//
+	// Example: bitbucket_user
+	Owner *string `json:"owner,omitempty"`
+
+	// Ref The branch or Git reference to deploy.
+	//
+	// Example: main
+	Ref string `json:"ref"`
+
+	// Repo The Entire repository name. Optional because Vercel resolves it from the linked project.
+	//
+	// Example: next.js
+	Repo *string `json:"repo,omitempty"`
+
+	// RepoId The stable Entire repository ID. Read it from the `link.repoId` field returned by the project API.
+	//
+	// Example: 123456789
+	RepoId string `json:"repoId"`
+
+	// Sha The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`.
+	//
+	// Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
+	Sha  *string                                `json:"sha,omitempty"`
+	Type CreateDeploymentJSONBodyGitSource9Type `json:"type"`
+}
+
+// CreateDeploymentJSONBodyGitSource9Type defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyGitSource9Type string
+
+// CreateDeploymentJSONBody_GitSource defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody_GitSource struct {
+	union json.RawMessage
+}
+
+// CreateDeploymentJSONBodyProjectSettingsFramework defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyProjectSettingsFramework string
+
+// CreateDeploymentJSONBodyProjectSettingsNodeVersion defines parameters for CreateDeployment.
+type CreateDeploymentJSONBodyProjectSettingsNodeVersion string
+
+// CreateDeployment200JSONResponseBody0 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody0 struct {
+	Alias         *[]string                                         `json:"alias,omitempty"`
+	AliasAssigned CreateDeployment200JSONResponseBody0AliasAssigned `json:"aliasAssigned"`
+
+	// AliasError An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be `null`
+	AliasError *struct {
+		Code    string `json:"code"`
+		Message string `json:"message"`
+	} `json:"aliasError,omitempty"`
+	AliasWarning *struct {
+		Action  *string `json:"action,omitempty"`
+		Code    string  `json:"code"`
+		Link    *string `json:"link,omitempty"`
+		Message string  `json:"message"`
+	} `json:"aliasWarning,omitempty"`
+	Duration struct {
+		// EndTime Unix timestamp in milliseconds when the build container exited.
+		EndTime *float32 `json:"endTime,omitempty"`
+
+		// EndTimeCapped Build-container exit Unix timestamp in milliseconds, capped at 45 minutes after `startTime`.
+		EndTimeCapped *float32 `json:"endTimeCapped,omitempty"`
+
+		// StartTime Unix timestamp in milliseconds when the deployment entered BUILDING.
+		StartTime *float32 `json:"startTime,omitempty"`
+
+		// TimeForBilling Billable build-container duration in milliseconds, capped at 45 minutes, rounded up to a whole minute, with a one-minute minimum.
+		TimeForBilling *float32 `json:"timeForBilling,omitempty"`
+
+		// TimeToContainerExit Milliseconds from entering BUILDING until the build container exited, without the billing cap.
+		TimeToContainerExit *float32 `json:"timeToContainerExit,omitempty"`
+
+		// TimeToContainerExitCapped Build-container duration in milliseconds, capped at 45 minutes and without billing rounding.
+		TimeToContainerExitCapped *float32 `json:"timeToContainerExitCapped,omitempty"`
+
+		// TimeToReady Milliseconds from entering BUILDING until the deployment reached its current ready state.
+		TimeToReady *float32 `json:"timeToReady,omitempty"`
+	} `json:"duration"`
+	ErrorCode    *string `json:"errorCode,omitempty"`
+	ErrorMessage *string `json:"errorMessage,omitempty"`
+
+	// Id A string holding the unique ID of the deployment
+	//
+	// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+	Id string `json:"id"`
+
+	// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+	//
+	// Example: READY
+	ReadyState CreateDeployment200JSONResponseBody0ReadyState `json:"readyState"`
+
+	// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+	Target *CreateDeployment200JSONResponseBody0Target `json:"target,omitempty"`
+}
+
+// CreateDeployment200JSONResponseBody0AliasAssigned defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody0AliasAssigned bool
+
+// CreateDeployment200JSONResponseBody0ReadyState defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody0ReadyState string
+
+// CreateDeployment200JSONResponseBody0Target defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody0Target string
+
+// CreateDeployment200JSONResponseBody1 defines parameters for CreateDeployment.
+type CreateDeployment200JSONResponseBody1 struct {
+	// Alias A list of all the aliases (default aliases, staging aliases and production aliases) that were assigned upon deployment creation
+	//
+	// Example: []
+	Alias *[]string `json:"alias,omitempty"`
+
+	// AliasAssigned A boolean that will be true when the aliases from the alias property were assigned successfully
+	//
+	// Example: true
+	AliasAssigned   CreateDeployment200JSONResponseBody1AliasAssigned      `json:"aliasAssigned"`
+	AliasAssignedAt *CreateDeployment200JSONResponseBody_1_AliasAssignedAt `json:"aliasAssignedAt,omitempty"`
+
+	// AliasError An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be `null`
+	AliasError *struct {
+		Code    string `json:"code"`
+		Message string `json:"message"`
+	} `json:"aliasError,omitempty"`
+	AliasFinal   *string `json:"aliasFinal,omitempty"`
+	AliasWarning *struct {
+		Action  *string `json:"action,omitempty"`
+		Code    string  `json:"code"`
+		Link    *string `json:"link,omitempty"`
+		Message string  `json:"message"`
+	} `json:"aliasWarning,omitempty"`
+	AlwaysRefuseToBuild *CreateDeployment200JSONResponseBody1AlwaysRefuseToBuild `json:"alwaysRefuseToBuild,omitempty"`
+	Atproto             *CreateDeployment200JSONResponseBody_1_Atproto           `json:"atproto,omitempty"`
+
+	// Attribution Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when the `enable-deployment-attribution` flag is enabled.
+	Attribution *struct {
+		// CommitMeta Commit metadata from the git commit author
+		CommitMeta *struct {
+			// Email Email from git commit author
+			Email *string `json:"email,omitempty"`
+
+			// IsVerified Whether the commit was signed/verified (GitHub only, others return undefined)
+			IsVerified *CreateDeployment200JSONResponseBody1AttributionCommitMetaIsVerified `json:"isVerified,omitempty"`
+
+			// Name Name from git commit author
+			Name *string `json:"name,omitempty"`
+		} `json:"commitMeta,omitempty"`
+
+		// GitUser Git provider user associated with the commit author email (only set if resolved)
+		GitUser *struct {
+			Id CreateDeployment200JSONResponseBody_1_Attribution_GitUser_Id `json:"id"`
+
+			// Login Git provider username/login
+			Login string `json:"login"`
+
+			// Provider The git provider (github, gitlab, bitbucket)
+			Provider *string `json:"provider,omitempty"`
+
+			// Type User type
+			Type *string `json:"type,omitempty"`
+		} `json:"gitUser,omitempty"`
+
+		// VercelUser Vercel user linked to the git provider account (only set if resolved)
+		VercelUser *struct {
+			// Id Vercel user ID
+			Id string `json:"id"`
+
+			// TeamRoles Team roles at time of deployment
+			TeamRoles *[]string `json:"teamRoles,omitempty"`
+
+			// Username Vercel username
+			Username string `json:"username"`
+		} `json:"vercelUser,omitempty"`
+	} `json:"attribution,omitempty"`
+
+	// AutoAssignCustomDomains applies to custom domains only, defaults to `true`
+	AutoAssignCustomDomains *CreateDeployment200JSONResponseBody1AutoAssignCustomDomains `json:"autoAssignCustomDomains,omitempty"`
+	AutomaticAliases        *[]string                                                    `json:"automaticAliases,omitempty"`
+	BootedAt                float32                                                      `json:"bootedAt"`
+	Build                   struct {
+		Env []string `json:"env"`
+	} `json:"build"`
+	BuildArtifactUrls *[]string `json:"buildArtifactUrls,omitempty"`
+
+	// BuildContainerFinishedAt Since April 2025 it necessary for On-Demand Concurrency Minutes calculation
+	BuildContainerFinishedAt *float32                                         `json:"buildContainerFinishedAt,omitempty"`
+	BuildErrorAt             *float32                                         `json:"buildErrorAt,omitempty"`
+	BuildSkipped             CreateDeployment200JSONResponseBody1BuildSkipped `json:"buildSkipped"`
+	BuildingAt               float32                                          `json:"buildingAt"`
+	Builds                   *[]struct {
+		Config *map[string]interface{} `json:"config,omitempty"`
+		Src    *string                 `json:"src,omitempty"`
+		Use    string                  `json:"use"`
+	} `json:"builds,omitempty"`
+	CanceledAt *float32 `json:"canceledAt,omitempty"`
+	Checks     *struct {
+		DeploymentAlias struct {
+			CompletedAt *float32                                                       `json:"completedAt,omitempty"`
+			StartedAt   float32                                                        `json:"startedAt"`
+			State       CreateDeployment200JSONResponseBody1ChecksDeploymentAliasState `json:"state"`
+		} `json:"deployment-alias"`
+	} `json:"checks,omitempty"`
+	ChecksConclusion *CreateDeployment200JSONResponseBody1ChecksConclusion `json:"checksConclusion,omitempty"`
+	ChecksState      *CreateDeployment200JSONResponseBody1ChecksState      `json:"checksState,omitempty"`
+
+	// Config Since February 2025 the configuration must include snapshot data at the time of deployment creation to capture properties for the /deployments/:id/config endpoint utilized for displaying Deployment Configuration on the frontend This is optional because older deployments may not have this data captured
+	Config *struct {
+		FunctionMemoryType CreateDeployment200JSONResponseBody1ConfigFunctionMemoryType `json:"functionMemoryType"`
+		FunctionTimeout    *float32                                                     `json:"functionTimeout"`
+		FunctionType       CreateDeployment200JSONResponseBody1ConfigFunctionType       `json:"functionType"`
+		IsUsingActiveCPU   *CreateDeployment200JSONResponseBody1ConfigIsUsingActiveCPU  `json:"isUsingActiveCPU,omitempty"`
+
+		// ResourceConfig Build resource configuration snapshot for this deployment.
+		ResourceConfig *struct {
+			BuildMachine *struct {
+				// PurchaseType Machine type that was used for the build.
+				PurchaseType *CreateDeployment200JSONResponseBody1ConfigResourceConfigBuildMachinePurchaseType `json:"purchaseType,omitempty"`
+			} `json:"buildMachine,omitempty"`
+
+			// BuildQueue Build resource configuration snapshot for this deployment.
+			BuildQueue *struct {
+				// Configuration Build resource configuration snapshot for this deployment.
+				Configuration *CreateDeployment200JSONResponseBody1ConfigResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
+			} `json:"buildQueue,omitempty"`
+
+			// ElasticConcurrency When elastic concurrency is used for this deployment, a value is set. The value tells the reason where the setting was coming from. - TEAM_SETTING: Inherited from team settings - PROJECT_SETTING: Inherited from project settings - SKIP_QUEUE: Manually triggered by user to skip the queues
+			ElasticConcurrency *CreateDeployment200JSONResponseBody1ConfigResourceConfigElasticConcurrency `json:"elasticConcurrency,omitempty"`
+		} `json:"resourceConfig,omitempty"`
+		SecureComputeFallbackRegion *string  `json:"secureComputeFallbackRegion"`
+		SecureComputePrimaryRegion  *string  `json:"secureComputePrimaryRegion"`
+		Version                     *float32 `json:"version,omitempty"`
+	} `json:"config,omitempty"`
+	ConnectBuildsEnabled   *CreateDeployment200JSONResponseBody1ConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
+	ConnectConfigurationId *string                                                   `json:"connectConfigurationId,omitempty"`
+
+	// CreatedAt A number containing the date when the deployment was created in milliseconds
+	//
+	// Example: 1540257589405
+	CreatedAt float32 `json:"createdAt"`
+	CreatedIn string  `json:"createdIn"`
+
+	// Creator Information about the deployment creator
+	Creator struct {
+		// Avatar The avatar of the user that created the deployment
+		Avatar *string `json:"avatar,omitempty"`
+
+		// Name The display name of an app or integration creator. Not set for users; use `username`.
+		//
+		// Example: Vercel CLI
+		Name *string `json:"name,omitempty"`
+
+		// Type Principal type of the deployment creator.
+		Type *CreateDeployment200JSONResponseBody1CreatorType `json:"type,omitempty"`
+
+		// Uid Stable creator id across principal types (user id, app id, integration configuration id, or `system`).
+		//
+		// Example: 96SnxkFiMyVKsK3pnoHfx3Hz
+		Uid string `json:"uid"`
+
+		// Username The username of the user that created the deployment
+		//
+		// Example: john-doe
+		Username *string `json:"username,omitempty"`
+	} `json:"creator"`
+	Crons *[]struct {
+		Path     string `json:"path"`
+		Schedule string `json:"schedule"`
+	} `json:"crons,omitempty"`
+	CustomEnvironment *CreateDeployment200JSONResponseBody_1_CustomEnvironment `json:"customEnvironment,omitempty"`
+
+	// DefaultRoute Computed field that is only available for deployments with a microfrontend configuration.
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// DeletedAt A number containing the date when the deployment was deleted at milliseconds
+	//
+	// Example: 1540257589405
+	DeletedAt *float32 `json:"deletedAt,omitempty"`
+	Duration  struct {
+		// EndTime Unix timestamp in milliseconds when the build container exited.
+		EndTime *float32 `json:"endTime,omitempty"`
+
+		// EndTimeCapped Build-container exit Unix timestamp in milliseconds, capped at 45 minutes after `startTime`.
+		EndTimeCapped *float32 `json:"endTimeCapped,omitempty"`
+
+		// StartTime Unix timestamp in milliseconds when the deployment entered BUILDING.
+		StartTime *float32 `json:"startTime,omitempty"`
+
+		// TimeForBilling Billable build-container duration in milliseconds, capped at 45 minutes, rounded up to a whole minute, with a one-minute minimum.
+		TimeForBilling *float32 `json:"timeForBilling,omitempty"`
+
+		// TimeToContainerExit Milliseconds from entering BUILDING until the build container exited, without the billing cap.
+		TimeToContainerExit *float32 `json:"timeToContainerExit,omitempty"`
+
+		// TimeToContainerExitCapped Build-container duration in milliseconds, capped at 45 minutes and without billing rounding.
+		TimeToContainerExitCapped *float32 `json:"timeToContainerExitCapped,omitempty"`
+
+		// TimeToReady Milliseconds from entering BUILDING until the deployment reached its current ready state.
+		TimeToReady *float32 `json:"timeToReady,omitempty"`
+	} `json:"duration"`
+	Env          []string                                     `json:"env"`
+	ErrorCode    *string                                      `json:"errorCode,omitempty"`
+	ErrorLink    *string                                      `json:"errorLink,omitempty"`
+	ErrorMessage *string                                      `json:"errorMessage,omitempty"`
+	ErrorStep    *string                                      `json:"errorStep,omitempty"`
+	Flags        *CreateDeployment200JSONResponseBody_1_Flags `json:"flags,omitempty"`
+	Functions    *map[string]struct {
+		Affinity *struct {
+			Mode CreateDeployment200JSONResponseBody1FunctionsAffinityMode `json:"mode"`
+		} `json:"affinity,omitempty"`
+		Architecture            *CreateDeployment200JSONResponseBody1FunctionsArchitecture                   `json:"architecture,omitempty"`
+		ExcludeFiles            *string                                                                      `json:"excludeFiles,omitempty"`
+		ExperimentalTriggers    *[]CreateDeployment200JSONResponseBody_1_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
+		FunctionFailoverRegions *[]string                                                                    `json:"functionFailoverRegions,omitempty"`
+		IncludeFiles            *string                                                                      `json:"includeFiles,omitempty"`
+
+		// InstallCommand Overrides how dependencies are installed for this function. An empty string skips the install. Only honored by `@vercel/node`.
+		InstallCommand       *string                                                            `json:"installCommand,omitempty"`
+		MaxConcurrency       *float32                                                           `json:"maxConcurrency,omitempty"`
+		MaxDuration          *CreateDeployment200JSONResponseBody_1_Functions_MaxDuration       `json:"maxDuration,omitempty"`
+		Memory               *float32                                                           `json:"memory,omitempty"`
+		Perimeter            *string                                                            `json:"perimeter,omitempty"`
+		Regions              *[]string                                                          `json:"regions,omitempty"`
+		Runtime              *string                                                            `json:"runtime,omitempty"`
+		SupportsCancellation *CreateDeployment200JSONResponseBody1FunctionsSupportsCancellation `json:"supportsCancellation,omitempty"`
+		Triggers             *[]CreateDeployment200JSONResponseBody_1_Functions_Triggers_Item   `json:"triggers,omitempty"`
+	} `json:"functions,omitempty"`
+	GitRepo   *CreateDeployment200JSONResponseBody_1_GitRepo   `json:"gitRepo,omitempty"`
+	GitSource *CreateDeployment200JSONResponseBody_1_GitSource `json:"gitSource,omitempty"`
+
+	// Id A string holding the unique ID of the deployment
+	//
+	// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
+	Id     string `json:"id"`
+	Images *struct {
+		ContentDispositionType *CreateDeployment200JSONResponseBody1ImagesContentDispositionType `json:"contentDispositionType,omitempty"`
+		ContentSecurityPolicy  *string                                                           `json:"contentSecurityPolicy,omitempty"`
+		DangerouslyAllowSVG    *CreateDeployment200JSONResponseBody1ImagesDangerouslyAllowSVG    `json:"dangerouslyAllowSVG,omitempty"`
+		Domains                *[]string                                                         `json:"domains,omitempty"`
+		Formats                *[]CreateDeployment200JSONResponseBody1ImagesFormats              `json:"formats,omitempty"`
+		LocalPatterns          *[]struct {
+			// Pathname Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any number of path segments.
+			Pathname *string `json:"pathname,omitempty"`
+
+			// Search Can be literal query string such as `?v=1` or empty string meaning no query string.
+			Search *string `json:"search,omitempty"`
+		} `json:"localPatterns,omitempty"`
+		MinimumCacheTTL *float32   `json:"minimumCacheTTL,omitempty"`
+		Qualities       *[]float32 `json:"qualities,omitempty"`
+		RemotePatterns  *[]struct {
+			// Hostname Can be literal or wildcard. Single `*` matches a single subdomain. Double `**` matches any number of subdomains.
+			Hostname string `json:"hostname"`
+
+			// Pathname Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any number of path segments.
+			Pathname *string `json:"pathname,omitempty"`
+
+			// Port Can be literal port such as `8080` or empty string meaning no port.
+			Port *string `json:"port,omitempty"`
+
+			// Protocol Must be `http` or `https`.
+			Protocol *CreateDeployment200JSONResponseBody1ImagesRemotePatternsProtocol `json:"protocol,omitempty"`
+
+			// Search Can be literal query string such as `?v=1` or empty string meaning no query string.
+			Search *string `json:"search,omitempty"`
+		} `json:"remotePatterns,omitempty"`
+		Sizes *[]float32 `json:"sizes,omitempty"`
+	} `json:"images,omitempty"`
+	InitReadyAt  *float32 `json:"initReadyAt,omitempty"`
+	InspectorUrl *string  `json:"inspectorUrl"`
+	Integrations *struct {
+		ClaimedAt   *float32 `json:"claimedAt,omitempty"`
+		CompletedAt *float32 `json:"completedAt,omitempty"`
+
+		// EnvVarWarning Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
+		EnvVarWarning *string                                                `json:"envVarWarning,omitempty"`
+		SkippedAt     *float32                                               `json:"skippedAt,omitempty"`
+		SkippedBy     *string                                                `json:"skippedBy,omitempty"`
+		StartedAt     float32                                                `json:"startedAt"`
+		Status        CreateDeployment200JSONResponseBody1IntegrationsStatus `json:"status"`
+	} `json:"integrations,omitempty"`
+	IsFirstBranchDeployment   *CreateDeployment200JSONResponseBody1IsFirstBranchDeployment  `json:"isFirstBranchDeployment,omitempty"`
+	IsInConcurrentBuildsQueue CreateDeployment200JSONResponseBody1IsInConcurrentBuildsQueue `json:"isInConcurrentBuildsQueue"`
+	IsInSystemBuildsQueue     CreateDeployment200JSONResponseBody1IsInSystemBuildsQueue     `json:"isInSystemBuildsQueue"`
+
+	// IsInstantStatic Whether this deployment completed through the instant static fast path.
+	IsInstantStatic *CreateDeployment200JSONResponseBody1IsInstantStatic `json:"isInstantStatic,omitempty"`
+	Lambdas         *[]struct {
+		CreatedAt  *float32 `json:"createdAt,omitempty"`
+		Entrypoint *string  `json:"entrypoint,omitempty"`
+		Id         string   `json:"id"`
+		Output     []struct {
+			FunctionName string `json:"functionName"`
+			Path         string `json:"path"`
+		} `json:"output"`
+		ReadyState   *CreateDeployment200JSONResponseBody1LambdasReadyState `json:"readyState,omitempty"`
+		ReadyStateAt *float32                                               `json:"readyStateAt,omitempty"`
+	} `json:"lambdas,omitempty"`
+
+	// ManualProvisioning Present when deployment was created with manual provisioning enabled, either explicitly or via the experimental BYOC git flow. The deployment stays in INITIALIZING until /continue is called.
+	ManualProvisioning *struct {
+		// CompletedAt Timestamp when manual provisioning completed
+		CompletedAt *float32 `json:"completedAt,omitempty"`
+
+		// State Current provisioning state
+		State CreateDeployment200JSONResponseBody1ManualProvisioningState `json:"state"`
+	} `json:"manualProvisioning,omitempty"`
+	Meta            map[string]string                                     `json:"meta"`
+	Microfrontends  *CreateDeployment200JSONResponseBody_1_Microfrontends `json:"microfrontends,omitempty"`
+	MonorepoManager *string                                               `json:"monorepoManager,omitempty"`
+
+	// Name The name of the project associated with the deployment at the time that the deployment was created
+	//
+	// Example: my-project
+	Name string `json:"name"`
+
+	// NodeVersion If set it overrides the `projectSettings.nodeVersion` for this deployment.
+	NodeVersion     *CreateDeployment200JSONResponseBody1NodeVersion `json:"nodeVersion,omitempty"`
+	OidcTokenClaims *struct {
+		Aud                 string    `json:"aud"`
+		CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
+		DeploymentId        *string   `json:"deployment_id,omitempty"`
+		Environment         string    `json:"environment"`
+		Iss                 string    `json:"iss"`
+		MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
+		Owner               string    `json:"owner"`
+		OwnerId             string    `json:"owner_id"`
+		Plan                *string   `json:"plan,omitempty"`
+		Project             string    `json:"project"`
+		ProjectId           string    `json:"project_id"`
+		ProjectTier         *string   `json:"project_tier,omitempty"`
+		Scope               string    `json:"scope"`
+		Sub                 string    `json:"sub"`
+	} `json:"oidcTokenClaims,omitempty"`
+	OomReport         *CreateDeployment200JSONResponseBody1OomReport `json:"oomReport,omitempty"`
+	OriginCacheRegion *string                                        `json:"originCacheRegion,omitempty"`
+	OwnerId           string                                         `json:"ownerId"`
+
+	// PassiveConnectConfigurationId Since November 2023 this field defines a Secure Compute network that will only be used to deploy passive lambdas to (as in passiveRegions)
+	PassiveConnectConfigurationId *string `json:"passiveConnectConfigurationId,omitempty"`
+
+	// PassiveRegions Since November 2023 this field defines a set of regions that we will deploy the lambda to passively Lambdas will be deployed to these regions but only invoked if all of the primary `regions` are marked as out of service
+	PassiveRegions *[]string                                `json:"passiveRegions,omitempty"`
+	Plan           CreateDeployment200JSONResponseBody1Plan `json:"plan"`
+
+	// Platform Metadata about the source platform that triggered the deployment. Allows us to map a deployment back to a platform (e.g. the chat that created it)
+	Platform *struct {
+		// Creator The user on the external platform who triggered the deployment.
+		Creator struct {
+			// Avatar URL of the platform user's avatar image.
+			Avatar *string `json:"avatar,omitempty"`
+
+			// Name Display name of the platform user.
+			Name string `json:"name"`
+		} `json:"creator"`
+
+		// Meta Arbitrary key-value metadata provided by the platform.
+		Meta *map[string]string `json:"meta,omitempty"`
+
+		// Origin Reference back to the entity on the platform that initiated the deployment.
+		Origin struct {
+			// Type Whether the value is an opaque identifier or a URL.
+			Type CreateDeployment200JSONResponseBody1PlatformOriginType `json:"type"`
+
+			// Value The identifier or URL pointing to the originating entity.
+			Value string `json:"value"`
+		} `json:"origin"`
+
+		// Source The external platform that created the deployment (e.g. its display name).
+		Source struct {
+			// Name Display name of the platform.
+			Name string `json:"name"`
+		} `json:"source"`
+	} `json:"platform,omitempty"`
+	Prebuilt *CreateDeployment200JSONResponseBody1Prebuilt `json:"prebuilt,omitempty"`
+
+	// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
+	//
+	// Example: false
+	PreviewCommentsEnabled *CreateDeployment200JSONResponseBody1PreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
+
+	// Project The public project information associated with the deployment.
+	Project *struct {
+		Framework *string `json:"framework,omitempty"`
+		Id        string  `json:"id"`
+		Name      string  `json:"name"`
+	} `json:"project,omitempty"`
+	ProjectId       string `json:"projectId"`
+	ProjectSettings struct {
+		BuildCommand                *string                                                         `json:"buildCommand,omitempty"`
+		CommandForIgnoringBuildStep *string                                                         `json:"commandForIgnoringBuildStep,omitempty"`
+		DevCommand                  *string                                                         `json:"devCommand,omitempty"`
+		Framework                   *CreateDeployment200JSONResponseBody1ProjectSettingsFramework   `json:"framework,omitempty"`
+		InstallCommand              *string                                                         `json:"installCommand,omitempty"`
+		NodeVersion                 *CreateDeployment200JSONResponseBody1ProjectSettingsNodeVersion `json:"nodeVersion,omitempty"`
+		OutputDirectory             *string                                                         `json:"outputDirectory,omitempty"`
+		SpeedInsights               *struct {
+			CanceledAt *float32 `json:"canceledAt,omitempty"`
+
+			// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
+			DataReceivedAt *float32                                                                 `json:"dataReceivedAt,omitempty"`
+			DisabledAt     *float32                                                                 `json:"disabledAt,omitempty"`
+			EnabledAt      *float32                                                                 `json:"enabledAt,omitempty"`
+			HasData        *CreateDeployment200JSONResponseBody1ProjectSettingsSpeedInsightsHasData `json:"hasData,omitempty"`
+			Id             string                                                                   `json:"id"`
+			PaidAt         *float32                                                                 `json:"paidAt,omitempty"`
+		} `json:"speedInsights,omitempty"`
+
+		// VercelFlags Vercel Flags activation metadata copied from the project at deployment creation.
+		VercelFlags *struct {
+			EnabledAt *float32 `json:"enabledAt,omitempty"`
+		} `json:"vercelFlags,omitempty"`
+		WebAnalytics *struct {
+			CanceledAt *float32                                                                `json:"canceledAt,omitempty"`
+			DisabledAt *float32                                                                `json:"disabledAt,omitempty"`
+			EnabledAt  *float32                                                                `json:"enabledAt,omitempty"`
+			HasData    *CreateDeployment200JSONResponseBody1ProjectSettingsWebAnalyticsHasData `json:"hasData,omitempty"`
+			Id         string                                                                  `json:"id"`
+		} `json:"webAnalytics,omitempty"`
+	} `json:"projectSettings"`
+
+	// Public A boolean representing if the deployment is public or not. By default this is `false`
+	//
+	// Example: false
+	Public CreateDeployment200JSONResponseBody1Public `json:"public"`
+	Ready  *float32                                   `json:"ready,omitempty"`
+
+	// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
+	//
+	// Example: READY
+	ReadyState       CreateDeployment200JSONResponseBody1ReadyState `json:"readyState"`
+	ReadyStateReason *string                                        `json:"readyStateReason,omitempty"`
+
+	// ReadySubstate The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
+	ReadySubstate *CreateDeployment200JSONResponseBody1ReadySubstate `json:"readySubstate,omitempty"`
+
+	// Regions The regions the deployment exists in
+	//
+	// Example: ["sfo1"]
+	Regions        []string `json:"regions"`
+	ResourceConfig *struct {
+		BuildMachine *CreateDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine `json:"buildMachine,omitempty"`
+	} `json:"resourceConfig,omitempty"`
+	Routes *[]CreateDeployment200JSONResponseBody_1_Routes_Item `json:"routes"`
+
+	// SeatBlock NSNB Blocked metadata
+	SeatBlock *struct {
+		// BlockCode The NSNB decision code for the seat block. TODO: We should consolidate block types.
+		BlockCode CreateDeployment200JSONResponseBody1SeatBlockBlockCode `json:"blockCode"`
+
+		// GitProvider The git provider type associated with gitUserId.
+		GitProvider *CreateDeployment200JSONResponseBody1SeatBlockGitProvider  `json:"gitProvider,omitempty"`
+		GitUserId   *CreateDeployment200JSONResponseBody_1_SeatBlock_GitUserId `json:"gitUserId,omitempty"`
+
+		// IsVerified Determines if the user was verified during the block. In the git integration case, the commit sender was the author.
+		IsVerified *CreateDeployment200JSONResponseBody1SeatBlockIsVerified `json:"isVerified,omitempty"`
+
+		// UserId The blocked vercel user ID.
+		UserId *string `json:"userId,omitempty"`
+	} `json:"seatBlock,omitempty"`
+
+	// Services Services detected during build from vercel.json experimentalServices or auto-detected from project structure. Used to inject service URLs as environment variables at runtime.
+	Services *[]CreateDeployment200JSONResponseBody_1_Services_Item `json:"services,omitempty"`
+
+	// SoftDeletedByRetention flag to indicate if the deployment was deleted by retention policy
+	//
+	// Example: true
+	SoftDeletedByRetention *CreateDeployment200JSONResponseBody1SoftDeletedByRetention `json:"softDeletedByRetention,omitempty"`
+
+	// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+	//
+	// Example: cli
+	Source *CreateDeployment200JSONResponseBody1Source `json:"source,omitempty"`
+	Status CreateDeployment200JSONResponseBody1Status  `json:"status"`
+
+	// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
+	Target *CreateDeployment200JSONResponseBody1Target `json:"target,omitempty"`
+
+	// Team The team that owns the deployment if any
+	Team *struct {
+		Avatar *string `json:"avatar,omitempty"`
+		Id     string  `json:"id"`
+		Name   string  `json:"name"`
+		Slug   string  `json:"slug"`
+	} `json:"team,omitempty"`
+	Type CreateDeployment200JSONResponseBody1Type `json:"type"`
+
+	// UndeletedAt A number containing the date when the deployment was undeleted at milliseconds
+	//
+	// Example: 1540257589405
+	UndeletedAt *float32 `json:"undeletedAt,omitempty"`
+
+	// Url A string with the unique URL of the deployment
+	//
+	// Example: my-instant-deployment-3ij3cxz9qr.now.sh
+	Url string `json:"url"`
+
+	// UserAliases An array of domains that were provided by the user when creating the Deployment.
+	//
+	// Example: ["sub1.example.com","sub2.example.com"]
+	UserAliases *[]string `json:"userAliases,omitempty"`
+
+	// UserConfiguredDeploymentId Since January 2025 User-configured deployment ID for skew protection with pre-built deployments. This is set when users configure a custom deploymentId in their next.config.js file. This allows Next.js to use skew protection even when deployments are pre-built outside of Vercel's build system.
+	//
+	// Example: abc123
+	UserConfiguredDeploymentId *string `json:"userConfiguredDeploymentId,omitempty"`
+
+	// Version The platform version that was used to create the deployment.
+	//
+	// Example: 2
+	Version CreateDeployment200JSONResponseBody1Version `json:"version"`
+}
+
 // CreateDeployment200JSONResponseBody1AliasAssigned defines parameters for CreateDeployment.
 type CreateDeployment200JSONResponseBody1AliasAssigned bool
 
@@ -11557,7 +12424,9 @@ type ListNamedSandboxesParamsTags1 = []string
 
 // CreateSandboxesV2JSONBody defines parameters for CreateSandboxesV2.
 type CreateSandboxesV2JSONBody struct {
-	// Architecture Example: arm64
+	// Architecture The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.
+	//
+	// Example: arm64
 	Architecture *CreateSandboxesV2JSONBodyArchitecture `json:"architecture,omitempty"`
 
 	// Credentials Managed credentials to provision for the sandbox.
@@ -14750,7 +15619,9 @@ type ListUserEventsParams struct {
 
 // CreateSandboxesV3JSONBody defines parameters for CreateSandboxesV3.
 type CreateSandboxesV3JSONBody struct {
-	// Architecture Example: arm64
+	// Architecture The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.
+	//
+	// Example: arm64
 	Architecture *CreateSandboxesV3JSONBodyArchitecture `json:"architecture,omitempty"`
 
 	// Credentials Managed credentials to provision for the sandbox.
@@ -15907,7 +16778,9 @@ type GetAlias200JSONResponseBodyRedirectStatusCode float32
 
 // CreateSandboxesV4JSONBody defines parameters for CreateSandboxesV4.
 type CreateSandboxesV4JSONBody struct {
-	// Architecture Example: arm64
+	// Architecture The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.
+	//
+	// Example: arm64
 	Architecture *CreateSandboxesV4JSONBodyArchitecture `json:"architecture,omitempty"`
 
 	// Credentials Managed credentials to provision for the sandbox.
@@ -19137,881 +20010,3 @@ type GetProject200JSONResponseBodyTargetsConnectBuildsEnabled bool
 
 // GetProject200JSONResponseBodyTargetsForced defines parameters for GetProject.
 type GetProject200JSONResponseBodyTargetsForced bool
-
-// GetProject200JSONResponseBodyTargetsPlan defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsPlan string
-
-// GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsPreviewCommentsEnabled bool
-
-// GetProject200JSONResponseBodyTargetsPrivate defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsPrivate bool
-
-// GetProject200JSONResponseBodyTargetsReadyState defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsReadyState string
-
-// GetProject200JSONResponseBodyTargetsReadySubstate defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsReadySubstate string
-
-// GetProject200JSONResponseBodyTargetsType defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsType string
-
-// GetProject200JSONResponseBodyTargetsWithCache defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsWithCache bool
-
-// GetProject200JSONResponseBodyTier defines parameters for GetProject.
-type GetProject200JSONResponseBodyTier string
-
-// GetProject200JSONResponseBodyTracingSamplingRulesDestination defines parameters for GetProject.
-type GetProject200JSONResponseBodyTracingSamplingRulesDestination string
-
-// GetProject200JSONResponseBodyTracingSamplingRulesEnv defines parameters for GetProject.
-type GetProject200JSONResponseBodyTracingSamplingRulesEnv string
-
-// GetProject200JSONResponseBodyTrustedIps0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps0 struct {
-	Addresses []struct {
-		Note  *string `json:"note,omitempty"`
-		Value string  `json:"value"`
-	} `json:"addresses"`
-	DeploymentType GetProject200JSONResponseBodyTrustedIps0DeploymentType `json:"deploymentType"`
-	ProtectionMode GetProject200JSONResponseBodyTrustedIps0ProtectionMode `json:"protectionMode"`
-}
-
-// GetProject200JSONResponseBodyTrustedIps0DeploymentType defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps0DeploymentType string
-
-// GetProject200JSONResponseBodyTrustedIps0ProtectionMode defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps0ProtectionMode string
-
-// GetProject200JSONResponseBodyTrustedIps1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps1 struct {
-	DeploymentType GetProject200JSONResponseBodyTrustedIps1DeploymentType `json:"deploymentType"`
-}
-
-// GetProject200JSONResponseBodyTrustedIps1DeploymentType defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedIps1DeploymentType string
-
-// GetProject200JSONResponseBody_TrustedIps defines parameters for GetProject.
-type GetProject200JSONResponseBody_TrustedIps struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesEnableVercelCiSameRepository bool
-
-// GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0 struct {
-	Preset *GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset `json:"preset,omitempty"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs []string `json:"slugs"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo0Preset string
-
-// GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1 struct {
-	Preset GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset `json:"preset"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs *[]string `json:"slugs,omitempty"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesOidcProvidersTo1Preset string
-
-// GetProject200JSONResponseBody_TrustedSources_OidcProviders_To defines parameters for GetProject.
-type GetProject200JSONResponseBody_TrustedSources_OidcProviders_To struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0 struct {
-	Preset *GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset `json:"preset,omitempty"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs []string `json:"slugs"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom0Preset string
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1 struct {
-	Preset GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset `json:"preset"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs *[]string `json:"slugs,omitempty"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowFrom1Preset string
-
-// GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From defines parameters for GetProject.
-type GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_From struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 struct {
-	Preset *GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset `json:"preset,omitempty"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs []string `json:"slugs"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0Preset string
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1 struct {
-	Preset GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset `json:"preset"`
-
-	// Slugs System environment slugs (`production`, `preview`) and/or custom environment slugs defined on the referenced project.
-	Slugs *[]string `json:"slugs,omitempty"`
-}
-
-// GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset defines parameters for GetProject.
-type GetProject200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo1Preset string
-
-// GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To defines parameters for GetProject.
-type GetProject200JSONResponseBody_TrustedSources_Projects_CustomAllow_To struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyUsageStatusKind defines parameters for GetProject.
-type GetProject200JSONResponseBodyUsageStatusKind string
-
-// GetProject200JSONResponseBodyUsageStatusTeamThrottled defines parameters for GetProject.
-type GetProject200JSONResponseBodyUsageStatusTeamThrottled bool
-
-// GetProject200JSONResponseBodyUsageStatusThrottled defines parameters for GetProject.
-type GetProject200JSONResponseBodyUsageStatusThrottled bool
-
-// GetProject200JSONResponseBodyV0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyV0 bool
-
-// GetProject200JSONResponseBodyV0Created defines parameters for GetProject.
-type GetProject200JSONResponseBodyV0Created bool
-
-// GetProject200JSONResponseBodyWebAnalyticsHasData defines parameters for GetProject.
-type GetProject200JSONResponseBodyWebAnalyticsHasData bool
-
-// UpdateProjectJSONBody defines parameters for UpdateProject.
-type UpdateProjectJSONBody struct {
-	AutoAssignCustomDomains          *bool   `json:"autoAssignCustomDomains,omitempty"`
-	AutoAssignCustomDomainsUpdatedBy *string `json:"autoAssignCustomDomainsUpdatedBy,omitempty"`
-
-	// AutoExposeSystemEnvs Specifies if Vercel adds System Environment Variables to builds and deployments of the project. A new project starts with `true`.
-	AutoExposeSystemEnvs *bool `json:"autoExposeSystemEnvs,omitempty"`
-
-	// BuildCommand The build command for this project. When `null` is used this value will be automatically detected
-	BuildCommand                *string `json:"buildCommand,omitempty"`
-	CommandForIgnoringBuildStep *string `json:"commandForIgnoringBuildStep,omitempty"`
-
-	// ConnectConfigurations The list of connections from project environments to dedicated Secure Compute networks. Shared networks must be managed through the shared-connect-links endpoint.
-	ConnectConfigurations *[]struct {
-		// BuildsEnabled Flag saying if project builds should use Secure Compute
-		BuildsEnabled bool `json:"buildsEnabled"`
-
-		// ConnectConfigurationId The ID of the Secure Compute network
-		ConnectConfigurationId string `json:"connectConfigurationId"`
-
-		// EnvId The ID of the environment
-		EnvId string `json:"envId"`
-
-		// Passive Whether the configuration should be passive, meaning builds will not run there and only passive Serverless Functions will be deployed
-		Passive bool `json:"passive"`
-	} `json:"connectConfigurations,omitempty"`
-
-	// CustomerSupportCodeVisibility Specifies whether customer support can see git source for a deployment
-	CustomerSupportCodeVisibility *bool                                   `json:"customerSupportCodeVisibility,omitempty"`
-	DeploymentPolicy              *UpdateProjectJSONBody_DeploymentPolicy `json:"deploymentPolicy,omitempty"`
-
-	// DevCommand The dev command for this project. When `null` is used this value will be automatically detected
-	DevCommand       *string `json:"devCommand,omitempty"`
-	DirectoryListing *bool   `json:"directoryListing,omitempty"`
-
-	// DismissedToasts An array of objects representing a Dismissed Toast in regards to a Project. Objects are either merged with existing toasts (on key match), or added to the `dimissedToasts` array.`
-	DismissedToasts *[]struct {
-		// Action Whether the toast was dismissed, the action was accepted, or the dismissal with this key should be removed
-		Action interface{} `json:"action"`
-
-		// DismissedAt unix timestamp representing the time the toast was dimissed
-		DismissedAt float32 `json:"dismissedAt"`
-
-		// Key unique identifier for the dismissed toast
-		Key   string                                      `json:"key"`
-		Value UpdateProjectJSONBody_DismissedToasts_Value `json:"value"`
-	} `json:"dismissedToasts,omitempty"`
-
-	// EnableAffectedProjectsDeployments Opt-in to skip deployments when there are no changes to the root directory and its dependencies
-	EnableAffectedProjectsDeployments *bool `json:"enableAffectedProjectsDeployments,omitempty"`
-
-	// EnableExternalRewriteCaching Specifies whether external rewrite caching is enabled for this project.
-	EnableExternalRewriteCaching *bool `json:"enableExternalRewriteCaching,omitempty"`
-
-	// EnablePreviewFeedback Opt-in to preview toolbar on the project level
-	EnablePreviewFeedback *bool `json:"enablePreviewFeedback,omitempty"`
-
-	// EnableProductionFeedback Opt-in to production toolbar on the project level
-	EnableProductionFeedback *bool `json:"enableProductionFeedback,omitempty"`
-
-	// Framework The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the "Other" preset and Vercel does not detect the framework.
-	Framework *UpdateProjectJSONBodyFramework `json:"framework,omitempty"`
-
-	// GitComments Opt-in to Git pull request and commit comments on the project level. Replaces `github.silent`.
-	GitComments *struct {
-		// OnCommit Whether or not Vercel should comment on commits
-		OnCommit bool `json:"onCommit"`
-
-		// OnPullRequest Whether or not Vercel should comment on pull requests
-		OnPullRequest bool `json:"onPullRequest"`
-	} `json:"gitComments,omitempty"`
-
-	// GitForkProtection Specifies whether PRs from Git forks should require a team member's authorization before it can be deployed
-	GitForkProtection *bool `json:"gitForkProtection,omitempty"`
-
-	// GitLFS Specifies whether Git LFS is enabled for this project.
-	GitLFS *bool `json:"gitLFS,omitempty"`
-
-	// GitProviderOptions Miscellaneous options related to how this projects interacts with the linked git source.
-	GitProviderOptions *struct {
-		// CreateDeployments Whether or not Vercel should automatically create GitHub deployments
-		CreateDeployments *UpdateProjectJSONBodyGitProviderOptionsCreateDeployments `json:"createDeployments,omitempty"`
-
-		// DisableRepositoryDispatchEvents Whether Vercel should not automatically create GitHub repository-dispatch events on deployment events.
-		DisableRepositoryDispatchEvents *bool `json:"disableRepositoryDispatchEvents,omitempty"`
-
-		// GitCommitStatus Whether Vercel should post git commit statuses for this project.
-		GitCommitStatus *bool `json:"gitCommitStatus,omitempty"`
-
-		// RequireVerifiedCommits Whether the project requires commits to be signed & verified before deployments will be created. `true` enables, `false` disables (explicit override of the team setting), `null` clears the override to inherit from the team setting.
-		RequireVerifiedCommits *bool `json:"requireVerifiedCommits,omitempty"`
-	} `json:"gitProviderOptions,omitempty"`
-
-	// InstallCommand The install command for this project. When `null` is used this value will be automatically detected
-	InstallCommand *string `json:"installCommand,omitempty"`
-
-	// Name The desired name for the project
-	//
-	// Example: a-project-name
-	Name        *string                           `json:"name,omitempty"`
-	NodeVersion *UpdateProjectJSONBodyNodeVersion `json:"nodeVersion,omitempty"`
-
-	// OidcTokenConfig OpenID Connect JSON Web Token generation configuration.
-	OidcTokenConfig *struct {
-		// Enabled Whether or not to generate OpenID Connect JSON Web Tokens.
-		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-		Enabled *bool `json:"enabled,omitempty"`
-
-		// IssuerMode team: `https://oidc.vercel.com/[team_slug]` global: `https://oidc.vercel.com`
-		IssuerMode *UpdateProjectJSONBodyOidcTokenConfigIssuerMode `json:"issuerMode,omitempty"`
-	} `json:"oidcTokenConfig,omitempty"`
-
-	// OptionsAllowlist Specify a list of paths that should not be protected by Deployment Protection to enable Cors preflight requests
-	OptionsAllowlist *struct {
-		Paths []struct {
-			// Value The regex path that should not be protected by Deployment Protection
-			Value string `json:"value"`
-		} `json:"paths"`
-	} `json:"optionsAllowlist,omitempty"`
-
-	// OutputDirectory The output directory of the project. When `null` is used this value will be automatically detected
-	OutputDirectory *string `json:"outputDirectory,omitempty"`
-
-	// Passport Passport configuration for the project.
-	Passport *struct {
-		ConnectorId    string                                       `json:"connectorId"`
-		DeploymentType *UpdateProjectJSONBodyPassportDeploymentType `json:"deploymentType,omitempty"`
-	} `json:"passport,omitempty"`
-
-	// PasswordProtection Allows to protect project deployments with a password
-	PasswordProtection *struct {
-		// DeploymentType Specify if the password will apply to every Deployment Target or just Preview
-		DeploymentType UpdateProjectJSONBodyPasswordProtectionDeploymentType `json:"deploymentType"`
-
-		// Password The password that will be used to protect Project Deployments
-		Password *string `json:"password,omitempty"`
-	} `json:"passwordProtection,omitempty"`
-
-	// PreviewDeploymentSuffix Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.
-	PreviewDeploymentSuffix *string `json:"previewDeploymentSuffix,omitempty"`
-
-	// PreviewDeploymentsDisabled Specifies whether preview deployments are disabled for this project.
-	PreviewDeploymentsDisabled *bool `json:"previewDeploymentsDisabled,omitempty"`
-
-	// ProtectedSourcemaps Specifies whether sourcemaps are protected and require authentication to access.
-	ProtectedSourcemaps *bool `json:"protectedSourcemaps,omitempty"`
-
-	// PublicSource Deprecated. Accepted for backwards compatibility but ignored.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	PublicSource *bool `json:"publicSource,omitempty"`
-
-	// ResourceConfig Specifies resource override configuration for the project
-	ResourceConfig *struct {
-		BuildMachine *struct {
-			Architecture *UpdateProjectJSONBodyResourceConfigBuildMachineArchitecture `json:"architecture,omitempty"`
-		} `json:"buildMachine,omitempty"`
-		BuildMachineElasticLastUpdated *float32    `json:"buildMachineElasticLastUpdated,omitempty"`
-		BuildMachineElasticReason      interface{} `json:"buildMachineElasticReason,omitempty"`
-		BuildMachineElasticTransition  *struct {
-			AlgorithmVersion string                                                                    `json:"algorithmVersion"`
-			At               float32                                                                   `json:"at"`
-			Direction        UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection `json:"direction"`
-		} `json:"buildMachineElasticTransition,omitempty"`
-		BuildMachineSelection *UpdateProjectJSONBodyResourceConfigBuildMachineSelection `json:"buildMachineSelection,omitempty"`
-		BuildMachineType      interface{}                                               `json:"buildMachineType,omitempty"`
-		BuildQueue            *struct {
-			Configuration *UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-		} `json:"buildQueue,omitempty"`
-		ElasticConcurrencyEnabled *bool       `json:"elasticConcurrencyEnabled,omitempty"`
-		EnableFunctionsBeta       *bool       `json:"enableFunctionsBeta,omitempty"`
-		Fluid                     *bool       `json:"fluid,omitempty"`
-		FunctionDefaultMemoryType interface{} `json:"functionDefaultMemoryType,omitempty"`
-
-		// FunctionDefaultRegions The regions to deploy Vercel Functions to for this project
-		FunctionDefaultRegions *[]string `json:"functionDefaultRegions,omitempty"`
-		FunctionDefaultTimeout *float32  `json:"functionDefaultTimeout,omitempty"`
-
-		// FunctionZeroConfigFailover Specifies whether Zero Config Failover is enabled for this project.
-		FunctionZeroConfigFailover *UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover `json:"functionZeroConfigFailover,omitempty"`
-		IsNSNBDisabled             *bool                                                            `json:"isNSNBDisabled,omitempty"`
-	} `json:"resourceConfig,omitempty"`
-
-	// RootDirectory The name of a directory or relative path to the source code of your project. When `null` is used it will default to the project root
-	RootDirectory *string `json:"rootDirectory,omitempty"`
-
-	// Sandbox Specifies the default region and failover regions for sandboxes created in the project
-	Sandbox *struct {
-		// FailoverRegions The regions sandboxes in this project fall back to when they cannot be created in `region`.
-		//
-		// Example: ["sfo1","cle1"]
-		FailoverRegions *[]interface{} `json:"failoverRegions,omitempty"`
-
-		// Region The Vercel region sandboxes in this project are created in by default.
-		//
-		// Example: iad1
-		Region interface{} `json:"region,omitempty"`
-	} `json:"sandbox,omitempty"`
-
-	// ServerlessFunctionRegion The region to deploy Serverless Functions in this project
-	ServerlessFunctionRegion *string `json:"serverlessFunctionRegion,omitempty"`
-
-	// ServerlessFunctionZeroConfigFailover Specifies whether Zero Config Failover is enabled for this project.
-	ServerlessFunctionZeroConfigFailover *UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover `json:"serverlessFunctionZeroConfigFailover,omitempty"`
-
-	// SkewProtectionAllowedDomains Cross-site domains allowed to fetch skew-protected assets (hostnames, optionally with leading wildcard like *.example.com).
-	SkewProtectionAllowedDomains *[]string `json:"skewProtectionAllowedDomains,omitempty"`
-
-	// SkewProtectionBoundaryAt Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match "createdAt" fields.
-	SkewProtectionBoundaryAt *int `json:"skewProtectionBoundaryAt,omitempty"`
-
-	// SkewProtectionMaxAge Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match "revalidate" fields.
-	SkewProtectionMaxAge *int `json:"skewProtectionMaxAge,omitempty"`
-
-	// SkipGitConnectDuringLink Opts-out of the message prompting a CLI user to connect a Git repository in `vercel link`.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	SkipGitConnectDuringLink *bool `json:"skipGitConnectDuringLink,omitempty"`
-
-	// SourceFilesOutsideRootDirectory Indicates if there are source files outside of the root directory
-	SourceFilesOutsideRootDirectory *bool `json:"sourceFilesOutsideRootDirectory,omitempty"`
-
-	// SsoProtection Ensures visitors to your Preview Deployments are logged into Vercel and have a minimum of Viewer access on your team
-	SsoProtection *struct {
-		// DeploymentType Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment Target or just Preview
-		DeploymentType UpdateProjectJSONBodySsoProtectionDeploymentType `json:"deploymentType"`
-	} `json:"ssoProtection,omitempty"`
-
-	// StaticIps Manage Static IPs for this project
-	StaticIps *struct {
-		// Enabled Opt-in to Static IPs for this project
-		Enabled bool `json:"enabled"`
-	} `json:"staticIps,omitempty"`
-
-	// Tracing Tracing configuration for this project
-	Tracing *struct {
-		// Domains Comma-separated list of drain endpoint domains
-		Domains *string `json:"domains,omitempty"`
-
-		// IgnorePaths Paths to ignore for tracing
-		IgnorePaths *[]string `json:"ignorePaths,omitempty"`
-
-		// SamplingRules Sampling rules for trace collection
-		SamplingRules *[]struct {
-			// Destination Tracing destination this rule applies to. Derived server-side when project tracing is computed; accepted here so a computed config can round-trip through this endpoint.
-			Destination *UpdateProjectJSONBodyTracingSamplingRulesDestination `json:"destination,omitempty"`
-
-			// Env Environment to apply sampling to
-			Env *UpdateProjectJSONBodyTracingSamplingRulesEnv `json:"env,omitempty"`
-
-			// Rate Sampling rate from 0 to 1
-			Rate float32 `json:"rate"`
-
-			// RequestPath Request path prefix to apply the sampling rule to
-			RequestPath *string `json:"requestPath,omitempty"`
-		} `json:"samplingRules,omitempty"`
-	} `json:"tracing,omitempty"`
-
-	// TrustedIps Restricts access to deployments based on the incoming request IP address
-	TrustedIps *struct {
-		Addresses []struct {
-			// Note An optional note explaining what the IP address or subnet is used for
-			Note *string `json:"note,omitempty"`
-
-			// Value The IP addresses that are allowlisted. Supports IPv4 addresses and CIDR notations. IPv6 is not supported
-			Value string `json:"value"`
-		} `json:"addresses"`
-
-		// DeploymentType Specify if the Trusted IPs will apply to every Deployment Target or just Preview
-		DeploymentType UpdateProjectJSONBodyTrustedIpsDeploymentType `json:"deploymentType"`
-	} `json:"trustedIps,omitempty"`
-
-	// TrustedSources Deprecated. Use `PATCH /v1/projects/{idOrName}/trusted-sources` instead.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	TrustedSources *struct {
-		// EnableVercelCiSameRepository Allow same-team Vercel CI access to preview and production deployments built from the same repository as the CI run. The deployment source repository, not the current project repository link, is authoritative. Defaults to enabled when not stored. Omitting this field preserves its stored value, including when trustedSources is cleared. Set true explicitly to re-enable.
-		EnableVercelCiSameRepository *bool `json:"enableVercelCiSameRepository,omitempty"`
-		OidcProviders                *map[string][]struct {
-			Claims map[string][]string `json:"claims"`
-
-			// Label The label or description of the trusted source
-			Label *string `json:"label,omitempty"`
-
-			// To A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
-			To UpdateProjectJSONBody_TrustedSources_OidcProviders_To `json:"to"`
-		} `json:"oidcProviders,omitempty"`
-		Projects *map[string]struct {
-			// CustomAllow Optional overrides for the default same-env-by-slug matching. An empty array denies all access and is only allowed for the current project.
-			CustomAllow *[]struct {
-				// From A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
-				From UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From `json:"from"`
-
-				// To A set of environments, expressed as explicit slugs, a named preset, or both. At least one of `slugs` or `preset` must be set.
-				To UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To `json:"to"`
-			} `json:"customAllow,omitempty"`
-
-			// Label The label or description of the trusted source
-			Label *string `json:"label,omitempty"`
-		} `json:"projects,omitempty"`
-	} `json:"trustedSources,omitempty"`
-}
-
-// UpdateProjectParams defines parameters for UpdateProject.
-type UpdateProjectParams struct {
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0 struct {
-	DeploymentSources *UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources `json:"deploymentSources,omitempty"`
-	GitSources        *UpdateProjectJSONBody_DeploymentPolicy_0_GitSources        `json:"gitSources,omitempty"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0 = []struct {
-	Enabled      bool                                                                             `json:"enabled"`
-	Environments []UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources_0_Environments_Item `json:"environments"`
-	Sources      []UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources                `json:"sources"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0 struct {
-	Target UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target `json:"target"`
-	Type   UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type   `json:"type"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Target string
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments0Type string
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1 struct {
-	EnvironmentId string                                                                    `json:"environmentId"`
-	Type          UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type `json:"type"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Environments1Type string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources_0_Environments_Item defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources_0_Environments_Item struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources0Sources string
-
-// UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0DeploymentSources1 = string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_DeploymentSources struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0 = []struct {
-	Enabled      bool                                                                      `json:"enabled"`
-	Environments []UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Environments_Item `json:"environments"`
-	Sources      []UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Sources_Item      `json:"sources"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0 struct {
-	Target UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target `json:"target"`
-	Type   UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type   `json:"type"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Target string
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments0Type string
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1 struct {
-	EnvironmentId string                                                             `json:"environmentId"`
-	Type          UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type `json:"type"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Environments1Type string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Environments_Item defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Environments_Item struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0 struct {
-	Org      string                                                            `json:"org"`
-	Provider UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider `json:"provider"`
-	Repo     *string                                                           `json:"repo,omitempty"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources0Provider string
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1 struct {
-	Namespace string                                                            `json:"namespace"`
-	Project   *string                                                           `json:"project,omitempty"`
-	Provider  UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider `json:"provider"`
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources0Sources1Provider string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Sources_Item defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_GitSources_0_Sources_Item struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy0GitSources1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy0GitSources1 = string
-
-// UpdateProjectJSONBody_DeploymentPolicy_0_GitSources defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy_0_GitSources struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDeploymentPolicy1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDeploymentPolicy1 = string
-
-// UpdateProjectJSONBody_DeploymentPolicy defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DeploymentPolicy struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDismissedToastsValue0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue0 = string
-
-// UpdateProjectJSONBodyDismissedToastsValue1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue1 = string
-
-// UpdateProjectJSONBodyDismissedToastsValue2 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue2 = bool
-
-// UpdateProjectJSONBodyDismissedToastsValue3 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue3 = float32
-
-// UpdateProjectJSONBodyDismissedToastsValue4 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4 struct {
-	CurrentValue  UpdateProjectJSONBody_DismissedToasts_Value_4_CurrentValue  `json:"currentValue"`
-	PreviousValue UpdateProjectJSONBody_DismissedToasts_Value_4_PreviousValue `json:"previousValue"`
-}
-
-// UpdateProjectJSONBodyDismissedToastsValue4CurrentValue0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4CurrentValue0 = float32
-
-// UpdateProjectJSONBodyDismissedToastsValue4CurrentValue1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4CurrentValue1 = bool
-
-// UpdateProjectJSONBodyDismissedToastsValue4CurrentValue2 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4CurrentValue2 = string
-
-// UpdateProjectJSONBody_DismissedToasts_Value_4_CurrentValue defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DismissedToasts_Value_4_CurrentValue struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyDismissedToastsValue4PreviousValue0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4PreviousValue0 = float32
-
-// UpdateProjectJSONBodyDismissedToastsValue4PreviousValue1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4PreviousValue1 = bool
-
-// UpdateProjectJSONBodyDismissedToastsValue4PreviousValue2 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyDismissedToastsValue4PreviousValue2 = string
-
-// UpdateProjectJSONBody_DismissedToasts_Value_4_PreviousValue defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DismissedToasts_Value_4_PreviousValue struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBody_DismissedToasts_Value defines parameters for UpdateProject.
-type UpdateProjectJSONBody_DismissedToasts_Value struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyFramework defines parameters for UpdateProject.
-type UpdateProjectJSONBodyFramework string
-
-// UpdateProjectJSONBodyGitProviderOptionsCreateDeployments defines parameters for UpdateProject.
-type UpdateProjectJSONBodyGitProviderOptionsCreateDeployments string
-
-// UpdateProjectJSONBodyNodeVersion defines parameters for UpdateProject.
-type UpdateProjectJSONBodyNodeVersion string
-
-// UpdateProjectJSONBodyOidcTokenConfigIssuerMode defines parameters for UpdateProject.
-type UpdateProjectJSONBodyOidcTokenConfigIssuerMode string
-
-// UpdateProjectJSONBodyPassportDeploymentType defines parameters for UpdateProject.
-type UpdateProjectJSONBodyPassportDeploymentType string
-
-// UpdateProjectJSONBodyPasswordProtectionDeploymentType defines parameters for UpdateProject.
-type UpdateProjectJSONBodyPasswordProtectionDeploymentType string
-
-// UpdateProjectJSONBodyResourceConfigBuildMachineArchitecture defines parameters for UpdateProject.
-type UpdateProjectJSONBodyResourceConfigBuildMachineArchitecture string
-
-// UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection defines parameters for UpdateProject.
-type UpdateProjectJSONBodyResourceConfigBuildMachineElasticTransitionDirection string
-
-// UpdateProjectJSONBodyResourceConfigBuildMachineSelection defines parameters for UpdateProject.
-type UpdateProjectJSONBodyResourceConfigBuildMachineSelection string
-
-// UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration defines parameters for UpdateProject.
-type UpdateProjectJSONBodyResourceConfigBuildQueueConfiguration string
-
-// UpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyResourceConfigFunctionZeroConfigFailover0 = bool
-
-// UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover defines parameters for UpdateProject.
-type UpdateProjectJSONBody_ResourceConfig_FunctionZeroConfigFailover struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyServerlessFunctionZeroConfigFailover0 = bool
-
-// UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover defines parameters for UpdateProject.
-type UpdateProjectJSONBody_ServerlessFunctionZeroConfigFailover struct {
-	union json.RawMessage
-}
-
-// UpdateProjectJSONBodySsoProtectionDeploymentType defines parameters for UpdateProject.
-type UpdateProjectJSONBodySsoProtectionDeploymentType string
-
-// UpdateProjectJSONBodyTracingSamplingRulesDestination defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTracingSamplingRulesDestination string
-
-// UpdateProjectJSONBodyTracingSamplingRulesEnv defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTracingSamplingRulesEnv string
-
-// UpdateProjectJSONBodyTrustedIpsDeploymentType defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedIpsDeploymentType string
-
-// UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset string
-
-// UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo0 = interface{}
-
-// UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesOidcProvidersTo1 = interface{}
-
-// UpdateProjectJSONBody_TrustedSources_OidcProviders_To defines parameters for UpdateProject.
-type UpdateProjectJSONBody_TrustedSources_OidcProviders_To struct {
-	Preset *UpdateProjectJSONBodyTrustedSourcesOidcProvidersToPreset `json:"preset,omitempty"`
-	Slugs  *[]string                                                 `json:"slugs,omitempty"`
-	union  json.RawMessage
-}
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFromPreset defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFromPreset string
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom0 = interface{}
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFrom1 = interface{}
-
-// UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From defines parameters for UpdateProject.
-type UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_From struct {
-	Preset *UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowFromPreset `json:"preset,omitempty"`
-	Slugs  *[]string                                                         `json:"slugs,omitempty"`
-	union  json.RawMessage
-}
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowToPreset defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowToPreset string
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo0 = interface{}
-
-// UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1 defines parameters for UpdateProject.
-type UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowTo1 = interface{}
-
-// UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To defines parameters for UpdateProject.
-type UpdateProjectJSONBody_TrustedSources_Projects_CustomAllow_To struct {
-	Preset *UpdateProjectJSONBodyTrustedSourcesProjectsCustomAllowToPreset `json:"preset,omitempty"`
-	Slugs  *[]string                                                       `json:"slugs,omitempty"`
-	union  json.RawMessage
-}
-
-// UpdateProject200JSONResponseBodyAliasConfiguredBy defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasConfiguredBy string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned0 = float32
-
-// UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentAliasAssigned1 bool
-
-// UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBody_Alias_Deployment_AliasAssigned struct {
-	union json.RawMessage
-}
-
-// UpdateProject200JSONResponseBodyAliasDeploymentBranchMatcherType defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentBranchMatcherType string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentChecksConclusion defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentChecksConclusion string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentChecksState defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentChecksState string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentConnectBuildsEnabled defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentConnectBuildsEnabled bool
-
-// UpdateProject200JSONResponseBodyAliasDeploymentForced defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentForced bool
-
-// UpdateProject200JSONResponseBodyAliasDeploymentPlan defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentPlan string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentPreviewCommentsEnabled bool
-
-// UpdateProject200JSONResponseBodyAliasDeploymentPrivate defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentPrivate bool
-
-// UpdateProject200JSONResponseBodyAliasDeploymentReadyState defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentReadyState string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentReadySubstate defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentReadySubstate string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentType defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentType string
-
-// UpdateProject200JSONResponseBodyAliasDeploymentWithCache defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasDeploymentWithCache bool
-
-// UpdateProject200JSONResponseBodyAliasEnvironment defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasEnvironment string
-
-// UpdateProject200JSONResponseBodyAliasRedirectStatusCode defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasRedirectStatusCode float32
-
-// UpdateProject200JSONResponseBodyAliasTarget defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAliasTarget string
-
-// UpdateProject200JSONResponseBodyAppliedCve55182Migration defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAppliedCve55182Migration bool
-
-// UpdateProject200JSONResponseBodyAutoAssignCustomDomains defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAutoAssignCustomDomains bool
-
-// UpdateProject200JSONResponseBodyAutoExposeSystemEnvs defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyAutoExposeSystemEnvs bool
-
-// UpdateProject200JSONResponseBodyBlobsIsDefaultApp defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyBlobsIsDefaultApp bool
-
-// UpdateProject200JSONResponseBodyConnectBuildsEnabled defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectBuildsEnabled bool
-
-// UpdateProject200JSONResponseBodyConnectConfigurationsBuildsEnabled defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectConfigurationsBuildsEnabled bool
-
-// UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectConfigurationsEnvId0 = string
-
-// UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectConfigurationsEnvId1 string
-
-// UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBody_ConnectConfigurations_EnvId struct {
-	union json.RawMessage
-}
-
-// UpdateProject200JSONResponseBodyConnectConfigurationsPassive defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyConnectConfigurationsPassive bool
-
-// UpdateProject200JSONResponseBodyCreator0 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0 struct {
-	Type UpdateProject200JSONResponseBodyCreator0Type `json:"type"`
-	User struct {
-		Id string `json:"id"`
-	} `json:"user"`
-	Via *UpdateProject200JSONResponseBody_Creator_0_Via `json:"via"`
-}
-
-// UpdateProject200JSONResponseBodyCreator0Type defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0Type string
-
-// UpdateProject200JSONResponseBodyCreator0Via0 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0Via0 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type UpdateProject200JSONResponseBodyCreator0Via0Type `json:"type"`
-}
-
-// UpdateProject200JSONResponseBodyCreator0Via0Type defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0Via0Type string
-
-// UpdateProject200JSONResponseBodyCreator0Via1 defines parameters for UpdateProject.
-type UpdateProject200JSONResponseBodyCreator0Via1 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type UpdateProject200JSONResponseBodyCreator0Via1Type `json:"type"`
-}

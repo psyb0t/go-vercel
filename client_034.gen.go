@@ -13,6 +13,235 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ParseListProjectChecksResponse parses an HTTP response from a ListProjectChecksWithResponse call
+func ParseListProjectChecksResponse(rsp *http.Response) (*ListProjectChecksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListProjectChecksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			AvailableNativeChecks []string `json:"availableNativeChecks"`
+			Checks                []struct {
+				Blocks                           ListProjectChecks200JSONResponseBodyChecksBlocks          `json:"blocks"`
+				CreatedAt                        float32                                                   `json:"createdAt"`
+				DeletedAt                        *float32                                                  `json:"deletedAt,omitempty"`
+				Id                               string                                                    `json:"id"`
+				IsRerequestable                  ListProjectChecks200JSONResponseBodyChecksIsRerequestable `json:"isRerequestable"`
+				Name                             string                                                    `json:"name"`
+				OwnerId                          string                                                    `json:"ownerId"`
+				ProjectId                        string                                                    `json:"projectId"`
+				Requires                         ListProjectChecks200JSONResponseBodyChecksRequires        `json:"requires"`
+				Source                           ListProjectChecks200JSONResponseBody_Checks_Source        `json:"source"`
+				SourceIntegrationConfigurationId *string                                                   `json:"sourceIntegrationConfigurationId,omitempty"`
+				SourceKind                       ListProjectChecks200JSONResponseBodyChecksSourceKind      `json:"sourceKind"`
+				Targets                          []string                                                  `json:"targets"`
+				Timeout                          float32                                                   `json:"timeout"`
+				UpdatedAt                        float32                                                   `json:"updatedAt"`
+			} `json:"checks"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateProjectCheckResponse parses an HTTP response from a CreateProjectCheckWithResponse call
+func ParseCreateProjectCheckResponse(rsp *http.Response) (*CreateProjectCheckResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateProjectCheckResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Blocks                           CreateProjectCheck200JSONResponseBodyBlocks          `json:"blocks"`
+			CreatedAt                        float32                                              `json:"createdAt"`
+			DeletedAt                        *float32                                             `json:"deletedAt,omitempty"`
+			Id                               string                                               `json:"id"`
+			IsRerequestable                  CreateProjectCheck200JSONResponseBodyIsRerequestable `json:"isRerequestable"`
+			Name                             string                                               `json:"name"`
+			OwnerId                          string                                               `json:"ownerId"`
+			ProjectId                        string                                               `json:"projectId"`
+			Requires                         CreateProjectCheck200JSONResponseBodyRequires        `json:"requires"`
+			Source                           CreateProjectCheck200JSONResponseBody_Source         `json:"source"`
+			SourceIntegrationConfigurationId *string                                              `json:"sourceIntegrationConfigurationId,omitempty"`
+			SourceKind                       CreateProjectCheck200JSONResponseBodySourceKind      `json:"sourceKind"`
+			Targets                          []string                                             `json:"targets"`
+			Timeout                          float32                                              `json:"timeout"`
+			UpdatedAt                        float32                                              `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteProjectCheckResponse parses an HTTP response from a DeleteProjectCheckWithResponse call
+func ParseDeleteProjectCheckResponse(rsp *http.Response) (*DeleteProjectCheckResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteProjectCheckResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Success DeleteProjectCheck200JSONResponseBodySuccess `json:"success"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetProjectCheckResponse parses an HTTP response from a GetProjectCheckWithResponse call
+func ParseGetProjectCheckResponse(rsp *http.Response) (*GetProjectCheckResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetProjectCheckResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Blocks                           GetProjectCheck200JSONResponseBodyBlocks          `json:"blocks"`
+			CreatedAt                        float32                                           `json:"createdAt"`
+			DeletedAt                        *float32                                          `json:"deletedAt,omitempty"`
+			Id                               string                                            `json:"id"`
+			IsRerequestable                  GetProjectCheck200JSONResponseBodyIsRerequestable `json:"isRerequestable"`
+			Name                             string                                            `json:"name"`
+			OwnerId                          string                                            `json:"ownerId"`
+			ProjectId                        string                                            `json:"projectId"`
+			Requires                         GetProjectCheck200JSONResponseBodyRequires        `json:"requires"`
+			Source                           GetProjectCheck200JSONResponseBody_Source         `json:"source"`
+			SourceIntegrationConfigurationId *string                                           `json:"sourceIntegrationConfigurationId,omitempty"`
+			SourceKind                       GetProjectCheck200JSONResponseBodySourceKind      `json:"sourceKind"`
+			Targets                          []string                                          `json:"targets"`
+			Timeout                          float32                                           `json:"timeout"`
+			UpdatedAt                        float32                                           `json:"updatedAt"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
 // ParseUpdateProjectCheckResponse parses an HTTP response from a UpdateProjectCheckWithResponse call
 func ParseUpdateProjectCheckResponse(rsp *http.Response) (*UpdateProjectCheckResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)

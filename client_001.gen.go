@@ -4460,6 +4460,7 @@ const (
 	ListEventTypeNameAuthorizationSessionRevoked                         ListEventTypeName = "authorization-session-revoked"
 	ListEventTypeNameAuthorizeGitDeployment                              ListEventTypeName = "authorize-git-deployment"
 	ListEventTypeNameAutoExposeSystemEnvs                                ListEventTypeName = "auto-expose-system-envs"
+	ListEventTypeNameAutomationApprovalChanged                           ListEventTypeName = "automation-approval-changed"
 	ListEventTypeNameAvatar                                              ListEventTypeName = "avatar"
 	ListEventTypeNameBillingSettingsUpdated                              ListEventTypeName = "billing-settings-updated"
 	ListEventTypeNameBulkRedirectsSettingsUpdated                        ListEventTypeName = "bulk-redirects-settings-updated"
@@ -5203,7 +5204,6 @@ const (
 	ListEventTypeNameVercelAppUninstalled                                ListEventTypeName = "vercel-app-uninstalled"
 	ListEventTypeNameVercelCiRepositoryGithubRunnersUpdated              ListEventTypeName = "vercel-ci-repository-github-runners-updated"
 	ListEventTypeNameVercelCiRepositorySettingsUpdated                   ListEventTypeName = "vercel-ci-repository-settings-updated"
-	ListEventTypeNameVercelCiResumed                                     ListEventTypeName = "vercel-ci-resumed"
 	ListEventTypeNameVercelCiRunApproved                                 ListEventTypeName = "vercel-ci-run-approved"
 	ListEventTypeNameVercelCiRunCanceled                                 ListEventTypeName = "vercel-ci-run-canceled"
 	ListEventTypeNameVercelCiTaskAnalysisCreated                         ListEventTypeName = "vercel-ci-task-analysis-created"
@@ -5525,6 +5525,8 @@ func (e ListEventTypeName) Valid() bool {
 	case ListEventTypeNameAuthorizeGitDeployment:
 		return true
 	case ListEventTypeNameAutoExposeSystemEnvs:
+		return true
+	case ListEventTypeNameAutomationApprovalChanged:
 		return true
 	case ListEventTypeNameAvatar:
 		return true
@@ -7012,8 +7014,6 @@ func (e ListEventTypeName) Valid() bool {
 		return true
 	case ListEventTypeNameVercelCiRepositorySettingsUpdated:
 		return true
-	case ListEventTypeNameVercelCiResumed:
-		return true
 	case ListEventTypeNameVercelCiRunApproved:
 		return true
 	case ListEventTypeNameVercelCiRunCanceled:
@@ -7214,6 +7214,7 @@ const (
 	ListEventTypeReplacedByAuthorizationSessionRevoked                         ListEventTypeReplacedBy = "authorization-session-revoked"
 	ListEventTypeReplacedByAuthorizeGitDeployment                              ListEventTypeReplacedBy = "authorize-git-deployment"
 	ListEventTypeReplacedByAutoExposeSystemEnvs                                ListEventTypeReplacedBy = "auto-expose-system-envs"
+	ListEventTypeReplacedByAutomationApprovalChanged                           ListEventTypeReplacedBy = "automation-approval-changed"
 	ListEventTypeReplacedByAvatar                                              ListEventTypeReplacedBy = "avatar"
 	ListEventTypeReplacedByBillingSettingsUpdated                              ListEventTypeReplacedBy = "billing-settings-updated"
 	ListEventTypeReplacedByBulkRedirectsSettingsUpdated                        ListEventTypeReplacedBy = "bulk-redirects-settings-updated"
@@ -7957,7 +7958,6 @@ const (
 	ListEventTypeReplacedByVercelAppUninstalled                                ListEventTypeReplacedBy = "vercel-app-uninstalled"
 	ListEventTypeReplacedByVercelCiRepositoryGithubRunnersUpdated              ListEventTypeReplacedBy = "vercel-ci-repository-github-runners-updated"
 	ListEventTypeReplacedByVercelCiRepositorySettingsUpdated                   ListEventTypeReplacedBy = "vercel-ci-repository-settings-updated"
-	ListEventTypeReplacedByVercelCiResumed                                     ListEventTypeReplacedBy = "vercel-ci-resumed"
 	ListEventTypeReplacedByVercelCiRunApproved                                 ListEventTypeReplacedBy = "vercel-ci-run-approved"
 	ListEventTypeReplacedByVercelCiRunCanceled                                 ListEventTypeReplacedBy = "vercel-ci-run-canceled"
 	ListEventTypeReplacedByVercelCiTaskAnalysisCreated                         ListEventTypeReplacedBy = "vercel-ci-task-analysis-created"
@@ -8279,6 +8279,8 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByAuthorizeGitDeployment:
 		return true
 	case ListEventTypeReplacedByAutoExposeSystemEnvs:
+		return true
+	case ListEventTypeReplacedByAutomationApprovalChanged:
 		return true
 	case ListEventTypeReplacedByAvatar:
 		return true
@@ -9765,8 +9767,6 @@ func (e ListEventTypeReplacedBy) Valid() bool {
 	case ListEventTypeReplacedByVercelCiRepositoryGithubRunnersUpdated:
 		return true
 	case ListEventTypeReplacedByVercelCiRepositorySettingsUpdated:
-		return true
-	case ListEventTypeReplacedByVercelCiResumed:
 		return true
 	case ListEventTypeReplacedByVercelCiRunApproved:
 		return true

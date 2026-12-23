@@ -14,6 +14,343 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// UpdateConnectorWithBodyWithResponse Update a connector
+//
+// Update a connector and return the connector with any service-side update signals that the caller must handle.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/connect/connectors/{connector} (the `UpdateConnector` operationId).
+func (c *ClientWithResponses) UpdateConnectorWithBodyWithResponse(ctx context.Context, connector string, params *UpdateConnectorParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateConnectorResponse, error) {
+	rsp, err := c.UpdateConnectorWithBody(ctx, connector, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateConnectorResponse(rsp)
+}
+
+// UpdateConnectorWithResponse Update a connector
+//
+// Update a connector and return the connector with any service-side update signals that the caller must handle.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/connect/connectors/{connector} (the `UpdateConnector` operationId).
+func (c *ClientWithResponses) UpdateConnectorWithResponse(ctx context.Context, connector string, params *UpdateConnectorParams, body UpdateConnectorJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateConnectorResponse, error) {
+	rsp, err := c.UpdateConnector(ctx, connector, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateConnectorResponse(rsp)
+}
+
+// ListConnectorProjectConnectionsWithResponse List projects for a connector
+//
+// List the projects connected to a connector and the environments where each connection is available.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/connect/connectors/{connector}/projects (the `ListConnectorProjectConnections` operationId).
+func (c *ClientWithResponses) ListConnectorProjectConnectionsWithResponse(ctx context.Context, connector string, params *ListConnectorProjectConnectionsParams, reqEditors ...RequestEditorFn) (*ListConnectorProjectConnectionsResponse, error) {
+	rsp, err := c.ListConnectorProjectConnections(ctx, connector, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListConnectorProjectConnectionsResponse(rsp)
+}
+
+// ListProjectConnectorConnectionsWithResponse List connectors for a project
+//
+// List the connectors connected to a project and the environments where each connection is available.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/connect/projects/{projectId}/connectors (the `ListProjectConnectorConnections` operationId).
+func (c *ClientWithResponses) ListProjectConnectorConnectionsWithResponse(ctx context.Context, projectId string, params *ListProjectConnectorConnectionsParams, reqEditors ...RequestEditorFn) (*ListProjectConnectorConnectionsResponse, error) {
+	rsp, err := c.ListProjectConnectorConnections(ctx, projectId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListProjectConnectorConnectionsResponse(rsp)
+}
+
+// ListDeploymentCheckRunsWithResponse List check runs for a deployment
+//
+// List all check runs for a deployment.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/deployments/{deploymentId}/check-runs (the `ListDeploymentCheckRuns` operationId).
+func (c *ClientWithResponses) ListDeploymentCheckRunsWithResponse(ctx context.Context, deploymentId string, params *ListDeploymentCheckRunsParams, reqEditors ...RequestEditorFn) (*ListDeploymentCheckRunsResponse, error) {
+	rsp, err := c.ListDeploymentCheckRuns(ctx, deploymentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDeploymentCheckRunsResponse(rsp)
+}
+
+// CreateDeploymentCheckRunWithBodyWithResponse Create a check run
+//
+// Creates a new check run for a deployment.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/deployments/{deploymentId}/check-runs (the `CreateDeploymentCheckRun` operationId).
+func (c *ClientWithResponses) CreateDeploymentCheckRunWithBodyWithResponse(ctx context.Context, deploymentId string, params *CreateDeploymentCheckRunParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDeploymentCheckRunResponse, error) {
+	rsp, err := c.CreateDeploymentCheckRunWithBody(ctx, deploymentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDeploymentCheckRunResponse(rsp)
+}
+
+// CreateDeploymentCheckRunWithResponse Create a check run
+//
+// Creates a new check run for a deployment.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/deployments/{deploymentId}/check-runs (the `CreateDeploymentCheckRun` operationId).
+func (c *ClientWithResponses) CreateDeploymentCheckRunWithResponse(ctx context.Context, deploymentId string, params *CreateDeploymentCheckRunParams, body CreateDeploymentCheckRunJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDeploymentCheckRunResponse, error) {
+	rsp, err := c.CreateDeploymentCheckRun(ctx, deploymentId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDeploymentCheckRunResponse(rsp)
+}
+
+// GetDeploymentCheckRunWithResponse Get a check run
+//
+// Return a detailed response for a single check run.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/deployments/{deploymentId}/check-runs/{checkRunId} (the `GetDeploymentCheckRun` operationId).
+func (c *ClientWithResponses) GetDeploymentCheckRunWithResponse(ctx context.Context, deploymentId string, checkRunId string, params *GetDeploymentCheckRunParams, reqEditors ...RequestEditorFn) (*GetDeploymentCheckRunResponse, error) {
+	rsp, err := c.GetDeploymentCheckRun(ctx, deploymentId, checkRunId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDeploymentCheckRunResponse(rsp)
+}
+
+// UpdateDeploymentCheckRunWithBodyWithResponse Update a check run
+//
+// Update an existing check run for a deployment.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/deployments/{deploymentId}/check-runs/{checkRunId} (the `UpdateDeploymentCheckRun` operationId).
+func (c *ClientWithResponses) UpdateDeploymentCheckRunWithBodyWithResponse(ctx context.Context, deploymentId string, checkRunId string, params *UpdateDeploymentCheckRunParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateDeploymentCheckRunResponse, error) {
+	rsp, err := c.UpdateDeploymentCheckRunWithBody(ctx, deploymentId, checkRunId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDeploymentCheckRunResponse(rsp)
+}
+
+// UpdateDeploymentCheckRunWithResponse Update a check run
+//
+// Update an existing check run for a deployment.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/deployments/{deploymentId}/check-runs/{checkRunId} (the `UpdateDeploymentCheckRun` operationId).
+func (c *ClientWithResponses) UpdateDeploymentCheckRunWithResponse(ctx context.Context, deploymentId string, checkRunId string, params *UpdateDeploymentCheckRunParams, body UpdateDeploymentCheckRunJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateDeploymentCheckRunResponse, error) {
+	rsp, err := c.UpdateDeploymentCheckRun(ctx, deploymentId, checkRunId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateDeploymentCheckRunResponse(rsp)
+}
+
+// ListDeploymentAliasesWithResponse List Deployment Aliases
+//
+// Retrieves all Aliases for the Deployment with the given ID. The authenticated user or team must own the deployment.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/deployments/{id}/aliases (the `ListDeploymentAliases` operationId).
+func (c *ClientWithResponses) ListDeploymentAliasesWithResponse(ctx context.Context, id string, params *ListDeploymentAliasesParams, reqEditors ...RequestEditorFn) (*ListDeploymentAliasesResponse, error) {
+	rsp, err := c.ListDeploymentAliases(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDeploymentAliasesResponse(rsp)
+}
+
+// AssignAliasWithBodyWithResponse Assign an Alias
+//
+// Creates a new alias for the deployment resolved from the given deployment or alias ID or URL. The authenticated user or team must own this deployment. If the desired alias is already assigned to another deployment, then it will be removed from the old deployment and assigned to the new one.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/deployments/{id}/aliases (the `AssignAlias` operationId).
+func (c *ClientWithResponses) AssignAliasWithBodyWithResponse(ctx context.Context, id struct {
+	union json.RawMessage
+}, params *AssignAliasParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AssignAliasResponse, error) {
+	rsp, err := c.AssignAliasWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssignAliasResponse(rsp)
+}
+
+// AssignAliasWithResponse Assign an Alias
+//
+// Creates a new alias for the deployment resolved from the given deployment or alias ID or URL. The authenticated user or team must own this deployment. If the desired alias is already assigned to another deployment, then it will be removed from the old deployment and assigned to the new one.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/deployments/{id}/aliases (the `AssignAlias` operationId).
+func (c *ClientWithResponses) AssignAliasWithResponse(ctx context.Context, id struct {
+	union json.RawMessage
+}, params *AssignAliasParams, body AssignAliasJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignAliasResponse, error) {
+	rsp, err := c.AssignAlias(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAssignAliasResponse(rsp)
+}
+
+// CreateRecordWithBodyWithResponse Create a DNS record
+//
+// Creates a DNS record for a domain.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/domains/{domain}/records (the `CreateRecord` operationId).
+func (c *ClientWithResponses) CreateRecordWithBodyWithResponse(ctx context.Context, domain string, params *CreateRecordParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateRecordResponse, error) {
+	rsp, err := c.CreateRecordWithBody(ctx, domain, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateRecordResponse(rsp)
+}
+
+// CreateRecordWithResponse Create a DNS record
+//
+// Creates a DNS record for a domain.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/domains/{domain}/records (the `CreateRecord` operationId).
+func (c *ClientWithResponses) CreateRecordWithResponse(ctx context.Context, domain string, params *CreateRecordParams, body CreateRecordJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateRecordResponse, error) {
+	rsp, err := c.CreateRecord(ctx, domain, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateRecordResponse(rsp)
+}
+
+// RemoveRecordWithResponse Delete a DNS record
+//
+// Removes an existing DNS record from a domain name.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/domains/{domain}/records/{recordId} (the `RemoveRecord` operationId).
+func (c *ClientWithResponses) RemoveRecordWithResponse(ctx context.Context, domain string, recordId string, params *RemoveRecordParams, reqEditors ...RequestEditorFn) (*RemoveRecordResponse, error) {
+	rsp, err := c.RemoveRecord(ctx, domain, recordId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveRecordResponse(rsp)
+}
+
+// UploadFileWithBodyWithResponse Upload Deployment Files
+//
+// Before you create a deployment you need to upload the required files for that deployment. To do it, you need to first upload each file to this endpoint. Once that's completed, you can create a new deployment with the uploaded files. The file content must be placed inside the body of the request. In the case of a successful response you'll receive a status code 200 with an empty body.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/files (the `UploadFile` operationId).
+func (c *ClientWithResponses) UploadFileWithBodyWithResponse(ctx context.Context, params *UploadFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UploadFileResponse, error) {
+	rsp, err := c.UploadFileWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUploadFileResponse(rsp)
+}
+
+// GetIntegrationLogDrainsWithResponse Retrieves a list of Integration log drains (deprecated)
+//
+// Retrieves a list of all Integration log drains that are defined for the authenticated user or team. When using an OAuth2 token, the list is limited to log drains created by the authenticated integration.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/integrations/log-drains (the `GetIntegrationLogDrains` operationId).
+func (c *ClientWithResponses) GetIntegrationLogDrainsWithResponse(ctx context.Context, params *GetIntegrationLogDrainsParams, reqEditors ...RequestEditorFn) (*GetIntegrationLogDrainsResponse, error) {
+	rsp, err := c.GetIntegrationLogDrains(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetIntegrationLogDrainsResponse(rsp)
+}
+
+// CreateLogDrainWithBodyWithResponse Creates a new Integration Log Drain (deprecated)
+//
+// Creates an Integration log drain. This endpoint must be called with an OAuth2 client (integration), since log drains are tied to integrations. If it is called with a different token type it will produce a 400 error.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/integrations/log-drains (the `CreateLogDrain` operationId).
+func (c *ClientWithResponses) CreateLogDrainWithBodyWithResponse(ctx context.Context, params *CreateLogDrainParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateLogDrainResponse, error) {
+	rsp, err := c.CreateLogDrainWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateLogDrainResponse(rsp)
+}
+
+// CreateLogDrainWithResponse Creates a new Integration Log Drain (deprecated)
+//
+// Creates an Integration log drain. This endpoint must be called with an OAuth2 client (integration), since log drains are tied to integrations. If it is called with a different token type it will produce a 400 error.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/integrations/log-drains (the `CreateLogDrain` operationId).
+func (c *ClientWithResponses) CreateLogDrainWithResponse(ctx context.Context, params *CreateLogDrainParams, body CreateLogDrainJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateLogDrainResponse, error) {
+	rsp, err := c.CreateLogDrain(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateLogDrainResponse(rsp)
+}
+
+// CreateObservabilityQueryWithBodyWithResponse Deprecated: Use POST /v1/observability/metrics instead. Query observability metrics
+//
+// Runs a legacy observability metrics query for a team or project. This endpoint is deprecated. Use `POST /v1/observability/metrics` instead.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/observability/query (the `CreateObservabilityQuery` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) CreateObservabilityQueryWithBodyWithResponse(ctx context.Context, params *CreateObservabilityQueryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateObservabilityQueryResponse, error) {
+	rsp, err := c.CreateObservabilityQueryWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateObservabilityQueryResponse(rsp)
+}
+
+// CreateObservabilityQueryWithResponse Deprecated: Use POST /v1/observability/metrics instead. Query observability metrics
+//
+// Runs a legacy observability metrics query for a team or project. This endpoint is deprecated. Use `POST /v1/observability/metrics` instead.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/observability/query (the `CreateObservabilityQuery` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *ClientWithResponses) CreateObservabilityQueryWithResponse(ctx context.Context, params *CreateObservabilityQueryParams, body CreateObservabilityQueryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateObservabilityQueryResponse, error) {
+	rsp, err := c.CreateObservabilityQuery(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateObservabilityQueryResponse(rsp)
+}
+
 // GetObservabilitySchemaWithResponse Deprecated: Use GET /v1/observability/metrics/schema instead. List observability metrics schema
 //
 // Lists the queryable observability metrics for a team. This endpoint is deprecated. Use `GET /v1/observability/metrics/schema` instead.
@@ -772,7 +1109,7 @@ func (c *ClientWithResponses) GetSessionSnapshotWithResponse(ctx context.Context
 
 // DeleteSandboxWithResponse Delete a sandbox
 //
-// Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
+// Deletes a sandbox by name and stops its running session. The response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -10419,6 +10756,16 @@ func ParseGetIntegrationResourceResponse(rsp *http.Response) (*GetIntegrationRes
 			// BillingPlanId The ID of the billing plan the resource is subscribed to, if applicable
 			BillingPlanId *string `json:"billingPlanId,omitempty"`
 
+			// CallerClaims The rules for the claims a team member may set when minting a resource token for this resource with a user token
+			CallerClaims *struct {
+				ClaimRules *[]struct {
+					AllowedClaims []string `json:"allowedClaims"`
+					When          *struct {
+						UserRole *[]GetIntegrationResource200JSONResponseBodyCallerClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
+					} `json:"when,omitempty"`
+				} `json:"claimRules,omitempty"`
+			} `json:"callerClaims,omitempty"`
+
 			// CredentialTypes The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens
 			CredentialTypes []GetIntegrationResource200JSONResponseBodyCredentialTypes `json:"credentialTypes"`
 
@@ -10430,8 +10777,9 @@ func ParseGetIntegrationResourceResponse(rsp *http.Response) (*GetIntegrationRes
 				ClaimRules *[]struct {
 					Claims map[string]*GetIntegrationResource200JSONResponseBody_CustomClaims_ClaimRules_Claims_AdditionalProperties `json:"claims"`
 					When   *struct {
-						Environment *[]string `json:"environment,omitempty"`
-						Role        *[]string `json:"role,omitempty"`
+						Environment *[]string                                                                      `json:"environment,omitempty"`
+						Role        *[]string                                                                      `json:"role,omitempty"`
+						UserRole    *[]GetIntegrationResource200JSONResponseBodyCustomClaimsClaimRulesWhenUserRole `json:"user_role,omitempty"`
 					} `json:"when,omitempty"`
 				} `json:"claimRules,omitempty"`
 				DefaultRole *string   `json:"defaultRole,omitempty"`

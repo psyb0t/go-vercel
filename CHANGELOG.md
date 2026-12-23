@@ -2,6 +2,18 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.57.0, 2026-12-23
+
+- Regenerated the client from the updated OpenAPI spec. About 2,500 exported identifiers were added and about 2,400 removed, so existing callers may need edits.
+- Added `CancelVercelCiInvocation` and `StopVercelCiInvocation` on `ClientInterface` and `(*Client)`, and `CancelVercelCiInvocationWithResponse` and `StopVercelCiInvocationWithResponse` on `ClientWithResponsesInterface` and `(*ClientWithResponses)`.
+- Changed `MintIntegrationResourceToken` and `MintIntegrationResourceTokenWithResponse` on `ClientInterface`, `(*Client)`, `ClientWithResponsesInterface` and `(*ClientWithResponses)`. They now take a `MintIntegrationResourceTokenJSONRequestBody` argument after the params.
+- Added `MintIntegrationResourceTokenWithBody` and `MintIntegrationResourceTokenWithBodyWithResponse` for raw request bodies.
+- Changed the response body type behind `GetIntegrationResourceResponse.GetJSON200`. It now has a `CallerClaims` field.
+- Added discount types for `BuyCredits200JSONResponseBody1`, such as `BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDuration0`.
+- Removed `Set` and `UnmarshalJSON` on `UserEventPayload555`, and `FromUserEventPayload286` and `MergeUserEventPayload286` on `(*UserEvent_Payload)`.
+- Changed `UserEvent_Payload_365_ConfigVersion` from a union struct to `float32`.
+- The numbered `UserEventPayload` types are renumbered by the generator, so the same name can now mean a different event.
+
 ## v0.56.0, 2026-12-22
 
 - Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1). Many numbered `UserEventPayload` types and `UserEvent_Payload_*` helper types were removed, added or renumbered, so existing callers may need edits.

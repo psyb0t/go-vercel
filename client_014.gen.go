@@ -7,6 +7,469 @@ import (
 	"encoding/json"
 )
 
+// ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryActorType defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryActorType string
+
+// ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistorySource defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistorySource string
+
+// ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryStatus defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryStatus string
+
+// ListPageIntegrityItems200JSONResponseBody01ApprovedModifierType defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01ApprovedModifierType string
+
+// ListPageIntegrityItems200JSONResponseBody01Kind defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01Kind string
+
+// ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryActorType defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryActorType string
+
+// ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistorySource defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistorySource string
+
+// ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryStatus defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryStatus string
+
+// ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryActorType defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryActorType string
+
+// ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistorySource defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistorySource string
+
+// ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryStatus defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryStatus string
+
+// ListPageIntegrityItems200JSONResponseBody01RejectedModifierType defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody01RejectedModifierType string
+
+// ListPageIntegrityItems200JSONResponseBody02 defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02 struct {
+	AllowlistScope   *ListPageIntegrityItems200JSONResponseBody02AllowlistScope `json:"allowlistScope,omitempty"`
+	AllowlistedValue *string                                                    `json:"allowlistedValue"`
+	ApprovalScope    *ListPageIntegrityItems200JSONResponseBody02ApprovalScope  `json:"approvalScope"`
+	DecisionHistory  []struct {
+		Actor struct {
+			// Id The ID of the actor.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the actor.
+			Type ListPageIntegrityItems200JSONResponseBody02DecisionHistoryActorType `json:"type"`
+		} `json:"actor"`
+
+		// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
+		ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
+
+		// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+		Hash *string `json:"hash"`
+
+		// Justification Justification supplied by the caller.
+		Justification *string `json:"justification"`
+
+		// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
+		RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
+
+		// Source Optional provenance for decisions automated by a standing script rule.
+		Source *ListPageIntegrityItems200JSONResponseBody02DecisionHistorySource `json:"source,omitempty"`
+
+		// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+		Status ListPageIntegrityItems200JSONResponseBody02DecisionHistoryStatus `json:"status"`
+
+		// Timestamp Epoch ms at which the action committed.
+		Timestamp float32 `json:"timestamp"`
+
+		// UserId User who performed the action.
+		UserId string `json:"userId"`
+	} `json:"decisionHistory"`
+	FirstSeen float32 `json:"firstSeen"`
+	Id        string  `json:"id"`
+
+	// InitiatingScripts Recent distinct scripts that initiated connections to this target (CSP `source-file`), newest-first: a third-party URL or the `FIRST_PARTY_INITIATING_SCRIPT` marker. `[]` on legacy rows.
+	InitiatingScripts []string                                        `json:"initiatingScripts"`
+	Justification     *string                                         `json:"justification"`
+	Kind              ListPageIntegrityItems200JSONResponseBody02Kind `json:"kind"`
+	LastSeen          float32                                         `json:"lastSeen"`
+	ModifiedAt        *float32                                        `json:"modifiedAt"`
+	ModifiedBy        *string                                         `json:"modifiedBy"`
+
+	// Modifier Who last approved or rejected the item, when recorded.
+	Modifier *struct {
+		// Id The ID of the actor.
+		Id string `json:"id"`
+
+		// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+		Name *string `json:"name,omitempty"`
+
+		// Type The type of the actor.
+		Type ListPageIntegrityItems200JSONResponseBody02ModifierType `json:"type"`
+	} `json:"modifier,omitempty"`
+
+	// Normalization Provenance recorded on a ConnectSrc row describing the normalization that produced its stored (canonical) URL. Absent on rows written before normalization shipped or while the rollout flag is off; treat absent as "not normalized".
+	Normalization *struct {
+		// AppliedDomain Host of the domain rule applied, or null if only the generic sanitizer ran.
+		AppliedDomain *string `json:"appliedDomain"`
+
+		// Justification Justification of the applied rule (for display in the UI / export reports), or null when no domain rule applied.
+		Justification *string `json:"justification"`
+
+		// Normalized True when the stored URL differs from the observed URL.
+		Normalized ListPageIntegrityItems200JSONResponseBody02NormalizationNormalized `json:"normalized"`
+
+		// PathPattern Path-pattern of the applied user rule (its `pathPattern`), or null for a default rule / no rule. With `appliedDomain` + `ruleSource` this identifies the rule that owns the row, so a collapsed row can be found and deleted when its rule is removed. Absent on rows written before this shipped.
+		PathPattern *string `json:"pathPattern,omitempty"`
+
+		// RuleSource Source of the applied domain rule, or null when no domain rule matched.
+		RuleSource *ListPageIntegrityItems200JSONResponseBody02NormalizationRuleSource `json:"ruleSource"`
+	} `json:"normalization"`
+	SeenInPreview    ListPageIntegrityItems200JSONResponseBody02SeenInPreview    `json:"seenInPreview"`
+	SeenInProduction ListPageIntegrityItems200JSONResponseBody02SeenInProduction `json:"seenInProduction"`
+
+	// SeenOnPages Recent distinct page paths this connect-src target was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
+	SeenOnPages []string                                          `json:"seenOnPages"`
+	Source      ListPageIntegrityItems200JSONResponseBody02Source `json:"source"`
+	Status      ListPageIntegrityItems200JSONResponseBody02Status `json:"status"`
+}
+
+// ListPageIntegrityItems200JSONResponseBody02AllowlistScope defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02AllowlistScope string
+
+// ListPageIntegrityItems200JSONResponseBody02ApprovalScope defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02ApprovalScope string
+
+// ListPageIntegrityItems200JSONResponseBody02DecisionHistoryActorType defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02DecisionHistoryActorType string
+
+// ListPageIntegrityItems200JSONResponseBody02DecisionHistorySource defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02DecisionHistorySource string
+
+// ListPageIntegrityItems200JSONResponseBody02DecisionHistoryStatus defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02DecisionHistoryStatus string
+
+// ListPageIntegrityItems200JSONResponseBody02Kind defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02Kind string
+
+// ListPageIntegrityItems200JSONResponseBody02ModifierType defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02ModifierType string
+
+// ListPageIntegrityItems200JSONResponseBody02NormalizationNormalized defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02NormalizationNormalized bool
+
+// ListPageIntegrityItems200JSONResponseBody02NormalizationRuleSource defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02NormalizationRuleSource string
+
+// ListPageIntegrityItems200JSONResponseBody02SeenInPreview defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02SeenInPreview bool
+
+// ListPageIntegrityItems200JSONResponseBody02SeenInProduction defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02SeenInProduction bool
+
+// ListPageIntegrityItems200JSONResponseBody02Source defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02Source string
+
+// ListPageIntegrityItems200JSONResponseBody02Status defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody02Status string
+
+// ListPageIntegrityItems200JSONResponseBody_0_Item defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody_0_Item struct {
+	union json.RawMessage
+}
+
+// ListPageIntegrityItems200JSONResponseBody1 defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1 struct {
+	Items      []ListPageIntegrityItems200JSONResponseBody_1_Items_Item `json:"items"`
+	Pagination struct {
+		Count float32 `json:"count"`
+		Next  *string `json:"next"`
+		Total float32 `json:"total"`
+	} `json:"pagination"`
+}
+
+// ListPageIntegrityItems200JSONResponseBody1Items0 defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0 struct {
+	ApprovalRuleKey *string                                                        `json:"approvalRuleKey,omitempty"`
+	ApprovalScope   *ListPageIntegrityItems200JSONResponseBody1Items0ApprovalScope `json:"approvalScope"`
+	AstHash         *string                                                        `json:"astHash"`
+	ContentHash     *string                                                        `json:"contentHash"`
+	DecisionHistory []struct {
+		Actor struct {
+			// Id The ID of the actor.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the actor.
+			Type ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryActorType `json:"type"`
+		} `json:"actor"`
+
+		// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
+		ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
+
+		// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+		Hash *string `json:"hash"`
+
+		// Justification Justification supplied by the caller.
+		Justification *string `json:"justification"`
+
+		// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
+		RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
+
+		// Source Optional provenance for decisions automated by a standing script rule.
+		Source *ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistorySource `json:"source,omitempty"`
+
+		// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+		Status ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryStatus `json:"status"`
+
+		// Timestamp Epoch ms at which the action committed.
+		Timestamp float32 `json:"timestamp"`
+
+		// UserId User who performed the action.
+		UserId string `json:"userId"`
+	} `json:"decisionHistory"`
+	FirstSeen     float32                                              `json:"firstSeen"`
+	Id            string                                               `json:"id"`
+	Justification *string                                              `json:"justification"`
+	Kind          ListPageIntegrityItems200JSONResponseBody1Items0Kind `json:"kind"`
+	LastChecked   float32                                              `json:"lastChecked"`
+	LastSeen      float32                                              `json:"lastSeen"`
+	ModifiedAt    *float32                                             `json:"modifiedAt"`
+	ModifiedBy    *string                                              `json:"modifiedBy"`
+
+	// Modifier Who last approved or rejected the item, when recorded.
+	Modifier *struct {
+		// Id The ID of the actor.
+		Id string `json:"id"`
+
+		// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+		Name *string `json:"name,omitempty"`
+
+		// Type The type of the actor.
+		Type ListPageIntegrityItems200JSONResponseBody1Items0ModifierType `json:"type"`
+	} `json:"modifier,omitempty"`
+	SeenInPreview    ListPageIntegrityItems200JSONResponseBody1Items0SeenInPreview    `json:"seenInPreview"`
+	SeenInProduction ListPageIntegrityItems200JSONResponseBody1Items0SeenInProduction `json:"seenInProduction"`
+
+	// SeenOnPages Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
+	SeenOnPages []string                                               `json:"seenOnPages"`
+	Source      ListPageIntegrityItems200JSONResponseBody1Items0Source `json:"source"`
+
+	// StaticSignals Static capability signals extracted from a script body at scan time.
+	StaticSignals *struct {
+		DestinationHosts       []string                                                                            `json:"destinationHosts"`
+		HasDynamicDestinations ListPageIntegrityItems200JSONResponseBody1Items0StaticSignalsHasDynamicDestinations `json:"hasDynamicDestinations"`
+		InputCapture           []string                                                                            `json:"inputCapture"`
+		NetworkApis            []string                                                                            `json:"networkApis"`
+
+		// Obfuscation Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped — treat absent as "not assessed", never "clean".
+		Obfuscation *struct {
+			ComputedMemberRatio     float32 `json:"computedMemberRatio"`
+			EncodedExecutionDensity float32 `json:"encodedExecutionDensity"`
+			HexIdentifierRatio      float32 `json:"hexIdentifierRatio"`
+			HighEntropyLiteralRatio float32 `json:"highEntropyLiteralRatio"`
+			IndirectExecutionChain  float32 `json:"indirectExecutionChain"`
+			StringArrayIndirection  float32 `json:"stringArrayIndirection"`
+		} `json:"obfuscation,omitempty"`
+		TargetingKeywords []string `json:"targetingKeywords"`
+	} `json:"staticSignals"`
+	Status ListPageIntegrityItems200JSONResponseBody1Items0Status `json:"status"`
+}
+
+// ListPageIntegrityItems200JSONResponseBody1Items0ApprovalScope defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0ApprovalScope string
+
+// ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryActorType defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryActorType string
+
+// ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistorySource defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistorySource string
+
+// ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryStatus defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0DecisionHistoryStatus string
+
+// ListPageIntegrityItems200JSONResponseBody1Items0Kind defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0Kind string
+
+// ListPageIntegrityItems200JSONResponseBody1Items0ModifierType defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0ModifierType string
+
+// ListPageIntegrityItems200JSONResponseBody1Items0SeenInPreview defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0SeenInPreview bool
+
+// ListPageIntegrityItems200JSONResponseBody1Items0SeenInProduction defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0SeenInProduction bool
+
+// ListPageIntegrityItems200JSONResponseBody1Items0Source defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0Source string
+
+// ListPageIntegrityItems200JSONResponseBody1Items0StaticSignalsHasDynamicDestinations defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0StaticSignalsHasDynamicDestinations bool
+
+// ListPageIntegrityItems200JSONResponseBody1Items0Status defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items0Status string
+
+// ListPageIntegrityItems200JSONResponseBody1Items1 defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody1Items1 struct {
+	Approved []struct {
+		DecisionHistory []struct {
+			Actor struct {
+				// Id The ID of the actor.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the actor.
+				Type ListPageIntegrityItems200JSONResponseBody1Items1ApprovedDecisionHistoryActorType `json:"type"`
+			} `json:"actor"`
+
+			// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
+			ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
+
+			// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+			Hash *string `json:"hash"`
+
+			// Justification Justification supplied by the caller.
+			Justification *string `json:"justification"`
+
+			// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
+			RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
+
+			// Source Optional provenance for decisions automated by a standing script rule.
+			Source *ListPageIntegrityItems200JSONResponseBody1Items1ApprovedDecisionHistorySource `json:"source,omitempty"`
+
+			// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+			Status ListPageIntegrityItems200JSONResponseBody1Items1ApprovedDecisionHistoryStatus `json:"status"`
+
+			// Timestamp Epoch ms at which the action committed.
+			Timestamp float32 `json:"timestamp"`
+
+			// UserId User who performed the action.
+			UserId string `json:"userId"`
+		} `json:"decisionHistory"`
+		Hash       string   `json:"hash"`
+		ModifiedAt *float32 `json:"modifiedAt"`
+		ModifiedBy *string  `json:"modifiedBy"`
+
+		// Modifier Who last approved or rejected the item, when recorded.
+		Modifier *struct {
+			// Id The ID of the actor.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the actor.
+			Type ListPageIntegrityItems200JSONResponseBody1Items1ApprovedModifierType `json:"type"`
+		} `json:"modifier,omitempty"`
+		Value *string `json:"value"`
+	} `json:"approved"`
+	HeaderName string                                               `json:"headerName"`
+	Id         string                                               `json:"id"`
+	Kind       ListPageIntegrityItems200JSONResponseBody1Items1Kind `json:"kind"`
+	Pending    []struct {
+		DecisionHistory []struct {
+			Actor struct {
+				// Id The ID of the actor.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the actor.
+				Type ListPageIntegrityItems200JSONResponseBody1Items1PendingDecisionHistoryActorType `json:"type"`
+			} `json:"actor"`
+
+			// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
+			ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
+
+			// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+			Hash *string `json:"hash"`
+
+			// Justification Justification supplied by the caller.
+			Justification *string `json:"justification"`
+
+			// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
+			RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
+
+			// Source Optional provenance for decisions automated by a standing script rule.
+			Source *ListPageIntegrityItems200JSONResponseBody1Items1PendingDecisionHistorySource `json:"source,omitempty"`
+
+			// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+			Status ListPageIntegrityItems200JSONResponseBody1Items1PendingDecisionHistoryStatus `json:"status"`
+
+			// Timestamp Epoch ms at which the action committed.
+			Timestamp float32 `json:"timestamp"`
+
+			// UserId User who performed the action.
+			UserId string `json:"userId"`
+		} `json:"decisionHistory"`
+		FirstSeen          float32 `json:"firstSeen"`
+		Hash               string  `json:"hash"`
+		LastSeen           float32 `json:"lastSeen"`
+		ObservationCount   float32 `json:"observationCount"`
+		SampleDeploymentId *string `json:"sampleDeploymentId"`
+		SamplePath         *string `json:"samplePath"`
+		Value              *string `json:"value"`
+	} `json:"pending"`
+	Rejected []struct {
+		DecisionHistory []struct {
+			Actor struct {
+				// Id The ID of the actor.
+				Id string `json:"id"`
+
+				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+				Name *string `json:"name,omitempty"`
+
+				// Type The type of the actor.
+				Type ListPageIntegrityItems200JSONResponseBody1Items1RejectedDecisionHistoryActorType `json:"type"`
+			} `json:"actor"`
+
+			// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
+			ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
+
+			// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+			Hash *string `json:"hash"`
+
+			// Justification Justification supplied by the caller.
+			Justification *string `json:"justification"`
+
+			// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
+			RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
+
+			// Source Optional provenance for decisions automated by a standing script rule.
+			Source *ListPageIntegrityItems200JSONResponseBody1Items1RejectedDecisionHistorySource `json:"source,omitempty"`
+
+			// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+			Status ListPageIntegrityItems200JSONResponseBody1Items1RejectedDecisionHistoryStatus `json:"status"`
+
+			// Timestamp Epoch ms at which the action committed.
+			Timestamp float32 `json:"timestamp"`
+
+			// UserId User who performed the action.
+			UserId string `json:"userId"`
+		} `json:"decisionHistory"`
+		Hash       string   `json:"hash"`
+		ModifiedAt *float32 `json:"modifiedAt"`
+		ModifiedBy *string  `json:"modifiedBy"`
+
+		// Modifier Who last approved or rejected the item, when recorded.
+		Modifier *struct {
+			// Id The ID of the actor.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the actor.
+			Type ListPageIntegrityItems200JSONResponseBody1Items1RejectedModifierType `json:"type"`
+		} `json:"modifier,omitempty"`
+		Value *string `json:"value"`
+	} `json:"rejected"`
+}
+
 // ListPageIntegrityItems200JSONResponseBody1Items1ApprovedDecisionHistoryActorType defines parameters for ListPageIntegrityItems.
 type ListPageIntegrityItems200JSONResponseBody1Items1ApprovedDecisionHistoryActorType string
 
@@ -3840,6 +4303,55 @@ type GetVercelCiInvocation200JSONResponseBody_Invocation_Status struct {
 	union json.RawMessage
 }
 
+// CancelVercelCiInvocationParams defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocationParams struct {
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+}
+
+// CancelVercelCiInvocation200JSONResponseBodyCancellationMode0 defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocation200JSONResponseBodyCancellationMode0 = string
+
+// CancelVercelCiInvocation200JSONResponseBodyCancellationMode1 defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocation200JSONResponseBodyCancellationMode1 = string
+
+// CancelVercelCiInvocation200JSONResponseBody_Cancellation_Mode defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocation200JSONResponseBody_Cancellation_Mode struct {
+	union json.RawMessage
+}
+
+// CancelVercelCiInvocation200JSONResponseBodyCancellationRaisedToStopRaisedBy0 defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocation200JSONResponseBodyCancellationRaisedToStopRaisedBy0 struct {
+	UserId string `json:"userId"`
+}
+
+// CancelVercelCiInvocation200JSONResponseBodyCancellationRaisedToStopRaisedBy1 defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocation200JSONResponseBodyCancellationRaisedToStopRaisedBy1 struct {
+	Staff bool `json:"staff"`
+}
+
+// CancelVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy struct {
+	union json.RawMessage
+}
+
+// CancelVercelCiInvocation200JSONResponseBodyCancellationRequestedBy0 defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocation200JSONResponseBodyCancellationRequestedBy0 struct {
+	UserId string `json:"userId"`
+}
+
+// CancelVercelCiInvocation200JSONResponseBodyCancellationRequestedBy1 defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocation200JSONResponseBodyCancellationRequestedBy1 struct {
+	Staff bool `json:"staff"`
+}
+
+// CancelVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy defines parameters for CancelVercelCiInvocation.
+type CancelVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy struct {
+	union json.RawMessage
+}
+
 // ListVercelCiJobDefinitionsParams defines parameters for ListVercelCiJobDefinitions.
 type ListVercelCiJobDefinitionsParams struct {
 	// TeamId The Team identifier to perform the request on behalf of.
@@ -4084,6 +4596,55 @@ type RetryVercelCiInvocationParams struct {
 
 	// Slug The Team slug to perform the request on behalf of.
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// StopVercelCiInvocationParams defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocationParams struct {
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+}
+
+// StopVercelCiInvocation200JSONResponseBodyCancellationMode0 defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocation200JSONResponseBodyCancellationMode0 = string
+
+// StopVercelCiInvocation200JSONResponseBodyCancellationMode1 defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocation200JSONResponseBodyCancellationMode1 = string
+
+// StopVercelCiInvocation200JSONResponseBody_Cancellation_Mode defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocation200JSONResponseBody_Cancellation_Mode struct {
+	union json.RawMessage
+}
+
+// StopVercelCiInvocation200JSONResponseBodyCancellationRaisedToStopRaisedBy0 defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocation200JSONResponseBodyCancellationRaisedToStopRaisedBy0 struct {
+	UserId string `json:"userId"`
+}
+
+// StopVercelCiInvocation200JSONResponseBodyCancellationRaisedToStopRaisedBy1 defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocation200JSONResponseBodyCancellationRaisedToStopRaisedBy1 struct {
+	Staff bool `json:"staff"`
+}
+
+// StopVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocation200JSONResponseBody_Cancellation_RaisedToStop_RaisedBy struct {
+	union json.RawMessage
+}
+
+// StopVercelCiInvocation200JSONResponseBodyCancellationRequestedBy0 defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocation200JSONResponseBodyCancellationRequestedBy0 struct {
+	UserId string `json:"userId"`
+}
+
+// StopVercelCiInvocation200JSONResponseBodyCancellationRequestedBy1 defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocation200JSONResponseBodyCancellationRequestedBy1 struct {
+	Staff bool `json:"staff"`
+}
+
+// StopVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy defines parameters for StopVercelCiInvocation.
+type StopVercelCiInvocation200JSONResponseBody_Cancellation_RequestedBy struct {
+	union json.RawMessage
 }
 
 // GetVercelCiTaskLogsParams defines parameters for GetVercelCiTaskLogs.
@@ -19472,871 +20033,4 @@ type CreateDeploymentJSONBody struct {
 
 	// WithLatestCommit When `true` and `deploymentId` is passed in, the sha from the previous deployment's `gitSource` is removed forcing the latest commit to be used.
 	WithLatestCommit *bool `json:"withLatestCommit,omitempty"`
-}
-
-// CreateDeploymentParams defines parameters for CreateDeployment.
-type CreateDeploymentParams struct {
-	// ForceNew Forces a new deployment even if there is a previous similar deployment. Set to `1` to bypass deployment deduplication and always trigger a fresh build.
-	ForceNew interface{} `form:"forceNew,omitempty" json:"forceNew,omitempty"`
-
-	// SkipAutoDetectionConfirmation Set to `1` to skip framework auto-detection and proceed without confirmation. By default, if Vercel detects a framework that differs from the project setting, the API returns a `400` asking you to confirm. Use this to suppress that check in automated pipelines.
-	SkipAutoDetectionConfirmation interface{} `form:"skipAutoDetectionConfirmation,omitempty" json:"skipAutoDetectionConfirmation,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// CreateDeploymentJSONBodyBuildMachine defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyBuildMachine string
-
-// CreateDeploymentJSONBodyFiles0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyFiles0 struct {
-	// Data The file content, it could be either a `base64` (useful for images, etc.) of the files or the plain content for source code
-	Data string `json:"data"`
-
-	// Encoding The file content encoding, it could be either a base64 (useful for images, etc.) of the files or the plain text for source code.
-	Encoding interface{} `json:"encoding,omitempty"`
-
-	// File The file name including the whole path
-	//
-	// Example: folder/file.js
-	File string `json:"file"`
-}
-
-// CreateDeploymentJSONBodyFiles1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyFiles1 struct {
-	// File The file path relative to the project root
-	//
-	// Example: folder/file.js
-	File string `json:"file"`
-
-	// Sha The file contents hashed with SHA1, used to check the integrity
-	Sha *string `json:"sha,omitempty"`
-
-	// Size The file size in bytes
-	Size *int `json:"size,omitempty"`
-}
-
-// CreateDeploymentJSONBody_Files_Item defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody_Files_Item struct {
-	union json.RawMessage
-}
-
-// CreateDeploymentJSONBodyGitSource0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource0 struct {
-	// RepoId The stable Vercel Git repository ID.
-	//
-	// Example: 123456789
-	RepoId string `json:"repoId"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  string                                 `json:"sha"`
-	Type CreateDeploymentJSONBodyGitSource0Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource0Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource0Type string
-
-// CreateDeploymentJSONBodyGitSource1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource1 struct {
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// RepoId Example: 123456789
-	RepoId CreateDeploymentJSONBody_GitSource_1_RepoId `json:"repoId"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource1Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource1RepoId0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource1RepoId0 = float32
-
-// CreateDeploymentJSONBodyGitSource1RepoId1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource1RepoId1 = string
-
-// CreateDeploymentJSONBody_GitSource_1_RepoId defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody_GitSource_1_RepoId struct {
-	union json.RawMessage
-}
-
-// CreateDeploymentJSONBodyGitSource1Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource1Type string
-
-// CreateDeploymentJSONBodyGitSource2 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource2 struct {
-	// Org Example: vercel
-	Org string `json:"org"`
-
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// Repo Example: next.js
-	Repo string `json:"repo"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource2Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource2Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource2Type string
-
-// CreateDeploymentJSONBodyGitSource3 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource3 struct {
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// RepoId Example: 123456789
-	RepoId CreateDeploymentJSONBody_GitSource_3_RepoId `json:"repoId"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource3Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource3RepoId0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource3RepoId0 = float32
-
-// CreateDeploymentJSONBodyGitSource3RepoId1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource3RepoId1 = string
-
-// CreateDeploymentJSONBody_GitSource_3_RepoId defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody_GitSource_3_RepoId struct {
-	union json.RawMessage
-}
-
-// CreateDeploymentJSONBodyGitSource3Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource3Type string
-
-// CreateDeploymentJSONBodyGitSource4 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource4 struct {
-	// Org Example: vercel
-	Org string `json:"org"`
-
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// Repo Example: next.js
-	Repo string `json:"repo"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource4Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource4Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource4Type string
-
-// CreateDeploymentJSONBodyGitSource5 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource5 struct {
-	// ProjectId Example: 987654321
-	ProjectId CreateDeploymentJSONBody_GitSource_5_ProjectId `json:"projectId"`
-
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource5Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource5ProjectId0 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource5ProjectId0 = float32
-
-// CreateDeploymentJSONBodyGitSource5ProjectId1 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource5ProjectId1 = string
-
-// CreateDeploymentJSONBody_GitSource_5_ProjectId defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody_GitSource_5_ProjectId struct {
-	union json.RawMessage
-}
-
-// CreateDeploymentJSONBodyGitSource5Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource5Type string
-
-// CreateDeploymentJSONBodyGitSource6 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource6 struct {
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// RepoUuid Example: 123e4567-e89b-12d3-a456-426614174000
-	RepoUuid string `json:"repoUuid"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource6Type `json:"type"`
-
-	// WorkspaceUuid Example: 987e6543-e21b-12d3-a456-426614174000
-	WorkspaceUuid *string `json:"workspaceUuid,omitempty"`
-}
-
-// CreateDeploymentJSONBodyGitSource6Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource6Type string
-
-// CreateDeploymentJSONBodyGitSource7 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource7 struct {
-	// Owner Example: bitbucket_user
-	Owner string `json:"owner"`
-
-	// Ref Example: main
-	Ref string `json:"ref"`
-
-	// Sha Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha *string `json:"sha,omitempty"`
-
-	// Slug Example: my-awesome-project
-	Slug string                                 `json:"slug"`
-	Type CreateDeploymentJSONBodyGitSource7Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource7Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource7Type string
-
-// CreateDeploymentJSONBodyGitSource8 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource8 struct {
-	// Owner The Origin workspace slug. Optional because Vercel resolves it from the linked project.
-	//
-	// Example: bitbucket_user
-	Owner *string `json:"owner,omitempty"`
-
-	// Ref The branch or Git reference to deploy.
-	//
-	// Example: main
-	Ref string `json:"ref"`
-
-	// Repo The Origin repository name. Optional because Vercel resolves it from the linked project.
-	//
-	// Example: next.js
-	Repo *string `json:"repo,omitempty"`
-
-	// RepoId The stable Origin repository ID. Read it from the `link.repoId` field returned by the project API.
-	//
-	// Example: 123456789
-	RepoId string `json:"repoId"`
-
-	// Sha The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`.
-	//
-	// Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource8Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource8Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource8Type string
-
-// CreateDeploymentJSONBodyGitSource9 defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource9 struct {
-	// Owner The Entire project/repository owner slug. Optional because Vercel resolves it from the linked project.
-	//
-	// Example: bitbucket_user
-	Owner *string `json:"owner,omitempty"`
-
-	// Ref The branch or Git reference to deploy.
-	//
-	// Example: main
-	Ref string `json:"ref"`
-
-	// Repo The Entire repository name. Optional because Vercel resolves it from the linked project.
-	//
-	// Example: next.js
-	Repo *string `json:"repo,omitempty"`
-
-	// RepoId The stable Entire repository ID. Read it from the `link.repoId` field returned by the project API.
-	//
-	// Example: 123456789
-	RepoId string `json:"repoId"`
-
-	// Sha The commit SHA to deploy. When omitted, Vercel resolves the latest commit on `ref`.
-	//
-	// Example: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
-	Sha  *string                                `json:"sha,omitempty"`
-	Type CreateDeploymentJSONBodyGitSource9Type `json:"type"`
-}
-
-// CreateDeploymentJSONBodyGitSource9Type defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyGitSource9Type string
-
-// CreateDeploymentJSONBody_GitSource defines parameters for CreateDeployment.
-type CreateDeploymentJSONBody_GitSource struct {
-	union json.RawMessage
-}
-
-// CreateDeploymentJSONBodyProjectSettingsFramework defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyProjectSettingsFramework string
-
-// CreateDeploymentJSONBodyProjectSettingsNodeVersion defines parameters for CreateDeployment.
-type CreateDeploymentJSONBodyProjectSettingsNodeVersion string
-
-// CreateDeployment200JSONResponseBody0 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody0 struct {
-	Alias         *[]string                                         `json:"alias,omitempty"`
-	AliasAssigned CreateDeployment200JSONResponseBody0AliasAssigned `json:"aliasAssigned"`
-
-	// AliasError An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be `null`
-	AliasError *struct {
-		Code    string `json:"code"`
-		Message string `json:"message"`
-	} `json:"aliasError,omitempty"`
-	AliasWarning *struct {
-		Action  *string `json:"action,omitempty"`
-		Code    string  `json:"code"`
-		Link    *string `json:"link,omitempty"`
-		Message string  `json:"message"`
-	} `json:"aliasWarning,omitempty"`
-	Duration struct {
-		// EndTime Unix timestamp in milliseconds when the build container exited.
-		EndTime *float32 `json:"endTime,omitempty"`
-
-		// EndTimeCapped Build-container exit Unix timestamp in milliseconds, capped at 45 minutes after `startTime`.
-		EndTimeCapped *float32 `json:"endTimeCapped,omitempty"`
-
-		// StartTime Unix timestamp in milliseconds when the deployment entered BUILDING.
-		StartTime *float32 `json:"startTime,omitempty"`
-
-		// TimeForBilling Billable build-container duration in milliseconds, capped at 45 minutes, rounded up to a whole minute, with a one-minute minimum.
-		TimeForBilling *float32 `json:"timeForBilling,omitempty"`
-
-		// TimeToContainerExit Milliseconds from entering BUILDING until the build container exited, without the billing cap.
-		TimeToContainerExit *float32 `json:"timeToContainerExit,omitempty"`
-
-		// TimeToContainerExitCapped Build-container duration in milliseconds, capped at 45 minutes and without billing rounding.
-		TimeToContainerExitCapped *float32 `json:"timeToContainerExitCapped,omitempty"`
-
-		// TimeToReady Milliseconds from entering BUILDING until the deployment reached its current ready state.
-		TimeToReady *float32 `json:"timeToReady,omitempty"`
-	} `json:"duration"`
-	ErrorCode    *string `json:"errorCode,omitempty"`
-	ErrorMessage *string `json:"errorMessage,omitempty"`
-
-	// Id A string holding the unique ID of the deployment
-	//
-	// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-	Id string `json:"id"`
-
-	// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-	//
-	// Example: READY
-	ReadyState CreateDeployment200JSONResponseBody0ReadyState `json:"readyState"`
-
-	// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-	Target *CreateDeployment200JSONResponseBody0Target `json:"target,omitempty"`
-}
-
-// CreateDeployment200JSONResponseBody0AliasAssigned defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody0AliasAssigned bool
-
-// CreateDeployment200JSONResponseBody0ReadyState defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody0ReadyState string
-
-// CreateDeployment200JSONResponseBody0Target defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody0Target string
-
-// CreateDeployment200JSONResponseBody1 defines parameters for CreateDeployment.
-type CreateDeployment200JSONResponseBody1 struct {
-	// Alias A list of all the aliases (default aliases, staging aliases and production aliases) that were assigned upon deployment creation
-	//
-	// Example: []
-	Alias *[]string `json:"alias,omitempty"`
-
-	// AliasAssigned A boolean that will be true when the aliases from the alias property were assigned successfully
-	//
-	// Example: true
-	AliasAssigned   CreateDeployment200JSONResponseBody1AliasAssigned      `json:"aliasAssigned"`
-	AliasAssignedAt *CreateDeployment200JSONResponseBody_1_AliasAssignedAt `json:"aliasAssignedAt,omitempty"`
-
-	// AliasError An object that will contain a `code` and a `message` when the aliasing fails, otherwise the value will be `null`
-	AliasError *struct {
-		Code    string `json:"code"`
-		Message string `json:"message"`
-	} `json:"aliasError,omitempty"`
-	AliasFinal   *string `json:"aliasFinal,omitempty"`
-	AliasWarning *struct {
-		Action  *string `json:"action,omitempty"`
-		Code    string  `json:"code"`
-		Link    *string `json:"link,omitempty"`
-		Message string  `json:"message"`
-	} `json:"aliasWarning,omitempty"`
-	AlwaysRefuseToBuild *CreateDeployment200JSONResponseBody1AlwaysRefuseToBuild `json:"alwaysRefuseToBuild,omitempty"`
-	Atproto             *CreateDeployment200JSONResponseBody_1_Atproto           `json:"atproto,omitempty"`
-
-	// Attribution Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when the `enable-deployment-attribution` flag is enabled.
-	Attribution *struct {
-		// CommitMeta Commit metadata from the git commit author
-		CommitMeta *struct {
-			// Email Email from git commit author
-			Email *string `json:"email,omitempty"`
-
-			// IsVerified Whether the commit was signed/verified (GitHub only, others return undefined)
-			IsVerified *CreateDeployment200JSONResponseBody1AttributionCommitMetaIsVerified `json:"isVerified,omitempty"`
-
-			// Name Name from git commit author
-			Name *string `json:"name,omitempty"`
-		} `json:"commitMeta,omitempty"`
-
-		// GitUser Git provider user associated with the commit author email (only set if resolved)
-		GitUser *struct {
-			Id CreateDeployment200JSONResponseBody_1_Attribution_GitUser_Id `json:"id"`
-
-			// Login Git provider username/login
-			Login string `json:"login"`
-
-			// Provider The git provider (github, gitlab, bitbucket)
-			Provider *string `json:"provider,omitempty"`
-
-			// Type User type
-			Type *string `json:"type,omitempty"`
-		} `json:"gitUser,omitempty"`
-
-		// VercelUser Vercel user linked to the git provider account (only set if resolved)
-		VercelUser *struct {
-			// Id Vercel user ID
-			Id string `json:"id"`
-
-			// TeamRoles Team roles at time of deployment
-			TeamRoles *[]string `json:"teamRoles,omitempty"`
-
-			// Username Vercel username
-			Username string `json:"username"`
-		} `json:"vercelUser,omitempty"`
-	} `json:"attribution,omitempty"`
-
-	// AutoAssignCustomDomains applies to custom domains only, defaults to `true`
-	AutoAssignCustomDomains *CreateDeployment200JSONResponseBody1AutoAssignCustomDomains `json:"autoAssignCustomDomains,omitempty"`
-	AutomaticAliases        *[]string                                                    `json:"automaticAliases,omitempty"`
-	BootedAt                float32                                                      `json:"bootedAt"`
-	Build                   struct {
-		Env []string `json:"env"`
-	} `json:"build"`
-	BuildArtifactUrls *[]string `json:"buildArtifactUrls,omitempty"`
-
-	// BuildContainerFinishedAt Since April 2025 it necessary for On-Demand Concurrency Minutes calculation
-	BuildContainerFinishedAt *float32                                         `json:"buildContainerFinishedAt,omitempty"`
-	BuildErrorAt             *float32                                         `json:"buildErrorAt,omitempty"`
-	BuildSkipped             CreateDeployment200JSONResponseBody1BuildSkipped `json:"buildSkipped"`
-	BuildingAt               float32                                          `json:"buildingAt"`
-	Builds                   *[]struct {
-		Config *map[string]interface{} `json:"config,omitempty"`
-		Src    *string                 `json:"src,omitempty"`
-		Use    string                  `json:"use"`
-	} `json:"builds,omitempty"`
-	CanceledAt *float32 `json:"canceledAt,omitempty"`
-	Checks     *struct {
-		DeploymentAlias struct {
-			CompletedAt *float32                                                       `json:"completedAt,omitempty"`
-			StartedAt   float32                                                        `json:"startedAt"`
-			State       CreateDeployment200JSONResponseBody1ChecksDeploymentAliasState `json:"state"`
-		} `json:"deployment-alias"`
-	} `json:"checks,omitempty"`
-	ChecksConclusion *CreateDeployment200JSONResponseBody1ChecksConclusion `json:"checksConclusion,omitempty"`
-	ChecksState      *CreateDeployment200JSONResponseBody1ChecksState      `json:"checksState,omitempty"`
-
-	// Config Since February 2025 the configuration must include snapshot data at the time of deployment creation to capture properties for the /deployments/:id/config endpoint utilized for displaying Deployment Configuration on the frontend This is optional because older deployments may not have this data captured
-	Config *struct {
-		FunctionMemoryType CreateDeployment200JSONResponseBody1ConfigFunctionMemoryType `json:"functionMemoryType"`
-		FunctionTimeout    *float32                                                     `json:"functionTimeout"`
-		FunctionType       CreateDeployment200JSONResponseBody1ConfigFunctionType       `json:"functionType"`
-		IsUsingActiveCPU   *CreateDeployment200JSONResponseBody1ConfigIsUsingActiveCPU  `json:"isUsingActiveCPU,omitempty"`
-
-		// ResourceConfig Build resource configuration snapshot for this deployment.
-		ResourceConfig *struct {
-			BuildMachine *struct {
-				// PurchaseType Machine type that was used for the build.
-				PurchaseType *CreateDeployment200JSONResponseBody1ConfigResourceConfigBuildMachinePurchaseType `json:"purchaseType,omitempty"`
-			} `json:"buildMachine,omitempty"`
-
-			// BuildQueue Build resource configuration snapshot for this deployment.
-			BuildQueue *struct {
-				// Configuration Build resource configuration snapshot for this deployment.
-				Configuration *CreateDeployment200JSONResponseBody1ConfigResourceConfigBuildQueueConfiguration `json:"configuration,omitempty"`
-			} `json:"buildQueue,omitempty"`
-
-			// ElasticConcurrency When elastic concurrency is used for this deployment, a value is set. The value tells the reason where the setting was coming from. - TEAM_SETTING: Inherited from team settings - PROJECT_SETTING: Inherited from project settings - SKIP_QUEUE: Manually triggered by user to skip the queues
-			ElasticConcurrency *CreateDeployment200JSONResponseBody1ConfigResourceConfigElasticConcurrency `json:"elasticConcurrency,omitempty"`
-		} `json:"resourceConfig,omitempty"`
-		SecureComputeFallbackRegion *string  `json:"secureComputeFallbackRegion"`
-		SecureComputePrimaryRegion  *string  `json:"secureComputePrimaryRegion"`
-		Version                     *float32 `json:"version,omitempty"`
-	} `json:"config,omitempty"`
-	ConnectBuildsEnabled   *CreateDeployment200JSONResponseBody1ConnectBuildsEnabled `json:"connectBuildsEnabled,omitempty"`
-	ConnectConfigurationId *string                                                   `json:"connectConfigurationId,omitempty"`
-
-	// CreatedAt A number containing the date when the deployment was created in milliseconds
-	//
-	// Example: 1540257589405
-	CreatedAt float32 `json:"createdAt"`
-	CreatedIn string  `json:"createdIn"`
-
-	// Creator Information about the deployment creator
-	Creator struct {
-		// Avatar The avatar of the user that created the deployment
-		Avatar *string `json:"avatar,omitempty"`
-
-		// Name The display name of an app or integration creator. Not set for users; use `username`.
-		//
-		// Example: Vercel CLI
-		Name *string `json:"name,omitempty"`
-
-		// Type Principal type of the deployment creator.
-		Type *CreateDeployment200JSONResponseBody1CreatorType `json:"type,omitempty"`
-
-		// Uid Stable creator id across principal types (user id, app id, integration configuration id, or `system`).
-		//
-		// Example: 96SnxkFiMyVKsK3pnoHfx3Hz
-		Uid string `json:"uid"`
-
-		// Username The username of the user that created the deployment
-		//
-		// Example: john-doe
-		Username *string `json:"username,omitempty"`
-	} `json:"creator"`
-	Crons *[]struct {
-		Path     string `json:"path"`
-		Schedule string `json:"schedule"`
-	} `json:"crons,omitempty"`
-	CustomEnvironment *CreateDeployment200JSONResponseBody_1_CustomEnvironment `json:"customEnvironment,omitempty"`
-
-	// DefaultRoute Computed field that is only available for deployments with a microfrontend configuration.
-	DefaultRoute *string `json:"defaultRoute,omitempty"`
-
-	// DeletedAt A number containing the date when the deployment was deleted at milliseconds
-	//
-	// Example: 1540257589405
-	DeletedAt *float32 `json:"deletedAt,omitempty"`
-	Duration  struct {
-		// EndTime Unix timestamp in milliseconds when the build container exited.
-		EndTime *float32 `json:"endTime,omitempty"`
-
-		// EndTimeCapped Build-container exit Unix timestamp in milliseconds, capped at 45 minutes after `startTime`.
-		EndTimeCapped *float32 `json:"endTimeCapped,omitempty"`
-
-		// StartTime Unix timestamp in milliseconds when the deployment entered BUILDING.
-		StartTime *float32 `json:"startTime,omitempty"`
-
-		// TimeForBilling Billable build-container duration in milliseconds, capped at 45 minutes, rounded up to a whole minute, with a one-minute minimum.
-		TimeForBilling *float32 `json:"timeForBilling,omitempty"`
-
-		// TimeToContainerExit Milliseconds from entering BUILDING until the build container exited, without the billing cap.
-		TimeToContainerExit *float32 `json:"timeToContainerExit,omitempty"`
-
-		// TimeToContainerExitCapped Build-container duration in milliseconds, capped at 45 minutes and without billing rounding.
-		TimeToContainerExitCapped *float32 `json:"timeToContainerExitCapped,omitempty"`
-
-		// TimeToReady Milliseconds from entering BUILDING until the deployment reached its current ready state.
-		TimeToReady *float32 `json:"timeToReady,omitempty"`
-	} `json:"duration"`
-	Env          []string                                     `json:"env"`
-	ErrorCode    *string                                      `json:"errorCode,omitempty"`
-	ErrorLink    *string                                      `json:"errorLink,omitempty"`
-	ErrorMessage *string                                      `json:"errorMessage,omitempty"`
-	ErrorStep    *string                                      `json:"errorStep,omitempty"`
-	Flags        *CreateDeployment200JSONResponseBody_1_Flags `json:"flags,omitempty"`
-	Functions    *map[string]struct {
-		Affinity *struct {
-			Mode CreateDeployment200JSONResponseBody1FunctionsAffinityMode `json:"mode"`
-		} `json:"affinity,omitempty"`
-		Architecture            *CreateDeployment200JSONResponseBody1FunctionsArchitecture                   `json:"architecture,omitempty"`
-		ExcludeFiles            *string                                                                      `json:"excludeFiles,omitempty"`
-		ExperimentalTriggers    *[]CreateDeployment200JSONResponseBody_1_Functions_ExperimentalTriggers_Item `json:"experimentalTriggers,omitempty"`
-		FunctionFailoverRegions *[]string                                                                    `json:"functionFailoverRegions,omitempty"`
-		IncludeFiles            *string                                                                      `json:"includeFiles,omitempty"`
-
-		// InstallCommand Overrides how dependencies are installed for this function. An empty string skips the install. Only honored by `@vercel/node`.
-		InstallCommand       *string                                                            `json:"installCommand,omitempty"`
-		MaxConcurrency       *float32                                                           `json:"maxConcurrency,omitempty"`
-		MaxDuration          *CreateDeployment200JSONResponseBody_1_Functions_MaxDuration       `json:"maxDuration,omitempty"`
-		Memory               *float32                                                           `json:"memory,omitempty"`
-		Perimeter            *string                                                            `json:"perimeter,omitempty"`
-		Regions              *[]string                                                          `json:"regions,omitempty"`
-		Runtime              *string                                                            `json:"runtime,omitempty"`
-		SupportsCancellation *CreateDeployment200JSONResponseBody1FunctionsSupportsCancellation `json:"supportsCancellation,omitempty"`
-		Triggers             *[]CreateDeployment200JSONResponseBody_1_Functions_Triggers_Item   `json:"triggers,omitempty"`
-	} `json:"functions,omitempty"`
-	GitRepo   *CreateDeployment200JSONResponseBody_1_GitRepo   `json:"gitRepo,omitempty"`
-	GitSource *CreateDeployment200JSONResponseBody_1_GitSource `json:"gitSource,omitempty"`
-
-	// Id A string holding the unique ID of the deployment
-	//
-	// Example: dpl_89qyp1cskzkLrVicDaZoDbjyHuDJ
-	Id     string `json:"id"`
-	Images *struct {
-		ContentDispositionType *CreateDeployment200JSONResponseBody1ImagesContentDispositionType `json:"contentDispositionType,omitempty"`
-		ContentSecurityPolicy  *string                                                           `json:"contentSecurityPolicy,omitempty"`
-		DangerouslyAllowSVG    *CreateDeployment200JSONResponseBody1ImagesDangerouslyAllowSVG    `json:"dangerouslyAllowSVG,omitempty"`
-		Domains                *[]string                                                         `json:"domains,omitempty"`
-		Formats                *[]CreateDeployment200JSONResponseBody1ImagesFormats              `json:"formats,omitempty"`
-		LocalPatterns          *[]struct {
-			// Pathname Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any number of path segments.
-			Pathname *string `json:"pathname,omitempty"`
-
-			// Search Can be literal query string such as `?v=1` or empty string meaning no query string.
-			Search *string `json:"search,omitempty"`
-		} `json:"localPatterns,omitempty"`
-		MinimumCacheTTL *float32   `json:"minimumCacheTTL,omitempty"`
-		Qualities       *[]float32 `json:"qualities,omitempty"`
-		RemotePatterns  *[]struct {
-			// Hostname Can be literal or wildcard. Single `*` matches a single subdomain. Double `**` matches any number of subdomains.
-			Hostname string `json:"hostname"`
-
-			// Pathname Can be literal or wildcard. Single `*` matches a single path segment. Double `**` matches any number of path segments.
-			Pathname *string `json:"pathname,omitempty"`
-
-			// Port Can be literal port such as `8080` or empty string meaning no port.
-			Port *string `json:"port,omitempty"`
-
-			// Protocol Must be `http` or `https`.
-			Protocol *CreateDeployment200JSONResponseBody1ImagesRemotePatternsProtocol `json:"protocol,omitempty"`
-
-			// Search Can be literal query string such as `?v=1` or empty string meaning no query string.
-			Search *string `json:"search,omitempty"`
-		} `json:"remotePatterns,omitempty"`
-		Sizes *[]float32 `json:"sizes,omitempty"`
-	} `json:"images,omitempty"`
-	InitReadyAt  *float32 `json:"initReadyAt,omitempty"`
-	InspectorUrl *string  `json:"inspectorUrl"`
-	Integrations *struct {
-		ClaimedAt   *float32 `json:"claimedAt,omitempty"`
-		CompletedAt *float32 `json:"completedAt,omitempty"`
-
-		// EnvVarWarning Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.
-		EnvVarWarning *string                                                `json:"envVarWarning,omitempty"`
-		SkippedAt     *float32                                               `json:"skippedAt,omitempty"`
-		SkippedBy     *string                                                `json:"skippedBy,omitempty"`
-		StartedAt     float32                                                `json:"startedAt"`
-		Status        CreateDeployment200JSONResponseBody1IntegrationsStatus `json:"status"`
-	} `json:"integrations,omitempty"`
-	IsFirstBranchDeployment   *CreateDeployment200JSONResponseBody1IsFirstBranchDeployment  `json:"isFirstBranchDeployment,omitempty"`
-	IsInConcurrentBuildsQueue CreateDeployment200JSONResponseBody1IsInConcurrentBuildsQueue `json:"isInConcurrentBuildsQueue"`
-	IsInSystemBuildsQueue     CreateDeployment200JSONResponseBody1IsInSystemBuildsQueue     `json:"isInSystemBuildsQueue"`
-
-	// IsInstantStatic Whether this deployment completed through the instant static fast path.
-	IsInstantStatic *CreateDeployment200JSONResponseBody1IsInstantStatic `json:"isInstantStatic,omitempty"`
-	Lambdas         *[]struct {
-		CreatedAt  *float32 `json:"createdAt,omitempty"`
-		Entrypoint *string  `json:"entrypoint,omitempty"`
-		Id         string   `json:"id"`
-		Output     []struct {
-			FunctionName string `json:"functionName"`
-			Path         string `json:"path"`
-		} `json:"output"`
-		ReadyState   *CreateDeployment200JSONResponseBody1LambdasReadyState `json:"readyState,omitempty"`
-		ReadyStateAt *float32                                               `json:"readyStateAt,omitempty"`
-	} `json:"lambdas,omitempty"`
-
-	// ManualProvisioning Present when deployment was created with manual provisioning enabled, either explicitly or via the experimental BYOC git flow. The deployment stays in INITIALIZING until /continue is called.
-	ManualProvisioning *struct {
-		// CompletedAt Timestamp when manual provisioning completed
-		CompletedAt *float32 `json:"completedAt,omitempty"`
-
-		// State Current provisioning state
-		State CreateDeployment200JSONResponseBody1ManualProvisioningState `json:"state"`
-	} `json:"manualProvisioning,omitempty"`
-	Meta            map[string]string                                     `json:"meta"`
-	Microfrontends  *CreateDeployment200JSONResponseBody_1_Microfrontends `json:"microfrontends,omitempty"`
-	MonorepoManager *string                                               `json:"monorepoManager,omitempty"`
-
-	// Name The name of the project associated with the deployment at the time that the deployment was created
-	//
-	// Example: my-project
-	Name string `json:"name"`
-
-	// NodeVersion If set it overrides the `projectSettings.nodeVersion` for this deployment.
-	NodeVersion     *CreateDeployment200JSONResponseBody1NodeVersion `json:"nodeVersion,omitempty"`
-	OidcTokenClaims *struct {
-		Aud                 string    `json:"aud"`
-		CustomEnvironmentId *string   `json:"custom_environment_id,omitempty"`
-		DeploymentId        *string   `json:"deployment_id,omitempty"`
-		Environment         string    `json:"environment"`
-		Iss                 string    `json:"iss"`
-		MfeGroupIds         *[]string `json:"mfe_group_ids,omitempty"`
-		Owner               string    `json:"owner"`
-		OwnerId             string    `json:"owner_id"`
-		Plan                *string   `json:"plan,omitempty"`
-		Project             string    `json:"project"`
-		ProjectId           string    `json:"project_id"`
-		ProjectTier         *string   `json:"project_tier,omitempty"`
-		Scope               string    `json:"scope"`
-		Sub                 string    `json:"sub"`
-	} `json:"oidcTokenClaims,omitempty"`
-	OomReport         *CreateDeployment200JSONResponseBody1OomReport `json:"oomReport,omitempty"`
-	OriginCacheRegion *string                                        `json:"originCacheRegion,omitempty"`
-	OwnerId           string                                         `json:"ownerId"`
-
-	// PassiveConnectConfigurationId Since November 2023 this field defines a Secure Compute network that will only be used to deploy passive lambdas to (as in passiveRegions)
-	PassiveConnectConfigurationId *string `json:"passiveConnectConfigurationId,omitempty"`
-
-	// PassiveRegions Since November 2023 this field defines a set of regions that we will deploy the lambda to passively Lambdas will be deployed to these regions but only invoked if all of the primary `regions` are marked as out of service
-	PassiveRegions *[]string                                `json:"passiveRegions,omitempty"`
-	Plan           CreateDeployment200JSONResponseBody1Plan `json:"plan"`
-
-	// Platform Metadata about the source platform that triggered the deployment. Allows us to map a deployment back to a platform (e.g. the chat that created it)
-	Platform *struct {
-		// Creator The user on the external platform who triggered the deployment.
-		Creator struct {
-			// Avatar URL of the platform user's avatar image.
-			Avatar *string `json:"avatar,omitempty"`
-
-			// Name Display name of the platform user.
-			Name string `json:"name"`
-		} `json:"creator"`
-
-		// Meta Arbitrary key-value metadata provided by the platform.
-		Meta *map[string]string `json:"meta,omitempty"`
-
-		// Origin Reference back to the entity on the platform that initiated the deployment.
-		Origin struct {
-			// Type Whether the value is an opaque identifier or a URL.
-			Type CreateDeployment200JSONResponseBody1PlatformOriginType `json:"type"`
-
-			// Value The identifier or URL pointing to the originating entity.
-			Value string `json:"value"`
-		} `json:"origin"`
-
-		// Source The external platform that created the deployment (e.g. its display name).
-		Source struct {
-			// Name Display name of the platform.
-			Name string `json:"name"`
-		} `json:"source"`
-	} `json:"platform,omitempty"`
-	Prebuilt *CreateDeployment200JSONResponseBody1Prebuilt `json:"prebuilt,omitempty"`
-
-	// PreviewCommentsEnabled Whether or not preview comments are enabled for the deployment
-	//
-	// Example: false
-	PreviewCommentsEnabled *CreateDeployment200JSONResponseBody1PreviewCommentsEnabled `json:"previewCommentsEnabled,omitempty"`
-
-	// Project The public project information associated with the deployment.
-	Project *struct {
-		Framework *string `json:"framework,omitempty"`
-		Id        string  `json:"id"`
-		Name      string  `json:"name"`
-	} `json:"project,omitempty"`
-	ProjectId       string `json:"projectId"`
-	ProjectSettings struct {
-		BuildCommand                *string                                                         `json:"buildCommand,omitempty"`
-		CommandForIgnoringBuildStep *string                                                         `json:"commandForIgnoringBuildStep,omitempty"`
-		DevCommand                  *string                                                         `json:"devCommand,omitempty"`
-		Framework                   *CreateDeployment200JSONResponseBody1ProjectSettingsFramework   `json:"framework,omitempty"`
-		InstallCommand              *string                                                         `json:"installCommand,omitempty"`
-		NodeVersion                 *CreateDeployment200JSONResponseBody1ProjectSettingsNodeVersion `json:"nodeVersion,omitempty"`
-		OutputDirectory             *string                                                         `json:"outputDirectory,omitempty"`
-		SpeedInsights               *struct {
-			CanceledAt *float32 `json:"canceledAt,omitempty"`
-
-			// DataReceivedAt When the first free (not Speed Insights Plus) production data point was observed, in ms. Set once by subscriber-analytics-events; projects that already had data before this field shipped get it backfilled on their next batch, so it reads "first free data point observed", not necessarily "first ever".
-			DataReceivedAt *float32                                                                 `json:"dataReceivedAt,omitempty"`
-			DisabledAt     *float32                                                                 `json:"disabledAt,omitempty"`
-			EnabledAt      *float32                                                                 `json:"enabledAt,omitempty"`
-			HasData        *CreateDeployment200JSONResponseBody1ProjectSettingsSpeedInsightsHasData `json:"hasData,omitempty"`
-			Id             string                                                                   `json:"id"`
-			PaidAt         *float32                                                                 `json:"paidAt,omitempty"`
-		} `json:"speedInsights,omitempty"`
-
-		// VercelFlags Vercel Flags activation metadata copied from the project at deployment creation.
-		VercelFlags *struct {
-			EnabledAt *float32 `json:"enabledAt,omitempty"`
-		} `json:"vercelFlags,omitempty"`
-		WebAnalytics *struct {
-			CanceledAt *float32                                                                `json:"canceledAt,omitempty"`
-			DisabledAt *float32                                                                `json:"disabledAt,omitempty"`
-			EnabledAt  *float32                                                                `json:"enabledAt,omitempty"`
-			HasData    *CreateDeployment200JSONResponseBody1ProjectSettingsWebAnalyticsHasData `json:"hasData,omitempty"`
-			Id         string                                                                  `json:"id"`
-		} `json:"webAnalytics,omitempty"`
-	} `json:"projectSettings"`
-
-	// Public A boolean representing if the deployment is public or not. By default this is `false`
-	//
-	// Example: false
-	Public CreateDeployment200JSONResponseBody1Public `json:"public"`
-	Ready  *float32                                   `json:"ready,omitempty"`
-
-	// ReadyState The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.
-	//
-	// Example: READY
-	ReadyState       CreateDeployment200JSONResponseBody1ReadyState `json:"readyState"`
-	ReadyStateReason *string                                        `json:"readyStateReason,omitempty"`
-
-	// ReadySubstate The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.
-	ReadySubstate *CreateDeployment200JSONResponseBody1ReadySubstate `json:"readySubstate,omitempty"`
-
-	// Regions The regions the deployment exists in
-	//
-	// Example: ["sfo1"]
-	Regions        []string `json:"regions"`
-	ResourceConfig *struct {
-		BuildMachine *CreateDeployment200JSONResponseBody_1_ResourceConfig_BuildMachine `json:"buildMachine,omitempty"`
-	} `json:"resourceConfig,omitempty"`
-	Routes *[]CreateDeployment200JSONResponseBody_1_Routes_Item `json:"routes"`
-
-	// SeatBlock NSNB Blocked metadata
-	SeatBlock *struct {
-		// BlockCode The NSNB decision code for the seat block. TODO: We should consolidate block types.
-		BlockCode CreateDeployment200JSONResponseBody1SeatBlockBlockCode `json:"blockCode"`
-
-		// GitProvider The git provider type associated with gitUserId.
-		GitProvider *CreateDeployment200JSONResponseBody1SeatBlockGitProvider  `json:"gitProvider,omitempty"`
-		GitUserId   *CreateDeployment200JSONResponseBody_1_SeatBlock_GitUserId `json:"gitUserId,omitempty"`
-
-		// IsVerified Determines if the user was verified during the block. In the git integration case, the commit sender was the author.
-		IsVerified *CreateDeployment200JSONResponseBody1SeatBlockIsVerified `json:"isVerified,omitempty"`
-
-		// UserId The blocked vercel user ID.
-		UserId *string `json:"userId,omitempty"`
-	} `json:"seatBlock,omitempty"`
-
-	// Services Services detected during build from vercel.json experimentalServices or auto-detected from project structure. Used to inject service URLs as environment variables at runtime.
-	Services *[]CreateDeployment200JSONResponseBody_1_Services_Item `json:"services,omitempty"`
-
-	// SoftDeletedByRetention flag to indicate if the deployment was deleted by retention policy
-	//
-	// Example: true
-	SoftDeletedByRetention *CreateDeployment200JSONResponseBody1SoftDeletedByRetention `json:"softDeletedByRetention,omitempty"`
-
-	// Source Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
-	//
-	// Example: cli
-	Source *CreateDeployment200JSONResponseBody1Source `json:"source,omitempty"`
-	Status CreateDeployment200JSONResponseBody1Status  `json:"status"`
-
-	// Target If defined, either `staging` if a staging alias in the format `<project>.<team>.now.sh` was assigned upon creation, or `production` if the aliases from `alias` were assigned. `null` value indicates the "preview" deployment.
-	Target *CreateDeployment200JSONResponseBody1Target `json:"target,omitempty"`
-
-	// Team The team that owns the deployment if any
-	Team *struct {
-		Avatar *string `json:"avatar,omitempty"`
-		Id     string  `json:"id"`
-		Name   string  `json:"name"`
-		Slug   string  `json:"slug"`
-	} `json:"team,omitempty"`
-	Type CreateDeployment200JSONResponseBody1Type `json:"type"`
-
-	// UndeletedAt A number containing the date when the deployment was undeleted at milliseconds
-	//
-	// Example: 1540257589405
-	UndeletedAt *float32 `json:"undeletedAt,omitempty"`
-
-	// Url A string with the unique URL of the deployment
-	//
-	// Example: my-instant-deployment-3ij3cxz9qr.now.sh
-	Url string `json:"url"`
-
-	// UserAliases An array of domains that were provided by the user when creating the Deployment.
-	//
-	// Example: ["sub1.example.com","sub2.example.com"]
-	UserAliases *[]string `json:"userAliases,omitempty"`
-
-	// UserConfiguredDeploymentId Since January 2025 User-configured deployment ID for skew protection with pre-built deployments. This is set when users configure a custom deploymentId in their next.config.js file. This allows Next.js to use skew protection even when deployments are pre-built outside of Vercel's build system.
-	//
-	// Example: abc123
-	UserConfiguredDeploymentId *string `json:"userConfiguredDeploymentId,omitempty"`
-
-	// Version The platform version that was used to create the deployment.
-	//
-	// Example: 2
-	Version CreateDeployment200JSONResponseBody1Version `json:"version"`
 }
