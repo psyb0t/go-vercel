@@ -15512,7 +15512,7 @@ func (c *ClientWithResponses) UpdateObservabilityConfigurationProjectWithRespons
 //
 // When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.
 //
-// See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions.
+// See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions. Built-in dimension names are camelCase, such as `requestPath` and `httpStatus`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15535,7 +15535,7 @@ func (c *ClientWithResponses) QueryObservabilityMetricsWithBodyWithResponse(ctx 
 //
 // When all metrics are custom, `groupBy` and KQL filters accept `plan`, `attributes.plan` and `attributes/'plan'` for the same key. Built-in and reserved names take precedence: `deploymentId` is a built-in dimension, while `attributes/'deploymentId'` is a custom attribute.
 //
-// See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions.
+// See `GET /v1/observability/metrics/schema` for available metrics, aggregations and dimensions. Built-in dimension names are camelCase, such as `requestPath` and `httpStatus`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15871,7 +15871,7 @@ func (c *ClientWithResponses) RemoveOrganizationTeamWithResponse(ctx context.Con
 
 // PutOrganizationTeamDsyncWithBodyWithResponse Update Organization Team Directory Sync Mode
 //
-// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
+// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. When `organizations-dsync-exclusive` is on, a team that has its own directory connection can be moved to the Organization's Directory Sync only with `replaceLocalDirectory`. That removes the connection and keeps its members as manually managed members. Without it, the request fails with `local_directory_exists`. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. Moving a team back to `team` while the Organization's directory is syncing keeps the members that directory grants, as direct members. The response then still has `dsyncMode: organization` and adds `dsyncExitStartedAt`. The mode changes once those memberships are written. Until then, other mode changes are refused with `dsync_exit_in_progress`, and repeating the move to `team` resumes the work.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -15886,7 +15886,7 @@ func (c *ClientWithResponses) PutOrganizationTeamDsyncWithBodyWithResponse(ctx c
 
 // PutOrganizationTeamDsyncWithResponse Update Organization Team Directory Sync Mode
 //
-// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.
+// Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. When `organizations-dsync-exclusive` is on, a team that has its own directory connection can be moved to the Organization's Directory Sync only with `replaceLocalDirectory`. That removes the connection and keeps its members as manually managed members. Without it, the request fails with `local_directory_exists`. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set. Moving a team back to `team` while the Organization's directory is syncing keeps the members that directory grants, as direct members. The response then still has `dsyncMode: organization` and adds `dsyncExitStartedAt`. The mode changes once those memberships are written. Until then, other mode changes are refused with `dsync_exit_in_progress`, and repeating the move to `team` resumes the work.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

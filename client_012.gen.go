@@ -6,7 +6,28 @@ package vercel
 import (
 	"encoding/json"
 	"time"
+
+	openapi_types "github.com/oapi-codegen/runtime/types"
 )
+
+// PatchUrlProtectionBypassJSONBody1Scope0 defines parameters for PatchUrlProtectionBypass.
+type PatchUrlProtectionBypassJSONBody1Scope0 = interface{}
+
+// PatchUrlProtectionBypassJSONBody1Scope1 defines parameters for PatchUrlProtectionBypass.
+type PatchUrlProtectionBypassJSONBody1Scope1 = interface{}
+
+// PatchUrlProtectionBypassJSONBody_1_Scope defines parameters for PatchUrlProtectionBypass.
+type PatchUrlProtectionBypassJSONBody_1_Scope struct {
+	// Access Invitation status for the user scoped bypass.
+	Access interface{} `json:"access"`
+
+	// Email Specified email for the scoped bypass.
+	Email *openapi_types.Email `json:"email,omitempty"`
+
+	// UserId Specified user id for the scoped bypass.
+	UserId *string `json:"userId,omitempty"`
+	union  json.RawMessage
+}
 
 // PatchUrlProtectionBypassJSONBody2 defines parameters for PatchUrlProtectionBypass.
 type PatchUrlProtectionBypassJSONBody2 struct {
@@ -14680,7 +14701,7 @@ type QueryObservabilityMetricsJSONBody struct {
 		Remainder *QueryObservabilityMetricsJSONBodySeriesSelectionRemainder `json:"remainder,omitempty"`
 	} `json:"seriesSelection,omitempty"`
 
-	// TimeRange Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits.
+	// TimeRange Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes.
 	TimeRange struct {
 		// End Exclusive end of the window. RFC 3339 with at most millisecond precision.
 		End time.Time `json:"end"`
@@ -14701,7 +14722,7 @@ type QueryObservabilityMetricsJSONBodyCalendarBucketUnit string
 
 // QueryObservabilityMetricsJSONBodyMetrics0 defines parameters for QueryObservabilityMetrics.
 type QueryObservabilityMetricsJSONBodyMetrics0 struct {
-	// Aggregation Calculation applied to the matching observations. Supported aggregations depend on the metric. `count` counts rows rather than summing values.
+	// Aggregation Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in `vercel.*.count` metrics, use `count`, not `sum` (`count` returns the total). For `*_count` and numeric measure metrics, `count` counts rows and `sum` sums values.
 	Aggregation QueryObservabilityMetricsJSONBodyMetrics0Aggregation `json:"aggregation"`
 
 	// Filter KQL expression that further filters events for this metric only.
@@ -15119,6 +15140,9 @@ type PutOrganizationTeamDsyncJSONBody struct {
 
 	// OverrideLockout Change the root team's mode even if it would leave it without an owner or an Organization Admin.
 	OverrideLockout *bool `json:"overrideLockout,omitempty"`
+
+	// ReplaceLocalDirectory Remove the team's own Directory Sync connection when moving it to the Organization's Directory Sync. Its members stay as manually managed members.
+	ReplaceLocalDirectory *bool `json:"replaceLocalDirectory,omitempty"`
 }
 
 // PutOrganizationTeamDsyncParams defines parameters for PutOrganizationTeamDsync.

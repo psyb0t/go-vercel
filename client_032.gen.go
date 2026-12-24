@@ -16835,9 +16835,10 @@ func ParsePutOrganizationTeamDsyncResponse(rsp *http.Response) (*PutOrganization
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			DsyncMode      PutOrganizationTeamDsync200JSONResponseBodyDsyncMode `json:"dsyncMode"`
-			OrganizationId string                                               `json:"organizationId"`
-			TeamId         string                                               `json:"teamId"`
+			DsyncExitStartedAt string                                               `json:"dsyncExitStartedAt"`
+			DsyncMode          PutOrganizationTeamDsync200JSONResponseBodyDsyncMode `json:"dsyncMode"`
+			OrganizationId     string                                               `json:"organizationId"`
+			TeamId             string                                               `json:"teamId"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err

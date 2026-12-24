@@ -6,8 +6,6 @@ package vercel
 import (
 	"encoding/json"
 	"time"
-
-	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
 // Defines values for RemoveProjectEnv200JSONResponseBody2Type.
@@ -5426,6 +5424,9 @@ type OrganizationTeam struct {
 	BillingPlan *OrganizationTeamBillingPlan `json:"billingPlan,omitempty"`
 	CreatedAt   string                       `json:"createdAt"`
 
+	// DsyncExitStartedAt When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes.
+	DsyncExitStartedAt *string `json:"dsyncExitStartedAt,omitempty"`
+
 	// DsyncMode Whether the organization's Directory Sync manages the team's memberships.
 	DsyncMode      OrganizationTeamDsyncMode `json:"dsyncMode"`
 	OrganizationId string                    `json:"organizationId"`
@@ -5453,6 +5454,9 @@ type OrganizationTeamListItem struct {
 
 	// CreatedAt ISO timestamp of when the team was linked to the organization.
 	CreatedAt string `json:"createdAt"`
+
+	// DsyncExitStartedAt When the team started leaving the organization's Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes.
+	DsyncExitStartedAt *string `json:"dsyncExitStartedAt,omitempty"`
 
 	// DsyncMode Whether the organization's Directory Sync manages the team's memberships.
 	DsyncMode OrganizationTeamListItemDsyncMode `json:"dsyncMode"`
@@ -15344,8 +15348,11 @@ type UserEventPayload447 struct {
 	Previous       struct {
 		DsyncMode UserEventPayload447PreviousDsyncMode `json:"dsyncMode"`
 	} `json:"previous"`
-	TeamId   string `json:"teamId"`
-	TeamName string `json:"teamName"`
+
+	// StartedExit True when this records the start of a move off organization Directory Sync. The team switches to `next.dsyncMode` after a job writes the directory's members as stored memberships.
+	StartedExit *UserEventPayload447StartedExit `json:"startedExit,omitempty"`
+	TeamId      string                          `json:"teamId"`
+	TeamName    string                          `json:"teamName"`
 }
 
 // UserEventPayload447NextDsyncMode defines model for UserEvent.Payload.447.Next.DsyncMode.
@@ -15353,6 +15360,9 @@ type UserEventPayload447NextDsyncMode string
 
 // UserEventPayload447PreviousDsyncMode defines model for UserEvent.Payload.447.Previous.DsyncMode.
 type UserEventPayload447PreviousDsyncMode string
+
+// UserEventPayload447StartedExit True when this records the start of a move off organization Directory Sync. The team switches to `next.dsyncMode` after a job writes the directory's members as stored memberships.
+type UserEventPayload447StartedExit bool
 
 // UserEventPayload448 The payload of the event, if requested.
 type UserEventPayload448 struct {
@@ -19997,23 +20007,4 @@ type PatchUrlProtectionBypassJSONBody0 struct {
 type PatchUrlProtectionBypassJSONBody1 struct {
 	// Scope Instructions for creating a user scoped protection bypass
 	Scope PatchUrlProtectionBypassJSONBody_1_Scope `json:"scope"`
-}
-
-// PatchUrlProtectionBypassJSONBody1Scope0 defines parameters for PatchUrlProtectionBypass.
-type PatchUrlProtectionBypassJSONBody1Scope0 = interface{}
-
-// PatchUrlProtectionBypassJSONBody1Scope1 defines parameters for PatchUrlProtectionBypass.
-type PatchUrlProtectionBypassJSONBody1Scope1 = interface{}
-
-// PatchUrlProtectionBypassJSONBody_1_Scope defines parameters for PatchUrlProtectionBypass.
-type PatchUrlProtectionBypassJSONBody_1_Scope struct {
-	// Access Invitation status for the user scoped bypass.
-	Access interface{} `json:"access"`
-
-	// Email Specified email for the scoped bypass.
-	Email *openapi_types.Email `json:"email,omitempty"`
-
-	// UserId Specified user id for the scoped bypass.
-	UserId *string `json:"userId,omitempty"`
-	union  json.RawMessage
 }

@@ -6487,6 +6487,24 @@ func (e UserEventPayload447PreviousDsyncMode) Valid() bool {
 	}
 }
 
+// Defines values for UserEventPayload447StartedExit.
+const (
+	UserEventPayload447StartedExitFalse UserEventPayload447StartedExit = false
+	UserEventPayload447StartedExitTrue  UserEventPayload447StartedExit = true
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload447StartedExit enum.
+func (e UserEventPayload447StartedExit) Valid() bool {
+	switch e {
+	case UserEventPayload447StartedExitFalse:
+		return true
+	case UserEventPayload447StartedExitTrue:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserEventPayload448Enforced.
 const (
 	UserEventPayload448EnforcedFalse UserEventPayload448Enforced = false
@@ -19988,22 +20006,4 @@ func (e GetDrains200JSONResponseBodyDrains0Delivery0Auth1Type) Valid() bool {
 const (
 	GetDrains200JSONResponseBodyDrains0Delivery0CompressionGzip GetDrains200JSONResponseBodyDrains0Delivery0Compression = "gzip"
 	GetDrains200JSONResponseBodyDrains0Delivery0CompressionNone GetDrains200JSONResponseBodyDrains0Delivery0Compression = "none"
-)
-
-// Valid indicates whether the value is a known member of the GetDrains200JSONResponseBodyDrains0Delivery0Compression enum.
-func (e GetDrains200JSONResponseBodyDrains0Delivery0Compression) Valid() bool {
-	switch e {
-	case GetDrains200JSONResponseBodyDrains0Delivery0CompressionGzip:
-		return true
-	case GetDrains200JSONResponseBodyDrains0Delivery0CompressionNone:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetDrains200JSONResponseBodyDrains0Delivery0Encoding.
-const (
-	GetDrains200JSONResponseBodyDrains0Delivery0EncodingJson   GetDrains200JSONResponseBodyDrains0Delivery0Encoding = "json"
-	GetDrains200JSONResponseBodyDrains0Delivery0EncodingNdjson GetDrains200JSONResponseBodyDrains0Delivery0Encoding = "ndjson"
 )

@@ -18729,17 +18729,19 @@ type PutOrganizationTeamDsyncResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		DsyncMode      PutOrganizationTeamDsync200JSONResponseBodyDsyncMode `json:"dsyncMode"`
-		OrganizationId string                                               `json:"organizationId"`
-		TeamId         string                                               `json:"teamId"`
+		DsyncExitStartedAt string                                               `json:"dsyncExitStartedAt"`
+		DsyncMode          PutOrganizationTeamDsync200JSONResponseBodyDsyncMode `json:"dsyncMode"`
+		OrganizationId     string                                               `json:"organizationId"`
+		TeamId             string                                               `json:"teamId"`
 	}
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r PutOrganizationTeamDsyncResponse) GetJSON200() *struct {
-	DsyncMode      PutOrganizationTeamDsync200JSONResponseBodyDsyncMode `json:"dsyncMode"`
-	OrganizationId string                                               `json:"organizationId"`
-	TeamId         string                                               `json:"teamId"`
+	DsyncExitStartedAt string                                               `json:"dsyncExitStartedAt"`
+	DsyncMode          PutOrganizationTeamDsync200JSONResponseBodyDsyncMode `json:"dsyncMode"`
+	OrganizationId     string                                               `json:"organizationId"`
+	TeamId             string                                               `json:"teamId"`
 } {
 	return r.JSON200
 }

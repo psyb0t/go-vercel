@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.58.0, 2026-12-24
+
+- Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1).
+- Changed the response body type behind `PutOrganizationTeamDsyncResponse.JSON200` and `GetJSON200`. It now has a `DsyncExitStartedAt` field, so code that names the old anonymous struct type must change.
+- Added the `ReplaceLocalDirectory` field to `PutOrganizationTeamDsyncJSONBody` and `PutOrganizationTeamDsyncJSONRequestBody`.
+- Added the `DsyncExitStartedAt` field to `OrganizationTeam` and `OrganizationTeamListItem`.
+- Added the `StartedExit` field to `UserEventPayload447`, with the new type `UserEventPayload447StartedExit` and its constants `UserEventPayload447StartedExitTrue` and `UserEventPayload447StartedExitFalse`.
+
 ## v0.57.0, 2026-12-23
 
 - Regenerated the client from the updated OpenAPI spec. About 2,500 exported identifiers were added and about 2,400 removed, so existing callers may need edits.
