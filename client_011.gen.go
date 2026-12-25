@@ -1057,6 +1057,11 @@ type AuthToken struct {
 	// Name The human-readable name of the token.
 	Name string `json:"name"`
 
+	// OrganizationId The identifier of the Organization that the token belongs to. Only present on Organization tokens.
+	//
+	// Example: org_1a2b3c4d5e6f7g8h9i0j
+	OrganizationId *string `json:"organizationId,omitempty"`
+
 	// Origin The origin of how the token was created.
 	//
 	// Example: github
@@ -18363,8 +18368,14 @@ type UserEventPayload608 struct {
 	HasAuthorizationDetails *UserEventPayload608HasAuthorizationDetails `json:"hasAuthorizationDetails,omitempty"`
 	Ip                      *string                                     `json:"ip,omitempty"`
 
+	// OrganizationId Present when the token is an Organization token.
+	OrganizationId *string `json:"organizationId,omitempty"`
+
 	// OrganizationScope Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO.
 	OrganizationScope *UserEventPayload608OrganizationScope `json:"organizationScope,omitempty"`
+
+	// OrganizationSlug Present when the token is an Organization token.
+	OrganizationSlug *string `json:"organizationSlug,omitempty"`
 
 	// Origin How the token was issued. Always `'manual'` for explicit PAT creation.
 	Origin UserEventPayload608Origin `json:"origin"`
@@ -18452,18 +18463,24 @@ type UserEventPayload609 struct {
 	Ip           *string                          `json:"ip,omitempty"`
 	Leaked       *UserEventPayload609Leaked       `json:"leaked,omitempty"`
 	LogoutSource *UserEventPayload609LogoutSource `json:"logoutSource,omitempty"`
-	Origin       *UserEventPayload609Origin       `json:"origin,omitempty"`
-	Reason       *UserEventPayload609Reason       `json:"reason,omitempty"`
-	ReqId        *string                          `json:"reqId,omitempty"`
-	ReqUrl       *string                          `json:"reqUrl,omitempty"`
-	Revoked      *UserEventPayload609Revoked      `json:"revoked,omitempty"`
-	Scope        *UserEventPayload609Scope        `json:"scope,omitempty"`
-	Source       *UserEventPayload609Source       `json:"source,omitempty"`
-	TeamId       *string                          `json:"teamId,omitempty"`
-	TokenId      string                           `json:"tokenId"`
-	TokenName    string                           `json:"tokenName"`
-	TokenType    string                           `json:"tokenType"`
-	UserAgent    *string                          `json:"userAgent,omitempty"`
+
+	// OrganizationId Present when the token is an Organization token.
+	OrganizationId *string `json:"organizationId,omitempty"`
+
+	// OrganizationSlug Present when the token is an Organization token.
+	OrganizationSlug *string                     `json:"organizationSlug,omitempty"`
+	Origin           *UserEventPayload609Origin  `json:"origin,omitempty"`
+	Reason           *UserEventPayload609Reason  `json:"reason,omitempty"`
+	ReqId            *string                     `json:"reqId,omitempty"`
+	ReqUrl           *string                     `json:"reqUrl,omitempty"`
+	Revoked          *UserEventPayload609Revoked `json:"revoked,omitempty"`
+	Scope            *UserEventPayload609Scope   `json:"scope,omitempty"`
+	Source           *UserEventPayload609Source  `json:"source,omitempty"`
+	TeamId           *string                     `json:"teamId,omitempty"`
+	TokenId          string                      `json:"tokenId"`
+	TokenName        string                      `json:"tokenName"`
+	TokenType        string                      `json:"tokenType"`
+	UserAgent        *string                     `json:"userAgent,omitempty"`
 }
 
 // UserEventPayload609Expired defines model for UserEvent.Payload.609.Expired.
@@ -20001,10 +20018,4 @@ type PatchUrlProtectionBypassJSONBody0 struct {
 
 	// Ttl Optional time the shareable link is valid for in seconds. If not provided, the shareable link will never expire.
 	Ttl *float32 `json:"ttl,omitempty"`
-}
-
-// PatchUrlProtectionBypassJSONBody1 defines parameters for PatchUrlProtectionBypass.
-type PatchUrlProtectionBypassJSONBody1 struct {
-	// Scope Instructions for creating a user scoped protection bypass
-	Scope PatchUrlProtectionBypassJSONBody_1_Scope `json:"scope"`
 }

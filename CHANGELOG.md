@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.59.0, 2026-12-25
+
+- Added `AuthToken.OrganizationId`, an optional field set on Organization tokens.
+- Added `UserEventPayload608.OrganizationId`, `UserEventPayload608.OrganizationSlug`, `UserEventPayload609.OrganizationId` and `UserEventPayload609.OrganizationSlug`, optional fields set when the token is an Organization token.
+- Added an optional `Name` field to the `Discounts` entries of `BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0`. This changes the element type of that slice, so code that assigns or converts the old anonymous struct type must change.
+- Moved the `PatchUrlProtectionBypassJSONBody1` type from `client_011.gen.go` to `client_012.gen.go`. Its definition is unchanged.
+
 ## v0.58.0, 2026-12-24
 
 - Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1).

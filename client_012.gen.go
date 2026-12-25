@@ -10,6 +10,12 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// PatchUrlProtectionBypassJSONBody1 defines parameters for PatchUrlProtectionBypass.
+type PatchUrlProtectionBypassJSONBody1 struct {
+	// Scope Instructions for creating a user scoped protection bypass
+	Scope PatchUrlProtectionBypassJSONBody_1_Scope `json:"scope"`
+}
+
 // PatchUrlProtectionBypassJSONBody1Scope0 defines parameters for PatchUrlProtectionBypass.
 type PatchUrlProtectionBypassJSONBody1Scope0 = interface{}
 
@@ -1102,6 +1108,9 @@ type BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0 struct {
 			Type       BuyCredits200JSONResponseBody1PurchaseIntentConfiguration6Options0DiscountsDiscountType `json:"type"`
 		} `json:"discount"`
 		Duration BuyCredits200JSONResponseBody_1_PurchaseIntent_Configuration_6_Options_0_Discounts_Duration `json:"duration"`
+
+		// Name Optional name for the discount recorded in Orb subscription discount metadata and payment-time credit grant attribution
+		Name *string `json:"name,omitempty"`
 	} `json:"discounts,omitempty"`
 
 	// FromPlan The current plan being replaced by this purchase
