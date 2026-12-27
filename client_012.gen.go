@@ -10,6 +10,110 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyCaching defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyCaching string
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyDeleted defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyDeleted bool
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyHas defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyHas string
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyInferenceRegionProvidersScope defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyInferenceRegionProvidersScope string
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyInferenceRegionScope defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyInferenceRegionScope string
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyModels0 defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyModels0 = string
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyModels1 defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyModels1 struct {
+	// Model A model ID: a catalog model such as `openai/gpt-4o`, or one of your team's private models as `private/<slug>`. A fallback can also name a virtual model as `vmc/<slug>`.
+	Model string `json:"model"`
+
+	// When The fallback model is used when the answers of the primary model match this condition. Set exactly one of `confidenceBelow`, `probabilityBetween`, `any`, `all`, or `atLeast`. A condition tree can be 5 levels deep and can hold 100 conditions.
+	When struct {
+		// All Nested conditions. Each one has the same shape as `when`.
+		All *[]map[string]interface{} `json:"all,omitempty"`
+
+		// Any Nested conditions. Each one has the same shape as `when`.
+		Any     *[]map[string]interface{} `json:"any,omitempty"`
+		AtLeast *struct {
+			// Conditions Nested conditions. Each one has the same shape as `when`.
+			Conditions []map[string]interface{} `json:"conditions"`
+
+			// Count Must not be more than the number of conditions.
+			Count int `json:"count"`
+		} `json:"atLeast,omitempty"`
+		ConfidenceBelow *float32 `json:"confidenceBelow,omitempty"`
+
+		// ProbabilityBetween A `[lower, upper]` pair.
+		ProbabilityBetween *[]float32 `json:"probabilityBetween,omitempty"`
+
+		// Question The question to check, with `confidenceBelow` or `probabilityBetween`. Without it, the condition checks every question of the applicable type.
+		Question *string `json:"question,omitempty"`
+	} `json:"when"`
+}
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBody_Models_Item defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBody_Models_Item struct {
+	union json.RawMessage
+}
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyProviderTimeouts0 defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyProviderTimeouts0 string
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyProviderTimeouts1 defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyProviderTimeouts1 struct {
+	// Byok The timeout for each provider that uses a BYOK credential, keyed by provider slug.
+	Byok *map[string]int `json:"byok,omitempty"`
+}
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBody_ProviderTimeouts defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBody_ProviderTimeouts struct {
+	union json.RawMessage
+}
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodyServiceTier defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyServiceTier string
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodySort defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodySort string
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBodySpeed defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBodySpeed string
+
+// PatchUrlProtectionBypassJSONBody defines parameters for PatchUrlProtectionBypass.
+type PatchUrlProtectionBypassJSONBody struct {
+	union json.RawMessage
+}
+
+// PatchUrlProtectionBypassParams defines parameters for PatchUrlProtectionBypass.
+type PatchUrlProtectionBypassParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// PatchUrlProtectionBypassJSONBody0 defines parameters for PatchUrlProtectionBypass.
+type PatchUrlProtectionBypassJSONBody0 struct {
+	// Revoke Optional instructions for revoking and regenerating a shareable link
+	Revoke *struct {
+		// Regenerate Whether or not a new shareable link should be created after the provided secret is revoked
+		Regenerate bool `json:"regenerate"`
+
+		// Secret Sharebale link to revoked
+		Secret string `json:"secret"`
+	} `json:"revoke,omitempty"`
+
+	// Ttl Optional time the shareable link is valid for in seconds. If not provided, the shareable link will never expire.
+	Ttl *float32 `json:"ttl,omitempty"`
+}
+
 // PatchUrlProtectionBypassJSONBody1 defines parameters for PatchUrlProtectionBypass.
 type PatchUrlProtectionBypassJSONBody1 struct {
 	// Scope Instructions for creating a user scoped protection bypass
@@ -4036,7 +4140,10 @@ type CreateDrainJSONBodyDelivery0 struct {
 	Endpoint    string                                   `json:"endpoint"`
 	Headers     map[string]string                        `json:"headers"`
 	Secret      *string                                  `json:"secret,omitempty"`
-	Type        string                                   `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+	StaticIp *bool  `json:"staticIp,omitempty"`
+	Type     string `json:"type"`
 }
 
 // CreateDrainJSONBodyDelivery0Auth0 defines parameters for CreateDrain.
@@ -4076,7 +4183,10 @@ type CreateDrainJSONBodyDelivery1 struct {
 	Endpoint CreateDrainJSONBody_Delivery_1_Endpoint `json:"endpoint"`
 	Headers  map[string]string                       `json:"headers"`
 	Secret   *string                                 `json:"secret,omitempty"`
-	Type     string                                  `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+	StaticIp *bool  `json:"staticIp,omitempty"`
+	Type     string `json:"type"`
 }
 
 // CreateDrainJSONBodyDelivery1Auth0 defines parameters for CreateDrain.
@@ -5061,7 +5171,10 @@ type TestDrainJSONBodyDelivery0 struct {
 	Endpoint    string                                 `json:"endpoint"`
 	Headers     map[string]string                      `json:"headers"`
 	Secret      *string                                `json:"secret,omitempty"`
-	Type        string                                 `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+	StaticIp *bool  `json:"staticIp,omitempty"`
+	Type     string `json:"type"`
 }
 
 // TestDrainJSONBodyDelivery0Auth0 defines parameters for TestDrain.
@@ -5101,7 +5214,10 @@ type TestDrainJSONBodyDelivery1 struct {
 	Endpoint TestDrainJSONBody_Delivery_1_Endpoint `json:"endpoint"`
 	Headers  map[string]string                     `json:"headers"`
 	Secret   *string                               `json:"secret,omitempty"`
-	Type     string                                `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+	StaticIp *bool  `json:"staticIp,omitempty"`
+	Type     string `json:"type"`
 }
 
 // TestDrainJSONBodyDelivery1Auth0 defines parameters for TestDrain.
@@ -5592,7 +5708,10 @@ type UpdateDrainJSONBodyDelivery0 struct {
 	Endpoint    string                                   `json:"endpoint"`
 	Headers     map[string]string                        `json:"headers"`
 	Secret      *string                                  `json:"secret,omitempty"`
-	Type        string                                   `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+	StaticIp *bool  `json:"staticIp,omitempty"`
+	Type     string `json:"type"`
 }
 
 // UpdateDrainJSONBodyDelivery0Auth0 defines parameters for UpdateDrain.
@@ -5632,7 +5751,10 @@ type UpdateDrainJSONBodyDelivery1 struct {
 	Endpoint UpdateDrainJSONBody_Delivery_1_Endpoint `json:"endpoint"`
 	Headers  map[string]string                       `json:"headers"`
 	Secret   *string                                 `json:"secret,omitempty"`
-	Type     string                                  `json:"type"`
+
+	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only supported for `http` and `otlphttp` deliveries. Defaults to `false`.
+	StaticIp *bool  `json:"staticIp,omitempty"`
+	Type     string `json:"type"`
 }
 
 // UpdateDrainJSONBodyDelivery1Auth0 defines parameters for UpdateDrain.
@@ -19889,184 +20011,3 @@ type GetProjectEnv200JSONResponseBody2ContentHint10 struct {
 
 // GetProjectEnv200JSONResponseBody2ContentHint10Type defines parameters for GetProjectEnv.
 type GetProjectEnv200JSONResponseBody2ContentHint10Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint11 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint11 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint11Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint11Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint11Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint12 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint12 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint12Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint12Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint12Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint13 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint13 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint13Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint13Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint13Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint14 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint14 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint14Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint14Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint14Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint15 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint15 struct {
-	IntegrationConfigurationId string                                             `json:"integrationConfigurationId"`
-	IntegrationId              string                                             `json:"integrationId"`
-	IntegrationProductId       string                                             `json:"integrationProductId"`
-	StoreId                    string                                             `json:"storeId"`
-	Type                       GetProjectEnv200JSONResponseBody2ContentHint15Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint15Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint15Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint16 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint16 struct {
-	ProjectId string                                             `json:"projectId"`
-	Type      GetProjectEnv200JSONResponseBody2ContentHint16Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint16Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint16Type string
-
-// GetProjectEnv200JSONResponseBody_2_ContentHint defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody_2_ContentHint struct {
-	union json.RawMessage
-}
-
-// GetProjectEnv200JSONResponseBody2Decrypted defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2Decrypted bool
-
-// GetProjectEnv200JSONResponseBody2InternalContentHintType defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2InternalContentHintType string
-
-// GetProjectEnv200JSONResponseBody2Target0 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2Target0 = []string
-
-// GetProjectEnv200JSONResponseBody2Target1 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2Target1 string
-
-// GetProjectEnv200JSONResponseBody_2_Target defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody_2_Target struct {
-	union json.RawMessage
-}
-
-// GetProjectEnv200JSONResponseBody2Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2Type string
-
-// GetProjectEnv200JSONResponseBody2Visibility defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2Visibility string
-
-// GetProjectEnv200JSONResponseBody defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// GetProjectMembersParams defines parameters for GetProjectMembers.
-type GetProjectMembersParams struct {
-	// Limit Limit how many project members should be returned
-	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
-
-	// Since Timestamp in milliseconds to only include members added since then.
-	Since *int `form:"since,omitempty" json:"since,omitempty"`
-
-	// Until Timestamp in milliseconds to only include members added until then.
-	Until *int `form:"until,omitempty" json:"until,omitempty"`
-
-	// Search Search project members by their name, username, and email.
-	Search *string `form:"search,omitempty" json:"search,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetProjectMembers200JSONResponseBody0 defines parameters for GetProjectMembers.
-type GetProjectMembers200JSONResponseBody0 = map[string]interface{}
-
-// GetProjectMembers200JSONResponseBody1 defines parameters for GetProjectMembers.
-type GetProjectMembers200JSONResponseBody1 struct {
-	Members []struct {
-		// Avatar ID of the file for the Avatar of this member.
-		//
-		// Example: 123a6c5209bc3778245d011443644c8d27dc2c50
-		Avatar *string `json:"avatar,omitempty"`
-
-		// ComputedProjectRole Role of this user in the project.
-		//
-		// Example: ADMIN
-		ComputedProjectRole GetProjectMembers200JSONResponseBody1MembersComputedProjectRole `json:"computedProjectRole"`
-
-		// CreatedAt Timestamp in milliseconds when this member was added.
-		//
-		// Example: 1588720733602
-		CreatedAt float32 `json:"createdAt"`
-
-		// Email The email of this member.
-		//
-		// Example: jane.doe@example.com
-		Email string `json:"email"`
-
-		// Name The name of this user.
-		//
-		// Example: Jane Doe
-		Name *string `json:"name,omitempty"`
-
-		// Role Role of this user in the project.
-		//
-		// Example: ADMIN
-		Role GetProjectMembers200JSONResponseBody1MembersRole `json:"role"`
-
-		// TeamRole The role of this user in the team.
-		//
-		// Example: CONTRIBUTOR
-		TeamRole GetProjectMembers200JSONResponseBody1MembersTeamRole `json:"teamRole"`
-
-		// Uid The ID of this user.
-		//
-		// Example: zTuNVUXEAvvnNN3IaqinkyMw
-		Uid string `json:"uid"`
-
-		// Username The unique username of this user.
-		//
-		// Example: jane-doe
-		Username string `json:"username"`
-	} `json:"members"`
-	Pagination struct {
-		// Count Amount of items in the current page.
-		//
-		// Example: 20
-		Count   float32                                                `json:"count"`
-		HasNext GetProjectMembers200JSONResponseBody1PaginationHasNext `json:"hasNext"`
-
-		// Next Timestamp that must be used to request the next page.
-		//
-		// Example: 1540095775951
-		Next *float32 `json:"next"`
-
-		// Prev Timestamp that must be used to request the previous page.
-		//
-		// Example: 1540095775951
-		Prev *float32 `json:"prev"`
-	} `json:"pagination"`
-}

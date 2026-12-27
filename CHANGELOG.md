@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.60.0, 2026-12-27
+
+- Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1).
+- Added an optional `StaticIp` field to `CreateDrainJSONBodyDelivery0`, `CreateDrainJSONBodyDelivery1`, `UpdateDrainJSONBodyDelivery0`, `UpdateDrainJSONBodyDelivery1`, `TestDrainJSONBodyDelivery0` and `TestDrainJSONBodyDelivery1`.
+- Renumbered the anonymous `UserEventPayload` types, so the numbered `UserEventPayload` types in the 80s to 600s range now map to different event shapes. For example `UserEventPayload100` lost `Claims`, `ConfigurationId`, `IntegrationId`, `IntegrationName`, `IntegrationSlug`, `ResourceId`, `ResourceName` and `Role`, and gained `FromDeploymentId`, `ProjectId`, `ProjectName`, `Reason` and `ToDeploymentId`. Code that names these types must change.
+- Removed `(*UserEventPayload125).Set`, `(*UserEventPayload125).UnmarshalJSON`, `(*UserEventPayload554).Set` and `(*UserEventPayload554).UnmarshalJSON`, and added the same methods on `UserEventPayload127` and `UserEventPayload556`.
+- Removed `(*UserEvent_Payload).FromUserEventPayload288` and `MergeUserEventPayload288`, and added `FromUserEventPayload286`, `FromUserEventPayload611`, `FromUserEventPayload612` and the matching `MergeUserEventPayload` methods.
+- Added new `UserEventPayload` enum types such as `UserEventPayload88StaticIp` with constants `UserEventPayload88StaticIpTrue` and `UserEventPayload88StaticIpFalse`, and renamed existing enum constants to follow the new numbering.
+
 ## v0.59.0, 2026-12-25
 
 - Added `AuthToken.OrganizationId`, an optional field set on Organization tokens.

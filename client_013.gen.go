@@ -10,6 +10,187 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetProjectEnv200JSONResponseBody2ContentHint11 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint11 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint11Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint11Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint11Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint12 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint12 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint12Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint12Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint12Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint13 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint13 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint13Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint13Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint13Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint14 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint14 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint14Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint14Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint14Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint15 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint15 struct {
+	IntegrationConfigurationId string                                             `json:"integrationConfigurationId"`
+	IntegrationId              string                                             `json:"integrationId"`
+	IntegrationProductId       string                                             `json:"integrationProductId"`
+	StoreId                    string                                             `json:"storeId"`
+	Type                       GetProjectEnv200JSONResponseBody2ContentHint15Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint15Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint15Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint16 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint16 struct {
+	ProjectId string                                             `json:"projectId"`
+	Type      GetProjectEnv200JSONResponseBody2ContentHint16Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint16Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint16Type string
+
+// GetProjectEnv200JSONResponseBody_2_ContentHint defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody_2_ContentHint struct {
+	union json.RawMessage
+}
+
+// GetProjectEnv200JSONResponseBody2Decrypted defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2Decrypted bool
+
+// GetProjectEnv200JSONResponseBody2InternalContentHintType defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2InternalContentHintType string
+
+// GetProjectEnv200JSONResponseBody2Target0 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2Target0 = []string
+
+// GetProjectEnv200JSONResponseBody2Target1 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2Target1 string
+
+// GetProjectEnv200JSONResponseBody_2_Target defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody_2_Target struct {
+	union json.RawMessage
+}
+
+// GetProjectEnv200JSONResponseBody2Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2Type string
+
+// GetProjectEnv200JSONResponseBody2Visibility defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2Visibility string
+
+// GetProjectEnv200JSONResponseBody defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// GetProjectMembersParams defines parameters for GetProjectMembers.
+type GetProjectMembersParams struct {
+	// Limit Limit how many project members should be returned
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Since Timestamp in milliseconds to only include members added since then.
+	Since *int `form:"since,omitempty" json:"since,omitempty"`
+
+	// Until Timestamp in milliseconds to only include members added until then.
+	Until *int `form:"until,omitempty" json:"until,omitempty"`
+
+	// Search Search project members by their name, username, and email.
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetProjectMembers200JSONResponseBody0 defines parameters for GetProjectMembers.
+type GetProjectMembers200JSONResponseBody0 = map[string]interface{}
+
+// GetProjectMembers200JSONResponseBody1 defines parameters for GetProjectMembers.
+type GetProjectMembers200JSONResponseBody1 struct {
+	Members []struct {
+		// Avatar ID of the file for the Avatar of this member.
+		//
+		// Example: 123a6c5209bc3778245d011443644c8d27dc2c50
+		Avatar *string `json:"avatar,omitempty"`
+
+		// ComputedProjectRole Role of this user in the project.
+		//
+		// Example: ADMIN
+		ComputedProjectRole GetProjectMembers200JSONResponseBody1MembersComputedProjectRole `json:"computedProjectRole"`
+
+		// CreatedAt Timestamp in milliseconds when this member was added.
+		//
+		// Example: 1588720733602
+		CreatedAt float32 `json:"createdAt"`
+
+		// Email The email of this member.
+		//
+		// Example: jane.doe@example.com
+		Email string `json:"email"`
+
+		// Name The name of this user.
+		//
+		// Example: Jane Doe
+		Name *string `json:"name,omitempty"`
+
+		// Role Role of this user in the project.
+		//
+		// Example: ADMIN
+		Role GetProjectMembers200JSONResponseBody1MembersRole `json:"role"`
+
+		// TeamRole The role of this user in the team.
+		//
+		// Example: CONTRIBUTOR
+		TeamRole GetProjectMembers200JSONResponseBody1MembersTeamRole `json:"teamRole"`
+
+		// Uid The ID of this user.
+		//
+		// Example: zTuNVUXEAvvnNN3IaqinkyMw
+		Uid string `json:"uid"`
+
+		// Username The unique username of this user.
+		//
+		// Example: jane-doe
+		Username string `json:"username"`
+	} `json:"members"`
+	Pagination struct {
+		// Count Amount of items in the current page.
+		//
+		// Example: 20
+		Count   float32                                                `json:"count"`
+		HasNext GetProjectMembers200JSONResponseBody1PaginationHasNext `json:"hasNext"`
+
+		// Next Timestamp that must be used to request the next page.
+		//
+		// Example: 1540095775951
+		Next *float32 `json:"next"`
+
+		// Prev Timestamp that must be used to request the previous page.
+		//
+		// Example: 1540095775951
+		Prev *float32 `json:"prev"`
+	} `json:"pagination"`
+}
+
 // GetProjectMembers200JSONResponseBody1MembersComputedProjectRole defines parameters for GetProjectMembers.
 type GetProjectMembers200JSONResponseBody1MembersComputedProjectRole string
 
@@ -19888,197 +20069,4 @@ type ListPageIntegrityItems200JSONResponseBody00 struct {
 		TargetingKeywords []string `json:"targetingKeywords"`
 	} `json:"staticSignals"`
 	Status ListPageIntegrityItems200JSONResponseBody00Status `json:"status"`
-}
-
-// ListPageIntegrityItems200JSONResponseBody00ApprovalScope defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00ApprovalScope string
-
-// ListPageIntegrityItems200JSONResponseBody00DecisionHistoryActorType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00DecisionHistoryActorType string
-
-// ListPageIntegrityItems200JSONResponseBody00DecisionHistorySource defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00DecisionHistorySource string
-
-// ListPageIntegrityItems200JSONResponseBody00DecisionHistoryStatus defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00DecisionHistoryStatus string
-
-// ListPageIntegrityItems200JSONResponseBody00Kind defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00Kind string
-
-// ListPageIntegrityItems200JSONResponseBody00ModifierType defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00ModifierType string
-
-// ListPageIntegrityItems200JSONResponseBody00SeenInPreview defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00SeenInPreview bool
-
-// ListPageIntegrityItems200JSONResponseBody00SeenInProduction defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00SeenInProduction bool
-
-// ListPageIntegrityItems200JSONResponseBody00Source defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00Source string
-
-// ListPageIntegrityItems200JSONResponseBody00StaticSignalsHasDynamicDestinations defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00StaticSignalsHasDynamicDestinations bool
-
-// ListPageIntegrityItems200JSONResponseBody00Status defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00Status string
-
-// ListPageIntegrityItems200JSONResponseBody01 defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody01 struct {
-	Approved []struct {
-		DecisionHistory []struct {
-			Actor struct {
-				// Id The ID of the actor.
-				Id string `json:"id"`
-
-				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the actor.
-				Type ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryActorType `json:"type"`
-			} `json:"actor"`
-
-			// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
-			ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
-
-			// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
-			Hash *string `json:"hash"`
-
-			// Justification Justification supplied by the caller.
-			Justification *string `json:"justification"`
-
-			// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
-			RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
-
-			// Source Optional provenance for decisions automated by a standing script rule.
-			Source *ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistorySource `json:"source,omitempty"`
-
-			// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
-			Status ListPageIntegrityItems200JSONResponseBody01ApprovedDecisionHistoryStatus `json:"status"`
-
-			// Timestamp Epoch ms at which the action committed.
-			Timestamp float32 `json:"timestamp"`
-
-			// UserId User who performed the action.
-			UserId string `json:"userId"`
-		} `json:"decisionHistory"`
-		Hash       string   `json:"hash"`
-		ModifiedAt *float32 `json:"modifiedAt"`
-		ModifiedBy *string  `json:"modifiedBy"`
-
-		// Modifier Who last approved or rejected the item, when recorded.
-		Modifier *struct {
-			// Id The ID of the actor.
-			Id string `json:"id"`
-
-			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the actor.
-			Type ListPageIntegrityItems200JSONResponseBody01ApprovedModifierType `json:"type"`
-		} `json:"modifier,omitempty"`
-		Value *string `json:"value"`
-	} `json:"approved"`
-	HeaderName string                                          `json:"headerName"`
-	Id         string                                          `json:"id"`
-	Kind       ListPageIntegrityItems200JSONResponseBody01Kind `json:"kind"`
-	Pending    []struct {
-		DecisionHistory []struct {
-			Actor struct {
-				// Id The ID of the actor.
-				Id string `json:"id"`
-
-				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the actor.
-				Type ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryActorType `json:"type"`
-			} `json:"actor"`
-
-			// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
-			ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
-
-			// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
-			Hash *string `json:"hash"`
-
-			// Justification Justification supplied by the caller.
-			Justification *string `json:"justification"`
-
-			// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
-			RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
-
-			// Source Optional provenance for decisions automated by a standing script rule.
-			Source *ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistorySource `json:"source,omitempty"`
-
-			// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
-			Status ListPageIntegrityItems200JSONResponseBody01PendingDecisionHistoryStatus `json:"status"`
-
-			// Timestamp Epoch ms at which the action committed.
-			Timestamp float32 `json:"timestamp"`
-
-			// UserId User who performed the action.
-			UserId string `json:"userId"`
-		} `json:"decisionHistory"`
-		FirstSeen          float32 `json:"firstSeen"`
-		Hash               string  `json:"hash"`
-		LastSeen           float32 `json:"lastSeen"`
-		ObservationCount   float32 `json:"observationCount"`
-		SampleDeploymentId *string `json:"sampleDeploymentId"`
-		SamplePath         *string `json:"samplePath"`
-		Value              *string `json:"value"`
-	} `json:"pending"`
-	Rejected []struct {
-		DecisionHistory []struct {
-			Actor struct {
-				// Id The ID of the actor.
-				Id string `json:"id"`
-
-				// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-				Name *string `json:"name,omitempty"`
-
-				// Type The type of the actor.
-				Type ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryActorType `json:"type"`
-			} `json:"actor"`
-
-			// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
-			ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
-
-			// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
-			Hash *string `json:"hash"`
-
-			// Justification Justification supplied by the caller.
-			Justification *string `json:"justification"`
-
-			// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
-			RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
-
-			// Source Optional provenance for decisions automated by a standing script rule.
-			Source *ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistorySource `json:"source,omitempty"`
-
-			// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
-			Status ListPageIntegrityItems200JSONResponseBody01RejectedDecisionHistoryStatus `json:"status"`
-
-			// Timestamp Epoch ms at which the action committed.
-			Timestamp float32 `json:"timestamp"`
-
-			// UserId User who performed the action.
-			UserId string `json:"userId"`
-		} `json:"decisionHistory"`
-		Hash       string   `json:"hash"`
-		ModifiedAt *float32 `json:"modifiedAt"`
-		ModifiedBy *string  `json:"modifiedBy"`
-
-		// Modifier Who last approved or rejected the item, when recorded.
-		Modifier *struct {
-			// Id The ID of the actor.
-			Id string `json:"id"`
-
-			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the actor.
-			Type ListPageIntegrityItems200JSONResponseBody01RejectedModifierType `json:"type"`
-		} `json:"modifier,omitempty"`
-		Value *string `json:"value"`
-	} `json:"rejected"`
 }

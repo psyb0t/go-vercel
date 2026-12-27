@@ -9,6 +9,218 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Fallback defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Fallback bool
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Op defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Op string
+
+// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Type defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Type string
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes1 defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes1 struct {
+	Dest   *string                                                   `json:"dest,omitempty"`
+	Handle CancelDeployment200JSONResponseBodyServices1Routes1Handle `json:"handle"`
+	Src    *string                                                   `json:"src,omitempty"`
+	Status *float32                                                  `json:"status,omitempty"`
+}
+
+// CancelDeployment200JSONResponseBodyServices1Routes1Handle defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Routes1Handle string
+
+// CancelDeployment200JSONResponseBody_Services_1_Routes_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_1_Routes_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodyServices1Schema defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1Schema string
+
+// CancelDeployment200JSONResponseBodyServices1TrailingSlash defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyServices1TrailingSlash bool
+
+// CancelDeployment200JSONResponseBody_Services_Item defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBody_Services_Item struct {
+	union json.RawMessage
+}
+
+// CancelDeployment200JSONResponseBodySoftDeletedByRetention defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodySoftDeletedByRetention bool
+
+// CancelDeployment200JSONResponseBodySource defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodySource string
+
+// CancelDeployment200JSONResponseBodyStatus defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyStatus string
+
+// CancelDeployment200JSONResponseBodyTarget defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyTarget string
+
+// CancelDeployment200JSONResponseBodyType defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyType string
+
+// CancelDeployment200JSONResponseBodyVersion defines parameters for CancelDeployment.
+type CancelDeployment200JSONResponseBodyVersion float32
+
+// CreateDeploymentJSONBody defines parameters for CreateDeployment.
+type CreateDeploymentJSONBody struct {
+	// BuildMachine Selects a custom build machine for this deployment without changing project settings.
+	BuildMachine *CreateDeploymentJSONBodyBuildMachine `json:"buildMachine,omitempty"`
+
+	// CustomEnvironmentSlugOrId The slug or ID of a custom environment to deploy to, overriding the default target environment. When omitted, the deployment targets the environment inferred from the branch (production or preview).
+	//
+	// Example: staging
+	CustomEnvironmentSlugOrId *string `json:"customEnvironmentSlugOrId,omitempty"`
+
+	// DeploymentId The ID of an existing deployment to redeploy. All project settings and environment variables are inherited from the original unless explicitly overridden in this request. The redeployment gets a new ID, URL, and build.
+	//
+	// Example: dpl_2qn7PZrx89yxY34vEZPD31Y9XVj6
+	DeploymentId *string `json:"deploymentId,omitempty"`
+
+	// Files The files to include in the deployment. Each entry is either an inlined file (with `data` and `encoding`) or a reference to a previously uploaded file (with `sha` and `size`). Required for non-git deployments. Cannot be used together with `gitSource`.
+	Files *[]CreateDeploymentJSONBody_Files_Item `json:"files,omitempty"`
+
+	// GitAccessToken Available only to Vercel platform accounts. A read-only GitHub access token scoped to the requested repository. Use a token with a lifetime of 24 hours or less that remains valid until source retrieval completes.
+	GitAccessToken *string `json:"gitAccessToken,omitempty"`
+
+	// GitMetadata Populates initial git metadata for different git providers.
+	GitMetadata *struct {
+		// Ci True if process.env.CI was set when deploying
+		//
+		// Example: true
+		Ci *bool `json:"ci,omitempty"`
+
+		// CiGitProviderUsername The username used for the Git Provider (e.g. GitHub) if their CI (e.g. GitHub Actions) was used, if available
+		//
+		// Example: rauchg
+		CiGitProviderUsername *string `json:"ciGitProviderUsername,omitempty"`
+
+		// CiGitRepoVisibility The visibility of the Git repository if their CI (e.g. GitHub Actions) was used, if available
+		//
+		// Example: private
+		CiGitRepoVisibility *string `json:"ciGitRepoVisibility,omitempty"`
+
+		// CiType The type of CI system used
+		//
+		// Example: github-actions
+		CiType *string `json:"ciType,omitempty"`
+
+		// CommitAuthorEmail The email of the author of the commit
+		//
+		// Example: kyliau@example.com
+		CommitAuthorEmail *string `json:"commitAuthorEmail,omitempty"`
+
+		// CommitAuthorName The name of the author of the commit
+		//
+		// Example: kyliau
+		CommitAuthorName *string `json:"commitAuthorName,omitempty"`
+
+		// CommitMessage The commit message
+		//
+		// Example: add method to measure Interaction to Next Paint (INP) (#36490)
+		CommitMessage *string `json:"commitMessage,omitempty"`
+
+		// CommitRef The branch on which the commit was made
+		//
+		// Example: main
+		CommitRef *string `json:"commitRef,omitempty"`
+
+		// CommitSha The hash of the commit
+		//
+		// Example: dc36199b2234c6586ebe05ec94078a895c707e29
+		CommitSha *string `json:"commitSha,omitempty"`
+
+		// Dirty Whether or not there have been modifications to the working tree since the latest commit
+		//
+		// Example: true
+		Dirty *bool `json:"dirty,omitempty"`
+
+		// RemoteUrl The git repository's remote origin url
+		//
+		// Example: https://github.com/vercel/next.js
+		RemoteUrl *string `json:"remoteUrl,omitempty"`
+
+		// RootDirectory Path of the deployed directory relative to the detected git repository root. Empty string when deploying from the repository root.
+		//
+		// Example: apps/web
+		RootDirectory *string `json:"rootDirectory,omitempty"`
+	} `json:"gitMetadata,omitempty"`
+
+	// GitSource Defines the Git Repository source to be deployed. This property can not be used in combination with `files`.
+	GitSource *CreateDeploymentJSONBody_GitSource `json:"gitSource,omitempty"`
+
+	// Meta An object containing the deployment's metadata. Multiple key-value pairs can be attached to a deployment. For deployments created with a Cursor Origin `gitSource`, Vercel automatically adds `cursorOriginDeployment`, `cursorOriginCommitSha`, `cursorOriginCommitRef`, `cursorOriginCommitMessage`, `cursorOriginCommitAuthorName`, `cursorOriginCommitAuthorEmail` when available, `cursorOriginOwner`, `cursorOriginRepo`, `cursorOriginRepoId`, and `cursorOriginPrId` for pull request deployments.
+	//
+	// Example: {"foo":"bar"}
+	Meta *map[string]string `json:"meta,omitempty"`
+
+	// MonorepoManager The monorepo manager that is being used for this deployment. When `null` is used no monorepo manager is selected
+	MonorepoManager *string `json:"monorepoManager,omitempty"`
+
+	// Name A string with the project name used in the deployment URL
+	//
+	// Example: my-instant-deployment
+	Name string `json:"name"`
+
+	// Project The target project identifier in which the deployment will be created. When defined, this parameter overrides name
+	//
+	// Example: my-deployment-project
+	Project *string `json:"project,omitempty"`
+
+	// ProjectSettings Project settings that will be applied to the deployment. It is required for the first deployment of a project and will be saved for any following deployments
+	ProjectSettings *struct {
+		// BuildCommand The build command for this project. When `null` is used this value will be automatically detected
+		//
+		// Example: next build
+		BuildCommand                *string `json:"buildCommand,omitempty"`
+		CommandForIgnoringBuildStep *string `json:"commandForIgnoringBuildStep,omitempty"`
+
+		// DevCommand The dev command for this project. When `null` is used this value will be automatically detected
+		DevCommand *string `json:"devCommand,omitempty"`
+
+		// Framework The framework that is being used for this project. When `null` is used no framework is selected
+		Framework *CreateDeploymentJSONBodyProjectSettingsFramework `json:"framework,omitempty"`
+
+		// InstallCommand The install command for this project. When `null` is used this value will be automatically detected
+		//
+		// Example: pnpm install
+		InstallCommand *string `json:"installCommand,omitempty"`
+
+		// NodeVersion Override the Node.js version that should be used for this deployment
+		NodeVersion *CreateDeploymentJSONBodyProjectSettingsNodeVersion `json:"nodeVersion,omitempty"`
+
+		// OutputDirectory The output directory of the project. When `null` is used this value will be automatically detected
+		OutputDirectory *string `json:"outputDirectory,omitempty"`
+
+		// RootDirectory The name of a directory or relative path to the source code of your project. When `null` is used it will default to the project root
+		RootDirectory *string `json:"rootDirectory,omitempty"`
+
+		// ServerlessFunctionRegion The region to deploy Serverless Functions in this project
+		ServerlessFunctionRegion *string `json:"serverlessFunctionRegion,omitempty"`
+
+		// SkipGitConnectDuringLink Opts-out of the message prompting a CLI user to connect a Git repository in `vercel link`.
+		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+		SkipGitConnectDuringLink *bool `json:"skipGitConnectDuringLink,omitempty"`
+
+		// SourceFilesOutsideRootDirectory Indicates if there are source files outside of the root directory, typically used for monorepos
+		SourceFilesOutsideRootDirectory *bool `json:"sourceFilesOutsideRootDirectory,omitempty"`
+	} `json:"projectSettings,omitempty"`
+
+	// Target Either not defined, `staging`, `production`, or a custom environment identifier. If `staging`, a staging alias in the format `<project>-<team>.vercel.app` will be assigned. If `production`, any aliases defined in `alias` will be assigned. If omitted, the target will be `preview`.
+	//
+	// Example: production
+	Target *string `json:"target,omitempty"`
+
+	// WithLatestCommit When `true` and `deploymentId` is passed in, the sha from the previous deployment's `gitSource` is removed forcing the latest commit to be used.
+	WithLatestCommit *bool `json:"withLatestCommit,omitempty"`
+}
+
 // CreateDeploymentParams defines parameters for CreateDeployment.
 type CreateDeploymentParams struct {
 	// ForceNew Forces a new deployment even if there is a previous similar deployment. Set to `1` to bypass deployment deduplication and always trigger a fresh build.
@@ -19797,216 +20009,3 @@ type GetProject200JSONResponseBodyRollbackDescriptionPrincipal0Via1Type string
 type GetProject200JSONResponseBody_RollbackDescription_Principal_0_Via struct {
 	union json.RawMessage
 }
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal1 struct {
-	Project struct {
-		Id string `json:"id"`
-	} `json:"project"`
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal1Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal1Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal1Type string
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal2 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal2 struct {
-	App struct {
-		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
-		ClientId *string `json:"clientId,omitempty"`
-
-		// Id The internal ID of the Vercel App backing this principal.
-		Id string `json:"id"`
-	} `json:"app"`
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal2Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal2Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal2Type string
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal3 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal3 struct {
-	Integration struct {
-		ConfigurationId string `json:"configurationId"`
-		IntegrationId   string `json:"integrationId"`
-	} `json:"integration"`
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal3Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal3Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal3Type string
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal4 defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal4 struct {
-	Type GetProject200JSONResponseBodyRollbackDescriptionPrincipal4Type `json:"type"`
-}
-
-// GetProject200JSONResponseBodyRollbackDescriptionPrincipal4Type defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollbackDescriptionPrincipal4Type string
-
-// GetProject200JSONResponseBody_RollbackDescription_Principal defines parameters for GetProject.
-type GetProject200JSONResponseBody_RollbackDescription_Principal struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyRollingReleaseCanaryResponseHeader defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollingReleaseCanaryResponseHeader bool
-
-// GetProject200JSONResponseBodyRollingReleaseStagesLinearShift defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollingReleaseStagesLinearShift bool
-
-// GetProject200JSONResponseBodyRollingReleaseStagesRequireApproval defines parameters for GetProject.
-type GetProject200JSONResponseBodyRollingReleaseStagesRequireApproval bool
-
-// GetProject200JSONResponseBodySandboxFailoverRegions defines parameters for GetProject.
-type GetProject200JSONResponseBodySandboxFailoverRegions string
-
-// GetProject200JSONResponseBodySandboxRegion defines parameters for GetProject.
-type GetProject200JSONResponseBodySandboxRegion string
-
-// GetProject200JSONResponseBodySecurityAttackModeEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityAttackModeEnabled bool
-
-// GetProject200JSONResponseBodySecurityBotIdEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityBotIdEnabled bool
-
-// GetProject200JSONResponseBodySecurityFirewallEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityFirewallEnabled bool
-
-// GetProject200JSONResponseBodySecurityFirewallSeawallEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityFirewallSeawallEnabled bool
-
-// GetProject200JSONResponseBodySecurityJa3Enabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityJa3Enabled bool
-
-// GetProject200JSONResponseBodySecurityJa4Enabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityJa4Enabled bool
-
-// GetProject200JSONResponseBodySecurityLogHeaders0 defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityLogHeaders0 = []string
-
-// GetProject200JSONResponseBodySecurityLogHeaders1 defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityLogHeaders1 string
-
-// GetProject200JSONResponseBody_Security_LogHeaders defines parameters for GetProject.
-type GetProject200JSONResponseBody_Security_LogHeaders struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesAiBotsAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesAiBotsActive bool
-
-// GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesBotFilterAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesBotFilterActive bool
-
-// GetProject200JSONResponseBodySecurityManagedRulesOwaspAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesOwaspAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesOwaspActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesOwaspActive bool
-
-// GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesTrafficSourcesActive bool
-
-// GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetAction string
-
-// GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityManagedRulesVercelRulesetActive bool
-
-// GetProject200JSONResponseBodySecurityPageIntegrityEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityPageIntegrityEnabled bool
-
-// GetProject200JSONResponseBodySecurityRulesetsAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsAction string
-
-// GetProject200JSONResponseBodySecurityRulesetsBypassSystem defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsBypassSystem bool
-
-// GetProject200JSONResponseBodySecurityRulesetsLogHeaders0 defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsLogHeaders0 = []string
-
-// GetProject200JSONResponseBodySecurityRulesetsLogHeaders1 defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsLogHeaders1 string
-
-// GetProject200JSONResponseBody_Security_Rulesets_LogHeaders defines parameters for GetProject.
-type GetProject200JSONResponseBody_Security_Rulesets_LogHeaders struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodySecurityRulesetsRateLimitAction defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsRateLimitAction string
-
-// GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsRateLimitAlgo string
-
-// GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent defines parameters for GetProject.
-type GetProject200JSONResponseBodySecurityRulesetsRedirectPermanent bool
-
-// GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover defines parameters for GetProject.
-type GetProject200JSONResponseBodyServerlessFunctionZeroConfigFailover bool
-
-// GetProject200JSONResponseBodyServicesFramework defines parameters for GetProject.
-type GetProject200JSONResponseBodyServicesFramework string
-
-// GetProject200JSONResponseBodyServicesServiceType defines parameters for GetProject.
-type GetProject200JSONResponseBodyServicesServiceType string
-
-// GetProject200JSONResponseBodySkipGitConnectDuringLink defines parameters for GetProject.
-type GetProject200JSONResponseBodySkipGitConnectDuringLink bool
-
-// GetProject200JSONResponseBodySourceFilesOutsideRootDirectory defines parameters for GetProject.
-type GetProject200JSONResponseBodySourceFilesOutsideRootDirectory bool
-
-// GetProject200JSONResponseBodySpeedInsightsHasData defines parameters for GetProject.
-type GetProject200JSONResponseBodySpeedInsightsHasData bool
-
-// GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom defines parameters for GetProject.
-type GetProject200JSONResponseBodySsoProtectionApril2026SecurityIncidentMigrationAppliedFrom string
-
-// GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom defines parameters for GetProject.
-type GetProject200JSONResponseBodySsoProtectionCve55182MigrationAppliedFrom string
-
-// GetProject200JSONResponseBodySsoProtectionDeploymentType defines parameters for GetProject.
-type GetProject200JSONResponseBodySsoProtectionDeploymentType string
-
-// GetProject200JSONResponseBodyStaticIpsBuilds defines parameters for GetProject.
-type GetProject200JSONResponseBodyStaticIpsBuilds bool
-
-// GetProject200JSONResponseBodyStaticIpsEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodyStaticIpsEnabled bool
-
-// GetProject200JSONResponseBodyTargetsAliasAssigned0 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsAliasAssigned0 = float32
-
-// GetProject200JSONResponseBodyTargetsAliasAssigned1 defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsAliasAssigned1 bool
-
-// GetProject200JSONResponseBody_Targets_AliasAssigned defines parameters for GetProject.
-type GetProject200JSONResponseBody_Targets_AliasAssigned struct {
-	union json.RawMessage
-}
-
-// GetProject200JSONResponseBodyTargetsBranchMatcherType defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsBranchMatcherType string
-
-// GetProject200JSONResponseBodyTargetsChecksConclusion defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsChecksConclusion string
-
-// GetProject200JSONResponseBodyTargetsChecksState defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsChecksState string
-
-// GetProject200JSONResponseBodyTargetsConnectBuildsEnabled defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsConnectBuildsEnabled bool
-
-// GetProject200JSONResponseBodyTargetsForced defines parameters for GetProject.
-type GetProject200JSONResponseBodyTargetsForced bool

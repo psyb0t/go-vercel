@@ -16917,1323 +16917,1347 @@ func (e UserEventPayload85Renew) Valid() bool {
 	}
 }
 
-// Defines values for UserEventPayload92UpdateDiffChangedComment.
+// Defines values for UserEventPayload88StaticIp.
 const (
-	UserEventPayload92UpdateDiffChangedCommentFalse UserEventPayload92UpdateDiffChangedComment = false
-	UserEventPayload92UpdateDiffChangedCommentTrue  UserEventPayload92UpdateDiffChangedComment = true
+	UserEventPayload88StaticIpFalse UserEventPayload88StaticIp = false
+	UserEventPayload88StaticIpTrue  UserEventPayload88StaticIp = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload92UpdateDiffChangedComment enum.
-func (e UserEventPayload92UpdateDiffChangedComment) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload88StaticIp enum.
+func (e UserEventPayload88StaticIp) Valid() bool {
 	switch e {
-	case UserEventPayload92UpdateDiffChangedCommentFalse:
+	case UserEventPayload88StaticIpFalse:
 		return true
-	case UserEventPayload92UpdateDiffChangedCommentTrue:
+	case UserEventPayload88StaticIpTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload92UpdateDiffChangedGitBranch.
+// Defines values for UserEventPayload91PreviousStaticIp.
 const (
-	UserEventPayload92UpdateDiffChangedGitBranchFalse UserEventPayload92UpdateDiffChangedGitBranch = false
-	UserEventPayload92UpdateDiffChangedGitBranchTrue  UserEventPayload92UpdateDiffChangedGitBranch = true
+	UserEventPayload91PreviousStaticIpFalse UserEventPayload91PreviousStaticIp = false
+	UserEventPayload91PreviousStaticIpTrue  UserEventPayload91PreviousStaticIp = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload92UpdateDiffChangedGitBranch enum.
-func (e UserEventPayload92UpdateDiffChangedGitBranch) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload91PreviousStaticIp enum.
+func (e UserEventPayload91PreviousStaticIp) Valid() bool {
 	switch e {
-	case UserEventPayload92UpdateDiffChangedGitBranchFalse:
+	case UserEventPayload91PreviousStaticIpFalse:
 		return true
-	case UserEventPayload92UpdateDiffChangedGitBranchTrue:
+	case UserEventPayload91PreviousStaticIpTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload92UpdateDiffChangedValue.
+// Defines values for UserEventPayload91StaticIp.
 const (
-	UserEventPayload92UpdateDiffChangedValueFalse UserEventPayload92UpdateDiffChangedValue = false
-	UserEventPayload92UpdateDiffChangedValueTrue  UserEventPayload92UpdateDiffChangedValue = true
+	UserEventPayload91StaticIpFalse UserEventPayload91StaticIp = false
+	UserEventPayload91StaticIpTrue  UserEventPayload91StaticIp = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload92UpdateDiffChangedValue enum.
-func (e UserEventPayload92UpdateDiffChangedValue) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload91StaticIp enum.
+func (e UserEventPayload91StaticIp) Valid() bool {
 	switch e {
-	case UserEventPayload92UpdateDiffChangedValueFalse:
+	case UserEventPayload91StaticIpFalse:
 		return true
-	case UserEventPayload92UpdateDiffChangedValueTrue:
+	case UserEventPayload91StaticIpTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload92UpdateDiffNewTarget.
+// Defines values for UserEventPayload94UpdateDiffChangedComment.
 const (
-	UserEventPayload92UpdateDiffNewTargetDevelopment UserEventPayload92UpdateDiffNewTarget = "development"
-	UserEventPayload92UpdateDiffNewTargetPreview     UserEventPayload92UpdateDiffNewTarget = "preview"
-	UserEventPayload92UpdateDiffNewTargetProduction  UserEventPayload92UpdateDiffNewTarget = "production"
+	UserEventPayload94UpdateDiffChangedCommentFalse UserEventPayload94UpdateDiffChangedComment = false
+	UserEventPayload94UpdateDiffChangedCommentTrue  UserEventPayload94UpdateDiffChangedComment = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload92UpdateDiffNewTarget enum.
-func (e UserEventPayload92UpdateDiffNewTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload94UpdateDiffChangedComment enum.
+func (e UserEventPayload94UpdateDiffChangedComment) Valid() bool {
 	switch e {
-	case UserEventPayload92UpdateDiffNewTargetDevelopment:
+	case UserEventPayload94UpdateDiffChangedCommentFalse:
 		return true
-	case UserEventPayload92UpdateDiffNewTargetPreview:
+	case UserEventPayload94UpdateDiffChangedCommentTrue:
 		return true
-	case UserEventPayload92UpdateDiffNewTargetProduction:
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload94UpdateDiffChangedGitBranch.
+const (
+	UserEventPayload94UpdateDiffChangedGitBranchFalse UserEventPayload94UpdateDiffChangedGitBranch = false
+	UserEventPayload94UpdateDiffChangedGitBranchTrue  UserEventPayload94UpdateDiffChangedGitBranch = true
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload94UpdateDiffChangedGitBranch enum.
+func (e UserEventPayload94UpdateDiffChangedGitBranch) Valid() bool {
+	switch e {
+	case UserEventPayload94UpdateDiffChangedGitBranchFalse:
+		return true
+	case UserEventPayload94UpdateDiffChangedGitBranchTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload94UpdateDiffChangedValue.
+const (
+	UserEventPayload94UpdateDiffChangedValueFalse UserEventPayload94UpdateDiffChangedValue = false
+	UserEventPayload94UpdateDiffChangedValueTrue  UserEventPayload94UpdateDiffChangedValue = true
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload94UpdateDiffChangedValue enum.
+func (e UserEventPayload94UpdateDiffChangedValue) Valid() bool {
+	switch e {
+	case UserEventPayload94UpdateDiffChangedValueFalse:
+		return true
+	case UserEventPayload94UpdateDiffChangedValueTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload94UpdateDiffNewTarget.
+const (
+	UserEventPayload94UpdateDiffNewTargetDevelopment UserEventPayload94UpdateDiffNewTarget = "development"
+	UserEventPayload94UpdateDiffNewTargetPreview     UserEventPayload94UpdateDiffNewTarget = "preview"
+	UserEventPayload94UpdateDiffNewTargetProduction  UserEventPayload94UpdateDiffNewTarget = "production"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload94UpdateDiffNewTarget enum.
+func (e UserEventPayload94UpdateDiffNewTarget) Valid() bool {
+	switch e {
+	case UserEventPayload94UpdateDiffNewTargetDevelopment:
+		return true
+	case UserEventPayload94UpdateDiffNewTargetPreview:
 		return true
+	case UserEventPayload94UpdateDiffNewTargetProduction:
+		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload92UpdateDiffOldTarget.
+// Defines values for UserEventPayload94UpdateDiffOldTarget.
 const (
-	UserEventPayload92UpdateDiffOldTargetDevelopment UserEventPayload92UpdateDiffOldTarget = "development"
-	UserEventPayload92UpdateDiffOldTargetPreview     UserEventPayload92UpdateDiffOldTarget = "preview"
-	UserEventPayload92UpdateDiffOldTargetProduction  UserEventPayload92UpdateDiffOldTarget = "production"
+	UserEventPayload94UpdateDiffOldTargetDevelopment UserEventPayload94UpdateDiffOldTarget = "development"
+	UserEventPayload94UpdateDiffOldTargetPreview     UserEventPayload94UpdateDiffOldTarget = "preview"
+	UserEventPayload94UpdateDiffOldTargetProduction  UserEventPayload94UpdateDiffOldTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload92UpdateDiffOldTarget enum.
-func (e UserEventPayload92UpdateDiffOldTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload94UpdateDiffOldTarget enum.
+func (e UserEventPayload94UpdateDiffOldTarget) Valid() bool {
 	switch e {
-	case UserEventPayload92UpdateDiffOldTargetDevelopment:
+	case UserEventPayload94UpdateDiffOldTargetDevelopment:
 		return true
-	case UserEventPayload92UpdateDiffOldTargetPreview:
+	case UserEventPayload94UpdateDiffOldTargetPreview:
 		return true
-	case UserEventPayload92UpdateDiffOldTargetProduction:
+	case UserEventPayload94UpdateDiffOldTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload94Visibility.
+// Defines values for UserEventPayload96Visibility.
 const (
-	UserEventPayload94VisibilityConfig UserEventPayload94Visibility = "config"
-	UserEventPayload94VisibilitySecret UserEventPayload94Visibility = "secret"
+	UserEventPayload96VisibilityConfig UserEventPayload96Visibility = "config"
+	UserEventPayload96VisibilitySecret UserEventPayload96Visibility = "secret"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload94Visibility enum.
-func (e UserEventPayload94Visibility) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload96Visibility enum.
+func (e UserEventPayload96Visibility) Valid() bool {
 	switch e {
-	case UserEventPayload94VisibilityConfig:
+	case UserEventPayload96VisibilityConfig:
 		return true
-	case UserEventPayload94VisibilitySecret:
+	case UserEventPayload96VisibilitySecret:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload95ApplyToAllCustomEnvironments.
+// Defines values for UserEventPayload97ApplyToAllCustomEnvironments.
 const (
-	UserEventPayload95ApplyToAllCustomEnvironmentsFalse UserEventPayload95ApplyToAllCustomEnvironments = false
-	UserEventPayload95ApplyToAllCustomEnvironmentsTrue  UserEventPayload95ApplyToAllCustomEnvironments = true
+	UserEventPayload97ApplyToAllCustomEnvironmentsFalse UserEventPayload97ApplyToAllCustomEnvironments = false
+	UserEventPayload97ApplyToAllCustomEnvironmentsTrue  UserEventPayload97ApplyToAllCustomEnvironments = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload95ApplyToAllCustomEnvironments enum.
-func (e UserEventPayload95ApplyToAllCustomEnvironments) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload97ApplyToAllCustomEnvironments enum.
+func (e UserEventPayload97ApplyToAllCustomEnvironments) Valid() bool {
 	switch e {
-	case UserEventPayload95ApplyToAllCustomEnvironmentsFalse:
+	case UserEventPayload97ApplyToAllCustomEnvironmentsFalse:
 		return true
-	case UserEventPayload95ApplyToAllCustomEnvironmentsTrue:
+	case UserEventPayload97ApplyToAllCustomEnvironmentsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload95Decrypted.
+// Defines values for UserEventPayload97Decrypted.
 const (
-	UserEventPayload95DecryptedFalse UserEventPayload95Decrypted = false
-	UserEventPayload95DecryptedTrue  UserEventPayload95Decrypted = true
+	UserEventPayload97DecryptedFalse UserEventPayload97Decrypted = false
+	UserEventPayload97DecryptedTrue  UserEventPayload97Decrypted = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload95Decrypted enum.
-func (e UserEventPayload95Decrypted) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload97Decrypted enum.
+func (e UserEventPayload97Decrypted) Valid() bool {
 	switch e {
-	case UserEventPayload95DecryptedFalse:
+	case UserEventPayload97DecryptedFalse:
 		return true
-	case UserEventPayload95DecryptedTrue:
+	case UserEventPayload97DecryptedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload95LastEditedByPrincipal0Type.
+// Defines values for UserEventPayload97LastEditedByPrincipal0Type.
 const (
-	UserEventPayload95LastEditedByPrincipal0TypeUser UserEventPayload95LastEditedByPrincipal0Type = "user"
+	UserEventPayload97LastEditedByPrincipal0TypeUser UserEventPayload97LastEditedByPrincipal0Type = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload95LastEditedByPrincipal0Type enum.
-func (e UserEventPayload95LastEditedByPrincipal0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload97LastEditedByPrincipal0Type enum.
+func (e UserEventPayload97LastEditedByPrincipal0Type) Valid() bool {
 	switch e {
-	case UserEventPayload95LastEditedByPrincipal0TypeUser:
+	case UserEventPayload97LastEditedByPrincipal0TypeUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload95LastEditedByPrincipal1Type.
+// Defines values for UserEventPayload97LastEditedByPrincipal1Type.
 const (
-	UserEventPayload95LastEditedByPrincipal1TypeApp UserEventPayload95LastEditedByPrincipal1Type = "app"
+	UserEventPayload97LastEditedByPrincipal1TypeApp UserEventPayload97LastEditedByPrincipal1Type = "app"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload95LastEditedByPrincipal1Type enum.
-func (e UserEventPayload95LastEditedByPrincipal1Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload97LastEditedByPrincipal1Type enum.
+func (e UserEventPayload97LastEditedByPrincipal1Type) Valid() bool {
 	switch e {
-	case UserEventPayload95LastEditedByPrincipal1TypeApp:
+	case UserEventPayload97LastEditedByPrincipal1TypeApp:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload95Target.
+// Defines values for UserEventPayload97Target.
 const (
-	UserEventPayload95TargetDevelopment UserEventPayload95Target = "development"
-	UserEventPayload95TargetPreview     UserEventPayload95Target = "preview"
-	UserEventPayload95TargetProduction  UserEventPayload95Target = "production"
+	UserEventPayload97TargetDevelopment UserEventPayload97Target = "development"
+	UserEventPayload97TargetPreview     UserEventPayload97Target = "preview"
+	UserEventPayload97TargetProduction  UserEventPayload97Target = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload95Target enum.
-func (e UserEventPayload95Target) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload97Target enum.
+func (e UserEventPayload97Target) Valid() bool {
 	switch e {
-	case UserEventPayload95TargetDevelopment:
+	case UserEventPayload97TargetDevelopment:
 		return true
-	case UserEventPayload95TargetPreview:
+	case UserEventPayload97TargetPreview:
 		return true
-	case UserEventPayload95TargetProduction:
+	case UserEventPayload97TargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload95Type.
+// Defines values for UserEventPayload97Type.
 const (
-	UserEventPayload95TypeEncrypted UserEventPayload95Type = "encrypted"
-	UserEventPayload95TypePlain     UserEventPayload95Type = "plain"
-	UserEventPayload95TypeSensitive UserEventPayload95Type = "sensitive"
-	UserEventPayload95TypeSystem    UserEventPayload95Type = "system"
+	UserEventPayload97TypeEncrypted UserEventPayload97Type = "encrypted"
+	UserEventPayload97TypePlain     UserEventPayload97Type = "plain"
+	UserEventPayload97TypeSensitive UserEventPayload97Type = "sensitive"
+	UserEventPayload97TypeSystem    UserEventPayload97Type = "system"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload95Type enum.
-func (e UserEventPayload95Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload97Type enum.
+func (e UserEventPayload97Type) Valid() bool {
 	switch e {
-	case UserEventPayload95TypeEncrypted:
+	case UserEventPayload97TypeEncrypted:
 		return true
-	case UserEventPayload95TypePlain:
+	case UserEventPayload97TypePlain:
 		return true
-	case UserEventPayload95TypeSensitive:
+	case UserEventPayload97TypeSensitive:
 		return true
-	case UserEventPayload95TypeSystem:
+	case UserEventPayload97TypeSystem:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload96Target.
+// Defines values for UserEventPayload98Target.
 const (
-	UserEventPayload96TargetDevelopment UserEventPayload96Target = "development"
-	UserEventPayload96TargetPreview     UserEventPayload96Target = "preview"
-	UserEventPayload96TargetProduction  UserEventPayload96Target = "production"
+	UserEventPayload98TargetDevelopment UserEventPayload98Target = "development"
+	UserEventPayload98TargetPreview     UserEventPayload98Target = "preview"
+	UserEventPayload98TargetProduction  UserEventPayload98Target = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload96Target enum.
-func (e UserEventPayload96Target) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload98Target enum.
+func (e UserEventPayload98Target) Valid() bool {
 	switch e {
-	case UserEventPayload96TargetDevelopment:
+	case UserEventPayload98TargetDevelopment:
 		return true
-	case UserEventPayload96TargetPreview:
+	case UserEventPayload98TargetPreview:
 		return true
-	case UserEventPayload96TargetProduction:
+	case UserEventPayload98TargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97NewEnvVarApplyToAllCustomEnvironments.
+// Defines values for UserEventPayload99NewEnvVarApplyToAllCustomEnvironments.
 const (
-	UserEventPayload97NewEnvVarApplyToAllCustomEnvironmentsFalse UserEventPayload97NewEnvVarApplyToAllCustomEnvironments = false
-	UserEventPayload97NewEnvVarApplyToAllCustomEnvironmentsTrue  UserEventPayload97NewEnvVarApplyToAllCustomEnvironments = true
+	UserEventPayload99NewEnvVarApplyToAllCustomEnvironmentsFalse UserEventPayload99NewEnvVarApplyToAllCustomEnvironments = false
+	UserEventPayload99NewEnvVarApplyToAllCustomEnvironmentsTrue  UserEventPayload99NewEnvVarApplyToAllCustomEnvironments = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97NewEnvVarApplyToAllCustomEnvironments enum.
-func (e UserEventPayload97NewEnvVarApplyToAllCustomEnvironments) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99NewEnvVarApplyToAllCustomEnvironments enum.
+func (e UserEventPayload99NewEnvVarApplyToAllCustomEnvironments) Valid() bool {
 	switch e {
-	case UserEventPayload97NewEnvVarApplyToAllCustomEnvironmentsFalse:
+	case UserEventPayload99NewEnvVarApplyToAllCustomEnvironmentsFalse:
 		return true
-	case UserEventPayload97NewEnvVarApplyToAllCustomEnvironmentsTrue:
+	case UserEventPayload99NewEnvVarApplyToAllCustomEnvironmentsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97NewEnvVarDecrypted.
+// Defines values for UserEventPayload99NewEnvVarDecrypted.
 const (
-	UserEventPayload97NewEnvVarDecryptedFalse UserEventPayload97NewEnvVarDecrypted = false
-	UserEventPayload97NewEnvVarDecryptedTrue  UserEventPayload97NewEnvVarDecrypted = true
+	UserEventPayload99NewEnvVarDecryptedFalse UserEventPayload99NewEnvVarDecrypted = false
+	UserEventPayload99NewEnvVarDecryptedTrue  UserEventPayload99NewEnvVarDecrypted = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97NewEnvVarDecrypted enum.
-func (e UserEventPayload97NewEnvVarDecrypted) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99NewEnvVarDecrypted enum.
+func (e UserEventPayload99NewEnvVarDecrypted) Valid() bool {
 	switch e {
-	case UserEventPayload97NewEnvVarDecryptedFalse:
+	case UserEventPayload99NewEnvVarDecryptedFalse:
 		return true
-	case UserEventPayload97NewEnvVarDecryptedTrue:
+	case UserEventPayload99NewEnvVarDecryptedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97NewEnvVarLastEditedByPrincipal0Type.
+// Defines values for UserEventPayload99NewEnvVarLastEditedByPrincipal0Type.
 const (
-	UserEventPayload97NewEnvVarLastEditedByPrincipal0TypeUser UserEventPayload97NewEnvVarLastEditedByPrincipal0Type = "user"
+	UserEventPayload99NewEnvVarLastEditedByPrincipal0TypeUser UserEventPayload99NewEnvVarLastEditedByPrincipal0Type = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97NewEnvVarLastEditedByPrincipal0Type enum.
-func (e UserEventPayload97NewEnvVarLastEditedByPrincipal0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99NewEnvVarLastEditedByPrincipal0Type enum.
+func (e UserEventPayload99NewEnvVarLastEditedByPrincipal0Type) Valid() bool {
 	switch e {
-	case UserEventPayload97NewEnvVarLastEditedByPrincipal0TypeUser:
+	case UserEventPayload99NewEnvVarLastEditedByPrincipal0TypeUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97NewEnvVarLastEditedByPrincipal1Type.
+// Defines values for UserEventPayload99NewEnvVarLastEditedByPrincipal1Type.
 const (
-	UserEventPayload97NewEnvVarLastEditedByPrincipal1TypeApp UserEventPayload97NewEnvVarLastEditedByPrincipal1Type = "app"
+	UserEventPayload99NewEnvVarLastEditedByPrincipal1TypeApp UserEventPayload99NewEnvVarLastEditedByPrincipal1Type = "app"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97NewEnvVarLastEditedByPrincipal1Type enum.
-func (e UserEventPayload97NewEnvVarLastEditedByPrincipal1Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99NewEnvVarLastEditedByPrincipal1Type enum.
+func (e UserEventPayload99NewEnvVarLastEditedByPrincipal1Type) Valid() bool {
 	switch e {
-	case UserEventPayload97NewEnvVarLastEditedByPrincipal1TypeApp:
+	case UserEventPayload99NewEnvVarLastEditedByPrincipal1TypeApp:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97NewEnvVarTarget.
+// Defines values for UserEventPayload99NewEnvVarTarget.
 const (
-	UserEventPayload97NewEnvVarTargetDevelopment UserEventPayload97NewEnvVarTarget = "development"
-	UserEventPayload97NewEnvVarTargetPreview     UserEventPayload97NewEnvVarTarget = "preview"
-	UserEventPayload97NewEnvVarTargetProduction  UserEventPayload97NewEnvVarTarget = "production"
+	UserEventPayload99NewEnvVarTargetDevelopment UserEventPayload99NewEnvVarTarget = "development"
+	UserEventPayload99NewEnvVarTargetPreview     UserEventPayload99NewEnvVarTarget = "preview"
+	UserEventPayload99NewEnvVarTargetProduction  UserEventPayload99NewEnvVarTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97NewEnvVarTarget enum.
-func (e UserEventPayload97NewEnvVarTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99NewEnvVarTarget enum.
+func (e UserEventPayload99NewEnvVarTarget) Valid() bool {
 	switch e {
-	case UserEventPayload97NewEnvVarTargetDevelopment:
+	case UserEventPayload99NewEnvVarTargetDevelopment:
 		return true
-	case UserEventPayload97NewEnvVarTargetPreview:
+	case UserEventPayload99NewEnvVarTargetPreview:
 		return true
-	case UserEventPayload97NewEnvVarTargetProduction:
+	case UserEventPayload99NewEnvVarTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97NewEnvVarType.
+// Defines values for UserEventPayload99NewEnvVarType.
 const (
-	UserEventPayload97NewEnvVarTypeEncrypted UserEventPayload97NewEnvVarType = "encrypted"
-	UserEventPayload97NewEnvVarTypePlain     UserEventPayload97NewEnvVarType = "plain"
-	UserEventPayload97NewEnvVarTypeSensitive UserEventPayload97NewEnvVarType = "sensitive"
-	UserEventPayload97NewEnvVarTypeSystem    UserEventPayload97NewEnvVarType = "system"
+	UserEventPayload99NewEnvVarTypeEncrypted UserEventPayload99NewEnvVarType = "encrypted"
+	UserEventPayload99NewEnvVarTypePlain     UserEventPayload99NewEnvVarType = "plain"
+	UserEventPayload99NewEnvVarTypeSensitive UserEventPayload99NewEnvVarType = "sensitive"
+	UserEventPayload99NewEnvVarTypeSystem    UserEventPayload99NewEnvVarType = "system"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97NewEnvVarType enum.
-func (e UserEventPayload97NewEnvVarType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99NewEnvVarType enum.
+func (e UserEventPayload99NewEnvVarType) Valid() bool {
 	switch e {
-	case UserEventPayload97NewEnvVarTypeEncrypted:
+	case UserEventPayload99NewEnvVarTypeEncrypted:
 		return true
-	case UserEventPayload97NewEnvVarTypePlain:
+	case UserEventPayload99NewEnvVarTypePlain:
 		return true
-	case UserEventPayload97NewEnvVarTypeSensitive:
+	case UserEventPayload99NewEnvVarTypeSensitive:
 		return true
-	case UserEventPayload97NewEnvVarTypeSystem:
+	case UserEventPayload99NewEnvVarTypeSystem:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97OldEnvVarApplyToAllCustomEnvironments.
+// Defines values for UserEventPayload99OldEnvVarApplyToAllCustomEnvironments.
 const (
-	UserEventPayload97OldEnvVarApplyToAllCustomEnvironmentsFalse UserEventPayload97OldEnvVarApplyToAllCustomEnvironments = false
-	UserEventPayload97OldEnvVarApplyToAllCustomEnvironmentsTrue  UserEventPayload97OldEnvVarApplyToAllCustomEnvironments = true
+	UserEventPayload99OldEnvVarApplyToAllCustomEnvironmentsFalse UserEventPayload99OldEnvVarApplyToAllCustomEnvironments = false
+	UserEventPayload99OldEnvVarApplyToAllCustomEnvironmentsTrue  UserEventPayload99OldEnvVarApplyToAllCustomEnvironments = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97OldEnvVarApplyToAllCustomEnvironments enum.
-func (e UserEventPayload97OldEnvVarApplyToAllCustomEnvironments) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99OldEnvVarApplyToAllCustomEnvironments enum.
+func (e UserEventPayload99OldEnvVarApplyToAllCustomEnvironments) Valid() bool {
 	switch e {
-	case UserEventPayload97OldEnvVarApplyToAllCustomEnvironmentsFalse:
+	case UserEventPayload99OldEnvVarApplyToAllCustomEnvironmentsFalse:
 		return true
-	case UserEventPayload97OldEnvVarApplyToAllCustomEnvironmentsTrue:
+	case UserEventPayload99OldEnvVarApplyToAllCustomEnvironmentsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97OldEnvVarDecrypted.
+// Defines values for UserEventPayload99OldEnvVarDecrypted.
 const (
-	UserEventPayload97OldEnvVarDecryptedFalse UserEventPayload97OldEnvVarDecrypted = false
-	UserEventPayload97OldEnvVarDecryptedTrue  UserEventPayload97OldEnvVarDecrypted = true
+	UserEventPayload99OldEnvVarDecryptedFalse UserEventPayload99OldEnvVarDecrypted = false
+	UserEventPayload99OldEnvVarDecryptedTrue  UserEventPayload99OldEnvVarDecrypted = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97OldEnvVarDecrypted enum.
-func (e UserEventPayload97OldEnvVarDecrypted) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99OldEnvVarDecrypted enum.
+func (e UserEventPayload99OldEnvVarDecrypted) Valid() bool {
 	switch e {
-	case UserEventPayload97OldEnvVarDecryptedFalse:
+	case UserEventPayload99OldEnvVarDecryptedFalse:
 		return true
-	case UserEventPayload97OldEnvVarDecryptedTrue:
+	case UserEventPayload99OldEnvVarDecryptedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97OldEnvVarLastEditedByPrincipal0Type.
+// Defines values for UserEventPayload99OldEnvVarLastEditedByPrincipal0Type.
 const (
-	UserEventPayload97OldEnvVarLastEditedByPrincipal0TypeUser UserEventPayload97OldEnvVarLastEditedByPrincipal0Type = "user"
+	UserEventPayload99OldEnvVarLastEditedByPrincipal0TypeUser UserEventPayload99OldEnvVarLastEditedByPrincipal0Type = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97OldEnvVarLastEditedByPrincipal0Type enum.
-func (e UserEventPayload97OldEnvVarLastEditedByPrincipal0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99OldEnvVarLastEditedByPrincipal0Type enum.
+func (e UserEventPayload99OldEnvVarLastEditedByPrincipal0Type) Valid() bool {
 	switch e {
-	case UserEventPayload97OldEnvVarLastEditedByPrincipal0TypeUser:
+	case UserEventPayload99OldEnvVarLastEditedByPrincipal0TypeUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97OldEnvVarLastEditedByPrincipal1Type.
+// Defines values for UserEventPayload99OldEnvVarLastEditedByPrincipal1Type.
 const (
-	UserEventPayload97OldEnvVarLastEditedByPrincipal1TypeApp UserEventPayload97OldEnvVarLastEditedByPrincipal1Type = "app"
+	UserEventPayload99OldEnvVarLastEditedByPrincipal1TypeApp UserEventPayload99OldEnvVarLastEditedByPrincipal1Type = "app"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97OldEnvVarLastEditedByPrincipal1Type enum.
-func (e UserEventPayload97OldEnvVarLastEditedByPrincipal1Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99OldEnvVarLastEditedByPrincipal1Type enum.
+func (e UserEventPayload99OldEnvVarLastEditedByPrincipal1Type) Valid() bool {
 	switch e {
-	case UserEventPayload97OldEnvVarLastEditedByPrincipal1TypeApp:
+	case UserEventPayload99OldEnvVarLastEditedByPrincipal1TypeApp:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97OldEnvVarTarget.
+// Defines values for UserEventPayload99OldEnvVarTarget.
 const (
-	UserEventPayload97OldEnvVarTargetDevelopment UserEventPayload97OldEnvVarTarget = "development"
-	UserEventPayload97OldEnvVarTargetPreview     UserEventPayload97OldEnvVarTarget = "preview"
-	UserEventPayload97OldEnvVarTargetProduction  UserEventPayload97OldEnvVarTarget = "production"
+	UserEventPayload99OldEnvVarTargetDevelopment UserEventPayload99OldEnvVarTarget = "development"
+	UserEventPayload99OldEnvVarTargetPreview     UserEventPayload99OldEnvVarTarget = "preview"
+	UserEventPayload99OldEnvVarTargetProduction  UserEventPayload99OldEnvVarTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97OldEnvVarTarget enum.
-func (e UserEventPayload97OldEnvVarTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99OldEnvVarTarget enum.
+func (e UserEventPayload99OldEnvVarTarget) Valid() bool {
 	switch e {
-	case UserEventPayload97OldEnvVarTargetDevelopment:
+	case UserEventPayload99OldEnvVarTargetDevelopment:
 		return true
-	case UserEventPayload97OldEnvVarTargetPreview:
+	case UserEventPayload99OldEnvVarTargetPreview:
 		return true
-	case UserEventPayload97OldEnvVarTargetProduction:
+	case UserEventPayload99OldEnvVarTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97OldEnvVarType.
+// Defines values for UserEventPayload99OldEnvVarType.
 const (
-	UserEventPayload97OldEnvVarTypeEncrypted UserEventPayload97OldEnvVarType = "encrypted"
-	UserEventPayload97OldEnvVarTypePlain     UserEventPayload97OldEnvVarType = "plain"
-	UserEventPayload97OldEnvVarTypeSensitive UserEventPayload97OldEnvVarType = "sensitive"
-	UserEventPayload97OldEnvVarTypeSystem    UserEventPayload97OldEnvVarType = "system"
+	UserEventPayload99OldEnvVarTypeEncrypted UserEventPayload99OldEnvVarType = "encrypted"
+	UserEventPayload99OldEnvVarTypePlain     UserEventPayload99OldEnvVarType = "plain"
+	UserEventPayload99OldEnvVarTypeSensitive UserEventPayload99OldEnvVarType = "sensitive"
+	UserEventPayload99OldEnvVarTypeSystem    UserEventPayload99OldEnvVarType = "system"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97OldEnvVarType enum.
-func (e UserEventPayload97OldEnvVarType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99OldEnvVarType enum.
+func (e UserEventPayload99OldEnvVarType) Valid() bool {
 	switch e {
-	case UserEventPayload97OldEnvVarTypeEncrypted:
+	case UserEventPayload99OldEnvVarTypeEncrypted:
 		return true
-	case UserEventPayload97OldEnvVarTypePlain:
+	case UserEventPayload99OldEnvVarTypePlain:
 		return true
-	case UserEventPayload97OldEnvVarTypeSensitive:
+	case UserEventPayload99OldEnvVarTypeSensitive:
 		return true
-	case UserEventPayload97OldEnvVarTypeSystem:
+	case UserEventPayload99OldEnvVarTypeSystem:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97UpdateDiffChangedComment.
+// Defines values for UserEventPayload99UpdateDiffChangedComment.
 const (
-	UserEventPayload97UpdateDiffChangedCommentFalse UserEventPayload97UpdateDiffChangedComment = false
-	UserEventPayload97UpdateDiffChangedCommentTrue  UserEventPayload97UpdateDiffChangedComment = true
+	UserEventPayload99UpdateDiffChangedCommentFalse UserEventPayload99UpdateDiffChangedComment = false
+	UserEventPayload99UpdateDiffChangedCommentTrue  UserEventPayload99UpdateDiffChangedComment = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97UpdateDiffChangedComment enum.
-func (e UserEventPayload97UpdateDiffChangedComment) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99UpdateDiffChangedComment enum.
+func (e UserEventPayload99UpdateDiffChangedComment) Valid() bool {
 	switch e {
-	case UserEventPayload97UpdateDiffChangedCommentFalse:
+	case UserEventPayload99UpdateDiffChangedCommentFalse:
 		return true
-	case UserEventPayload97UpdateDiffChangedCommentTrue:
+	case UserEventPayload99UpdateDiffChangedCommentTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97UpdateDiffChangedGitBranch.
+// Defines values for UserEventPayload99UpdateDiffChangedGitBranch.
 const (
-	UserEventPayload97UpdateDiffChangedGitBranchFalse UserEventPayload97UpdateDiffChangedGitBranch = false
-	UserEventPayload97UpdateDiffChangedGitBranchTrue  UserEventPayload97UpdateDiffChangedGitBranch = true
+	UserEventPayload99UpdateDiffChangedGitBranchFalse UserEventPayload99UpdateDiffChangedGitBranch = false
+	UserEventPayload99UpdateDiffChangedGitBranchTrue  UserEventPayload99UpdateDiffChangedGitBranch = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97UpdateDiffChangedGitBranch enum.
-func (e UserEventPayload97UpdateDiffChangedGitBranch) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99UpdateDiffChangedGitBranch enum.
+func (e UserEventPayload99UpdateDiffChangedGitBranch) Valid() bool {
 	switch e {
-	case UserEventPayload97UpdateDiffChangedGitBranchFalse:
+	case UserEventPayload99UpdateDiffChangedGitBranchFalse:
 		return true
-	case UserEventPayload97UpdateDiffChangedGitBranchTrue:
+	case UserEventPayload99UpdateDiffChangedGitBranchTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97UpdateDiffChangedValue.
+// Defines values for UserEventPayload99UpdateDiffChangedValue.
 const (
-	UserEventPayload97UpdateDiffChangedValueFalse UserEventPayload97UpdateDiffChangedValue = false
-	UserEventPayload97UpdateDiffChangedValueTrue  UserEventPayload97UpdateDiffChangedValue = true
+	UserEventPayload99UpdateDiffChangedValueFalse UserEventPayload99UpdateDiffChangedValue = false
+	UserEventPayload99UpdateDiffChangedValueTrue  UserEventPayload99UpdateDiffChangedValue = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97UpdateDiffChangedValue enum.
-func (e UserEventPayload97UpdateDiffChangedValue) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99UpdateDiffChangedValue enum.
+func (e UserEventPayload99UpdateDiffChangedValue) Valid() bool {
 	switch e {
-	case UserEventPayload97UpdateDiffChangedValueFalse:
+	case UserEventPayload99UpdateDiffChangedValueFalse:
 		return true
-	case UserEventPayload97UpdateDiffChangedValueTrue:
+	case UserEventPayload99UpdateDiffChangedValueTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97UpdateDiffNewTarget.
+// Defines values for UserEventPayload99UpdateDiffNewTarget.
 const (
-	UserEventPayload97UpdateDiffNewTargetDevelopment UserEventPayload97UpdateDiffNewTarget = "development"
-	UserEventPayload97UpdateDiffNewTargetPreview     UserEventPayload97UpdateDiffNewTarget = "preview"
-	UserEventPayload97UpdateDiffNewTargetProduction  UserEventPayload97UpdateDiffNewTarget = "production"
+	UserEventPayload99UpdateDiffNewTargetDevelopment UserEventPayload99UpdateDiffNewTarget = "development"
+	UserEventPayload99UpdateDiffNewTargetPreview     UserEventPayload99UpdateDiffNewTarget = "preview"
+	UserEventPayload99UpdateDiffNewTargetProduction  UserEventPayload99UpdateDiffNewTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97UpdateDiffNewTarget enum.
-func (e UserEventPayload97UpdateDiffNewTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99UpdateDiffNewTarget enum.
+func (e UserEventPayload99UpdateDiffNewTarget) Valid() bool {
 	switch e {
-	case UserEventPayload97UpdateDiffNewTargetDevelopment:
+	case UserEventPayload99UpdateDiffNewTargetDevelopment:
 		return true
-	case UserEventPayload97UpdateDiffNewTargetPreview:
+	case UserEventPayload99UpdateDiffNewTargetPreview:
 		return true
-	case UserEventPayload97UpdateDiffNewTargetProduction:
+	case UserEventPayload99UpdateDiffNewTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload97UpdateDiffOldTarget.
+// Defines values for UserEventPayload99UpdateDiffOldTarget.
 const (
-	UserEventPayload97UpdateDiffOldTargetDevelopment UserEventPayload97UpdateDiffOldTarget = "development"
-	UserEventPayload97UpdateDiffOldTargetPreview     UserEventPayload97UpdateDiffOldTarget = "preview"
-	UserEventPayload97UpdateDiffOldTargetProduction  UserEventPayload97UpdateDiffOldTarget = "production"
+	UserEventPayload99UpdateDiffOldTargetDevelopment UserEventPayload99UpdateDiffOldTarget = "development"
+	UserEventPayload99UpdateDiffOldTargetPreview     UserEventPayload99UpdateDiffOldTarget = "preview"
+	UserEventPayload99UpdateDiffOldTargetProduction  UserEventPayload99UpdateDiffOldTarget = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload97UpdateDiffOldTarget enum.
-func (e UserEventPayload97UpdateDiffOldTarget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload99UpdateDiffOldTarget enum.
+func (e UserEventPayload99UpdateDiffOldTarget) Valid() bool {
 	switch e {
-	case UserEventPayload97UpdateDiffOldTargetDevelopment:
+	case UserEventPayload99UpdateDiffOldTargetDevelopment:
 		return true
-	case UserEventPayload97UpdateDiffOldTargetPreview:
+	case UserEventPayload99UpdateDiffOldTargetPreview:
 		return true
-	case UserEventPayload97UpdateDiffOldTargetProduction:
+	case UserEventPayload99UpdateDiffOldTargetProduction:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload103Provider.
+// Defines values for UserEventPayload105Provider.
 const (
-	UserEventPayload103ProviderApple            UserEventPayload103Provider = "apple"
-	UserEventPayload103ProviderBitbucket        UserEventPayload103Provider = "bitbucket"
-	UserEventPayload103ProviderChatgpt          UserEventPayload103Provider = "chatgpt"
-	UserEventPayload103ProviderClaude           UserEventPayload103Provider = "claude"
-	UserEventPayload103ProviderGithub           UserEventPayload103Provider = "github"
-	UserEventPayload103ProviderGithubCustomHost UserEventPayload103Provider = "github-custom-host"
-	UserEventPayload103ProviderGithubLimited    UserEventPayload103Provider = "github-limited"
-	UserEventPayload103ProviderGitlab           UserEventPayload103Provider = "gitlab"
-	UserEventPayload103ProviderGoogle           UserEventPayload103Provider = "google"
-	UserEventPayload103ProviderSaml             UserEventPayload103Provider = "saml"
+	UserEventPayload105ProviderApple            UserEventPayload105Provider = "apple"
+	UserEventPayload105ProviderBitbucket        UserEventPayload105Provider = "bitbucket"
+	UserEventPayload105ProviderChatgpt          UserEventPayload105Provider = "chatgpt"
+	UserEventPayload105ProviderClaude           UserEventPayload105Provider = "claude"
+	UserEventPayload105ProviderGithub           UserEventPayload105Provider = "github"
+	UserEventPayload105ProviderGithubCustomHost UserEventPayload105Provider = "github-custom-host"
+	UserEventPayload105ProviderGithubLimited    UserEventPayload105Provider = "github-limited"
+	UserEventPayload105ProviderGitlab           UserEventPayload105Provider = "gitlab"
+	UserEventPayload105ProviderGoogle           UserEventPayload105Provider = "google"
+	UserEventPayload105ProviderSaml             UserEventPayload105Provider = "saml"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload103Provider enum.
-func (e UserEventPayload103Provider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload105Provider enum.
+func (e UserEventPayload105Provider) Valid() bool {
 	switch e {
-	case UserEventPayload103ProviderApple:
+	case UserEventPayload105ProviderApple:
 		return true
-	case UserEventPayload103ProviderBitbucket:
+	case UserEventPayload105ProviderBitbucket:
 		return true
-	case UserEventPayload103ProviderChatgpt:
+	case UserEventPayload105ProviderChatgpt:
 		return true
-	case UserEventPayload103ProviderClaude:
+	case UserEventPayload105ProviderClaude:
 		return true
-	case UserEventPayload103ProviderGithub:
+	case UserEventPayload105ProviderGithub:
 		return true
-	case UserEventPayload103ProviderGithubCustomHost:
+	case UserEventPayload105ProviderGithubCustomHost:
 		return true
-	case UserEventPayload103ProviderGithubLimited:
+	case UserEventPayload105ProviderGithubLimited:
 		return true
-	case UserEventPayload103ProviderGitlab:
+	case UserEventPayload105ProviderGitlab:
 		return true
-	case UserEventPayload103ProviderGoogle:
+	case UserEventPayload105ProviderGoogle:
 		return true
-	case UserEventPayload103ProviderSaml:
+	case UserEventPayload105ProviderSaml:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends0Enabled.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends0Enabled.
 const (
-	UserEventPayload109PrevProjectMicrofrontends0EnabledTrue UserEventPayload109PrevProjectMicrofrontends0Enabled = true
+	UserEventPayload111PrevProjectMicrofrontends0EnabledTrue UserEventPayload111PrevProjectMicrofrontends0Enabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends0Enabled enum.
-func (e UserEventPayload109PrevProjectMicrofrontends0Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends0Enabled enum.
+func (e UserEventPayload111PrevProjectMicrofrontends0Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends0EnabledTrue:
+	case UserEventPayload111PrevProjectMicrofrontends0EnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends0FreeProjectForLegacyLimits.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimits.
 const (
-	UserEventPayload109PrevProjectMicrofrontends0FreeProjectForLegacyLimitsFalse UserEventPayload109PrevProjectMicrofrontends0FreeProjectForLegacyLimits = false
-	UserEventPayload109PrevProjectMicrofrontends0FreeProjectForLegacyLimitsTrue  UserEventPayload109PrevProjectMicrofrontends0FreeProjectForLegacyLimits = true
+	UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimitsFalse UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimits = false
+	UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimitsTrue  UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimits = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends0FreeProjectForLegacyLimits enum.
-func (e UserEventPayload109PrevProjectMicrofrontends0FreeProjectForLegacyLimits) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimits enum.
+func (e UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimits) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends0FreeProjectForLegacyLimitsFalse:
+	case UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimitsFalse:
 		return true
-	case UserEventPayload109PrevProjectMicrofrontends0FreeProjectForLegacyLimitsTrue:
+	case UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimitsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends0IsDefaultApp.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends0IsDefaultApp.
 const (
-	UserEventPayload109PrevProjectMicrofrontends0IsDefaultAppTrue UserEventPayload109PrevProjectMicrofrontends0IsDefaultApp = true
+	UserEventPayload111PrevProjectMicrofrontends0IsDefaultAppTrue UserEventPayload111PrevProjectMicrofrontends0IsDefaultApp = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends0IsDefaultApp enum.
-func (e UserEventPayload109PrevProjectMicrofrontends0IsDefaultApp) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends0IsDefaultApp enum.
+func (e UserEventPayload111PrevProjectMicrofrontends0IsDefaultApp) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends0IsDefaultAppTrue:
+	case UserEventPayload111PrevProjectMicrofrontends0IsDefaultAppTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules.
 const (
-	UserEventPayload109PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse UserEventPayload109PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = false
-	UserEventPayload109PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue  UserEventPayload109PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = true
+	UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = false
+	UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue  UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules enum.
-func (e UserEventPayload109PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules enum.
+func (e UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse:
+	case UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse:
 		return true
-	case UserEventPayload109PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue:
+	case UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting.
 const (
-	UserEventPayload109PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse UserEventPayload109PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = false
-	UserEventPayload109PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue  UserEventPayload109PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = true
+	UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = false
+	UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue  UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting enum.
-func (e UserEventPayload109PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting enum.
+func (e UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse:
+	case UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse:
 		return true
-	case UserEventPayload109PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue:
+	case UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends1Enabled.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends1Enabled.
 const (
-	UserEventPayload109PrevProjectMicrofrontends1EnabledTrue UserEventPayload109PrevProjectMicrofrontends1Enabled = true
+	UserEventPayload111PrevProjectMicrofrontends1EnabledTrue UserEventPayload111PrevProjectMicrofrontends1Enabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends1Enabled enum.
-func (e UserEventPayload109PrevProjectMicrofrontends1Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends1Enabled enum.
+func (e UserEventPayload111PrevProjectMicrofrontends1Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends1EnabledTrue:
+	case UserEventPayload111PrevProjectMicrofrontends1EnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends1FreeProjectForLegacyLimits.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimits.
 const (
-	UserEventPayload109PrevProjectMicrofrontends1FreeProjectForLegacyLimitsFalse UserEventPayload109PrevProjectMicrofrontends1FreeProjectForLegacyLimits = false
-	UserEventPayload109PrevProjectMicrofrontends1FreeProjectForLegacyLimitsTrue  UserEventPayload109PrevProjectMicrofrontends1FreeProjectForLegacyLimits = true
+	UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimitsFalse UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimits = false
+	UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimitsTrue  UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimits = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends1FreeProjectForLegacyLimits enum.
-func (e UserEventPayload109PrevProjectMicrofrontends1FreeProjectForLegacyLimits) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimits enum.
+func (e UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimits) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends1FreeProjectForLegacyLimitsFalse:
+	case UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimitsFalse:
 		return true
-	case UserEventPayload109PrevProjectMicrofrontends1FreeProjectForLegacyLimitsTrue:
+	case UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimitsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends1InheritStandardProtectionAsAll.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAll.
 const (
-	UserEventPayload109PrevProjectMicrofrontends1InheritStandardProtectionAsAllFalse UserEventPayload109PrevProjectMicrofrontends1InheritStandardProtectionAsAll = false
-	UserEventPayload109PrevProjectMicrofrontends1InheritStandardProtectionAsAllTrue  UserEventPayload109PrevProjectMicrofrontends1InheritStandardProtectionAsAll = true
+	UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAllFalse UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAll = false
+	UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAllTrue  UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAll = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends1InheritStandardProtectionAsAll enum.
-func (e UserEventPayload109PrevProjectMicrofrontends1InheritStandardProtectionAsAll) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAll enum.
+func (e UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAll) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends1InheritStandardProtectionAsAllFalse:
+	case UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAllFalse:
 		return true
-	case UserEventPayload109PrevProjectMicrofrontends1InheritStandardProtectionAsAllTrue:
+	case UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAllTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends1IsDefaultApp.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends1IsDefaultApp.
 const (
-	UserEventPayload109PrevProjectMicrofrontends1IsDefaultAppFalse UserEventPayload109PrevProjectMicrofrontends1IsDefaultApp = false
+	UserEventPayload111PrevProjectMicrofrontends1IsDefaultAppFalse UserEventPayload111PrevProjectMicrofrontends1IsDefaultApp = false
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends1IsDefaultApp enum.
-func (e UserEventPayload109PrevProjectMicrofrontends1IsDefaultApp) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends1IsDefaultApp enum.
+func (e UserEventPayload111PrevProjectMicrofrontends1IsDefaultApp) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends1IsDefaultAppFalse:
+	case UserEventPayload111PrevProjectMicrofrontends1IsDefaultAppFalse:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends1RouteObservabilityToThisProject.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProject.
 const (
-	UserEventPayload109PrevProjectMicrofrontends1RouteObservabilityToThisProjectFalse UserEventPayload109PrevProjectMicrofrontends1RouteObservabilityToThisProject = false
-	UserEventPayload109PrevProjectMicrofrontends1RouteObservabilityToThisProjectTrue  UserEventPayload109PrevProjectMicrofrontends1RouteObservabilityToThisProject = true
+	UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProjectFalse UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProject = false
+	UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProjectTrue  UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProject = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends1RouteObservabilityToThisProject enum.
-func (e UserEventPayload109PrevProjectMicrofrontends1RouteObservabilityToThisProject) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProject enum.
+func (e UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProject) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends1RouteObservabilityToThisProjectFalse:
+	case UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProjectFalse:
 		return true
-	case UserEventPayload109PrevProjectMicrofrontends1RouteObservabilityToThisProjectTrue:
+	case UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProjectTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends2Enabled.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends2Enabled.
 const (
-	UserEventPayload109PrevProjectMicrofrontends2EnabledFalse UserEventPayload109PrevProjectMicrofrontends2Enabled = false
+	UserEventPayload111PrevProjectMicrofrontends2EnabledFalse UserEventPayload111PrevProjectMicrofrontends2Enabled = false
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends2Enabled enum.
-func (e UserEventPayload109PrevProjectMicrofrontends2Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends2Enabled enum.
+func (e UserEventPayload111PrevProjectMicrofrontends2Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends2EnabledFalse:
+	case UserEventPayload111PrevProjectMicrofrontends2EnabledFalse:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109PrevProjectMicrofrontends2FreeProjectForLegacyLimits.
+// Defines values for UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimits.
 const (
-	UserEventPayload109PrevProjectMicrofrontends2FreeProjectForLegacyLimitsFalse UserEventPayload109PrevProjectMicrofrontends2FreeProjectForLegacyLimits = false
-	UserEventPayload109PrevProjectMicrofrontends2FreeProjectForLegacyLimitsTrue  UserEventPayload109PrevProjectMicrofrontends2FreeProjectForLegacyLimits = true
+	UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimitsFalse UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimits = false
+	UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimitsTrue  UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimits = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109PrevProjectMicrofrontends2FreeProjectForLegacyLimits enum.
-func (e UserEventPayload109PrevProjectMicrofrontends2FreeProjectForLegacyLimits) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimits enum.
+func (e UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimits) Valid() bool {
 	switch e {
-	case UserEventPayload109PrevProjectMicrofrontends2FreeProjectForLegacyLimitsFalse:
+	case UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimitsFalse:
 		return true
-	case UserEventPayload109PrevProjectMicrofrontends2FreeProjectForLegacyLimitsTrue:
+	case UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimitsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends0Enabled.
+// Defines values for UserEventPayload111ProjectMicrofrontends0Enabled.
 const (
-	UserEventPayload109ProjectMicrofrontends0EnabledTrue UserEventPayload109ProjectMicrofrontends0Enabled = true
+	UserEventPayload111ProjectMicrofrontends0EnabledTrue UserEventPayload111ProjectMicrofrontends0Enabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends0Enabled enum.
-func (e UserEventPayload109ProjectMicrofrontends0Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends0Enabled enum.
+func (e UserEventPayload111ProjectMicrofrontends0Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends0EnabledTrue:
+	case UserEventPayload111ProjectMicrofrontends0EnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends0FreeProjectForLegacyLimits.
+// Defines values for UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimits.
 const (
-	UserEventPayload109ProjectMicrofrontends0FreeProjectForLegacyLimitsFalse UserEventPayload109ProjectMicrofrontends0FreeProjectForLegacyLimits = false
-	UserEventPayload109ProjectMicrofrontends0FreeProjectForLegacyLimitsTrue  UserEventPayload109ProjectMicrofrontends0FreeProjectForLegacyLimits = true
+	UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimitsFalse UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimits = false
+	UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimitsTrue  UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimits = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends0FreeProjectForLegacyLimits enum.
-func (e UserEventPayload109ProjectMicrofrontends0FreeProjectForLegacyLimits) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimits enum.
+func (e UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimits) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends0FreeProjectForLegacyLimitsFalse:
+	case UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimitsFalse:
 		return true
-	case UserEventPayload109ProjectMicrofrontends0FreeProjectForLegacyLimitsTrue:
+	case UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimitsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends0IsDefaultApp.
+// Defines values for UserEventPayload111ProjectMicrofrontends0IsDefaultApp.
 const (
-	UserEventPayload109ProjectMicrofrontends0IsDefaultAppTrue UserEventPayload109ProjectMicrofrontends0IsDefaultApp = true
+	UserEventPayload111ProjectMicrofrontends0IsDefaultAppTrue UserEventPayload111ProjectMicrofrontends0IsDefaultApp = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends0IsDefaultApp enum.
-func (e UserEventPayload109ProjectMicrofrontends0IsDefaultApp) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends0IsDefaultApp enum.
+func (e UserEventPayload111ProjectMicrofrontends0IsDefaultApp) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends0IsDefaultAppTrue:
+	case UserEventPayload111ProjectMicrofrontends0IsDefaultAppTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules.
+// Defines values for UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules.
 const (
-	UserEventPayload109ProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse UserEventPayload109ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = false
-	UserEventPayload109ProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue  UserEventPayload109ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = true
+	UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = false
+	UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue  UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules enum.
-func (e UserEventPayload109ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules enum.
+func (e UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse:
+	case UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesFalse:
 		return true
-	case UserEventPayload109ProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue:
+	case UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRulesTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting.
+// Defines values for UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting.
 const (
-	UserEventPayload109ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse UserEventPayload109ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = false
-	UserEventPayload109ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue  UserEventPayload109ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = true
+	UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = false
+	UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue  UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting enum.
-func (e UserEventPayload109ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting enum.
+func (e UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse:
+	case UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingFalse:
 		return true
-	case UserEventPayload109ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue:
+	case UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRoutingTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends1Enabled.
+// Defines values for UserEventPayload111ProjectMicrofrontends1Enabled.
 const (
-	UserEventPayload109ProjectMicrofrontends1EnabledTrue UserEventPayload109ProjectMicrofrontends1Enabled = true
+	UserEventPayload111ProjectMicrofrontends1EnabledTrue UserEventPayload111ProjectMicrofrontends1Enabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends1Enabled enum.
-func (e UserEventPayload109ProjectMicrofrontends1Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends1Enabled enum.
+func (e UserEventPayload111ProjectMicrofrontends1Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends1EnabledTrue:
+	case UserEventPayload111ProjectMicrofrontends1EnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends1FreeProjectForLegacyLimits.
+// Defines values for UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimits.
 const (
-	UserEventPayload109ProjectMicrofrontends1FreeProjectForLegacyLimitsFalse UserEventPayload109ProjectMicrofrontends1FreeProjectForLegacyLimits = false
-	UserEventPayload109ProjectMicrofrontends1FreeProjectForLegacyLimitsTrue  UserEventPayload109ProjectMicrofrontends1FreeProjectForLegacyLimits = true
+	UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimitsFalse UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimits = false
+	UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimitsTrue  UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimits = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends1FreeProjectForLegacyLimits enum.
-func (e UserEventPayload109ProjectMicrofrontends1FreeProjectForLegacyLimits) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimits enum.
+func (e UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimits) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends1FreeProjectForLegacyLimitsFalse:
+	case UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimitsFalse:
 		return true
-	case UserEventPayload109ProjectMicrofrontends1FreeProjectForLegacyLimitsTrue:
+	case UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimitsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends1InheritStandardProtectionAsAll.
+// Defines values for UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAll.
 const (
-	UserEventPayload109ProjectMicrofrontends1InheritStandardProtectionAsAllFalse UserEventPayload109ProjectMicrofrontends1InheritStandardProtectionAsAll = false
-	UserEventPayload109ProjectMicrofrontends1InheritStandardProtectionAsAllTrue  UserEventPayload109ProjectMicrofrontends1InheritStandardProtectionAsAll = true
+	UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAllFalse UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAll = false
+	UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAllTrue  UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAll = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends1InheritStandardProtectionAsAll enum.
-func (e UserEventPayload109ProjectMicrofrontends1InheritStandardProtectionAsAll) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAll enum.
+func (e UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAll) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends1InheritStandardProtectionAsAllFalse:
+	case UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAllFalse:
 		return true
-	case UserEventPayload109ProjectMicrofrontends1InheritStandardProtectionAsAllTrue:
+	case UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAllTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends1IsDefaultApp.
+// Defines values for UserEventPayload111ProjectMicrofrontends1IsDefaultApp.
 const (
-	UserEventPayload109ProjectMicrofrontends1IsDefaultAppFalse UserEventPayload109ProjectMicrofrontends1IsDefaultApp = false
+	UserEventPayload111ProjectMicrofrontends1IsDefaultAppFalse UserEventPayload111ProjectMicrofrontends1IsDefaultApp = false
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends1IsDefaultApp enum.
-func (e UserEventPayload109ProjectMicrofrontends1IsDefaultApp) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends1IsDefaultApp enum.
+func (e UserEventPayload111ProjectMicrofrontends1IsDefaultApp) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends1IsDefaultAppFalse:
+	case UserEventPayload111ProjectMicrofrontends1IsDefaultAppFalse:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends1RouteObservabilityToThisProject.
+// Defines values for UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProject.
 const (
-	UserEventPayload109ProjectMicrofrontends1RouteObservabilityToThisProjectFalse UserEventPayload109ProjectMicrofrontends1RouteObservabilityToThisProject = false
-	UserEventPayload109ProjectMicrofrontends1RouteObservabilityToThisProjectTrue  UserEventPayload109ProjectMicrofrontends1RouteObservabilityToThisProject = true
+	UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProjectFalse UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProject = false
+	UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProjectTrue  UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProject = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends1RouteObservabilityToThisProject enum.
-func (e UserEventPayload109ProjectMicrofrontends1RouteObservabilityToThisProject) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProject enum.
+func (e UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProject) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends1RouteObservabilityToThisProjectFalse:
+	case UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProjectFalse:
 		return true
-	case UserEventPayload109ProjectMicrofrontends1RouteObservabilityToThisProjectTrue:
+	case UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProjectTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends2Enabled.
+// Defines values for UserEventPayload111ProjectMicrofrontends2Enabled.
 const (
-	UserEventPayload109ProjectMicrofrontends2EnabledFalse UserEventPayload109ProjectMicrofrontends2Enabled = false
+	UserEventPayload111ProjectMicrofrontends2EnabledFalse UserEventPayload111ProjectMicrofrontends2Enabled = false
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends2Enabled enum.
-func (e UserEventPayload109ProjectMicrofrontends2Enabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends2Enabled enum.
+func (e UserEventPayload111ProjectMicrofrontends2Enabled) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends2EnabledFalse:
+	case UserEventPayload111ProjectMicrofrontends2EnabledFalse:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload109ProjectMicrofrontends2FreeProjectForLegacyLimits.
+// Defines values for UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimits.
 const (
-	UserEventPayload109ProjectMicrofrontends2FreeProjectForLegacyLimitsFalse UserEventPayload109ProjectMicrofrontends2FreeProjectForLegacyLimits = false
-	UserEventPayload109ProjectMicrofrontends2FreeProjectForLegacyLimitsTrue  UserEventPayload109ProjectMicrofrontends2FreeProjectForLegacyLimits = true
+	UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimitsFalse UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimits = false
+	UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimitsTrue  UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimits = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload109ProjectMicrofrontends2FreeProjectForLegacyLimits enum.
-func (e UserEventPayload109ProjectMicrofrontends2FreeProjectForLegacyLimits) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimits enum.
+func (e UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimits) Valid() bool {
 	switch e {
-	case UserEventPayload109ProjectMicrofrontends2FreeProjectForLegacyLimitsFalse:
+	case UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimitsFalse:
 		return true
-	case UserEventPayload109ProjectMicrofrontends2FreeProjectForLegacyLimitsTrue:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload111ActorType.
-const (
-	UserEventPayload111ActorTypeAdmin UserEventPayload111ActorType = "admin"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload111ActorType enum.
-func (e UserEventPayload111ActorType) Valid() bool {
-	switch e {
-	case UserEventPayload111ActorTypeAdmin:
+	case UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimitsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116NextAllowUnsafeScriptSrcKeywords.
+// Defines values for UserEventPayload113ActorType.
 const (
-	UserEventPayload116NextAllowUnsafeScriptSrcKeywordsFalse UserEventPayload116NextAllowUnsafeScriptSrcKeywords = false
-	UserEventPayload116NextAllowUnsafeScriptSrcKeywordsTrue  UserEventPayload116NextAllowUnsafeScriptSrcKeywords = true
+	UserEventPayload113ActorTypeAdmin UserEventPayload113ActorType = "admin"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116NextAllowUnsafeScriptSrcKeywords enum.
-func (e UserEventPayload116NextAllowUnsafeScriptSrcKeywords) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload113ActorType enum.
+func (e UserEventPayload113ActorType) Valid() bool {
 	switch e {
-	case UserEventPayload116NextAllowUnsafeScriptSrcKeywordsFalse:
-		return true
-	case UserEventPayload116NextAllowUnsafeScriptSrcKeywordsTrue:
+	case UserEventPayload113ActorTypeAdmin:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116NextConnectSrcNotificationsEnabled.
+// Defines values for UserEventPayload118NextAllowUnsafeScriptSrcKeywords.
 const (
-	UserEventPayload116NextConnectSrcNotificationsEnabledFalse UserEventPayload116NextConnectSrcNotificationsEnabled = false
-	UserEventPayload116NextConnectSrcNotificationsEnabledTrue  UserEventPayload116NextConnectSrcNotificationsEnabled = true
+	UserEventPayload118NextAllowUnsafeScriptSrcKeywordsFalse UserEventPayload118NextAllowUnsafeScriptSrcKeywords = false
+	UserEventPayload118NextAllowUnsafeScriptSrcKeywordsTrue  UserEventPayload118NextAllowUnsafeScriptSrcKeywords = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116NextConnectSrcNotificationsEnabled enum.
-func (e UserEventPayload116NextConnectSrcNotificationsEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118NextAllowUnsafeScriptSrcKeywords enum.
+func (e UserEventPayload118NextAllowUnsafeScriptSrcKeywords) Valid() bool {
 	switch e {
-	case UserEventPayload116NextConnectSrcNotificationsEnabledFalse:
+	case UserEventPayload118NextAllowUnsafeScriptSrcKeywordsFalse:
 		return true
-	case UserEventPayload116NextConnectSrcNotificationsEnabledTrue:
+	case UserEventPayload118NextAllowUnsafeScriptSrcKeywordsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116NextEnabled.
+// Defines values for UserEventPayload118NextConnectSrcNotificationsEnabled.
 const (
-	UserEventPayload116NextEnabledFalse UserEventPayload116NextEnabled = false
-	UserEventPayload116NextEnabledTrue  UserEventPayload116NextEnabled = true
+	UserEventPayload118NextConnectSrcNotificationsEnabledFalse UserEventPayload118NextConnectSrcNotificationsEnabled = false
+	UserEventPayload118NextConnectSrcNotificationsEnabledTrue  UserEventPayload118NextConnectSrcNotificationsEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116NextEnabled enum.
-func (e UserEventPayload116NextEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118NextConnectSrcNotificationsEnabled enum.
+func (e UserEventPayload118NextConnectSrcNotificationsEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload116NextEnabledFalse:
+	case UserEventPayload118NextConnectSrcNotificationsEnabledFalse:
 		return true
-	case UserEventPayload116NextEnabledTrue:
+	case UserEventPayload118NextConnectSrcNotificationsEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116NextEnforcementScope.
+// Defines values for UserEventPayload118NextEnabled.
 const (
-	UserEventPayload116NextEnforcementScopeAll     UserEventPayload116NextEnforcementScope = "all"
-	UserEventPayload116NextEnforcementScopePreview UserEventPayload116NextEnforcementScope = "preview"
+	UserEventPayload118NextEnabledFalse UserEventPayload118NextEnabled = false
+	UserEventPayload118NextEnabledTrue  UserEventPayload118NextEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116NextEnforcementScope enum.
-func (e UserEventPayload116NextEnforcementScope) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118NextEnabled enum.
+func (e UserEventPayload118NextEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload116NextEnforcementScopeAll:
+	case UserEventPayload118NextEnabledFalse:
 		return true
-	case UserEventPayload116NextEnforcementScopePreview:
+	case UserEventPayload118NextEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116NextNewResourceBlockingPolicy.
+// Defines values for UserEventPayload118NextEnforcementScope.
 const (
-	UserEventPayload116NextNewResourceBlockingPolicyAllow UserEventPayload116NextNewResourceBlockingPolicy = "allow"
-	UserEventPayload116NextNewResourceBlockingPolicyBlock UserEventPayload116NextNewResourceBlockingPolicy = "block"
+	UserEventPayload118NextEnforcementScopeAll     UserEventPayload118NextEnforcementScope = "all"
+	UserEventPayload118NextEnforcementScopePreview UserEventPayload118NextEnforcementScope = "preview"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116NextNewResourceBlockingPolicy enum.
-func (e UserEventPayload116NextNewResourceBlockingPolicy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118NextEnforcementScope enum.
+func (e UserEventPayload118NextEnforcementScope) Valid() bool {
 	switch e {
-	case UserEventPayload116NextNewResourceBlockingPolicyAllow:
+	case UserEventPayload118NextEnforcementScopeAll:
 		return true
-	case UserEventPayload116NextNewResourceBlockingPolicyBlock:
+	case UserEventPayload118NextEnforcementScopePreview:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116NextOmitScriptNonce.
+// Defines values for UserEventPayload118NextNewResourceBlockingPolicy.
 const (
-	UserEventPayload116NextOmitScriptNonceFalse UserEventPayload116NextOmitScriptNonce = false
-	UserEventPayload116NextOmitScriptNonceTrue  UserEventPayload116NextOmitScriptNonce = true
+	UserEventPayload118NextNewResourceBlockingPolicyAllow UserEventPayload118NextNewResourceBlockingPolicy = "allow"
+	UserEventPayload118NextNewResourceBlockingPolicyBlock UserEventPayload118NextNewResourceBlockingPolicy = "block"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116NextOmitScriptNonce enum.
-func (e UserEventPayload116NextOmitScriptNonce) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118NextNewResourceBlockingPolicy enum.
+func (e UserEventPayload118NextNewResourceBlockingPolicy) Valid() bool {
 	switch e {
-	case UserEventPayload116NextOmitScriptNonceFalse:
+	case UserEventPayload118NextNewResourceBlockingPolicyAllow:
 		return true
-	case UserEventPayload116NextOmitScriptNonceTrue:
+	case UserEventPayload118NextNewResourceBlockingPolicyBlock:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116PreviousAllowUnsafeScriptSrcKeywords.
+// Defines values for UserEventPayload118NextOmitScriptNonce.
 const (
-	UserEventPayload116PreviousAllowUnsafeScriptSrcKeywordsFalse UserEventPayload116PreviousAllowUnsafeScriptSrcKeywords = false
-	UserEventPayload116PreviousAllowUnsafeScriptSrcKeywordsTrue  UserEventPayload116PreviousAllowUnsafeScriptSrcKeywords = true
+	UserEventPayload118NextOmitScriptNonceFalse UserEventPayload118NextOmitScriptNonce = false
+	UserEventPayload118NextOmitScriptNonceTrue  UserEventPayload118NextOmitScriptNonce = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116PreviousAllowUnsafeScriptSrcKeywords enum.
-func (e UserEventPayload116PreviousAllowUnsafeScriptSrcKeywords) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118NextOmitScriptNonce enum.
+func (e UserEventPayload118NextOmitScriptNonce) Valid() bool {
 	switch e {
-	case UserEventPayload116PreviousAllowUnsafeScriptSrcKeywordsFalse:
+	case UserEventPayload118NextOmitScriptNonceFalse:
 		return true
-	case UserEventPayload116PreviousAllowUnsafeScriptSrcKeywordsTrue:
+	case UserEventPayload118NextOmitScriptNonceTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116PreviousConnectSrcNotificationsEnabled.
+// Defines values for UserEventPayload118PreviousAllowUnsafeScriptSrcKeywords.
 const (
-	UserEventPayload116PreviousConnectSrcNotificationsEnabledFalse UserEventPayload116PreviousConnectSrcNotificationsEnabled = false
-	UserEventPayload116PreviousConnectSrcNotificationsEnabledTrue  UserEventPayload116PreviousConnectSrcNotificationsEnabled = true
+	UserEventPayload118PreviousAllowUnsafeScriptSrcKeywordsFalse UserEventPayload118PreviousAllowUnsafeScriptSrcKeywords = false
+	UserEventPayload118PreviousAllowUnsafeScriptSrcKeywordsTrue  UserEventPayload118PreviousAllowUnsafeScriptSrcKeywords = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116PreviousConnectSrcNotificationsEnabled enum.
-func (e UserEventPayload116PreviousConnectSrcNotificationsEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118PreviousAllowUnsafeScriptSrcKeywords enum.
+func (e UserEventPayload118PreviousAllowUnsafeScriptSrcKeywords) Valid() bool {
 	switch e {
-	case UserEventPayload116PreviousConnectSrcNotificationsEnabledFalse:
+	case UserEventPayload118PreviousAllowUnsafeScriptSrcKeywordsFalse:
 		return true
-	case UserEventPayload116PreviousConnectSrcNotificationsEnabledTrue:
+	case UserEventPayload118PreviousAllowUnsafeScriptSrcKeywordsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116PreviousEnabled.
+// Defines values for UserEventPayload118PreviousConnectSrcNotificationsEnabled.
 const (
-	UserEventPayload116PreviousEnabledFalse UserEventPayload116PreviousEnabled = false
-	UserEventPayload116PreviousEnabledTrue  UserEventPayload116PreviousEnabled = true
+	UserEventPayload118PreviousConnectSrcNotificationsEnabledFalse UserEventPayload118PreviousConnectSrcNotificationsEnabled = false
+	UserEventPayload118PreviousConnectSrcNotificationsEnabledTrue  UserEventPayload118PreviousConnectSrcNotificationsEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116PreviousEnabled enum.
-func (e UserEventPayload116PreviousEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118PreviousConnectSrcNotificationsEnabled enum.
+func (e UserEventPayload118PreviousConnectSrcNotificationsEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload116PreviousEnabledFalse:
+	case UserEventPayload118PreviousConnectSrcNotificationsEnabledFalse:
 		return true
-	case UserEventPayload116PreviousEnabledTrue:
+	case UserEventPayload118PreviousConnectSrcNotificationsEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116PreviousEnforcementScope.
+// Defines values for UserEventPayload118PreviousEnabled.
 const (
-	UserEventPayload116PreviousEnforcementScopeAll     UserEventPayload116PreviousEnforcementScope = "all"
-	UserEventPayload116PreviousEnforcementScopePreview UserEventPayload116PreviousEnforcementScope = "preview"
+	UserEventPayload118PreviousEnabledFalse UserEventPayload118PreviousEnabled = false
+	UserEventPayload118PreviousEnabledTrue  UserEventPayload118PreviousEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116PreviousEnforcementScope enum.
-func (e UserEventPayload116PreviousEnforcementScope) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118PreviousEnabled enum.
+func (e UserEventPayload118PreviousEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload116PreviousEnforcementScopeAll:
+	case UserEventPayload118PreviousEnabledFalse:
 		return true
-	case UserEventPayload116PreviousEnforcementScopePreview:
+	case UserEventPayload118PreviousEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116PreviousNewResourceBlockingPolicy.
+// Defines values for UserEventPayload118PreviousEnforcementScope.
 const (
-	UserEventPayload116PreviousNewResourceBlockingPolicyAllow UserEventPayload116PreviousNewResourceBlockingPolicy = "allow"
-	UserEventPayload116PreviousNewResourceBlockingPolicyBlock UserEventPayload116PreviousNewResourceBlockingPolicy = "block"
+	UserEventPayload118PreviousEnforcementScopeAll     UserEventPayload118PreviousEnforcementScope = "all"
+	UserEventPayload118PreviousEnforcementScopePreview UserEventPayload118PreviousEnforcementScope = "preview"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116PreviousNewResourceBlockingPolicy enum.
-func (e UserEventPayload116PreviousNewResourceBlockingPolicy) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118PreviousEnforcementScope enum.
+func (e UserEventPayload118PreviousEnforcementScope) Valid() bool {
 	switch e {
-	case UserEventPayload116PreviousNewResourceBlockingPolicyAllow:
+	case UserEventPayload118PreviousEnforcementScopeAll:
 		return true
-	case UserEventPayload116PreviousNewResourceBlockingPolicyBlock:
+	case UserEventPayload118PreviousEnforcementScopePreview:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload116PreviousOmitScriptNonce.
+// Defines values for UserEventPayload118PreviousNewResourceBlockingPolicy.
 const (
-	UserEventPayload116PreviousOmitScriptNonceFalse UserEventPayload116PreviousOmitScriptNonce = false
-	UserEventPayload116PreviousOmitScriptNonceTrue  UserEventPayload116PreviousOmitScriptNonce = true
+	UserEventPayload118PreviousNewResourceBlockingPolicyAllow UserEventPayload118PreviousNewResourceBlockingPolicy = "allow"
+	UserEventPayload118PreviousNewResourceBlockingPolicyBlock UserEventPayload118PreviousNewResourceBlockingPolicy = "block"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload116PreviousOmitScriptNonce enum.
-func (e UserEventPayload116PreviousOmitScriptNonce) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118PreviousNewResourceBlockingPolicy enum.
+func (e UserEventPayload118PreviousNewResourceBlockingPolicy) Valid() bool {
 	switch e {
-	case UserEventPayload116PreviousOmitScriptNonceFalse:
+	case UserEventPayload118PreviousNewResourceBlockingPolicyAllow:
 		return true
-	case UserEventPayload116PreviousOmitScriptNonceTrue:
+	case UserEventPayload118PreviousNewResourceBlockingPolicyBlock:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload119ConnectSrcNormalizationRulesCleared.
+// Defines values for UserEventPayload118PreviousOmitScriptNonce.
 const (
-	UserEventPayload119ConnectSrcNormalizationRulesClearedFalse UserEventPayload119ConnectSrcNormalizationRulesCleared = false
-	UserEventPayload119ConnectSrcNormalizationRulesClearedTrue  UserEventPayload119ConnectSrcNormalizationRulesCleared = true
+	UserEventPayload118PreviousOmitScriptNonceFalse UserEventPayload118PreviousOmitScriptNonce = false
+	UserEventPayload118PreviousOmitScriptNonceTrue  UserEventPayload118PreviousOmitScriptNonce = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload119ConnectSrcNormalizationRulesCleared enum.
-func (e UserEventPayload119ConnectSrcNormalizationRulesCleared) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload118PreviousOmitScriptNonce enum.
+func (e UserEventPayload118PreviousOmitScriptNonce) Valid() bool {
 	switch e {
-	case UserEventPayload119ConnectSrcNormalizationRulesClearedFalse:
+	case UserEventPayload118PreviousOmitScriptNonceFalse:
 		return true
-	case UserEventPayload119ConnectSrcNormalizationRulesClearedTrue:
+	case UserEventPayload118PreviousOmitScriptNonceTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload120ApprovalScope.
+// Defines values for UserEventPayload121ConnectSrcNormalizationRulesCleared.
 const (
-	UserEventPayload120ApprovalScopeAll     UserEventPayload120ApprovalScope = "all"
-	UserEventPayload120ApprovalScopePreview UserEventPayload120ApprovalScope = "preview"
+	UserEventPayload121ConnectSrcNormalizationRulesClearedFalse UserEventPayload121ConnectSrcNormalizationRulesCleared = false
+	UserEventPayload121ConnectSrcNormalizationRulesClearedTrue  UserEventPayload121ConnectSrcNormalizationRulesCleared = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload120ApprovalScope enum.
-func (e UserEventPayload120ApprovalScope) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload121ConnectSrcNormalizationRulesCleared enum.
+func (e UserEventPayload121ConnectSrcNormalizationRulesCleared) Valid() bool {
 	switch e {
-	case UserEventPayload120ApprovalScopeAll:
+	case UserEventPayload121ConnectSrcNormalizationRulesClearedFalse:
 		return true
-	case UserEventPayload120ApprovalScopePreview:
+	case UserEventPayload121ConnectSrcNormalizationRulesClearedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload120Kind.
+// Defines values for UserEventPayload122ApprovalScope.
 const (
-	UserEventPayload120KindConnectSrc UserEventPayload120Kind = "connectSrc"
-	UserEventPayload120KindScript     UserEventPayload120Kind = "script"
+	UserEventPayload122ApprovalScopeAll     UserEventPayload122ApprovalScope = "all"
+	UserEventPayload122ApprovalScopePreview UserEventPayload122ApprovalScope = "preview"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload120Kind enum.
-func (e UserEventPayload120Kind) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload122ApprovalScope enum.
+func (e UserEventPayload122ApprovalScope) Valid() bool {
 	switch e {
-	case UserEventPayload120KindConnectSrc:
+	case UserEventPayload122ApprovalScopeAll:
 		return true
-	case UserEventPayload120KindScript:
+	case UserEventPayload122ApprovalScopePreview:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload121Type.
+// Defines values for UserEventPayload122Kind.
 const (
-	UserEventPayload121TypeScript UserEventPayload121Type = "script"
+	UserEventPayload122KindConnectSrc UserEventPayload122Kind = "connectSrc"
+	UserEventPayload122KindScript     UserEventPayload122Kind = "script"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload121Type enum.
-func (e UserEventPayload121Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload122Kind enum.
+func (e UserEventPayload122Kind) Valid() bool {
 	switch e {
-	case UserEventPayload121TypeScript:
+	case UserEventPayload122KindConnectSrc:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload122Type.
-const (
-	UserEventPayload122TypeHeader UserEventPayload122Type = "header"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload122Type enum.
-func (e UserEventPayload122Type) Valid() bool {
-	switch e {
-	case UserEventPayload122TypeHeader:
+	case UserEventPayload122KindScript:
 		return true
 	default:
 		return false
@@ -18242,1763 +18266,1745 @@ func (e UserEventPayload122Type) Valid() bool {
 
 // Defines values for UserEventPayload123Type.
 const (
-	UserEventPayload123TypeConnectSrc UserEventPayload123Type = "connectSrc"
+	UserEventPayload123TypeScript UserEventPayload123Type = "script"
 )
 
 // Valid indicates whether the value is a known member of the UserEventPayload123Type enum.
 func (e UserEventPayload123Type) Valid() bool {
 	switch e {
-	case UserEventPayload123TypeConnectSrc:
+	case UserEventPayload123TypeScript:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload124Kind.
+// Defines values for UserEventPayload124Type.
 const (
-	UserEventPayload124KindConnectSrc UserEventPayload124Kind = "connectSrc"
-	UserEventPayload124KindScript     UserEventPayload124Kind = "script"
+	UserEventPayload124TypeHeader UserEventPayload124Type = "header"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload124Kind enum.
-func (e UserEventPayload124Kind) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload124Type enum.
+func (e UserEventPayload124Type) Valid() bool {
 	switch e {
-	case UserEventPayload124KindConnectSrc:
+	case UserEventPayload124TypeHeader:
 		return true
-	case UserEventPayload124KindScript:
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload125Type.
+const (
+	UserEventPayload125TypeConnectSrc UserEventPayload125Type = "connectSrc"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload125Type enum.
+func (e UserEventPayload125Type) Valid() bool {
+	switch e {
+	case UserEventPayload125TypeConnectSrc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserEventPayload126Kind.
+const (
+	UserEventPayload126KindConnectSrc UserEventPayload126Kind = "connectSrc"
+	UserEventPayload126KindScript     UserEventPayload126Kind = "script"
+)
+
+// Valid indicates whether the value is a known member of the UserEventPayload126Kind enum.
+func (e UserEventPayload126Kind) Valid() bool {
+	switch e {
+	case UserEventPayload126KindConnectSrc:
+		return true
+	case UserEventPayload126KindScript:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload127EmailVerified.
+// Defines values for UserEventPayload129EmailVerified.
 const (
-	UserEventPayload127EmailVerifiedFalse UserEventPayload127EmailVerified = false
-	UserEventPayload127EmailVerifiedTrue  UserEventPayload127EmailVerified = true
+	UserEventPayload129EmailVerifiedFalse UserEventPayload129EmailVerified = false
+	UserEventPayload129EmailVerifiedTrue  UserEventPayload129EmailVerified = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload127EmailVerified enum.
-func (e UserEventPayload127EmailVerified) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload129EmailVerified enum.
+func (e UserEventPayload129EmailVerified) Valid() bool {
 	switch e {
-	case UserEventPayload127EmailVerifiedFalse:
+	case UserEventPayload129EmailVerifiedFalse:
 		return true
-	case UserEventPayload127EmailVerifiedTrue:
+	case UserEventPayload129EmailVerifiedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload128NextPassportDeploymentType.
+// Defines values for UserEventPayload130NextPassportDeploymentType.
 const (
-	UserEventPayload128NextPassportDeploymentTypeAll                              UserEventPayload128NextPassportDeploymentType = "all"
-	UserEventPayload128NextPassportDeploymentTypeAllExceptCustomDomains           UserEventPayload128NextPassportDeploymentType = "all_except_custom_domains"
-	UserEventPayload128NextPassportDeploymentTypePreview                          UserEventPayload128NextPassportDeploymentType = "preview"
-	UserEventPayload128NextPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload128NextPassportDeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload130NextPassportDeploymentTypeAll                              UserEventPayload130NextPassportDeploymentType = "all"
+	UserEventPayload130NextPassportDeploymentTypeAllExceptCustomDomains           UserEventPayload130NextPassportDeploymentType = "all_except_custom_domains"
+	UserEventPayload130NextPassportDeploymentTypePreview                          UserEventPayload130NextPassportDeploymentType = "preview"
+	UserEventPayload130NextPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload130NextPassportDeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload128NextPassportDeploymentType enum.
-func (e UserEventPayload128NextPassportDeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload130NextPassportDeploymentType enum.
+func (e UserEventPayload130NextPassportDeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload128NextPassportDeploymentTypeAll:
+	case UserEventPayload130NextPassportDeploymentTypeAll:
 		return true
-	case UserEventPayload128NextPassportDeploymentTypeAllExceptCustomDomains:
+	case UserEventPayload130NextPassportDeploymentTypeAllExceptCustomDomains:
 		return true
-	case UserEventPayload128NextPassportDeploymentTypePreview:
+	case UserEventPayload130NextPassportDeploymentTypePreview:
 		return true
-	case UserEventPayload128NextPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload130NextPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload128PreviousPassportDeploymentType.
+// Defines values for UserEventPayload130PreviousPassportDeploymentType.
 const (
-	UserEventPayload128PreviousPassportDeploymentTypeAll                              UserEventPayload128PreviousPassportDeploymentType = "all"
-	UserEventPayload128PreviousPassportDeploymentTypeAllExceptCustomDomains           UserEventPayload128PreviousPassportDeploymentType = "all_except_custom_domains"
-	UserEventPayload128PreviousPassportDeploymentTypePreview                          UserEventPayload128PreviousPassportDeploymentType = "preview"
-	UserEventPayload128PreviousPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload128PreviousPassportDeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload130PreviousPassportDeploymentTypeAll                              UserEventPayload130PreviousPassportDeploymentType = "all"
+	UserEventPayload130PreviousPassportDeploymentTypeAllExceptCustomDomains           UserEventPayload130PreviousPassportDeploymentType = "all_except_custom_domains"
+	UserEventPayload130PreviousPassportDeploymentTypePreview                          UserEventPayload130PreviousPassportDeploymentType = "preview"
+	UserEventPayload130PreviousPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload130PreviousPassportDeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload128PreviousPassportDeploymentType enum.
-func (e UserEventPayload128PreviousPassportDeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload130PreviousPassportDeploymentType enum.
+func (e UserEventPayload130PreviousPassportDeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload128PreviousPassportDeploymentTypeAll:
+	case UserEventPayload130PreviousPassportDeploymentTypeAll:
 		return true
-	case UserEventPayload128PreviousPassportDeploymentTypeAllExceptCustomDomains:
+	case UserEventPayload130PreviousPassportDeploymentTypeAllExceptCustomDomains:
 		return true
-	case UserEventPayload128PreviousPassportDeploymentTypePreview:
+	case UserEventPayload130PreviousPassportDeploymentTypePreview:
 		return true
-	case UserEventPayload128PreviousPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload130PreviousPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload129NextPassportDeploymentType.
+// Defines values for UserEventPayload131NextPassportDeploymentType.
 const (
-	UserEventPayload129NextPassportDeploymentTypeAll                              UserEventPayload129NextPassportDeploymentType = "all"
-	UserEventPayload129NextPassportDeploymentTypeAllExceptCustomDomains           UserEventPayload129NextPassportDeploymentType = "all_except_custom_domains"
-	UserEventPayload129NextPassportDeploymentTypePreview                          UserEventPayload129NextPassportDeploymentType = "preview"
-	UserEventPayload129NextPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload129NextPassportDeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload131NextPassportDeploymentTypeAll                              UserEventPayload131NextPassportDeploymentType = "all"
+	UserEventPayload131NextPassportDeploymentTypeAllExceptCustomDomains           UserEventPayload131NextPassportDeploymentType = "all_except_custom_domains"
+	UserEventPayload131NextPassportDeploymentTypePreview                          UserEventPayload131NextPassportDeploymentType = "preview"
+	UserEventPayload131NextPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload131NextPassportDeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload129NextPassportDeploymentType enum.
-func (e UserEventPayload129NextPassportDeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload131NextPassportDeploymentType enum.
+func (e UserEventPayload131NextPassportDeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload129NextPassportDeploymentTypeAll:
+	case UserEventPayload131NextPassportDeploymentTypeAll:
 		return true
-	case UserEventPayload129NextPassportDeploymentTypeAllExceptCustomDomains:
+	case UserEventPayload131NextPassportDeploymentTypeAllExceptCustomDomains:
 		return true
-	case UserEventPayload129NextPassportDeploymentTypePreview:
+	case UserEventPayload131NextPassportDeploymentTypePreview:
 		return true
-	case UserEventPayload129NextPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload131NextPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload129PreviousPassportDeploymentType.
+// Defines values for UserEventPayload131PreviousPassportDeploymentType.
 const (
-	UserEventPayload129PreviousPassportDeploymentTypeAll                              UserEventPayload129PreviousPassportDeploymentType = "all"
-	UserEventPayload129PreviousPassportDeploymentTypeAllExceptCustomDomains           UserEventPayload129PreviousPassportDeploymentType = "all_except_custom_domains"
-	UserEventPayload129PreviousPassportDeploymentTypePreview                          UserEventPayload129PreviousPassportDeploymentType = "preview"
-	UserEventPayload129PreviousPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload129PreviousPassportDeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload131PreviousPassportDeploymentTypeAll                              UserEventPayload131PreviousPassportDeploymentType = "all"
+	UserEventPayload131PreviousPassportDeploymentTypeAllExceptCustomDomains           UserEventPayload131PreviousPassportDeploymentType = "all_except_custom_domains"
+	UserEventPayload131PreviousPassportDeploymentTypePreview                          UserEventPayload131PreviousPassportDeploymentType = "preview"
+	UserEventPayload131PreviousPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload131PreviousPassportDeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload129PreviousPassportDeploymentType enum.
-func (e UserEventPayload129PreviousPassportDeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload131PreviousPassportDeploymentType enum.
+func (e UserEventPayload131PreviousPassportDeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload129PreviousPassportDeploymentTypeAll:
+	case UserEventPayload131PreviousPassportDeploymentTypeAll:
 		return true
-	case UserEventPayload129PreviousPassportDeploymentTypeAllExceptCustomDomains:
+	case UserEventPayload131PreviousPassportDeploymentTypeAllExceptCustomDomains:
 		return true
-	case UserEventPayload129PreviousPassportDeploymentTypePreview:
+	case UserEventPayload131PreviousPassportDeploymentTypePreview:
 		return true
-	case UserEventPayload129PreviousPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload131PreviousPassportDeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload129Scope.
+// Defines values for UserEventPayload131Scope.
 const (
-	UserEventPayload129ScopeOrganization UserEventPayload129Scope = "organization"
+	UserEventPayload131ScopeOrganization UserEventPayload131Scope = "organization"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload129Scope enum.
-func (e UserEventPayload129Scope) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload131Scope enum.
+func (e UserEventPayload131Scope) Valid() bool {
 	switch e {
-	case UserEventPayload129ScopeOrganization:
+	case UserEventPayload131ScopeOrganization:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload131ActorType.
+// Defines values for UserEventPayload133ActorType.
 const (
-	UserEventPayload131ActorTypeAdmin UserEventPayload131ActorType = "admin"
+	UserEventPayload133ActorTypeAdmin UserEventPayload133ActorType = "admin"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload131ActorType enum.
-func (e UserEventPayload131ActorType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload133ActorType enum.
+func (e UserEventPayload133ActorType) Valid() bool {
 	switch e {
-	case UserEventPayload131ActorTypeAdmin:
+	case UserEventPayload133ActorTypeAdmin:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload133DirectoryListing.
+// Defines values for UserEventPayload135DirectoryListing.
 const (
-	UserEventPayload133DirectoryListingFalse UserEventPayload133DirectoryListing = false
-	UserEventPayload133DirectoryListingTrue  UserEventPayload133DirectoryListing = true
+	UserEventPayload135DirectoryListingFalse UserEventPayload135DirectoryListing = false
+	UserEventPayload135DirectoryListingTrue  UserEventPayload135DirectoryListing = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload133DirectoryListing enum.
-func (e UserEventPayload133DirectoryListing) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload135DirectoryListing enum.
+func (e UserEventPayload135DirectoryListing) Valid() bool {
 	switch e {
-	case UserEventPayload133DirectoryListingFalse:
+	case UserEventPayload135DirectoryListingFalse:
 		return true
-	case UserEventPayload133DirectoryListingTrue:
+	case UserEventPayload135DirectoryListingTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload136Action.
+// Defines values for UserEventPayload138Action.
 const (
-	UserEventPayload136ActionDisabled    UserEventPayload136Action = "disabled"
-	UserEventPayload136ActionEnabled     UserEventPayload136Action = "enabled"
-	UserEventPayload136ActionRegenerated UserEventPayload136Action = "regenerated"
-	UserEventPayload136ActionUpdated     UserEventPayload136Action = "updated"
+	UserEventPayload138ActionDisabled    UserEventPayload138Action = "disabled"
+	UserEventPayload138ActionEnabled     UserEventPayload138Action = "enabled"
+	UserEventPayload138ActionRegenerated UserEventPayload138Action = "regenerated"
+	UserEventPayload138ActionUpdated     UserEventPayload138Action = "updated"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload136Action enum.
-func (e UserEventPayload136Action) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload138Action enum.
+func (e UserEventPayload138Action) Valid() bool {
 	switch e {
-	case UserEventPayload136ActionDisabled:
+	case UserEventPayload138ActionDisabled:
 		return true
-	case UserEventPayload136ActionEnabled:
+	case UserEventPayload138ActionEnabled:
 		return true
-	case UserEventPayload136ActionRegenerated:
+	case UserEventPayload138ActionRegenerated:
 		return true
-	case UserEventPayload136ActionUpdated:
+	case UserEventPayload138ActionUpdated:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload136IsEnvVar.
+// Defines values for UserEventPayload138IsEnvVar.
 const (
-	UserEventPayload136IsEnvVarFalse UserEventPayload136IsEnvVar = false
-	UserEventPayload136IsEnvVarTrue  UserEventPayload136IsEnvVar = true
+	UserEventPayload138IsEnvVarFalse UserEventPayload138IsEnvVar = false
+	UserEventPayload138IsEnvVarTrue  UserEventPayload138IsEnvVar = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload136IsEnvVar enum.
-func (e UserEventPayload136IsEnvVar) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload138IsEnvVar enum.
+func (e UserEventPayload138IsEnvVar) Valid() bool {
 	switch e {
-	case UserEventPayload136IsEnvVarFalse:
+	case UserEventPayload138IsEnvVarFalse:
 		return true
-	case UserEventPayload136IsEnvVarTrue:
+	case UserEventPayload138IsEnvVarTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload139EnableAffectedProjectsDeployments.
+// Defines values for UserEventPayload141EnableAffectedProjectsDeployments.
 const (
-	UserEventPayload139EnableAffectedProjectsDeploymentsFalse UserEventPayload139EnableAffectedProjectsDeployments = false
-	UserEventPayload139EnableAffectedProjectsDeploymentsTrue  UserEventPayload139EnableAffectedProjectsDeployments = true
+	UserEventPayload141EnableAffectedProjectsDeploymentsFalse UserEventPayload141EnableAffectedProjectsDeployments = false
+	UserEventPayload141EnableAffectedProjectsDeploymentsTrue  UserEventPayload141EnableAffectedProjectsDeployments = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload139EnableAffectedProjectsDeployments enum.
-func (e UserEventPayload139EnableAffectedProjectsDeployments) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload141EnableAffectedProjectsDeployments enum.
+func (e UserEventPayload141EnableAffectedProjectsDeployments) Valid() bool {
 	switch e {
-	case UserEventPayload139EnableAffectedProjectsDeploymentsFalse:
+	case UserEventPayload141EnableAffectedProjectsDeploymentsFalse:
 		return true
-	case UserEventPayload139EnableAffectedProjectsDeploymentsTrue:
+	case UserEventPayload141EnableAffectedProjectsDeploymentsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload140EnableExternalRewriteCaching.
+// Defines values for UserEventPayload142EnableExternalRewriteCaching.
 const (
-	UserEventPayload140EnableExternalRewriteCachingFalse UserEventPayload140EnableExternalRewriteCaching = false
-	UserEventPayload140EnableExternalRewriteCachingTrue  UserEventPayload140EnableExternalRewriteCaching = true
+	UserEventPayload142EnableExternalRewriteCachingFalse UserEventPayload142EnableExternalRewriteCaching = false
+	UserEventPayload142EnableExternalRewriteCachingTrue  UserEventPayload142EnableExternalRewriteCaching = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload140EnableExternalRewriteCaching enum.
-func (e UserEventPayload140EnableExternalRewriteCaching) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload142EnableExternalRewriteCaching enum.
+func (e UserEventPayload142EnableExternalRewriteCaching) Valid() bool {
 	switch e {
-	case UserEventPayload140EnableExternalRewriteCachingFalse:
+	case UserEventPayload142EnableExternalRewriteCachingFalse:
 		return true
-	case UserEventPayload140EnableExternalRewriteCachingTrue:
+	case UserEventPayload142EnableExternalRewriteCachingTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload142ProductionDeploymentsFastLane.
+// Defines values for UserEventPayload144ProductionDeploymentsFastLane.
 const (
-	UserEventPayload142ProductionDeploymentsFastLaneFalse UserEventPayload142ProductionDeploymentsFastLane = false
-	UserEventPayload142ProductionDeploymentsFastLaneTrue  UserEventPayload142ProductionDeploymentsFastLane = true
+	UserEventPayload144ProductionDeploymentsFastLaneFalse UserEventPayload144ProductionDeploymentsFastLane = false
+	UserEventPayload144ProductionDeploymentsFastLaneTrue  UserEventPayload144ProductionDeploymentsFastLane = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload142ProductionDeploymentsFastLane enum.
-func (e UserEventPayload142ProductionDeploymentsFastLane) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload144ProductionDeploymentsFastLane enum.
+func (e UserEventPayload144ProductionDeploymentsFastLane) Valid() bool {
 	switch e {
-	case UserEventPayload142ProductionDeploymentsFastLaneFalse:
+	case UserEventPayload144ProductionDeploymentsFastLaneFalse:
 		return true
-	case UserEventPayload142ProductionDeploymentsFastLaneTrue:
+	case UserEventPayload144ProductionDeploymentsFastLaneTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload143SourceFilesOutsideRootDirectory.
+// Defines values for UserEventPayload145SourceFilesOutsideRootDirectory.
 const (
-	UserEventPayload143SourceFilesOutsideRootDirectoryFalse UserEventPayload143SourceFilesOutsideRootDirectory = false
-	UserEventPayload143SourceFilesOutsideRootDirectoryTrue  UserEventPayload143SourceFilesOutsideRootDirectory = true
+	UserEventPayload145SourceFilesOutsideRootDirectoryFalse UserEventPayload145SourceFilesOutsideRootDirectory = false
+	UserEventPayload145SourceFilesOutsideRootDirectoryTrue  UserEventPayload145SourceFilesOutsideRootDirectory = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload143SourceFilesOutsideRootDirectory enum.
-func (e UserEventPayload143SourceFilesOutsideRootDirectory) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload145SourceFilesOutsideRootDirectory enum.
+func (e UserEventPayload145SourceFilesOutsideRootDirectory) Valid() bool {
 	switch e {
-	case UserEventPayload143SourceFilesOutsideRootDirectoryFalse:
+	case UserEventPayload145SourceFilesOutsideRootDirectoryFalse:
 		return true
-	case UserEventPayload143SourceFilesOutsideRootDirectoryTrue:
+	case UserEventPayload145SourceFilesOutsideRootDirectoryTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload144NextArchitecture.
+// Defines values for UserEventPayload146NextArchitecture.
 const (
-	UserEventPayload144NextArchitectureArm64 UserEventPayload144NextArchitecture = "arm64"
-	UserEventPayload144NextArchitectureX8664 UserEventPayload144NextArchitecture = "x86_64"
+	UserEventPayload146NextArchitectureArm64 UserEventPayload146NextArchitecture = "arm64"
+	UserEventPayload146NextArchitectureX8664 UserEventPayload146NextArchitecture = "x86_64"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload144NextArchitecture enum.
-func (e UserEventPayload144NextArchitecture) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload146NextArchitecture enum.
+func (e UserEventPayload146NextArchitecture) Valid() bool {
 	switch e {
-	case UserEventPayload144NextArchitectureArm64:
+	case UserEventPayload146NextArchitectureArm64:
 		return true
-	case UserEventPayload144NextArchitectureX8664:
+	case UserEventPayload146NextArchitectureX8664:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload144PreviousArchitecture.
+// Defines values for UserEventPayload146PreviousArchitecture.
 const (
-	UserEventPayload144PreviousArchitectureArm64 UserEventPayload144PreviousArchitecture = "arm64"
-	UserEventPayload144PreviousArchitectureX8664 UserEventPayload144PreviousArchitecture = "x86_64"
+	UserEventPayload146PreviousArchitectureArm64 UserEventPayload146PreviousArchitecture = "arm64"
+	UserEventPayload146PreviousArchitectureX8664 UserEventPayload146PreviousArchitecture = "x86_64"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload144PreviousArchitecture enum.
-func (e UserEventPayload144PreviousArchitecture) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload146PreviousArchitecture enum.
+func (e UserEventPayload146PreviousArchitecture) Valid() bool {
 	switch e {
-	case UserEventPayload144PreviousArchitectureArm64:
+	case UserEventPayload146PreviousArchitectureArm64:
 		return true
-	case UserEventPayload144PreviousArchitectureX8664:
+	case UserEventPayload146PreviousArchitectureX8664:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload145IsSystemInitiated.
+// Defines values for UserEventPayload147IsSystemInitiated.
 const (
-	UserEventPayload145IsSystemInitiatedFalse UserEventPayload145IsSystemInitiated = false
-	UserEventPayload145IsSystemInitiatedTrue  UserEventPayload145IsSystemInitiated = true
+	UserEventPayload147IsSystemInitiatedFalse UserEventPayload147IsSystemInitiated = false
+	UserEventPayload147IsSystemInitiatedTrue  UserEventPayload147IsSystemInitiated = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload145IsSystemInitiated enum.
-func (e UserEventPayload145IsSystemInitiated) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload147IsSystemInitiated enum.
+func (e UserEventPayload147IsSystemInitiated) Valid() bool {
 	switch e {
-	case UserEventPayload145IsSystemInitiatedFalse:
+	case UserEventPayload147IsSystemInitiatedFalse:
 		return true
-	case UserEventPayload145IsSystemInitiatedTrue:
+	case UserEventPayload147IsSystemInitiatedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload146Widget.
+// Defines values for UserEventPayload148Widget.
 const (
-	UserEventPayload146WidgetAlert                            UserEventPayload146Widget = "alert"
-	UserEventPayload146WidgetAnalyticsOnline                  UserEventPayload146Widget = "analytics-online"
-	UserEventPayload146WidgetAnalyticsPageViews               UserEventPayload146Widget = "analytics-page-views"
-	UserEventPayload146WidgetAnalyticsVisitors                UserEventPayload146Widget = "analytics-visitors"
-	UserEventPayload146WidgetFirewallAllowed                  UserEventPayload146Widget = "firewall-allowed"
-	UserEventPayload146WidgetFirewallDenied                   UserEventPayload146Widget = "firewall-denied"
-	UserEventPayload146WidgetObservabilityAlert               UserEventPayload146Widget = "observability-alert"
-	UserEventPayload146WidgetObservabilityEdgeRequests        UserEventPayload146Widget = "observability-edge-requests"
-	UserEventPayload146WidgetObservabilityErrorRate           UserEventPayload146Widget = "observability-error-rate"
-	UserEventPayload146WidgetObservabilityFunctionInvocations UserEventPayload146Widget = "observability-function-invocations"
-	UserEventPayload146WidgetOnline                           UserEventPayload146Widget = "online"
-	UserEventPayload146WidgetRes                              UserEventPayload146Widget = "res"
-	UserEventPayload146WidgetShortcut                         UserEventPayload146Widget = "shortcut"
-	UserEventPayload146WidgetSpeedInsightsCls                 UserEventPayload146Widget = "speed-insights-cls"
-	UserEventPayload146WidgetSpeedInsightsLcp                 UserEventPayload146Widget = "speed-insights-lcp"
-	UserEventPayload146WidgetSpeedInsightsRes                 UserEventPayload146Widget = "speed-insights-res"
+	UserEventPayload148WidgetAlert                            UserEventPayload148Widget = "alert"
+	UserEventPayload148WidgetAnalyticsOnline                  UserEventPayload148Widget = "analytics-online"
+	UserEventPayload148WidgetAnalyticsPageViews               UserEventPayload148Widget = "analytics-page-views"
+	UserEventPayload148WidgetAnalyticsVisitors                UserEventPayload148Widget = "analytics-visitors"
+	UserEventPayload148WidgetFirewallAllowed                  UserEventPayload148Widget = "firewall-allowed"
+	UserEventPayload148WidgetFirewallDenied                   UserEventPayload148Widget = "firewall-denied"
+	UserEventPayload148WidgetObservabilityAlert               UserEventPayload148Widget = "observability-alert"
+	UserEventPayload148WidgetObservabilityEdgeRequests        UserEventPayload148Widget = "observability-edge-requests"
+	UserEventPayload148WidgetObservabilityErrorRate           UserEventPayload148Widget = "observability-error-rate"
+	UserEventPayload148WidgetObservabilityFunctionInvocations UserEventPayload148Widget = "observability-function-invocations"
+	UserEventPayload148WidgetOnline                           UserEventPayload148Widget = "online"
+	UserEventPayload148WidgetRes                              UserEventPayload148Widget = "res"
+	UserEventPayload148WidgetShortcut                         UserEventPayload148Widget = "shortcut"
+	UserEventPayload148WidgetSpeedInsightsCls                 UserEventPayload148Widget = "speed-insights-cls"
+	UserEventPayload148WidgetSpeedInsightsLcp                 UserEventPayload148Widget = "speed-insights-lcp"
+	UserEventPayload148WidgetSpeedInsightsRes                 UserEventPayload148Widget = "speed-insights-res"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload146Widget enum.
-func (e UserEventPayload146Widget) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload148Widget enum.
+func (e UserEventPayload148Widget) Valid() bool {
 	switch e {
-	case UserEventPayload146WidgetAlert:
+	case UserEventPayload148WidgetAlert:
 		return true
-	case UserEventPayload146WidgetAnalyticsOnline:
+	case UserEventPayload148WidgetAnalyticsOnline:
 		return true
-	case UserEventPayload146WidgetAnalyticsPageViews:
+	case UserEventPayload148WidgetAnalyticsPageViews:
 		return true
-	case UserEventPayload146WidgetAnalyticsVisitors:
+	case UserEventPayload148WidgetAnalyticsVisitors:
 		return true
-	case UserEventPayload146WidgetFirewallAllowed:
+	case UserEventPayload148WidgetFirewallAllowed:
 		return true
-	case UserEventPayload146WidgetFirewallDenied:
+	case UserEventPayload148WidgetFirewallDenied:
 		return true
-	case UserEventPayload146WidgetObservabilityAlert:
+	case UserEventPayload148WidgetObservabilityAlert:
 		return true
-	case UserEventPayload146WidgetObservabilityEdgeRequests:
+	case UserEventPayload148WidgetObservabilityEdgeRequests:
 		return true
-	case UserEventPayload146WidgetObservabilityErrorRate:
+	case UserEventPayload148WidgetObservabilityErrorRate:
 		return true
-	case UserEventPayload146WidgetObservabilityFunctionInvocations:
+	case UserEventPayload148WidgetObservabilityFunctionInvocations:
 		return true
-	case UserEventPayload146WidgetOnline:
+	case UserEventPayload148WidgetOnline:
 		return true
-	case UserEventPayload146WidgetRes:
+	case UserEventPayload148WidgetRes:
 		return true
-	case UserEventPayload146WidgetShortcut:
+	case UserEventPayload148WidgetShortcut:
 		return true
-	case UserEventPayload146WidgetSpeedInsightsCls:
+	case UserEventPayload148WidgetSpeedInsightsCls:
 		return true
-	case UserEventPayload146WidgetSpeedInsightsLcp:
+	case UserEventPayload148WidgetSpeedInsightsLcp:
 		return true
-	case UserEventPayload146WidgetSpeedInsightsRes:
+	case UserEventPayload148WidgetSpeedInsightsRes:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload148Updated.
+// Defines values for UserEventPayload150Updated.
 const (
-	UserEventPayload148UpdatedFalse UserEventPayload148Updated = false
-	UserEventPayload148UpdatedTrue  UserEventPayload148Updated = true
+	UserEventPayload150UpdatedFalse UserEventPayload150Updated = false
+	UserEventPayload150UpdatedTrue  UserEventPayload150Updated = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload148Updated enum.
-func (e UserEventPayload148Updated) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload150Updated enum.
+func (e UserEventPayload150Updated) Valid() bool {
 	switch e {
-	case UserEventPayload148UpdatedFalse:
+	case UserEventPayload150UpdatedFalse:
 		return true
-	case UserEventPayload148UpdatedTrue:
+	case UserEventPayload150UpdatedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload149ProjectNewConnectConfigurationsBuildsEnabled.
+// Defines values for UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabled.
 const (
-	UserEventPayload149ProjectNewConnectConfigurationsBuildsEnabledFalse UserEventPayload149ProjectNewConnectConfigurationsBuildsEnabled = false
-	UserEventPayload149ProjectNewConnectConfigurationsBuildsEnabledTrue  UserEventPayload149ProjectNewConnectConfigurationsBuildsEnabled = true
+	UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabledFalse UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabled = false
+	UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabledTrue  UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload149ProjectNewConnectConfigurationsBuildsEnabled enum.
-func (e UserEventPayload149ProjectNewConnectConfigurationsBuildsEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabled enum.
+func (e UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload149ProjectNewConnectConfigurationsBuildsEnabledFalse:
+	case UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabledFalse:
 		return true
-	case UserEventPayload149ProjectNewConnectConfigurationsBuildsEnabledTrue:
+	case UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload149ProjectNewConnectConfigurationsEnvId1.
+// Defines values for UserEventPayload151ProjectNewConnectConfigurationsEnvId1.
 const (
-	UserEventPayload149ProjectNewConnectConfigurationsEnvId1Preview    UserEventPayload149ProjectNewConnectConfigurationsEnvId1 = "preview"
-	UserEventPayload149ProjectNewConnectConfigurationsEnvId1Production UserEventPayload149ProjectNewConnectConfigurationsEnvId1 = "production"
+	UserEventPayload151ProjectNewConnectConfigurationsEnvId1Preview    UserEventPayload151ProjectNewConnectConfigurationsEnvId1 = "preview"
+	UserEventPayload151ProjectNewConnectConfigurationsEnvId1Production UserEventPayload151ProjectNewConnectConfigurationsEnvId1 = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload149ProjectNewConnectConfigurationsEnvId1 enum.
-func (e UserEventPayload149ProjectNewConnectConfigurationsEnvId1) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload151ProjectNewConnectConfigurationsEnvId1 enum.
+func (e UserEventPayload151ProjectNewConnectConfigurationsEnvId1) Valid() bool {
 	switch e {
-	case UserEventPayload149ProjectNewConnectConfigurationsEnvId1Preview:
+	case UserEventPayload151ProjectNewConnectConfigurationsEnvId1Preview:
 		return true
-	case UserEventPayload149ProjectNewConnectConfigurationsEnvId1Production:
+	case UserEventPayload151ProjectNewConnectConfigurationsEnvId1Production:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload149ProjectNewConnectConfigurationsPassive.
+// Defines values for UserEventPayload151ProjectNewConnectConfigurationsPassive.
 const (
-	UserEventPayload149ProjectNewConnectConfigurationsPassiveFalse UserEventPayload149ProjectNewConnectConfigurationsPassive = false
-	UserEventPayload149ProjectNewConnectConfigurationsPassiveTrue  UserEventPayload149ProjectNewConnectConfigurationsPassive = true
+	UserEventPayload151ProjectNewConnectConfigurationsPassiveFalse UserEventPayload151ProjectNewConnectConfigurationsPassive = false
+	UserEventPayload151ProjectNewConnectConfigurationsPassiveTrue  UserEventPayload151ProjectNewConnectConfigurationsPassive = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload149ProjectNewConnectConfigurationsPassive enum.
-func (e UserEventPayload149ProjectNewConnectConfigurationsPassive) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload151ProjectNewConnectConfigurationsPassive enum.
+func (e UserEventPayload151ProjectNewConnectConfigurationsPassive) Valid() bool {
 	switch e {
-	case UserEventPayload149ProjectNewConnectConfigurationsPassiveFalse:
+	case UserEventPayload151ProjectNewConnectConfigurationsPassiveFalse:
 		return true
-	case UserEventPayload149ProjectNewConnectConfigurationsPassiveTrue:
+	case UserEventPayload151ProjectNewConnectConfigurationsPassiveTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload149ProjectOldConnectConfigurationsBuildsEnabled.
+// Defines values for UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabled.
 const (
-	UserEventPayload149ProjectOldConnectConfigurationsBuildsEnabledFalse UserEventPayload149ProjectOldConnectConfigurationsBuildsEnabled = false
-	UserEventPayload149ProjectOldConnectConfigurationsBuildsEnabledTrue  UserEventPayload149ProjectOldConnectConfigurationsBuildsEnabled = true
+	UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabledFalse UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabled = false
+	UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabledTrue  UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload149ProjectOldConnectConfigurationsBuildsEnabled enum.
-func (e UserEventPayload149ProjectOldConnectConfigurationsBuildsEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabled enum.
+func (e UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload149ProjectOldConnectConfigurationsBuildsEnabledFalse:
+	case UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabledFalse:
 		return true
-	case UserEventPayload149ProjectOldConnectConfigurationsBuildsEnabledTrue:
+	case UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload149ProjectOldConnectConfigurationsEnvId1.
+// Defines values for UserEventPayload151ProjectOldConnectConfigurationsEnvId1.
 const (
-	UserEventPayload149ProjectOldConnectConfigurationsEnvId1Preview    UserEventPayload149ProjectOldConnectConfigurationsEnvId1 = "preview"
-	UserEventPayload149ProjectOldConnectConfigurationsEnvId1Production UserEventPayload149ProjectOldConnectConfigurationsEnvId1 = "production"
+	UserEventPayload151ProjectOldConnectConfigurationsEnvId1Preview    UserEventPayload151ProjectOldConnectConfigurationsEnvId1 = "preview"
+	UserEventPayload151ProjectOldConnectConfigurationsEnvId1Production UserEventPayload151ProjectOldConnectConfigurationsEnvId1 = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload149ProjectOldConnectConfigurationsEnvId1 enum.
-func (e UserEventPayload149ProjectOldConnectConfigurationsEnvId1) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload151ProjectOldConnectConfigurationsEnvId1 enum.
+func (e UserEventPayload151ProjectOldConnectConfigurationsEnvId1) Valid() bool {
 	switch e {
-	case UserEventPayload149ProjectOldConnectConfigurationsEnvId1Preview:
+	case UserEventPayload151ProjectOldConnectConfigurationsEnvId1Preview:
 		return true
-	case UserEventPayload149ProjectOldConnectConfigurationsEnvId1Production:
+	case UserEventPayload151ProjectOldConnectConfigurationsEnvId1Production:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload149ProjectOldConnectConfigurationsPassive.
+// Defines values for UserEventPayload151ProjectOldConnectConfigurationsPassive.
 const (
-	UserEventPayload149ProjectOldConnectConfigurationsPassiveFalse UserEventPayload149ProjectOldConnectConfigurationsPassive = false
-	UserEventPayload149ProjectOldConnectConfigurationsPassiveTrue  UserEventPayload149ProjectOldConnectConfigurationsPassive = true
+	UserEventPayload151ProjectOldConnectConfigurationsPassiveFalse UserEventPayload151ProjectOldConnectConfigurationsPassive = false
+	UserEventPayload151ProjectOldConnectConfigurationsPassiveTrue  UserEventPayload151ProjectOldConnectConfigurationsPassive = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload149ProjectOldConnectConfigurationsPassive enum.
-func (e UserEventPayload149ProjectOldConnectConfigurationsPassive) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload151ProjectOldConnectConfigurationsPassive enum.
+func (e UserEventPayload151ProjectOldConnectConfigurationsPassive) Valid() bool {
 	switch e {
-	case UserEventPayload149ProjectOldConnectConfigurationsPassiveFalse:
+	case UserEventPayload151ProjectOldConnectConfigurationsPassiveFalse:
 		return true
-	case UserEventPayload149ProjectOldConnectConfigurationsPassiveTrue:
+	case UserEventPayload151ProjectOldConnectConfigurationsPassiveTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload151Action.
+// Defines values for UserEventPayload153Action.
 const (
-	UserEventPayload151ActionDisabled UserEventPayload151Action = "disabled"
-	UserEventPayload151ActionEnabled  UserEventPayload151Action = "enabled"
+	UserEventPayload153ActionDisabled UserEventPayload153Action = "disabled"
+	UserEventPayload153ActionEnabled  UserEventPayload153Action = "enabled"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload151Action enum.
-func (e UserEventPayload151Action) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload153Action enum.
+func (e UserEventPayload153Action) Valid() bool {
 	switch e {
-	case UserEventPayload151ActionDisabled:
+	case UserEventPayload153ActionDisabled:
 		return true
-	case UserEventPayload151ActionEnabled:
+	case UserEventPayload153ActionEnabled:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload153BuildQueueConfiguration.
+// Defines values for UserEventPayload155BuildQueueConfiguration.
 const (
-	UserEventPayload153BuildQueueConfigurationSKIPNAMESPACEQUEUE    UserEventPayload153BuildQueueConfiguration = "SKIP_NAMESPACE_QUEUE"
-	UserEventPayload153BuildQueueConfigurationWAITFORNAMESPACEQUEUE UserEventPayload153BuildQueueConfiguration = "WAIT_FOR_NAMESPACE_QUEUE"
+	UserEventPayload155BuildQueueConfigurationSKIPNAMESPACEQUEUE    UserEventPayload155BuildQueueConfiguration = "SKIP_NAMESPACE_QUEUE"
+	UserEventPayload155BuildQueueConfigurationWAITFORNAMESPACEQUEUE UserEventPayload155BuildQueueConfiguration = "WAIT_FOR_NAMESPACE_QUEUE"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload153BuildQueueConfiguration enum.
-func (e UserEventPayload153BuildQueueConfiguration) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload155BuildQueueConfiguration enum.
+func (e UserEventPayload155BuildQueueConfiguration) Valid() bool {
 	switch e {
-	case UserEventPayload153BuildQueueConfigurationSKIPNAMESPACEQUEUE:
+	case UserEventPayload155BuildQueueConfigurationSKIPNAMESPACEQUEUE:
 		return true
-	case UserEventPayload153BuildQueueConfigurationWAITFORNAMESPACEQUEUE:
+	case UserEventPayload155BuildQueueConfigurationWAITFORNAMESPACEQUEUE:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload153ElasticConcurrencyEnabled.
+// Defines values for UserEventPayload155ElasticConcurrencyEnabled.
 const (
-	UserEventPayload153ElasticConcurrencyEnabledFalse UserEventPayload153ElasticConcurrencyEnabled = false
-	UserEventPayload153ElasticConcurrencyEnabledTrue  UserEventPayload153ElasticConcurrencyEnabled = true
+	UserEventPayload155ElasticConcurrencyEnabledFalse UserEventPayload155ElasticConcurrencyEnabled = false
+	UserEventPayload155ElasticConcurrencyEnabledTrue  UserEventPayload155ElasticConcurrencyEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload153ElasticConcurrencyEnabled enum.
-func (e UserEventPayload153ElasticConcurrencyEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload155ElasticConcurrencyEnabled enum.
+func (e UserEventPayload155ElasticConcurrencyEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload153ElasticConcurrencyEnabledFalse:
+	case UserEventPayload155ElasticConcurrencyEnabledFalse:
 		return true
-	case UserEventPayload153ElasticConcurrencyEnabledTrue:
+	case UserEventPayload155ElasticConcurrencyEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload153OldBuildQueueConfiguration.
+// Defines values for UserEventPayload155OldBuildQueueConfiguration.
 const (
-	UserEventPayload153OldBuildQueueConfigurationSKIPNAMESPACEQUEUE    UserEventPayload153OldBuildQueueConfiguration = "SKIP_NAMESPACE_QUEUE"
-	UserEventPayload153OldBuildQueueConfigurationWAITFORNAMESPACEQUEUE UserEventPayload153OldBuildQueueConfiguration = "WAIT_FOR_NAMESPACE_QUEUE"
+	UserEventPayload155OldBuildQueueConfigurationSKIPNAMESPACEQUEUE    UserEventPayload155OldBuildQueueConfiguration = "SKIP_NAMESPACE_QUEUE"
+	UserEventPayload155OldBuildQueueConfigurationWAITFORNAMESPACEQUEUE UserEventPayload155OldBuildQueueConfiguration = "WAIT_FOR_NAMESPACE_QUEUE"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload153OldBuildQueueConfiguration enum.
-func (e UserEventPayload153OldBuildQueueConfiguration) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload155OldBuildQueueConfiguration enum.
+func (e UserEventPayload155OldBuildQueueConfiguration) Valid() bool {
 	switch e {
-	case UserEventPayload153OldBuildQueueConfigurationSKIPNAMESPACEQUEUE:
+	case UserEventPayload155OldBuildQueueConfigurationSKIPNAMESPACEQUEUE:
 		return true
-	case UserEventPayload153OldBuildQueueConfigurationWAITFORNAMESPACEQUEUE:
+	case UserEventPayload155OldBuildQueueConfigurationWAITFORNAMESPACEQUEUE:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload153OldElasticConcurrencyEnabled.
+// Defines values for UserEventPayload155OldElasticConcurrencyEnabled.
 const (
-	UserEventPayload153OldElasticConcurrencyEnabledFalse UserEventPayload153OldElasticConcurrencyEnabled = false
-	UserEventPayload153OldElasticConcurrencyEnabledTrue  UserEventPayload153OldElasticConcurrencyEnabled = true
+	UserEventPayload155OldElasticConcurrencyEnabledFalse UserEventPayload155OldElasticConcurrencyEnabled = false
+	UserEventPayload155OldElasticConcurrencyEnabledTrue  UserEventPayload155OldElasticConcurrencyEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload153OldElasticConcurrencyEnabled enum.
-func (e UserEventPayload153OldElasticConcurrencyEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload155OldElasticConcurrencyEnabled enum.
+func (e UserEventPayload155OldElasticConcurrencyEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload153OldElasticConcurrencyEnabledFalse:
+	case UserEventPayload155OldElasticConcurrencyEnabledFalse:
 		return true
-	case UserEventPayload153OldElasticConcurrencyEnabledTrue:
+	case UserEventPayload155OldElasticConcurrencyEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload154AutoAssignCustomDomains.
+// Defines values for UserEventPayload156AutoAssignCustomDomains.
 const (
-	UserEventPayload154AutoAssignCustomDomainsFalse UserEventPayload154AutoAssignCustomDomains = false
-	UserEventPayload154AutoAssignCustomDomainsTrue  UserEventPayload154AutoAssignCustomDomains = true
+	UserEventPayload156AutoAssignCustomDomainsFalse UserEventPayload156AutoAssignCustomDomains = false
+	UserEventPayload156AutoAssignCustomDomainsTrue  UserEventPayload156AutoAssignCustomDomains = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload154AutoAssignCustomDomains enum.
-func (e UserEventPayload154AutoAssignCustomDomains) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload156AutoAssignCustomDomains enum.
+func (e UserEventPayload156AutoAssignCustomDomains) Valid() bool {
 	switch e {
-	case UserEventPayload154AutoAssignCustomDomainsFalse:
+	case UserEventPayload156AutoAssignCustomDomainsFalse:
 		return true
-	case UserEventPayload154AutoAssignCustomDomainsTrue:
+	case UserEventPayload156AutoAssignCustomDomainsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload155PreviewDeploymentsEnabled.
+// Defines values for UserEventPayload157PreviewDeploymentsEnabled.
 const (
-	UserEventPayload155PreviewDeploymentsEnabledFalse UserEventPayload155PreviewDeploymentsEnabled = false
-	UserEventPayload155PreviewDeploymentsEnabledTrue  UserEventPayload155PreviewDeploymentsEnabled = true
+	UserEventPayload157PreviewDeploymentsEnabledFalse UserEventPayload157PreviewDeploymentsEnabled = false
+	UserEventPayload157PreviewDeploymentsEnabledTrue  UserEventPayload157PreviewDeploymentsEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload155PreviewDeploymentsEnabled enum.
-func (e UserEventPayload155PreviewDeploymentsEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload157PreviewDeploymentsEnabled enum.
+func (e UserEventPayload157PreviewDeploymentsEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload155PreviewDeploymentsEnabledFalse:
+	case UserEventPayload157PreviewDeploymentsEnabledFalse:
 		return true
-	case UserEventPayload155PreviewDeploymentsEnabledTrue:
+	case UserEventPayload157PreviewDeploymentsEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload156NextBranchMatcherType.
+// Defines values for UserEventPayload158NextBranchMatcherType.
 const (
-	UserEventPayload156NextBranchMatcherTypeEndsWith   UserEventPayload156NextBranchMatcherType = "endsWith"
-	UserEventPayload156NextBranchMatcherTypeEquals     UserEventPayload156NextBranchMatcherType = "equals"
-	UserEventPayload156NextBranchMatcherTypeStartsWith UserEventPayload156NextBranchMatcherType = "startsWith"
+	UserEventPayload158NextBranchMatcherTypeEndsWith   UserEventPayload158NextBranchMatcherType = "endsWith"
+	UserEventPayload158NextBranchMatcherTypeEquals     UserEventPayload158NextBranchMatcherType = "equals"
+	UserEventPayload158NextBranchMatcherTypeStartsWith UserEventPayload158NextBranchMatcherType = "startsWith"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload156NextBranchMatcherType enum.
-func (e UserEventPayload156NextBranchMatcherType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload158NextBranchMatcherType enum.
+func (e UserEventPayload158NextBranchMatcherType) Valid() bool {
 	switch e {
-	case UserEventPayload156NextBranchMatcherTypeEndsWith:
+	case UserEventPayload158NextBranchMatcherTypeEndsWith:
 		return true
-	case UserEventPayload156NextBranchMatcherTypeEquals:
+	case UserEventPayload158NextBranchMatcherTypeEquals:
 		return true
-	case UserEventPayload156NextBranchMatcherTypeStartsWith:
+	case UserEventPayload158NextBranchMatcherTypeStartsWith:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload156PreviousBranchMatcherType.
+// Defines values for UserEventPayload158PreviousBranchMatcherType.
 const (
-	UserEventPayload156PreviousBranchMatcherTypeEndsWith   UserEventPayload156PreviousBranchMatcherType = "endsWith"
-	UserEventPayload156PreviousBranchMatcherTypeEquals     UserEventPayload156PreviousBranchMatcherType = "equals"
-	UserEventPayload156PreviousBranchMatcherTypeStartsWith UserEventPayload156PreviousBranchMatcherType = "startsWith"
+	UserEventPayload158PreviousBranchMatcherTypeEndsWith   UserEventPayload158PreviousBranchMatcherType = "endsWith"
+	UserEventPayload158PreviousBranchMatcherTypeEquals     UserEventPayload158PreviousBranchMatcherType = "equals"
+	UserEventPayload158PreviousBranchMatcherTypeStartsWith UserEventPayload158PreviousBranchMatcherType = "startsWith"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload156PreviousBranchMatcherType enum.
-func (e UserEventPayload156PreviousBranchMatcherType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload158PreviousBranchMatcherType enum.
+func (e UserEventPayload158PreviousBranchMatcherType) Valid() bool {
 	switch e {
-	case UserEventPayload156PreviousBranchMatcherTypeEndsWith:
+	case UserEventPayload158PreviousBranchMatcherTypeEndsWith:
 		return true
-	case UserEventPayload156PreviousBranchMatcherTypeEquals:
+	case UserEventPayload158PreviousBranchMatcherTypeEquals:
 		return true
-	case UserEventPayload156PreviousBranchMatcherTypeStartsWith:
+	case UserEventPayload158PreviousBranchMatcherTypeStartsWith:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload157EnableSchedulesByDefault.
+// Defines values for UserEventPayload159EnableSchedulesByDefault.
 const (
-	UserEventPayload157EnableSchedulesByDefaultFalse UserEventPayload157EnableSchedulesByDefault = false
-	UserEventPayload157EnableSchedulesByDefaultTrue  UserEventPayload157EnableSchedulesByDefault = true
+	UserEventPayload159EnableSchedulesByDefaultFalse UserEventPayload159EnableSchedulesByDefault = false
+	UserEventPayload159EnableSchedulesByDefaultTrue  UserEventPayload159EnableSchedulesByDefault = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload157EnableSchedulesByDefault enum.
-func (e UserEventPayload157EnableSchedulesByDefault) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload159EnableSchedulesByDefault enum.
+func (e UserEventPayload159EnableSchedulesByDefault) Valid() bool {
 	switch e {
-	case UserEventPayload157EnableSchedulesByDefaultFalse:
+	case UserEventPayload159EnableSchedulesByDefaultFalse:
 		return true
-	case UserEventPayload157EnableSchedulesByDefaultTrue:
+	case UserEventPayload159EnableSchedulesByDefaultTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload158EnableSchedulesByDefault.
+// Defines values for UserEventPayload160EnableSchedulesByDefault.
 const (
-	UserEventPayload158EnableSchedulesByDefaultFalse UserEventPayload158EnableSchedulesByDefault = false
-	UserEventPayload158EnableSchedulesByDefaultTrue  UserEventPayload158EnableSchedulesByDefault = true
+	UserEventPayload160EnableSchedulesByDefaultFalse UserEventPayload160EnableSchedulesByDefault = false
+	UserEventPayload160EnableSchedulesByDefaultTrue  UserEventPayload160EnableSchedulesByDefault = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload158EnableSchedulesByDefault enum.
-func (e UserEventPayload158EnableSchedulesByDefault) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload160EnableSchedulesByDefault enum.
+func (e UserEventPayload160EnableSchedulesByDefault) Valid() bool {
 	switch e {
-	case UserEventPayload158EnableSchedulesByDefaultFalse:
+	case UserEventPayload160EnableSchedulesByDefaultFalse:
 		return true
-	case UserEventPayload158EnableSchedulesByDefaultTrue:
+	case UserEventPayload160EnableSchedulesByDefaultTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload162EnableFunctionsBeta.
+// Defines values for UserEventPayload164EnableFunctionsBeta.
 const (
-	UserEventPayload162EnableFunctionsBetaFalse UserEventPayload162EnableFunctionsBeta = false
-	UserEventPayload162EnableFunctionsBetaTrue  UserEventPayload162EnableFunctionsBeta = true
+	UserEventPayload164EnableFunctionsBetaFalse UserEventPayload164EnableFunctionsBeta = false
+	UserEventPayload164EnableFunctionsBetaTrue  UserEventPayload164EnableFunctionsBeta = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload162EnableFunctionsBeta enum.
-func (e UserEventPayload162EnableFunctionsBeta) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload164EnableFunctionsBeta enum.
+func (e UserEventPayload164EnableFunctionsBeta) Valid() bool {
 	switch e {
-	case UserEventPayload162EnableFunctionsBetaFalse:
+	case UserEventPayload164EnableFunctionsBetaFalse:
 		return true
-	case UserEventPayload162EnableFunctionsBetaTrue:
+	case UserEventPayload164EnableFunctionsBetaTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload166NextFunctionZeroConfigFailover.
+// Defines values for UserEventPayload168NextFunctionZeroConfigFailover.
 const (
-	UserEventPayload166NextFunctionZeroConfigFailoverFalse UserEventPayload166NextFunctionZeroConfigFailover = false
-	UserEventPayload166NextFunctionZeroConfigFailoverTrue  UserEventPayload166NextFunctionZeroConfigFailover = true
+	UserEventPayload168NextFunctionZeroConfigFailoverFalse UserEventPayload168NextFunctionZeroConfigFailover = false
+	UserEventPayload168NextFunctionZeroConfigFailoverTrue  UserEventPayload168NextFunctionZeroConfigFailover = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload166NextFunctionZeroConfigFailover enum.
-func (e UserEventPayload166NextFunctionZeroConfigFailover) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload168NextFunctionZeroConfigFailover enum.
+func (e UserEventPayload168NextFunctionZeroConfigFailover) Valid() bool {
 	switch e {
-	case UserEventPayload166NextFunctionZeroConfigFailoverFalse:
+	case UserEventPayload168NextFunctionZeroConfigFailoverFalse:
 		return true
-	case UserEventPayload166NextFunctionZeroConfigFailoverTrue:
+	case UserEventPayload168NextFunctionZeroConfigFailoverTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload166PreviousFunctionZeroConfigFailover.
+// Defines values for UserEventPayload168PreviousFunctionZeroConfigFailover.
 const (
-	UserEventPayload166PreviousFunctionZeroConfigFailoverFalse UserEventPayload166PreviousFunctionZeroConfigFailover = false
-	UserEventPayload166PreviousFunctionZeroConfigFailoverTrue  UserEventPayload166PreviousFunctionZeroConfigFailover = true
+	UserEventPayload168PreviousFunctionZeroConfigFailoverFalse UserEventPayload168PreviousFunctionZeroConfigFailover = false
+	UserEventPayload168PreviousFunctionZeroConfigFailoverTrue  UserEventPayload168PreviousFunctionZeroConfigFailover = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload166PreviousFunctionZeroConfigFailover enum.
-func (e UserEventPayload166PreviousFunctionZeroConfigFailover) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload168PreviousFunctionZeroConfigFailover enum.
+func (e UserEventPayload168PreviousFunctionZeroConfigFailover) Valid() bool {
 	switch e {
-	case UserEventPayload166PreviousFunctionZeroConfigFailoverFalse:
+	case UserEventPayload168PreviousFunctionZeroConfigFailoverFalse:
 		return true
-	case UserEventPayload166PreviousFunctionZeroConfigFailoverTrue:
+	case UserEventPayload168PreviousFunctionZeroConfigFailoverTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload169NextGitProvider.
+// Defines values for UserEventPayload171NextGitProvider.
 const (
-	UserEventPayload169NextGitProviderBitbucket        UserEventPayload169NextGitProvider = "bitbucket"
-	UserEventPayload169NextGitProviderCursorOrigin     UserEventPayload169NextGitProvider = "cursor-origin"
-	UserEventPayload169NextGitProviderEntire           UserEventPayload169NextGitProvider = "entire"
-	UserEventPayload169NextGitProviderGithub           UserEventPayload169NextGitProvider = "github"
-	UserEventPayload169NextGitProviderGithubCustomHost UserEventPayload169NextGitProvider = "github-custom-host"
-	UserEventPayload169NextGitProviderGithubLimited    UserEventPayload169NextGitProvider = "github-limited"
-	UserEventPayload169NextGitProviderGitlab           UserEventPayload169NextGitProvider = "gitlab"
-	UserEventPayload169NextGitProviderV0               UserEventPayload169NextGitProvider = "v0"
-	UserEventPayload169NextGitProviderVercel           UserEventPayload169NextGitProvider = "vercel"
+	UserEventPayload171NextGitProviderBitbucket        UserEventPayload171NextGitProvider = "bitbucket"
+	UserEventPayload171NextGitProviderCursorOrigin     UserEventPayload171NextGitProvider = "cursor-origin"
+	UserEventPayload171NextGitProviderEntire           UserEventPayload171NextGitProvider = "entire"
+	UserEventPayload171NextGitProviderGithub           UserEventPayload171NextGitProvider = "github"
+	UserEventPayload171NextGitProviderGithubCustomHost UserEventPayload171NextGitProvider = "github-custom-host"
+	UserEventPayload171NextGitProviderGithubLimited    UserEventPayload171NextGitProvider = "github-limited"
+	UserEventPayload171NextGitProviderGitlab           UserEventPayload171NextGitProvider = "gitlab"
+	UserEventPayload171NextGitProviderV0               UserEventPayload171NextGitProvider = "v0"
+	UserEventPayload171NextGitProviderVercel           UserEventPayload171NextGitProvider = "vercel"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload169NextGitProvider enum.
-func (e UserEventPayload169NextGitProvider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload171NextGitProvider enum.
+func (e UserEventPayload171NextGitProvider) Valid() bool {
 	switch e {
-	case UserEventPayload169NextGitProviderBitbucket:
+	case UserEventPayload171NextGitProviderBitbucket:
 		return true
-	case UserEventPayload169NextGitProviderCursorOrigin:
+	case UserEventPayload171NextGitProviderCursorOrigin:
 		return true
-	case UserEventPayload169NextGitProviderEntire:
+	case UserEventPayload171NextGitProviderEntire:
 		return true
-	case UserEventPayload169NextGitProviderGithub:
+	case UserEventPayload171NextGitProviderGithub:
 		return true
-	case UserEventPayload169NextGitProviderGithubCustomHost:
+	case UserEventPayload171NextGitProviderGithubCustomHost:
 		return true
-	case UserEventPayload169NextGitProviderGithubLimited:
+	case UserEventPayload171NextGitProviderGithubLimited:
 		return true
-	case UserEventPayload169NextGitProviderGitlab:
+	case UserEventPayload171NextGitProviderGitlab:
 		return true
-	case UserEventPayload169NextGitProviderV0:
+	case UserEventPayload171NextGitProviderV0:
 		return true
-	case UserEventPayload169NextGitProviderVercel:
+	case UserEventPayload171NextGitProviderVercel:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload169PreviousGitProvider.
+// Defines values for UserEventPayload171PreviousGitProvider.
 const (
-	UserEventPayload169PreviousGitProviderBitbucket        UserEventPayload169PreviousGitProvider = "bitbucket"
-	UserEventPayload169PreviousGitProviderCursorOrigin     UserEventPayload169PreviousGitProvider = "cursor-origin"
-	UserEventPayload169PreviousGitProviderEntire           UserEventPayload169PreviousGitProvider = "entire"
-	UserEventPayload169PreviousGitProviderGithub           UserEventPayload169PreviousGitProvider = "github"
-	UserEventPayload169PreviousGitProviderGithubCustomHost UserEventPayload169PreviousGitProvider = "github-custom-host"
-	UserEventPayload169PreviousGitProviderGithubLimited    UserEventPayload169PreviousGitProvider = "github-limited"
-	UserEventPayload169PreviousGitProviderGitlab           UserEventPayload169PreviousGitProvider = "gitlab"
-	UserEventPayload169PreviousGitProviderV0               UserEventPayload169PreviousGitProvider = "v0"
-	UserEventPayload169PreviousGitProviderVercel           UserEventPayload169PreviousGitProvider = "vercel"
+	UserEventPayload171PreviousGitProviderBitbucket        UserEventPayload171PreviousGitProvider = "bitbucket"
+	UserEventPayload171PreviousGitProviderCursorOrigin     UserEventPayload171PreviousGitProvider = "cursor-origin"
+	UserEventPayload171PreviousGitProviderEntire           UserEventPayload171PreviousGitProvider = "entire"
+	UserEventPayload171PreviousGitProviderGithub           UserEventPayload171PreviousGitProvider = "github"
+	UserEventPayload171PreviousGitProviderGithubCustomHost UserEventPayload171PreviousGitProvider = "github-custom-host"
+	UserEventPayload171PreviousGitProviderGithubLimited    UserEventPayload171PreviousGitProvider = "github-limited"
+	UserEventPayload171PreviousGitProviderGitlab           UserEventPayload171PreviousGitProvider = "gitlab"
+	UserEventPayload171PreviousGitProviderV0               UserEventPayload171PreviousGitProvider = "v0"
+	UserEventPayload171PreviousGitProviderVercel           UserEventPayload171PreviousGitProvider = "vercel"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload169PreviousGitProvider enum.
-func (e UserEventPayload169PreviousGitProvider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload171PreviousGitProvider enum.
+func (e UserEventPayload171PreviousGitProvider) Valid() bool {
 	switch e {
-	case UserEventPayload169PreviousGitProviderBitbucket:
+	case UserEventPayload171PreviousGitProviderBitbucket:
 		return true
-	case UserEventPayload169PreviousGitProviderCursorOrigin:
+	case UserEventPayload171PreviousGitProviderCursorOrigin:
 		return true
-	case UserEventPayload169PreviousGitProviderEntire:
+	case UserEventPayload171PreviousGitProviderEntire:
 		return true
-	case UserEventPayload169PreviousGitProviderGithub:
+	case UserEventPayload171PreviousGitProviderGithub:
 		return true
-	case UserEventPayload169PreviousGitProviderGithubCustomHost:
+	case UserEventPayload171PreviousGitProviderGithubCustomHost:
 		return true
-	case UserEventPayload169PreviousGitProviderGithubLimited:
+	case UserEventPayload171PreviousGitProviderGithubLimited:
 		return true
-	case UserEventPayload169PreviousGitProviderGitlab:
+	case UserEventPayload171PreviousGitProviderGitlab:
 		return true
-	case UserEventPayload169PreviousGitProviderV0:
+	case UserEventPayload171PreviousGitProviderV0:
 		return true
-	case UserEventPayload169PreviousGitProviderVercel:
+	case UserEventPayload171PreviousGitProviderVercel:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload170GitProvider.
+// Defines values for UserEventPayload172GitProvider.
 const (
-	UserEventPayload170GitProviderBitbucket        UserEventPayload170GitProvider = "bitbucket"
-	UserEventPayload170GitProviderCursorOrigin     UserEventPayload170GitProvider = "cursor-origin"
-	UserEventPayload170GitProviderEntire           UserEventPayload170GitProvider = "entire"
-	UserEventPayload170GitProviderGithub           UserEventPayload170GitProvider = "github"
-	UserEventPayload170GitProviderGithubCustomHost UserEventPayload170GitProvider = "github-custom-host"
-	UserEventPayload170GitProviderGithubLimited    UserEventPayload170GitProvider = "github-limited"
-	UserEventPayload170GitProviderGitlab           UserEventPayload170GitProvider = "gitlab"
-	UserEventPayload170GitProviderV0               UserEventPayload170GitProvider = "v0"
-	UserEventPayload170GitProviderVercel           UserEventPayload170GitProvider = "vercel"
+	UserEventPayload172GitProviderBitbucket        UserEventPayload172GitProvider = "bitbucket"
+	UserEventPayload172GitProviderCursorOrigin     UserEventPayload172GitProvider = "cursor-origin"
+	UserEventPayload172GitProviderEntire           UserEventPayload172GitProvider = "entire"
+	UserEventPayload172GitProviderGithub           UserEventPayload172GitProvider = "github"
+	UserEventPayload172GitProviderGithubCustomHost UserEventPayload172GitProvider = "github-custom-host"
+	UserEventPayload172GitProviderGithubLimited    UserEventPayload172GitProvider = "github-limited"
+	UserEventPayload172GitProviderGitlab           UserEventPayload172GitProvider = "gitlab"
+	UserEventPayload172GitProviderV0               UserEventPayload172GitProvider = "v0"
+	UserEventPayload172GitProviderVercel           UserEventPayload172GitProvider = "vercel"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload170GitProvider enum.
-func (e UserEventPayload170GitProvider) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload172GitProvider enum.
+func (e UserEventPayload172GitProvider) Valid() bool {
 	switch e {
-	case UserEventPayload170GitProviderBitbucket:
+	case UserEventPayload172GitProviderBitbucket:
 		return true
-	case UserEventPayload170GitProviderCursorOrigin:
+	case UserEventPayload172GitProviderCursorOrigin:
 		return true
-	case UserEventPayload170GitProviderEntire:
+	case UserEventPayload172GitProviderEntire:
 		return true
-	case UserEventPayload170GitProviderGithub:
+	case UserEventPayload172GitProviderGithub:
 		return true
-	case UserEventPayload170GitProviderGithubCustomHost:
+	case UserEventPayload172GitProviderGithubCustomHost:
 		return true
-	case UserEventPayload170GitProviderGithubLimited:
+	case UserEventPayload172GitProviderGithubLimited:
 		return true
-	case UserEventPayload170GitProviderGitlab:
+	case UserEventPayload172GitProviderGitlab:
 		return true
-	case UserEventPayload170GitProviderV0:
+	case UserEventPayload172GitProviderV0:
 		return true
-	case UserEventPayload170GitProviderVercel:
+	case UserEventPayload172GitProviderVercel:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload171OnPullRequest.
+// Defines values for UserEventPayload173OnPullRequest.
 const (
-	UserEventPayload171OnPullRequestFalse UserEventPayload171OnPullRequest = false
-	UserEventPayload171OnPullRequestTrue  UserEventPayload171OnPullRequest = true
+	UserEventPayload173OnPullRequestFalse UserEventPayload173OnPullRequest = false
+	UserEventPayload173OnPullRequestTrue  UserEventPayload173OnPullRequest = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload171OnPullRequest enum.
-func (e UserEventPayload171OnPullRequest) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload173OnPullRequest enum.
+func (e UserEventPayload173OnPullRequest) Valid() bool {
 	switch e {
-	case UserEventPayload171OnPullRequestFalse:
+	case UserEventPayload173OnPullRequestFalse:
 		return true
-	case UserEventPayload171OnPullRequestTrue:
+	case UserEventPayload173OnPullRequestTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload172OnCommit.
+// Defines values for UserEventPayload174OnCommit.
 const (
-	UserEventPayload172OnCommitFalse UserEventPayload172OnCommit = false
-	UserEventPayload172OnCommitTrue  UserEventPayload172OnCommit = true
+	UserEventPayload174OnCommitFalse UserEventPayload174OnCommit = false
+	UserEventPayload174OnCommitTrue  UserEventPayload174OnCommit = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload172OnCommit enum.
-func (e UserEventPayload172OnCommit) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload174OnCommit enum.
+func (e UserEventPayload174OnCommit) Valid() bool {
 	switch e {
-	case UserEventPayload172OnCommitFalse:
+	case UserEventPayload174OnCommitFalse:
 		return true
-	case UserEventPayload172OnCommitTrue:
+	case UserEventPayload174OnCommitTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload173DisableRepositoryDispatchEvents.
+// Defines values for UserEventPayload175DisableRepositoryDispatchEvents.
 const (
-	UserEventPayload173DisableRepositoryDispatchEventsFalse UserEventPayload173DisableRepositoryDispatchEvents = false
-	UserEventPayload173DisableRepositoryDispatchEventsTrue  UserEventPayload173DisableRepositoryDispatchEvents = true
+	UserEventPayload175DisableRepositoryDispatchEventsFalse UserEventPayload175DisableRepositoryDispatchEvents = false
+	UserEventPayload175DisableRepositoryDispatchEventsTrue  UserEventPayload175DisableRepositoryDispatchEvents = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload173DisableRepositoryDispatchEvents enum.
-func (e UserEventPayload173DisableRepositoryDispatchEvents) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload175DisableRepositoryDispatchEvents enum.
+func (e UserEventPayload175DisableRepositoryDispatchEvents) Valid() bool {
 	switch e {
-	case UserEventPayload173DisableRepositoryDispatchEventsFalse:
+	case UserEventPayload175DisableRepositoryDispatchEventsFalse:
 		return true
-	case UserEventPayload173DisableRepositoryDispatchEventsTrue:
+	case UserEventPayload175DisableRepositoryDispatchEventsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload174CreateDeployments.
+// Defines values for UserEventPayload176CreateDeployments.
 const (
-	UserEventPayload174CreateDeploymentsDisabled UserEventPayload174CreateDeployments = "disabled"
-	UserEventPayload174CreateDeploymentsEnabled  UserEventPayload174CreateDeployments = "enabled"
+	UserEventPayload176CreateDeploymentsDisabled UserEventPayload176CreateDeployments = "disabled"
+	UserEventPayload176CreateDeploymentsEnabled  UserEventPayload176CreateDeployments = "enabled"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload174CreateDeployments enum.
-func (e UserEventPayload174CreateDeployments) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload176CreateDeployments enum.
+func (e UserEventPayload176CreateDeployments) Valid() bool {
 	switch e {
-	case UserEventPayload174CreateDeploymentsDisabled:
+	case UserEventPayload176CreateDeploymentsDisabled:
 		return true
-	case UserEventPayload174CreateDeploymentsEnabled:
+	case UserEventPayload176CreateDeploymentsEnabled:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload175RequireVerifiedCommits.
+// Defines values for UserEventPayload177RequireVerifiedCommits.
 const (
-	UserEventPayload175RequireVerifiedCommitsFalse UserEventPayload175RequireVerifiedCommits = false
-	UserEventPayload175RequireVerifiedCommitsTrue  UserEventPayload175RequireVerifiedCommits = true
+	UserEventPayload177RequireVerifiedCommitsFalse UserEventPayload177RequireVerifiedCommits = false
+	UserEventPayload177RequireVerifiedCommitsTrue  UserEventPayload177RequireVerifiedCommits = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload175RequireVerifiedCommits enum.
-func (e UserEventPayload175RequireVerifiedCommits) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload177RequireVerifiedCommits enum.
+func (e UserEventPayload177RequireVerifiedCommits) Valid() bool {
 	switch e {
-	case UserEventPayload175RequireVerifiedCommitsFalse:
+	case UserEventPayload177RequireVerifiedCommitsFalse:
 		return true
-	case UserEventPayload175RequireVerifiedCommitsTrue:
+	case UserEventPayload177RequireVerifiedCommitsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload176RequireVerifiedCommits.
+// Defines values for UserEventPayload178RequireVerifiedCommits.
 const (
-	UserEventPayload176RequireVerifiedCommitsFalse UserEventPayload176RequireVerifiedCommits = false
-	UserEventPayload176RequireVerifiedCommitsTrue  UserEventPayload176RequireVerifiedCommits = true
+	UserEventPayload178RequireVerifiedCommitsFalse UserEventPayload178RequireVerifiedCommits = false
+	UserEventPayload178RequireVerifiedCommitsTrue  UserEventPayload178RequireVerifiedCommits = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload176RequireVerifiedCommits enum.
-func (e UserEventPayload176RequireVerifiedCommits) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload178RequireVerifiedCommits enum.
+func (e UserEventPayload178RequireVerifiedCommits) Valid() bool {
 	switch e {
-	case UserEventPayload176RequireVerifiedCommitsFalse:
+	case UserEventPayload178RequireVerifiedCommitsFalse:
 		return true
-	case UserEventPayload176RequireVerifiedCommitsTrue:
+	case UserEventPayload178RequireVerifiedCommitsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload177DisableRepositoryDispatchEvents.
+// Defines values for UserEventPayload179DisableRepositoryDispatchEvents.
 const (
-	UserEventPayload177DisableRepositoryDispatchEventsFalse UserEventPayload177DisableRepositoryDispatchEvents = false
-	UserEventPayload177DisableRepositoryDispatchEventsTrue  UserEventPayload177DisableRepositoryDispatchEvents = true
+	UserEventPayload179DisableRepositoryDispatchEventsFalse UserEventPayload179DisableRepositoryDispatchEvents = false
+	UserEventPayload179DisableRepositoryDispatchEventsTrue  UserEventPayload179DisableRepositoryDispatchEvents = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload177DisableRepositoryDispatchEvents enum.
-func (e UserEventPayload177DisableRepositoryDispatchEvents) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload179DisableRepositoryDispatchEvents enum.
+func (e UserEventPayload179DisableRepositoryDispatchEvents) Valid() bool {
 	switch e {
-	case UserEventPayload177DisableRepositoryDispatchEventsFalse:
+	case UserEventPayload179DisableRepositoryDispatchEventsFalse:
 		return true
-	case UserEventPayload177DisableRepositoryDispatchEventsTrue:
+	case UserEventPayload179DisableRepositoryDispatchEventsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload178GitCommitStatus.
+// Defines values for UserEventPayload180GitCommitStatus.
 const (
-	UserEventPayload178GitCommitStatusFalse UserEventPayload178GitCommitStatus = false
-	UserEventPayload178GitCommitStatusTrue  UserEventPayload178GitCommitStatus = true
+	UserEventPayload180GitCommitStatusFalse UserEventPayload180GitCommitStatus = false
+	UserEventPayload180GitCommitStatusTrue  UserEventPayload180GitCommitStatus = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload178GitCommitStatus enum.
-func (e UserEventPayload178GitCommitStatus) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload180GitCommitStatus enum.
+func (e UserEventPayload180GitCommitStatus) Valid() bool {
 	switch e {
-	case UserEventPayload178GitCommitStatusFalse:
+	case UserEventPayload180GitCommitStatusFalse:
 		return true
-	case UserEventPayload178GitCommitStatusTrue:
+	case UserEventPayload180GitCommitStatusTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload179GitLFS.
+// Defines values for UserEventPayload181GitLFS.
 const (
-	UserEventPayload179GitLFSFalse UserEventPayload179GitLFS = false
-	UserEventPayload179GitLFSTrue  UserEventPayload179GitLFS = true
+	UserEventPayload181GitLFSFalse UserEventPayload181GitLFS = false
+	UserEventPayload181GitLFSTrue  UserEventPayload181GitLFS = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload179GitLFS enum.
-func (e UserEventPayload179GitLFS) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload181GitLFS enum.
+func (e UserEventPayload181GitLFS) Valid() bool {
 	switch e {
-	case UserEventPayload179GitLFSFalse:
+	case UserEventPayload181GitLFSFalse:
 		return true
-	case UserEventPayload179GitLFSTrue:
+	case UserEventPayload181GitLFSTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload180ConsolidatedGitCommitStatusEnabled.
+// Defines values for UserEventPayload182ConsolidatedGitCommitStatusEnabled.
 const (
-	UserEventPayload180ConsolidatedGitCommitStatusEnabledFalse UserEventPayload180ConsolidatedGitCommitStatusEnabled = false
-	UserEventPayload180ConsolidatedGitCommitStatusEnabledTrue  UserEventPayload180ConsolidatedGitCommitStatusEnabled = true
+	UserEventPayload182ConsolidatedGitCommitStatusEnabledFalse UserEventPayload182ConsolidatedGitCommitStatusEnabled = false
+	UserEventPayload182ConsolidatedGitCommitStatusEnabledTrue  UserEventPayload182ConsolidatedGitCommitStatusEnabled = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload180ConsolidatedGitCommitStatusEnabled enum.
-func (e UserEventPayload180ConsolidatedGitCommitStatusEnabled) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload182ConsolidatedGitCommitStatusEnabled enum.
+func (e UserEventPayload182ConsolidatedGitCommitStatusEnabled) Valid() bool {
 	switch e {
-	case UserEventPayload180ConsolidatedGitCommitStatusEnabledFalse:
+	case UserEventPayload182ConsolidatedGitCommitStatusEnabledFalse:
 		return true
-	case UserEventPayload180ConsolidatedGitCommitStatusEnabledTrue:
+	case UserEventPayload182ConsolidatedGitCommitStatusEnabledTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload180ConsolidatedGitCommitStatusPropagateFailures.
+// Defines values for UserEventPayload182ConsolidatedGitCommitStatusPropagateFailures.
 const (
-	UserEventPayload180ConsolidatedGitCommitStatusPropagateFailuresFalse UserEventPayload180ConsolidatedGitCommitStatusPropagateFailures = false
-	UserEventPayload180ConsolidatedGitCommitStatusPropagateFailuresTrue  UserEventPayload180ConsolidatedGitCommitStatusPropagateFailures = true
+	UserEventPayload182ConsolidatedGitCommitStatusPropagateFailuresFalse UserEventPayload182ConsolidatedGitCommitStatusPropagateFailures = false
+	UserEventPayload182ConsolidatedGitCommitStatusPropagateFailuresTrue  UserEventPayload182ConsolidatedGitCommitStatusPropagateFailures = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload180ConsolidatedGitCommitStatusPropagateFailures enum.
-func (e UserEventPayload180ConsolidatedGitCommitStatusPropagateFailures) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload182ConsolidatedGitCommitStatusPropagateFailures enum.
+func (e UserEventPayload182ConsolidatedGitCommitStatusPropagateFailures) Valid() bool {
 	switch e {
-	case UserEventPayload180ConsolidatedGitCommitStatusPropagateFailuresFalse:
+	case UserEventPayload182ConsolidatedGitCommitStatusPropagateFailuresFalse:
 		return true
-	case UserEventPayload180ConsolidatedGitCommitStatusPropagateFailuresTrue:
+	case UserEventPayload182ConsolidatedGitCommitStatusPropagateFailuresTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload186ProjectsRole.
+// Defines values for UserEventPayload188ProjectsRole.
 const (
-	UserEventPayload186ProjectsRoleADMIN            UserEventPayload186ProjectsRole = "ADMIN"
-	UserEventPayload186ProjectsRolePROJECTDEVELOPER UserEventPayload186ProjectsRole = "PROJECT_DEVELOPER"
-	UserEventPayload186ProjectsRolePROJECTGUEST     UserEventPayload186ProjectsRole = "PROJECT_GUEST"
-	UserEventPayload186ProjectsRolePROJECTVIEWER    UserEventPayload186ProjectsRole = "PROJECT_VIEWER"
+	UserEventPayload188ProjectsRoleADMIN            UserEventPayload188ProjectsRole = "ADMIN"
+	UserEventPayload188ProjectsRolePROJECTDEVELOPER UserEventPayload188ProjectsRole = "PROJECT_DEVELOPER"
+	UserEventPayload188ProjectsRolePROJECTGUEST     UserEventPayload188ProjectsRole = "PROJECT_GUEST"
+	UserEventPayload188ProjectsRolePROJECTVIEWER    UserEventPayload188ProjectsRole = "PROJECT_VIEWER"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload186ProjectsRole enum.
-func (e UserEventPayload186ProjectsRole) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload188ProjectsRole enum.
+func (e UserEventPayload188ProjectsRole) Valid() bool {
 	switch e {
-	case UserEventPayload186ProjectsRoleADMIN:
+	case UserEventPayload188ProjectsRoleADMIN:
 		return true
-	case UserEventPayload186ProjectsRolePROJECTDEVELOPER:
+	case UserEventPayload188ProjectsRolePROJECTDEVELOPER:
 		return true
-	case UserEventPayload186ProjectsRolePROJECTGUEST:
+	case UserEventPayload188ProjectsRolePROJECTGUEST:
 		return true
-	case UserEventPayload186ProjectsRolePROJECTVIEWER:
+	case UserEventPayload188ProjectsRolePROJECTVIEWER:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194OldPasswordProtection0DeploymentType.
+// Defines values for UserEventPayload196OldPasswordProtection0DeploymentType.
 const (
-	UserEventPayload194OldPasswordProtection0DeploymentTypeAll                              UserEventPayload194OldPasswordProtection0DeploymentType = "all"
-	UserEventPayload194OldPasswordProtection0DeploymentTypeAllExceptCustomDomains           UserEventPayload194OldPasswordProtection0DeploymentType = "all_except_custom_domains"
-	UserEventPayload194OldPasswordProtection0DeploymentTypePreview                          UserEventPayload194OldPasswordProtection0DeploymentType = "preview"
-	UserEventPayload194OldPasswordProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload194OldPasswordProtection0DeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload196OldPasswordProtection0DeploymentTypeAll                              UserEventPayload196OldPasswordProtection0DeploymentType = "all"
+	UserEventPayload196OldPasswordProtection0DeploymentTypeAllExceptCustomDomains           UserEventPayload196OldPasswordProtection0DeploymentType = "all_except_custom_domains"
+	UserEventPayload196OldPasswordProtection0DeploymentTypePreview                          UserEventPayload196OldPasswordProtection0DeploymentType = "preview"
+	UserEventPayload196OldPasswordProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload196OldPasswordProtection0DeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194OldPasswordProtection0DeploymentType enum.
-func (e UserEventPayload194OldPasswordProtection0DeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload196OldPasswordProtection0DeploymentType enum.
+func (e UserEventPayload196OldPasswordProtection0DeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload194OldPasswordProtection0DeploymentTypeAll:
+	case UserEventPayload196OldPasswordProtection0DeploymentTypeAll:
 		return true
-	case UserEventPayload194OldPasswordProtection0DeploymentTypeAllExceptCustomDomains:
+	case UserEventPayload196OldPasswordProtection0DeploymentTypeAllExceptCustomDomains:
 		return true
-	case UserEventPayload194OldPasswordProtection0DeploymentTypePreview:
+	case UserEventPayload196OldPasswordProtection0DeploymentTypePreview:
 		return true
-	case UserEventPayload194OldPasswordProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload196OldPasswordProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194OldPasswordProtection1.
+// Defines values for UserEventPayload196OldPasswordProtection1.
 const (
-	UserEventPayload194OldPasswordProtection1All                              UserEventPayload194OldPasswordProtection1 = "all"
-	UserEventPayload194OldPasswordProtection1AllExceptCustomDomains           UserEventPayload194OldPasswordProtection1 = "all_except_custom_domains"
-	UserEventPayload194OldPasswordProtection1Preview                          UserEventPayload194OldPasswordProtection1 = "preview"
-	UserEventPayload194OldPasswordProtection1ProdDeploymentUrlsAndAllPreviews UserEventPayload194OldPasswordProtection1 = "prod_deployment_urls_and_all_previews"
+	UserEventPayload196OldPasswordProtection1All                              UserEventPayload196OldPasswordProtection1 = "all"
+	UserEventPayload196OldPasswordProtection1AllExceptCustomDomains           UserEventPayload196OldPasswordProtection1 = "all_except_custom_domains"
+	UserEventPayload196OldPasswordProtection1Preview                          UserEventPayload196OldPasswordProtection1 = "preview"
+	UserEventPayload196OldPasswordProtection1ProdDeploymentUrlsAndAllPreviews UserEventPayload196OldPasswordProtection1 = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194OldPasswordProtection1 enum.
-func (e UserEventPayload194OldPasswordProtection1) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload196OldPasswordProtection1 enum.
+func (e UserEventPayload196OldPasswordProtection1) Valid() bool {
 	switch e {
-	case UserEventPayload194OldPasswordProtection1All:
+	case UserEventPayload196OldPasswordProtection1All:
 		return true
-	case UserEventPayload194OldPasswordProtection1AllExceptCustomDomains:
+	case UserEventPayload196OldPasswordProtection1AllExceptCustomDomains:
 		return true
-	case UserEventPayload194OldPasswordProtection1Preview:
+	case UserEventPayload196OldPasswordProtection1Preview:
 		return true
-	case UserEventPayload194OldPasswordProtection1ProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload196OldPasswordProtection1ProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194PasswordChanged.
+// Defines values for UserEventPayload196PasswordChanged.
 const (
-	UserEventPayload194PasswordChangedFalse UserEventPayload194PasswordChanged = false
-	UserEventPayload194PasswordChangedTrue  UserEventPayload194PasswordChanged = true
+	UserEventPayload196PasswordChangedFalse UserEventPayload196PasswordChanged = false
+	UserEventPayload196PasswordChangedTrue  UserEventPayload196PasswordChanged = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194PasswordChanged enum.
-func (e UserEventPayload194PasswordChanged) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload196PasswordChanged enum.
+func (e UserEventPayload196PasswordChanged) Valid() bool {
 	switch e {
-	case UserEventPayload194PasswordChangedFalse:
+	case UserEventPayload196PasswordChangedFalse:
 		return true
-	case UserEventPayload194PasswordChangedTrue:
+	case UserEventPayload196PasswordChangedTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194PasswordProtection0DeploymentType.
+// Defines values for UserEventPayload196PasswordProtection0DeploymentType.
 const (
-	UserEventPayload194PasswordProtection0DeploymentTypeAll                              UserEventPayload194PasswordProtection0DeploymentType = "all"
-	UserEventPayload194PasswordProtection0DeploymentTypeAllExceptCustomDomains           UserEventPayload194PasswordProtection0DeploymentType = "all_except_custom_domains"
-	UserEventPayload194PasswordProtection0DeploymentTypePreview                          UserEventPayload194PasswordProtection0DeploymentType = "preview"
-	UserEventPayload194PasswordProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload194PasswordProtection0DeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload196PasswordProtection0DeploymentTypeAll                              UserEventPayload196PasswordProtection0DeploymentType = "all"
+	UserEventPayload196PasswordProtection0DeploymentTypeAllExceptCustomDomains           UserEventPayload196PasswordProtection0DeploymentType = "all_except_custom_domains"
+	UserEventPayload196PasswordProtection0DeploymentTypePreview                          UserEventPayload196PasswordProtection0DeploymentType = "preview"
+	UserEventPayload196PasswordProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload196PasswordProtection0DeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194PasswordProtection0DeploymentType enum.
-func (e UserEventPayload194PasswordProtection0DeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload196PasswordProtection0DeploymentType enum.
+func (e UserEventPayload196PasswordProtection0DeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload194PasswordProtection0DeploymentTypeAll:
+	case UserEventPayload196PasswordProtection0DeploymentTypeAll:
 		return true
-	case UserEventPayload194PasswordProtection0DeploymentTypeAllExceptCustomDomains:
+	case UserEventPayload196PasswordProtection0DeploymentTypeAllExceptCustomDomains:
 		return true
-	case UserEventPayload194PasswordProtection0DeploymentTypePreview:
+	case UserEventPayload196PasswordProtection0DeploymentTypePreview:
 		return true
-	case UserEventPayload194PasswordProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload196PasswordProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload194PasswordProtection1.
+// Defines values for UserEventPayload196PasswordProtection1.
 const (
-	UserEventPayload194PasswordProtection1All                              UserEventPayload194PasswordProtection1 = "all"
-	UserEventPayload194PasswordProtection1AllExceptCustomDomains           UserEventPayload194PasswordProtection1 = "all_except_custom_domains"
-	UserEventPayload194PasswordProtection1Preview                          UserEventPayload194PasswordProtection1 = "preview"
-	UserEventPayload194PasswordProtection1ProdDeploymentUrlsAndAllPreviews UserEventPayload194PasswordProtection1 = "prod_deployment_urls_and_all_previews"
+	UserEventPayload196PasswordProtection1All                              UserEventPayload196PasswordProtection1 = "all"
+	UserEventPayload196PasswordProtection1AllExceptCustomDomains           UserEventPayload196PasswordProtection1 = "all_except_custom_domains"
+	UserEventPayload196PasswordProtection1Preview                          UserEventPayload196PasswordProtection1 = "preview"
+	UserEventPayload196PasswordProtection1ProdDeploymentUrlsAndAllPreviews UserEventPayload196PasswordProtection1 = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload194PasswordProtection1 enum.
-func (e UserEventPayload194PasswordProtection1) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload196PasswordProtection1 enum.
+func (e UserEventPayload196PasswordProtection1) Valid() bool {
 	switch e {
-	case UserEventPayload194PasswordProtection1All:
+	case UserEventPayload196PasswordProtection1All:
 		return true
-	case UserEventPayload194PasswordProtection1AllExceptCustomDomains:
+	case UserEventPayload196PasswordProtection1AllExceptCustomDomains:
 		return true
-	case UserEventPayload194PasswordProtection1Preview:
-		return true
-	case UserEventPayload194PasswordProtection1ProdDeploymentUrlsAndAllPreviews:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload195NextEnableBuilds.
-const (
-	UserEventPayload195NextEnableBuildsFalse UserEventPayload195NextEnableBuilds = false
-	UserEventPayload195NextEnableBuildsTrue  UserEventPayload195NextEnableBuilds = true
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload195NextEnableBuilds enum.
-func (e UserEventPayload195NextEnableBuilds) Valid() bool {
-	switch e {
-	case UserEventPayload195NextEnableBuildsFalse:
+	case UserEventPayload196PasswordProtection1Preview:
 		return true
-	case UserEventPayload195NextEnableBuildsTrue:
+	case UserEventPayload196PasswordProtection1ProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload195NextEnableFunctions.
+// Defines values for UserEventPayload197NextEnableBuilds.
 const (
-	UserEventPayload195NextEnableFunctionsFalse UserEventPayload195NextEnableFunctions = false
-	UserEventPayload195NextEnableFunctionsTrue  UserEventPayload195NextEnableFunctions = true
+	UserEventPayload197NextEnableBuildsFalse UserEventPayload197NextEnableBuilds = false
+	UserEventPayload197NextEnableBuildsTrue  UserEventPayload197NextEnableBuilds = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload195NextEnableFunctions enum.
-func (e UserEventPayload195NextEnableFunctions) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload197NextEnableBuilds enum.
+func (e UserEventPayload197NextEnableBuilds) Valid() bool {
 	switch e {
-	case UserEventPayload195NextEnableFunctionsFalse:
+	case UserEventPayload197NextEnableBuildsFalse:
 		return true
-	case UserEventPayload195NextEnableFunctionsTrue:
+	case UserEventPayload197NextEnableBuildsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload195NextEnvId1.
+// Defines values for UserEventPayload197NextEnableFunctions.
 const (
-	UserEventPayload195NextEnvId1Preview    UserEventPayload195NextEnvId1 = "preview"
-	UserEventPayload195NextEnvId1Production UserEventPayload195NextEnvId1 = "production"
+	UserEventPayload197NextEnableFunctionsFalse UserEventPayload197NextEnableFunctions = false
+	UserEventPayload197NextEnableFunctionsTrue  UserEventPayload197NextEnableFunctions = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload195NextEnvId1 enum.
-func (e UserEventPayload195NextEnvId1) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload197NextEnableFunctions enum.
+func (e UserEventPayload197NextEnableFunctions) Valid() bool {
 	switch e {
-	case UserEventPayload195NextEnvId1Preview:
+	case UserEventPayload197NextEnableFunctionsFalse:
 		return true
-	case UserEventPayload195NextEnvId1Production:
+	case UserEventPayload197NextEnableFunctionsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload195PreviousEnableBuilds.
+// Defines values for UserEventPayload197NextEnvId1.
 const (
-	UserEventPayload195PreviousEnableBuildsFalse UserEventPayload195PreviousEnableBuilds = false
-	UserEventPayload195PreviousEnableBuildsTrue  UserEventPayload195PreviousEnableBuilds = true
+	UserEventPayload197NextEnvId1Preview    UserEventPayload197NextEnvId1 = "preview"
+	UserEventPayload197NextEnvId1Production UserEventPayload197NextEnvId1 = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload195PreviousEnableBuilds enum.
-func (e UserEventPayload195PreviousEnableBuilds) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload197NextEnvId1 enum.
+func (e UserEventPayload197NextEnvId1) Valid() bool {
 	switch e {
-	case UserEventPayload195PreviousEnableBuildsFalse:
+	case UserEventPayload197NextEnvId1Preview:
 		return true
-	case UserEventPayload195PreviousEnableBuildsTrue:
+	case UserEventPayload197NextEnvId1Production:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload195PreviousEnableFunctions.
+// Defines values for UserEventPayload197PreviousEnableBuilds.
 const (
-	UserEventPayload195PreviousEnableFunctionsFalse UserEventPayload195PreviousEnableFunctions = false
-	UserEventPayload195PreviousEnableFunctionsTrue  UserEventPayload195PreviousEnableFunctions = true
+	UserEventPayload197PreviousEnableBuildsFalse UserEventPayload197PreviousEnableBuilds = false
+	UserEventPayload197PreviousEnableBuildsTrue  UserEventPayload197PreviousEnableBuilds = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload195PreviousEnableFunctions enum.
-func (e UserEventPayload195PreviousEnableFunctions) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload197PreviousEnableBuilds enum.
+func (e UserEventPayload197PreviousEnableBuilds) Valid() bool {
 	switch e {
-	case UserEventPayload195PreviousEnableFunctionsFalse:
+	case UserEventPayload197PreviousEnableBuildsFalse:
 		return true
-	case UserEventPayload195PreviousEnableFunctionsTrue:
+	case UserEventPayload197PreviousEnableBuildsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload195PreviousEnvId1.
+// Defines values for UserEventPayload197PreviousEnableFunctions.
 const (
-	UserEventPayload195PreviousEnvId1Preview    UserEventPayload195PreviousEnvId1 = "preview"
-	UserEventPayload195PreviousEnvId1Production UserEventPayload195PreviousEnvId1 = "production"
+	UserEventPayload197PreviousEnableFunctionsFalse UserEventPayload197PreviousEnableFunctions = false
+	UserEventPayload197PreviousEnableFunctionsTrue  UserEventPayload197PreviousEnableFunctions = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload195PreviousEnvId1 enum.
-func (e UserEventPayload195PreviousEnvId1) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload197PreviousEnableFunctions enum.
+func (e UserEventPayload197PreviousEnableFunctions) Valid() bool {
 	switch e {
-	case UserEventPayload195PreviousEnvId1Preview:
+	case UserEventPayload197PreviousEnableFunctionsFalse:
 		return true
-	case UserEventPayload195PreviousEnvId1Production:
+	case UserEventPayload197PreviousEnableFunctionsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload196Consent.
+// Defines values for UserEventPayload197PreviousEnvId1.
 const (
-	UserEventPayload196ConsentGranted UserEventPayload196Consent = "granted"
-	UserEventPayload196ConsentRefused UserEventPayload196Consent = "refused"
+	UserEventPayload197PreviousEnvId1Preview    UserEventPayload197PreviousEnvId1 = "preview"
+	UserEventPayload197PreviousEnvId1Production UserEventPayload197PreviousEnvId1 = "production"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload196Consent enum.
-func (e UserEventPayload196Consent) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload197PreviousEnvId1 enum.
+func (e UserEventPayload197PreviousEnvId1) Valid() bool {
 	switch e {
-	case UserEventPayload196ConsentGranted:
+	case UserEventPayload197PreviousEnvId1Preview:
 		return true
-	case UserEventPayload196ConsentRefused:
+	case UserEventPayload197PreviousEnvId1Production:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload197RemoveVercelRequestHeaders.
+// Defines values for UserEventPayload198Consent.
 const (
-	UserEventPayload197RemoveVercelRequestHeadersFalse UserEventPayload197RemoveVercelRequestHeaders = false
-	UserEventPayload197RemoveVercelRequestHeadersTrue  UserEventPayload197RemoveVercelRequestHeaders = true
+	UserEventPayload198ConsentGranted UserEventPayload198Consent = "granted"
+	UserEventPayload198ConsentRefused UserEventPayload198Consent = "refused"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload197RemoveVercelRequestHeaders enum.
-func (e UserEventPayload197RemoveVercelRequestHeaders) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload198Consent enum.
+func (e UserEventPayload198Consent) Valid() bool {
 	switch e {
-	case UserEventPayload197RemoveVercelRequestHeadersFalse:
+	case UserEventPayload198ConsentGranted:
 		return true
-	case UserEventPayload197RemoveVercelRequestHeadersTrue:
+	case UserEventPayload198ConsentRefused:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload198RollbackDescriptionPrincipal0Type.
+// Defines values for UserEventPayload199RemoveVercelRequestHeaders.
 const (
-	UserEventPayload198RollbackDescriptionPrincipal0TypeProject UserEventPayload198RollbackDescriptionPrincipal0Type = "project"
+	UserEventPayload199RemoveVercelRequestHeadersFalse UserEventPayload199RemoveVercelRequestHeaders = false
+	UserEventPayload199RemoveVercelRequestHeadersTrue  UserEventPayload199RemoveVercelRequestHeaders = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload198RollbackDescriptionPrincipal0Type enum.
-func (e UserEventPayload198RollbackDescriptionPrincipal0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload199RemoveVercelRequestHeaders enum.
+func (e UserEventPayload199RemoveVercelRequestHeaders) Valid() bool {
 	switch e {
-	case UserEventPayload198RollbackDescriptionPrincipal0TypeProject:
+	case UserEventPayload199RemoveVercelRequestHeadersFalse:
 		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserEventPayload198RollbackDescriptionPrincipal1Type.
-const (
-	UserEventPayload198RollbackDescriptionPrincipal1TypeApp UserEventPayload198RollbackDescriptionPrincipal1Type = "app"
-)
-
-// Valid indicates whether the value is a known member of the UserEventPayload198RollbackDescriptionPrincipal1Type enum.
-func (e UserEventPayload198RollbackDescriptionPrincipal1Type) Valid() bool {
-	switch e {
-	case UserEventPayload198RollbackDescriptionPrincipal1TypeApp:
+	case UserEventPayload199RemoveVercelRequestHeadersTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload198RollbackDescriptionPrincipal2Type.
+// Defines values for UserEventPayload200RollbackDescriptionPrincipal0Type.
 const (
-	UserEventPayload198RollbackDescriptionPrincipal2TypeIntegration UserEventPayload198RollbackDescriptionPrincipal2Type = "integration"
+	UserEventPayload200RollbackDescriptionPrincipal0TypeProject UserEventPayload200RollbackDescriptionPrincipal0Type = "project"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload198RollbackDescriptionPrincipal2Type enum.
-func (e UserEventPayload198RollbackDescriptionPrincipal2Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload200RollbackDescriptionPrincipal0Type enum.
+func (e UserEventPayload200RollbackDescriptionPrincipal0Type) Valid() bool {
 	switch e {
-	case UserEventPayload198RollbackDescriptionPrincipal2TypeIntegration:
+	case UserEventPayload200RollbackDescriptionPrincipal0TypeProject:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload198RollbackDescriptionPrincipal3Type.
+// Defines values for UserEventPayload200RollbackDescriptionPrincipal1Type.
 const (
-	UserEventPayload198RollbackDescriptionPrincipal3TypeSystem UserEventPayload198RollbackDescriptionPrincipal3Type = "system"
+	UserEventPayload200RollbackDescriptionPrincipal1TypeApp UserEventPayload200RollbackDescriptionPrincipal1Type = "app"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload198RollbackDescriptionPrincipal3Type enum.
-func (e UserEventPayload198RollbackDescriptionPrincipal3Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload200RollbackDescriptionPrincipal1Type enum.
+func (e UserEventPayload200RollbackDescriptionPrincipal1Type) Valid() bool {
 	switch e {
-	case UserEventPayload198RollbackDescriptionPrincipal3TypeSystem:
+	case UserEventPayload200RollbackDescriptionPrincipal1TypeApp:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload198RollbackDescriptionPrincipal4Type.
+// Defines values for UserEventPayload200RollbackDescriptionPrincipal2Type.
 const (
-	UserEventPayload198RollbackDescriptionPrincipal4TypeUser UserEventPayload198RollbackDescriptionPrincipal4Type = "user"
+	UserEventPayload200RollbackDescriptionPrincipal2TypeIntegration UserEventPayload200RollbackDescriptionPrincipal2Type = "integration"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload198RollbackDescriptionPrincipal4Type enum.
-func (e UserEventPayload198RollbackDescriptionPrincipal4Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload200RollbackDescriptionPrincipal2Type enum.
+func (e UserEventPayload200RollbackDescriptionPrincipal2Type) Valid() bool {
 	switch e {
-	case UserEventPayload198RollbackDescriptionPrincipal4TypeUser:
+	case UserEventPayload200RollbackDescriptionPrincipal2TypeIntegration:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload198RollbackDescriptionPrincipal4Via0Type.
+// Defines values for UserEventPayload200RollbackDescriptionPrincipal3Type.
 const (
-	UserEventPayload198RollbackDescriptionPrincipal4Via0TypeApp UserEventPayload198RollbackDescriptionPrincipal4Via0Type = "app"
+	UserEventPayload200RollbackDescriptionPrincipal3TypeSystem UserEventPayload200RollbackDescriptionPrincipal3Type = "system"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload198RollbackDescriptionPrincipal4Via0Type enum.
-func (e UserEventPayload198RollbackDescriptionPrincipal4Via0Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload200RollbackDescriptionPrincipal3Type enum.
+func (e UserEventPayload200RollbackDescriptionPrincipal3Type) Valid() bool {
 	switch e {
-	case UserEventPayload198RollbackDescriptionPrincipal4Via0TypeApp:
+	case UserEventPayload200RollbackDescriptionPrincipal3TypeSystem:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload198RollbackDescriptionPrincipal4Via1Type.
+// Defines values for UserEventPayload200RollbackDescriptionPrincipal4Type.
 const (
-	UserEventPayload198RollbackDescriptionPrincipal4Via1TypeIntegration UserEventPayload198RollbackDescriptionPrincipal4Via1Type = "integration"
+	UserEventPayload200RollbackDescriptionPrincipal4TypeUser UserEventPayload200RollbackDescriptionPrincipal4Type = "user"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload198RollbackDescriptionPrincipal4Via1Type enum.
-func (e UserEventPayload198RollbackDescriptionPrincipal4Via1Type) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload200RollbackDescriptionPrincipal4Type enum.
+func (e UserEventPayload200RollbackDescriptionPrincipal4Type) Valid() bool {
 	switch e {
-	case UserEventPayload198RollbackDescriptionPrincipal4Via1TypeIntegration:
+	case UserEventPayload200RollbackDescriptionPrincipal4TypeUser:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload202NextIssuerMode.
+// Defines values for UserEventPayload200RollbackDescriptionPrincipal4Via0Type.
 const (
-	UserEventPayload202NextIssuerModeGlobal UserEventPayload202NextIssuerMode = "global"
-	UserEventPayload202NextIssuerModeTeam   UserEventPayload202NextIssuerMode = "team"
+	UserEventPayload200RollbackDescriptionPrincipal4Via0TypeApp UserEventPayload200RollbackDescriptionPrincipal4Via0Type = "app"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload202NextIssuerMode enum.
-func (e UserEventPayload202NextIssuerMode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload200RollbackDescriptionPrincipal4Via0Type enum.
+func (e UserEventPayload200RollbackDescriptionPrincipal4Via0Type) Valid() bool {
 	switch e {
-	case UserEventPayload202NextIssuerModeGlobal:
+	case UserEventPayload200RollbackDescriptionPrincipal4Via0TypeApp:
 		return true
-	case UserEventPayload202NextIssuerModeTeam:
-		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload202PreviousIssuerMode.
+// Defines values for UserEventPayload200RollbackDescriptionPrincipal4Via1Type.
 const (
-	UserEventPayload202PreviousIssuerModeGlobal UserEventPayload202PreviousIssuerMode = "global"
-	UserEventPayload202PreviousIssuerModeTeam   UserEventPayload202PreviousIssuerMode = "team"
+	UserEventPayload200RollbackDescriptionPrincipal4Via1TypeIntegration UserEventPayload200RollbackDescriptionPrincipal4Via1Type = "integration"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload202PreviousIssuerMode enum.
-func (e UserEventPayload202PreviousIssuerMode) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload200RollbackDescriptionPrincipal4Via1Type enum.
+func (e UserEventPayload200RollbackDescriptionPrincipal4Via1Type) Valid() bool {
 	switch e {
-	case UserEventPayload202PreviousIssuerModeGlobal:
+	case UserEventPayload200RollbackDescriptionPrincipal4Via1TypeIntegration:
 		return true
-	case UserEventPayload202PreviousIssuerModeTeam:
-		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload203CustomerSupportCodeVisibility.
+// Defines values for UserEventPayload204NextIssuerMode.
 const (
-	UserEventPayload203CustomerSupportCodeVisibilityFalse UserEventPayload203CustomerSupportCodeVisibility = false
-	UserEventPayload203CustomerSupportCodeVisibilityTrue  UserEventPayload203CustomerSupportCodeVisibility = true
+	UserEventPayload204NextIssuerModeGlobal UserEventPayload204NextIssuerMode = "global"
+	UserEventPayload204NextIssuerModeTeam   UserEventPayload204NextIssuerMode = "team"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload203CustomerSupportCodeVisibility enum.
-func (e UserEventPayload203CustomerSupportCodeVisibility) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload204NextIssuerMode enum.
+func (e UserEventPayload204NextIssuerMode) Valid() bool {
 	switch e {
-	case UserEventPayload203CustomerSupportCodeVisibilityFalse:
+	case UserEventPayload204NextIssuerModeGlobal:
 		return true
-	case UserEventPayload203CustomerSupportCodeVisibilityTrue:
+	case UserEventPayload204NextIssuerModeTeam:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload204GitForkProtection.
+// Defines values for UserEventPayload204PreviousIssuerMode.
 const (
-	UserEventPayload204GitForkProtectionFalse UserEventPayload204GitForkProtection = false
-	UserEventPayload204GitForkProtectionTrue  UserEventPayload204GitForkProtection = true
+	UserEventPayload204PreviousIssuerModeGlobal UserEventPayload204PreviousIssuerMode = "global"
+	UserEventPayload204PreviousIssuerModeTeam   UserEventPayload204PreviousIssuerMode = "team"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload204GitForkProtection enum.
-func (e UserEventPayload204GitForkProtection) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload204PreviousIssuerMode enum.
+func (e UserEventPayload204PreviousIssuerMode) Valid() bool {
 	switch e {
-	case UserEventPayload204GitForkProtectionFalse:
+	case UserEventPayload204PreviousIssuerModeGlobal:
 		return true
-	case UserEventPayload204GitForkProtectionTrue:
+	case UserEventPayload204PreviousIssuerModeTeam:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload205ProtectedSourcemaps.
+// Defines values for UserEventPayload205CustomerSupportCodeVisibility.
 const (
-	UserEventPayload205ProtectedSourcemapsFalse UserEventPayload205ProtectedSourcemaps = false
-	UserEventPayload205ProtectedSourcemapsTrue  UserEventPayload205ProtectedSourcemaps = true
+	UserEventPayload205CustomerSupportCodeVisibilityFalse UserEventPayload205CustomerSupportCodeVisibility = false
+	UserEventPayload205CustomerSupportCodeVisibilityTrue  UserEventPayload205CustomerSupportCodeVisibility = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload205ProtectedSourcemaps enum.
-func (e UserEventPayload205ProtectedSourcemaps) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload205CustomerSupportCodeVisibility enum.
+func (e UserEventPayload205CustomerSupportCodeVisibility) Valid() bool {
 	switch e {
-	case UserEventPayload205ProtectedSourcemapsFalse:
+	case UserEventPayload205CustomerSupportCodeVisibilityFalse:
 		return true
-	case UserEventPayload205ProtectedSourcemapsTrue:
+	case UserEventPayload205CustomerSupportCodeVisibilityTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload206InheritDeploymentProtection.
+// Defines values for UserEventPayload206GitForkProtection.
 const (
-	UserEventPayload206InheritDeploymentProtectionFalse UserEventPayload206InheritDeploymentProtection = false
-	UserEventPayload206InheritDeploymentProtectionTrue  UserEventPayload206InheritDeploymentProtection = true
+	UserEventPayload206GitForkProtectionFalse UserEventPayload206GitForkProtection = false
+	UserEventPayload206GitForkProtectionTrue  UserEventPayload206GitForkProtection = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload206InheritDeploymentProtection enum.
-func (e UserEventPayload206InheritDeploymentProtection) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload206GitForkProtection enum.
+func (e UserEventPayload206GitForkProtection) Valid() bool {
 	switch e {
-	case UserEventPayload206InheritDeploymentProtectionFalse:
+	case UserEventPayload206GitForkProtectionFalse:
 		return true
-	case UserEventPayload206InheritDeploymentProtectionTrue:
+	case UserEventPayload206GitForkProtectionTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload207PublicSource.
+// Defines values for UserEventPayload207ProtectedSourcemaps.
 const (
-	UserEventPayload207PublicSourceFalse UserEventPayload207PublicSource = false
-	UserEventPayload207PublicSourceTrue  UserEventPayload207PublicSource = true
+	UserEventPayload207ProtectedSourcemapsFalse UserEventPayload207ProtectedSourcemaps = false
+	UserEventPayload207ProtectedSourcemapsTrue  UserEventPayload207ProtectedSourcemaps = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload207PublicSource enum.
-func (e UserEventPayload207PublicSource) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload207ProtectedSourcemaps enum.
+func (e UserEventPayload207ProtectedSourcemaps) Valid() bool {
 	switch e {
-	case UserEventPayload207PublicSourceFalse:
+	case UserEventPayload207ProtectedSourcemapsFalse:
 		return true
-	case UserEventPayload207PublicSourceTrue:
+	case UserEventPayload207ProtectedSourcemapsTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom.
+// Defines values for UserEventPayload208InheritDeploymentProtection.
 const (
-	UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromAll                              UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "all"
-	UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains           UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "all_except_custom_domains"
-	UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromPreview                          UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "preview"
-	UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+	UserEventPayload208InheritDeploymentProtectionFalse UserEventPayload208InheritDeploymentProtection = false
+	UserEventPayload208InheritDeploymentProtectionTrue  UserEventPayload208InheritDeploymentProtection = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom enum.
-func (e UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload208InheritDeploymentProtection enum.
+func (e UserEventPayload208InheritDeploymentProtection) Valid() bool {
 	switch e {
-	case UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromAll:
-		return true
-	case UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains:
+	case UserEventPayload208InheritDeploymentProtectionFalse:
 		return true
-	case UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromPreview:
+	case UserEventPayload208InheritDeploymentProtectionTrue:
 		return true
-	case UserEventPayload212OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
-		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFrom.
+// Defines values for UserEventPayload209PublicSource.
 const (
-	UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFromAll                              UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFrom = "all"
-	UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFromAllExceptCustomDomains           UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFrom = "all_except_custom_domains"
-	UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFromPreview                          UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFrom = "preview"
-	UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+	UserEventPayload209PublicSourceFalse UserEventPayload209PublicSource = false
+	UserEventPayload209PublicSourceTrue  UserEventPayload209PublicSource = true
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFrom enum.
-func (e UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFrom) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload209PublicSource enum.
+func (e UserEventPayload209PublicSource) Valid() bool {
 	switch e {
-	case UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFromAll:
-		return true
-	case UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFromAllExceptCustomDomains:
-		return true
-	case UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFromPreview:
+	case UserEventPayload209PublicSourceFalse:
 		return true
-	case UserEventPayload212OldSsoProtection0Cve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload209PublicSourceTrue:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload212OldSsoProtection0DeploymentType.
+// Defines values for UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom.
 const (
-	UserEventPayload212OldSsoProtection0DeploymentTypeAll                              UserEventPayload212OldSsoProtection0DeploymentType = "all"
-	UserEventPayload212OldSsoProtection0DeploymentTypeAllExceptCustomDomains           UserEventPayload212OldSsoProtection0DeploymentType = "all_except_custom_domains"
-	UserEventPayload212OldSsoProtection0DeploymentTypePreview                          UserEventPayload212OldSsoProtection0DeploymentType = "preview"
-	UserEventPayload212OldSsoProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload212OldSsoProtection0DeploymentType = "prod_deployment_urls_and_all_previews"
+	UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromAll                              UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "all"
+	UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains           UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "all_except_custom_domains"
+	UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromPreview                          UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "preview"
+	UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload212OldSsoProtection0DeploymentType enum.
-func (e UserEventPayload212OldSsoProtection0DeploymentType) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom enum.
+func (e UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom) Valid() bool {
 	switch e {
-	case UserEventPayload212OldSsoProtection0DeploymentTypeAll:
+	case UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromAll:
 		return true
-	case UserEventPayload212OldSsoProtection0DeploymentTypeAllExceptCustomDomains:
+	case UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains:
 		return true
-	case UserEventPayload212OldSsoProtection0DeploymentTypePreview:
+	case UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromPreview:
 		return true
-	case UserEventPayload212OldSsoProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload212OldSsoProtection1.
+// Defines values for UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom.
 const (
-	UserEventPayload212OldSsoProtection1All                              UserEventPayload212OldSsoProtection1 = "all"
-	UserEventPayload212OldSsoProtection1AllExceptCustomDomains           UserEventPayload212OldSsoProtection1 = "all_except_custom_domains"
-	UserEventPayload212OldSsoProtection1Preview                          UserEventPayload212OldSsoProtection1 = "preview"
-	UserEventPayload212OldSsoProtection1ProdDeploymentUrlsAndAllPreviews UserEventPayload212OldSsoProtection1 = "prod_deployment_urls_and_all_previews"
+	UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFromAll                              UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom = "all"
+	UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFromAllExceptCustomDomains           UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom = "all_except_custom_domains"
+	UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFromPreview                          UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom = "preview"
+	UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload212OldSsoProtection1 enum.
-func (e UserEventPayload212OldSsoProtection1) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom enum.
+func (e UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom) Valid() bool {
 	switch e {
-	case UserEventPayload212OldSsoProtection1All:
+	case UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFromAll:
 		return true
-	case UserEventPayload212OldSsoProtection1AllExceptCustomDomains:
+	case UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFromAllExceptCustomDomains:
 		return true
-	case UserEventPayload212OldSsoProtection1Preview:
+	case UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFromPreview:
 		return true
-	case UserEventPayload212OldSsoProtection1ProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFrom.
+// Defines values for UserEventPayload214OldSsoProtection0DeploymentType.
 const (
-	UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFromAll                              UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "all"
-	UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains           UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "all_except_custom_domains"
-	UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFromPreview                          UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "preview"
-	UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+	UserEventPayload214OldSsoProtection0DeploymentTypeAll                              UserEventPayload214OldSsoProtection0DeploymentType = "all"
+	UserEventPayload214OldSsoProtection0DeploymentTypeAllExceptCustomDomains           UserEventPayload214OldSsoProtection0DeploymentType = "all_except_custom_domains"
+	UserEventPayload214OldSsoProtection0DeploymentTypePreview                          UserEventPayload214OldSsoProtection0DeploymentType = "preview"
+	UserEventPayload214OldSsoProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews UserEventPayload214OldSsoProtection0DeploymentType = "prod_deployment_urls_and_all_previews"
 )
 
-// Valid indicates whether the value is a known member of the UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFrom enum.
-func (e UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFrom) Valid() bool {
+// Valid indicates whether the value is a known member of the UserEventPayload214OldSsoProtection0DeploymentType enum.
+func (e UserEventPayload214OldSsoProtection0DeploymentType) Valid() bool {
 	switch e {
-	case UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFromAll:
+	case UserEventPayload214OldSsoProtection0DeploymentTypeAll:
 		return true
-	case UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFromAllExceptCustomDomains:
+	case UserEventPayload214OldSsoProtection0DeploymentTypeAllExceptCustomDomains:
 		return true
-	case UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFromPreview:
+	case UserEventPayload214OldSsoProtection0DeploymentTypePreview:
 		return true
-	case UserEventPayload212SsoProtection0April2026SecurityIncidentMigrationAppliedFromProdDeploymentUrlsAndAllPreviews:
+	case UserEventPayload214OldSsoProtection0DeploymentTypeProdDeploymentUrlsAndAllPreviews:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for UserEventPayload212SsoProtection0Cve55182MigrationAppliedFrom.
+// Defines values for UserEventPayload214OldSsoProtection1.
 const (
-	UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromAll                              UserEventPayload212SsoProtection0Cve55182MigrationAppliedFrom = "all"
-	UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromAllExceptCustomDomains           UserEventPayload212SsoProtection0Cve55182MigrationAppliedFrom = "all_except_custom_domains"
-	UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromPreview                          UserEventPayload212SsoProtection0Cve55182MigrationAppliedFrom = "preview"
-	UserEventPayload212SsoProtection0Cve55182MigrationAppliedFromProdDeploymentUrlsAndAllPreviews UserEventPayload212SsoProtection0Cve55182MigrationAppliedFrom = "prod_deployment_urls_and_all_previews"
+	UserEventPayload214OldSsoProtection1All                              UserEventPayload214OldSsoProtection1 = "all"
+	UserEventPayload214OldSsoProtection1AllExceptCustomDomains           UserEventPayload214OldSsoProtection1 = "all_except_custom_domains"
+	UserEventPayload214OldSsoProtection1Preview                          UserEventPayload214OldSsoProtection1 = "preview"
+	UserEventPayload214OldSsoProtection1ProdDeploymentUrlsAndAllPreviews UserEventPayload214OldSsoProtection1 = "prod_deployment_urls_and_all_previews"
 )
