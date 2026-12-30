@@ -10,32 +10,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// AsCreateDrain200JSONResponseBody1Delivery4 returns the union data inside the CreateDrain200JSONResponseBody_1_Delivery as a CreateDrain200JSONResponseBody1Delivery4
-func (t CreateDrain200JSONResponseBody_1_Delivery) AsCreateDrain200JSONResponseBody1Delivery4() (CreateDrain200JSONResponseBody1Delivery4, error) {
-	var body CreateDrain200JSONResponseBody1Delivery4
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateDrain200JSONResponseBody1Delivery4 overwrites any union data inside the CreateDrain200JSONResponseBody_1_Delivery as the provided CreateDrain200JSONResponseBody1Delivery4
-func (t *CreateDrain200JSONResponseBody_1_Delivery) FromCreateDrain200JSONResponseBody1Delivery4(v CreateDrain200JSONResponseBody1Delivery4) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateDrain200JSONResponseBody1Delivery4 performs a merge with any union data inside the CreateDrain200JSONResponseBody_1_Delivery, using the provided CreateDrain200JSONResponseBody1Delivery4
-func (t *CreateDrain200JSONResponseBody_1_Delivery) MergeCreateDrain200JSONResponseBody1Delivery4(v CreateDrain200JSONResponseBody1Delivery4) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 func (t CreateDrain200JSONResponseBody_1_Delivery) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -20010,4 +19984,35 @@ func (t *DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAl
 func (t DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
+}
+
+func (t *DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_From) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 returns the union data inside the DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To as a DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0
+func (t DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) AsDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0() (DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0, error) {
+	var body DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 overwrites any union data inside the DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To as the provided DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0
+func (t *DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) FromDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0(v DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0 performs a merge with any union data inside the DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To, using the provided DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0
+func (t *DeleteProjectAvatar200JSONResponseBody_TrustedSources_Projects_CustomAllow_To) MergeDeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0(v DeleteProjectAvatar200JSONResponseBodyTrustedSourcesProjectsCustomAllowTo0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
 }

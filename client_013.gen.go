@@ -10,6 +10,15 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetProjectEnv200JSONResponseBody2ContentHint10 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint10 struct {
+	StoreId string                                             `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint10Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint10Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint10Type string
+
 // GetProjectEnv200JSONResponseBody2ContentHint11 defines parameters for GetProjectEnv.
 type GetProjectEnv200JSONResponseBody2ContentHint11 struct {
 	StoreId string                                             `json:"storeId"`

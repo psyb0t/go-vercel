@@ -512,6 +512,9 @@ func ParseCreateSandboxesV2Response(rsp *http.Response) (*CreateSandboxesV2Respo
 	case rsp.StatusCode == 500:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -621,6 +624,9 @@ func ParseDeleteDriveResponse(rsp *http.Response) (*DeleteDriveResponse, error) 
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -669,6 +675,9 @@ func ParseGetDriveResponse(rsp *http.Response) (*GetDriveResponse, error) {
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -907,6 +916,9 @@ func ParseGetSessionResponse(rsp *http.Response) (*GetSessionResponse, error) {
 	case rsp.StatusCode == 500:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -954,6 +966,9 @@ func ParseListSessionCommandsResponse(rsp *http.Response) (*ListSessionCommandsR
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -1004,6 +1019,9 @@ func ParseRunSessionCommandResponse(rsp *http.Response) (*RunSessionCommandRespo
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	case rsp.StatusCode == 200:
@@ -1059,6 +1077,9 @@ func ParseGetSessionCommandResponse(rsp *http.Response) (*GetSessionCommandRespo
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -1107,6 +1128,9 @@ func ParseKillSessionCommandResponse(rsp *http.Response) (*KillSessionCommandRes
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -1183,6 +1207,9 @@ func ParseWriteSessionCommandStdinResponse(rsp *http.Response) (*WriteSessionCom
 	case rsp.StatusCode == 502:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	case rsp.StatusCode == 504:
 		break // No content-type
 
@@ -1239,6 +1266,9 @@ func ParseExtendSessionTimeoutResponse(rsp *http.Response) (*ExtendSessionTimeou
 	case rsp.StatusCode == 500:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -1284,6 +1314,9 @@ func ParseCreateSessionDirectoryResponse(rsp *http.Response) (*CreateSessionDire
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -1349,6 +1382,9 @@ func ParseWriteSessionFilesResponse(rsp *http.Response) (*WriteSessionFilesRespo
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -1400,6 +1436,9 @@ func ParseUpdateSessionNetworkPolicyResponse(rsp *http.Response) (*UpdateSession
 		break // No content-type
 
 	case rsp.StatusCode == 500:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -1461,6 +1500,9 @@ func ParseCreateSandboxesSessionsBySessionIdSnapshotV2Response(rsp *http.Respons
 	case rsp.StatusCode == 500:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	case rsp.StatusCode == 504:
 		break // No content-type
 
@@ -1512,6 +1554,9 @@ func ParseStopSessionResponse(rsp *http.Response) (*StopSessionResponse, error) 
 		break // No content-type
 
 	case rsp.StatusCode == 500:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -1614,6 +1659,9 @@ func ParseDeleteSessionSnapshotResponse(rsp *http.Response) (*DeleteSessionSnaps
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -1664,6 +1712,9 @@ func ParseGetSessionSnapshotResponse(rsp *http.Response) (*GetSessionSnapshotRes
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -1712,6 +1763,9 @@ func ParseDeleteSandboxResponse(rsp *http.Response) (*DeleteSandboxResponse, err
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	case rsp.StatusCode == 504:
@@ -1903,6 +1957,9 @@ func ParseCreateSandboxesByNameForkV2Response(rsp *http.Response) (*CreateSandbo
 		break // No content-type
 
 	case rsp.StatusCode == 500:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -2491,6 +2548,9 @@ func ParseCreateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsResponse(rsp 
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -2535,6 +2595,9 @@ func ParseDeleteByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRespons
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -2577,6 +2640,9 @@ func ParseGetByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidResponse(r
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -2629,6 +2695,9 @@ func ParseUpdateByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRespons
 	case rsp.StatusCode == 413:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -2677,6 +2746,9 @@ func ParseReplaceByTeamSlugByProjectSlugByRepositoryNameBlobsUploadsByUuidRespon
 		break // No content-type
 
 	case rsp.StatusCode == 413:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -2755,6 +2827,9 @@ func ParseHeadByTeamSlugByProjectSlugByRepositoryNameBlobsByDigestResponse(rsp *
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -2797,6 +2872,9 @@ func ParseDeleteByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRespo
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -2859,6 +2937,9 @@ func ParseHeadByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceRespons
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -2906,6 +2987,9 @@ func ParseReplaceByTeamSlugByProjectSlugByRepositoryNameManifestsByReferenceResp
 	case rsp.StatusCode == 413:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -2951,6 +3035,9 @@ func ParseGetByTeamSlugByProjectSlugByRepositoryNameTagsListResponse(rsp *http.R
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -3153,6 +3240,9 @@ func ParseCreateSandboxesV3Response(rsp *http.Response) (*CreateSandboxesV3Respo
 	case rsp.StatusCode == 500:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -3210,6 +3300,9 @@ func ParseCreateSandboxesSessionsBySessionIdSnapshotV3Response(rsp *http.Respons
 		break // No content-type
 
 	case rsp.StatusCode == 500:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	case rsp.StatusCode == 504:
@@ -3274,6 +3367,9 @@ func ParseCreateSandboxesByNameForkV3Response(rsp *http.Response) (*CreateSandbo
 		break // No content-type
 
 	case rsp.StatusCode == 500:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -3869,6 +3965,9 @@ func ParseCreateSandboxesV4Response(rsp *http.Response) (*CreateSandboxesV4Respo
 		break // No content-type
 
 	case rsp.StatusCode == 500:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}

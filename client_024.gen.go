@@ -14,32 +14,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// AsCreateSandboxesV3JSONBodySource1 returns the union data inside the CreateSandboxesV3JSONBody_Source as a CreateSandboxesV3JSONBodySource1
-func (t CreateSandboxesV3JSONBody_Source) AsCreateSandboxesV3JSONBodySource1() (CreateSandboxesV3JSONBodySource1, error) {
-	var body CreateSandboxesV3JSONBodySource1
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateSandboxesV3JSONBodySource1 overwrites any union data inside the CreateSandboxesV3JSONBody_Source as the provided CreateSandboxesV3JSONBodySource1
-func (t *CreateSandboxesV3JSONBody_Source) FromCreateSandboxesV3JSONBodySource1(v CreateSandboxesV3JSONBodySource1) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateSandboxesV3JSONBodySource1 performs a merge with any union data inside the CreateSandboxesV3JSONBody_Source, using the provided CreateSandboxesV3JSONBodySource1
-func (t *CreateSandboxesV3JSONBody_Source) MergeCreateSandboxesV3JSONBodySource1(v CreateSandboxesV3JSONBodySource1) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsCreateSandboxesV3JSONBodySource2 returns the union data inside the CreateSandboxesV3JSONBody_Source as a CreateSandboxesV3JSONBodySource2
 func (t CreateSandboxesV3JSONBody_Source) AsCreateSandboxesV3JSONBodySource2() (CreateSandboxesV3JSONBodySource2, error) {
 	var body CreateSandboxesV3JSONBodySource2
@@ -20010,6 +19984,27 @@ func (c *Client) CreateCheck(ctx context.Context, deploymentId string, params *C
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) GetCheck(ctx context.Context, deploymentId string, checkId string, params *GetCheckParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCheckRequest(c.Server, deploymentId, checkId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateCheckWithBody Deprecated:
+// . Update a check
+//
+// Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/deployments/{deploymentId}/checks/{checkId} (the `UpdateCheck` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+func (c *Client) UpdateCheckWithBody(ctx context.Context, deploymentId string, checkId string, params *UpdateCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCheckRequestWithBody(c.Server, deploymentId, checkId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}

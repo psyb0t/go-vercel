@@ -10,6 +10,15 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// UpdateAiGatewayVirtualModelConfigBySlugParams defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
 // UpdateAiGatewayVirtualModelConfigBySlugJSONBodyCaching defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
 type UpdateAiGatewayVirtualModelConfigBySlugJSONBodyCaching string
 
@@ -20002,12 +20011,3 @@ type GetProjectEnv200JSONResponseBody2ContentHint9 struct {
 
 // GetProjectEnv200JSONResponseBody2ContentHint9Type defines parameters for GetProjectEnv.
 type GetProjectEnv200JSONResponseBody2ContentHint9Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint10 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint10 struct {
-	StoreId string                                             `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint10Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint10Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint10Type string

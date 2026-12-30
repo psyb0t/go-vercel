@@ -10,32 +10,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// AsCreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0 returns the union data inside the CreateDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key as a CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0
-func (t CreateDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key) AsCreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0() (CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0, error) {
-	var body CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromCreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0 overwrites any union data inside the CreateDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key as the provided CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0
-func (t *CreateDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key) FromCreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0(v CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeCreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0 performs a merge with any union data inside the CreateDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key, using the provided CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0
-func (t *CreateDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key) MergeCreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0(v CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey0) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsCreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey1 returns the union data inside the CreateDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key as a CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey1
 func (t CreateDeployment200JSONResponseBody_1_Routes_0_Transforms_0_Target_Key) AsCreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey1() (CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey1, error) {
 	var body CreateDeployment200JSONResponseBody1Routes0Transforms0TargetKey1
@@ -20003,6 +19977,32 @@ func (t *CreateSandboxesV3JSONBody_Source) FromCreateSandboxesV3JSONBodySource0(
 
 // MergeCreateSandboxesV3JSONBodySource0 performs a merge with any union data inside the CreateSandboxesV3JSONBody_Source, using the provided CreateSandboxesV3JSONBodySource0
 func (t *CreateSandboxesV3JSONBody_Source) MergeCreateSandboxesV3JSONBodySource0(v CreateSandboxesV3JSONBodySource0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateSandboxesV3JSONBodySource1 returns the union data inside the CreateSandboxesV3JSONBody_Source as a CreateSandboxesV3JSONBodySource1
+func (t CreateSandboxesV3JSONBody_Source) AsCreateSandboxesV3JSONBodySource1() (CreateSandboxesV3JSONBodySource1, error) {
+	var body CreateSandboxesV3JSONBodySource1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateSandboxesV3JSONBodySource1 overwrites any union data inside the CreateSandboxesV3JSONBody_Source as the provided CreateSandboxesV3JSONBodySource1
+func (t *CreateSandboxesV3JSONBody_Source) FromCreateSandboxesV3JSONBodySource1(v CreateSandboxesV3JSONBodySource1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateSandboxesV3JSONBodySource1 performs a merge with any union data inside the CreateSandboxesV3JSONBody_Source, using the provided CreateSandboxesV3JSONBodySource1
+func (t *CreateSandboxesV3JSONBody_Source) MergeCreateSandboxesV3JSONBodySource1(v CreateSandboxesV3JSONBodySource1) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err

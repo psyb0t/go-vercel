@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.61.0, 2026-12-30
+
+- Regenerated the client from the OpenAPI spec (`api/openapi.json`, version 0.0.1). The spec file itself did not change, only the generated output.
+- Renumbered the anonymous `UserEventPayload` types again, so numbered types such as `UserEventPayload100` to `UserEventPayload111` now map to different event shapes. For example `UserEventPayload100` lost `FromDeploymentId`, `ProjectId`, `ProjectName`, `Reason` and `ToDeploymentId`, and gained `Configurations` and `OwnerId`. Code that names these types must change.
+- Changed field types on renumbered types, for example `UserEventPayload102.IntegrationName` from `string` to `*string` and `UserEventPayload103.LogDrainUrl` from `*string` to `string`.
+- Changed `UserEvent_Payload_366_ConfigVersion` from a union struct to `float32`.
+- Removed `(*UserEventPayload127).Set`, `(*UserEventPayload127).UnmarshalJSON`, `(*UserEventPayload556).Set` and `(*UserEventPayload556).UnmarshalJSON`, and added the same methods on `UserEventPayload126` and `UserEventPayload555`.
+- Removed `(*UserEvent_Payload).FromUserEventPayload287`, `FromUserEventPayload612` and the matching `MergeUserEventPayload` methods, and added `FromUserEventPayload288` and `MergeUserEventPayload288`.
+- Renamed enum types and constants to follow the new numbering, for example `UserEventPayload105Provider` constants moved to `UserEventPayload104Provider`.
+
 ## v0.60.0, 2026-12-27
 
 - Regenerated the client from the updated OpenAPI spec (`api/openapi.json`, version 0.0.1).

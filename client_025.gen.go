@@ -16,27 +16,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// UpdateCheckWithBody Deprecated:
-// . Update a check
-//
-// Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/deployments/{deploymentId}/checks/{checkId} (the `UpdateCheck` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) UpdateCheckWithBody(ctx context.Context, deploymentId string, checkId string, params *UpdateCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCheckRequestWithBody(c.Server, deploymentId, checkId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // UpdateCheck Deprecated:
 // . Update a check
 //

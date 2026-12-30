@@ -219,6 +219,9 @@ func ParseRestartProjectDaemonInstanceResponse(rsp *http.Response) (*RestartProj
 	case rsp.StatusCode == 500:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -2727,6 +2730,9 @@ func ParseSignFlagOverridesResponse(rsp *http.Response) (*SignFlagOverridesRespo
 		break // No content-type
 
 	case rsp.StatusCode == 413:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -12598,6 +12604,9 @@ func ParseListRepositoriesResponse(rsp *http.Response) (*ListRepositoriesRespons
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -12648,6 +12657,9 @@ func ParseCreateRepositoryResponse(rsp *http.Response) (*CreateRepositoryRespons
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -12687,6 +12699,9 @@ func ParseDeleteRepositoryResponse(rsp *http.Response) (*DeleteRepositoryRespons
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -12733,6 +12748,9 @@ func ParseGetRepositoryResponse(rsp *http.Response) (*GetRepositoryResponse, err
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -12772,6 +12790,9 @@ func ParseListRepositoryImagesResponse(rsp *http.Response) (*ListRepositoryImage
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -12818,6 +12839,9 @@ func ParseGetRepositoryImageResponse(rsp *http.Response) (*GetRepositoryImageRes
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -12857,6 +12881,9 @@ func ParseDeleteRepositoryImageResponse(rsp *http.Response) (*DeleteRepositoryIm
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -12900,6 +12927,9 @@ func ParseRemoveRepositoryPermissionResponse(rsp *http.Response) (*RemoveReposit
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -12939,6 +12969,9 @@ func ParseListRepositoryPermissionsResponse(rsp *http.Response) (*ListRepository
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -12985,6 +13018,9 @@ func ParseAddRepositoryPermissionResponse(rsp *http.Response) (*AddRepositoryPer
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -13024,6 +13060,9 @@ func ParseClearRepositoryPermissionsResponse(rsp *http.Response) (*ClearReposito
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -13082,6 +13121,9 @@ func ParseListRepositoryTagsResponse(rsp *http.Response) (*ListRepositoryTagsRes
 	case rsp.StatusCode == 410:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -13124,6 +13166,9 @@ func ParseGetRepositoryTagResponse(rsp *http.Response) (*GetRepositoryTagRespons
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -18691,6 +18736,9 @@ func ParseGetRootResponse(rsp *http.Response) (*GetRootResponse, error) {
 		break // No content-type
 
 	case rsp.StatusCode == 410:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}

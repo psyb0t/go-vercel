@@ -5660,6 +5660,9 @@ func ParseCreateConnectorAuthorizationRequestResponse(rsp *http.Response) (*Crea
 	case rsp.StatusCode == 500:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -5935,6 +5938,9 @@ func ParseGetConnectorResponse(rsp *http.Response) (*GetConnectorResponse, error
 		response.JSON500 = &dest
 
 	case rsp.StatusCode == 501:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	case rsp.StatusCode == 504:
@@ -6618,6 +6624,9 @@ func ParseGetConnectorTokenResponse(rsp *http.Response) (*GetConnectorTokenRespo
 		break // No content-type
 
 	case rsp.StatusCode == 500:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	case rsp.StatusCode == 504:
@@ -7621,6 +7630,9 @@ func ParseDeleteDriveSnapshotResponse(rsp *http.Response) (*DeleteDriveSnapshotR
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -7669,6 +7681,9 @@ func ParseListDriveSnapshotsResponse(rsp *http.Response) (*ListDriveSnapshotsRes
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -7727,6 +7742,9 @@ func ParseCreateDriveSnapshotResponse(rsp *http.Response) (*CreateDriveSnapshotR
 	case rsp.StatusCode == 500:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -7772,6 +7790,9 @@ func ParseGetDriveSnapshotResponse(rsp *http.Response) (*GetDriveSnapshotRespons
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -7824,6 +7845,9 @@ func ParseDeleteDriveV1Response(rsp *http.Response) (*DeleteDriveV1Response, err
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -7869,6 +7893,9 @@ func ParseGetDriveV1Response(rsp *http.Response) (*GetDriveV1Response, error) {
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -8043,6 +8070,9 @@ func ParseBatchDriveFsResponse(rsp *http.Response) (*BatchDriveFsResponse, error
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -8088,6 +8118,9 @@ func ParseGetDriveFsCapabilitiesResponse(rsp *http.Response) (*GetDriveFsCapabil
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -8156,6 +8189,9 @@ func ParseFlushDriveFsResponse(rsp *http.Response) (*FlushDriveFsResponse, error
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -8207,6 +8243,9 @@ func ParseImportDriveFsResponse(rsp *http.Response) (*ImportDriveFsResponse, err
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -8261,6 +8300,9 @@ func ParseListDriveFsFilesResponse(rsp *http.Response) (*ListDriveFsFilesRespons
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -8326,6 +8368,9 @@ func ParseRenameDriveFsFileResponse(rsp *http.Response) (*RenameDriveFsFileRespo
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -8371,6 +8416,9 @@ func ParseRemoveDriveFsFileResponse(rsp *http.Response) (*RemoveDriveFsFileRespo
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
@@ -8420,6 +8468,9 @@ func ParseGetDriveFsStatResponse(rsp *http.Response) (*GetDriveFsStatResponse, e
 	case rsp.StatusCode == 429:
 		break // No content-type
 
+	case rsp.StatusCode == 503:
+		break // No content-type
+
 	}
 
 	return response, nil
@@ -8465,6 +8516,9 @@ func ParseWriteDriveFsFileResponse(rsp *http.Response) (*WriteDriveFsFileRespons
 		break // No content-type
 
 	case rsp.StatusCode == 429:
+		break // No content-type
+
+	case rsp.StatusCode == 503:
 		break // No content-type
 
 	}
