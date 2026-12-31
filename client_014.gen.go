@@ -7,6 +7,164 @@ import (
 	"encoding/json"
 )
 
+// DeletePageIntegrityResource200JSONResponseBody1 defines parameters for DeletePageIntegrityResource.
+type DeletePageIntegrityResource200JSONResponseBody1 struct {
+	HeaderName string                                              `json:"headerName"`
+	Type       DeletePageIntegrityResource200JSONResponseBody1Type `json:"type"`
+}
+
+// DeletePageIntegrityResource200JSONResponseBody1Type defines parameters for DeletePageIntegrityResource.
+type DeletePageIntegrityResource200JSONResponseBody1Type string
+
+// DeletePageIntegrityResource200JSONResponseBody2 defines parameters for DeletePageIntegrityResource.
+type DeletePageIntegrityResource200JSONResponseBody2 struct {
+	ResourceUrl string                                              `json:"resourceUrl"`
+	Type        DeletePageIntegrityResource200JSONResponseBody2Type `json:"type"`
+}
+
+// DeletePageIntegrityResource200JSONResponseBody2Type defines parameters for DeletePageIntegrityResource.
+type DeletePageIntegrityResource200JSONResponseBody2Type string
+
+// DeletePageIntegrityResource200JSONResponseBody defines parameters for DeletePageIntegrityResource.
+type DeletePageIntegrityResource200JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// ClearPageIntegrityInventoryParams defines parameters for ClearPageIntegrityInventory.
+type ClearPageIntegrityInventoryParams struct {
+	ProjectId string `form:"projectId" json:"projectId"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ClearPageIntegrityInventory200JSONResponseBodyClearedConnectSrcNormalizationRules defines parameters for ClearPageIntegrityInventory.
+type ClearPageIntegrityInventory200JSONResponseBodyClearedConnectSrcNormalizationRules bool
+
+// ListPageIntegrityItemsParams defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItemsParams struct {
+	ProjectId       string                                     `form:"projectId" json:"projectId"`
+	Kind            *ListPageIntegrityItemsParamsKind          `form:"kind,omitempty" json:"kind,omitempty"`
+	Status          *string                                    `form:"status,omitempty" json:"status,omitempty"`
+	Environment     *ListPageIntegrityItemsParamsEnvironment   `form:"environment,omitempty" json:"environment,omitempty"`
+	ApprovalScope   *ListPageIntegrityItemsParamsApprovalScope `form:"approvalScope,omitempty" json:"approvalScope,omitempty"`
+	Q               *string                                    `form:"q,omitempty" json:"q,omitempty"`
+	ApprovalRuleKey *string                                    `form:"approvalRuleKey,omitempty" json:"approvalRuleKey,omitempty"`
+	Limit           *int                                       `form:"limit,omitempty" json:"limit,omitempty"`
+	Cursor          *string                                    `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// ListPageIntegrityItemsParamsKind defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItemsParamsKind string
+
+// ListPageIntegrityItemsParamsEnvironment defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItemsParamsEnvironment string
+
+// ListPageIntegrityItemsParamsApprovalScope defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItemsParamsApprovalScope string
+
+// ListPageIntegrityItems200JSONResponseBody0 defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody0 = []ListPageIntegrityItems200JSONResponseBody_0_Item
+
+// ListPageIntegrityItems200JSONResponseBody00 defines parameters for ListPageIntegrityItems.
+type ListPageIntegrityItems200JSONResponseBody00 struct {
+	ApprovalRuleKey *string                                                   `json:"approvalRuleKey,omitempty"`
+	ApprovalScope   *ListPageIntegrityItems200JSONResponseBody00ApprovalScope `json:"approvalScope"`
+	AstHash         *string                                                   `json:"astHash"`
+	ContentHash     *string                                                   `json:"contentHash"`
+	DecisionHistory []struct {
+		Actor struct {
+			// Id The ID of the actor.
+			Id string `json:"id"`
+
+			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+			Name *string `json:"name,omitempty"`
+
+			// Type The type of the actor.
+			Type ListPageIntegrityItems200JSONResponseBody00DecisionHistoryActorType `json:"type"`
+		} `json:"actor"`
+
+		// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
+		ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
+
+		// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
+		Hash *string `json:"hash"`
+
+		// Justification Justification supplied by the caller.
+		Justification *string `json:"justification"`
+
+		// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
+		RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
+
+		// Source Optional provenance for decisions automated by a standing script rule.
+		Source *ListPageIntegrityItems200JSONResponseBody00DecisionHistorySource `json:"source,omitempty"`
+
+		// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
+		Status ListPageIntegrityItems200JSONResponseBody00DecisionHistoryStatus `json:"status"`
+
+		// Timestamp Epoch ms at which the action committed.
+		Timestamp float32 `json:"timestamp"`
+
+		// UserId User who performed the action.
+		UserId string `json:"userId"`
+	} `json:"decisionHistory"`
+	FirstSeen     float32                                         `json:"firstSeen"`
+	Id            string                                          `json:"id"`
+	Justification *string                                         `json:"justification"`
+	Kind          ListPageIntegrityItems200JSONResponseBody00Kind `json:"kind"`
+	LastChecked   float32                                         `json:"lastChecked"`
+	LastSeen      float32                                         `json:"lastSeen"`
+	ModifiedAt    *float32                                        `json:"modifiedAt"`
+	ModifiedBy    *string                                         `json:"modifiedBy"`
+
+	// Modifier Who last approved or rejected the item, when recorded.
+	Modifier *struct {
+		// Id The ID of the actor.
+		Id string `json:"id"`
+
+		// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
+		Name *string `json:"name,omitempty"`
+
+		// Type The type of the actor.
+		Type ListPageIntegrityItems200JSONResponseBody00ModifierType `json:"type"`
+	} `json:"modifier,omitempty"`
+	SeenInPreview    ListPageIntegrityItems200JSONResponseBody00SeenInPreview    `json:"seenInPreview"`
+	SeenInProduction ListPageIntegrityItems200JSONResponseBody00SeenInProduction `json:"seenInProduction"`
+
+	// SeenOnPages Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
+	SeenOnPages []string                                          `json:"seenOnPages"`
+	Source      ListPageIntegrityItems200JSONResponseBody00Source `json:"source"`
+
+	// StaticSignals Static capability signals extracted from a script body at scan time.
+	StaticSignals *struct {
+		DestinationHosts       []string                                                                       `json:"destinationHosts"`
+		HasDynamicDestinations ListPageIntegrityItems200JSONResponseBody00StaticSignalsHasDynamicDestinations `json:"hasDynamicDestinations"`
+		InputCapture           []string                                                                       `json:"inputCapture"`
+		NetworkApis            []string                                                                       `json:"networkApis"`
+
+		// Obfuscation Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped — treat absent as "not assessed", never "clean".
+		Obfuscation *struct {
+			ComputedMemberRatio     float32 `json:"computedMemberRatio"`
+			EncodedExecutionDensity float32 `json:"encodedExecutionDensity"`
+			HexIdentifierRatio      float32 `json:"hexIdentifierRatio"`
+			HighEntropyLiteralRatio float32 `json:"highEntropyLiteralRatio"`
+			IndirectExecutionChain  float32 `json:"indirectExecutionChain"`
+			StringArrayIndirection  float32 `json:"stringArrayIndirection"`
+		} `json:"obfuscation,omitempty"`
+		TargetingKeywords []string `json:"targetingKeywords"`
+	} `json:"staticSignals"`
+	Status ListPageIntegrityItems200JSONResponseBody00Status `json:"status"`
+}
+
 // ListPageIntegrityItems200JSONResponseBody00ApprovalScope defines parameters for ListPageIntegrityItems.
 type ListPageIntegrityItems200JSONResponseBody00ApprovalScope string
 
@@ -19847,171 +20005,4 @@ type CancelDeployment200JSONResponseBodyServices1Routes0Important bool
 type CancelDeployment200JSONResponseBodyServices1Routes0Missing0 struct {
 	Type  CancelDeployment200JSONResponseBodyServices1Routes0Missing0Type         `json:"type"`
 	Value CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value `json:"value"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Type string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                      `json:"gt,omitempty"`
-	Gte  *float32                                                                      `json:"gte,omitempty"`
-	Inc  *[]string                                                                     `json:"inc,omitempty"`
-	Lt   *float32                                                                      `json:"lt,omitempty"`
-	Lte  *float32                                                                      `json:"lte,omitempty"`
-	Neq  *string                                                                       `json:"neq,omitempty"`
-	Ninc *[]string                                                                     `json:"ninc,omitempty"`
-	Pre  *string                                                                       `json:"pre,omitempty"`
-	Re   *string                                                                       `json:"re,omitempty"`
-	Suf  *string                                                                       `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing0Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_0_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1 struct {
-	Key   string                                                                   `json:"key"`
-	Type  CancelDeployment200JSONResponseBodyServices1Routes0Missing1Type          `json:"type"`
-	Value *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value `json:"value,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Type string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                      `json:"gt,omitempty"`
-	Gte  *float32                                                                      `json:"gte,omitempty"`
-	Inc  *[]string                                                                     `json:"inc,omitempty"`
-	Lt   *float32                                                                      `json:"lt,omitempty"`
-	Lte  *float32                                                                      `json:"lte,omitempty"`
-	Neq  *string                                                                       `json:"neq,omitempty"`
-	Ninc *[]string                                                                     `json:"ninc,omitempty"`
-	Pre  *string                                                                       `json:"pre,omitempty"`
-	Re   *string                                                                       `json:"re,omitempty"`
-	Suf  *string                                                                       `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Missing1Value1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_1_Value struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_Item defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Missing_Item struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0MitigateAction defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0MitigateAction string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Override defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Override bool
-
-// CancelDeployment200JSONResponseBodyServices1Routes0RespectOriginCacheControl defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0RespectOriginCacheControl bool
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0 struct {
-	Args   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Args `json:"args,omitempty"`
-	Env    *[]string                                                                  `json:"env,omitempty"`
-	Op     CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Op           `json:"op"`
-	Target struct {
-		Key CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key `json:"key"`
-	} `json:"target"`
-	Type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Type `json:"type"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Args1 = []string
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Args defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Args struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Op defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Op string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1 struct {
-	Eq   *CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq `json:"eq,omitempty"`
-	Gt   *float32                                                                              `json:"gt,omitempty"`
-	Gte  *float32                                                                              `json:"gte,omitempty"`
-	Inc  *[]string                                                                             `json:"inc,omitempty"`
-	Lt   *float32                                                                              `json:"lt,omitempty"`
-	Lte  *float32                                                                              `json:"lte,omitempty"`
-	Neq  *string                                                                               `json:"neq,omitempty"`
-	Ninc *[]string                                                                             `json:"ninc,omitempty"`
-	Pre  *string                                                                               `json:"pre,omitempty"`
-	Suf  *string                                                                               `json:"suf,omitempty"`
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq0 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq0 = string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0TargetKey1Eq1 = float32
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key_1_Eq struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBody_Services_1_Routes_0_Transforms_0_Target_Key struct {
-	union json.RawMessage
-}
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Type defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms0Type string
-
-// CancelDeployment200JSONResponseBodyServices1Routes0Transforms1 defines parameters for CancelDeployment.
-type CancelDeployment200JSONResponseBodyServices1Routes0Transforms1 struct {
-	Args string    `json:"args"`
-	Env  *[]string `json:"env,omitempty"`
-
-	// Fallback Keep an earlier request.path value. Builders use this for fallback routes.
-	Fallback *CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Fallback `json:"fallback,omitempty"`
-	Op       CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Op        `json:"op"`
-	Type     CancelDeployment200JSONResponseBodyServices1Routes0Transforms1Type      `json:"type"`
 }

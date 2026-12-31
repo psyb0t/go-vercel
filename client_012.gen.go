@@ -10,6 +10,116 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ListAiGatewayVirtualModelConfigsParamsIncludeArchived defines parameters for ListAiGatewayVirtualModelConfigs.
+type ListAiGatewayVirtualModelConfigsParamsIncludeArchived string
+
+// DeleteAiGatewayVirtualModelConfigBySlugParams defines parameters for DeleteAiGatewayVirtualModelConfigBySlug.
+type DeleteAiGatewayVirtualModelConfigBySlugParams struct {
+	OwnerId         *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
+	UpdatedBy       *string `form:"updatedBy,omitempty" json:"updatedBy,omitempty"`
+	ActingIp        *string `form:"actingIp,omitempty" json:"actingIp,omitempty"`
+	ActingUserAgent *string `form:"actingUserAgent,omitempty" json:"actingUserAgent,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetAiGatewayVirtualModelConfigBySlugParams defines parameters for GetAiGatewayVirtualModelConfigBySlug.
+type GetAiGatewayVirtualModelConfigBySlugParams struct {
+	OwnerId *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
+
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// UpdateAiGatewayVirtualModelConfigBySlugJSONBody defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
+type UpdateAiGatewayVirtualModelConfigBySlugJSONBody struct {
+	// AllowFallbackFromFast Allow fallback from fast to standard providers on failure. `null` removes the stored value.
+	AllowFallbackFromFast *bool `json:"allowFallbackFromFast,omitempty"`
+
+	// ByokCredentialIds The BYOK credentials that this virtual model can use. `null` removes the stored value.
+	ByokCredentialIds *[]string `json:"byokCredentialIds,omitempty"`
+
+	// Caching Use caching if available. `@default` ignores the value from the inference request. `null` removes the stored value.
+	Caching *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyCaching `json:"caching,omitempty"`
+
+	// Deleted Set to `false` to restore a deleted virtual model.
+	Deleted     *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyDeleted `json:"deleted,omitempty"`
+	Description *string                                                 `json:"description,omitempty"`
+
+	// DisallowPromptTraining Only use providers that do not train on prompts. `null` removes the stored value.
+	DisallowPromptTraining *bool `json:"disallowPromptTraining,omitempty"`
+
+	// DisplayName The name shown in the UI.
+	DisplayName *string `json:"displayName,omitempty"`
+
+	// Has Limit providers to those with these features. `null` removes the stored value.
+	Has *[]UpdateAiGatewayVirtualModelConfigBySlugJSONBodyHas `json:"has,omitempty"`
+
+	// HipaaCompliant Only use HIPAA-compliant providers. `null` removes the stored value.
+	HipaaCompliant *bool `json:"hipaaCompliant,omitempty"`
+
+	// InferenceRegion The region that requests are pinned to. `null` removes the stored value.
+	InferenceRegion *struct {
+		// GeoRegion The geo zone, for example `us` or `eu`. Required when `scope` is `zone`.
+		GeoRegion *string `json:"geoRegion,omitempty"`
+
+		// Providers Region overrides for each provider, keyed by provider slug.
+		Providers *map[string]*struct {
+			// GeoRegion The geo zone, for example `us` or `eu`. Required when `scope` is `zone`.
+			GeoRegion *string `json:"geoRegion,omitempty"`
+
+			// Scope The pin scope: `zone` (a geo zone) or `global`.
+			Scope *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyInferenceRegionProvidersScope `json:"scope,omitempty"`
+		} `json:"providers,omitempty"`
+
+		// Scope The pin scope: `zone` (a geo zone) or `global`.
+		Scope *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyInferenceRegionScope `json:"scope,omitempty"`
+	} `json:"inferenceRegion,omitempty"`
+
+	// ModelSlug The model that the virtual model resolves to: a catalog model such as `openai/gpt-4o-mini`, or one of your team's private models as `private/<slug>`. Required on create.
+	ModelSlug *string `json:"modelSlug,omitempty"`
+
+	// Models The ordered fallback models, optionally led by one conditional `{ model, when }` entry.
+	Models *[]UpdateAiGatewayVirtualModelConfigBySlugJSONBody_Models_Item `json:"models,omitempty"`
+
+	// ObservabilityTags Observability tags attached to requests through this virtual model.
+	ObservabilityTags *[]string `json:"observabilityTags,omitempty"`
+
+	// ProviderOnly Restrict routing to these providers.
+	ProviderOnly *[]string `json:"providerOnly,omitempty"`
+
+	// ProviderOptions Provider-specific options, keyed by provider slug. The slug of one of your team's private providers is also valid. `null` removes the stored value.
+	ProviderOptions *map[string]map[string]interface{} `json:"providerOptions,omitempty"`
+
+	// ProviderOrder The providers to try, in order.
+	ProviderOrder *[]string `json:"providerOrder,omitempty"`
+
+	// ProviderTimeouts Provider timeouts in milliseconds. `@default` ignores the value from the inference request. `null` removes the stored value.
+	ProviderTimeouts *UpdateAiGatewayVirtualModelConfigBySlugJSONBody_ProviderTimeouts `json:"providerTimeouts,omitempty"`
+
+	// ServiceTier The service tier for providers that support it. `@default` ignores the value from the inference request. `null` removes the stored value.
+	ServiceTier *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyServiceTier `json:"serviceTier,omitempty"`
+
+	// Sort Rank eligible providers by an attribute. `@default` ignores the value from the inference request. `null` removes the stored value.
+	Sort *UpdateAiGatewayVirtualModelConfigBySlugJSONBodySort `json:"sort,omitempty"`
+
+	// Speed Only use the fastest providers, with short timeouts. `null` removes the stored value.
+	Speed *UpdateAiGatewayVirtualModelConfigBySlugJSONBodySpeed `json:"speed,omitempty"`
+
+	// Status The lifecycle status: `draft`, `active`, or `archived`. Any value other than `active` stops it serving requests. Defaults to `active`.
+	Status *string `json:"status,omitempty"`
+
+	// ZeroDataRetention Only use providers with zero data retention. `null` removes the stored value.
+	ZeroDataRetention *bool `json:"zeroDataRetention,omitempty"`
+}
+
 // UpdateAiGatewayVirtualModelConfigBySlugParams defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
 type UpdateAiGatewayVirtualModelConfigBySlugParams struct {
 	// TeamId The Team identifier to perform the request on behalf of.
@@ -93,6 +203,18 @@ type UpdateAiGatewayVirtualModelConfigBySlugJSONBodySort string
 
 // UpdateAiGatewayVirtualModelConfigBySlugJSONBodySpeed defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
 type UpdateAiGatewayVirtualModelConfigBySlugJSONBodySpeed string
+
+// GetUrlProtectionBypassParams defines parameters for GetUrlProtectionBypass.
+type GetUrlProtectionBypassParams struct {
+	// TeamId The Team identifier to perform the request on behalf of.
+	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
+
+	// Slug The Team slug to perform the request on behalf of.
+	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
+}
+
+// GetUrlProtectionBypass200JSONResponseBodyProtectionBypassScope defines parameters for GetUrlProtectionBypass.
+type GetUrlProtectionBypass200JSONResponseBodyProtectionBypassScope string
 
 // PatchUrlProtectionBypassJSONBody defines parameters for PatchUrlProtectionBypass.
 type PatchUrlProtectionBypassJSONBody struct {
@@ -19921,93 +20043,3 @@ type GetProjectEnv200JSONResponseBody2 struct {
 	// Visibility User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
 	Visibility *GetProjectEnv200JSONResponseBody2Visibility `json:"visibility,omitempty"`
 }
-
-// GetProjectEnv200JSONResponseBody2ContentHint0 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint0 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint0Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint0Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint0Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint1 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint1 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint1Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint1Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint1Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint2 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint2 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint2Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint2Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint2Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint3 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint3 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint3Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint3Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint3Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint4 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint4 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint4Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint4Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint4Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint5 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint5 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint5Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint5Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint5Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint6 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint6 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint6Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint6Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint6Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint7 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint7 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint7Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint7Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint7Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint8 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint8 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint8Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint8Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint8Type string
-
-// GetProjectEnv200JSONResponseBody2ContentHint9 defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint9 struct {
-	StoreId string                                            `json:"storeId"`
-	Type    GetProjectEnv200JSONResponseBody2ContentHint9Type `json:"type"`
-}
-
-// GetProjectEnv200JSONResponseBody2ContentHint9Type defines parameters for GetProjectEnv.
-type GetProjectEnv200JSONResponseBody2ContentHint9Type string

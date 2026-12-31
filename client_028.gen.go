@@ -1048,6 +1048,69 @@ func (r UpdateAiGatewayVirtualModelConfigBySlugResponse) ContentType() string {
 	return ""
 }
 
+type GetUrlProtectionBypassResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		CustomShareableLink *struct {
+			AuthFailCallback *string `json:"authFailCallback,omitempty"`
+			ShareParam       *string `json:"shareParam,omitempty"`
+		} `json:"customShareableLink,omitempty"`
+		ProtectionBypass map[string]struct {
+			CreatedAt float32                                                        `json:"createdAt"`
+			CreatedBy string                                                         `json:"createdBy"`
+			Expires   *float32                                                       `json:"expires,omitempty"`
+			Scope     GetUrlProtectionBypass200JSONResponseBodyProtectionBypassScope `json:"scope"`
+		} `json:"protectionBypass"`
+	}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetUrlProtectionBypassResponse) GetJSON200() *struct {
+	CustomShareableLink *struct {
+		AuthFailCallback *string `json:"authFailCallback,omitempty"`
+		ShareParam       *string `json:"shareParam,omitempty"`
+	} `json:"customShareableLink,omitempty"`
+	ProtectionBypass map[string]struct {
+		CreatedAt float32                                                        `json:"createdAt"`
+		CreatedBy string                                                         `json:"createdBy"`
+		Expires   *float32                                                       `json:"expires,omitempty"`
+		Scope     GetUrlProtectionBypass200JSONResponseBodyProtectionBypassScope `json:"scope"`
+	} `json:"protectionBypass"`
+} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetUrlProtectionBypassResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetUrlProtectionBypassResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetUrlProtectionBypassResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetUrlProtectionBypassResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PatchUrlProtectionBypassResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response

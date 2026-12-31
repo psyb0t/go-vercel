@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.62.0, 2026-12-31
+
+- Regenerated the client from the OpenAPI spec (`api/openapi.json`, version 0.0.1). The spec file itself did not change, only the generated output.
+- Added the `GetUrlProtectionBypass` operation: `(*Client).GetUrlProtectionBypass`, `(*ClientWithResponses).GetUrlProtectionBypassWithResponse`, `GetUrlProtectionBypassParams`, `GetUrlProtectionBypassResponse`, `NewGetUrlProtectionBypassRequest` and `ParseGetUrlProtectionBypassResponse`. Both client interfaces gained the matching methods, so custom implementations of `ClientInterface` and `ClientWithResponsesInterface` must add them.
+- Added the `alias-protection-bypass-read` event type as `ListEventTypeNameAliasProtectionBypassRead`, `ListEventTypeReplacedByAliasProtectionBypassRead` and `UserEventTypeAliasProtectionBypassRead`.
+- Renumbered the anonymous `UserEventPayload` types again, so numbered types such as `UserEventPayload100` and `UserEventPayload101` now map to different event shapes. For example `UserEventPayload100` lost `Configurations` and `OwnerId`, and `UserEventPayload101` lost `Claims` and `ConfigurationId`. Code that names these types must change.
+- Renamed the nested `UserEvent_Payload_N_*` types to follow the new numbering, for example `UserEvent_Payload_110_Project_Microfrontends` is now `UserEvent_Payload_111_Project_Microfrontends`, and `UserEvent_Payload_195_PasswordProtection` is now `UserEvent_Payload_196_PasswordProtection`.
+- Removed `(*UserEventPayload126).Set`, `(*UserEventPayload126).UnmarshalJSON`, `(*UserEventPayload555).Set` and `(*UserEventPayload555).UnmarshalJSON`.
+- Removed `(*UserEvent_Payload).FromUserEventPayload288` and `MergeUserEventPayload288`.
+
 ## v0.61.0, 2026-12-30
 
 - Regenerated the client from the OpenAPI spec (`api/openapi.json`, version 0.0.1). The spec file itself did not change, only the generated output.

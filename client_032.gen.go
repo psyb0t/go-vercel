@@ -14,6 +14,21 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// ListConnectorsWithResponse List connectors
+//
+// List connectors that belong to a team.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/connect/connectors (the `ListConnectors` operationId).
+func (c *ClientWithResponses) ListConnectorsWithResponse(ctx context.Context, params *ListConnectorsParams, reqEditors ...RequestEditorFn) (*ListConnectorsResponse, error) {
+	rsp, err := c.ListConnectors(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListConnectorsResponse(rsp)
+}
+
 // UpdateConnectorWithBodyWithResponse Update a connector
 //
 // Update a connector and return the connector with any service-side update signals that the caller must handle.
@@ -3661,6 +3676,58 @@ func ParseUpdateAiGatewayVirtualModelConfigBySlugResponse(rsp *http.Response) (*
 		break // No content-type
 
 	case rsp.StatusCode == 500:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetUrlProtectionBypassResponse parses an HTTP response from a GetUrlProtectionBypassWithResponse call
+func ParseGetUrlProtectionBypassResponse(rsp *http.Response) (*GetUrlProtectionBypassResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetUrlProtectionBypassResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			CustomShareableLink *struct {
+				AuthFailCallback *string `json:"authFailCallback,omitempty"`
+				ShareParam       *string `json:"shareParam,omitempty"`
+			} `json:"customShareableLink,omitempty"`
+			ProtectionBypass map[string]struct {
+				CreatedAt float32                                                        `json:"createdAt"`
+				CreatedBy string                                                         `json:"createdBy"`
+				Expires   *float32                                                       `json:"expires,omitempty"`
+				Scope     GetUrlProtectionBypass200JSONResponseBodyProtectionBypassScope `json:"scope"`
+			} `json:"protectionBypass"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case rsp.StatusCode == 410:
 		break // No content-type
 
 	}

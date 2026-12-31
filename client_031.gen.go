@@ -11473,6 +11473,21 @@ func (c *ClientWithResponses) UpdateAiGatewayVirtualModelConfigBySlugWithRespons
 	return ParseUpdateAiGatewayVirtualModelConfigBySlugResponse(rsp)
 }
 
+// GetUrlProtectionBypassWithResponse Get the shareable links for a URL
+//
+// Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /aliases/{id}/protection-bypass (the `GetUrlProtectionBypass` operationId).
+func (c *ClientWithResponses) GetUrlProtectionBypassWithResponse(ctx context.Context, id string, params *GetUrlProtectionBypassParams, reqEditors ...RequestEditorFn) (*GetUrlProtectionBypassResponse, error) {
+	rsp, err := c.GetUrlProtectionBypass(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetUrlProtectionBypassResponse(rsp)
+}
+
 // PatchUrlProtectionBypassWithBodyWithResponse Update the protection bypass for a URL
 //
 // Update the protection bypass for the alias or deployment URL (used for user access & comment access for deployments). Used as shareable links and user scoped access for Vercel Authentication and also to allow external (logged in) people to comment on previews for Preview Comments (next-live-mode).
@@ -20006,19 +20021,4 @@ func (c *ClientWithResponses) DeleteAliasWithResponse(ctx context.Context, alias
 		return nil, err
 	}
 	return ParseDeleteAliasResponse(rsp)
-}
-
-// ListConnectorsWithResponse List connectors
-//
-// List connectors that belong to a team.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /v2/connect/connectors (the `ListConnectors` operationId).
-func (c *ClientWithResponses) ListConnectorsWithResponse(ctx context.Context, params *ListConnectorsParams, reqEditors ...RequestEditorFn) (*ListConnectorsResponse, error) {
-	rsp, err := c.ListConnectors(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListConnectorsResponse(rsp)
 }

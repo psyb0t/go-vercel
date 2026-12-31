@@ -10,6 +10,96 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// GetProjectEnv200JSONResponseBody2ContentHint0 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint0 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint0Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint0Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint0Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint1 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint1 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint1Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint1Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint1Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint2 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint2 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint2Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint2Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint2Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint3 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint3 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint3Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint3Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint3Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint4 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint4 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint4Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint4Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint4Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint5 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint5 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint5Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint5Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint5Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint6 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint6 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint6Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint6Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint6Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint7 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint7 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint7Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint7Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint7Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint8 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint8 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint8Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint8Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint8Type string
+
+// GetProjectEnv200JSONResponseBody2ContentHint9 defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint9 struct {
+	StoreId string                                            `json:"storeId"`
+	Type    GetProjectEnv200JSONResponseBody2ContentHint9Type `json:"type"`
+}
+
+// GetProjectEnv200JSONResponseBody2ContentHint9Type defines parameters for GetProjectEnv.
+type GetProjectEnv200JSONResponseBody2ContentHint9Type string
+
 // GetProjectEnv200JSONResponseBody2ContentHint10 defines parameters for GetProjectEnv.
 type GetProjectEnv200JSONResponseBody2ContentHint10 struct {
 	StoreId string                                             `json:"storeId"`
@@ -19921,161 +20011,3 @@ type DeletePageIntegrityResource200JSONResponseBody0 struct {
 
 // DeletePageIntegrityResource200JSONResponseBody0Type defines parameters for DeletePageIntegrityResource.
 type DeletePageIntegrityResource200JSONResponseBody0Type string
-
-// DeletePageIntegrityResource200JSONResponseBody1 defines parameters for DeletePageIntegrityResource.
-type DeletePageIntegrityResource200JSONResponseBody1 struct {
-	HeaderName string                                              `json:"headerName"`
-	Type       DeletePageIntegrityResource200JSONResponseBody1Type `json:"type"`
-}
-
-// DeletePageIntegrityResource200JSONResponseBody1Type defines parameters for DeletePageIntegrityResource.
-type DeletePageIntegrityResource200JSONResponseBody1Type string
-
-// DeletePageIntegrityResource200JSONResponseBody2 defines parameters for DeletePageIntegrityResource.
-type DeletePageIntegrityResource200JSONResponseBody2 struct {
-	ResourceUrl string                                              `json:"resourceUrl"`
-	Type        DeletePageIntegrityResource200JSONResponseBody2Type `json:"type"`
-}
-
-// DeletePageIntegrityResource200JSONResponseBody2Type defines parameters for DeletePageIntegrityResource.
-type DeletePageIntegrityResource200JSONResponseBody2Type string
-
-// DeletePageIntegrityResource200JSONResponseBody defines parameters for DeletePageIntegrityResource.
-type DeletePageIntegrityResource200JSONResponseBody struct {
-	union json.RawMessage
-}
-
-// ClearPageIntegrityInventoryParams defines parameters for ClearPageIntegrityInventory.
-type ClearPageIntegrityInventoryParams struct {
-	ProjectId string `form:"projectId" json:"projectId"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// ClearPageIntegrityInventory200JSONResponseBodyClearedConnectSrcNormalizationRules defines parameters for ClearPageIntegrityInventory.
-type ClearPageIntegrityInventory200JSONResponseBodyClearedConnectSrcNormalizationRules bool
-
-// ListPageIntegrityItemsParams defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItemsParams struct {
-	ProjectId       string                                     `form:"projectId" json:"projectId"`
-	Kind            *ListPageIntegrityItemsParamsKind          `form:"kind,omitempty" json:"kind,omitempty"`
-	Status          *string                                    `form:"status,omitempty" json:"status,omitempty"`
-	Environment     *ListPageIntegrityItemsParamsEnvironment   `form:"environment,omitempty" json:"environment,omitempty"`
-	ApprovalScope   *ListPageIntegrityItemsParamsApprovalScope `form:"approvalScope,omitempty" json:"approvalScope,omitempty"`
-	Q               *string                                    `form:"q,omitempty" json:"q,omitempty"`
-	ApprovalRuleKey *string                                    `form:"approvalRuleKey,omitempty" json:"approvalRuleKey,omitempty"`
-	Limit           *int                                       `form:"limit,omitempty" json:"limit,omitempty"`
-	Cursor          *string                                    `form:"cursor,omitempty" json:"cursor,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// ListPageIntegrityItemsParamsKind defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItemsParamsKind string
-
-// ListPageIntegrityItemsParamsEnvironment defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItemsParamsEnvironment string
-
-// ListPageIntegrityItemsParamsApprovalScope defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItemsParamsApprovalScope string
-
-// ListPageIntegrityItems200JSONResponseBody0 defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody0 = []ListPageIntegrityItems200JSONResponseBody_0_Item
-
-// ListPageIntegrityItems200JSONResponseBody00 defines parameters for ListPageIntegrityItems.
-type ListPageIntegrityItems200JSONResponseBody00 struct {
-	ApprovalRuleKey *string                                                   `json:"approvalRuleKey,omitempty"`
-	ApprovalScope   *ListPageIntegrityItems200JSONResponseBody00ApprovalScope `json:"approvalScope"`
-	AstHash         *string                                                   `json:"astHash"`
-	ContentHash     *string                                                   `json:"contentHash"`
-	DecisionHistory []struct {
-		Actor struct {
-			// Id The ID of the actor.
-			Id string `json:"id"`
-
-			// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-			Name *string `json:"name,omitempty"`
-
-			// Type The type of the actor.
-			Type ListPageIntegrityItems200JSONResponseBody00DecisionHistoryActorType `json:"type"`
-		} `json:"actor"`
-
-		// ApprovalRuleKey Canonical key of the script-approval rule that granted this decision.
-		ApprovalRuleKey *string `json:"approvalRuleKey,omitempty"`
-
-		// Hash For scripts: the `contentHash` at decision time (may be null on a resource that hasn't been scanned yet). For header hashes: the CSP hash itself (redundant with the map key, included for symmetry with scripts and so callers consuming a flat list don't need the key).
-		Hash *string `json:"hash"`
-
-		// Justification Justification supplied by the caller.
-		Justification *string `json:"justification"`
-
-		// RuleCreatedAt Creation time of the rule, snapshotted so deleted rules remain auditable.
-		RuleCreatedAt *float32 `json:"ruleCreatedAt,omitempty"`
-
-		// Source Optional provenance for decisions automated by a standing script rule.
-		Source *ListPageIntegrityItems200JSONResponseBody00DecisionHistorySource `json:"source,omitempty"`
-
-		// Status Action taken. Reuses the `'approved' | 'rejected'` subset of `ResourceStatus` so consumers can compare entries against the resource's current status without a separate enum.
-		Status ListPageIntegrityItems200JSONResponseBody00DecisionHistoryStatus `json:"status"`
-
-		// Timestamp Epoch ms at which the action committed.
-		Timestamp float32 `json:"timestamp"`
-
-		// UserId User who performed the action.
-		UserId string `json:"userId"`
-	} `json:"decisionHistory"`
-	FirstSeen     float32                                         `json:"firstSeen"`
-	Id            string                                          `json:"id"`
-	Justification *string                                         `json:"justification"`
-	Kind          ListPageIntegrityItems200JSONResponseBody00Kind `json:"kind"`
-	LastChecked   float32                                         `json:"lastChecked"`
-	LastSeen      float32                                         `json:"lastSeen"`
-	ModifiedAt    *float32                                        `json:"modifiedAt"`
-	ModifiedBy    *string                                         `json:"modifiedBy"`
-
-	// Modifier Who last approved or rejected the item, when recorded.
-	Modifier *struct {
-		// Id The ID of the actor.
-		Id string `json:"id"`
-
-		// Name The display name of an app or integration actor, when available. Only set when reading Page Integrity inventory and config.
-		Name *string `json:"name,omitempty"`
-
-		// Type The type of the actor.
-		Type ListPageIntegrityItems200JSONResponseBody00ModifierType `json:"type"`
-	} `json:"modifier,omitempty"`
-	SeenInPreview    ListPageIntegrityItems200JSONResponseBody00SeenInPreview    `json:"seenInPreview"`
-	SeenInProduction ListPageIntegrityItems200JSONResponseBody00SeenInProduction `json:"seenInProduction"`
-
-	// SeenOnPages Recent distinct page paths this script was observed on, newest-first. Absent on legacy rows; surfaced as `[]`.
-	SeenOnPages []string                                          `json:"seenOnPages"`
-	Source      ListPageIntegrityItems200JSONResponseBody00Source `json:"source"`
-
-	// StaticSignals Static capability signals extracted from a script body at scan time.
-	StaticSignals *struct {
-		DestinationHosts       []string                                                                       `json:"destinationHosts"`
-		HasDynamicDestinations ListPageIntegrityItems200JSONResponseBody00StaticSignalsHasDynamicDestinations `json:"hasDynamicDestinations"`
-		InputCapture           []string                                                                       `json:"inputCapture"`
-		NetworkApis            []string                                                                       `json:"networkApis"`
-
-		// Obfuscation Obfuscation measurements. Optional and absent on rows scanned before obfuscation shipped — treat absent as "not assessed", never "clean".
-		Obfuscation *struct {
-			ComputedMemberRatio     float32 `json:"computedMemberRatio"`
-			EncodedExecutionDensity float32 `json:"encodedExecutionDensity"`
-			HexIdentifierRatio      float32 `json:"hexIdentifierRatio"`
-			HighEntropyLiteralRatio float32 `json:"highEntropyLiteralRatio"`
-			IndirectExecutionChain  float32 `json:"indirectExecutionChain"`
-			StringArrayIndirection  float32 `json:"stringArrayIndirection"`
-		} `json:"obfuscation,omitempty"`
-		TargetingKeywords []string `json:"targetingKeywords"`
-	} `json:"staticSignals"`
-	Status ListPageIntegrityItems200JSONResponseBody00Status `json:"status"`
-}

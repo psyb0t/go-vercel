@@ -8,6 +8,41 @@ import (
 	"time"
 )
 
+// Defines values for RemoveProjectEnv200JSONResponseBody2ContentHint10Type.
+const (
+	RemoveProjectEnv200JSONResponseBody2ContentHint10TypePostgresUser RemoveProjectEnv200JSONResponseBody2ContentHint10Type = "postgres-user"
+)
+
+// Valid indicates whether the value is a known member of the RemoveProjectEnv200JSONResponseBody2ContentHint10Type enum.
+func (e RemoveProjectEnv200JSONResponseBody2ContentHint10Type) Valid() bool {
+	switch e {
+	case RemoveProjectEnv200JSONResponseBody2ContentHint10TypePostgresUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveProjectEnv200JSONResponseBody2ContentHint11Type.
+const (
+	RemoveProjectEnv200JSONResponseBody2ContentHint11TypePostgresHost RemoveProjectEnv200JSONResponseBody2ContentHint11Type = "postgres-host"
+)
+
+// Valid indicates whether the value is a known member of the RemoveProjectEnv200JSONResponseBody2ContentHint11Type enum.
+func (e RemoveProjectEnv200JSONResponseBody2ContentHint11Type) Valid() bool {
+	switch e {
+	case RemoveProjectEnv200JSONResponseBody2ContentHint11TypePostgresHost:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RemoveProjectEnv200JSONResponseBody2ContentHint12Type.
+const (
+	RemoveProjectEnv200JSONResponseBody2ContentHint12TypePostgresPassword RemoveProjectEnv200JSONResponseBody2ContentHint12Type = "postgres-password"
+)
+
 // Valid indicates whether the value is a known member of the RemoveProjectEnv200JSONResponseBody2ContentHint12Type enum.
 func (e RemoveProjectEnv200JSONResponseBody2ContentHint12Type) Valid() bool {
 	switch e {
@@ -8061,52 +8096,60 @@ type UserEventPayload28Action string
 
 // UserEventPayload29 The payload of the event, if requested.
 type UserEventPayload29 struct {
-	Alias         string `json:"alias"`
-	DeploymentUrl string `json:"deploymentUrl"`
+	Alias       string `json:"alias"`
+	AliasId     string `json:"aliasId"`
+	ProjectId   string `json:"projectId"`
+	ProjectName string `json:"projectName"`
 }
 
 // UserEventPayload30 The payload of the event, if requested.
 type UserEventPayload30 struct {
-	Alias    *string `json:"alias,omitempty"`
-	UserId   *string `json:"userId,omitempty"`
-	Username *string `json:"username,omitempty"`
+	Alias         string `json:"alias"`
+	DeploymentUrl string `json:"deploymentUrl"`
 }
 
 // UserEventPayload31 The payload of the event, if requested.
 type UserEventPayload31 struct {
 	Alias    *string `json:"alias,omitempty"`
-	AliasId  *string `json:"aliasId,omitempty"`
 	UserId   *string `json:"userId,omitempty"`
 	Username *string `json:"username,omitempty"`
 }
 
 // UserEventPayload32 The payload of the event, if requested.
 type UserEventPayload32 struct {
-	AttackModeActiveUntil     *float32                                 `json:"attackModeActiveUntil,omitempty"`
-	AttackModeEnabled         UserEventPayload32AttackModeEnabled      `json:"attackModeEnabled"`
-	PrevAttackModeActiveUntil *float32                                 `json:"prevAttackModeActiveUntil,omitempty"`
-	PrevAttackModeEnabled     *UserEventPayload32PrevAttackModeEnabled `json:"prevAttackModeEnabled,omitempty"`
-	ProjectId                 string                                   `json:"projectId"`
+	Alias    *string `json:"alias,omitempty"`
+	AliasId  *string `json:"aliasId,omitempty"`
+	UserId   *string `json:"userId,omitempty"`
+	Username *string `json:"username,omitempty"`
 }
-
-// UserEventPayload32AttackModeEnabled defines model for UserEvent.Payload.32.AttackModeEnabled.
-type UserEventPayload32AttackModeEnabled bool
-
-// UserEventPayload32PrevAttackModeEnabled defines model for UserEvent.Payload.32.PrevAttackModeEnabled.
-type UserEventPayload32PrevAttackModeEnabled bool
 
 // UserEventPayload33 The payload of the event, if requested.
 type UserEventPayload33 struct {
-	AutoExposeSystemEnvs UserEventPayload33AutoExposeSystemEnvs `json:"autoExposeSystemEnvs"`
+	AttackModeActiveUntil     *float32                                 `json:"attackModeActiveUntil,omitempty"`
+	AttackModeEnabled         UserEventPayload33AttackModeEnabled      `json:"attackModeEnabled"`
+	PrevAttackModeActiveUntil *float32                                 `json:"prevAttackModeActiveUntil,omitempty"`
+	PrevAttackModeEnabled     *UserEventPayload33PrevAttackModeEnabled `json:"prevAttackModeEnabled,omitempty"`
+	ProjectId                 string                                   `json:"projectId"`
+}
+
+// UserEventPayload33AttackModeEnabled defines model for UserEvent.Payload.33.AttackModeEnabled.
+type UserEventPayload33AttackModeEnabled bool
+
+// UserEventPayload33PrevAttackModeEnabled defines model for UserEvent.Payload.33.PrevAttackModeEnabled.
+type UserEventPayload33PrevAttackModeEnabled bool
+
+// UserEventPayload34 The payload of the event, if requested.
+type UserEventPayload34 struct {
+	AutoExposeSystemEnvs UserEventPayload34AutoExposeSystemEnvs `json:"autoExposeSystemEnvs"`
 	ProjectId            *string                                `json:"projectId,omitempty"`
 	ProjectName          string                                 `json:"projectName"`
 }
 
-// UserEventPayload33AutoExposeSystemEnvs defines model for UserEvent.Payload.33.AutoExposeSystemEnvs.
-type UserEventPayload33AutoExposeSystemEnvs bool
+// UserEventPayload34AutoExposeSystemEnvs defines model for UserEvent.Payload.34.AutoExposeSystemEnvs.
+type UserEventPayload34AutoExposeSystemEnvs bool
 
-// UserEventPayload34 The payload of the event, if requested.
-type UserEventPayload34 struct {
+// UserEventPayload35 The payload of the event, if requested.
+type UserEventPayload35 struct {
 	BulkRedirectsLimit     float32 `json:"bulkRedirectsLimit"`
 	PrevBulkRedirectsLimit float32 `json:"prevBulkRedirectsLimit"`
 	Project                struct {
@@ -8115,8 +8158,8 @@ type UserEventPayload34 struct {
 	} `json:"project"`
 }
 
-// UserEventPayload35 The payload of the event, if requested.
-type UserEventPayload35 struct {
+// UserEventPayload36 The payload of the event, if requested.
+type UserEventPayload36 struct {
 	Project struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
@@ -8124,22 +8167,12 @@ type UserEventPayload35 struct {
 	VersionId string `json:"versionId"`
 }
 
-// UserEventPayload36 The payload of the event, if requested.
-type UserEventPayload36 struct {
-	Cn     *string                  `json:"cn,omitempty"`
-	Cns    *[]string                `json:"cns,omitempty"`
-	Custom UserEventPayload36Custom `json:"custom"`
-	Id     *string                  `json:"id,omitempty"`
-}
-
-// UserEventPayload36Custom defines model for UserEvent.Payload.36.Custom.
-type UserEventPayload36Custom bool
-
 // UserEventPayload37 The payload of the event, if requested.
 type UserEventPayload37 struct {
-	Cns    []string                 `json:"cns"`
+	Cn     *string                  `json:"cn,omitempty"`
+	Cns    *[]string                `json:"cns,omitempty"`
 	Custom UserEventPayload37Custom `json:"custom"`
-	Id     string                   `json:"id"`
+	Id     *string                  `json:"id,omitempty"`
 }
 
 // UserEventPayload37Custom defines model for UserEvent.Payload.37.Custom.
@@ -8147,13 +8180,23 @@ type UserEventPayload37Custom bool
 
 // UserEventPayload38 The payload of the event, if requested.
 type UserEventPayload38 struct {
+	Cns    []string                 `json:"cns"`
+	Custom UserEventPayload38Custom `json:"custom"`
+	Id     string                   `json:"id"`
+}
+
+// UserEventPayload38Custom defines model for UserEvent.Payload.38.Custom.
+type UserEventPayload38Custom bool
+
+// UserEventPayload39 The payload of the event, if requested.
+type UserEventPayload39 struct {
 	Cn  *string   `json:"cn,omitempty"`
 	Cns *[]string `json:"cns,omitempty"`
 	Id  *string   `json:"id,omitempty"`
 }
 
-// UserEventPayload39 The payload of the event, if requested.
-type UserEventPayload39 struct {
+// UserEventPayload40 The payload of the event, if requested.
+type UserEventPayload40 struct {
 	Id      string `json:"id"`
 	NewTeam *struct {
 		Name string `json:"name"`
@@ -8163,44 +8206,24 @@ type UserEventPayload39 struct {
 	} `json:"oldTeam,omitempty"`
 }
 
-// UserEventPayload40 The payload of the event, if requested.
-type UserEventPayload40 struct {
-	Dst string `json:"dst"`
-	Src string `json:"src"`
-}
-
 // UserEventPayload41 The payload of the event, if requested.
 type UserEventPayload41 struct {
-	Cn  *string   `json:"cn,omitempty"`
-	Cns *[]string `json:"cns,omitempty"`
-	Id  string    `json:"id"`
+	Dst string `json:"dst"`
+	Src string `json:"src"`
 }
 
 // UserEventPayload42 The payload of the event, if requested.
 type UserEventPayload42 struct {
 	Cn  *string   `json:"cn,omitempty"`
 	Cns *[]string `json:"cns,omitempty"`
+	Id  string    `json:"id"`
 }
 
 // UserEventPayload43 The payload of the event, if requested.
 type UserEventPayload43 struct {
-	BuildsEnabled *UserEventPayload43BuildsEnabled `json:"buildsEnabled,omitempty"`
-	Configuration struct {
-		Id   string  `json:"id"`
-		Name *string `json:"name,omitempty"`
-	} `json:"configuration"`
-	Project struct {
-		Id   string  `json:"id"`
-		Name *string `json:"name,omitempty"`
-	} `json:"project"`
-	Team struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-	} `json:"team"`
+	Cn  *string   `json:"cn,omitempty"`
+	Cns *[]string `json:"cns,omitempty"`
 }
-
-// UserEventPayload43BuildsEnabled defines model for UserEvent.Payload.43.BuildsEnabled.
-type UserEventPayload43BuildsEnabled bool
 
 // UserEventPayload44 The payload of the event, if requested.
 type UserEventPayload44 struct {
@@ -8209,7 +8232,6 @@ type UserEventPayload44 struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
 	} `json:"configuration"`
-	Passive *UserEventPayload44Passive `json:"passive,omitempty"`
 	Project struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -8223,11 +8245,32 @@ type UserEventPayload44 struct {
 // UserEventPayload44BuildsEnabled defines model for UserEvent.Payload.44.BuildsEnabled.
 type UserEventPayload44BuildsEnabled bool
 
-// UserEventPayload44Passive defines model for UserEvent.Payload.44.Passive.
-type UserEventPayload44Passive bool
-
 // UserEventPayload45 The payload of the event, if requested.
 type UserEventPayload45 struct {
+	BuildsEnabled *UserEventPayload45BuildsEnabled `json:"buildsEnabled,omitempty"`
+	Configuration struct {
+		Id   string  `json:"id"`
+		Name *string `json:"name,omitempty"`
+	} `json:"configuration"`
+	Passive *UserEventPayload45Passive `json:"passive,omitempty"`
+	Project struct {
+		Id   string  `json:"id"`
+		Name *string `json:"name,omitempty"`
+	} `json:"project"`
+	Team struct {
+		Id   string `json:"id"`
+		Name string `json:"name"`
+	} `json:"team"`
+}
+
+// UserEventPayload45BuildsEnabled defines model for UserEvent.Payload.45.BuildsEnabled.
+type UserEventPayload45BuildsEnabled bool
+
+// UserEventPayload45Passive defines model for UserEvent.Payload.45.Passive.
+type UserEventPayload45Passive bool
+
+// UserEventPayload46 The payload of the event, if requested.
+type UserEventPayload46 struct {
 	Configuration struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -8242,30 +8285,30 @@ type UserEventPayload45 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload46 The payload of the event, if requested.
-type UserEventPayload46 struct {
-	GithubLogin string  `json:"githubLogin"`
-	Host        *string `json:"host,omitempty"`
-}
-
 // UserEventPayload47 The payload of the event, if requested.
 type UserEventPayload47 struct {
-	GithubLogin string `json:"githubLogin"`
+	GithubLogin string  `json:"githubLogin"`
+	Host        *string `json:"host,omitempty"`
 }
 
 // UserEventPayload48 The payload of the event, if requested.
 type UserEventPayload48 struct {
 	GithubLogin string `json:"githubLogin"`
-	Host        string `json:"host"`
 }
 
 // UserEventPayload49 The payload of the event, if requested.
 type UserEventPayload49 struct {
-	InstallationId string `json:"installationId"`
+	GithubLogin string `json:"githubLogin"`
+	Host        string `json:"host"`
 }
 
 // UserEventPayload50 The payload of the event, if requested.
 type UserEventPayload50 struct {
+	InstallationId string `json:"installationId"`
+}
+
+// UserEventPayload51 The payload of the event, if requested.
+type UserEventPayload51 struct {
 	GitlabEmail     string  `json:"gitlabEmail"`
 	GitlabLogin     string  `json:"gitlabLogin"`
 	GitlabName      *string `json:"gitlabName,omitempty"`
@@ -8273,27 +8316,27 @@ type UserEventPayload50 struct {
 	ZeitAccountType *string `json:"zeitAccountType,omitempty"`
 }
 
-// UserEventPayload51 The payload of the event, if requested.
-type UserEventPayload51 struct {
+// UserEventPayload52 The payload of the event, if requested.
+type UserEventPayload52 struct {
 	GitlabLogin  string  `json:"gitlabLogin"`
 	GitlabUserId float32 `json:"gitlabUserId"`
 }
 
-// UserEventPayload52 The payload of the event, if requested.
-type UserEventPayload52 struct {
+// UserEventPayload53 The payload of the event, if requested.
+type UserEventPayload53 struct {
 	BitbucketEmail string  `json:"bitbucketEmail"`
 	BitbucketLogin string  `json:"bitbucketLogin"`
 	BitbucketName  *string `json:"bitbucketName,omitempty"`
 }
 
-// UserEventPayload53 The payload of the event, if requested.
-type UserEventPayload53 struct {
+// UserEventPayload54 The payload of the event, if requested.
+type UserEventPayload54 struct {
 	BitbucketAccountId string `json:"bitbucketAccountId"`
 	BitbucketLogin     string `json:"bitbucketLogin"`
 }
 
-// UserEventPayload54 The payload of the event, if requested.
-type UserEventPayload54 struct {
+// UserEventPayload55 The payload of the event, if requested.
+type UserEventPayload55 struct {
 	PrevPurchasedAmount float32 `json:"prevPurchasedAmount"`
 	Project             struct {
 		Id   string `json:"id"`
@@ -8302,33 +8345,33 @@ type UserEventPayload54 struct {
 	PurchasedAmount float32 `json:"purchasedAmount"`
 }
 
-// UserEventPayload55 The payload of the event, if requested.
-type UserEventPayload55 struct {
+// UserEventPayload56 The payload of the event, if requested.
+type UserEventPayload56 struct {
 	Reason *string `json:"reason,omitempty"`
 	Suffix string  `json:"suffix"`
 }
 
-// UserEventPayload56 The payload of the event, if requested.
-type UserEventPayload56 struct {
-	Status string `json:"status"`
-	Suffix string `json:"suffix"`
-}
-
 // UserEventPayload57 The payload of the event, if requested.
 type UserEventPayload57 struct {
+	Status string `json:"status"`
 	Suffix string `json:"suffix"`
 }
 
 // UserEventPayload58 The payload of the event, if requested.
 type UserEventPayload58 struct {
+	Suffix string `json:"suffix"`
+}
+
+// UserEventPayload59 The payload of the event, if requested.
+type UserEventPayload59 struct {
 	HookName    string `json:"hookName"`
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 	Ref         string `json:"ref"`
 }
 
-// UserEventPayload59 The payload of the event, if requested.
-type UserEventPayload59 struct {
+// UserEventPayload60 The payload of the event, if requested.
+type UserEventPayload60 struct {
 	Job struct {
 		DeployHook struct {
 			CreatedAt float32 `json:"createdAt"`
@@ -8343,12 +8386,12 @@ type UserEventPayload59 struct {
 	} `json:"project"`
 }
 
-// UserEventPayload60 The payload of the event, if requested.
-type UserEventPayload60 struct {
+// UserEventPayload61 The payload of the event, if requested.
+type UserEventPayload61 struct {
 	Alias      *[]string `json:"alias,omitempty"`
 	Deployment *struct {
 		// AllowListedReadyStateReasonInternal A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log.
-		AllowListedReadyStateReasonInternal *UserEventPayload60DeploymentAllowListedReadyStateReasonInternal `json:"allowListedReadyStateReasonInternal,omitempty"`
+		AllowListedReadyStateReasonInternal *UserEventPayload61DeploymentAllowListedReadyStateReasonInternal `json:"allowListedReadyStateReasonInternal,omitempty"`
 		Id                                  string                                                           `json:"id"`
 		Meta                                map[string]string                                                `json:"meta"`
 		Name                                string                                                           `json:"name"`
@@ -8356,8 +8399,8 @@ type UserEventPayload60 struct {
 		Url                                 string                                                           `json:"url"`
 	} `json:"deployment,omitempty"`
 	DeploymentId        *string                                `json:"deploymentId,omitempty"`
-	Forced              *UserEventPayload60Forced              `json:"forced,omitempty"`
-	GitCredentialSource *UserEventPayload60GitCredentialSource `json:"gitCredentialSource,omitempty"`
+	Forced              *UserEventPayload61Forced              `json:"forced,omitempty"`
+	GitCredentialSource *UserEventPayload61GitCredentialSource `json:"gitCredentialSource,omitempty"`
 	Name                *string                                `json:"name,omitempty"`
 	Plan                *string                                `json:"plan,omitempty"`
 	Project             *string                                `json:"project,omitempty"`
@@ -8368,27 +8411,27 @@ type UserEventPayload60 struct {
 	Url                 string                                 `json:"url"`
 }
 
-// UserEventPayload60DeploymentAllowListedReadyStateReasonInternal A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log.
-type UserEventPayload60DeploymentAllowListedReadyStateReasonInternal string
+// UserEventPayload61DeploymentAllowListedReadyStateReasonInternal A narrowed subset of the deployment's `readyStateReasonInternal` — only values in the public allowlist are permitted here. Callers should run their raw reason through `toAllowListedReadyStateReasonInternal` from `@api/events` before assigning. This keeps abuse / moderation / admin reasons out of the public activity log.
+type UserEventPayload61DeploymentAllowListedReadyStateReasonInternal string
 
-// UserEventPayload60Forced defines model for UserEvent.Payload.60.Forced.
-type UserEventPayload60Forced bool
+// UserEventPayload61Forced defines model for UserEvent.Payload.61.Forced.
+type UserEventPayload61Forced bool
 
-// UserEventPayload60GitCredentialSource defines model for UserEvent.Payload.60.GitCredentialSource.
-type UserEventPayload60GitCredentialSource string
+// UserEventPayload61GitCredentialSource defines model for UserEvent.Payload.61.GitCredentialSource.
+type UserEventPayload61GitCredentialSource string
 
-// UserEventPayload61 The payload of the event, if requested.
-type UserEventPayload61 struct {
-	Job UserEvent_Payload_61_Job `json:"job"`
+// UserEventPayload62 The payload of the event, if requested.
+type UserEventPayload62 struct {
+	Job UserEvent_Payload_62_Job `json:"job"`
 }
 
-// UserEventPayload61Job0 defines model for UserEvent.Payload.61.Job.0.
-type UserEventPayload61Job0 struct {
-	Authorized   *UserEventPayload61Job0Authorized `json:"authorized,omitempty"`
+// UserEventPayload62Job0 defines model for UserEvent.Payload.62.Job.0.
+type UserEventPayload62Job0 struct {
+	Authorized   *UserEventPayload62Job0Authorized `json:"authorized,omitempty"`
 	AuthorizedBy *string                           `json:"authorizedBy,omitempty"`
 
 	// CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-	CommitVerification *UserEventPayload61Job0CommitVerification `json:"commitVerification,omitempty"`
+	CommitVerification *UserEventPayload62Job0CommitVerification `json:"commitVerification,omitempty"`
 
 	// ConnectedProjectCount Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
 	ConnectedProjectCount *float32 `json:"connectedProjectCount,omitempty"`
@@ -8401,17 +8444,17 @@ type UserEventPayload61Job0 struct {
 		Ref       string  `json:"ref"`
 	} `json:"deployHook,omitempty"`
 	DeploymentId *string                         `json:"deploymentId,omitempty"`
-	Eventful     *UserEventPayload61Job0Eventful `json:"eventful,omitempty"`
-	ForceNew     *UserEventPayload61Job0ForceNew `json:"forceNew,omitempty"`
+	Eventful     *UserEventPayload62Job0Eventful `json:"eventful,omitempty"`
+	ForceNew     *UserEventPayload62Job0ForceNew `json:"forceNew,omitempty"`
 
 	// GitComments Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job0GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job0GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job0GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job0GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-	GitHashtagVercel *[]UserEventPayload61Job0GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
+	GitHashtagVercel *[]UserEventPayload62Job0GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
 	HeadInfo         struct {
 		Owner    string `json:"owner"`
 		Ref      string `json:"ref"`
@@ -8421,7 +8464,7 @@ type UserEventPayload61Job0 struct {
 	} `json:"headInfo"`
 
 	// IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-	IsManualGitDeploy *UserEventPayload61Job0IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
+	IsManualGitDeploy *UserEventPayload62Job0IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
 
 	// JobPairs Since December 2022 Pairs of projects and owner ids to build for this build request.
 	JobPairs *[][]string `json:"jobPairs,omitempty"`
@@ -8436,7 +8479,7 @@ type UserEventPayload61Job0 struct {
 
 	// NsnbSideEffect Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 	NsnbSideEffect *struct {
-		Action       UserEventPayload61Job0NsnbSideEffectAction `json:"action"`
+		Action       UserEventPayload62Job0NsnbSideEffectAction `json:"action"`
 		GitUserLogin string                                     `json:"gitUserLogin"`
 	} `json:"nsnbSideEffect,omitempty"`
 	Owner string   `json:"owner"`
@@ -8445,70 +8488,70 @@ type UserEventPayload61Job0 struct {
 	// PrIdOrZero Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
 	PrIdOrZero   *float32                       `json:"prIdOrZero,omitempty"`
 	ProjectId    *string                        `json:"projectId,omitempty"`
-	Provider     UserEventPayload61Job0Provider `json:"provider"`
+	Provider     UserEventPayload62Job0Provider `json:"provider"`
 	Ref          string                         `json:"ref"`
 	RepoPushedAt *float32                       `json:"repoPushedAt,omitempty"`
 	RepoUuid     string                         `json:"repoUuid"`
 	Sha          string                         `json:"sha"`
-	Silent       *UserEventPayload61Job0Silent  `json:"silent,omitempty"`
+	Silent       *UserEventPayload62Job0Silent  `json:"silent,omitempty"`
 
 	// SkippedJobPairs Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
 	SkippedJobPairs *[][]string                      `json:"skippedJobPairs,omitempty"`
 	Slug            string                           `json:"slug"`
 	Target          *string                          `json:"target,omitempty"`
-	Type            UserEventPayload61Job0Type       `json:"type"`
+	Type            UserEventPayload62Job0Type       `json:"type"`
 	Url             *string                          `json:"url,omitempty"`
-	WithCache       *UserEventPayload61Job0WithCache `json:"withCache,omitempty"`
+	WithCache       *UserEventPayload62Job0WithCache `json:"withCache,omitempty"`
 	WorkspaceUuid   string                           `json:"workspaceUuid"`
 }
 
-// UserEventPayload61Job0Authorized defines model for UserEvent.Payload.61.Job.0.Authorized.
-type UserEventPayload61Job0Authorized bool
+// UserEventPayload62Job0Authorized defines model for UserEvent.Payload.62.Job.0.Authorized.
+type UserEventPayload62Job0Authorized bool
 
-// UserEventPayload61Job0CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-type UserEventPayload61Job0CommitVerification string
+// UserEventPayload62Job0CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+type UserEventPayload62Job0CommitVerification string
 
-// UserEventPayload61Job0Eventful defines model for UserEvent.Payload.61.Job.0.Eventful.
-type UserEventPayload61Job0Eventful bool
+// UserEventPayload62Job0Eventful defines model for UserEvent.Payload.62.Job.0.Eventful.
+type UserEventPayload62Job0Eventful bool
 
-// UserEventPayload61Job0ForceNew defines model for UserEvent.Payload.61.Job.0.ForceNew.
-type UserEventPayload61Job0ForceNew bool
+// UserEventPayload62Job0ForceNew defines model for UserEvent.Payload.62.Job.0.ForceNew.
+type UserEventPayload62Job0ForceNew bool
 
-// UserEventPayload61Job0GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.0.GitComments.OnCommit.
-type UserEventPayload61Job0GitCommentsOnCommit bool
+// UserEventPayload62Job0GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.0.GitComments.OnCommit.
+type UserEventPayload62Job0GitCommentsOnCommit bool
 
-// UserEventPayload61Job0GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.0.GitComments.OnPullRequest.
-type UserEventPayload61Job0GitCommentsOnPullRequest bool
+// UserEventPayload62Job0GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.0.GitComments.OnPullRequest.
+type UserEventPayload62Job0GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job0GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-type UserEventPayload61Job0GitHashtagVercel string
+// UserEventPayload62Job0GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+type UserEventPayload62Job0GitHashtagVercel string
 
-// UserEventPayload61Job0IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-type UserEventPayload61Job0IsManualGitDeploy bool
+// UserEventPayload62Job0IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+type UserEventPayload62Job0IsManualGitDeploy bool
 
-// UserEventPayload61Job0NsnbSideEffectAction defines model for UserEvent.Payload.61.Job.0.NsnbSideEffect.Action.
-type UserEventPayload61Job0NsnbSideEffectAction string
+// UserEventPayload62Job0NsnbSideEffectAction defines model for UserEvent.Payload.62.Job.0.NsnbSideEffect.Action.
+type UserEventPayload62Job0NsnbSideEffectAction string
 
-// UserEventPayload61Job0Provider defines model for UserEvent.Payload.61.Job.0.Provider.
-type UserEventPayload61Job0Provider string
+// UserEventPayload62Job0Provider defines model for UserEvent.Payload.62.Job.0.Provider.
+type UserEventPayload62Job0Provider string
 
-// UserEventPayload61Job0Silent defines model for UserEvent.Payload.61.Job.0.Silent.
-type UserEventPayload61Job0Silent bool
+// UserEventPayload62Job0Silent defines model for UserEvent.Payload.62.Job.0.Silent.
+type UserEventPayload62Job0Silent bool
 
-// UserEventPayload61Job0Type defines model for UserEvent.Payload.61.Job.0.Type.
-type UserEventPayload61Job0Type string
+// UserEventPayload62Job0Type defines model for UserEvent.Payload.62.Job.0.Type.
+type UserEventPayload62Job0Type string
 
-// UserEventPayload61Job0WithCache defines model for UserEvent.Payload.61.Job.0.WithCache.
-type UserEventPayload61Job0WithCache bool
+// UserEventPayload62Job0WithCache defines model for UserEvent.Payload.62.Job.0.WithCache.
+type UserEventPayload62Job0WithCache bool
 
-// UserEventPayload61Job1 Represents the payload for a Bitbucket comment job This interface defines the structure of data needed when creating a job to handle comments on Bitbucket pull requests or commits.
-type UserEventPayload61Job1 struct {
+// UserEventPayload62Job1 Represents the payload for a Bitbucket comment job This interface defines the structure of data needed when creating a job to handle comments on Bitbucket pull requests or commits.
+type UserEventPayload62Job1 struct {
 	CreatedAt   *float32                        `json:"createdAt,omitempty"`
 	CustomEnvId *string                         `json:"customEnvId,omitempty"`
-	Eventful    *UserEventPayload61Job1Eventful `json:"eventful,omitempty"`
+	Eventful    *UserEventPayload62Job1Eventful `json:"eventful,omitempty"`
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job1GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job1GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job1GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job1GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 	HeadInfo struct {
 		Owner    string `json:"owner"`
@@ -8522,38 +8565,38 @@ type UserEventPayload61Job1 struct {
 	Owner           string                         `json:"owner"`
 	PrId            float32                        `json:"prId"`
 	ProjectId       *string                        `json:"projectId,omitempty"`
-	Provider        UserEventPayload61Job1Provider `json:"provider"`
+	Provider        UserEventPayload62Job1Provider `json:"provider"`
 	Ref             string                         `json:"ref"`
 	RepoUuid        string                         `json:"repoUuid"`
 	Sha             string                         `json:"sha"`
 	Slug            string                         `json:"slug"`
-	Type            UserEventPayload61Job1Type     `json:"type"`
+	Type            UserEventPayload62Job1Type     `json:"type"`
 	WorkspaceUuid   string                         `json:"workspaceUuid"`
 }
 
-// UserEventPayload61Job1Eventful defines model for UserEvent.Payload.61.Job.1.Eventful.
-type UserEventPayload61Job1Eventful bool
+// UserEventPayload62Job1Eventful defines model for UserEvent.Payload.62.Job.1.Eventful.
+type UserEventPayload62Job1Eventful bool
 
-// UserEventPayload61Job1GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.1.GitComments.OnCommit.
-type UserEventPayload61Job1GitCommentsOnCommit bool
+// UserEventPayload62Job1GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.1.GitComments.OnCommit.
+type UserEventPayload62Job1GitCommentsOnCommit bool
 
-// UserEventPayload61Job1GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.1.GitComments.OnPullRequest.
-type UserEventPayload61Job1GitCommentsOnPullRequest bool
+// UserEventPayload62Job1GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.1.GitComments.OnPullRequest.
+type UserEventPayload62Job1GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job1Provider defines model for UserEvent.Payload.61.Job.1.Provider.
-type UserEventPayload61Job1Provider string
+// UserEventPayload62Job1Provider defines model for UserEvent.Payload.62.Job.1.Provider.
+type UserEventPayload62Job1Provider string
 
-// UserEventPayload61Job1Type defines model for UserEvent.Payload.61.Job.1.Type.
-type UserEventPayload61Job1Type string
+// UserEventPayload62Job1Type defines model for UserEvent.Payload.62.Job.1.Type.
+type UserEventPayload62Job1Type string
 
-// UserEventPayload61Job2 defines model for UserEvent.Payload.61.Job.2.
-type UserEventPayload61Job2 struct {
-	Authorized   *UserEventPayload61Job2Authorized `json:"authorized,omitempty"`
+// UserEventPayload62Job2 defines model for UserEvent.Payload.62.Job.2.
+type UserEventPayload62Job2 struct {
+	Authorized   *UserEventPayload62Job2Authorized `json:"authorized,omitempty"`
 	AuthorizedBy *string                           `json:"authorizedBy,omitempty"`
 	BeforeSha    *string                           `json:"beforeSha,omitempty"`
 
 	// CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-	CommitVerification *UserEventPayload61Job2CommitVerification `json:"commitVerification,omitempty"`
+	CommitVerification *UserEventPayload62Job2CommitVerification `json:"commitVerification,omitempty"`
 
 	// CommitterGitUserId Remote account id of the committer details (github id etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed.
 	CommitterGitUserId *float32 `json:"committerGitUserId,omitempty"`
@@ -8574,17 +8617,17 @@ type UserEventPayload61Job2 struct {
 		Ref       string  `json:"ref"`
 	} `json:"deployHook,omitempty"`
 	DeploymentId *string                         `json:"deploymentId,omitempty"`
-	Eventful     *UserEventPayload61Job2Eventful `json:"eventful,omitempty"`
-	ForceNew     *UserEventPayload61Job2ForceNew `json:"forceNew,omitempty"`
+	Eventful     *UserEventPayload62Job2Eventful `json:"eventful,omitempty"`
+	ForceNew     *UserEventPayload62Job2ForceNew `json:"forceNew,omitempty"`
 
 	// GitComments Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job2GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job2GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job2GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job2GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-	GitHashtagVercel   *[]UserEventPayload61Job2GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
+	GitHashtagVercel   *[]UserEventPayload62Job2GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
 	GithubDeploymentId *string                                   `json:"githubDeploymentId,omitempty"`
 
 	// HeadInfo Information about the head commit/branch for a GitHub repository
@@ -8598,8 +8641,8 @@ type UserEventPayload61Job2 struct {
 	InstallationId float32 `json:"installationId"`
 
 	// IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-	IsManualGitDeploy *UserEventPayload61Job2IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
-	IsPrivate         UserEventPayload61Job2IsPrivate          `json:"isPrivate"`
+	IsManualGitDeploy *UserEventPayload62Job2IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
+	IsPrivate         UserEventPayload62Job2IsPrivate          `json:"isPrivate"`
 
 	// JobPairs Since December 2022 Pairs of projects and owner ids to build for this build request.
 	JobPairs *[][]string `json:"jobPairs,omitempty"`
@@ -8613,7 +8656,7 @@ type UserEventPayload61Job2 struct {
 
 	// NsnbSideEffect Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 	NsnbSideEffect *struct {
-		Action       UserEventPayload61Job2NsnbSideEffectAction `json:"action"`
+		Action       UserEventPayload62Job2NsnbSideEffectAction `json:"action"`
 		GitUserLogin string                                     `json:"gitUserLogin"`
 	} `json:"nsnbSideEffect,omitempty"`
 	Org  string  `json:"org"`
@@ -8622,60 +8665,60 @@ type UserEventPayload61Job2 struct {
 	// PrIdOrZero Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
 	PrIdOrZero *float32                       `json:"prIdOrZero,omitempty"`
 	ProjectId  *string                        `json:"projectId,omitempty"`
-	Provider   UserEventPayload61Job2Provider `json:"provider"`
+	Provider   UserEventPayload62Job2Provider `json:"provider"`
 	Repo       string                         `json:"repo"`
 	RepoId     float32                        `json:"repoId"`
 
 	// SkippedJobPairs Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
 	SkippedJobPairs *[][]string                      `json:"skippedJobPairs,omitempty"`
 	Target          *string                          `json:"target,omitempty"`
-	Type            UserEventPayload61Job2Type       `json:"type"`
+	Type            UserEventPayload62Job2Type       `json:"type"`
 	Url             *string                          `json:"url,omitempty"`
-	WithCache       *UserEventPayload61Job2WithCache `json:"withCache,omitempty"`
+	WithCache       *UserEventPayload62Job2WithCache `json:"withCache,omitempty"`
 }
 
-// UserEventPayload61Job2Authorized defines model for UserEvent.Payload.61.Job.2.Authorized.
-type UserEventPayload61Job2Authorized bool
+// UserEventPayload62Job2Authorized defines model for UserEvent.Payload.62.Job.2.Authorized.
+type UserEventPayload62Job2Authorized bool
 
-// UserEventPayload61Job2CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-type UserEventPayload61Job2CommitVerification string
+// UserEventPayload62Job2CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+type UserEventPayload62Job2CommitVerification string
 
-// UserEventPayload61Job2Eventful defines model for UserEvent.Payload.61.Job.2.Eventful.
-type UserEventPayload61Job2Eventful bool
+// UserEventPayload62Job2Eventful defines model for UserEvent.Payload.62.Job.2.Eventful.
+type UserEventPayload62Job2Eventful bool
 
-// UserEventPayload61Job2ForceNew defines model for UserEvent.Payload.61.Job.2.ForceNew.
-type UserEventPayload61Job2ForceNew bool
+// UserEventPayload62Job2ForceNew defines model for UserEvent.Payload.62.Job.2.ForceNew.
+type UserEventPayload62Job2ForceNew bool
 
-// UserEventPayload61Job2GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.2.GitComments.OnCommit.
-type UserEventPayload61Job2GitCommentsOnCommit bool
+// UserEventPayload62Job2GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.2.GitComments.OnCommit.
+type UserEventPayload62Job2GitCommentsOnCommit bool
 
-// UserEventPayload61Job2GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.2.GitComments.OnPullRequest.
-type UserEventPayload61Job2GitCommentsOnPullRequest bool
+// UserEventPayload62Job2GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.2.GitComments.OnPullRequest.
+type UserEventPayload62Job2GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job2GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-type UserEventPayload61Job2GitHashtagVercel string
+// UserEventPayload62Job2GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+type UserEventPayload62Job2GitHashtagVercel string
 
-// UserEventPayload61Job2IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-type UserEventPayload61Job2IsManualGitDeploy bool
+// UserEventPayload62Job2IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+type UserEventPayload62Job2IsManualGitDeploy bool
 
-// UserEventPayload61Job2IsPrivate defines model for UserEvent.Payload.61.Job.2.IsPrivate.
-type UserEventPayload61Job2IsPrivate bool
+// UserEventPayload62Job2IsPrivate defines model for UserEvent.Payload.62.Job.2.IsPrivate.
+type UserEventPayload62Job2IsPrivate bool
 
-// UserEventPayload61Job2NsnbSideEffectAction defines model for UserEvent.Payload.61.Job.2.NsnbSideEffect.Action.
-type UserEventPayload61Job2NsnbSideEffectAction string
+// UserEventPayload62Job2NsnbSideEffectAction defines model for UserEvent.Payload.62.Job.2.NsnbSideEffect.Action.
+type UserEventPayload62Job2NsnbSideEffectAction string
 
-// UserEventPayload61Job2Provider defines model for UserEvent.Payload.61.Job.2.Provider.
-type UserEventPayload61Job2Provider string
+// UserEventPayload62Job2Provider defines model for UserEvent.Payload.62.Job.2.Provider.
+type UserEventPayload62Job2Provider string
 
-// UserEventPayload61Job2Type defines model for UserEvent.Payload.61.Job.2.Type.
-type UserEventPayload61Job2Type string
+// UserEventPayload62Job2Type defines model for UserEvent.Payload.62.Job.2.Type.
+type UserEventPayload62Job2Type string
 
-// UserEventPayload61Job2WithCache defines model for UserEvent.Payload.61.Job.2.WithCache.
-type UserEventPayload61Job2WithCache bool
+// UserEventPayload62Job2WithCache defines model for UserEvent.Payload.62.Job.2.WithCache.
+type UserEventPayload62Job2WithCache bool
 
-// UserEventPayload61Job3 defines model for UserEvent.Payload.61.Job.3.
-type UserEventPayload61Job3 struct {
-	Authorized   *UserEventPayload61Job3Authorized `json:"authorized,omitempty"`
+// UserEventPayload62Job3 defines model for UserEvent.Payload.62.Job.3.
+type UserEventPayload62Job3 struct {
+	Authorized   *UserEventPayload62Job3Authorized `json:"authorized,omitempty"`
 	AuthorizedBy *string                           `json:"authorizedBy,omitempty"`
 	BeforeSha    *string                           `json:"beforeSha,omitempty"`
 	CommitInfo   *struct {
@@ -8684,7 +8727,7 @@ type UserEventPayload61Job3 struct {
 	} `json:"commitInfo,omitempty"`
 
 	// CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-	CommitVerification *UserEventPayload61Job3CommitVerification `json:"commitVerification,omitempty"`
+	CommitVerification *UserEventPayload62Job3CommitVerification `json:"commitVerification,omitempty"`
 
 	// CommitterGitUserId Remote account id of the committer details (github id etc, not vercel). Note that the committer name/email are user input verbatim and not verified. Github does appear to resolve the given email to the username so we can trust that. If the username matches that of the sender, which is verified info, then we can use the account id and account type. See api-incoming, where we determine and set this property Note that even with that, the account may still have been spoofed.
 	CommitterGitUserId *float32 `json:"committerGitUserId,omitempty"`
@@ -8705,18 +8748,18 @@ type UserEventPayload61Job3 struct {
 		Ref       string  `json:"ref"`
 	} `json:"deployHook,omitempty"`
 	DeploymentId *string                         `json:"deploymentId,omitempty"`
-	Eventful     *UserEventPayload61Job3Eventful `json:"eventful,omitempty"`
-	ForceNew     *UserEventPayload61Job3ForceNew `json:"forceNew,omitempty"`
-	Forced       *UserEventPayload61Job3Forced   `json:"forced,omitempty"`
+	Eventful     *UserEventPayload62Job3Eventful `json:"eventful,omitempty"`
+	ForceNew     *UserEventPayload62Job3ForceNew `json:"forceNew,omitempty"`
+	Forced       *UserEventPayload62Job3Forced   `json:"forced,omitempty"`
 
 	// GitComments Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job3GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job3GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job3GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job3GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-	GitHashtagVercel   *[]UserEventPayload61Job3GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
+	GitHashtagVercel   *[]UserEventPayload62Job3GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
 	GithubDeploymentId *string                                   `json:"githubDeploymentId,omitempty"`
 
 	// HeadInfo Information about the head commit/branch for a GitHub repository
@@ -8730,8 +8773,8 @@ type UserEventPayload61Job3 struct {
 	InstallationId float32 `json:"installationId"`
 
 	// IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-	IsManualGitDeploy *UserEventPayload61Job3IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
-	IsPrivate         UserEventPayload61Job3IsPrivate          `json:"isPrivate"`
+	IsManualGitDeploy *UserEventPayload62Job3IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
+	IsPrivate         UserEventPayload62Job3IsPrivate          `json:"isPrivate"`
 
 	// JobPairs Since December 2022 Pairs of projects and owner ids to build for this build request.
 	JobPairs *[][]string `json:"jobPairs,omitempty"`
@@ -8745,7 +8788,7 @@ type UserEventPayload61Job3 struct {
 
 	// NsnbSideEffect Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 	NsnbSideEffect *struct {
-		Action       UserEventPayload61Job3NsnbSideEffectAction `json:"action"`
+		Action       UserEventPayload62Job3NsnbSideEffectAction `json:"action"`
 		GitUserLogin string                                     `json:"gitUserLogin"`
 	} `json:"nsnbSideEffect,omitempty"`
 	Org  string   `json:"org"`
@@ -8754,7 +8797,7 @@ type UserEventPayload61Job3 struct {
 	// PrIdOrZero Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
 	PrIdOrZero   *float32                       `json:"prIdOrZero,omitempty"`
 	ProjectId    *string                        `json:"projectId,omitempty"`
-	Provider     UserEventPayload61Job3Provider `json:"provider"`
+	Provider     UserEventPayload62Job3Provider `json:"provider"`
 	Repo         string                         `json:"repo"`
 	RepoId       float32                        `json:"repoId"`
 	RepoPushedAt *float32                       `json:"repoPushedAt"`
@@ -8762,63 +8805,63 @@ type UserEventPayload61Job3 struct {
 	// SkippedJobPairs Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
 	SkippedJobPairs *[][]string                      `json:"skippedJobPairs,omitempty"`
 	Target          *string                          `json:"target,omitempty"`
-	Type            UserEventPayload61Job3Type       `json:"type"`
+	Type            UserEventPayload62Job3Type       `json:"type"`
 	Url             *string                          `json:"url,omitempty"`
-	WithCache       *UserEventPayload61Job3WithCache `json:"withCache,omitempty"`
+	WithCache       *UserEventPayload62Job3WithCache `json:"withCache,omitempty"`
 }
 
-// UserEventPayload61Job3Authorized defines model for UserEvent.Payload.61.Job.3.Authorized.
-type UserEventPayload61Job3Authorized bool
+// UserEventPayload62Job3Authorized defines model for UserEvent.Payload.62.Job.3.Authorized.
+type UserEventPayload62Job3Authorized bool
 
-// UserEventPayload61Job3CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-type UserEventPayload61Job3CommitVerification string
+// UserEventPayload62Job3CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+type UserEventPayload62Job3CommitVerification string
 
-// UserEventPayload61Job3Eventful defines model for UserEvent.Payload.61.Job.3.Eventful.
-type UserEventPayload61Job3Eventful bool
+// UserEventPayload62Job3Eventful defines model for UserEvent.Payload.62.Job.3.Eventful.
+type UserEventPayload62Job3Eventful bool
 
-// UserEventPayload61Job3ForceNew defines model for UserEvent.Payload.61.Job.3.ForceNew.
-type UserEventPayload61Job3ForceNew bool
+// UserEventPayload62Job3ForceNew defines model for UserEvent.Payload.62.Job.3.ForceNew.
+type UserEventPayload62Job3ForceNew bool
 
-// UserEventPayload61Job3Forced defines model for UserEvent.Payload.61.Job.3.Forced.
-type UserEventPayload61Job3Forced bool
+// UserEventPayload62Job3Forced defines model for UserEvent.Payload.62.Job.3.Forced.
+type UserEventPayload62Job3Forced bool
 
-// UserEventPayload61Job3GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.3.GitComments.OnCommit.
-type UserEventPayload61Job3GitCommentsOnCommit bool
+// UserEventPayload62Job3GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.3.GitComments.OnCommit.
+type UserEventPayload62Job3GitCommentsOnCommit bool
 
-// UserEventPayload61Job3GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.3.GitComments.OnPullRequest.
-type UserEventPayload61Job3GitCommentsOnPullRequest bool
+// UserEventPayload62Job3GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.3.GitComments.OnPullRequest.
+type UserEventPayload62Job3GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job3GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-type UserEventPayload61Job3GitHashtagVercel string
+// UserEventPayload62Job3GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+type UserEventPayload62Job3GitHashtagVercel string
 
-// UserEventPayload61Job3IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-type UserEventPayload61Job3IsManualGitDeploy bool
+// UserEventPayload62Job3IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+type UserEventPayload62Job3IsManualGitDeploy bool
 
-// UserEventPayload61Job3IsPrivate defines model for UserEvent.Payload.61.Job.3.IsPrivate.
-type UserEventPayload61Job3IsPrivate bool
+// UserEventPayload62Job3IsPrivate defines model for UserEvent.Payload.62.Job.3.IsPrivate.
+type UserEventPayload62Job3IsPrivate bool
 
-// UserEventPayload61Job3NsnbSideEffectAction defines model for UserEvent.Payload.61.Job.3.NsnbSideEffect.Action.
-type UserEventPayload61Job3NsnbSideEffectAction string
+// UserEventPayload62Job3NsnbSideEffectAction defines model for UserEvent.Payload.62.Job.3.NsnbSideEffect.Action.
+type UserEventPayload62Job3NsnbSideEffectAction string
 
-// UserEventPayload61Job3Provider defines model for UserEvent.Payload.61.Job.3.Provider.
-type UserEventPayload61Job3Provider string
+// UserEventPayload62Job3Provider defines model for UserEvent.Payload.62.Job.3.Provider.
+type UserEventPayload62Job3Provider string
 
-// UserEventPayload61Job3Type defines model for UserEvent.Payload.61.Job.3.Type.
-type UserEventPayload61Job3Type string
+// UserEventPayload62Job3Type defines model for UserEvent.Payload.62.Job.3.Type.
+type UserEventPayload62Job3Type string
 
-// UserEventPayload61Job3WithCache defines model for UserEvent.Payload.61.Job.3.WithCache.
-type UserEventPayload61Job3WithCache bool
+// UserEventPayload62Job3WithCache defines model for UserEvent.Payload.62.Job.3.WithCache.
+type UserEventPayload62Job3WithCache bool
 
-// UserEventPayload61Job4 defines model for UserEvent.Payload.61.Job.4.
-type UserEventPayload61Job4 struct {
+// UserEventPayload62Job4 defines model for UserEvent.Payload.62.Job.4.
+type UserEventPayload62Job4 struct {
 	BeforeSha   *string                         `json:"beforeSha,omitempty"`
 	CreatedAt   *float32                        `json:"createdAt,omitempty"`
 	CustomEnvId interface{}                     `json:"customEnvId,omitempty"`
 	CustomHost  *string                         `json:"customHost,omitempty"`
-	Eventful    *UserEventPayload61Job4Eventful `json:"eventful,omitempty"`
+	Eventful    *UserEventPayload62Job4Eventful `json:"eventful,omitempty"`
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job4GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job4GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job4GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job4GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// HeadInfo Information about the head commit/branch for a GitHub repository
@@ -8830,38 +8873,38 @@ type UserEventPayload61Job4 struct {
 		Sha    string  `json:"sha"`
 	} `json:"headInfo"`
 	InstallationId  float32                         `json:"installationId"`
-	IsPrivate       UserEventPayload61Job4IsPrivate `json:"isPrivate"`
+	IsPrivate       UserEventPayload62Job4IsPrivate `json:"isPrivate"`
 	LinkedProjectId *string                         `json:"linkedProjectId,omitempty"`
 	Org             string                          `json:"org"`
 	PrId            float32                         `json:"prId"`
 	ProjectId       interface{}                     `json:"projectId"`
-	Provider        UserEventPayload61Job4Provider  `json:"provider"`
+	Provider        UserEventPayload62Job4Provider  `json:"provider"`
 	Repo            string                          `json:"repo"`
 	RepoId          float32                         `json:"repoId"`
-	Type            UserEventPayload61Job4Type      `json:"type"`
+	Type            UserEventPayload62Job4Type      `json:"type"`
 }
 
-// UserEventPayload61Job4Eventful defines model for UserEvent.Payload.61.Job.4.Eventful.
-type UserEventPayload61Job4Eventful bool
+// UserEventPayload62Job4Eventful defines model for UserEvent.Payload.62.Job.4.Eventful.
+type UserEventPayload62Job4Eventful bool
 
-// UserEventPayload61Job4GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.4.GitComments.OnCommit.
-type UserEventPayload61Job4GitCommentsOnCommit bool
+// UserEventPayload62Job4GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.4.GitComments.OnCommit.
+type UserEventPayload62Job4GitCommentsOnCommit bool
 
-// UserEventPayload61Job4GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.4.GitComments.OnPullRequest.
-type UserEventPayload61Job4GitCommentsOnPullRequest bool
+// UserEventPayload62Job4GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.4.GitComments.OnPullRequest.
+type UserEventPayload62Job4GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job4IsPrivate defines model for UserEvent.Payload.61.Job.4.IsPrivate.
-type UserEventPayload61Job4IsPrivate bool
+// UserEventPayload62Job4IsPrivate defines model for UserEvent.Payload.62.Job.4.IsPrivate.
+type UserEventPayload62Job4IsPrivate bool
 
-// UserEventPayload61Job4Provider defines model for UserEvent.Payload.61.Job.4.Provider.
-type UserEventPayload61Job4Provider string
+// UserEventPayload62Job4Provider defines model for UserEvent.Payload.62.Job.4.Provider.
+type UserEventPayload62Job4Provider string
 
-// UserEventPayload61Job4Type defines model for UserEvent.Payload.61.Job.4.Type.
-type UserEventPayload61Job4Type string
+// UserEventPayload62Job4Type defines model for UserEvent.Payload.62.Job.4.Type.
+type UserEventPayload62Job4Type string
 
-// UserEventPayload61Job5 defines model for UserEvent.Payload.61.Job.5.
-type UserEventPayload61Job5 struct {
-	Authorized   *UserEventPayload61Job5Authorized `json:"authorized,omitempty"`
+// UserEventPayload62Job5 defines model for UserEvent.Payload.62.Job.5.
+type UserEventPayload62Job5 struct {
+	Authorized   *UserEventPayload62Job5Authorized `json:"authorized,omitempty"`
 	AuthorizedBy *string                           `json:"authorizedBy,omitempty"`
 	Commit       *struct {
 		AuthorAvatar *string  `json:"authorAvatar,omitempty"`
@@ -8873,7 +8916,7 @@ type UserEventPayload61Job5 struct {
 	} `json:"commit,omitempty"`
 
 	// CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-	CommitVerification *UserEventPayload61Job5CommitVerification `json:"commitVerification,omitempty"`
+	CommitVerification *UserEventPayload62Job5CommitVerification `json:"commitVerification,omitempty"`
 
 	// ConnectedProjectCount Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
 	ConnectedProjectCount *float32 `json:"connectedProjectCount,omitempty"`
@@ -8886,17 +8929,17 @@ type UserEventPayload61Job5 struct {
 		Ref       string  `json:"ref"`
 	} `json:"deployHook,omitempty"`
 	DeploymentId *string                         `json:"deploymentId,omitempty"`
-	Eventful     *UserEventPayload61Job5Eventful `json:"eventful,omitempty"`
-	ForceNew     *UserEventPayload61Job5ForceNew `json:"forceNew,omitempty"`
+	Eventful     *UserEventPayload62Job5Eventful `json:"eventful,omitempty"`
+	ForceNew     *UserEventPayload62Job5ForceNew `json:"forceNew,omitempty"`
 
 	// GitComments Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job5GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job5GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job5GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job5GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-	GitHashtagVercel *[]UserEventPayload61Job5GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
+	GitHashtagVercel *[]UserEventPayload62Job5GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
 
 	// HeadInfo GitLab
 	HeadInfo struct {
@@ -8913,7 +8956,7 @@ type UserEventPayload61Job5 struct {
 	} `json:"headInfo"`
 
 	// IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-	IsManualGitDeploy *UserEventPayload61Job5IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
+	IsManualGitDeploy *UserEventPayload62Job5IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
 
 	// JobPairs Since December 2022 Pairs of projects and owner ids to build for this build request.
 	JobPairs *[][]string `json:"jobPairs,omitempty"`
@@ -8927,7 +8970,7 @@ type UserEventPayload61Job5 struct {
 
 	// NsnbSideEffect Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 	NsnbSideEffect *struct {
-		Action       UserEventPayload61Job5NsnbSideEffectAction `json:"action"`
+		Action       UserEventPayload62Job5NsnbSideEffectAction `json:"action"`
 		GitUserLogin string                                     `json:"gitUserLogin"`
 	} `json:"nsnbSideEffect,omitempty"`
 	PrId *float32 `json:"prId,omitempty"`
@@ -8943,67 +8986,67 @@ type UserEventPayload61Job5 struct {
 		Url           *string `json:"url,omitempty"`
 	} `json:"project"`
 	ProjectId    *string                        `json:"projectId,omitempty"`
-	Provider     UserEventPayload61Job5Provider `json:"provider"`
+	Provider     UserEventPayload62Job5Provider `json:"provider"`
 	Ref          string                         `json:"ref"`
 	RepoPushedAt *float32                       `json:"repoPushedAt,omitempty"`
 	Sha          string                         `json:"sha"`
-	Silent       *UserEventPayload61Job5Silent  `json:"silent,omitempty"`
+	Silent       *UserEventPayload62Job5Silent  `json:"silent,omitempty"`
 
 	// SkippedJobPairs Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
 	SkippedJobPairs *[][]string                      `json:"skippedJobPairs,omitempty"`
 	Target          *string                          `json:"target,omitempty"`
-	Type            UserEventPayload61Job5Type       `json:"type"`
+	Type            UserEventPayload62Job5Type       `json:"type"`
 	Url             *string                          `json:"url,omitempty"`
-	WithCache       *UserEventPayload61Job5WithCache `json:"withCache,omitempty"`
+	WithCache       *UserEventPayload62Job5WithCache `json:"withCache,omitempty"`
 }
 
-// UserEventPayload61Job5Authorized defines model for UserEvent.Payload.61.Job.5.Authorized.
-type UserEventPayload61Job5Authorized bool
+// UserEventPayload62Job5Authorized defines model for UserEvent.Payload.62.Job.5.Authorized.
+type UserEventPayload62Job5Authorized bool
 
-// UserEventPayload61Job5CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-type UserEventPayload61Job5CommitVerification string
+// UserEventPayload62Job5CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+type UserEventPayload62Job5CommitVerification string
 
-// UserEventPayload61Job5Eventful defines model for UserEvent.Payload.61.Job.5.Eventful.
-type UserEventPayload61Job5Eventful bool
+// UserEventPayload62Job5Eventful defines model for UserEvent.Payload.62.Job.5.Eventful.
+type UserEventPayload62Job5Eventful bool
 
-// UserEventPayload61Job5ForceNew defines model for UserEvent.Payload.61.Job.5.ForceNew.
-type UserEventPayload61Job5ForceNew bool
+// UserEventPayload62Job5ForceNew defines model for UserEvent.Payload.62.Job.5.ForceNew.
+type UserEventPayload62Job5ForceNew bool
 
-// UserEventPayload61Job5GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.5.GitComments.OnCommit.
-type UserEventPayload61Job5GitCommentsOnCommit bool
+// UserEventPayload62Job5GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.5.GitComments.OnCommit.
+type UserEventPayload62Job5GitCommentsOnCommit bool
 
-// UserEventPayload61Job5GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.5.GitComments.OnPullRequest.
-type UserEventPayload61Job5GitCommentsOnPullRequest bool
+// UserEventPayload62Job5GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.5.GitComments.OnPullRequest.
+type UserEventPayload62Job5GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job5GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-type UserEventPayload61Job5GitHashtagVercel string
+// UserEventPayload62Job5GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+type UserEventPayload62Job5GitHashtagVercel string
 
-// UserEventPayload61Job5IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-type UserEventPayload61Job5IsManualGitDeploy bool
+// UserEventPayload62Job5IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+type UserEventPayload62Job5IsManualGitDeploy bool
 
-// UserEventPayload61Job5NsnbSideEffectAction defines model for UserEvent.Payload.61.Job.5.NsnbSideEffect.Action.
-type UserEventPayload61Job5NsnbSideEffectAction string
+// UserEventPayload62Job5NsnbSideEffectAction defines model for UserEvent.Payload.62.Job.5.NsnbSideEffect.Action.
+type UserEventPayload62Job5NsnbSideEffectAction string
 
-// UserEventPayload61Job5Provider defines model for UserEvent.Payload.61.Job.5.Provider.
-type UserEventPayload61Job5Provider string
+// UserEventPayload62Job5Provider defines model for UserEvent.Payload.62.Job.5.Provider.
+type UserEventPayload62Job5Provider string
 
-// UserEventPayload61Job5Silent defines model for UserEvent.Payload.61.Job.5.Silent.
-type UserEventPayload61Job5Silent bool
+// UserEventPayload62Job5Silent defines model for UserEvent.Payload.62.Job.5.Silent.
+type UserEventPayload62Job5Silent bool
 
-// UserEventPayload61Job5Type defines model for UserEvent.Payload.61.Job.5.Type.
-type UserEventPayload61Job5Type string
+// UserEventPayload62Job5Type defines model for UserEvent.Payload.62.Job.5.Type.
+type UserEventPayload62Job5Type string
 
-// UserEventPayload61Job5WithCache defines model for UserEvent.Payload.61.Job.5.WithCache.
-type UserEventPayload61Job5WithCache bool
+// UserEventPayload62Job5WithCache defines model for UserEvent.Payload.62.Job.5.WithCache.
+type UserEventPayload62Job5WithCache bool
 
-// UserEventPayload61Job6 defines model for UserEvent.Payload.61.Job.6.
-type UserEventPayload61Job6 struct {
+// UserEventPayload62Job6 defines model for UserEvent.Payload.62.Job.6.
+type UserEventPayload62Job6 struct {
 	CreatedAt   *float32                        `json:"createdAt,omitempty"`
 	CustomEnvId *string                         `json:"customEnvId,omitempty"`
-	Eventful    *UserEventPayload61Job6Eventful `json:"eventful,omitempty"`
+	Eventful    *UserEventPayload62Job6Eventful `json:"eventful,omitempty"`
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job6GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job6GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job6GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job6GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// HeadInfo GitLab
@@ -9030,34 +9073,34 @@ type UserEventPayload61Job6 struct {
 		Url           *string `json:"url,omitempty"`
 	} `json:"project"`
 	ProjectId *string                        `json:"projectId,omitempty"`
-	Provider  UserEventPayload61Job6Provider `json:"provider"`
+	Provider  UserEventPayload62Job6Provider `json:"provider"`
 	Ref       string                         `json:"ref"`
 	Sha       string                         `json:"sha"`
-	Type      UserEventPayload61Job6Type     `json:"type"`
+	Type      UserEventPayload62Job6Type     `json:"type"`
 }
 
-// UserEventPayload61Job6Eventful defines model for UserEvent.Payload.61.Job.6.Eventful.
-type UserEventPayload61Job6Eventful bool
+// UserEventPayload62Job6Eventful defines model for UserEvent.Payload.62.Job.6.Eventful.
+type UserEventPayload62Job6Eventful bool
 
-// UserEventPayload61Job6GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.6.GitComments.OnCommit.
-type UserEventPayload61Job6GitCommentsOnCommit bool
+// UserEventPayload62Job6GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.6.GitComments.OnCommit.
+type UserEventPayload62Job6GitCommentsOnCommit bool
 
-// UserEventPayload61Job6GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.6.GitComments.OnPullRequest.
-type UserEventPayload61Job6GitCommentsOnPullRequest bool
+// UserEventPayload62Job6GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.6.GitComments.OnPullRequest.
+type UserEventPayload62Job6GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job6Provider defines model for UserEvent.Payload.61.Job.6.Provider.
-type UserEventPayload61Job6Provider string
+// UserEventPayload62Job6Provider defines model for UserEvent.Payload.62.Job.6.Provider.
+type UserEventPayload62Job6Provider string
 
-// UserEventPayload61Job6Type defines model for UserEvent.Payload.61.Job.6.Type.
-type UserEventPayload61Job6Type string
+// UserEventPayload62Job6Type defines model for UserEvent.Payload.62.Job.6.Type.
+type UserEventPayload62Job6Type string
 
-// UserEventPayload61Job7 defines model for UserEvent.Payload.61.Job.7.
-type UserEventPayload61Job7 struct {
-	Authorized   *UserEventPayload61Job7Authorized `json:"authorized,omitempty"`
+// UserEventPayload62Job7 defines model for UserEvent.Payload.62.Job.7.
+type UserEventPayload62Job7 struct {
+	Authorized   *UserEventPayload62Job7Authorized `json:"authorized,omitempty"`
 	AuthorizedBy *string                           `json:"authorizedBy,omitempty"`
 
 	// CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-	CommitVerification *UserEventPayload61Job7CommitVerification `json:"commitVerification,omitempty"`
+	CommitVerification *UserEventPayload62Job7CommitVerification `json:"commitVerification,omitempty"`
 
 	// ConnectedProjectCount Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
 	ConnectedProjectCount *float32 `json:"connectedProjectCount,omitempty"`
@@ -9072,12 +9115,12 @@ type UserEventPayload61Job7 struct {
 
 	// GitComments Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job7GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job7GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job7GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job7GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-	GitHashtagVercel *[]UserEventPayload61Job7GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
+	GitHashtagVercel *[]UserEventPayload62Job7GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
 
 	// HeadInfo Vercel
 	HeadInfo struct {
@@ -9101,7 +9144,7 @@ type UserEventPayload61Job7 struct {
 	} `json:"headInfo"`
 
 	// IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-	IsManualGitDeploy *UserEventPayload61Job7IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
+	IsManualGitDeploy *UserEventPayload62Job7IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
 
 	// JobPairs Since December 2022 Pairs of projects and owner ids to build for this build request.
 	JobPairs *[][]string `json:"jobPairs,omitempty"`
@@ -9115,7 +9158,7 @@ type UserEventPayload61Job7 struct {
 
 	// NsnbSideEffect Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 	NsnbSideEffect *struct {
-		Action       UserEventPayload61Job7NsnbSideEffectAction `json:"action"`
+		Action       UserEventPayload62Job7NsnbSideEffectAction `json:"action"`
 		GitUserLogin string                                     `json:"gitUserLogin"`
 	} `json:"nsnbSideEffect,omitempty"`
 	Org  string   `json:"org"`
@@ -9124,7 +9167,7 @@ type UserEventPayload61Job7 struct {
 	// PrIdOrZero Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
 	PrIdOrZero   *float32                       `json:"prIdOrZero,omitempty"`
 	ProjectId    *string                        `json:"projectId,omitempty"`
-	Provider     UserEventPayload61Job7Provider `json:"provider"`
+	Provider     UserEventPayload62Job7Provider `json:"provider"`
 	Ref          string                         `json:"ref"`
 	Repo         string                         `json:"repo"`
 	RepoId       string                         `json:"repoId"`
@@ -9134,45 +9177,45 @@ type UserEventPayload61Job7 struct {
 	// SkippedJobPairs Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
 	SkippedJobPairs *[][]string                `json:"skippedJobPairs,omitempty"`
 	Target          *string                    `json:"target,omitempty"`
-	Type            UserEventPayload61Job7Type `json:"type"`
+	Type            UserEventPayload62Job7Type `json:"type"`
 	Url             *string                    `json:"url,omitempty"`
 }
 
-// UserEventPayload61Job7Authorized defines model for UserEvent.Payload.61.Job.7.Authorized.
-type UserEventPayload61Job7Authorized bool
+// UserEventPayload62Job7Authorized defines model for UserEvent.Payload.62.Job.7.Authorized.
+type UserEventPayload62Job7Authorized bool
 
-// UserEventPayload61Job7CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-type UserEventPayload61Job7CommitVerification string
+// UserEventPayload62Job7CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+type UserEventPayload62Job7CommitVerification string
 
-// UserEventPayload61Job7GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.7.GitComments.OnCommit.
-type UserEventPayload61Job7GitCommentsOnCommit bool
+// UserEventPayload62Job7GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.7.GitComments.OnCommit.
+type UserEventPayload62Job7GitCommentsOnCommit bool
 
-// UserEventPayload61Job7GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.7.GitComments.OnPullRequest.
-type UserEventPayload61Job7GitCommentsOnPullRequest bool
+// UserEventPayload62Job7GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.7.GitComments.OnPullRequest.
+type UserEventPayload62Job7GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job7GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-type UserEventPayload61Job7GitHashtagVercel string
+// UserEventPayload62Job7GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+type UserEventPayload62Job7GitHashtagVercel string
 
-// UserEventPayload61Job7IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-type UserEventPayload61Job7IsManualGitDeploy bool
+// UserEventPayload62Job7IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+type UserEventPayload62Job7IsManualGitDeploy bool
 
-// UserEventPayload61Job7NsnbSideEffectAction defines model for UserEvent.Payload.61.Job.7.NsnbSideEffect.Action.
-type UserEventPayload61Job7NsnbSideEffectAction string
+// UserEventPayload62Job7NsnbSideEffectAction defines model for UserEvent.Payload.62.Job.7.NsnbSideEffect.Action.
+type UserEventPayload62Job7NsnbSideEffectAction string
 
-// UserEventPayload61Job7Provider defines model for UserEvent.Payload.61.Job.7.Provider.
-type UserEventPayload61Job7Provider string
+// UserEventPayload62Job7Provider defines model for UserEvent.Payload.62.Job.7.Provider.
+type UserEventPayload62Job7Provider string
 
-// UserEventPayload61Job7Type defines model for UserEvent.Payload.61.Job.7.Type.
-type UserEventPayload61Job7Type string
+// UserEventPayload62Job7Type defines model for UserEvent.Payload.62.Job.7.Type.
+type UserEventPayload62Job7Type string
 
-// UserEventPayload61Job8 defines model for UserEvent.Payload.61.Job.8.
-type UserEventPayload61Job8 struct {
-	Authorized   *UserEventPayload61Job8Authorized `json:"authorized,omitempty"`
+// UserEventPayload62Job8 defines model for UserEvent.Payload.62.Job.8.
+type UserEventPayload62Job8 struct {
+	Authorized   *UserEventPayload62Job8Authorized `json:"authorized,omitempty"`
 	AuthorizedBy *string                           `json:"authorizedBy,omitempty"`
 	BeforeSha    *string                           `json:"beforeSha,omitempty"`
 
 	// CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-	CommitVerification *UserEventPayload61Job8CommitVerification `json:"commitVerification,omitempty"`
+	CommitVerification *UserEventPayload62Job8CommitVerification `json:"commitVerification,omitempty"`
 
 	// ConnectedProjectCount Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
 	ConnectedProjectCount *float32 `json:"connectedProjectCount,omitempty"`
@@ -9186,18 +9229,18 @@ type UserEventPayload61Job8 struct {
 		Ref       string  `json:"ref"`
 	} `json:"deployHook,omitempty"`
 	DeploymentId *string                         `json:"deploymentId,omitempty"`
-	Eventful     *UserEventPayload61Job8Eventful `json:"eventful,omitempty"`
-	ForceNew     *UserEventPayload61Job8ForceNew `json:"forceNew,omitempty"`
-	Forced       *UserEventPayload61Job8Forced   `json:"forced,omitempty"`
+	Eventful     *UserEventPayload62Job8Eventful `json:"eventful,omitempty"`
+	ForceNew     *UserEventPayload62Job8ForceNew `json:"forceNew,omitempty"`
+	Forced       *UserEventPayload62Job8Forced   `json:"forced,omitempty"`
 
 	// GitComments Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job8GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job8GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job8GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job8GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-	GitHashtagVercel *[]UserEventPayload61Job8GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
+	GitHashtagVercel *[]UserEventPayload62Job8GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
 
 	// HeadInfo Cursor Origin
 	HeadInfo struct {
@@ -9220,7 +9263,7 @@ type UserEventPayload61Job8 struct {
 	InstallationId string `json:"installationId"`
 
 	// IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-	IsManualGitDeploy *UserEventPayload61Job8IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
+	IsManualGitDeploy *UserEventPayload62Job8IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
 
 	// JobPairs Since December 2022 Pairs of projects and owner ids to build for this build request.
 	JobPairs *[][]string `json:"jobPairs,omitempty"`
@@ -9234,7 +9277,7 @@ type UserEventPayload61Job8 struct {
 
 	// NsnbSideEffect Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 	NsnbSideEffect *struct {
-		Action       UserEventPayload61Job8NsnbSideEffectAction `json:"action"`
+		Action       UserEventPayload62Job8NsnbSideEffectAction `json:"action"`
 		GitUserLogin string                                     `json:"gitUserLogin"`
 	} `json:"nsnbSideEffect,omitempty"`
 	Owner string   `json:"owner"`
@@ -9243,7 +9286,7 @@ type UserEventPayload61Job8 struct {
 	// PrIdOrZero Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
 	PrIdOrZero   *float32                       `json:"prIdOrZero,omitempty"`
 	ProjectId    *string                        `json:"projectId,omitempty"`
-	Provider     UserEventPayload61Job8Provider `json:"provider"`
+	Provider     UserEventPayload62Job8Provider `json:"provider"`
 	Ref          string                         `json:"ref"`
 	Repo         string                         `json:"repo"`
 	RepoId       string                         `json:"repoId"`
@@ -9253,54 +9296,54 @@ type UserEventPayload61Job8 struct {
 	// SkippedJobPairs Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
 	SkippedJobPairs *[][]string                `json:"skippedJobPairs,omitempty"`
 	Target          *string                    `json:"target,omitempty"`
-	Type            UserEventPayload61Job8Type `json:"type"`
+	Type            UserEventPayload62Job8Type `json:"type"`
 	Url             *string                    `json:"url,omitempty"`
 }
 
-// UserEventPayload61Job8Authorized defines model for UserEvent.Payload.61.Job.8.Authorized.
-type UserEventPayload61Job8Authorized bool
+// UserEventPayload62Job8Authorized defines model for UserEvent.Payload.62.Job.8.Authorized.
+type UserEventPayload62Job8Authorized bool
 
-// UserEventPayload61Job8CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-type UserEventPayload61Job8CommitVerification string
+// UserEventPayload62Job8CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+type UserEventPayload62Job8CommitVerification string
 
-// UserEventPayload61Job8Eventful defines model for UserEvent.Payload.61.Job.8.Eventful.
-type UserEventPayload61Job8Eventful bool
+// UserEventPayload62Job8Eventful defines model for UserEvent.Payload.62.Job.8.Eventful.
+type UserEventPayload62Job8Eventful bool
 
-// UserEventPayload61Job8ForceNew defines model for UserEvent.Payload.61.Job.8.ForceNew.
-type UserEventPayload61Job8ForceNew bool
+// UserEventPayload62Job8ForceNew defines model for UserEvent.Payload.62.Job.8.ForceNew.
+type UserEventPayload62Job8ForceNew bool
 
-// UserEventPayload61Job8Forced defines model for UserEvent.Payload.61.Job.8.Forced.
-type UserEventPayload61Job8Forced bool
+// UserEventPayload62Job8Forced defines model for UserEvent.Payload.62.Job.8.Forced.
+type UserEventPayload62Job8Forced bool
 
-// UserEventPayload61Job8GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.8.GitComments.OnCommit.
-type UserEventPayload61Job8GitCommentsOnCommit bool
+// UserEventPayload62Job8GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.8.GitComments.OnCommit.
+type UserEventPayload62Job8GitCommentsOnCommit bool
 
-// UserEventPayload61Job8GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.8.GitComments.OnPullRequest.
-type UserEventPayload61Job8GitCommentsOnPullRequest bool
+// UserEventPayload62Job8GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.8.GitComments.OnPullRequest.
+type UserEventPayload62Job8GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job8GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-type UserEventPayload61Job8GitHashtagVercel string
+// UserEventPayload62Job8GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+type UserEventPayload62Job8GitHashtagVercel string
 
-// UserEventPayload61Job8IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-type UserEventPayload61Job8IsManualGitDeploy bool
+// UserEventPayload62Job8IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+type UserEventPayload62Job8IsManualGitDeploy bool
 
-// UserEventPayload61Job8NsnbSideEffectAction defines model for UserEvent.Payload.61.Job.8.NsnbSideEffect.Action.
-type UserEventPayload61Job8NsnbSideEffectAction string
+// UserEventPayload62Job8NsnbSideEffectAction defines model for UserEvent.Payload.62.Job.8.NsnbSideEffect.Action.
+type UserEventPayload62Job8NsnbSideEffectAction string
 
-// UserEventPayload61Job8Provider defines model for UserEvent.Payload.61.Job.8.Provider.
-type UserEventPayload61Job8Provider string
+// UserEventPayload62Job8Provider defines model for UserEvent.Payload.62.Job.8.Provider.
+type UserEventPayload62Job8Provider string
 
-// UserEventPayload61Job8Type defines model for UserEvent.Payload.61.Job.8.Type.
-type UserEventPayload61Job8Type string
+// UserEventPayload62Job8Type defines model for UserEvent.Payload.62.Job.8.Type.
+type UserEventPayload62Job8Type string
 
-// UserEventPayload61Job9 defines model for UserEvent.Payload.61.Job.9.
-type UserEventPayload61Job9 struct {
+// UserEventPayload62Job9 defines model for UserEvent.Payload.62.Job.9.
+type UserEventPayload62Job9 struct {
 	CreatedAt   *float32                        `json:"createdAt,omitempty"`
 	CustomEnvId interface{}                     `json:"customEnvId,omitempty"`
-	Eventful    *UserEventPayload61Job9Eventful `json:"eventful,omitempty"`
+	Eventful    *UserEventPayload62Job9Eventful `json:"eventful,omitempty"`
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job9GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job9GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job9GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job9GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// HeadInfo Cursor Origin
@@ -9326,35 +9369,35 @@ type UserEventPayload61Job9 struct {
 	Owner           string                         `json:"owner"`
 	PrId            float32                        `json:"prId"`
 	ProjectId       interface{}                    `json:"projectId"`
-	Provider        UserEventPayload61Job9Provider `json:"provider"`
+	Provider        UserEventPayload62Job9Provider `json:"provider"`
 	Repo            string                         `json:"repo"`
 	RepoId          string                         `json:"repoId"`
-	Type            UserEventPayload61Job9Type     `json:"type"`
+	Type            UserEventPayload62Job9Type     `json:"type"`
 }
 
-// UserEventPayload61Job9Eventful defines model for UserEvent.Payload.61.Job.9.Eventful.
-type UserEventPayload61Job9Eventful bool
+// UserEventPayload62Job9Eventful defines model for UserEvent.Payload.62.Job.9.Eventful.
+type UserEventPayload62Job9Eventful bool
 
-// UserEventPayload61Job9GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.9.GitComments.OnCommit.
-type UserEventPayload61Job9GitCommentsOnCommit bool
+// UserEventPayload62Job9GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.9.GitComments.OnCommit.
+type UserEventPayload62Job9GitCommentsOnCommit bool
 
-// UserEventPayload61Job9GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.9.GitComments.OnPullRequest.
-type UserEventPayload61Job9GitCommentsOnPullRequest bool
+// UserEventPayload62Job9GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.9.GitComments.OnPullRequest.
+type UserEventPayload62Job9GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job9Provider defines model for UserEvent.Payload.61.Job.9.Provider.
-type UserEventPayload61Job9Provider string
+// UserEventPayload62Job9Provider defines model for UserEvent.Payload.62.Job.9.Provider.
+type UserEventPayload62Job9Provider string
 
-// UserEventPayload61Job9Type defines model for UserEvent.Payload.61.Job.9.Type.
-type UserEventPayload61Job9Type string
+// UserEventPayload62Job9Type defines model for UserEvent.Payload.62.Job.9.Type.
+type UserEventPayload62Job9Type string
 
-// UserEventPayload61Job10 defines model for UserEvent.Payload.61.Job.10.
-type UserEventPayload61Job10 struct {
-	Authorized   *UserEventPayload61Job10Authorized `json:"authorized,omitempty"`
+// UserEventPayload62Job10 defines model for UserEvent.Payload.62.Job.10.
+type UserEventPayload62Job10 struct {
+	Authorized   *UserEventPayload62Job10Authorized `json:"authorized,omitempty"`
 	AuthorizedBy *string                            `json:"authorizedBy,omitempty"`
 	BeforeSha    *string                            `json:"beforeSha,omitempty"`
 
 	// CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-	CommitVerification *UserEventPayload61Job10CommitVerification `json:"commitVerification,omitempty"`
+	CommitVerification *UserEventPayload62Job10CommitVerification `json:"commitVerification,omitempty"`
 
 	// ConnectedProjectCount Since April 2023 Cached count of how many projects are connected to the repo. Saves a few Cosmos queries down the road in the main flow.
 	ConnectedProjectCount *float32 `json:"connectedProjectCount,omitempty"`
@@ -9368,18 +9411,18 @@ type UserEventPayload61Job10 struct {
 		Ref       string  `json:"ref"`
 	} `json:"deployHook,omitempty"`
 	DeploymentId *string                          `json:"deploymentId,omitempty"`
-	Eventful     *UserEventPayload61Job10Eventful `json:"eventful,omitempty"`
-	ForceNew     *UserEventPayload61Job10ForceNew `json:"forceNew,omitempty"`
-	Forced       *UserEventPayload61Job10Forced   `json:"forced,omitempty"`
+	Eventful     *UserEventPayload62Job10Eventful `json:"eventful,omitempty"`
+	ForceNew     *UserEventPayload62Job10ForceNew `json:"forceNew,omitempty"`
+	Forced       *UserEventPayload62Job10Forced   `json:"forced,omitempty"`
 
 	// GitComments Since June 2023 Determines if comments should be posted to the git host. Replaces `github.silent` in the vercel.json.
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job10GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job10GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job10GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job10GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 
 	// GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-	GitHashtagVercel *[]UserEventPayload61Job10GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
+	GitHashtagVercel *[]UserEventPayload62Job10GitHashtagVercel `json:"gitHashtagVercel,omitempty"`
 	HeadInfo         struct {
 		Owner   string  `json:"owner"`
 		OwnerId *string `json:"ownerId,omitempty"`
@@ -9393,7 +9436,7 @@ type UserEventPayload61Job10 struct {
 	InstallationId string `json:"installationId"`
 
 	// IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-	IsManualGitDeploy *UserEventPayload61Job10IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
+	IsManualGitDeploy *UserEventPayload62Job10IsManualGitDeploy `json:"isManualGitDeploy,omitempty"`
 
 	// JobPairs Since December 2022 Pairs of projects and owner ids to build for this build request.
 	JobPairs *[][]string `json:"jobPairs,omitempty"`
@@ -9407,7 +9450,7 @@ type UserEventPayload61Job10 struct {
 
 	// NsnbSideEffect Since March 2026 Records a successful NSNB auto-add result so later GitHub PR comments can deterministically explain why this SHA was allowed to deploy.
 	NsnbSideEffect *struct {
-		Action       UserEventPayload61Job10NsnbSideEffectAction `json:"action"`
+		Action       UserEventPayload62Job10NsnbSideEffectAction `json:"action"`
 		GitUserLogin string                                      `json:"gitUserLogin"`
 	} `json:"nsnbSideEffect,omitempty"`
 	Owner string `json:"owner"`
@@ -9419,7 +9462,7 @@ type UserEventPayload61Job10 struct {
 	// PrIdOrZero Since April 2023 If set then it is a cached result of asking the remote for the PR ID the commit that triggered this Job. Or zero if it was not a PR. This prevents a few git round trips by the git updater.
 	PrIdOrZero   *float32                        `json:"prIdOrZero,omitempty"`
 	ProjectId    *string                         `json:"projectId,omitempty"`
-	Provider     UserEventPayload61Job10Provider `json:"provider"`
+	Provider     UserEventPayload62Job10Provider `json:"provider"`
 	Ref          string                          `json:"ref"`
 	Repo         string                          `json:"repo"`
 	RepoId       string                          `json:"repoId"`
@@ -9429,53 +9472,53 @@ type UserEventPayload61Job10 struct {
 	// SkippedJobPairs Since June 2024 Pairs of projects and owner ids to immediately finish (without building) because we want to create them in a skipped state.
 	SkippedJobPairs *[][]string                 `json:"skippedJobPairs,omitempty"`
 	Target          *string                     `json:"target,omitempty"`
-	Type            UserEventPayload61Job10Type `json:"type"`
+	Type            UserEventPayload62Job10Type `json:"type"`
 }
 
-// UserEventPayload61Job10Authorized defines model for UserEvent.Payload.61.Job.10.Authorized.
-type UserEventPayload61Job10Authorized bool
+// UserEventPayload62Job10Authorized defines model for UserEvent.Payload.62.Job.10.Authorized.
+type UserEventPayload62Job10Authorized bool
 
-// UserEventPayload61Job10CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
-type UserEventPayload61Job10CommitVerification string
+// UserEventPayload62Job10CommitVerification Since 6 Nov 2025 The verification status of the commit. - 'verified' if the commit is verified - 'unverified' if the commit is not verified - 'unknown' if the commit verification status is unknown or not supported
+type UserEventPayload62Job10CommitVerification string
 
-// UserEventPayload61Job10Eventful defines model for UserEvent.Payload.61.Job.10.Eventful.
-type UserEventPayload61Job10Eventful bool
+// UserEventPayload62Job10Eventful defines model for UserEvent.Payload.62.Job.10.Eventful.
+type UserEventPayload62Job10Eventful bool
 
-// UserEventPayload61Job10ForceNew defines model for UserEvent.Payload.61.Job.10.ForceNew.
-type UserEventPayload61Job10ForceNew bool
+// UserEventPayload62Job10ForceNew defines model for UserEvent.Payload.62.Job.10.ForceNew.
+type UserEventPayload62Job10ForceNew bool
 
-// UserEventPayload61Job10Forced defines model for UserEvent.Payload.61.Job.10.Forced.
-type UserEventPayload61Job10Forced bool
+// UserEventPayload62Job10Forced defines model for UserEvent.Payload.62.Job.10.Forced.
+type UserEventPayload62Job10Forced bool
 
-// UserEventPayload61Job10GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.10.GitComments.OnCommit.
-type UserEventPayload61Job10GitCommentsOnCommit bool
+// UserEventPayload62Job10GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.10.GitComments.OnCommit.
+type UserEventPayload62Job10GitCommentsOnCommit bool
 
-// UserEventPayload61Job10GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.10.GitComments.OnPullRequest.
-type UserEventPayload61Job10GitCommentsOnPullRequest bool
+// UserEventPayload62Job10GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.10.GitComments.OnPullRequest.
+type UserEventPayload62Job10GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job10GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
-type UserEventPayload61Job10GitHashtagVercel string
+// UserEventPayload62Job10GitHashtagVercel Since February 2022 All the hashtag-vercel tags found in the commit message triggering the deploy. For example, #VERCEL_DO_SOMETHING
+type UserEventPayload62Job10GitHashtagVercel string
 
-// UserEventPayload61Job10IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
-type UserEventPayload61Job10IsManualGitDeploy bool
+// UserEventPayload62Job10IsManualGitDeploy Since 28 Feb 2024 If set to true, identifies that the git job was created for a manual git deployment
+type UserEventPayload62Job10IsManualGitDeploy bool
 
-// UserEventPayload61Job10NsnbSideEffectAction defines model for UserEvent.Payload.61.Job.10.NsnbSideEffect.Action.
-type UserEventPayload61Job10NsnbSideEffectAction string
+// UserEventPayload62Job10NsnbSideEffectAction defines model for UserEvent.Payload.62.Job.10.NsnbSideEffect.Action.
+type UserEventPayload62Job10NsnbSideEffectAction string
 
-// UserEventPayload61Job10Provider defines model for UserEvent.Payload.61.Job.10.Provider.
-type UserEventPayload61Job10Provider string
+// UserEventPayload62Job10Provider defines model for UserEvent.Payload.62.Job.10.Provider.
+type UserEventPayload62Job10Provider string
 
-// UserEventPayload61Job10Type defines model for UserEvent.Payload.61.Job.10.Type.
-type UserEventPayload61Job10Type string
+// UserEventPayload62Job10Type defines model for UserEvent.Payload.62.Job.10.Type.
+type UserEventPayload62Job10Type string
 
-// UserEventPayload61Job11 defines model for UserEvent.Payload.61.Job.11.
-type UserEventPayload61Job11 struct {
+// UserEventPayload62Job11 defines model for UserEvent.Payload.62.Job.11.
+type UserEventPayload62Job11 struct {
 	CreatedAt   *float32                         `json:"createdAt,omitempty"`
 	CustomEnvId interface{}                      `json:"customEnvId,omitempty"`
-	Eventful    *UserEventPayload61Job11Eventful `json:"eventful,omitempty"`
+	Eventful    *UserEventPayload62Job11Eventful `json:"eventful,omitempty"`
 	GitComments *struct {
-		OnCommit      UserEventPayload61Job11GitCommentsOnCommit      `json:"onCommit"`
-		OnPullRequest UserEventPayload61Job11GitCommentsOnPullRequest `json:"onPullRequest"`
+		OnCommit      UserEventPayload62Job11GitCommentsOnCommit      `json:"onCommit"`
+		OnPullRequest UserEventPayload62Job11GitCommentsOnPullRequest `json:"onPullRequest"`
 	} `json:"gitComments,omitempty"`
 	HeadInfo struct {
 		Owner   string `json:"owner"`
@@ -9495,34 +9538,34 @@ type UserEventPayload61Job11 struct {
 	OwnerId   string                          `json:"ownerId"`
 	PrId      float32                         `json:"prId"`
 	ProjectId interface{}                     `json:"projectId"`
-	Provider  UserEventPayload61Job11Provider `json:"provider"`
+	Provider  UserEventPayload62Job11Provider `json:"provider"`
 	Repo      string                          `json:"repo"`
 	RepoId    string                          `json:"repoId"`
-	Type      UserEventPayload61Job11Type     `json:"type"`
+	Type      UserEventPayload62Job11Type     `json:"type"`
 }
 
-// UserEventPayload61Job11Eventful defines model for UserEvent.Payload.61.Job.11.Eventful.
-type UserEventPayload61Job11Eventful bool
+// UserEventPayload62Job11Eventful defines model for UserEvent.Payload.62.Job.11.Eventful.
+type UserEventPayload62Job11Eventful bool
 
-// UserEventPayload61Job11GitCommentsOnCommit defines model for UserEvent.Payload.61.Job.11.GitComments.OnCommit.
-type UserEventPayload61Job11GitCommentsOnCommit bool
+// UserEventPayload62Job11GitCommentsOnCommit defines model for UserEvent.Payload.62.Job.11.GitComments.OnCommit.
+type UserEventPayload62Job11GitCommentsOnCommit bool
 
-// UserEventPayload61Job11GitCommentsOnPullRequest defines model for UserEvent.Payload.61.Job.11.GitComments.OnPullRequest.
-type UserEventPayload61Job11GitCommentsOnPullRequest bool
+// UserEventPayload62Job11GitCommentsOnPullRequest defines model for UserEvent.Payload.62.Job.11.GitComments.OnPullRequest.
+type UserEventPayload62Job11GitCommentsOnPullRequest bool
 
-// UserEventPayload61Job11Provider defines model for UserEvent.Payload.61.Job.11.Provider.
-type UserEventPayload61Job11Provider string
+// UserEventPayload62Job11Provider defines model for UserEvent.Payload.62.Job.11.Provider.
+type UserEventPayload62Job11Provider string
 
-// UserEventPayload61Job11Type defines model for UserEvent.Payload.61.Job.11.Type.
-type UserEventPayload61Job11Type string
+// UserEventPayload62Job11Type defines model for UserEvent.Payload.62.Job.11.Type.
+type UserEventPayload62Job11Type string
 
-// UserEvent_Payload_61_Job defines model for UserEvent.Payload.61.Job.
-type UserEvent_Payload_61_Job struct {
+// UserEvent_Payload_62_Job defines model for UserEvent.Payload.62.Job.
+type UserEvent_Payload_62_Job struct {
 	union json.RawMessage
 }
 
-// UserEventPayload62 The payload of the event, if requested.
-type UserEventPayload62 struct {
+// UserEventPayload63 The payload of the event, if requested.
+type UserEventPayload63 struct {
 	NewTeam *struct {
 		Name string `json:"name"`
 	} `json:"newTeam,omitempty"`
@@ -9532,45 +9575,45 @@ type UserEventPayload62 struct {
 	Url string `json:"url"`
 }
 
-// UserEventPayload63 The payload of the event, if requested.
-type UserEventPayload63 struct {
+// UserEventPayload64 The payload of the event, if requested.
+type UserEventPayload64 struct {
 	GitCommitterName string                    `json:"gitCommitterName"`
 	GitUserPlatform  string                    `json:"gitUserPlatform"`
 	ProjectId        *string                   `json:"projectId,omitempty"`
 	ProjectName      string                    `json:"projectName"`
-	Reason           *UserEventPayload63Reason `json:"reason,omitempty"`
+	Reason           *UserEventPayload64Reason `json:"reason,omitempty"`
 	Sha              string                    `json:"sha"`
 	Source           string                    `json:"source"`
 }
 
-// UserEventPayload63Reason defines model for UserEvent.Payload.63.Reason.
-type UserEventPayload63Reason string
+// UserEventPayload64Reason defines model for UserEvent.Payload.64.Reason.
+type UserEventPayload64Reason string
 
-// UserEventPayload64 The payload of the event, if requested.
-type UserEventPayload64 struct {
+// UserEventPayload65 The payload of the event, if requested.
+type UserEventPayload65 struct {
 	// DeploymentId The blocked deployment's id (e.g. `dpl_…`). When present, the message links it to the deployment details (inspector) page. Optional so events emitted before this field was added still render.
 	DeploymentId *string `json:"deploymentId,omitempty"`
 	ProjectId    *string `json:"projectId,omitempty"`
 	ProjectName  string  `json:"projectName"`
 
 	// RuleName Which rule blocked the deploy.
-	RuleName UserEventPayload64RuleName `json:"ruleName"`
+	RuleName UserEventPayload65RuleName `json:"ruleName"`
 
 	// RuleProvenance Team-level or project-level rule.
-	RuleProvenance UserEventPayload64RuleProvenance `json:"ruleProvenance"`
+	RuleProvenance UserEventPayload65RuleProvenance `json:"ruleProvenance"`
 
 	// Source Classified deploy source, e.g. 'cli', 'git', 'integration'.
 	Source string `json:"source"`
 }
 
-// UserEventPayload64RuleName Which rule blocked the deploy.
-type UserEventPayload64RuleName string
+// UserEventPayload65RuleName Which rule blocked the deploy.
+type UserEventPayload65RuleName string
 
-// UserEventPayload64RuleProvenance Team-level or project-level rule.
-type UserEventPayload64RuleProvenance string
+// UserEventPayload65RuleProvenance Team-level or project-level rule.
+type UserEventPayload65RuleProvenance string
 
-// UserEventPayload65 The payload of the event, if requested.
-type UserEventPayload65 struct {
+// UserEventPayload66 The payload of the event, if requested.
+type UserEventPayload66 struct {
 	DeploymentId   string  `json:"deploymentId"`
 	DeploymentName *string `json:"deploymentName"`
 	DeploymentUrl  *string `json:"deploymentUrl"`
@@ -9578,8 +9621,8 @@ type UserEventPayload65 struct {
 	ProjectName    string  `json:"projectName"`
 }
 
-// UserEventPayload66 The payload of the event, if requested.
-type UserEventPayload66 struct {
+// UserEventPayload67 The payload of the event, if requested.
+type UserEventPayload67 struct {
 	ConfigurationId string    `json:"configurationId"`
 	IntegrationId   string    `json:"integrationId"`
 	IntegrationName string    `json:"integrationName"`
@@ -9588,8 +9631,8 @@ type UserEventPayload66 struct {
 	ProjectIds      *[]string `json:"projectIds,omitempty"`
 }
 
-// UserEventPayload67 The payload of the event, if requested.
-type UserEventPayload67 struct {
+// UserEventPayload68 The payload of the event, if requested.
+type UserEventPayload68 struct {
 	Domain     string   `json:"domain"`
 	Id         string   `json:"id"`
 	MxPriority *float32 `json:"mxPriority,omitempty"`
@@ -9598,12 +9641,12 @@ type UserEventPayload67 struct {
 	Value      string   `json:"value"`
 }
 
-// UserEventPayload68 The payload of the event, if requested.
-type UserEventPayload68 struct {
-	Action        UserEventPayload68Action    `json:"action"`
+// UserEventPayload69 The payload of the event, if requested.
+type UserEventPayload69 struct {
+	Action        UserEventPayload69Action    `json:"action"`
 	Domain        string                      `json:"domain"`
 	Id            string                      `json:"id"`
-	Initiator     UserEventPayload68Initiator `json:"initiator"`
+	Initiator     UserEventPayload69Initiator `json:"initiator"`
 	MxPriority    *float32                    `json:"mxPriority,omitempty"`
 	Name          string                      `json:"name"`
 	PreviousValue *string                     `json:"previousValue,omitempty"`
@@ -9612,14 +9655,14 @@ type UserEventPayload68 struct {
 	Value         string                      `json:"value"`
 }
 
-// UserEventPayload68Action defines model for UserEvent.Payload.68.Action.
-type UserEventPayload68Action string
+// UserEventPayload69Action defines model for UserEvent.Payload.69.Action.
+type UserEventPayload69Action string
 
-// UserEventPayload68Initiator defines model for UserEvent.Payload.68.Initiator.
-type UserEventPayload68Initiator string
+// UserEventPayload69Initiator defines model for UserEvent.Payload.69.Initiator.
+type UserEventPayload69Initiator string
 
-// UserEventPayload69 The payload of the event, if requested.
-type UserEventPayload69 struct {
+// UserEventPayload70 The payload of the event, if requested.
+type UserEventPayload70 struct {
 	Domain string `json:"domain"`
 	Id     string `json:"id"`
 	Name   string `json:"name"`
@@ -9627,33 +9670,33 @@ type UserEventPayload69 struct {
 	Value  string `json:"value"`
 }
 
-// UserEventPayload70 The payload of the event, if requested.
-type UserEventPayload70 struct {
-	Name string                  `json:"name"`
-	Zone *UserEventPayload70Zone `json:"zone,omitempty"`
-}
-
-// UserEventPayload70Zone defines model for UserEvent.Payload.70.Zone.
-type UserEventPayload70Zone bool
-
 // UserEventPayload71 The payload of the event, if requested.
 type UserEventPayload71 struct {
+	Name string                  `json:"name"`
+	Zone *UserEventPayload71Zone `json:"zone,omitempty"`
+}
+
+// UserEventPayload71Zone defines model for UserEvent.Payload.71.Zone.
+type UserEventPayload71Zone bool
+
+// UserEventPayload72 The payload of the event, if requested.
+type UserEventPayload72 struct {
 	Currency *string `json:"currency,omitempty"`
 	Name     string  `json:"name"`
 	Price    float32 `json:"price"`
 }
 
-// UserEventPayload72 The payload of the event, if requested.
-type UserEventPayload72 struct {
-	CdnEnabled UserEventPayload72CdnEnabled `json:"cdnEnabled"`
+// UserEventPayload73 The payload of the event, if requested.
+type UserEventPayload73 struct {
+	CdnEnabled UserEventPayload73CdnEnabled `json:"cdnEnabled"`
 	Name       string                       `json:"name"`
 }
 
-// UserEventPayload72CdnEnabled defines model for UserEvent.Payload.72.CdnEnabled.
-type UserEventPayload72CdnEnabled bool
+// UserEventPayload73CdnEnabled defines model for UserEvent.Payload.73.CdnEnabled.
+type UserEventPayload73CdnEnabled bool
 
-// UserEventPayload73 The payload of the event, if requested.
-type UserEventPayload73 struct {
+// UserEventPayload74 The payload of the event, if requested.
+type UserEventPayload74 struct {
 	Name    string `json:"name"`
 	NewTeam *struct {
 		Name string `json:"name"`
@@ -9663,22 +9706,22 @@ type UserEventPayload73 struct {
 	} `json:"oldTeam,omitempty"`
 }
 
-// UserEventPayload74 The payload of the event, if requested.
-type UserEventPayload74 struct {
+// UserEventPayload75 The payload of the event, if requested.
+type UserEventPayload75 struct {
 	Name      string `json:"name"`
 	OwnerName string `json:"ownerName"`
 	TeamId    string `json:"teamId"`
 	UserId    string `json:"userId"`
 }
 
-// UserEventPayload75 The payload of the event, if requested.
-type UserEventPayload75 struct {
+// UserEventPayload76 The payload of the event, if requested.
+type UserEventPayload76 struct {
 	DomainId string `json:"domainId"`
 	Name     string `json:"name"`
 }
 
-// UserEventPayload76 The payload of the event, if requested.
-type UserEventPayload76 struct {
+// UserEventPayload77 The payload of the event, if requested.
+type UserEventPayload77 struct {
 	Id                  string   `json:"id"`
 	Name                string   `json:"name"`
 	Nameservers         []string `json:"nameservers"`
@@ -9686,189 +9729,162 @@ type UserEventPayload76 struct {
 	ServiceType         string   `json:"serviceType"`
 }
 
-// UserEventPayload77 The payload of the event, if requested.
-type UserEventPayload77 struct {
+// UserEventPayload78 The payload of the event, if requested.
+type UserEventPayload78 struct {
 	CustomNameservers     *[]string `json:"customNameservers"`
 	Domain                string    `json:"domain"`
 	PrevCustomNameservers *[]string `json:"prevCustomNameservers"`
 }
 
-// UserEventPayload78 The payload of the event, if requested.
-type UserEventPayload78 struct {
+// UserEventPayload79 The payload of the event, if requested.
+type UserEventPayload79 struct {
 	Domain string `json:"domain"`
 }
 
-// UserEventPayload79 The payload of the event, if requested.
-type UserEventPayload79 struct {
-	Domain          string                            `json:"domain"`
-	EchMode         UserEventPayload79EchMode         `json:"echMode"`
-	PreviousEchMode UserEventPayload79PreviousEchMode `json:"previousEchMode"`
-}
-
-// UserEventPayload79EchMode defines model for UserEvent.Payload.79.EchMode.
-type UserEventPayload79EchMode string
-
-// UserEventPayload79PreviousEchMode defines model for UserEvent.Payload.79.PreviousEchMode.
-type UserEventPayload79PreviousEchMode string
-
 // UserEventPayload80 The payload of the event, if requested.
 type UserEventPayload80 struct {
-	Domain string                 `json:"domain"`
-	Zone   UserEventPayload80Zone `json:"zone"`
+	Domain          string                            `json:"domain"`
+	EchMode         UserEventPayload80EchMode         `json:"echMode"`
+	PreviousEchMode UserEventPayload80PreviousEchMode `json:"previousEchMode"`
 }
 
-// UserEventPayload80Zone defines model for UserEvent.Payload.80.Zone.
-type UserEventPayload80Zone bool
+// UserEventPayload80EchMode defines model for UserEvent.Payload.80.EchMode.
+type UserEventPayload80EchMode string
+
+// UserEventPayload80PreviousEchMode defines model for UserEvent.Payload.80.PreviousEchMode.
+type UserEventPayload80PreviousEchMode string
 
 // UserEventPayload81 The payload of the event, if requested.
 type UserEventPayload81 struct {
-	Domain       string                          `json:"domain"`
-	Initiator    UserEventPayload81Initiator     `json:"initiator"`
-	PreviousZone *UserEventPayload81PreviousZone `json:"previousZone,omitempty"`
-	Source       *string                         `json:"source,omitempty"`
-	Zone         UserEventPayload81Zone          `json:"zone"`
+	Domain string                 `json:"domain"`
+	Zone   UserEventPayload81Zone `json:"zone"`
 }
-
-// UserEventPayload81Initiator defines model for UserEvent.Payload.81.Initiator.
-type UserEventPayload81Initiator string
-
-// UserEventPayload81PreviousZone defines model for UserEvent.Payload.81.PreviousZone.
-type UserEventPayload81PreviousZone bool
 
 // UserEventPayload81Zone defines model for UserEvent.Payload.81.Zone.
 type UserEventPayload81Zone bool
 
 // UserEventPayload82 The payload of the event, if requested.
 type UserEventPayload82 struct {
+	Domain       string                          `json:"domain"`
+	Initiator    UserEventPayload82Initiator     `json:"initiator"`
+	PreviousZone *UserEventPayload82PreviousZone `json:"previousZone,omitempty"`
+	Source       *string                         `json:"source,omitempty"`
+	Zone         UserEventPayload82Zone          `json:"zone"`
+}
+
+// UserEventPayload82Initiator defines model for UserEvent.Payload.82.Initiator.
+type UserEventPayload82Initiator string
+
+// UserEventPayload82PreviousZone defines model for UserEvent.Payload.82.PreviousZone.
+type UserEventPayload82PreviousZone bool
+
+// UserEventPayload82Zone defines model for UserEvent.Payload.82.Zone.
+type UserEventPayload82Zone bool
+
+// UserEventPayload83 The payload of the event, if requested.
+type UserEventPayload83 struct {
 	FromId   *string `json:"fromId"`
 	FromName *string `json:"fromName"`
 	Name     string  `json:"name"`
 }
 
-// UserEventPayload83 The payload of the event, if requested.
-type UserEventPayload83 struct {
+// UserEventPayload84 The payload of the event, if requested.
+type UserEventPayload84 struct {
 	DestinationId   *string `json:"destinationId"`
 	DestinationName *string `json:"destinationName"`
 	Name            string  `json:"name"`
 }
 
-// UserEventPayload84 The payload of the event, if requested.
-type UserEventPayload84 struct {
+// UserEventPayload85 The payload of the event, if requested.
+type UserEventPayload85 struct {
 	DestinationId   string `json:"destinationId"`
 	DestinationName string `json:"destinationName"`
 	Name            string `json:"name"`
 }
 
-// UserEventPayload85 The payload of the event, if requested.
-type UserEventPayload85 struct {
-	Domain string                   `json:"domain"`
-	Renew  *UserEventPayload85Renew `json:"renew,omitempty"`
-}
-
-// UserEventPayload85Renew defines model for UserEvent.Payload.85.Renew.
-type UserEventPayload85Renew bool
-
 // UserEventPayload86 The payload of the event, if requested.
 type UserEventPayload86 struct {
+	Domain string                   `json:"domain"`
+	Renew  *UserEventPayload86Renew `json:"renew,omitempty"`
+}
+
+// UserEventPayload86Renew defines model for UserEvent.Payload.86.Renew.
+type UserEventPayload86Renew bool
+
+// UserEventPayload87 The payload of the event, if requested.
+type UserEventPayload87 struct {
 	Currency *string  `json:"currency,omitempty"`
 	Name     string   `json:"name"`
 	Price    *float32 `json:"price,omitempty"`
 }
 
-// UserEventPayload87 The payload of the event, if requested.
-type UserEventPayload87 struct {
+// UserEventPayload88 The payload of the event, if requested.
+type UserEventPayload88 struct {
 	Name string `json:"name"`
 }
 
-// UserEventPayload88 The payload of the event, if requested.
-type UserEventPayload88 struct {
+// UserEventPayload89 The payload of the event, if requested.
+type UserEventPayload89 struct {
 	DrainName       *string `json:"drainName"`
 	DrainUrl        *string `json:"drainUrl"`
 	Id              *string `json:"id,omitempty"`
 	IntegrationName *string `json:"integrationName,omitempty"`
 
 	// OidcAuthMode Present when the drain's deliveries authenticate with OIDC.
-	OidcAuthMode *UserEventPayload88OidcAuthMode `json:"oidcAuthMode,omitempty"`
+	OidcAuthMode *UserEventPayload89OidcAuthMode `json:"oidcAuthMode,omitempty"`
 
 	// StaticIp Present when the drain's deliveries egress from Vercel's static IPs.
-	StaticIp *UserEventPayload88StaticIp `json:"staticIp,omitempty"`
+	StaticIp *UserEventPayload89StaticIp `json:"staticIp,omitempty"`
 }
 
-// UserEventPayload88OidcAuthMode Present when the drain's deliveries authenticate with OIDC.
-type UserEventPayload88OidcAuthMode string
+// UserEventPayload89OidcAuthMode Present when the drain's deliveries authenticate with OIDC.
+type UserEventPayload89OidcAuthMode string
 
-// UserEventPayload88StaticIp Present when the drain's deliveries egress from Vercel's static IPs.
-type UserEventPayload88StaticIp bool
+// UserEventPayload89StaticIp Present when the drain's deliveries egress from Vercel's static IPs.
+type UserEventPayload89StaticIp bool
 
-// UserEventPayload89 The payload of the event, if requested.
-type UserEventPayload89 struct {
+// UserEventPayload90 The payload of the event, if requested.
+type UserEventPayload90 struct {
 	DrainUrl        *string `json:"drainUrl"`
 	IntegrationName *string `json:"integrationName,omitempty"`
 }
 
-// UserEventPayload90 The payload of the event, if requested.
-type UserEventPayload90 struct {
+// UserEventPayload91 The payload of the event, if requested.
+type UserEventPayload91 struct {
 	DrainName       *string `json:"drainName"`
 	DrainUrl        *string `json:"drainUrl"`
 	Id              *string `json:"id,omitempty"`
 	IntegrationName *string `json:"integrationName,omitempty"`
 
 	// OidcAuthMode The drain's OIDC authentication mode after the update, when the mode changed; 'none' when OIDC is off.
-	OidcAuthMode *UserEventPayload90OidcAuthMode `json:"oidcAuthMode,omitempty"`
+	OidcAuthMode *UserEventPayload91OidcAuthMode `json:"oidcAuthMode,omitempty"`
 
 	// PreviousOidcAuthMode The drain's OIDC authentication mode before the update, when the mode changed; 'none' when OIDC was off.
-	PreviousOidcAuthMode *UserEventPayload90PreviousOidcAuthMode `json:"previousOidcAuthMode,omitempty"`
+	PreviousOidcAuthMode *UserEventPayload91PreviousOidcAuthMode `json:"previousOidcAuthMode,omitempty"`
 
 	// PreviousStaticIp Whether the drain's deliveries egressed from Vercel's static IPs before the update, when the setting changed.
-	PreviousStaticIp *UserEventPayload90PreviousStaticIp `json:"previousStaticIp,omitempty"`
+	PreviousStaticIp *UserEventPayload91PreviousStaticIp `json:"previousStaticIp,omitempty"`
 
 	// StaticIp Whether the drain's deliveries egress from Vercel's static IPs after the update, when the setting changed.
-	StaticIp *UserEventPayload90StaticIp `json:"staticIp,omitempty"`
+	StaticIp *UserEventPayload91StaticIp `json:"staticIp,omitempty"`
 }
 
-// UserEventPayload90OidcAuthMode The drain's OIDC authentication mode after the update, when the mode changed; 'none' when OIDC is off.
-type UserEventPayload90OidcAuthMode string
+// UserEventPayload91OidcAuthMode The drain's OIDC authentication mode after the update, when the mode changed; 'none' when OIDC is off.
+type UserEventPayload91OidcAuthMode string
 
-// UserEventPayload90PreviousOidcAuthMode The drain's OIDC authentication mode before the update, when the mode changed; 'none' when OIDC was off.
-type UserEventPayload90PreviousOidcAuthMode string
+// UserEventPayload91PreviousOidcAuthMode The drain's OIDC authentication mode before the update, when the mode changed; 'none' when OIDC was off.
+type UserEventPayload91PreviousOidcAuthMode string
 
-// UserEventPayload90PreviousStaticIp Whether the drain's deliveries egressed from Vercel's static IPs before the update, when the setting changed.
-type UserEventPayload90PreviousStaticIp bool
+// UserEventPayload91PreviousStaticIp Whether the drain's deliveries egressed from Vercel's static IPs before the update, when the setting changed.
+type UserEventPayload91PreviousStaticIp bool
 
-// UserEventPayload90StaticIp Whether the drain's deliveries egress from Vercel's static IPs after the update, when the setting changed.
-type UserEventPayload90StaticIp bool
-
-// UserEventPayload91 The payload of the event, if requested.
-type UserEventPayload91 struct {
-	Email string `json:"email"`
-	Name  string `json:"name"`
-}
+// UserEventPayload91StaticIp Whether the drain's deliveries egress from Vercel's static IPs after the update, when the setting changed.
+type UserEventPayload91StaticIp bool
 
 // UserEventPayload92 The payload of the event, if requested.
 type UserEventPayload92 struct {
-	CustomEnvironmentSlugs *[]string                    `json:"customEnvironmentSlugs,omitempty"`
-	EdgeConfigId           *string                      `json:"edgeConfigId,omitempty"`
-	EdgeConfigTokenId      *string                      `json:"edgeConfigTokenId,omitempty"`
-	GitBranch              *string                      `json:"gitBranch,omitempty"`
-	Id                     *string                      `json:"id,omitempty"`
-	IpAddress              *string                      `json:"ipAddress,omitempty"`
-	Key                    *string                      `json:"key,omitempty"`
-	Keys                   *[]string                    `json:"keys,omitempty"`
-	ProjectId              *string                      `json:"projectId,omitempty"`
-	ProjectName            *string                      `json:"projectName,omitempty"`
-	Source                 *string                      `json:"source,omitempty"`
-	Target                 *UserEvent_Payload_92_Target `json:"target,omitempty"`
-}
-
-// UserEventPayload92Target0 defines model for UserEvent.Payload.92.Target.0.
-type UserEventPayload92Target0 = string
-
-// UserEventPayload92Target1 defines model for UserEvent.Payload.92.Target.1.
-type UserEventPayload92Target1 = []string
-
-// UserEvent_Payload_92_Target defines model for UserEvent.Payload.92.Target.
-type UserEvent_Payload_92_Target struct {
-	union json.RawMessage
+	Email string `json:"email"`
+	Name  string `json:"name"`
 }
 
 // UserEventPayload93 The payload of the event, if requested.
@@ -9885,22 +9901,6 @@ type UserEventPayload93 struct {
 	ProjectName            *string                      `json:"projectName,omitempty"`
 	Source                 *string                      `json:"source,omitempty"`
 	Target                 *UserEvent_Payload_93_Target `json:"target,omitempty"`
-	UpdateDiff             *struct {
-		ChangedComment   *UserEventPayload93UpdateDiffChangedComment   `json:"changedComment,omitempty"`
-		ChangedGitBranch *UserEventPayload93UpdateDiffChangedGitBranch `json:"changedGitBranch,omitempty"`
-
-		// ChangedValue Indicates a value was submitted, not whether its plaintext changed.
-		ChangedValue               UserEventPayload93UpdateDiffChangedValue `json:"changedValue"`
-		CustomEnvironmentSlugsById *map[string]string                       `json:"customEnvironmentSlugsById,omitempty"`
-		Key                        *string                                  `json:"key,omitempty"`
-		NewCustomEnvironmentIds    *[]string                                `json:"newCustomEnvironmentIds,omitempty"`
-		NewKey                     *string                                  `json:"newKey,omitempty"`
-		NewTarget                  *[]UserEventPayload93UpdateDiffNewTarget `json:"newTarget,omitempty"`
-		NewType                    *string                                  `json:"newType,omitempty"`
-		OldCustomEnvironmentIds    *[]string                                `json:"oldCustomEnvironmentIds,omitempty"`
-		OldTarget                  *[]UserEventPayload93UpdateDiffOldTarget `json:"oldTarget,omitempty"`
-		OldType                    *string                                  `json:"oldType,omitempty"`
-	} `json:"updateDiff,omitempty"`
 }
 
 // UserEventPayload93Target0 defines model for UserEvent.Payload.93.Target.0.
@@ -9914,26 +9914,9 @@ type UserEvent_Payload_93_Target struct {
 	union json.RawMessage
 }
 
-// UserEventPayload93UpdateDiffChangedComment defines model for UserEvent.Payload.93.UpdateDiff.ChangedComment.
-type UserEventPayload93UpdateDiffChangedComment bool
-
-// UserEventPayload93UpdateDiffChangedGitBranch defines model for UserEvent.Payload.93.UpdateDiff.ChangedGitBranch.
-type UserEventPayload93UpdateDiffChangedGitBranch bool
-
-// UserEventPayload93UpdateDiffChangedValue Indicates a value was submitted, not whether its plaintext changed.
-type UserEventPayload93UpdateDiffChangedValue bool
-
-// UserEventPayload93UpdateDiffNewTarget defines model for UserEvent.Payload.93.UpdateDiff.NewTarget.
-type UserEventPayload93UpdateDiffNewTarget string
-
-// UserEventPayload93UpdateDiffOldTarget defines model for UserEvent.Payload.93.UpdateDiff.OldTarget.
-type UserEventPayload93UpdateDiffOldTarget string
-
 // UserEventPayload94 The payload of the event, if requested.
 type UserEventPayload94 struct {
 	CustomEnvironmentSlugs *[]string                    `json:"customEnvironmentSlugs,omitempty"`
-	DeploymentId           string                       `json:"deploymentId"`
-	DeploymentUrl          string                       `json:"deploymentUrl"`
 	EdgeConfigId           *string                      `json:"edgeConfigId,omitempty"`
 	EdgeConfigTokenId      *string                      `json:"edgeConfigTokenId,omitempty"`
 	GitBranch              *string                      `json:"gitBranch,omitempty"`
@@ -9945,6 +9928,22 @@ type UserEventPayload94 struct {
 	ProjectName            *string                      `json:"projectName,omitempty"`
 	Source                 *string                      `json:"source,omitempty"`
 	Target                 *UserEvent_Payload_94_Target `json:"target,omitempty"`
+	UpdateDiff             *struct {
+		ChangedComment   *UserEventPayload94UpdateDiffChangedComment   `json:"changedComment,omitempty"`
+		ChangedGitBranch *UserEventPayload94UpdateDiffChangedGitBranch `json:"changedGitBranch,omitempty"`
+
+		// ChangedValue Indicates a value was submitted, not whether its plaintext changed.
+		ChangedValue               UserEventPayload94UpdateDiffChangedValue `json:"changedValue"`
+		CustomEnvironmentSlugsById *map[string]string                       `json:"customEnvironmentSlugsById,omitempty"`
+		Key                        *string                                  `json:"key,omitempty"`
+		NewCustomEnvironmentIds    *[]string                                `json:"newCustomEnvironmentIds,omitempty"`
+		NewKey                     *string                                  `json:"newKey,omitempty"`
+		NewTarget                  *[]UserEventPayload94UpdateDiffNewTarget `json:"newTarget,omitempty"`
+		NewType                    *string                                  `json:"newType,omitempty"`
+		OldCustomEnvironmentIds    *[]string                                `json:"oldCustomEnvironmentIds,omitempty"`
+		OldTarget                  *[]UserEventPayload94UpdateDiffOldTarget `json:"oldTarget,omitempty"`
+		OldType                    *string                                  `json:"oldType,omitempty"`
+	} `json:"updateDiff,omitempty"`
 }
 
 // UserEventPayload94Target0 defines model for UserEvent.Payload.94.Target.0.
@@ -9958,23 +9957,67 @@ type UserEvent_Payload_94_Target struct {
 	union json.RawMessage
 }
 
+// UserEventPayload94UpdateDiffChangedComment defines model for UserEvent.Payload.94.UpdateDiff.ChangedComment.
+type UserEventPayload94UpdateDiffChangedComment bool
+
+// UserEventPayload94UpdateDiffChangedGitBranch defines model for UserEvent.Payload.94.UpdateDiff.ChangedGitBranch.
+type UserEventPayload94UpdateDiffChangedGitBranch bool
+
+// UserEventPayload94UpdateDiffChangedValue Indicates a value was submitted, not whether its plaintext changed.
+type UserEventPayload94UpdateDiffChangedValue bool
+
+// UserEventPayload94UpdateDiffNewTarget defines model for UserEvent.Payload.94.UpdateDiff.NewTarget.
+type UserEventPayload94UpdateDiffNewTarget string
+
+// UserEventPayload94UpdateDiffOldTarget defines model for UserEvent.Payload.94.UpdateDiff.OldTarget.
+type UserEventPayload94UpdateDiffOldTarget string
+
 // UserEventPayload95 The payload of the event, if requested.
 type UserEventPayload95 struct {
+	CustomEnvironmentSlugs *[]string                    `json:"customEnvironmentSlugs,omitempty"`
+	DeploymentId           string                       `json:"deploymentId"`
+	DeploymentUrl          string                       `json:"deploymentUrl"`
+	EdgeConfigId           *string                      `json:"edgeConfigId,omitempty"`
+	EdgeConfigTokenId      *string                      `json:"edgeConfigTokenId,omitempty"`
+	GitBranch              *string                      `json:"gitBranch,omitempty"`
+	Id                     *string                      `json:"id,omitempty"`
+	IpAddress              *string                      `json:"ipAddress,omitempty"`
+	Key                    *string                      `json:"key,omitempty"`
+	Keys                   *[]string                    `json:"keys,omitempty"`
+	ProjectId              *string                      `json:"projectId,omitempty"`
+	ProjectName            *string                      `json:"projectName,omitempty"`
+	Source                 *string                      `json:"source,omitempty"`
+	Target                 *UserEvent_Payload_95_Target `json:"target,omitempty"`
+}
+
+// UserEventPayload95Target0 defines model for UserEvent.Payload.95.Target.0.
+type UserEventPayload95Target0 = string
+
+// UserEventPayload95Target1 defines model for UserEvent.Payload.95.Target.1.
+type UserEventPayload95Target1 = []string
+
+// UserEvent_Payload_95_Target defines model for UserEvent.Payload.95.Target.
+type UserEvent_Payload_95_Target struct {
+	union json.RawMessage
+}
+
+// UserEventPayload96 The payload of the event, if requested.
+type UserEventPayload96 struct {
 	ChangedFields  *[]string                    `json:"changedFields,omitempty"`
 	Key            string                       `json:"key"`
 	OrganizationId string                       `json:"organizationId"`
 	Provider       string                       `json:"provider"`
 	Repository     string                       `json:"repository"`
-	Visibility     UserEventPayload95Visibility `json:"visibility"`
+	Visibility     UserEventPayload96Visibility `json:"visibility"`
 }
 
-// UserEventPayload95Visibility defines model for UserEvent.Payload.95.Visibility.
-type UserEventPayload95Visibility string
+// UserEventPayload96Visibility defines model for UserEvent.Payload.96.Visibility.
+type UserEventPayload96Visibility string
 
-// UserEventPayload96 The payload of the event, if requested.
-type UserEventPayload96 struct {
+// UserEventPayload97 The payload of the event, if requested.
+type UserEventPayload97 struct {
 	// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
-	ApplyToAllCustomEnvironments *UserEventPayload96ApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+	ApplyToAllCustomEnvironments *UserEventPayload97ApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
 
 	// Comment A user provided comment that describes what this Shared Env Var is for.
 	Comment *string `json:"comment,omitempty"`
@@ -9998,7 +10041,7 @@ type UserEventPayload96 struct {
 	CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
 
 	// Decrypted whether or not this env variable is decrypted
-	Decrypted *UserEventPayload96Decrypted `json:"decrypted,omitempty"`
+	Decrypted *UserEventPayload97Decrypted `json:"decrypted,omitempty"`
 
 	// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
 	//
@@ -10023,7 +10066,7 @@ type UserEventPayload96 struct {
 
 	// LastEditedByDisplayName The last editor full name or username.
 	LastEditedByDisplayName *string                                     `json:"lastEditedByDisplayName,omitempty"`
-	LastEditedByPrincipal   *UserEvent_Payload_96_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+	LastEditedByPrincipal   *UserEvent_Payload_97_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
 
 	// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
 	//
@@ -10039,12 +10082,12 @@ type UserEventPayload96 struct {
 	// Target environments this env variable targets
 	//
 	// Example: production
-	Target *[]UserEventPayload96Target `json:"target,omitempty"`
+	Target *[]UserEventPayload97Target `json:"target,omitempty"`
 
 	// Type The type of this cosmos doc instance, if blank, assume secret.
 	//
 	// Example: encrypted
-	Type *UserEventPayload96Type `json:"type,omitempty"`
+	Type *UserEventPayload97Type `json:"type,omitempty"`
 
 	// UpdatedAt Timestamp for when the Shared Env Var was last updated.
 	//
@@ -10060,68 +10103,68 @@ type UserEventPayload96 struct {
 	Value *string `json:"value,omitempty"`
 }
 
-// UserEventPayload96ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
-type UserEventPayload96ApplyToAllCustomEnvironments bool
+// UserEventPayload97ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+type UserEventPayload97ApplyToAllCustomEnvironments bool
 
-// UserEventPayload96Decrypted whether or not this env variable is decrypted
-type UserEventPayload96Decrypted bool
+// UserEventPayload97Decrypted whether or not this env variable is decrypted
+type UserEventPayload97Decrypted bool
 
-// UserEventPayload96LastEditedByPrincipal0 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
-type UserEventPayload96LastEditedByPrincipal0 struct {
+// UserEventPayload97LastEditedByPrincipal0 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
+type UserEventPayload97LastEditedByPrincipal0 struct {
 	Avatar   *string                                      `json:"avatar,omitempty"`
 	Id       string                                       `json:"id"`
 	Name     *string                                      `json:"name,omitempty"`
-	Type     UserEventPayload96LastEditedByPrincipal0Type `json:"type"`
+	Type     UserEventPayload97LastEditedByPrincipal0Type `json:"type"`
 	Username string                                       `json:"username"`
 }
 
-// UserEventPayload96LastEditedByPrincipal0Type defines model for UserEvent.Payload.96.LastEditedByPrincipal.0.Type.
-type UserEventPayload96LastEditedByPrincipal0Type string
+// UserEventPayload97LastEditedByPrincipal0Type defines model for UserEvent.Payload.97.LastEditedByPrincipal.0.Type.
+type UserEventPayload97LastEditedByPrincipal0Type string
 
-// UserEventPayload96LastEditedByPrincipal1 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
-type UserEventPayload96LastEditedByPrincipal1 struct {
+// UserEventPayload97LastEditedByPrincipal1 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
+type UserEventPayload97LastEditedByPrincipal1 struct {
 	Avatar *string                                      `json:"avatar,omitempty"`
 	Id     string                                       `json:"id"`
 	Name   string                                       `json:"name"`
-	Type   UserEventPayload96LastEditedByPrincipal1Type `json:"type"`
+	Type   UserEventPayload97LastEditedByPrincipal1Type `json:"type"`
 }
 
-// UserEventPayload96LastEditedByPrincipal1Type defines model for UserEvent.Payload.96.LastEditedByPrincipal.1.Type.
-type UserEventPayload96LastEditedByPrincipal1Type string
+// UserEventPayload97LastEditedByPrincipal1Type defines model for UserEvent.Payload.97.LastEditedByPrincipal.1.Type.
+type UserEventPayload97LastEditedByPrincipal1Type string
 
-// UserEvent_Payload_96_LastEditedByPrincipal defines model for UserEvent.Payload.96.LastEditedByPrincipal.
-type UserEvent_Payload_96_LastEditedByPrincipal struct {
+// UserEvent_Payload_97_LastEditedByPrincipal defines model for UserEvent.Payload.97.LastEditedByPrincipal.
+type UserEvent_Payload_97_LastEditedByPrincipal struct {
 	union json.RawMessage
 }
 
-// UserEventPayload96Target environments this env variable targets
+// UserEventPayload97Target environments this env variable targets
 //
 // Example: production
-type UserEventPayload96Target string
+type UserEventPayload97Target string
 
-// UserEventPayload96Type The type of this cosmos doc instance, if blank, assume secret.
+// UserEventPayload97Type The type of this cosmos doc instance, if blank, assume secret.
 //
 // Example: encrypted
-type UserEventPayload96Type string
+type UserEventPayload97Type string
 
-// UserEventPayload97 The payload of the event, if requested.
-type UserEventPayload97 struct {
+// UserEventPayload98 The payload of the event, if requested.
+type UserEventPayload98 struct {
 	EnvId          string                     `json:"envId"`
 	EnvKey         string                     `json:"envKey"`
 	OrganizationId string                     `json:"organizationId"`
 	Provider       string                     `json:"provider"`
 	Repository     string                     `json:"repository"`
-	Target         []UserEventPayload97Target `json:"target"`
+	Target         []UserEventPayload98Target `json:"target"`
 }
 
-// UserEventPayload97Target defines model for UserEvent.Payload.97.Target.
-type UserEventPayload97Target string
+// UserEventPayload98Target defines model for UserEvent.Payload.98.Target.
+type UserEventPayload98Target string
 
-// UserEventPayload98 The payload of the event, if requested.
-type UserEventPayload98 struct {
+// UserEventPayload99 The payload of the event, if requested.
+type UserEventPayload99 struct {
 	NewEnvVar *struct {
 		// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
-		ApplyToAllCustomEnvironments *UserEventPayload98NewEnvVarApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+		ApplyToAllCustomEnvironments *UserEventPayload99NewEnvVarApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
 
 		// Comment A user provided comment that describes what this Shared Env Var is for.
 		Comment *string `json:"comment,omitempty"`
@@ -10145,7 +10188,7 @@ type UserEventPayload98 struct {
 		CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
 
 		// Decrypted whether or not this env variable is decrypted
-		Decrypted *UserEventPayload98NewEnvVarDecrypted `json:"decrypted,omitempty"`
+		Decrypted *UserEventPayload99NewEnvVarDecrypted `json:"decrypted,omitempty"`
 
 		// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
 		//
@@ -10169,7 +10212,7 @@ type UserEventPayload98 struct {
 
 		// LastEditedByDisplayName The last editor full name or username.
 		LastEditedByDisplayName *string                                               `json:"lastEditedByDisplayName,omitempty"`
-		LastEditedByPrincipal   *UserEvent_Payload_98_NewEnvVar_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+		LastEditedByPrincipal   *UserEvent_Payload_99_NewEnvVar_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
 
 		// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
 		//
@@ -10184,12 +10227,12 @@ type UserEventPayload98 struct {
 		// Target environments this env variable targets
 		//
 		// Example: production
-		Target *[]UserEventPayload98NewEnvVarTarget `json:"target,omitempty"`
+		Target *[]UserEventPayload99NewEnvVarTarget `json:"target,omitempty"`
 
 		// Type The type of this cosmos doc instance, if blank, assume secret.
 		//
 		// Example: encrypted
-		Type *UserEventPayload98NewEnvVarType `json:"type,omitempty"`
+		Type *UserEventPayload99NewEnvVarType `json:"type,omitempty"`
 
 		// UpdatedAt Timestamp for when the Shared Env Var was last updated.
 		//
@@ -10206,7 +10249,7 @@ type UserEventPayload98 struct {
 	} `json:"newEnvVar,omitempty"`
 	OldEnvVar *struct {
 		// ApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
-		ApplyToAllCustomEnvironments *UserEventPayload98OldEnvVarApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
+		ApplyToAllCustomEnvironments *UserEventPayload99OldEnvVarApplyToAllCustomEnvironments `json:"applyToAllCustomEnvironments,omitempty"`
 
 		// Comment A user provided comment that describes what this Shared Env Var is for.
 		Comment *string `json:"comment,omitempty"`
@@ -10230,7 +10273,7 @@ type UserEventPayload98 struct {
 		CustomEnvironmentIds *[]string `json:"customEnvironmentIds,omitempty"`
 
 		// Decrypted whether or not this env variable is decrypted
-		Decrypted *UserEventPayload98OldEnvVarDecrypted `json:"decrypted,omitempty"`
+		Decrypted *UserEventPayload99OldEnvVarDecrypted `json:"decrypted,omitempty"`
 
 		// DeletedAt Timestamp for when the Shared Env Var was (soft) deleted.
 		//
@@ -10254,7 +10297,7 @@ type UserEventPayload98 struct {
 
 		// LastEditedByDisplayName The last editor full name or username.
 		LastEditedByDisplayName *string                                               `json:"lastEditedByDisplayName,omitempty"`
-		LastEditedByPrincipal   *UserEvent_Payload_98_OldEnvVar_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
+		LastEditedByPrincipal   *UserEvent_Payload_99_OldEnvVar_LastEditedByPrincipal `json:"lastEditedByPrincipal,omitempty"`
 
 		// OwnerId The unique identifier of the owner (team) the Shared Env Var was created for.
 		//
@@ -10269,12 +10312,12 @@ type UserEventPayload98 struct {
 		// Target environments this env variable targets
 		//
 		// Example: production
-		Target *[]UserEventPayload98OldEnvVarTarget `json:"target,omitempty"`
+		Target *[]UserEventPayload99OldEnvVarTarget `json:"target,omitempty"`
 
 		// Type The type of this cosmos doc instance, if blank, assume secret.
 		//
 		// Example: encrypted
-		Type *UserEventPayload98OldEnvVarType `json:"type,omitempty"`
+		Type *UserEventPayload99OldEnvVarType `json:"type,omitempty"`
 
 		// UpdatedAt Timestamp for when the Shared Env Var was last updated.
 		//
@@ -10290,11 +10333,11 @@ type UserEventPayload98 struct {
 		Value *string `json:"value,omitempty"`
 	} `json:"oldEnvVar,omitempty"`
 	UpdateDiff *struct {
-		ChangedComment   *UserEventPayload98UpdateDiffChangedComment   `json:"changedComment,omitempty"`
-		ChangedGitBranch *UserEventPayload98UpdateDiffChangedGitBranch `json:"changedGitBranch,omitempty"`
+		ChangedComment   *UserEventPayload99UpdateDiffChangedComment   `json:"changedComment,omitempty"`
+		ChangedGitBranch *UserEventPayload99UpdateDiffChangedGitBranch `json:"changedGitBranch,omitempty"`
 
 		// ChangedValue Indicates a value was submitted, not whether its plaintext changed.
-		ChangedValue               UserEventPayload98UpdateDiffChangedValue `json:"changedValue"`
+		ChangedValue               UserEventPayload99UpdateDiffChangedValue `json:"changedValue"`
 		CustomEnvironmentSlugsById *map[string]string                       `json:"customEnvironmentSlugsById,omitempty"`
 		Id                         string                                   `json:"id"`
 		Key                        *string                                  `json:"key,omitempty"`
@@ -10304,123 +10347,123 @@ type UserEventPayload98 struct {
 			ProjectId   string  `json:"projectId"`
 			ProjectName *string `json:"projectName,omitempty"`
 		} `json:"newProjects,omitempty"`
-		NewTarget               *[]UserEventPayload98UpdateDiffNewTarget `json:"newTarget,omitempty"`
+		NewTarget               *[]UserEventPayload99UpdateDiffNewTarget `json:"newTarget,omitempty"`
 		NewType                 *string                                  `json:"newType,omitempty"`
 		OldCustomEnvironmentIds *[]string                                `json:"oldCustomEnvironmentIds,omitempty"`
 		OldProjects             *[]struct {
 			ProjectId   string  `json:"projectId"`
 			ProjectName *string `json:"projectName,omitempty"`
 		} `json:"oldProjects,omitempty"`
-		OldTarget *[]UserEventPayload98UpdateDiffOldTarget `json:"oldTarget,omitempty"`
+		OldTarget *[]UserEventPayload99UpdateDiffOldTarget `json:"oldTarget,omitempty"`
 		OldType   *string                                  `json:"oldType,omitempty"`
 	} `json:"updateDiff,omitempty"`
 }
 
-// UserEventPayload98NewEnvVarApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
-type UserEventPayload98NewEnvVarApplyToAllCustomEnvironments bool
+// UserEventPayload99NewEnvVarApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+type UserEventPayload99NewEnvVarApplyToAllCustomEnvironments bool
 
-// UserEventPayload98NewEnvVarDecrypted whether or not this env variable is decrypted
-type UserEventPayload98NewEnvVarDecrypted bool
+// UserEventPayload99NewEnvVarDecrypted whether or not this env variable is decrypted
+type UserEventPayload99NewEnvVarDecrypted bool
 
-// UserEventPayload98NewEnvVarLastEditedByPrincipal0 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
-type UserEventPayload98NewEnvVarLastEditedByPrincipal0 struct {
+// UserEventPayload99NewEnvVarLastEditedByPrincipal0 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
+type UserEventPayload99NewEnvVarLastEditedByPrincipal0 struct {
 	Avatar   *string                                               `json:"avatar,omitempty"`
 	Id       string                                                `json:"id"`
 	Name     *string                                               `json:"name,omitempty"`
-	Type     UserEventPayload98NewEnvVarLastEditedByPrincipal0Type `json:"type"`
+	Type     UserEventPayload99NewEnvVarLastEditedByPrincipal0Type `json:"type"`
 	Username string                                                `json:"username"`
 }
 
-// UserEventPayload98NewEnvVarLastEditedByPrincipal0Type defines model for UserEvent.Payload.98.NewEnvVar.LastEditedByPrincipal.0.Type.
-type UserEventPayload98NewEnvVarLastEditedByPrincipal0Type string
+// UserEventPayload99NewEnvVarLastEditedByPrincipal0Type defines model for UserEvent.Payload.99.NewEnvVar.LastEditedByPrincipal.0.Type.
+type UserEventPayload99NewEnvVarLastEditedByPrincipal0Type string
 
-// UserEventPayload98NewEnvVarLastEditedByPrincipal1 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
-type UserEventPayload98NewEnvVarLastEditedByPrincipal1 struct {
+// UserEventPayload99NewEnvVarLastEditedByPrincipal1 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
+type UserEventPayload99NewEnvVarLastEditedByPrincipal1 struct {
 	Avatar *string                                               `json:"avatar,omitempty"`
 	Id     string                                                `json:"id"`
 	Name   string                                                `json:"name"`
-	Type   UserEventPayload98NewEnvVarLastEditedByPrincipal1Type `json:"type"`
+	Type   UserEventPayload99NewEnvVarLastEditedByPrincipal1Type `json:"type"`
 }
 
-// UserEventPayload98NewEnvVarLastEditedByPrincipal1Type defines model for UserEvent.Payload.98.NewEnvVar.LastEditedByPrincipal.1.Type.
-type UserEventPayload98NewEnvVarLastEditedByPrincipal1Type string
+// UserEventPayload99NewEnvVarLastEditedByPrincipal1Type defines model for UserEvent.Payload.99.NewEnvVar.LastEditedByPrincipal.1.Type.
+type UserEventPayload99NewEnvVarLastEditedByPrincipal1Type string
 
-// UserEvent_Payload_98_NewEnvVar_LastEditedByPrincipal defines model for UserEvent.Payload.98.NewEnvVar.LastEditedByPrincipal.
-type UserEvent_Payload_98_NewEnvVar_LastEditedByPrincipal struct {
+// UserEvent_Payload_99_NewEnvVar_LastEditedByPrincipal defines model for UserEvent.Payload.99.NewEnvVar.LastEditedByPrincipal.
+type UserEvent_Payload_99_NewEnvVar_LastEditedByPrincipal struct {
 	union json.RawMessage
 }
 
-// UserEventPayload98NewEnvVarTarget environments this env variable targets
+// UserEventPayload99NewEnvVarTarget environments this env variable targets
 //
 // Example: production
-type UserEventPayload98NewEnvVarTarget string
+type UserEventPayload99NewEnvVarTarget string
 
-// UserEventPayload98NewEnvVarType The type of this cosmos doc instance, if blank, assume secret.
+// UserEventPayload99NewEnvVarType The type of this cosmos doc instance, if blank, assume secret.
 //
 // Example: encrypted
-type UserEventPayload98NewEnvVarType string
+type UserEventPayload99NewEnvVarType string
 
-// UserEventPayload98OldEnvVarApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
-type UserEventPayload98OldEnvVarApplyToAllCustomEnvironments bool
+// UserEventPayload99OldEnvVarApplyToAllCustomEnvironments whether or not this env varible applies to custom environments
+type UserEventPayload99OldEnvVarApplyToAllCustomEnvironments bool
 
-// UserEventPayload98OldEnvVarDecrypted whether or not this env variable is decrypted
-type UserEventPayload98OldEnvVarDecrypted bool
+// UserEventPayload99OldEnvVarDecrypted whether or not this env variable is decrypted
+type UserEventPayload99OldEnvVarDecrypted bool
 
-// UserEventPayload98OldEnvVarLastEditedByPrincipal0 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
-type UserEventPayload98OldEnvVarLastEditedByPrincipal0 struct {
+// UserEventPayload99OldEnvVarLastEditedByPrincipal0 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
+type UserEventPayload99OldEnvVarLastEditedByPrincipal0 struct {
 	Avatar   *string                                               `json:"avatar,omitempty"`
 	Id       string                                                `json:"id"`
 	Name     *string                                               `json:"name,omitempty"`
-	Type     UserEventPayload98OldEnvVarLastEditedByPrincipal0Type `json:"type"`
+	Type     UserEventPayload99OldEnvVarLastEditedByPrincipal0Type `json:"type"`
 	Username string                                                `json:"username"`
 }
 
-// UserEventPayload98OldEnvVarLastEditedByPrincipal0Type defines model for UserEvent.Payload.98.OldEnvVar.LastEditedByPrincipal.0.Type.
-type UserEventPayload98OldEnvVarLastEditedByPrincipal0Type string
+// UserEventPayload99OldEnvVarLastEditedByPrincipal0Type defines model for UserEvent.Payload.99.OldEnvVar.LastEditedByPrincipal.0.Type.
+type UserEventPayload99OldEnvVarLastEditedByPrincipal0Type string
 
-// UserEventPayload98OldEnvVarLastEditedByPrincipal1 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
-type UserEventPayload98OldEnvVarLastEditedByPrincipal1 struct {
+// UserEventPayload99OldEnvVarLastEditedByPrincipal1 The principal that last edited this env var, when the editor id resolves to a known user or app. Lets clients render the right avatar instead of assuming every editor is a user.
+type UserEventPayload99OldEnvVarLastEditedByPrincipal1 struct {
 	Avatar *string                                               `json:"avatar,omitempty"`
 	Id     string                                                `json:"id"`
 	Name   string                                                `json:"name"`
-	Type   UserEventPayload98OldEnvVarLastEditedByPrincipal1Type `json:"type"`
+	Type   UserEventPayload99OldEnvVarLastEditedByPrincipal1Type `json:"type"`
 }
 
-// UserEventPayload98OldEnvVarLastEditedByPrincipal1Type defines model for UserEvent.Payload.98.OldEnvVar.LastEditedByPrincipal.1.Type.
-type UserEventPayload98OldEnvVarLastEditedByPrincipal1Type string
+// UserEventPayload99OldEnvVarLastEditedByPrincipal1Type defines model for UserEvent.Payload.99.OldEnvVar.LastEditedByPrincipal.1.Type.
+type UserEventPayload99OldEnvVarLastEditedByPrincipal1Type string
 
-// UserEvent_Payload_98_OldEnvVar_LastEditedByPrincipal defines model for UserEvent.Payload.98.OldEnvVar.LastEditedByPrincipal.
-type UserEvent_Payload_98_OldEnvVar_LastEditedByPrincipal struct {
+// UserEvent_Payload_99_OldEnvVar_LastEditedByPrincipal defines model for UserEvent.Payload.99.OldEnvVar.LastEditedByPrincipal.
+type UserEvent_Payload_99_OldEnvVar_LastEditedByPrincipal struct {
 	union json.RawMessage
 }
 
-// UserEventPayload98OldEnvVarTarget environments this env variable targets
+// UserEventPayload99OldEnvVarTarget environments this env variable targets
 //
 // Example: production
-type UserEventPayload98OldEnvVarTarget string
+type UserEventPayload99OldEnvVarTarget string
 
-// UserEventPayload98OldEnvVarType The type of this cosmos doc instance, if blank, assume secret.
+// UserEventPayload99OldEnvVarType The type of this cosmos doc instance, if blank, assume secret.
 //
 // Example: encrypted
-type UserEventPayload98OldEnvVarType string
+type UserEventPayload99OldEnvVarType string
 
-// UserEventPayload98UpdateDiffChangedComment defines model for UserEvent.Payload.98.UpdateDiff.ChangedComment.
-type UserEventPayload98UpdateDiffChangedComment bool
+// UserEventPayload99UpdateDiffChangedComment defines model for UserEvent.Payload.99.UpdateDiff.ChangedComment.
+type UserEventPayload99UpdateDiffChangedComment bool
 
-// UserEventPayload98UpdateDiffChangedGitBranch defines model for UserEvent.Payload.98.UpdateDiff.ChangedGitBranch.
-type UserEventPayload98UpdateDiffChangedGitBranch bool
+// UserEventPayload99UpdateDiffChangedGitBranch defines model for UserEvent.Payload.99.UpdateDiff.ChangedGitBranch.
+type UserEventPayload99UpdateDiffChangedGitBranch bool
 
-// UserEventPayload98UpdateDiffChangedValue Indicates a value was submitted, not whether its plaintext changed.
-type UserEventPayload98UpdateDiffChangedValue bool
+// UserEventPayload99UpdateDiffChangedValue Indicates a value was submitted, not whether its plaintext changed.
+type UserEventPayload99UpdateDiffChangedValue bool
 
-// UserEventPayload98UpdateDiffNewTarget defines model for UserEvent.Payload.98.UpdateDiff.NewTarget.
-type UserEventPayload98UpdateDiffNewTarget string
+// UserEventPayload99UpdateDiffNewTarget defines model for UserEvent.Payload.99.UpdateDiff.NewTarget.
+type UserEventPayload99UpdateDiffNewTarget string
 
-// UserEventPayload98UpdateDiffOldTarget defines model for UserEvent.Payload.98.UpdateDiff.OldTarget.
-type UserEventPayload98UpdateDiffOldTarget string
+// UserEventPayload99UpdateDiffOldTarget defines model for UserEvent.Payload.99.UpdateDiff.OldTarget.
+type UserEventPayload99UpdateDiffOldTarget string
 
-// UserEventPayload99 The payload of the event, if requested.
-type UserEventPayload99 struct {
+// UserEventPayload100 The payload of the event, if requested.
+type UserEventPayload100 struct {
 	FromDeploymentId string  `json:"fromDeploymentId"`
 	ProjectId        string  `json:"projectId"`
 	ProjectName      string  `json:"projectName"`
@@ -10428,8 +10471,8 @@ type UserEventPayload99 struct {
 	ToDeploymentId   string  `json:"toDeploymentId"`
 }
 
-// UserEventPayload100 The payload of the event, if requested.
-type UserEventPayload100 struct {
+// UserEventPayload101 The payload of the event, if requested.
+type UserEventPayload101 struct {
 	Configurations []struct {
 		ConfigurationId string  `json:"configurationId"`
 		IntegrationId   string  `json:"integrationId"`
@@ -10439,8 +10482,8 @@ type UserEventPayload100 struct {
 	OwnerId string `json:"ownerId"`
 }
 
-// UserEventPayload101 The payload of the event, if requested.
-type UserEventPayload101 struct {
+// UserEventPayload102 The payload of the event, if requested.
+type UserEventPayload102 struct {
 	Claims          *map[string]string `json:"claims,omitempty"`
 	ConfigurationId string             `json:"configurationId"`
 	IntegrationId   string             `json:"integrationId"`
@@ -10451,36 +10494,36 @@ type UserEventPayload101 struct {
 	Role            *string            `json:"role"`
 }
 
-// UserEventPayload102 The payload of the event, if requested.
-type UserEventPayload102 struct {
+// UserEventPayload103 The payload of the event, if requested.
+type UserEventPayload103 struct {
 	IntegrationName *string `json:"integrationName,omitempty"`
 	LogDrainUrl     *string `json:"logDrainUrl"`
 }
 
-// UserEventPayload103 The payload of the event, if requested.
-type UserEventPayload103 struct {
+// UserEventPayload104 The payload of the event, if requested.
+type UserEventPayload104 struct {
 	IntegrationName *string `json:"integrationName,omitempty"`
 	LogDrainUrl     string  `json:"logDrainUrl"`
 }
 
-// UserEventPayload104 The payload of the event, if requested.
-type UserEventPayload104 struct {
-	Provider UserEventPayload104Provider `json:"provider"`
-}
-
-// UserEventPayload104Provider defines model for UserEvent.Payload.104.Provider.
-type UserEventPayload104Provider string
-
 // UserEventPayload105 The payload of the event, if requested.
 type UserEventPayload105 struct {
+	Provider UserEventPayload105Provider `json:"provider"`
+}
+
+// UserEventPayload105Provider defines model for UserEvent.Payload.105.Provider.
+type UserEventPayload105Provider string
+
+// UserEventPayload106 The payload of the event, if requested.
+type UserEventPayload106 struct {
 	ConfigRevision   float32 `json:"configRevision"`
 	ManagedProductId string  `json:"managedProductId"`
 	ProjectId        string  `json:"projectId"`
 	ProjectName      string  `json:"projectName"`
 }
 
-// UserEventPayload106 The payload of the event, if requested.
-type UserEventPayload106 struct {
+// UserEventPayload107 The payload of the event, if requested.
+type UserEventPayload107 struct {
 	ManagedProductId string `json:"managedProductId"`
 	Method           string `json:"method"`
 	Path             string `json:"path"`
@@ -10488,31 +10531,18 @@ type UserEventPayload106 struct {
 	ProjectName      string `json:"projectName"`
 }
 
-// UserEventPayload107 The payload of the event, if requested.
-type UserEventPayload107 struct {
+// UserEventPayload108 The payload of the event, if requested.
+type UserEventPayload108 struct {
 	ProjectId      string `json:"projectId"`
 	ProjectName    string `json:"projectName"`
 	ToDeploymentId string `json:"toDeploymentId"`
 }
 
-// UserEventPayload108 The payload of the event, if requested.
-type UserEventPayload108 struct {
+// UserEventPayload109 The payload of the event, if requested.
+type UserEventPayload109 struct {
 	Id   string `json:"id"`
 	Name string `json:"name"`
 	Slug string `json:"slug"`
-}
-
-// UserEventPayload109 The payload of the event, if requested.
-type UserEventPayload109 struct {
-	Group struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-		Slug string `json:"slug"`
-	} `json:"group"`
-	Project struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-	} `json:"project"`
 }
 
 // UserEventPayload110 The payload of the event, if requested.
@@ -10522,236 +10552,249 @@ type UserEventPayload110 struct {
 		Name string `json:"name"`
 		Slug string `json:"slug"`
 	} `json:"group"`
-	Prev struct {
-		Project struct {
-			Microfrontends *UserEvent_Payload_110_Prev_Project_Microfrontends `json:"microfrontends,omitempty"`
-		} `json:"project"`
-	} `json:"prev"`
 	Project struct {
-		Id             string                                        `json:"id"`
-		Microfrontends *UserEvent_Payload_110_Project_Microfrontends `json:"microfrontends,omitempty"`
-		Name           string                                        `json:"name"`
+		Id   string `json:"id"`
+		Name string `json:"name"`
 	} `json:"project"`
-}
-
-// UserEventPayload110PrevProjectMicrofrontends0 defines model for UserEvent.Payload.110.Prev.Project.Microfrontends.0.
-type UserEventPayload110PrevProjectMicrofrontends0 struct {
-	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
-	DefaultRoute *string `json:"defaultRoute,omitempty"`
-
-	// Enabled Whether microfrontends are enabled for this project.
-	Enabled UserEventPayload110PrevProjectMicrofrontends0Enabled `json:"enabled"`
-
-	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
-	FreeProjectForLegacyLimits *UserEventPayload110PrevProjectMicrofrontends0FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
-
-	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
-	GroupIds     []string                                                  `json:"groupIds"`
-	IsDefaultApp UserEventPayload110PrevProjectMicrofrontends0IsDefaultApp `json:"isDefaultApp"`
-
-	// UpdatedAt Timestamp when the microfrontends settings were last updated.
-	UpdatedAt float32 `json:"updatedAt"`
-}
-
-// UserEventPayload110PrevProjectMicrofrontends0Enabled Whether microfrontends are enabled for this project.
-type UserEventPayload110PrevProjectMicrofrontends0Enabled bool
-
-// UserEventPayload110PrevProjectMicrofrontends0FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
-type UserEventPayload110PrevProjectMicrofrontends0FreeProjectForLegacyLimits bool
-
-// UserEventPayload110PrevProjectMicrofrontends0IsDefaultApp defines model for UserEvent.Payload.110.Prev.Project.Microfrontends.0.IsDefaultApp.
-type UserEventPayload110PrevProjectMicrofrontends0IsDefaultApp bool
-
-// UserEventPayload110PrevProjectMicrofrontends1 defines model for UserEvent.Payload.110.Prev.Project.Microfrontends.1.
-type UserEventPayload110PrevProjectMicrofrontends1 struct {
-	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
-	DefaultRoute *string `json:"defaultRoute,omitempty"`
-
-	// DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
-	DoNotInheritDefaultAppManagedRules *UserEventPayload110PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules `json:"doNotInheritDefaultAppManagedRules,omitempty"`
-
-	// DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
-	DoNotRouteWithMicrofrontendsRouting *UserEventPayload110PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting `json:"doNotRouteWithMicrofrontendsRouting,omitempty"`
-
-	// Enabled Whether microfrontends are enabled for this project.
-	Enabled UserEventPayload110PrevProjectMicrofrontends1Enabled `json:"enabled"`
-
-	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
-	FreeProjectForLegacyLimits *UserEventPayload110PrevProjectMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
-
-	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
-	GroupIds []string `json:"groupIds"`
-
-	// InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
-	InheritStandardProtectionAsAll *UserEventPayload110PrevProjectMicrofrontends1InheritStandardProtectionAsAll `json:"inheritStandardProtectionAsAll,omitempty"`
-	IsDefaultApp                   *UserEventPayload110PrevProjectMicrofrontends1IsDefaultApp                   `json:"isDefaultApp,omitempty"`
-
-	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
-	RouteObservabilityToThisProject *UserEventPayload110PrevProjectMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
-
-	// UpdatedAt Timestamp when the microfrontends settings were last updated.
-	UpdatedAt float32 `json:"updatedAt"`
-}
-
-// UserEventPayload110PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
-type UserEventPayload110PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules bool
-
-// UserEventPayload110PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
-type UserEventPayload110PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting bool
-
-// UserEventPayload110PrevProjectMicrofrontends1Enabled Whether microfrontends are enabled for this project.
-type UserEventPayload110PrevProjectMicrofrontends1Enabled bool
-
-// UserEventPayload110PrevProjectMicrofrontends1FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
-type UserEventPayload110PrevProjectMicrofrontends1FreeProjectForLegacyLimits bool
-
-// UserEventPayload110PrevProjectMicrofrontends1InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
-type UserEventPayload110PrevProjectMicrofrontends1InheritStandardProtectionAsAll bool
-
-// UserEventPayload110PrevProjectMicrofrontends1IsDefaultApp defines model for UserEvent.Payload.110.Prev.Project.Microfrontends.1.IsDefaultApp.
-type UserEventPayload110PrevProjectMicrofrontends1IsDefaultApp bool
-
-// UserEventPayload110PrevProjectMicrofrontends1RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
-type UserEventPayload110PrevProjectMicrofrontends1RouteObservabilityToThisProject bool
-
-// UserEventPayload110PrevProjectMicrofrontends2 defines model for UserEvent.Payload.110.Prev.Project.Microfrontends.2.
-type UserEventPayload110PrevProjectMicrofrontends2 struct {
-	Enabled                    UserEventPayload110PrevProjectMicrofrontends2Enabled                     `json:"enabled"`
-	FreeProjectForLegacyLimits *UserEventPayload110PrevProjectMicrofrontends2FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
-	GroupIds                   []interface{}                                                            `json:"groupIds"`
-	UpdatedAt                  float32                                                                  `json:"updatedAt"`
-}
-
-// UserEventPayload110PrevProjectMicrofrontends2Enabled defines model for UserEvent.Payload.110.Prev.Project.Microfrontends.2.Enabled.
-type UserEventPayload110PrevProjectMicrofrontends2Enabled bool
-
-// UserEventPayload110PrevProjectMicrofrontends2FreeProjectForLegacyLimits defines model for UserEvent.Payload.110.Prev.Project.Microfrontends.2.FreeProjectForLegacyLimits.
-type UserEventPayload110PrevProjectMicrofrontends2FreeProjectForLegacyLimits bool
-
-// UserEvent_Payload_110_Prev_Project_Microfrontends defines model for UserEvent.Payload.110.Prev.Project.Microfrontends.
-type UserEvent_Payload_110_Prev_Project_Microfrontends struct {
-	union json.RawMessage
-}
-
-// UserEventPayload110ProjectMicrofrontends0 defines model for UserEvent.Payload.110.Project.Microfrontends.0.
-type UserEventPayload110ProjectMicrofrontends0 struct {
-	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
-	DefaultRoute *string `json:"defaultRoute,omitempty"`
-
-	// Enabled Whether microfrontends are enabled for this project.
-	Enabled UserEventPayload110ProjectMicrofrontends0Enabled `json:"enabled"`
-
-	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
-	FreeProjectForLegacyLimits *UserEventPayload110ProjectMicrofrontends0FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
-
-	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
-	GroupIds     []string                                              `json:"groupIds"`
-	IsDefaultApp UserEventPayload110ProjectMicrofrontends0IsDefaultApp `json:"isDefaultApp"`
-
-	// UpdatedAt Timestamp when the microfrontends settings were last updated.
-	UpdatedAt float32 `json:"updatedAt"`
-}
-
-// UserEventPayload110ProjectMicrofrontends0Enabled Whether microfrontends are enabled for this project.
-type UserEventPayload110ProjectMicrofrontends0Enabled bool
-
-// UserEventPayload110ProjectMicrofrontends0FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
-type UserEventPayload110ProjectMicrofrontends0FreeProjectForLegacyLimits bool
-
-// UserEventPayload110ProjectMicrofrontends0IsDefaultApp defines model for UserEvent.Payload.110.Project.Microfrontends.0.IsDefaultApp.
-type UserEventPayload110ProjectMicrofrontends0IsDefaultApp bool
-
-// UserEventPayload110ProjectMicrofrontends1 defines model for UserEvent.Payload.110.Project.Microfrontends.1.
-type UserEventPayload110ProjectMicrofrontends1 struct {
-	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
-	DefaultRoute *string `json:"defaultRoute,omitempty"`
-
-	// DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
-	DoNotInheritDefaultAppManagedRules *UserEventPayload110ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules `json:"doNotInheritDefaultAppManagedRules,omitempty"`
-
-	// DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
-	DoNotRouteWithMicrofrontendsRouting *UserEventPayload110ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting `json:"doNotRouteWithMicrofrontendsRouting,omitempty"`
-
-	// Enabled Whether microfrontends are enabled for this project.
-	Enabled UserEventPayload110ProjectMicrofrontends1Enabled `json:"enabled"`
-
-	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
-	FreeProjectForLegacyLimits *UserEventPayload110ProjectMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
-
-	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
-	GroupIds []string `json:"groupIds"`
-
-	// InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
-	InheritStandardProtectionAsAll *UserEventPayload110ProjectMicrofrontends1InheritStandardProtectionAsAll `json:"inheritStandardProtectionAsAll,omitempty"`
-	IsDefaultApp                   *UserEventPayload110ProjectMicrofrontends1IsDefaultApp                   `json:"isDefaultApp,omitempty"`
-
-	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
-	RouteObservabilityToThisProject *UserEventPayload110ProjectMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
-
-	// UpdatedAt Timestamp when the microfrontends settings were last updated.
-	UpdatedAt float32 `json:"updatedAt"`
-}
-
-// UserEventPayload110ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
-type UserEventPayload110ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules bool
-
-// UserEventPayload110ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
-type UserEventPayload110ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting bool
-
-// UserEventPayload110ProjectMicrofrontends1Enabled Whether microfrontends are enabled for this project.
-type UserEventPayload110ProjectMicrofrontends1Enabled bool
-
-// UserEventPayload110ProjectMicrofrontends1FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
-type UserEventPayload110ProjectMicrofrontends1FreeProjectForLegacyLimits bool
-
-// UserEventPayload110ProjectMicrofrontends1InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
-type UserEventPayload110ProjectMicrofrontends1InheritStandardProtectionAsAll bool
-
-// UserEventPayload110ProjectMicrofrontends1IsDefaultApp defines model for UserEvent.Payload.110.Project.Microfrontends.1.IsDefaultApp.
-type UserEventPayload110ProjectMicrofrontends1IsDefaultApp bool
-
-// UserEventPayload110ProjectMicrofrontends1RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
-type UserEventPayload110ProjectMicrofrontends1RouteObservabilityToThisProject bool
-
-// UserEventPayload110ProjectMicrofrontends2 defines model for UserEvent.Payload.110.Project.Microfrontends.2.
-type UserEventPayload110ProjectMicrofrontends2 struct {
-	Enabled                    UserEventPayload110ProjectMicrofrontends2Enabled                     `json:"enabled"`
-	FreeProjectForLegacyLimits *UserEventPayload110ProjectMicrofrontends2FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
-	GroupIds                   []interface{}                                                        `json:"groupIds"`
-	UpdatedAt                  float32                                                              `json:"updatedAt"`
-}
-
-// UserEventPayload110ProjectMicrofrontends2Enabled defines model for UserEvent.Payload.110.Project.Microfrontends.2.Enabled.
-type UserEventPayload110ProjectMicrofrontends2Enabled bool
-
-// UserEventPayload110ProjectMicrofrontends2FreeProjectForLegacyLimits defines model for UserEvent.Payload.110.Project.Microfrontends.2.FreeProjectForLegacyLimits.
-type UserEventPayload110ProjectMicrofrontends2FreeProjectForLegacyLimits bool
-
-// UserEvent_Payload_110_Project_Microfrontends defines model for UserEvent.Payload.110.Project.Microfrontends.
-type UserEvent_Payload_110_Project_Microfrontends struct {
-	union json.RawMessage
 }
 
 // UserEventPayload111 The payload of the event, if requested.
 type UserEventPayload111 struct {
-	AlertId   string `json:"alertId"`
-	AlertName string `json:"alertName"`
+	Group struct {
+		Id   string `json:"id"`
+		Name string `json:"name"`
+		Slug string `json:"slug"`
+	} `json:"group"`
+	Prev struct {
+		Project struct {
+			Microfrontends *UserEvent_Payload_111_Prev_Project_Microfrontends `json:"microfrontends,omitempty"`
+		} `json:"project"`
+	} `json:"prev"`
+	Project struct {
+		Id             string                                        `json:"id"`
+		Microfrontends *UserEvent_Payload_111_Project_Microfrontends `json:"microfrontends,omitempty"`
+		Name           string                                        `json:"name"`
+	} `json:"project"`
+}
+
+// UserEventPayload111PrevProjectMicrofrontends0 defines model for UserEvent.Payload.111.Prev.Project.Microfrontends.0.
+type UserEventPayload111PrevProjectMicrofrontends0 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UserEventPayload111PrevProjectMicrofrontends0Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                                  `json:"groupIds"`
+	IsDefaultApp UserEventPayload111PrevProjectMicrofrontends0IsDefaultApp `json:"isDefaultApp"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UserEventPayload111PrevProjectMicrofrontends0Enabled Whether microfrontends are enabled for this project.
+type UserEventPayload111PrevProjectMicrofrontends0Enabled bool
+
+// UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+type UserEventPayload111PrevProjectMicrofrontends0FreeProjectForLegacyLimits bool
+
+// UserEventPayload111PrevProjectMicrofrontends0IsDefaultApp defines model for UserEvent.Payload.111.Prev.Project.Microfrontends.0.IsDefaultApp.
+type UserEventPayload111PrevProjectMicrofrontends0IsDefaultApp bool
+
+// UserEventPayload111PrevProjectMicrofrontends1 defines model for UserEvent.Payload.111.Prev.Project.Microfrontends.1.
+type UserEventPayload111PrevProjectMicrofrontends1 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+	DoNotInheritDefaultAppManagedRules *UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules `json:"doNotInheritDefaultAppManagedRules,omitempty"`
+
+	// DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+	DoNotRouteWithMicrofrontendsRouting *UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting `json:"doNotRouteWithMicrofrontendsRouting,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UserEventPayload111PrevProjectMicrofrontends1Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds []string `json:"groupIds"`
+
+	// InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+	InheritStandardProtectionAsAll *UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAll `json:"inheritStandardProtectionAsAll,omitempty"`
+	IsDefaultApp                   *UserEventPayload111PrevProjectMicrofrontends1IsDefaultApp                   `json:"isDefaultApp,omitempty"`
+
+	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
+	RouteObservabilityToThisProject *UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+type UserEventPayload111PrevProjectMicrofrontends1DoNotInheritDefaultAppManagedRules bool
+
+// UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+type UserEventPayload111PrevProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting bool
+
+// UserEventPayload111PrevProjectMicrofrontends1Enabled Whether microfrontends are enabled for this project.
+type UserEventPayload111PrevProjectMicrofrontends1Enabled bool
+
+// UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+type UserEventPayload111PrevProjectMicrofrontends1FreeProjectForLegacyLimits bool
+
+// UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+type UserEventPayload111PrevProjectMicrofrontends1InheritStandardProtectionAsAll bool
+
+// UserEventPayload111PrevProjectMicrofrontends1IsDefaultApp defines model for UserEvent.Payload.111.Prev.Project.Microfrontends.1.IsDefaultApp.
+type UserEventPayload111PrevProjectMicrofrontends1IsDefaultApp bool
+
+// UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
+type UserEventPayload111PrevProjectMicrofrontends1RouteObservabilityToThisProject bool
+
+// UserEventPayload111PrevProjectMicrofrontends2 defines model for UserEvent.Payload.111.Prev.Project.Microfrontends.2.
+type UserEventPayload111PrevProjectMicrofrontends2 struct {
+	Enabled                    UserEventPayload111PrevProjectMicrofrontends2Enabled                     `json:"enabled"`
+	FreeProjectForLegacyLimits *UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+	GroupIds                   []interface{}                                                            `json:"groupIds"`
+	UpdatedAt                  float32                                                                  `json:"updatedAt"`
+}
+
+// UserEventPayload111PrevProjectMicrofrontends2Enabled defines model for UserEvent.Payload.111.Prev.Project.Microfrontends.2.Enabled.
+type UserEventPayload111PrevProjectMicrofrontends2Enabled bool
+
+// UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimits defines model for UserEvent.Payload.111.Prev.Project.Microfrontends.2.FreeProjectForLegacyLimits.
+type UserEventPayload111PrevProjectMicrofrontends2FreeProjectForLegacyLimits bool
+
+// UserEvent_Payload_111_Prev_Project_Microfrontends defines model for UserEvent.Payload.111.Prev.Project.Microfrontends.
+type UserEvent_Payload_111_Prev_Project_Microfrontends struct {
+	union json.RawMessage
+}
+
+// UserEventPayload111ProjectMicrofrontends0 defines model for UserEvent.Payload.111.Project.Microfrontends.0.
+type UserEventPayload111ProjectMicrofrontends0 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UserEventPayload111ProjectMicrofrontends0Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds     []string                                              `json:"groupIds"`
+	IsDefaultApp UserEventPayload111ProjectMicrofrontends0IsDefaultApp `json:"isDefaultApp"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UserEventPayload111ProjectMicrofrontends0Enabled Whether microfrontends are enabled for this project.
+type UserEventPayload111ProjectMicrofrontends0Enabled bool
+
+// UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+type UserEventPayload111ProjectMicrofrontends0FreeProjectForLegacyLimits bool
+
+// UserEventPayload111ProjectMicrofrontends0IsDefaultApp defines model for UserEvent.Payload.111.Project.Microfrontends.0.IsDefaultApp.
+type UserEventPayload111ProjectMicrofrontends0IsDefaultApp bool
+
+// UserEventPayload111ProjectMicrofrontends1 defines model for UserEvent.Payload.111.Project.Microfrontends.1.
+type UserEventPayload111ProjectMicrofrontends1 struct {
+	// DefaultRoute A path that is used to take screenshots and as the default path in preview links when a domain for this microfrontend is shown in the UI. Includes the leading slash, e.g. `/docs`
+	DefaultRoute *string `json:"defaultRoute,omitempty"`
+
+	// DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+	DoNotInheritDefaultAppManagedRules *UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules `json:"doNotInheritDefaultAppManagedRules,omitempty"`
+
+	// DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+	DoNotRouteWithMicrofrontendsRouting *UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting `json:"doNotRouteWithMicrofrontendsRouting,omitempty"`
+
+	// Enabled Whether microfrontends are enabled for this project.
+	Enabled UserEventPayload111ProjectMicrofrontends1Enabled `json:"enabled"`
+
+	// FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+	FreeProjectForLegacyLimits *UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+
+	// GroupIds The group IDs of microfrontends that this project belongs to. Each microfrontend project must belong to a microfrontends group that is the set of microfrontends that are used together.
+	GroupIds []string `json:"groupIds"`
+
+	// InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+	InheritStandardProtectionAsAll *UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAll `json:"inheritStandardProtectionAsAll,omitempty"`
+	IsDefaultApp                   *UserEventPayload111ProjectMicrofrontends1IsDefaultApp                   `json:"isDefaultApp,omitempty"`
+
+	// RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
+	RouteObservabilityToThisProject *UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProject `json:"routeObservabilityToThisProject,omitempty"`
+
+	// UpdatedAt Timestamp when the microfrontends settings were last updated.
+	UpdatedAt float32 `json:"updatedAt"`
+}
+
+// UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules Whether requests routed to this microfrontend skip the default app's managed rulesets (OWASP Core Ruleset, Bot Protection, AI Bots), so only this project's own managed rulesets apply to its routes. The default app's custom firewall rules apply either way.
+type UserEventPayload111ProjectMicrofrontends1DoNotInheritDefaultAppManagedRules bool
+
+// UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting Whether to add microfrontends routing to aliases. This means domains in this project will route as a microfrontend.
+type UserEventPayload111ProjectMicrofrontends1DoNotRouteWithMicrofrontendsRouting bool
+
+// UserEventPayload111ProjectMicrofrontends1Enabled Whether microfrontends are enabled for this project.
+type UserEventPayload111ProjectMicrofrontends1Enabled bool
+
+// UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimits Whether the project was part of the legacy limits for hobby and pro-trial before billing was added. This field is only set when the team is upgraded to a paid plan and we are backfilling the subscription status. We cap the subscription to 2 projects and set this field for the 3rd project. When this field is set, the project is not charged for and we do not call any billing APIs for this project.
+type UserEventPayload111ProjectMicrofrontends1FreeProjectForLegacyLimits bool
+
+// UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAll Whether the default app's Standard Protection also protects this microfrontend's production domains. When unset or false, this project's production domains are public under Standard Protection, like the default app's own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.
+type UserEventPayload111ProjectMicrofrontends1InheritStandardProtectionAsAll bool
+
+// UserEventPayload111ProjectMicrofrontends1IsDefaultApp defines model for UserEvent.Payload.111.Project.Microfrontends.1.IsDefaultApp.
+type UserEventPayload111ProjectMicrofrontends1IsDefaultApp bool
+
+// UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProject Whether observability data should be routed to this microfrontend project or a root project.
+type UserEventPayload111ProjectMicrofrontends1RouteObservabilityToThisProject bool
+
+// UserEventPayload111ProjectMicrofrontends2 defines model for UserEvent.Payload.111.Project.Microfrontends.2.
+type UserEventPayload111ProjectMicrofrontends2 struct {
+	Enabled                    UserEventPayload111ProjectMicrofrontends2Enabled                     `json:"enabled"`
+	FreeProjectForLegacyLimits *UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimits `json:"freeProjectForLegacyLimits,omitempty"`
+	GroupIds                   []interface{}                                                        `json:"groupIds"`
+	UpdatedAt                  float32                                                              `json:"updatedAt"`
+}
+
+// UserEventPayload111ProjectMicrofrontends2Enabled defines model for UserEvent.Payload.111.Project.Microfrontends.2.Enabled.
+type UserEventPayload111ProjectMicrofrontends2Enabled bool
+
+// UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimits defines model for UserEvent.Payload.111.Project.Microfrontends.2.FreeProjectForLegacyLimits.
+type UserEventPayload111ProjectMicrofrontends2FreeProjectForLegacyLimits bool
+
+// UserEvent_Payload_111_Project_Microfrontends defines model for UserEvent.Payload.111.Project.Microfrontends.
+type UserEvent_Payload_111_Project_Microfrontends struct {
+	union json.RawMessage
 }
 
 // UserEventPayload112 The payload of the event, if requested.
 type UserEventPayload112 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload112ActorType `json:"actorType"`
-	Reason    string                       `json:"reason"`
+	AlertId   string `json:"alertId"`
+	AlertName string `json:"alertName"`
 }
-
-// UserEventPayload112ActorType defines model for UserEvent.Payload.112.ActorType.
-type UserEventPayload112ActorType string
 
 // UserEventPayload113 The payload of the event, if requested.
 type UserEventPayload113 struct {
+	// ActorId Okta user id.
+	ActorId   string                       `json:"actorId"`
+	ActorName *string                      `json:"actorName,omitempty"`
+	ActorType UserEventPayload113ActorType `json:"actorType"`
+	Reason    string                       `json:"reason"`
+}
+
+// UserEventPayload113ActorType defines model for UserEvent.Payload.113.ActorType.
+type UserEventPayload113ActorType string
+
+// UserEventPayload114 The payload of the event, if requested.
+type UserEventPayload114 struct {
 	BlockReason *string `json:"blockReason,omitempty"`
 	Cause       string  `json:"cause"`
 	OwnerId     string  `json:"ownerId"`
@@ -10761,118 +10804,118 @@ type UserEventPayload113 struct {
 	Source string `json:"source"`
 }
 
-// UserEventPayload114 The payload of the event, if requested.
-type UserEventPayload114 struct {
+// UserEventPayload115 The payload of the event, if requested.
+type UserEventPayload115 struct {
 	Cause   string  `json:"cause"`
 	OwnerId string  `json:"ownerId"`
 	Reason  *string `json:"reason,omitempty"`
 	Source  string  `json:"source"`
 }
 
-// UserEventPayload115 The payload of the event, if requested.
-type UserEventPayload115 struct {
+// UserEventPayload116 The payload of the event, if requested.
+type UserEventPayload116 struct {
 	BlockReason *string `json:"blockReason,omitempty"`
 	Cause       string  `json:"cause"`
 	OwnerId     string  `json:"ownerId"`
 	Source      string  `json:"source"`
 }
 
-// UserEventPayload116 The payload of the event, if requested.
-type UserEventPayload116 struct {
+// UserEventPayload117 The payload of the event, if requested.
+type UserEventPayload117 struct {
 	Cause   string `json:"cause"`
 	OwnerId string `json:"ownerId"`
 	Source  string `json:"source"`
 }
 
-// UserEventPayload117 The payload of the event, if requested.
-type UserEventPayload117 struct {
+// UserEventPayload118 The payload of the event, if requested.
+type UserEventPayload118 struct {
 	Next struct {
-		AllowUnsafeScriptSrcKeywords   UserEventPayload117NextAllowUnsafeScriptSrcKeywords    `json:"allowUnsafeScriptSrcKeywords"`
+		AllowUnsafeScriptSrcKeywords   UserEventPayload118NextAllowUnsafeScriptSrcKeywords    `json:"allowUnsafeScriptSrcKeywords"`
 		ComputedConnectSrc             *string                                                `json:"computedConnectSrc,omitempty"`
 		ComputedConnectSrcPreview      *string                                                `json:"computedConnectSrcPreview,omitempty"`
 		ComputedScriptSrc              *string                                                `json:"computedScriptSrc,omitempty"`
 		ComputedScriptSrcPreview       *string                                                `json:"computedScriptSrcPreview,omitempty"`
-		ConnectSrcNotificationsEnabled *UserEventPayload117NextConnectSrcNotificationsEnabled `json:"connectSrcNotificationsEnabled,omitempty"`
-		Enabled                        UserEventPayload117NextEnabled                         `json:"enabled"`
+		ConnectSrcNotificationsEnabled *UserEventPayload118NextConnectSrcNotificationsEnabled `json:"connectSrcNotificationsEnabled,omitempty"`
+		Enabled                        UserEventPayload118NextEnabled                         `json:"enabled"`
 		EnforcePercentage              float32                                                `json:"enforcePercentage"`
-		EnforcementScope               *UserEventPayload117NextEnforcementScope               `json:"enforcementScope,omitempty"`
+		EnforcementScope               *UserEventPayload118NextEnforcementScope               `json:"enforcementScope,omitempty"`
 		Mode                           string                                                 `json:"mode"`
-		NewResourceBlockingPolicy      UserEventPayload117NextNewResourceBlockingPolicy       `json:"newResourceBlockingPolicy"`
-		OmitScriptNonce                *UserEventPayload117NextOmitScriptNonce                `json:"omitScriptNonce,omitempty"`
+		NewResourceBlockingPolicy      UserEventPayload118NextNewResourceBlockingPolicy       `json:"newResourceBlockingPolicy"`
+		OmitScriptNonce                *UserEventPayload118NextOmitScriptNonce                `json:"omitScriptNonce,omitempty"`
 	} `json:"next"`
 	Previous *struct {
-		AllowUnsafeScriptSrcKeywords   UserEventPayload117PreviousAllowUnsafeScriptSrcKeywords    `json:"allowUnsafeScriptSrcKeywords"`
+		AllowUnsafeScriptSrcKeywords   UserEventPayload118PreviousAllowUnsafeScriptSrcKeywords    `json:"allowUnsafeScriptSrcKeywords"`
 		ComputedConnectSrc             *string                                                    `json:"computedConnectSrc,omitempty"`
 		ComputedConnectSrcPreview      *string                                                    `json:"computedConnectSrcPreview,omitempty"`
 		ComputedScriptSrc              *string                                                    `json:"computedScriptSrc,omitempty"`
 		ComputedScriptSrcPreview       *string                                                    `json:"computedScriptSrcPreview,omitempty"`
-		ConnectSrcNotificationsEnabled *UserEventPayload117PreviousConnectSrcNotificationsEnabled `json:"connectSrcNotificationsEnabled,omitempty"`
-		Enabled                        UserEventPayload117PreviousEnabled                         `json:"enabled"`
+		ConnectSrcNotificationsEnabled *UserEventPayload118PreviousConnectSrcNotificationsEnabled `json:"connectSrcNotificationsEnabled,omitempty"`
+		Enabled                        UserEventPayload118PreviousEnabled                         `json:"enabled"`
 		EnforcePercentage              float32                                                    `json:"enforcePercentage"`
-		EnforcementScope               *UserEventPayload117PreviousEnforcementScope               `json:"enforcementScope,omitempty"`
+		EnforcementScope               *UserEventPayload118PreviousEnforcementScope               `json:"enforcementScope,omitempty"`
 		Mode                           string                                                     `json:"mode"`
-		NewResourceBlockingPolicy      UserEventPayload117PreviousNewResourceBlockingPolicy       `json:"newResourceBlockingPolicy"`
-		OmitScriptNonce                *UserEventPayload117PreviousOmitScriptNonce                `json:"omitScriptNonce,omitempty"`
+		NewResourceBlockingPolicy      UserEventPayload118PreviousNewResourceBlockingPolicy       `json:"newResourceBlockingPolicy"`
+		OmitScriptNonce                *UserEventPayload118PreviousOmitScriptNonce                `json:"omitScriptNonce,omitempty"`
 	} `json:"previous"`
 	ProjectId string `json:"projectId"`
 }
 
-// UserEventPayload117NextAllowUnsafeScriptSrcKeywords defines model for UserEvent.Payload.117.Next.AllowUnsafeScriptSrcKeywords.
-type UserEventPayload117NextAllowUnsafeScriptSrcKeywords bool
+// UserEventPayload118NextAllowUnsafeScriptSrcKeywords defines model for UserEvent.Payload.118.Next.AllowUnsafeScriptSrcKeywords.
+type UserEventPayload118NextAllowUnsafeScriptSrcKeywords bool
 
-// UserEventPayload117NextConnectSrcNotificationsEnabled defines model for UserEvent.Payload.117.Next.ConnectSrcNotificationsEnabled.
-type UserEventPayload117NextConnectSrcNotificationsEnabled bool
+// UserEventPayload118NextConnectSrcNotificationsEnabled defines model for UserEvent.Payload.118.Next.ConnectSrcNotificationsEnabled.
+type UserEventPayload118NextConnectSrcNotificationsEnabled bool
 
-// UserEventPayload117NextEnabled defines model for UserEvent.Payload.117.Next.Enabled.
-type UserEventPayload117NextEnabled bool
+// UserEventPayload118NextEnabled defines model for UserEvent.Payload.118.Next.Enabled.
+type UserEventPayload118NextEnabled bool
 
-// UserEventPayload117NextEnforcementScope defines model for UserEvent.Payload.117.Next.EnforcementScope.
-type UserEventPayload117NextEnforcementScope string
+// UserEventPayload118NextEnforcementScope defines model for UserEvent.Payload.118.Next.EnforcementScope.
+type UserEventPayload118NextEnforcementScope string
 
-// UserEventPayload117NextNewResourceBlockingPolicy defines model for UserEvent.Payload.117.Next.NewResourceBlockingPolicy.
-type UserEventPayload117NextNewResourceBlockingPolicy string
+// UserEventPayload118NextNewResourceBlockingPolicy defines model for UserEvent.Payload.118.Next.NewResourceBlockingPolicy.
+type UserEventPayload118NextNewResourceBlockingPolicy string
 
-// UserEventPayload117NextOmitScriptNonce defines model for UserEvent.Payload.117.Next.OmitScriptNonce.
-type UserEventPayload117NextOmitScriptNonce bool
+// UserEventPayload118NextOmitScriptNonce defines model for UserEvent.Payload.118.Next.OmitScriptNonce.
+type UserEventPayload118NextOmitScriptNonce bool
 
-// UserEventPayload117PreviousAllowUnsafeScriptSrcKeywords defines model for UserEvent.Payload.117.Previous.AllowUnsafeScriptSrcKeywords.
-type UserEventPayload117PreviousAllowUnsafeScriptSrcKeywords bool
+// UserEventPayload118PreviousAllowUnsafeScriptSrcKeywords defines model for UserEvent.Payload.118.Previous.AllowUnsafeScriptSrcKeywords.
+type UserEventPayload118PreviousAllowUnsafeScriptSrcKeywords bool
 
-// UserEventPayload117PreviousConnectSrcNotificationsEnabled defines model for UserEvent.Payload.117.Previous.ConnectSrcNotificationsEnabled.
-type UserEventPayload117PreviousConnectSrcNotificationsEnabled bool
+// UserEventPayload118PreviousConnectSrcNotificationsEnabled defines model for UserEvent.Payload.118.Previous.ConnectSrcNotificationsEnabled.
+type UserEventPayload118PreviousConnectSrcNotificationsEnabled bool
 
-// UserEventPayload117PreviousEnabled defines model for UserEvent.Payload.117.Previous.Enabled.
-type UserEventPayload117PreviousEnabled bool
+// UserEventPayload118PreviousEnabled defines model for UserEvent.Payload.118.Previous.Enabled.
+type UserEventPayload118PreviousEnabled bool
 
-// UserEventPayload117PreviousEnforcementScope defines model for UserEvent.Payload.117.Previous.EnforcementScope.
-type UserEventPayload117PreviousEnforcementScope string
+// UserEventPayload118PreviousEnforcementScope defines model for UserEvent.Payload.118.Previous.EnforcementScope.
+type UserEventPayload118PreviousEnforcementScope string
 
-// UserEventPayload117PreviousNewResourceBlockingPolicy defines model for UserEvent.Payload.117.Previous.NewResourceBlockingPolicy.
-type UserEventPayload117PreviousNewResourceBlockingPolicy string
+// UserEventPayload118PreviousNewResourceBlockingPolicy defines model for UserEvent.Payload.118.Previous.NewResourceBlockingPolicy.
+type UserEventPayload118PreviousNewResourceBlockingPolicy string
 
-// UserEventPayload117PreviousOmitScriptNonce defines model for UserEvent.Payload.117.Previous.OmitScriptNonce.
-type UserEventPayload117PreviousOmitScriptNonce bool
+// UserEventPayload118PreviousOmitScriptNonce defines model for UserEvent.Payload.118.Previous.OmitScriptNonce.
+type UserEventPayload118PreviousOmitScriptNonce bool
 
-// UserEventPayload118 The payload of the event, if requested.
-type UserEventPayload118 struct {
+// UserEventPayload119 The payload of the event, if requested.
+type UserEventPayload119 struct {
 	HeaderName     string `json:"headerName"`
 	Justification  string `json:"justification"`
 	PreviousStatus string `json:"previousStatus"`
 	ProjectId      string `json:"projectId"`
 }
 
-// UserEventPayload119 The payload of the event, if requested.
-type UserEventPayload119 struct {
+// UserEventPayload120 The payload of the event, if requested.
+type UserEventPayload120 struct {
 	HeaderName     string  `json:"headerName"`
 	Justification  *string `json:"justification"`
 	PreviousStatus string  `json:"previousStatus"`
 	ProjectId      string  `json:"projectId"`
 }
 
-// UserEventPayload120 The payload of the event, if requested.
-type UserEventPayload120 struct {
+// UserEventPayload121 The payload of the event, if requested.
+type UserEventPayload121 struct {
 	ConnectSrcCount                      float32                                                 `json:"connectSrcCount"`
-	ConnectSrcNormalizationRulesCleared  *UserEventPayload120ConnectSrcNormalizationRulesCleared `json:"connectSrcNormalizationRulesCleared,omitempty"`
+	ConnectSrcNormalizationRulesCleared  *UserEventPayload121ConnectSrcNormalizationRulesCleared `json:"connectSrcNormalizationRulesCleared,omitempty"`
 	ConnectSrcOriginCount                float32                                                 `json:"connectSrcOriginCount"`
 	ConnectSrcUserNormalizationRuleCount *float32                                                `json:"connectSrcUserNormalizationRuleCount,omitempty"`
 	DeletedCount                         float32                                                 `json:"deletedCount"`
@@ -10882,40 +10925,30 @@ type UserEventPayload120 struct {
 	ScriptCount                          float32                                                 `json:"scriptCount"`
 }
 
-// UserEventPayload120ConnectSrcNormalizationRulesCleared defines model for UserEvent.Payload.120.ConnectSrcNormalizationRulesCleared.
-type UserEventPayload120ConnectSrcNormalizationRulesCleared bool
+// UserEventPayload121ConnectSrcNormalizationRulesCleared defines model for UserEvent.Payload.121.ConnectSrcNormalizationRulesCleared.
+type UserEventPayload121ConnectSrcNormalizationRulesCleared bool
 
-// UserEventPayload121 The payload of the event, if requested.
-type UserEventPayload121 struct {
-	ApprovalScope  *UserEventPayload121ApprovalScope `json:"approvalScope,omitempty"`
+// UserEventPayload122 The payload of the event, if requested.
+type UserEventPayload122 struct {
+	ApprovalScope  *UserEventPayload122ApprovalScope `json:"approvalScope,omitempty"`
 	Justification  string                            `json:"justification"`
-	Kind           *UserEventPayload121Kind          `json:"kind,omitempty"`
+	Kind           *UserEventPayload122Kind          `json:"kind,omitempty"`
 	PreviousStatus string                            `json:"previousStatus"`
 	ProjectId      string                            `json:"projectId"`
 	Url            string                            `json:"url"`
 }
 
-// UserEventPayload121ApprovalScope defines model for UserEvent.Payload.121.ApprovalScope.
-type UserEventPayload121ApprovalScope string
+// UserEventPayload122ApprovalScope defines model for UserEvent.Payload.122.ApprovalScope.
+type UserEventPayload122ApprovalScope string
 
-// UserEventPayload121Kind defines model for UserEvent.Payload.121.Kind.
-type UserEventPayload121Kind string
-
-// UserEventPayload122 The payload of the event, if requested.
-type UserEventPayload122 struct {
-	ProjectId   string                  `json:"projectId"`
-	ResourceUrl string                  `json:"resourceUrl"`
-	Type        UserEventPayload122Type `json:"type"`
-}
-
-// UserEventPayload122Type defines model for UserEvent.Payload.122.Type.
-type UserEventPayload122Type string
+// UserEventPayload122Kind defines model for UserEvent.Payload.122.Kind.
+type UserEventPayload122Kind string
 
 // UserEventPayload123 The payload of the event, if requested.
 type UserEventPayload123 struct {
-	HeaderName string                  `json:"headerName"`
-	ProjectId  string                  `json:"projectId"`
-	Type       UserEventPayload123Type `json:"type"`
+	ProjectId   string                  `json:"projectId"`
+	ResourceUrl string                  `json:"resourceUrl"`
+	Type        UserEventPayload123Type `json:"type"`
 }
 
 // UserEventPayload123Type defines model for UserEvent.Payload.123.Type.
@@ -10923,9 +10956,9 @@ type UserEventPayload123Type string
 
 // UserEventPayload124 The payload of the event, if requested.
 type UserEventPayload124 struct {
-	ProjectId   string                  `json:"projectId"`
-	ResourceUrl string                  `json:"resourceUrl"`
-	Type        UserEventPayload124Type `json:"type"`
+	HeaderName string                  `json:"headerName"`
+	ProjectId  string                  `json:"projectId"`
+	Type       UserEventPayload124Type `json:"type"`
 }
 
 // UserEventPayload124Type defines model for UserEvent.Payload.124.Type.
@@ -10933,19 +10966,29 @@ type UserEventPayload124Type string
 
 // UserEventPayload125 The payload of the event, if requested.
 type UserEventPayload125 struct {
+	ProjectId   string                  `json:"projectId"`
+	ResourceUrl string                  `json:"resourceUrl"`
+	Type        UserEventPayload125Type `json:"type"`
+}
+
+// UserEventPayload125Type defines model for UserEvent.Payload.125.Type.
+type UserEventPayload125Type string
+
+// UserEventPayload126 The payload of the event, if requested.
+type UserEventPayload126 struct {
 	HeaderName     *string                  `json:"headerName,omitempty"`
 	Justification  *string                  `json:"justification"`
-	Kind           *UserEventPayload125Kind `json:"kind,omitempty"`
+	Kind           *UserEventPayload126Kind `json:"kind,omitempty"`
 	PreviousStatus string                   `json:"previousStatus"`
 	ProjectId      string                   `json:"projectId"`
 	Url            *string                  `json:"url,omitempty"`
 }
 
-// UserEventPayload125Kind defines model for UserEvent.Payload.125.Kind.
-type UserEventPayload125Kind string
+// UserEventPayload126Kind defines model for UserEvent.Payload.126.Kind.
+type UserEventPayload126Kind string
 
-// UserEventPayload126 The payload of the event, if requested.
-type UserEventPayload126 struct {
+// UserEventPayload127 The payload of the event, if requested.
+type UserEventPayload127 struct {
 	Justification        string                 `json:"justification"`
 	Pattern              string                 `json:"pattern"`
 	ProjectId            string                 `json:"projectId"`
@@ -10953,18 +10996,18 @@ type UserEventPayload126 struct {
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// UserEventPayload127 The payload of the event, if requested.
-type UserEventPayload127 struct {
+// UserEventPayload128 The payload of the event, if requested.
+type UserEventPayload128 struct {
 	NewName string `json:"newName"`
 	OldName string `json:"oldName"`
 }
 
-// UserEventPayload128 The payload of the event, if requested.
-type UserEventPayload128 struct {
+// UserEventPayload129 The payload of the event, if requested.
+type UserEventPayload129 struct {
 	ConnectorId      string                            `json:"connectorId"`
 	ConnectorService string                            `json:"connectorService"`
 	ConnectorType    string                            `json:"connectorType"`
-	EmailVerified    *UserEventPayload128EmailVerified `json:"emailVerified,omitempty"`
+	EmailVerified    *UserEventPayload129EmailVerified `json:"emailVerified,omitempty"`
 	Environment      string                            `json:"environment"`
 	ExternalIssuer   string                            `json:"externalIssuer"`
 	ExternalSubject  string                            `json:"externalSubject"`
@@ -10975,32 +11018,8 @@ type UserEventPayload128 struct {
 	TenantId         *string                           `json:"tenantId,omitempty"`
 }
 
-// UserEventPayload128EmailVerified defines model for UserEvent.Payload.128.EmailVerified.
-type UserEventPayload128EmailVerified bool
-
-// UserEventPayload129 The payload of the event, if requested.
-type UserEventPayload129 struct {
-	Next struct {
-		Passport *struct {
-			ConnectorId    string                                        `json:"connectorId"`
-			DeploymentType UserEventPayload129NextPassportDeploymentType `json:"deploymentType"`
-		} `json:"passport,omitempty"`
-	} `json:"next"`
-	Previous struct {
-		Passport *struct {
-			ConnectorId    string                                            `json:"connectorId"`
-			DeploymentType UserEventPayload129PreviousPassportDeploymentType `json:"deploymentType"`
-		} `json:"passport,omitempty"`
-	} `json:"previous"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
-// UserEventPayload129NextPassportDeploymentType defines model for UserEvent.Payload.129.Next.Passport.DeploymentType.
-type UserEventPayload129NextPassportDeploymentType string
-
-// UserEventPayload129PreviousPassportDeploymentType defines model for UserEvent.Payload.129.Previous.Passport.DeploymentType.
-type UserEventPayload129PreviousPassportDeploymentType string
+// UserEventPayload129EmailVerified defines model for UserEvent.Payload.129.EmailVerified.
+type UserEventPayload129EmailVerified bool
 
 // UserEventPayload130 The payload of the event, if requested.
 type UserEventPayload130 struct {
@@ -11016,7 +11035,8 @@ type UserEventPayload130 struct {
 			DeploymentType UserEventPayload130PreviousPassportDeploymentType `json:"deploymentType"`
 		} `json:"passport,omitempty"`
 	} `json:"previous"`
-	Scope *UserEventPayload130Scope `json:"scope,omitempty"`
+	ProjectId   string `json:"projectId"`
+	ProjectName string `json:"projectName"`
 }
 
 // UserEventPayload130NextPassportDeploymentType defines model for UserEvent.Payload.130.Next.Passport.DeploymentType.
@@ -11025,48 +11045,71 @@ type UserEventPayload130NextPassportDeploymentType string
 // UserEventPayload130PreviousPassportDeploymentType defines model for UserEvent.Payload.130.Previous.Passport.DeploymentType.
 type UserEventPayload130PreviousPassportDeploymentType string
 
-// UserEventPayload130Scope defines model for UserEvent.Payload.130.Scope.
-type UserEventPayload130Scope string
-
 // UserEventPayload131 The payload of the event, if requested.
 type UserEventPayload131 struct {
+	Next struct {
+		Passport *struct {
+			ConnectorId    string                                        `json:"connectorId"`
+			DeploymentType UserEventPayload131NextPassportDeploymentType `json:"deploymentType"`
+		} `json:"passport,omitempty"`
+	} `json:"next"`
+	Previous struct {
+		Passport *struct {
+			ConnectorId    string                                            `json:"connectorId"`
+			DeploymentType UserEventPayload131PreviousPassportDeploymentType `json:"deploymentType"`
+		} `json:"passport,omitempty"`
+	} `json:"previous"`
+	Scope *UserEventPayload131Scope `json:"scope,omitempty"`
+}
+
+// UserEventPayload131NextPassportDeploymentType defines model for UserEvent.Payload.131.Next.Passport.DeploymentType.
+type UserEventPayload131NextPassportDeploymentType string
+
+// UserEventPayload131PreviousPassportDeploymentType defines model for UserEvent.Payload.131.Previous.Passport.DeploymentType.
+type UserEventPayload131PreviousPassportDeploymentType string
+
+// UserEventPayload131Scope defines model for UserEvent.Payload.131.Scope.
+type UserEventPayload131Scope string
+
+// UserEventPayload132 The payload of the event, if requested.
+type UserEventPayload132 struct {
 	PreviewDeploymentSuffix         *string `json:"previewDeploymentSuffix,omitempty"`
 	PreviousPreviewDeploymentSuffix *string `json:"previousPreviewDeploymentSuffix,omitempty"`
 }
 
-// UserEventPayload132 The payload of the event, if requested.
-type UserEventPayload132 struct {
+// UserEventPayload133 The payload of the event, if requested.
+type UserEventPayload133 struct {
 	// ActorId Okta user id.
 	ActorId            string                       `json:"actorId"`
 	ActorName          *string                      `json:"actorName,omitempty"`
-	ActorType          UserEventPayload132ActorType `json:"actorType"`
+	ActorType          UserEventPayload133ActorType `json:"actorType"`
 	PreviousTeamSuffix *string                      `json:"previousTeamSuffix"`
 	ProjectCount       float32                      `json:"projectCount"`
 	Reason             string                       `json:"reason"`
 }
 
-// UserEventPayload132ActorType defines model for UserEvent.Payload.132.ActorType.
-type UserEventPayload132ActorType string
+// UserEventPayload133ActorType defines model for UserEvent.Payload.133.ActorType.
+type UserEventPayload133ActorType string
 
-// UserEventPayload133 The payload of the event, if requested.
-type UserEventPayload133 struct {
+// UserEventPayload134 The payload of the event, if requested.
+type UserEventPayload134 struct {
 	Branch      string  `json:"branch"`
 	ProjectId   *string `json:"projectId,omitempty"`
 	ProjectName string  `json:"projectName"`
 }
 
-// UserEventPayload134 The payload of the event, if requested.
-type UserEventPayload134 struct {
-	DirectoryListing UserEventPayload134DirectoryListing `json:"directoryListing"`
+// UserEventPayload135 The payload of the event, if requested.
+type UserEventPayload135 struct {
+	DirectoryListing UserEventPayload135DirectoryListing `json:"directoryListing"`
 	ProjectId        string                              `json:"projectId"`
 	ProjectName      string                              `json:"projectName"`
 }
 
-// UserEventPayload134DirectoryListing defines model for UserEvent.Payload.134.DirectoryListing.
-type UserEventPayload134DirectoryListing bool
+// UserEventPayload135DirectoryListing defines model for UserEvent.Payload.135.DirectoryListing.
+type UserEventPayload135DirectoryListing bool
 
-// UserEventPayload135 The payload of the event, if requested.
-type UserEventPayload135 struct {
+// UserEventPayload136 The payload of the event, if requested.
+type UserEventPayload136 struct {
 	PrevProjectAnalytics *struct {
 		CanceledAt          *float32 `json:"canceledAt,omitempty"`
 		DisabledAt          float32  `json:"disabledAt"`
@@ -11089,110 +11132,110 @@ type UserEventPayload135 struct {
 	ProjectName *string `json:"projectName,omitempty"`
 }
 
-// UserEventPayload136 The payload of the event, if requested.
-type UserEventPayload136 struct {
+// UserEventPayload137 The payload of the event, if requested.
+type UserEventPayload137 struct {
 	PrevProjectAnalytics *map[string]interface{} `json:"prevProjectAnalytics,omitempty"`
 	ProjectAnalytics     *map[string]interface{} `json:"projectAnalytics,omitempty"`
 	ProjectId            string                  `json:"projectId"`
 	ProjectName          *string                 `json:"projectName,omitempty"`
 }
 
-// UserEventPayload137 The payload of the event, if requested.
-type UserEventPayload137 struct {
-	Action      UserEventPayload137Action    `json:"action"`
-	IsEnvVar    *UserEventPayload137IsEnvVar `json:"isEnvVar,omitempty"`
+// UserEventPayload138 The payload of the event, if requested.
+type UserEventPayload138 struct {
+	Action      UserEventPayload138Action    `json:"action"`
+	IsEnvVar    *UserEventPayload138IsEnvVar `json:"isEnvVar,omitempty"`
 	Note        *string                      `json:"note,omitempty"`
 	ProjectId   string                       `json:"projectId"`
 	ProjectName string                       `json:"projectName"`
 }
 
-// UserEventPayload137Action defines model for UserEvent.Payload.137.Action.
-type UserEventPayload137Action string
+// UserEventPayload138Action defines model for UserEvent.Payload.138.Action.
+type UserEventPayload138Action string
 
-// UserEventPayload137IsEnvVar defines model for UserEvent.Payload.137.IsEnvVar.
-type UserEventPayload137IsEnvVar bool
+// UserEventPayload138IsEnvVar defines model for UserEvent.Payload.138.IsEnvVar.
+type UserEventPayload138IsEnvVar bool
 
-// UserEventPayload138 The payload of the event, if requested.
-type UserEventPayload138 struct {
+// UserEventPayload139 The payload of the event, if requested.
+type UserEventPayload139 struct {
 	Avatar      *string `json:"avatar,omitempty"`
 	ProjectId   string  `json:"projectId"`
 	ProjectName string  `json:"projectName"`
 }
 
-// UserEventPayload139 The payload of the event, if requested.
-type UserEventPayload139 struct {
+// UserEventPayload140 The payload of the event, if requested.
+type UserEventPayload140 struct {
 	AvatarDarkMode *string `json:"avatarDarkMode,omitempty"`
 	ProjectId      string  `json:"projectId"`
 	ProjectName    string  `json:"projectName"`
 }
 
-// UserEventPayload140 The payload of the event, if requested.
-type UserEventPayload140 struct {
-	EnableAffectedProjectsDeployments UserEventPayload140EnableAffectedProjectsDeployments `json:"enableAffectedProjectsDeployments"`
+// UserEventPayload141 The payload of the event, if requested.
+type UserEventPayload141 struct {
+	EnableAffectedProjectsDeployments UserEventPayload141EnableAffectedProjectsDeployments `json:"enableAffectedProjectsDeployments"`
 	ProjectId                         string                                               `json:"projectId"`
 	ProjectName                       string                                               `json:"projectName"`
 }
 
-// UserEventPayload140EnableAffectedProjectsDeployments defines model for UserEvent.Payload.140.EnableAffectedProjectsDeployments.
-type UserEventPayload140EnableAffectedProjectsDeployments bool
+// UserEventPayload141EnableAffectedProjectsDeployments defines model for UserEvent.Payload.141.EnableAffectedProjectsDeployments.
+type UserEventPayload141EnableAffectedProjectsDeployments bool
 
-// UserEventPayload141 The payload of the event, if requested.
-type UserEventPayload141 struct {
-	EnableExternalRewriteCaching UserEventPayload141EnableExternalRewriteCaching `json:"enableExternalRewriteCaching"`
+// UserEventPayload142 The payload of the event, if requested.
+type UserEventPayload142 struct {
+	EnableExternalRewriteCaching UserEventPayload142EnableExternalRewriteCaching `json:"enableExternalRewriteCaching"`
 	ProjectId                    string                                          `json:"projectId"`
 	ProjectName                  string                                          `json:"projectName"`
 }
 
-// UserEventPayload141EnableExternalRewriteCaching defines model for UserEvent.Payload.141.EnableExternalRewriteCaching.
-type UserEventPayload141EnableExternalRewriteCaching bool
+// UserEventPayload142EnableExternalRewriteCaching defines model for UserEvent.Payload.142.EnableExternalRewriteCaching.
+type UserEventPayload142EnableExternalRewriteCaching bool
 
-// UserEventPayload142 The payload of the event, if requested.
-type UserEventPayload142 struct {
+// UserEventPayload143 The payload of the event, if requested.
+type UserEventPayload143 struct {
 	Next        map[string]interface{} `json:"next"`
 	Previous    map[string]interface{} `json:"previous"`
 	ProjectId   string                 `json:"projectId"`
 	ProjectName string                 `json:"projectName"`
 }
 
-// UserEventPayload143 The payload of the event, if requested.
-type UserEventPayload143 struct {
-	ProductionDeploymentsFastLane UserEventPayload143ProductionDeploymentsFastLane `json:"productionDeploymentsFastLane"`
+// UserEventPayload144 The payload of the event, if requested.
+type UserEventPayload144 struct {
+	ProductionDeploymentsFastLane UserEventPayload144ProductionDeploymentsFastLane `json:"productionDeploymentsFastLane"`
 	ProjectId                     string                                           `json:"projectId"`
 	ProjectName                   string                                           `json:"projectName"`
 }
 
-// UserEventPayload143ProductionDeploymentsFastLane defines model for UserEvent.Payload.143.ProductionDeploymentsFastLane.
-type UserEventPayload143ProductionDeploymentsFastLane bool
-
-// UserEventPayload144 The payload of the event, if requested.
-type UserEventPayload144 struct {
-	ProjectId                       string                                             `json:"projectId"`
-	ProjectName                     string                                             `json:"projectName"`
-	SourceFilesOutsideRootDirectory UserEventPayload144SourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory"`
-}
-
-// UserEventPayload144SourceFilesOutsideRootDirectory defines model for UserEvent.Payload.144.SourceFilesOutsideRootDirectory.
-type UserEventPayload144SourceFilesOutsideRootDirectory bool
+// UserEventPayload144ProductionDeploymentsFastLane defines model for UserEvent.Payload.144.ProductionDeploymentsFastLane.
+type UserEventPayload144ProductionDeploymentsFastLane bool
 
 // UserEventPayload145 The payload of the event, if requested.
 type UserEventPayload145 struct {
-	NextArchitecture     UserEventPayload145NextArchitecture     `json:"nextArchitecture"`
-	PreviousArchitecture UserEventPayload145PreviousArchitecture `json:"previousArchitecture"`
+	ProjectId                       string                                             `json:"projectId"`
+	ProjectName                     string                                             `json:"projectName"`
+	SourceFilesOutsideRootDirectory UserEventPayload145SourceFilesOutsideRootDirectory `json:"sourceFilesOutsideRootDirectory"`
+}
+
+// UserEventPayload145SourceFilesOutsideRootDirectory defines model for UserEvent.Payload.145.SourceFilesOutsideRootDirectory.
+type UserEventPayload145SourceFilesOutsideRootDirectory bool
+
+// UserEventPayload146 The payload of the event, if requested.
+type UserEventPayload146 struct {
+	NextArchitecture     UserEventPayload146NextArchitecture     `json:"nextArchitecture"`
+	PreviousArchitecture UserEventPayload146PreviousArchitecture `json:"previousArchitecture"`
 	ProjectId            string                                  `json:"projectId"`
 	ProjectName          string                                  `json:"projectName"`
 }
 
-// UserEventPayload145NextArchitecture defines model for UserEvent.Payload.145.NextArchitecture.
-type UserEventPayload145NextArchitecture string
+// UserEventPayload146NextArchitecture defines model for UserEvent.Payload.146.NextArchitecture.
+type UserEventPayload146NextArchitecture string
 
-// UserEventPayload145PreviousArchitecture defines model for UserEvent.Payload.145.PreviousArchitecture.
-type UserEventPayload145PreviousArchitecture string
+// UserEventPayload146PreviousArchitecture defines model for UserEvent.Payload.146.PreviousArchitecture.
+type UserEventPayload146PreviousArchitecture string
 
-// UserEventPayload146 The payload of the event, if requested.
-type UserEventPayload146 struct {
+// UserEventPayload147 The payload of the event, if requested.
+type UserEventPayload147 struct {
 	// DeploymentId Deployment whose outcome caused a system-initiated elastic resize.
 	DeploymentId                  *string                               `json:"deploymentId,omitempty"`
-	IsSystemInitiated             *UserEventPayload146IsSystemInitiated `json:"isSystemInitiated,omitempty"`
+	IsSystemInitiated             *UserEventPayload147IsSystemInitiated `json:"isSystemInitiated,omitempty"`
 	NextBuildMachineSelection     string                                `json:"nextBuildMachineSelection"`
 	NextBuildMachineType          string                                `json:"nextBuildMachineType"`
 	PreviousBuildMachineSelection string                                `json:"previousBuildMachineSelection"`
@@ -11204,40 +11247,40 @@ type UserEventPayload146 struct {
 	Reason *string `json:"reason,omitempty"`
 }
 
-// UserEventPayload146IsSystemInitiated defines model for UserEvent.Payload.146.IsSystemInitiated.
-type UserEventPayload146IsSystemInitiated bool
-
-// UserEventPayload147 The payload of the event, if requested.
-type UserEventPayload147 struct {
-	ProjectId   string                     `json:"projectId"`
-	ProjectName string                     `json:"projectName"`
-	Widget      *UserEventPayload147Widget `json:"widget"`
-}
-
-// UserEventPayload147Widget defines model for UserEvent.Payload.147.Widget.
-type UserEventPayload147Widget string
+// UserEventPayload147IsSystemInitiated defines model for UserEvent.Payload.147.IsSystemInitiated.
+type UserEventPayload147IsSystemInitiated bool
 
 // UserEventPayload148 The payload of the event, if requested.
 type UserEventPayload148 struct {
+	ProjectId   string                     `json:"projectId"`
+	ProjectName string                     `json:"projectName"`
+	Widget      *UserEventPayload148Widget `json:"widget"`
+}
+
+// UserEventPayload148Widget defines model for UserEvent.Payload.148.Widget.
+type UserEventPayload148Widget string
+
+// UserEventPayload149 The payload of the event, if requested.
+type UserEventPayload149 struct {
 	CertId      *string `json:"certId,omitempty"`
 	Origin      *string `json:"origin,omitempty"`
 	ProjectId   *string `json:"projectId,omitempty"`
 	ProjectName *string `json:"projectName,omitempty"`
 }
 
-// UserEventPayload149 The payload of the event, if requested.
-type UserEventPayload149 struct {
+// UserEventPayload150 The payload of the event, if requested.
+type UserEventPayload150 struct {
 	ProjectId   *string                     `json:"projectId,omitempty"`
 	ProjectName *string                     `json:"projectName,omitempty"`
 	Target      *[]string                   `json:"target,omitempty"`
-	Updated     *UserEventPayload149Updated `json:"updated,omitempty"`
+	Updated     *UserEventPayload150Updated `json:"updated,omitempty"`
 }
 
-// UserEventPayload149Updated defines model for UserEvent.Payload.149.Updated.
-type UserEventPayload149Updated bool
+// UserEventPayload150Updated defines model for UserEvent.Payload.150.Updated.
+type UserEventPayload150Updated bool
 
-// UserEventPayload150 The payload of the event, if requested.
-type UserEventPayload150 struct {
+// UserEventPayload151 The payload of the event, if requested.
+type UserEventPayload151 struct {
 	Project struct {
 		Id                       string  `json:"id"`
 		Name                     *string `json:"name,omitempty"`
@@ -11246,12 +11289,12 @@ type UserEventPayload150 struct {
 				SecurityGroupId *string  `json:"securityGroupId,omitempty"`
 				SubnetIds       []string `json:"subnetIds"`
 			} `json:"aws,omitempty"`
-			BuildsEnabled          UserEventPayload150ProjectNewConnectConfigurationsBuildsEnabled `json:"buildsEnabled"`
+			BuildsEnabled          UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabled `json:"buildsEnabled"`
 			ConnectConfigurationId string                                                          `json:"connectConfigurationId"`
 			CreatedAt              float32                                                         `json:"createdAt"`
 			Dc                     *string                                                         `json:"dc,omitempty"`
-			EnvId                  UserEvent_Payload_150_Project_NewConnectConfigurations_EnvId    `json:"envId"`
-			Passive                UserEventPayload150ProjectNewConnectConfigurationsPassive       `json:"passive"`
+			EnvId                  UserEvent_Payload_151_Project_NewConnectConfigurations_EnvId    `json:"envId"`
+			Passive                UserEventPayload151ProjectNewConnectConfigurationsPassive       `json:"passive"`
 			UpdatedAt              float32                                                         `json:"updatedAt"`
 		} `json:"newConnectConfigurations"`
 		OldConnectConfigurations *[]struct {
@@ -11259,12 +11302,12 @@ type UserEventPayload150 struct {
 				SecurityGroupId *string  `json:"securityGroupId,omitempty"`
 				SubnetIds       []string `json:"subnetIds"`
 			} `json:"aws,omitempty"`
-			BuildsEnabled          UserEventPayload150ProjectOldConnectConfigurationsBuildsEnabled `json:"buildsEnabled"`
+			BuildsEnabled          UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabled `json:"buildsEnabled"`
 			ConnectConfigurationId string                                                          `json:"connectConfigurationId"`
 			CreatedAt              float32                                                         `json:"createdAt"`
 			Dc                     *string                                                         `json:"dc,omitempty"`
-			EnvId                  UserEvent_Payload_150_Project_OldConnectConfigurations_EnvId    `json:"envId"`
-			Passive                UserEventPayload150ProjectOldConnectConfigurationsPassive       `json:"passive"`
+			EnvId                  UserEvent_Payload_151_Project_OldConnectConfigurations_EnvId    `json:"envId"`
+			Passive                UserEventPayload151ProjectOldConnectConfigurationsPassive       `json:"passive"`
 			UpdatedAt              float32                                                         `json:"updatedAt"`
 		} `json:"oldConnectConfigurations"`
 	} `json:"project"`
@@ -11274,58 +11317,58 @@ type UserEventPayload150 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload150ProjectNewConnectConfigurationsBuildsEnabled defines model for UserEvent.Payload.150.Project.NewConnectConfigurations.BuildsEnabled.
-type UserEventPayload150ProjectNewConnectConfigurationsBuildsEnabled bool
+// UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabled defines model for UserEvent.Payload.151.Project.NewConnectConfigurations.BuildsEnabled.
+type UserEventPayload151ProjectNewConnectConfigurationsBuildsEnabled bool
 
-// UserEventPayload150ProjectNewConnectConfigurationsEnvId0 defines model for UserEvent.Payload.150.Project.NewConnectConfigurations.EnvId.0.
-type UserEventPayload150ProjectNewConnectConfigurationsEnvId0 = string
+// UserEventPayload151ProjectNewConnectConfigurationsEnvId0 defines model for UserEvent.Payload.151.Project.NewConnectConfigurations.EnvId.0.
+type UserEventPayload151ProjectNewConnectConfigurationsEnvId0 = string
 
-// UserEventPayload150ProjectNewConnectConfigurationsEnvId1 defines model for UserEvent.Payload.150.Project.NewConnectConfigurations.EnvId.1.
-type UserEventPayload150ProjectNewConnectConfigurationsEnvId1 string
+// UserEventPayload151ProjectNewConnectConfigurationsEnvId1 defines model for UserEvent.Payload.151.Project.NewConnectConfigurations.EnvId.1.
+type UserEventPayload151ProjectNewConnectConfigurationsEnvId1 string
 
-// UserEvent_Payload_150_Project_NewConnectConfigurations_EnvId defines model for UserEvent.Payload.150.Project.NewConnectConfigurations.EnvId.
-type UserEvent_Payload_150_Project_NewConnectConfigurations_EnvId struct {
+// UserEvent_Payload_151_Project_NewConnectConfigurations_EnvId defines model for UserEvent.Payload.151.Project.NewConnectConfigurations.EnvId.
+type UserEvent_Payload_151_Project_NewConnectConfigurations_EnvId struct {
 	union json.RawMessage
 }
 
-// UserEventPayload150ProjectNewConnectConfigurationsPassive defines model for UserEvent.Payload.150.Project.NewConnectConfigurations.Passive.
-type UserEventPayload150ProjectNewConnectConfigurationsPassive bool
+// UserEventPayload151ProjectNewConnectConfigurationsPassive defines model for UserEvent.Payload.151.Project.NewConnectConfigurations.Passive.
+type UserEventPayload151ProjectNewConnectConfigurationsPassive bool
 
-// UserEventPayload150ProjectOldConnectConfigurationsBuildsEnabled defines model for UserEvent.Payload.150.Project.OldConnectConfigurations.BuildsEnabled.
-type UserEventPayload150ProjectOldConnectConfigurationsBuildsEnabled bool
+// UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabled defines model for UserEvent.Payload.151.Project.OldConnectConfigurations.BuildsEnabled.
+type UserEventPayload151ProjectOldConnectConfigurationsBuildsEnabled bool
 
-// UserEventPayload150ProjectOldConnectConfigurationsEnvId0 defines model for UserEvent.Payload.150.Project.OldConnectConfigurations.EnvId.0.
-type UserEventPayload150ProjectOldConnectConfigurationsEnvId0 = string
+// UserEventPayload151ProjectOldConnectConfigurationsEnvId0 defines model for UserEvent.Payload.151.Project.OldConnectConfigurations.EnvId.0.
+type UserEventPayload151ProjectOldConnectConfigurationsEnvId0 = string
 
-// UserEventPayload150ProjectOldConnectConfigurationsEnvId1 defines model for UserEvent.Payload.150.Project.OldConnectConfigurations.EnvId.1.
-type UserEventPayload150ProjectOldConnectConfigurationsEnvId1 string
+// UserEventPayload151ProjectOldConnectConfigurationsEnvId1 defines model for UserEvent.Payload.151.Project.OldConnectConfigurations.EnvId.1.
+type UserEventPayload151ProjectOldConnectConfigurationsEnvId1 string
 
-// UserEvent_Payload_150_Project_OldConnectConfigurations_EnvId defines model for UserEvent.Payload.150.Project.OldConnectConfigurations.EnvId.
-type UserEvent_Payload_150_Project_OldConnectConfigurations_EnvId struct {
+// UserEvent_Payload_151_Project_OldConnectConfigurations_EnvId defines model for UserEvent.Payload.151.Project.OldConnectConfigurations.EnvId.
+type UserEvent_Payload_151_Project_OldConnectConfigurations_EnvId struct {
 	union json.RawMessage
 }
 
-// UserEventPayload150ProjectOldConnectConfigurationsPassive defines model for UserEvent.Payload.150.Project.OldConnectConfigurations.Passive.
-type UserEventPayload150ProjectOldConnectConfigurationsPassive bool
+// UserEventPayload151ProjectOldConnectConfigurationsPassive defines model for UserEvent.Payload.151.Project.OldConnectConfigurations.Passive.
+type UserEventPayload151ProjectOldConnectConfigurationsPassive bool
 
-// UserEventPayload151 The payload of the event, if requested.
-type UserEventPayload151 struct {
+// UserEventPayload152 The payload of the event, if requested.
+type UserEventPayload152 struct {
 	ProjectId   string  `json:"projectId"`
 	ProjectName *string `json:"projectName,omitempty"`
 }
 
-// UserEventPayload152 The payload of the event, if requested.
-type UserEventPayload152 struct {
-	Action      UserEventPayload152Action `json:"action"`
+// UserEventPayload153 The payload of the event, if requested.
+type UserEventPayload153 struct {
+	Action      UserEventPayload153Action `json:"action"`
 	ProjectId   string                    `json:"projectId"`
 	ProjectName string                    `json:"projectName"`
 }
 
-// UserEventPayload152Action defines model for UserEvent.Payload.152.Action.
-type UserEventPayload152Action string
+// UserEventPayload153Action defines model for UserEvent.Payload.153.Action.
+type UserEventPayload153Action string
 
-// UserEventPayload153 The payload of the event, if requested.
-type UserEventPayload153 struct {
+// UserEventPayload154 The payload of the event, if requested.
+type UserEventPayload154 struct {
 	Next *struct {
 		DeploymentSources *[]interface{} `json:"deploymentSources,omitempty"`
 		GitSources        *[]interface{} `json:"gitSources,omitempty"`
@@ -11338,50 +11381,50 @@ type UserEventPayload153 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload154 The payload of the event, if requested.
-type UserEventPayload154 struct {
-	BuildQueueConfiguration      *UserEventPayload154BuildQueueConfiguration     `json:"buildQueueConfiguration,omitempty"`
-	ElasticConcurrencyEnabled    UserEventPayload154ElasticConcurrencyEnabled    `json:"elasticConcurrencyEnabled"`
-	OldBuildQueueConfiguration   *UserEventPayload154OldBuildQueueConfiguration  `json:"oldBuildQueueConfiguration,omitempty"`
-	OldElasticConcurrencyEnabled UserEventPayload154OldElasticConcurrencyEnabled `json:"oldElasticConcurrencyEnabled"`
+// UserEventPayload155 The payload of the event, if requested.
+type UserEventPayload155 struct {
+	BuildQueueConfiguration      *UserEventPayload155BuildQueueConfiguration     `json:"buildQueueConfiguration,omitempty"`
+	ElasticConcurrencyEnabled    UserEventPayload155ElasticConcurrencyEnabled    `json:"elasticConcurrencyEnabled"`
+	OldBuildQueueConfiguration   *UserEventPayload155OldBuildQueueConfiguration  `json:"oldBuildQueueConfiguration,omitempty"`
+	OldElasticConcurrencyEnabled UserEventPayload155OldElasticConcurrencyEnabled `json:"oldElasticConcurrencyEnabled"`
 	ProjectId                    string                                          `json:"projectId"`
 	ProjectName                  string                                          `json:"projectName"`
 }
 
-// UserEventPayload154BuildQueueConfiguration defines model for UserEvent.Payload.154.BuildQueueConfiguration.
-type UserEventPayload154BuildQueueConfiguration string
+// UserEventPayload155BuildQueueConfiguration defines model for UserEvent.Payload.155.BuildQueueConfiguration.
+type UserEventPayload155BuildQueueConfiguration string
 
-// UserEventPayload154ElasticConcurrencyEnabled defines model for UserEvent.Payload.154.ElasticConcurrencyEnabled.
-type UserEventPayload154ElasticConcurrencyEnabled bool
+// UserEventPayload155ElasticConcurrencyEnabled defines model for UserEvent.Payload.155.ElasticConcurrencyEnabled.
+type UserEventPayload155ElasticConcurrencyEnabled bool
 
-// UserEventPayload154OldBuildQueueConfiguration defines model for UserEvent.Payload.154.OldBuildQueueConfiguration.
-type UserEventPayload154OldBuildQueueConfiguration string
+// UserEventPayload155OldBuildQueueConfiguration defines model for UserEvent.Payload.155.OldBuildQueueConfiguration.
+type UserEventPayload155OldBuildQueueConfiguration string
 
-// UserEventPayload154OldElasticConcurrencyEnabled defines model for UserEvent.Payload.154.OldElasticConcurrencyEnabled.
-type UserEventPayload154OldElasticConcurrencyEnabled bool
+// UserEventPayload155OldElasticConcurrencyEnabled defines model for UserEvent.Payload.155.OldElasticConcurrencyEnabled.
+type UserEventPayload155OldElasticConcurrencyEnabled bool
 
-// UserEventPayload155 The payload of the event, if requested.
-type UserEventPayload155 struct {
-	AutoAssignCustomDomains UserEventPayload155AutoAssignCustomDomains `json:"autoAssignCustomDomains"`
+// UserEventPayload156 The payload of the event, if requested.
+type UserEventPayload156 struct {
+	AutoAssignCustomDomains UserEventPayload156AutoAssignCustomDomains `json:"autoAssignCustomDomains"`
 	ProjectId               string                                     `json:"projectId"`
 	ProjectName             string                                     `json:"projectName"`
 }
 
-// UserEventPayload155AutoAssignCustomDomains defines model for UserEvent.Payload.155.AutoAssignCustomDomains.
-type UserEventPayload155AutoAssignCustomDomains bool
+// UserEventPayload156AutoAssignCustomDomains defines model for UserEvent.Payload.156.AutoAssignCustomDomains.
+type UserEventPayload156AutoAssignCustomDomains bool
 
-// UserEventPayload156 The payload of the event, if requested.
-type UserEventPayload156 struct {
-	PreviewDeploymentsEnabled UserEventPayload156PreviewDeploymentsEnabled `json:"previewDeploymentsEnabled"`
+// UserEventPayload157 The payload of the event, if requested.
+type UserEventPayload157 struct {
+	PreviewDeploymentsEnabled UserEventPayload157PreviewDeploymentsEnabled `json:"previewDeploymentsEnabled"`
 	ProjectId                 string                                       `json:"projectId"`
 	ProjectName               string                                       `json:"projectName"`
 }
 
-// UserEventPayload156PreviewDeploymentsEnabled defines model for UserEvent.Payload.156.PreviewDeploymentsEnabled.
-type UserEventPayload156PreviewDeploymentsEnabled bool
+// UserEventPayload157PreviewDeploymentsEnabled defines model for UserEvent.Payload.157.PreviewDeploymentsEnabled.
+type UserEventPayload157PreviewDeploymentsEnabled bool
 
-// UserEventPayload157 The payload of the event, if requested.
-type UserEventPayload157 struct {
+// UserEventPayload158 The payload of the event, if requested.
+type UserEventPayload158 struct {
 	CustomEnvironmentId   string `json:"customEnvironmentId"`
 	CustomEnvironmentSlug string `json:"customEnvironmentSlug"`
 	Next                  struct {
@@ -11390,7 +11433,7 @@ type UserEventPayload157 struct {
 			Pattern string `json:"pattern"`
 
 			// Type The type of matching to perform
-			Type UserEventPayload157NextBranchMatcherType `json:"type"`
+			Type UserEventPayload158NextBranchMatcherType `json:"type"`
 		} `json:"branchMatcher,omitempty"`
 	} `json:"next"`
 	Previous struct {
@@ -11399,38 +11442,26 @@ type UserEventPayload157 struct {
 			Pattern string `json:"pattern"`
 
 			// Type The type of matching to perform
-			Type UserEventPayload157PreviousBranchMatcherType `json:"type"`
+			Type UserEventPayload158PreviousBranchMatcherType `json:"type"`
 		} `json:"branchMatcher,omitempty"`
 	} `json:"previous"`
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload157NextBranchMatcherType The type of matching to perform
-type UserEventPayload157NextBranchMatcherType string
+// UserEventPayload158NextBranchMatcherType The type of matching to perform
+type UserEventPayload158NextBranchMatcherType string
 
-// UserEventPayload157PreviousBranchMatcherType The type of matching to perform
-type UserEventPayload157PreviousBranchMatcherType string
-
-// UserEventPayload158 The payload of the event, if requested.
-type UserEventPayload158 struct {
-	CustomEnvironmentId      string                                      `json:"customEnvironmentId"`
-	CustomEnvironmentSlug    string                                      `json:"customEnvironmentSlug"`
-	EnableSchedulesByDefault UserEventPayload158EnableSchedulesByDefault `json:"enableSchedulesByDefault"`
-	ProjectId                string                                      `json:"projectId"`
-	ProjectName              string                                      `json:"projectName"`
-}
-
-// UserEventPayload158EnableSchedulesByDefault defines model for UserEvent.Payload.158.EnableSchedulesByDefault.
-type UserEventPayload158EnableSchedulesByDefault bool
+// UserEventPayload158PreviousBranchMatcherType The type of matching to perform
+type UserEventPayload158PreviousBranchMatcherType string
 
 // UserEventPayload159 The payload of the event, if requested.
 type UserEventPayload159 struct {
-	CustomEnvironmentId      string                                       `json:"customEnvironmentId"`
-	CustomEnvironmentSlug    string                                       `json:"customEnvironmentSlug"`
-	EnableSchedulesByDefault *UserEventPayload159EnableSchedulesByDefault `json:"enableSchedulesByDefault,omitempty"`
-	ProjectId                string                                       `json:"projectId"`
-	ProjectName              string                                       `json:"projectName"`
+	CustomEnvironmentId      string                                      `json:"customEnvironmentId"`
+	CustomEnvironmentSlug    string                                      `json:"customEnvironmentSlug"`
+	EnableSchedulesByDefault UserEventPayload159EnableSchedulesByDefault `json:"enableSchedulesByDefault"`
+	ProjectId                string                                      `json:"projectId"`
+	ProjectName              string                                      `json:"projectName"`
 }
 
 // UserEventPayload159EnableSchedulesByDefault defines model for UserEvent.Payload.159.EnableSchedulesByDefault.
@@ -11438,35 +11469,47 @@ type UserEventPayload159EnableSchedulesByDefault bool
 
 // UserEventPayload160 The payload of the event, if requested.
 type UserEventPayload160 struct {
+	CustomEnvironmentId      string                                       `json:"customEnvironmentId"`
+	CustomEnvironmentSlug    string                                       `json:"customEnvironmentSlug"`
+	EnableSchedulesByDefault *UserEventPayload160EnableSchedulesByDefault `json:"enableSchedulesByDefault,omitempty"`
+	ProjectId                string                                       `json:"projectId"`
+	ProjectName              string                                       `json:"projectName"`
+}
+
+// UserEventPayload160EnableSchedulesByDefault defines model for UserEvent.Payload.160.EnableSchedulesByDefault.
+type UserEventPayload160EnableSchedulesByDefault bool
+
+// UserEventPayload161 The payload of the event, if requested.
+type UserEventPayload161 struct {
 	CustomEnvironmentId   string `json:"customEnvironmentId"`
 	CustomEnvironmentSlug string `json:"customEnvironmentSlug"`
 	ProjectId             string `json:"projectId"`
 	ProjectName           string `json:"projectName"`
 }
 
-// UserEventPayload161 The payload of the event, if requested.
-type UserEventPayload161 struct {
-	ProjectId string `json:"projectId"`
-}
-
 // UserEventPayload162 The payload of the event, if requested.
 type UserEventPayload162 struct {
-	ExpiresAt float32 `json:"expiresAt"`
-	ProjectId string  `json:"projectId"`
+	ProjectId string `json:"projectId"`
 }
 
 // UserEventPayload163 The payload of the event, if requested.
 type UserEventPayload163 struct {
-	EnableFunctionsBeta UserEventPayload163EnableFunctionsBeta `json:"enableFunctionsBeta"`
+	ExpiresAt float32 `json:"expiresAt"`
+	ProjectId string  `json:"projectId"`
+}
+
+// UserEventPayload164 The payload of the event, if requested.
+type UserEventPayload164 struct {
+	EnableFunctionsBeta UserEventPayload164EnableFunctionsBeta `json:"enableFunctionsBeta"`
 	ProjectId           string                                 `json:"projectId"`
 	ProjectName         *string                                `json:"projectName,omitempty"`
 }
 
-// UserEventPayload163EnableFunctionsBeta defines model for UserEvent.Payload.163.EnableFunctionsBeta.
-type UserEventPayload163EnableFunctionsBeta bool
+// UserEventPayload164EnableFunctionsBeta defines model for UserEvent.Payload.164.EnableFunctionsBeta.
+type UserEventPayload164EnableFunctionsBeta bool
 
-// UserEventPayload164 The payload of the event, if requested.
-type UserEventPayload164 struct {
+// UserEventPayload165 The payload of the event, if requested.
+type UserEventPayload165 struct {
 	Next struct {
 		FunctionDefaultTimeout float32 `json:"functionDefaultTimeout"`
 	} `json:"next"`
@@ -11477,8 +11520,8 @@ type UserEventPayload164 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload165 The payload of the event, if requested.
-type UserEventPayload165 struct {
+// UserEventPayload166 The payload of the event, if requested.
+type UserEventPayload166 struct {
 	Next struct {
 		FunctionDefaultMemoryType string `json:"functionDefaultMemoryType"`
 	} `json:"next"`
@@ -11489,8 +11532,8 @@ type UserEventPayload165 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload166 The payload of the event, if requested.
-type UserEventPayload166 struct {
+// UserEventPayload167 The payload of the event, if requested.
+type UserEventPayload167 struct {
 	Next struct {
 		FunctionDefaultRegions []string `json:"functionDefaultRegions"`
 	} `json:"next"`
@@ -11501,47 +11544,47 @@ type UserEventPayload166 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload167 The payload of the event, if requested.
-type UserEventPayload167 struct {
+// UserEventPayload168 The payload of the event, if requested.
+type UserEventPayload168 struct {
 	Next struct {
-		FunctionZeroConfigFailover UserEventPayload167NextFunctionZeroConfigFailover `json:"functionZeroConfigFailover"`
+		FunctionZeroConfigFailover UserEventPayload168NextFunctionZeroConfigFailover `json:"functionZeroConfigFailover"`
 	} `json:"next"`
 	Previous struct {
-		FunctionZeroConfigFailover *UserEventPayload167PreviousFunctionZeroConfigFailover `json:"functionZeroConfigFailover"`
+		FunctionZeroConfigFailover *UserEventPayload168PreviousFunctionZeroConfigFailover `json:"functionZeroConfigFailover"`
 	} `json:"previous"`
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload167NextFunctionZeroConfigFailover defines model for UserEvent.Payload.167.Next.FunctionZeroConfigFailover.
-type UserEventPayload167NextFunctionZeroConfigFailover bool
+// UserEventPayload168NextFunctionZeroConfigFailover defines model for UserEvent.Payload.168.Next.FunctionZeroConfigFailover.
+type UserEventPayload168NextFunctionZeroConfigFailover bool
 
-// UserEventPayload167PreviousFunctionZeroConfigFailover defines model for UserEvent.Payload.167.Previous.FunctionZeroConfigFailover.
-type UserEventPayload167PreviousFunctionZeroConfigFailover bool
+// UserEventPayload168PreviousFunctionZeroConfigFailover defines model for UserEvent.Payload.168.Previous.FunctionZeroConfigFailover.
+type UserEventPayload168PreviousFunctionZeroConfigFailover bool
 
-// UserEventPayload168 The payload of the event, if requested.
-type UserEventPayload168 struct {
+// UserEventPayload169 The payload of the event, if requested.
+type UserEventPayload169 struct {
 	PreviewDeploymentSuffix *string `json:"previewDeploymentSuffix"`
 	ProjectId               string  `json:"projectId"`
 	ProjectName             string  `json:"projectName"`
 }
 
-// UserEventPayload169 The payload of the event, if requested.
-type UserEventPayload169 struct {
+// UserEventPayload170 The payload of the event, if requested.
+type UserEventPayload170 struct {
 	NewProjectName string `json:"newProjectName"`
 	ProjectId      string `json:"projectId"`
 	ProjectName    string `json:"projectName"`
 }
 
-// UserEventPayload170 The payload of the event, if requested.
-type UserEventPayload170 struct {
+// UserEventPayload171 The payload of the event, if requested.
+type UserEventPayload171 struct {
 	Next struct {
-		GitProvider       UserEventPayload170NextGitProvider `json:"gitProvider"`
+		GitProvider       UserEventPayload171NextGitProvider `json:"gitProvider"`
 		GitRepoId         string                             `json:"gitRepoId"`
 		GitRepositoryName string                             `json:"gitRepositoryName"`
 	} `json:"next"`
 	Previous *struct {
-		GitProvider       UserEventPayload170PreviousGitProvider `json:"gitProvider"`
+		GitProvider       UserEventPayload171PreviousGitProvider `json:"gitProvider"`
 		GitRepoId         string                                 `json:"gitRepoId"`
 		GitRepositoryName string                                 `json:"gitRepositoryName"`
 	} `json:"previous,omitempty"`
@@ -11549,77 +11592,69 @@ type UserEventPayload170 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload170NextGitProvider defines model for UserEvent.Payload.170.Next.GitProvider.
-type UserEventPayload170NextGitProvider string
+// UserEventPayload171NextGitProvider defines model for UserEvent.Payload.171.Next.GitProvider.
+type UserEventPayload171NextGitProvider string
 
-// UserEventPayload170PreviousGitProvider defines model for UserEvent.Payload.170.Previous.GitProvider.
-type UserEventPayload170PreviousGitProvider string
+// UserEventPayload171PreviousGitProvider defines model for UserEvent.Payload.171.Previous.GitProvider.
+type UserEventPayload171PreviousGitProvider string
 
-// UserEventPayload171 The payload of the event, if requested.
-type UserEventPayload171 struct {
-	GitProvider       UserEventPayload171GitProvider `json:"gitProvider"`
+// UserEventPayload172 The payload of the event, if requested.
+type UserEventPayload172 struct {
+	GitProvider       UserEventPayload172GitProvider `json:"gitProvider"`
 	GitRepoId         string                         `json:"gitRepoId"`
 	GitRepositoryName string                         `json:"gitRepositoryName"`
 	ProjectId         string                         `json:"projectId"`
 	ProjectName       string                         `json:"projectName"`
 }
 
-// UserEventPayload171GitProvider defines model for UserEvent.Payload.171.GitProvider.
-type UserEventPayload171GitProvider string
+// UserEventPayload172GitProvider defines model for UserEvent.Payload.172.GitProvider.
+type UserEventPayload172GitProvider string
 
-// UserEventPayload172 The payload of the event, if requested.
-type UserEventPayload172 struct {
-	OnPullRequest UserEventPayload172OnPullRequest `json:"onPullRequest"`
+// UserEventPayload173 The payload of the event, if requested.
+type UserEventPayload173 struct {
+	OnPullRequest UserEventPayload173OnPullRequest `json:"onPullRequest"`
 	ProjectId     string                           `json:"projectId"`
 	ProjectName   string                           `json:"projectName"`
 }
 
-// UserEventPayload172OnPullRequest defines model for UserEvent.Payload.172.OnPullRequest.
-type UserEventPayload172OnPullRequest bool
+// UserEventPayload173OnPullRequest defines model for UserEvent.Payload.173.OnPullRequest.
+type UserEventPayload173OnPullRequest bool
 
-// UserEventPayload173 The payload of the event, if requested.
-type UserEventPayload173 struct {
-	OnCommit    UserEventPayload173OnCommit `json:"onCommit"`
+// UserEventPayload174 The payload of the event, if requested.
+type UserEventPayload174 struct {
+	OnCommit    UserEventPayload174OnCommit `json:"onCommit"`
 	ProjectId   string                      `json:"projectId"`
 	ProjectName string                      `json:"projectName"`
 }
 
-// UserEventPayload173OnCommit defines model for UserEvent.Payload.173.OnCommit.
-type UserEventPayload173OnCommit bool
+// UserEventPayload174OnCommit defines model for UserEvent.Payload.174.OnCommit.
+type UserEventPayload174OnCommit bool
 
-// UserEventPayload174 The payload of the event, if requested.
-type UserEventPayload174 struct {
-	DisableRepositoryDispatchEvents UserEventPayload174DisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents"`
+// UserEventPayload175 The payload of the event, if requested.
+type UserEventPayload175 struct {
+	DisableRepositoryDispatchEvents UserEventPayload175DisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents"`
 	ProjectId                       string                                             `json:"projectId"`
 	ProjectName                     string                                             `json:"projectName"`
 }
 
-// UserEventPayload174DisableRepositoryDispatchEvents defines model for UserEvent.Payload.174.DisableRepositoryDispatchEvents.
-type UserEventPayload174DisableRepositoryDispatchEvents bool
+// UserEventPayload175DisableRepositoryDispatchEvents defines model for UserEvent.Payload.175.DisableRepositoryDispatchEvents.
+type UserEventPayload175DisableRepositoryDispatchEvents bool
 
-// UserEventPayload175 The payload of the event, if requested.
-type UserEventPayload175 struct {
-	CreateDeployments UserEventPayload175CreateDeployments `json:"createDeployments"`
+// UserEventPayload176 The payload of the event, if requested.
+type UserEventPayload176 struct {
+	CreateDeployments UserEventPayload176CreateDeployments `json:"createDeployments"`
 	ProjectId         string                               `json:"projectId"`
 	ProjectName       string                               `json:"projectName"`
 }
 
-// UserEventPayload175CreateDeployments defines model for UserEvent.Payload.175.CreateDeployments.
-type UserEventPayload175CreateDeployments string
-
-// UserEventPayload176 The payload of the event, if requested.
-type UserEventPayload176 struct {
-	ProjectId              string                                     `json:"projectId"`
-	ProjectName            string                                     `json:"projectName"`
-	RequireVerifiedCommits *UserEventPayload176RequireVerifiedCommits `json:"requireVerifiedCommits"`
-}
-
-// UserEventPayload176RequireVerifiedCommits defines model for UserEvent.Payload.176.RequireVerifiedCommits.
-type UserEventPayload176RequireVerifiedCommits bool
+// UserEventPayload176CreateDeployments defines model for UserEvent.Payload.176.CreateDeployments.
+type UserEventPayload176CreateDeployments string
 
 // UserEventPayload177 The payload of the event, if requested.
 type UserEventPayload177 struct {
-	RequireVerifiedCommits UserEventPayload177RequireVerifiedCommits `json:"requireVerifiedCommits"`
+	ProjectId              string                                     `json:"projectId"`
+	ProjectName            string                                     `json:"projectName"`
+	RequireVerifiedCommits *UserEventPayload177RequireVerifiedCommits `json:"requireVerifiedCommits"`
 }
 
 // UserEventPayload177RequireVerifiedCommits defines model for UserEvent.Payload.177.RequireVerifiedCommits.
@@ -11627,50 +11662,58 @@ type UserEventPayload177RequireVerifiedCommits bool
 
 // UserEventPayload178 The payload of the event, if requested.
 type UserEventPayload178 struct {
-	DisableRepositoryDispatchEvents UserEventPayload178DisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents"`
+	RequireVerifiedCommits UserEventPayload178RequireVerifiedCommits `json:"requireVerifiedCommits"`
 }
 
-// UserEventPayload178DisableRepositoryDispatchEvents defines model for UserEvent.Payload.178.DisableRepositoryDispatchEvents.
-type UserEventPayload178DisableRepositoryDispatchEvents bool
+// UserEventPayload178RequireVerifiedCommits defines model for UserEvent.Payload.178.RequireVerifiedCommits.
+type UserEventPayload178RequireVerifiedCommits bool
 
 // UserEventPayload179 The payload of the event, if requested.
 type UserEventPayload179 struct {
-	GitCommitStatus UserEventPayload179GitCommitStatus `json:"gitCommitStatus"`
+	DisableRepositoryDispatchEvents UserEventPayload179DisableRepositoryDispatchEvents `json:"disableRepositoryDispatchEvents"`
+}
+
+// UserEventPayload179DisableRepositoryDispatchEvents defines model for UserEvent.Payload.179.DisableRepositoryDispatchEvents.
+type UserEventPayload179DisableRepositoryDispatchEvents bool
+
+// UserEventPayload180 The payload of the event, if requested.
+type UserEventPayload180 struct {
+	GitCommitStatus UserEventPayload180GitCommitStatus `json:"gitCommitStatus"`
 	ProjectId       string                             `json:"projectId"`
 	ProjectName     string                             `json:"projectName"`
 }
 
-// UserEventPayload179GitCommitStatus defines model for UserEvent.Payload.179.GitCommitStatus.
-type UserEventPayload179GitCommitStatus bool
+// UserEventPayload180GitCommitStatus defines model for UserEvent.Payload.180.GitCommitStatus.
+type UserEventPayload180GitCommitStatus bool
 
-// UserEventPayload180 The payload of the event, if requested.
-type UserEventPayload180 struct {
-	GitLFS      UserEventPayload180GitLFS `json:"gitLFS"`
+// UserEventPayload181 The payload of the event, if requested.
+type UserEventPayload181 struct {
+	GitLFS      UserEventPayload181GitLFS `json:"gitLFS"`
 	ProjectId   string                    `json:"projectId"`
 	ProjectName string                    `json:"projectName"`
 }
 
-// UserEventPayload180GitLFS defines model for UserEvent.Payload.180.GitLFS.
-type UserEventPayload180GitLFS bool
+// UserEventPayload181GitLFS defines model for UserEvent.Payload.181.GitLFS.
+type UserEventPayload181GitLFS bool
 
-// UserEventPayload181 The payload of the event, if requested.
-type UserEventPayload181 struct {
+// UserEventPayload182 The payload of the event, if requested.
+type UserEventPayload182 struct {
 	ConsolidatedGitCommitStatus *struct {
-		Enabled           UserEventPayload181ConsolidatedGitCommitStatusEnabled           `json:"enabled"`
-		PropagateFailures UserEventPayload181ConsolidatedGitCommitStatusPropagateFailures `json:"propagateFailures"`
+		Enabled           UserEventPayload182ConsolidatedGitCommitStatusEnabled           `json:"enabled"`
+		PropagateFailures UserEventPayload182ConsolidatedGitCommitStatusPropagateFailures `json:"propagateFailures"`
 	} `json:"consolidatedGitCommitStatus"`
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload181ConsolidatedGitCommitStatusEnabled defines model for UserEvent.Payload.181.ConsolidatedGitCommitStatus.Enabled.
-type UserEventPayload181ConsolidatedGitCommitStatusEnabled bool
+// UserEventPayload182ConsolidatedGitCommitStatusEnabled defines model for UserEvent.Payload.182.ConsolidatedGitCommitStatus.Enabled.
+type UserEventPayload182ConsolidatedGitCommitStatusEnabled bool
 
-// UserEventPayload181ConsolidatedGitCommitStatusPropagateFailures defines model for UserEvent.Payload.181.ConsolidatedGitCommitStatus.PropagateFailures.
-type UserEventPayload181ConsolidatedGitCommitStatusPropagateFailures bool
+// UserEventPayload182ConsolidatedGitCommitStatusPropagateFailures defines model for UserEvent.Payload.182.ConsolidatedGitCommitStatus.PropagateFailures.
+type UserEventPayload182ConsolidatedGitCommitStatusPropagateFailures bool
 
-// UserEventPayload182 The payload of the event, if requested.
-type UserEventPayload182 struct {
+// UserEventPayload183 The payload of the event, if requested.
+type UserEventPayload183 struct {
 	Next struct {
 		CommandForIgnoringBuildStep *string `json:"commandForIgnoringBuildStep,omitempty"`
 	} `json:"next"`
@@ -11681,8 +11724,8 @@ type UserEventPayload182 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload183 The payload of the event, if requested.
-type UserEventPayload183 struct {
+// UserEventPayload184 The payload of the event, if requested.
+type UserEventPayload184 struct {
 	ConfiguredBy       *string  `json:"configuredBy,omitempty"`
 	Domain             string   `json:"domain"`
 	GitBranch          *string  `json:"gitBranch"`
@@ -11693,8 +11736,8 @@ type UserEventPayload183 struct {
 	Target             string   `json:"target"`
 }
 
-// UserEventPayload184 The payload of the event, if requested.
-type UserEventPayload184 struct {
+// UserEventPayload185 The payload of the event, if requested.
+type UserEventPayload185 struct {
 	Domain             string   `json:"domain"`
 	ProjectId          string   `json:"projectId"`
 	ProjectName        string   `json:"projectName"`
@@ -11703,8 +11746,8 @@ type UserEventPayload184 struct {
 	Target             string   `json:"target"`
 }
 
-// UserEventPayload185 The payload of the event, if requested.
-type UserEventPayload185 struct {
+// UserEventPayload186 The payload of the event, if requested.
+type UserEventPayload186 struct {
 	Domain         string `json:"domain"`
 	NewProjectId   string `json:"newProjectId"`
 	NewProjectName string `json:"newProjectName"`
@@ -11712,8 +11755,8 @@ type UserEventPayload185 struct {
 	OldProjectName string `json:"oldProjectName"`
 }
 
-// UserEventPayload186 The payload of the event, if requested.
-type UserEventPayload186 struct {
+// UserEventPayload187 The payload of the event, if requested.
+type UserEventPayload187 struct {
 	Domain             string   `json:"domain"`
 	ProjectId          string   `json:"projectId"`
 	ProjectName        string   `json:"projectName"`
@@ -11721,13 +11764,13 @@ type UserEventPayload186 struct {
 	RedirectStatusCode *float32 `json:"redirectStatusCode,omitempty"`
 }
 
-// UserEventPayload187 The payload of the event, if requested.
-type UserEventPayload187 struct {
+// UserEventPayload188 The payload of the event, if requested.
+type UserEventPayload188 struct {
 	DirectoryType *string `json:"directoryType,omitempty"`
 	Projects      []struct {
 		MembershipCreatedAt float32                         `json:"membershipCreatedAt"`
 		ProjectId           string                          `json:"projectId"`
-		Role                UserEventPayload187ProjectsRole `json:"role"`
+		Role                UserEventPayload188ProjectsRole `json:"role"`
 	} `json:"projects"`
 	TeamMembership *struct {
 		Uid      string  `json:"uid"`
@@ -11735,11 +11778,11 @@ type UserEventPayload187 struct {
 	} `json:"teamMembership,omitempty"`
 }
 
-// UserEventPayload187ProjectsRole defines model for UserEvent.Payload.187.Projects.Role.
-type UserEventPayload187ProjectsRole string
+// UserEventPayload188ProjectsRole defines model for UserEvent.Payload.188.Projects.Role.
+type UserEventPayload188ProjectsRole string
 
-// UserEventPayload188 The payload of the event, if requested.
-type UserEventPayload188 struct {
+// UserEventPayload189 The payload of the event, if requested.
+type UserEventPayload189 struct {
 	ConfiguredBy     *string `json:"configuredBy,omitempty"`
 	Domain           string  `json:"domain"`
 	PrevConfiguredBy *string `json:"prevConfiguredBy,omitempty"`
@@ -11748,8 +11791,8 @@ type UserEventPayload188 struct {
 	Target           string  `json:"target"`
 }
 
-// UserEventPayload189 The payload of the event, if requested.
-type UserEventPayload189 struct {
+// UserEventPayload190 The payload of the event, if requested.
+type UserEventPayload190 struct {
 	NewProjectId        *string `json:"newProjectId,omitempty"`
 	NewProjectName      string  `json:"newProjectName"`
 	OriginAccountName   string  `json:"originAccountName"`
@@ -11758,16 +11801,16 @@ type UserEventPayload189 struct {
 	TransferId          *string `json:"transferId,omitempty"`
 }
 
-// UserEventPayload190 The payload of the event, if requested.
-type UserEventPayload190 struct {
+// UserEventPayload191 The payload of the event, if requested.
+type UserEventPayload191 struct {
 	DestinationAccountName *string `json:"destinationAccountName"`
 	PreviousProjectId      *string `json:"previousProjectId,omitempty"`
 	ProjectName            string  `json:"projectName"`
 	TransferId             *string `json:"transferId,omitempty"`
 }
 
-// UserEventPayload191 The payload of the event, if requested.
-type UserEventPayload191 struct {
+// UserEventPayload192 The payload of the event, if requested.
+type UserEventPayload192 struct {
 	DestinationAccountId   string  `json:"destinationAccountId"`
 	DestinationAccountName string  `json:"destinationAccountName"`
 	OriginAccountName      string  `json:"originAccountName"`
@@ -11776,8 +11819,8 @@ type UserEventPayload191 struct {
 	TransferId             *string `json:"transferId,omitempty"`
 }
 
-// UserEventPayload192 The payload of the event, if requested.
-type UserEventPayload192 struct {
+// UserEventPayload193 The payload of the event, if requested.
+type UserEventPayload193 struct {
 	DestinationAccountName string  `json:"destinationAccountName"`
 	NewProjectId           *string `json:"newProjectId,omitempty"`
 	NewProjectName         string  `json:"newProjectName"`
@@ -11786,15 +11829,15 @@ type UserEventPayload192 struct {
 	TransferId             *string `json:"transferId,omitempty"`
 }
 
-// UserEventPayload193 The payload of the event, if requested.
-type UserEventPayload193 struct {
+// UserEventPayload194 The payload of the event, if requested.
+type UserEventPayload194 struct {
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 	Source      string `json:"source"`
 }
 
-// UserEventPayload194 The payload of the event, if requested.
-type UserEventPayload194 struct {
+// UserEventPayload195 The payload of the event, if requested.
+type UserEventPayload195 struct {
 	OldOptionsAllowlist *struct {
 		Paths []struct {
 			Value string `json:"value"`
@@ -11809,130 +11852,130 @@ type UserEventPayload194 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload195 The payload of the event, if requested.
-type UserEventPayload195 struct {
-	OldPasswordProtection *UserEvent_Payload_195_OldPasswordProtection `json:"oldPasswordProtection"`
-	PasswordChanged       *UserEventPayload195PasswordChanged          `json:"passwordChanged,omitempty"`
-	PasswordProtection    *UserEvent_Payload_195_PasswordProtection    `json:"passwordProtection"`
+// UserEventPayload196 The payload of the event, if requested.
+type UserEventPayload196 struct {
+	OldPasswordProtection *UserEvent_Payload_196_OldPasswordProtection `json:"oldPasswordProtection"`
+	PasswordChanged       *UserEventPayload196PasswordChanged          `json:"passwordChanged,omitempty"`
+	PasswordProtection    *UserEvent_Payload_196_PasswordProtection    `json:"passwordProtection"`
 	ProjectId             *string                                      `json:"projectId,omitempty"`
 	ProjectName           *string                                      `json:"projectName,omitempty"`
 }
 
-// UserEventPayload195OldPasswordProtection0 defines model for UserEvent.Payload.195.OldPasswordProtection.0.
-type UserEventPayload195OldPasswordProtection0 struct {
-	DeploymentType UserEventPayload195OldPasswordProtection0DeploymentType `json:"deploymentType"`
+// UserEventPayload196OldPasswordProtection0 defines model for UserEvent.Payload.196.OldPasswordProtection.0.
+type UserEventPayload196OldPasswordProtection0 struct {
+	DeploymentType UserEventPayload196OldPasswordProtection0DeploymentType `json:"deploymentType"`
 }
 
-// UserEventPayload195OldPasswordProtection0DeploymentType defines model for UserEvent.Payload.195.OldPasswordProtection.0.DeploymentType.
-type UserEventPayload195OldPasswordProtection0DeploymentType string
+// UserEventPayload196OldPasswordProtection0DeploymentType defines model for UserEvent.Payload.196.OldPasswordProtection.0.DeploymentType.
+type UserEventPayload196OldPasswordProtection0DeploymentType string
 
-// UserEventPayload195OldPasswordProtection1 defines model for UserEvent.Payload.195.OldPasswordProtection.1.
-type UserEventPayload195OldPasswordProtection1 string
+// UserEventPayload196OldPasswordProtection1 defines model for UserEvent.Payload.196.OldPasswordProtection.1.
+type UserEventPayload196OldPasswordProtection1 string
 
-// UserEvent_Payload_195_OldPasswordProtection defines model for UserEvent.Payload.195.OldPasswordProtection.
-type UserEvent_Payload_195_OldPasswordProtection struct {
+// UserEvent_Payload_196_OldPasswordProtection defines model for UserEvent.Payload.196.OldPasswordProtection.
+type UserEvent_Payload_196_OldPasswordProtection struct {
 	union json.RawMessage
 }
 
-// UserEventPayload195PasswordChanged defines model for UserEvent.Payload.195.PasswordChanged.
-type UserEventPayload195PasswordChanged bool
+// UserEventPayload196PasswordChanged defines model for UserEvent.Payload.196.PasswordChanged.
+type UserEventPayload196PasswordChanged bool
 
-// UserEventPayload195PasswordProtection0 defines model for UserEvent.Payload.195.PasswordProtection.0.
-type UserEventPayload195PasswordProtection0 struct {
-	DeploymentType UserEventPayload195PasswordProtection0DeploymentType `json:"deploymentType"`
+// UserEventPayload196PasswordProtection0 defines model for UserEvent.Payload.196.PasswordProtection.0.
+type UserEventPayload196PasswordProtection0 struct {
+	DeploymentType UserEventPayload196PasswordProtection0DeploymentType `json:"deploymentType"`
 }
 
-// UserEventPayload195PasswordProtection0DeploymentType defines model for UserEvent.Payload.195.PasswordProtection.0.DeploymentType.
-type UserEventPayload195PasswordProtection0DeploymentType string
+// UserEventPayload196PasswordProtection0DeploymentType defines model for UserEvent.Payload.196.PasswordProtection.0.DeploymentType.
+type UserEventPayload196PasswordProtection0DeploymentType string
 
-// UserEventPayload195PasswordProtection1 defines model for UserEvent.Payload.195.PasswordProtection.1.
-type UserEventPayload195PasswordProtection1 string
+// UserEventPayload196PasswordProtection1 defines model for UserEvent.Payload.196.PasswordProtection.1.
+type UserEventPayload196PasswordProtection1 string
 
-// UserEvent_Payload_195_PasswordProtection defines model for UserEvent.Payload.195.PasswordProtection.
-type UserEvent_Payload_195_PasswordProtection struct {
+// UserEvent_Payload_196_PasswordProtection defines model for UserEvent.Payload.196.PasswordProtection.
+type UserEvent_Payload_196_PasswordProtection struct {
 	union json.RawMessage
 }
 
-// UserEventPayload196 The payload of the event, if requested.
-type UserEventPayload196 struct {
+// UserEventPayload197 The payload of the event, if requested.
+type UserEventPayload197 struct {
 	Next []struct {
 		// EnableBuilds Explicit opt-in; missing values are false.
-		EnableBuilds *UserEventPayload196NextEnableBuilds `json:"enableBuilds,omitempty"`
+		EnableBuilds *UserEventPayload197NextEnableBuilds `json:"enableBuilds,omitempty"`
 
 		// EnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
-		EnableFunctions *UserEventPayload196NextEnableFunctions `json:"enableFunctions,omitempty"`
-		EnvId           UserEvent_Payload_196_Next_EnvId        `json:"envId"`
+		EnableFunctions *UserEventPayload197NextEnableFunctions `json:"enableFunctions,omitempty"`
+		EnvId           UserEvent_Payload_197_Next_EnvId        `json:"envId"`
 		PerimeterId     string                                  `json:"perimeterId"`
 	} `json:"next"`
 	Previous []struct {
 		// EnableBuilds Explicit opt-in; missing values are false.
-		EnableBuilds *UserEventPayload196PreviousEnableBuilds `json:"enableBuilds,omitempty"`
+		EnableBuilds *UserEventPayload197PreviousEnableBuilds `json:"enableBuilds,omitempty"`
 
 		// EnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
-		EnableFunctions *UserEventPayload196PreviousEnableFunctions `json:"enableFunctions,omitempty"`
-		EnvId           UserEvent_Payload_196_Previous_EnvId        `json:"envId"`
+		EnableFunctions *UserEventPayload197PreviousEnableFunctions `json:"enableFunctions,omitempty"`
+		EnvId           UserEvent_Payload_197_Previous_EnvId        `json:"envId"`
 		PerimeterId     string                                      `json:"perimeterId"`
 	} `json:"previous"`
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload196NextEnableBuilds Explicit opt-in; missing values are false.
-type UserEventPayload196NextEnableBuilds bool
+// UserEventPayload197NextEnableBuilds Explicit opt-in; missing values are false.
+type UserEventPayload197NextEnableBuilds bool
 
-// UserEventPayload196NextEnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
-type UserEventPayload196NextEnableFunctions bool
+// UserEventPayload197NextEnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
+type UserEventPayload197NextEnableFunctions bool
 
-// UserEventPayload196NextEnvId0 defines model for UserEvent.Payload.196.Next.EnvId.0.
-type UserEventPayload196NextEnvId0 = string
+// UserEventPayload197NextEnvId0 defines model for UserEvent.Payload.197.Next.EnvId.0.
+type UserEventPayload197NextEnvId0 = string
 
-// UserEventPayload196NextEnvId1 defines model for UserEvent.Payload.196.Next.EnvId.1.
-type UserEventPayload196NextEnvId1 string
+// UserEventPayload197NextEnvId1 defines model for UserEvent.Payload.197.Next.EnvId.1.
+type UserEventPayload197NextEnvId1 string
 
-// UserEvent_Payload_196_Next_EnvId defines model for UserEvent.Payload.196.Next.EnvId.
-type UserEvent_Payload_196_Next_EnvId struct {
+// UserEvent_Payload_197_Next_EnvId defines model for UserEvent.Payload.197.Next.EnvId.
+type UserEvent_Payload_197_Next_EnvId struct {
 	union json.RawMessage
 }
 
-// UserEventPayload196PreviousEnableBuilds Explicit opt-in; missing values are false.
-type UserEventPayload196PreviousEnableBuilds bool
+// UserEventPayload197PreviousEnableBuilds Explicit opt-in; missing values are false.
+type UserEventPayload197PreviousEnableBuilds bool
 
-// UserEventPayload196PreviousEnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
-type UserEventPayload196PreviousEnableFunctions bool
+// UserEventPayload197PreviousEnableFunctions Explicit opt-in; missing values are false. Authorization does not enable a workload.
+type UserEventPayload197PreviousEnableFunctions bool
 
-// UserEventPayload196PreviousEnvId0 defines model for UserEvent.Payload.196.Previous.EnvId.0.
-type UserEventPayload196PreviousEnvId0 = string
+// UserEventPayload197PreviousEnvId0 defines model for UserEvent.Payload.197.Previous.EnvId.0.
+type UserEventPayload197PreviousEnvId0 = string
 
-// UserEventPayload196PreviousEnvId1 defines model for UserEvent.Payload.196.Previous.EnvId.1.
-type UserEventPayload196PreviousEnvId1 string
+// UserEventPayload197PreviousEnvId1 defines model for UserEvent.Payload.197.Previous.EnvId.1.
+type UserEventPayload197PreviousEnvId1 string
 
-// UserEvent_Payload_196_Previous_EnvId defines model for UserEvent.Payload.196.Previous.EnvId.
-type UserEvent_Payload_196_Previous_EnvId struct {
+// UserEvent_Payload_197_Previous_EnvId defines model for UserEvent.Payload.197.Previous.EnvId.
+type UserEvent_Payload_197_Previous_EnvId struct {
 	union json.RawMessage
 }
 
-// UserEventPayload197 The payload of the event, if requested.
-type UserEventPayload197 struct {
-	Consent     UserEventPayload197Consent `json:"consent"`
+// UserEventPayload198 The payload of the event, if requested.
+type UserEventPayload198 struct {
+	Consent     UserEventPayload198Consent `json:"consent"`
 	ProjectId   *string                    `json:"projectId,omitempty"`
 	ProjectName string                     `json:"projectName"`
 }
 
-// UserEventPayload197Consent defines model for UserEvent.Payload.197.Consent.
-type UserEventPayload197Consent string
-
-// UserEventPayload198 The payload of the event, if requested.
-type UserEventPayload198 struct {
-	ProjectId                  string                                        `json:"projectId"`
-	ProjectName                string                                        `json:"projectName"`
-	RemoveVercelRequestHeaders UserEventPayload198RemoveVercelRequestHeaders `json:"removeVercelRequestHeaders"`
-}
-
-// UserEventPayload198RemoveVercelRequestHeaders defines model for UserEvent.Payload.198.RemoveVercelRequestHeaders.
-type UserEventPayload198RemoveVercelRequestHeaders bool
+// UserEventPayload198Consent defines model for UserEvent.Payload.198.Consent.
+type UserEventPayload198Consent string
 
 // UserEventPayload199 The payload of the event, if requested.
 type UserEventPayload199 struct {
+	ProjectId                  string                                        `json:"projectId"`
+	ProjectName                string                                        `json:"projectName"`
+	RemoveVercelRequestHeaders UserEventPayload199RemoveVercelRequestHeaders `json:"removeVercelRequestHeaders"`
+}
+
+// UserEventPayload199RemoveVercelRequestHeaders defines model for UserEvent.Payload.199.RemoveVercelRequestHeaders.
+type UserEventPayload199RemoveVercelRequestHeaders bool
+
+// UserEventPayload200 The payload of the event, if requested.
+type UserEventPayload200 struct {
 	DeploymentId     string `json:"deploymentId"`
 	ProjectAccountId string `json:"projectAccountId"`
 	ProjectId        string `json:"projectId"`
@@ -11945,7 +11988,7 @@ type UserEventPayload199 struct {
 
 		// Description User-supplied explanation of why they rolled back the project. Limited to 250 characters.
 		Description string                                               `json:"description"`
-		Principal   *UserEvent_Payload_199_RollbackDescription_Principal `json:"principal,omitempty"`
+		Principal   *UserEvent_Payload_200_RollbackDescription_Principal `json:"principal,omitempty"`
 
 		// UserId The ID of the user who rolled back the project, when the principal was a user.
 		UserId *string `json:"userId,omitempty"`
@@ -11955,19 +11998,19 @@ type UserEventPayload199 struct {
 	} `json:"rollbackDescription,omitempty"`
 }
 
-// UserEventPayload199RollbackDescriptionPrincipal0 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload199RollbackDescriptionPrincipal0 struct {
+// UserEventPayload200RollbackDescriptionPrincipal0 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
+type UserEventPayload200RollbackDescriptionPrincipal0 struct {
 	Project struct {
 		Id string `json:"id"`
 	} `json:"project"`
-	Type UserEventPayload199RollbackDescriptionPrincipal0Type `json:"type"`
+	Type UserEventPayload200RollbackDescriptionPrincipal0Type `json:"type"`
 }
 
-// UserEventPayload199RollbackDescriptionPrincipal0Type defines model for UserEvent.Payload.199.RollbackDescription.Principal.0.Type.
-type UserEventPayload199RollbackDescriptionPrincipal0Type string
+// UserEventPayload200RollbackDescriptionPrincipal0Type defines model for UserEvent.Payload.200.RollbackDescription.Principal.0.Type.
+type UserEventPayload200RollbackDescriptionPrincipal0Type string
 
-// UserEventPayload199RollbackDescriptionPrincipal1 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload199RollbackDescriptionPrincipal1 struct {
+// UserEventPayload200RollbackDescriptionPrincipal1 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
+type UserEventPayload200RollbackDescriptionPrincipal1 struct {
 	App struct {
 		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
 		ClientId *string `json:"clientId,omitempty"`
@@ -11975,46 +12018,46 @@ type UserEventPayload199RollbackDescriptionPrincipal1 struct {
 		// Id The internal ID of the Vercel App backing this principal.
 		Id string `json:"id"`
 	} `json:"app"`
-	Type UserEventPayload199RollbackDescriptionPrincipal1Type `json:"type"`
+	Type UserEventPayload200RollbackDescriptionPrincipal1Type `json:"type"`
 }
 
-// UserEventPayload199RollbackDescriptionPrincipal1Type defines model for UserEvent.Payload.199.RollbackDescription.Principal.1.Type.
-type UserEventPayload199RollbackDescriptionPrincipal1Type string
+// UserEventPayload200RollbackDescriptionPrincipal1Type defines model for UserEvent.Payload.200.RollbackDescription.Principal.1.Type.
+type UserEventPayload200RollbackDescriptionPrincipal1Type string
 
-// UserEventPayload199RollbackDescriptionPrincipal2 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload199RollbackDescriptionPrincipal2 struct {
+// UserEventPayload200RollbackDescriptionPrincipal2 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
+type UserEventPayload200RollbackDescriptionPrincipal2 struct {
 	Integration struct {
 		ConfigurationId string `json:"configurationId"`
 		IntegrationId   string `json:"integrationId"`
 	} `json:"integration"`
-	Type UserEventPayload199RollbackDescriptionPrincipal2Type `json:"type"`
+	Type UserEventPayload200RollbackDescriptionPrincipal2Type `json:"type"`
 }
 
-// UserEventPayload199RollbackDescriptionPrincipal2Type defines model for UserEvent.Payload.199.RollbackDescription.Principal.2.Type.
-type UserEventPayload199RollbackDescriptionPrincipal2Type string
+// UserEventPayload200RollbackDescriptionPrincipal2Type defines model for UserEvent.Payload.200.RollbackDescription.Principal.2.Type.
+type UserEventPayload200RollbackDescriptionPrincipal2Type string
 
-// UserEventPayload199RollbackDescriptionPrincipal3 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload199RollbackDescriptionPrincipal3 struct {
-	Type UserEventPayload199RollbackDescriptionPrincipal3Type `json:"type"`
+// UserEventPayload200RollbackDescriptionPrincipal3 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
+type UserEventPayload200RollbackDescriptionPrincipal3 struct {
+	Type UserEventPayload200RollbackDescriptionPrincipal3Type `json:"type"`
 }
 
-// UserEventPayload199RollbackDescriptionPrincipal3Type defines model for UserEvent.Payload.199.RollbackDescription.Principal.3.Type.
-type UserEventPayload199RollbackDescriptionPrincipal3Type string
+// UserEventPayload200RollbackDescriptionPrincipal3Type defines model for UserEvent.Payload.200.RollbackDescription.Principal.3.Type.
+type UserEventPayload200RollbackDescriptionPrincipal3Type string
 
-// UserEventPayload199RollbackDescriptionPrincipal4 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
-type UserEventPayload199RollbackDescriptionPrincipal4 struct {
-	Type UserEventPayload199RollbackDescriptionPrincipal4Type `json:"type"`
+// UserEventPayload200RollbackDescriptionPrincipal4 The principal who rolled back the project. Absent on historical rollbacks where the principal was a user (in this case, see `userId`).
+type UserEventPayload200RollbackDescriptionPrincipal4 struct {
+	Type UserEventPayload200RollbackDescriptionPrincipal4Type `json:"type"`
 	User struct {
 		Id string `json:"id"`
 	} `json:"user"`
-	Via *UserEvent_Payload_199_RollbackDescription_Principal_4_Via `json:"via"`
+	Via *UserEvent_Payload_200_RollbackDescription_Principal_4_Via `json:"via"`
 }
 
-// UserEventPayload199RollbackDescriptionPrincipal4Type defines model for UserEvent.Payload.199.RollbackDescription.Principal.4.Type.
-type UserEventPayload199RollbackDescriptionPrincipal4Type string
+// UserEventPayload200RollbackDescriptionPrincipal4Type defines model for UserEvent.Payload.200.RollbackDescription.Principal.4.Type.
+type UserEventPayload200RollbackDescriptionPrincipal4Type string
 
-// UserEventPayload199RollbackDescriptionPrincipal4Via0 Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance — those live on `auth.token`, not on the principal.
-type UserEventPayload199RollbackDescriptionPrincipal4Via0 struct {
+// UserEventPayload200RollbackDescriptionPrincipal4Via0 Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance — those live on `auth.token`, not on the principal.
+type UserEventPayload200RollbackDescriptionPrincipal4Via0 struct {
 	App struct {
 		// ClientId The protocol-facing OAuth client ID. This may differ from {@link id} when Client ID Metadata Documents (CIMD) are used.
 		ClientId *string `json:"clientId,omitempty"`
@@ -12022,127 +12065,127 @@ type UserEventPayload199RollbackDescriptionPrincipal4Via0 struct {
 		// Id The internal ID of the Vercel App backing this principal.
 		Id string `json:"id"`
 	} `json:"app"`
-	Type UserEventPayload199RollbackDescriptionPrincipal4Via0Type `json:"type"`
+	Type UserEventPayload200RollbackDescriptionPrincipal4Via0Type `json:"type"`
 }
 
-// UserEventPayload199RollbackDescriptionPrincipal4Via0Type defines model for UserEvent.Payload.199.RollbackDescription.Principal.4.Via.0.Type.
-type UserEventPayload199RollbackDescriptionPrincipal4Via0Type string
+// UserEventPayload200RollbackDescriptionPrincipal4Via0Type defines model for UserEvent.Payload.200.RollbackDescription.Principal.4.Via.0.Type.
+type UserEventPayload200RollbackDescriptionPrincipal4Via0Type string
 
-// UserEventPayload199RollbackDescriptionPrincipal4Via1 Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance — those live on `auth.token`, not on the principal.
-type UserEventPayload199RollbackDescriptionPrincipal4Via1 struct {
+// UserEventPayload200RollbackDescriptionPrincipal4Via1 Set when a Vercel App or Integration acts on behalf of a {@link User}. Captures user-consented OAuth delegation that the ACL layer may inspect to evaluate scope restrictions. This is NOT for impersonation or token-exchange provenance — those live on `auth.token`, not on the principal.
+type UserEventPayload200RollbackDescriptionPrincipal4Via1 struct {
 	Integration struct {
 		ConfigurationId string `json:"configurationId"`
 		IntegrationId   string `json:"integrationId"`
 	} `json:"integration"`
-	Type UserEventPayload199RollbackDescriptionPrincipal4Via1Type `json:"type"`
+	Type UserEventPayload200RollbackDescriptionPrincipal4Via1Type `json:"type"`
 }
 
-// UserEventPayload199RollbackDescriptionPrincipal4Via1Type defines model for UserEvent.Payload.199.RollbackDescription.Principal.4.Via.1.Type.
-type UserEventPayload199RollbackDescriptionPrincipal4Via1Type string
+// UserEventPayload200RollbackDescriptionPrincipal4Via1Type defines model for UserEvent.Payload.200.RollbackDescription.Principal.4.Via.1.Type.
+type UserEventPayload200RollbackDescriptionPrincipal4Via1Type string
 
-// UserEvent_Payload_199_RollbackDescription_Principal_4_Via defines model for UserEvent.Payload.199.RollbackDescription.Principal.4.Via.
-type UserEvent_Payload_199_RollbackDescription_Principal_4_Via struct {
+// UserEvent_Payload_200_RollbackDescription_Principal_4_Via defines model for UserEvent.Payload.200.RollbackDescription.Principal.4.Via.
+type UserEvent_Payload_200_RollbackDescription_Principal_4_Via struct {
 	union json.RawMessage
 }
 
-// UserEvent_Payload_199_RollbackDescription_Principal defines model for UserEvent.Payload.199.RollbackDescription.Principal.
-type UserEvent_Payload_199_RollbackDescription_Principal struct {
+// UserEvent_Payload_200_RollbackDescription_Principal defines model for UserEvent.Payload.200.RollbackDescription.Principal.
+type UserEvent_Payload_200_RollbackDescription_Principal struct {
 	union json.RawMessage
 }
 
-// UserEventPayload200 The payload of the event, if requested.
-type UserEventPayload200 struct {
+// UserEventPayload201 The payload of the event, if requested.
+type UserEventPayload201 struct {
 	ProjectId          string  `json:"projectId"`
 	ProjectName        string  `json:"projectName"`
 	TargetDeploymentId *string `json:"targetDeploymentId,omitempty"`
 }
 
-// UserEventPayload201 The payload of the event, if requested.
-type UserEventPayload201 struct {
+// UserEventPayload202 The payload of the event, if requested.
+type UserEventPayload202 struct {
 	NewTargetPercentage *float32 `json:"newTargetPercentage,omitempty"`
 	ProjectId           string   `json:"projectId"`
 	ProjectName         string   `json:"projectName"`
 	TargetDeploymentId  *string  `json:"targetDeploymentId,omitempty"`
 }
 
-// UserEventPayload202 The payload of the event, if requested.
-type UserEventPayload202 struct {
+// UserEventPayload203 The payload of the event, if requested.
+type UserEventPayload203 struct {
 	FailoverRegions *[]string `json:"failoverRegions,omitempty"`
 	ProjectId       string    `json:"projectId"`
 	ProjectName     string    `json:"projectName"`
 	Region          *string   `json:"region,omitempty"`
 }
 
-// UserEventPayload203 The payload of the event, if requested.
-type UserEventPayload203 struct {
+// UserEventPayload204 The payload of the event, if requested.
+type UserEventPayload204 struct {
 	Next struct {
-		IssuerMode UserEventPayload203NextIssuerMode `json:"issuerMode"`
+		IssuerMode UserEventPayload204NextIssuerMode `json:"issuerMode"`
 	} `json:"next"`
 	Previous struct {
-		IssuerMode *UserEventPayload203PreviousIssuerMode `json:"issuerMode,omitempty"`
+		IssuerMode *UserEventPayload204PreviousIssuerMode `json:"issuerMode,omitempty"`
 	} `json:"previous"`
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload203NextIssuerMode defines model for UserEvent.Payload.203.Next.IssuerMode.
-type UserEventPayload203NextIssuerMode string
+// UserEventPayload204NextIssuerMode defines model for UserEvent.Payload.204.Next.IssuerMode.
+type UserEventPayload204NextIssuerMode string
 
-// UserEventPayload203PreviousIssuerMode defines model for UserEvent.Payload.203.Previous.IssuerMode.
-type UserEventPayload203PreviousIssuerMode string
+// UserEventPayload204PreviousIssuerMode defines model for UserEvent.Payload.204.Previous.IssuerMode.
+type UserEventPayload204PreviousIssuerMode string
 
-// UserEventPayload204 The payload of the event, if requested.
-type UserEventPayload204 struct {
-	CustomerSupportCodeVisibility UserEventPayload204CustomerSupportCodeVisibility `json:"customerSupportCodeVisibility"`
+// UserEventPayload205 The payload of the event, if requested.
+type UserEventPayload205 struct {
+	CustomerSupportCodeVisibility UserEventPayload205CustomerSupportCodeVisibility `json:"customerSupportCodeVisibility"`
 	ProjectId                     string                                           `json:"projectId"`
 	ProjectName                   string                                           `json:"projectName"`
 }
 
-// UserEventPayload204CustomerSupportCodeVisibility defines model for UserEvent.Payload.204.CustomerSupportCodeVisibility.
-type UserEventPayload204CustomerSupportCodeVisibility bool
+// UserEventPayload205CustomerSupportCodeVisibility defines model for UserEvent.Payload.205.CustomerSupportCodeVisibility.
+type UserEventPayload205CustomerSupportCodeVisibility bool
 
-// UserEventPayload205 The payload of the event, if requested.
-type UserEventPayload205 struct {
-	GitForkProtection UserEventPayload205GitForkProtection `json:"gitForkProtection"`
+// UserEventPayload206 The payload of the event, if requested.
+type UserEventPayload206 struct {
+	GitForkProtection UserEventPayload206GitForkProtection `json:"gitForkProtection"`
 	ProjectId         string                               `json:"projectId"`
 	ProjectName       string                               `json:"projectName"`
 }
 
-// UserEventPayload205GitForkProtection defines model for UserEvent.Payload.205.GitForkProtection.
-type UserEventPayload205GitForkProtection bool
-
-// UserEventPayload206 The payload of the event, if requested.
-type UserEventPayload206 struct {
-	ProjectId           string                                 `json:"projectId"`
-	ProjectName         string                                 `json:"projectName"`
-	ProtectedSourcemaps UserEventPayload206ProtectedSourcemaps `json:"protectedSourcemaps"`
-}
-
-// UserEventPayload206ProtectedSourcemaps defines model for UserEvent.Payload.206.ProtectedSourcemaps.
-type UserEventPayload206ProtectedSourcemaps bool
+// UserEventPayload206GitForkProtection defines model for UserEvent.Payload.206.GitForkProtection.
+type UserEventPayload206GitForkProtection bool
 
 // UserEventPayload207 The payload of the event, if requested.
 type UserEventPayload207 struct {
-	InheritDeploymentProtection UserEventPayload207InheritDeploymentProtection `json:"inheritDeploymentProtection"`
+	ProjectId           string                                 `json:"projectId"`
+	ProjectName         string                                 `json:"projectName"`
+	ProtectedSourcemaps UserEventPayload207ProtectedSourcemaps `json:"protectedSourcemaps"`
+}
+
+// UserEventPayload207ProtectedSourcemaps defines model for UserEvent.Payload.207.ProtectedSourcemaps.
+type UserEventPayload207ProtectedSourcemaps bool
+
+// UserEventPayload208 The payload of the event, if requested.
+type UserEventPayload208 struct {
+	InheritDeploymentProtection UserEventPayload208InheritDeploymentProtection `json:"inheritDeploymentProtection"`
 	ProjectId                   string                                         `json:"projectId"`
 	ProjectName                 string                                         `json:"projectName"`
 }
 
-// UserEventPayload207InheritDeploymentProtection defines model for UserEvent.Payload.207.InheritDeploymentProtection.
-type UserEventPayload207InheritDeploymentProtection bool
-
-// UserEventPayload208 The payload of the event, if requested.
-type UserEventPayload208 struct {
-	ProjectId    string                          `json:"projectId"`
-	ProjectName  string                          `json:"projectName"`
-	PublicSource UserEventPayload208PublicSource `json:"publicSource"`
-}
-
-// UserEventPayload208PublicSource defines model for UserEvent.Payload.208.PublicSource.
-type UserEventPayload208PublicSource bool
+// UserEventPayload208InheritDeploymentProtection defines model for UserEvent.Payload.208.InheritDeploymentProtection.
+type UserEventPayload208InheritDeploymentProtection bool
 
 // UserEventPayload209 The payload of the event, if requested.
 type UserEventPayload209 struct {
+	ProjectId    string                          `json:"projectId"`
+	ProjectName  string                          `json:"projectName"`
+	PublicSource UserEventPayload209PublicSource `json:"publicSource"`
+}
+
+// UserEventPayload209PublicSource defines model for UserEvent.Payload.209.PublicSource.
+type UserEventPayload209PublicSource bool
+
+// UserEventPayload210 The payload of the event, if requested.
+type UserEventPayload210 struct {
 	Next struct {
 		Expiration           *string `json:"expiration,omitempty"`
 		ExpirationCanceled   *string `json:"expirationCanceled,omitempty"`
@@ -12159,8 +12202,8 @@ type UserEventPayload209 struct {
 	ProjectName *string `json:"projectName,omitempty"`
 }
 
-// UserEventPayload210 The payload of the event, if requested.
-type UserEventPayload210 struct {
+// UserEventPayload211 The payload of the event, if requested.
+type UserEventPayload211 struct {
 	Next struct {
 		SkewProtectionBoundaryAt float32 `json:"skewProtectionBoundaryAt"`
 	} `json:"next"`
@@ -12171,8 +12214,8 @@ type UserEventPayload210 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload211 The payload of the event, if requested.
-type UserEventPayload211 struct {
+// UserEventPayload212 The payload of the event, if requested.
+type UserEventPayload212 struct {
 	Next struct {
 		SkewProtectionMaxAge float32 `json:"skewProtectionMaxAge"`
 	} `json:"next"`
@@ -12183,8 +12226,8 @@ type UserEventPayload211 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload212 The payload of the event, if requested.
-type UserEventPayload212 struct {
+// UserEventPayload213 The payload of the event, if requested.
+type UserEventPayload213 struct {
 	Next struct {
 		SkewProtectionAllowedDomains []string `json:"skewProtectionAllowedDomains"`
 	} `json:"next"`
@@ -12195,71 +12238,71 @@ type UserEventPayload212 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload213 The payload of the event, if requested.
-type UserEventPayload213 struct {
-	OldSsoProtection *UserEvent_Payload_213_OldSsoProtection `json:"oldSsoProtection"`
-	ProjectId        *string                                 `json:"projectId,omitempty"`
-	ProjectName      *string                                 `json:"projectName,omitempty"`
-	SsoProtection    *UserEvent_Payload_213_SsoProtection    `json:"ssoProtection"`
-}
-
-// UserEventPayload213OldSsoProtection0 defines model for UserEvent.Payload.213.OldSsoProtection.0.
-type UserEventPayload213OldSsoProtection0 struct {
-	April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload213OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-	Cve55182MigrationAppliedFrom                  *UserEventPayload213OldSsoProtection0Cve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-	DeploymentType                                UserEventPayload213OldSsoProtection0DeploymentType                                 `json:"deploymentType"`
-}
-
-// UserEventPayload213OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.213.OldSsoProtection.0.April2026SecurityIncidentMigrationAppliedFrom.
-type UserEventPayload213OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom string
-
-// UserEventPayload213OldSsoProtection0Cve55182MigrationAppliedFrom defines model for UserEvent.Payload.213.OldSsoProtection.0.Cve55182MigrationAppliedFrom.
-type UserEventPayload213OldSsoProtection0Cve55182MigrationAppliedFrom string
-
-// UserEventPayload213OldSsoProtection0DeploymentType defines model for UserEvent.Payload.213.OldSsoProtection.0.DeploymentType.
-type UserEventPayload213OldSsoProtection0DeploymentType string
-
-// UserEventPayload213OldSsoProtection1 defines model for UserEvent.Payload.213.OldSsoProtection.1.
-type UserEventPayload213OldSsoProtection1 string
-
-// UserEvent_Payload_213_OldSsoProtection defines model for UserEvent.Payload.213.OldSsoProtection.
-type UserEvent_Payload_213_OldSsoProtection struct {
-	union json.RawMessage
-}
-
-// UserEventPayload213SsoProtection0 defines model for UserEvent.Payload.213.SsoProtection.0.
-type UserEventPayload213SsoProtection0 struct {
-	April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload213SsoProtection0April2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-	Cve55182MigrationAppliedFrom                  *UserEventPayload213SsoProtection0Cve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-	DeploymentType                                UserEventPayload213SsoProtection0DeploymentType                                 `json:"deploymentType"`
-}
-
-// UserEventPayload213SsoProtection0April2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.213.SsoProtection.0.April2026SecurityIncidentMigrationAppliedFrom.
-type UserEventPayload213SsoProtection0April2026SecurityIncidentMigrationAppliedFrom string
-
-// UserEventPayload213SsoProtection0Cve55182MigrationAppliedFrom defines model for UserEvent.Payload.213.SsoProtection.0.Cve55182MigrationAppliedFrom.
-type UserEventPayload213SsoProtection0Cve55182MigrationAppliedFrom string
-
-// UserEventPayload213SsoProtection0DeploymentType defines model for UserEvent.Payload.213.SsoProtection.0.DeploymentType.
-type UserEventPayload213SsoProtection0DeploymentType string
-
-// UserEventPayload213SsoProtection1 defines model for UserEvent.Payload.213.SsoProtection.1.
-type UserEventPayload213SsoProtection1 string
-
-// UserEvent_Payload_213_SsoProtection defines model for UserEvent.Payload.213.SsoProtection.
-type UserEvent_Payload_213_SsoProtection struct {
-	union json.RawMessage
-}
-
 // UserEventPayload214 The payload of the event, if requested.
 type UserEventPayload214 struct {
+	OldSsoProtection *UserEvent_Payload_214_OldSsoProtection `json:"oldSsoProtection"`
+	ProjectId        *string                                 `json:"projectId,omitempty"`
+	ProjectName      *string                                 `json:"projectName,omitempty"`
+	SsoProtection    *UserEvent_Payload_214_SsoProtection    `json:"ssoProtection"`
+}
+
+// UserEventPayload214OldSsoProtection0 defines model for UserEvent.Payload.214.OldSsoProtection.0.
+type UserEventPayload214OldSsoProtection0 struct {
+	April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
+	Cve55182MigrationAppliedFrom                  *UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
+	DeploymentType                                UserEventPayload214OldSsoProtection0DeploymentType                                 `json:"deploymentType"`
+}
+
+// UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.214.OldSsoProtection.0.April2026SecurityIncidentMigrationAppliedFrom.
+type UserEventPayload214OldSsoProtection0April2026SecurityIncidentMigrationAppliedFrom string
+
+// UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom defines model for UserEvent.Payload.214.OldSsoProtection.0.Cve55182MigrationAppliedFrom.
+type UserEventPayload214OldSsoProtection0Cve55182MigrationAppliedFrom string
+
+// UserEventPayload214OldSsoProtection0DeploymentType defines model for UserEvent.Payload.214.OldSsoProtection.0.DeploymentType.
+type UserEventPayload214OldSsoProtection0DeploymentType string
+
+// UserEventPayload214OldSsoProtection1 defines model for UserEvent.Payload.214.OldSsoProtection.1.
+type UserEventPayload214OldSsoProtection1 string
+
+// UserEvent_Payload_214_OldSsoProtection defines model for UserEvent.Payload.214.OldSsoProtection.
+type UserEvent_Payload_214_OldSsoProtection struct {
+	union json.RawMessage
+}
+
+// UserEventPayload214SsoProtection0 defines model for UserEvent.Payload.214.SsoProtection.0.
+type UserEventPayload214SsoProtection0 struct {
+	April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload214SsoProtection0April2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
+	Cve55182MigrationAppliedFrom                  *UserEventPayload214SsoProtection0Cve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
+	DeploymentType                                UserEventPayload214SsoProtection0DeploymentType                                 `json:"deploymentType"`
+}
+
+// UserEventPayload214SsoProtection0April2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.214.SsoProtection.0.April2026SecurityIncidentMigrationAppliedFrom.
+type UserEventPayload214SsoProtection0April2026SecurityIncidentMigrationAppliedFrom string
+
+// UserEventPayload214SsoProtection0Cve55182MigrationAppliedFrom defines model for UserEvent.Payload.214.SsoProtection.0.Cve55182MigrationAppliedFrom.
+type UserEventPayload214SsoProtection0Cve55182MigrationAppliedFrom string
+
+// UserEventPayload214SsoProtection0DeploymentType defines model for UserEvent.Payload.214.SsoProtection.0.DeploymentType.
+type UserEventPayload214SsoProtection0DeploymentType string
+
+// UserEventPayload214SsoProtection1 defines model for UserEvent.Payload.214.SsoProtection.1.
+type UserEventPayload214SsoProtection1 string
+
+// UserEvent_Payload_214_SsoProtection defines model for UserEvent.Payload.214.SsoProtection.
+type UserEvent_Payload_214_SsoProtection struct {
+	union json.RawMessage
+}
+
+// UserEventPayload215 The payload of the event, if requested.
+type UserEventPayload215 struct {
 	Next struct {
 		Project struct {
 			Id        *string `json:"id,omitempty"`
 			StaticIps struct {
 				BuildRegion *string                                        `json:"buildRegion,omitempty"`
-				Builds      *UserEventPayload214NextProjectStaticIpsBuilds `json:"builds,omitempty"`
-				Enabled     UserEventPayload214NextProjectStaticIpsEnabled `json:"enabled"`
+				Builds      *UserEventPayload215NextProjectStaticIpsBuilds `json:"builds,omitempty"`
+				Enabled     UserEventPayload215NextProjectStaticIpsEnabled `json:"enabled"`
 				Regions     *[]string                                      `json:"regions,omitempty"`
 			} `json:"staticIps"`
 		} `json:"project"`
@@ -12269,8 +12312,8 @@ type UserEventPayload214 struct {
 			Id        *string `json:"id,omitempty"`
 			StaticIps struct {
 				BuildRegion *string                                            `json:"buildRegion,omitempty"`
-				Builds      *UserEventPayload214PreviousProjectStaticIpsBuilds `json:"builds,omitempty"`
-				Enabled     UserEventPayload214PreviousProjectStaticIpsEnabled `json:"enabled"`
+				Builds      *UserEventPayload215PreviousProjectStaticIpsBuilds `json:"builds,omitempty"`
+				Enabled     UserEventPayload215PreviousProjectStaticIpsEnabled `json:"enabled"`
 				Regions     *[]string                                          `json:"regions,omitempty"`
 			} `json:"staticIps"`
 		} `json:"project"`
@@ -12279,42 +12322,42 @@ type UserEventPayload214 struct {
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload214NextProjectStaticIpsBuilds defines model for UserEvent.Payload.214.Next.Project.StaticIps.Builds.
-type UserEventPayload214NextProjectStaticIpsBuilds bool
+// UserEventPayload215NextProjectStaticIpsBuilds defines model for UserEvent.Payload.215.Next.Project.StaticIps.Builds.
+type UserEventPayload215NextProjectStaticIpsBuilds bool
 
-// UserEventPayload214NextProjectStaticIpsEnabled defines model for UserEvent.Payload.214.Next.Project.StaticIps.Enabled.
-type UserEventPayload214NextProjectStaticIpsEnabled bool
+// UserEventPayload215NextProjectStaticIpsEnabled defines model for UserEvent.Payload.215.Next.Project.StaticIps.Enabled.
+type UserEventPayload215NextProjectStaticIpsEnabled bool
 
-// UserEventPayload214PreviousProjectStaticIpsBuilds defines model for UserEvent.Payload.214.Previous.Project.StaticIps.Builds.
-type UserEventPayload214PreviousProjectStaticIpsBuilds bool
+// UserEventPayload215PreviousProjectStaticIpsBuilds defines model for UserEvent.Payload.215.Previous.Project.StaticIps.Builds.
+type UserEventPayload215PreviousProjectStaticIpsBuilds bool
 
-// UserEventPayload214PreviousProjectStaticIpsEnabled defines model for UserEvent.Payload.214.Previous.Project.StaticIps.Enabled.
-type UserEventPayload214PreviousProjectStaticIpsEnabled bool
-
-// UserEventPayload215 The payload of the event, if requested.
-type UserEventPayload215 struct {
-	AddedAddresses   *[]string                         `json:"addedAddresses,omitempty"`
-	OldTrustedIps    *UserEventPayload215OldTrustedIps `json:"oldTrustedIps,omitempty"`
-	ProjectId        string                            `json:"projectId"`
-	ProjectName      string                            `json:"projectName"`
-	RemovedAddresses *[]string                         `json:"removedAddresses,omitempty"`
-	TrustedIps       *UserEventPayload215TrustedIps    `json:"trustedIps,omitempty"`
-}
-
-// UserEventPayload215OldTrustedIps defines model for UserEvent.Payload.215.OldTrustedIps.
-type UserEventPayload215OldTrustedIps string
-
-// UserEventPayload215TrustedIps defines model for UserEvent.Payload.215.TrustedIps.
-type UserEventPayload215TrustedIps string
+// UserEventPayload215PreviousProjectStaticIpsEnabled defines model for UserEvent.Payload.215.Previous.Project.StaticIps.Enabled.
+type UserEventPayload215PreviousProjectStaticIpsEnabled bool
 
 // UserEventPayload216 The payload of the event, if requested.
 type UserEventPayload216 struct {
+	AddedAddresses   *[]string                         `json:"addedAddresses,omitempty"`
+	OldTrustedIps    *UserEventPayload216OldTrustedIps `json:"oldTrustedIps,omitempty"`
+	ProjectId        string                            `json:"projectId"`
+	ProjectName      string                            `json:"projectName"`
+	RemovedAddresses *[]string                         `json:"removedAddresses,omitempty"`
+	TrustedIps       *UserEventPayload216TrustedIps    `json:"trustedIps,omitempty"`
+}
+
+// UserEventPayload216OldTrustedIps defines model for UserEvent.Payload.216.OldTrustedIps.
+type UserEventPayload216OldTrustedIps string
+
+// UserEventPayload216TrustedIps defines model for UserEvent.Payload.216.TrustedIps.
+type UserEventPayload216TrustedIps string
+
+// UserEventPayload217 The payload of the event, if requested.
+type UserEventPayload217 struct {
 	AddedProjects []struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"addedProjects"`
 	AddedProviders               []string                                         `json:"addedProviders"`
-	EnableVercelCiSameRepository *UserEventPayload216EnableVercelCiSameRepository `json:"enableVercelCiSameRepository,omitempty"`
+	EnableVercelCiSameRepository *UserEventPayload217EnableVercelCiSameRepository `json:"enableVercelCiSameRepository,omitempty"`
 	ProjectId                    string                                           `json:"projectId"`
 	ProjectName                  string                                           `json:"projectName"`
 	RemovedProjects              []struct {
@@ -12324,98 +12367,98 @@ type UserEventPayload216 struct {
 	RemovedProviders []string `json:"removedProviders"`
 }
 
-// UserEventPayload216EnableVercelCiSameRepository defines model for UserEvent.Payload.216.EnableVercelCiSameRepository.
-type UserEventPayload216EnableVercelCiSameRepository bool
+// UserEventPayload217EnableVercelCiSameRepository defines model for UserEvent.Payload.217.EnableVercelCiSameRepository.
+type UserEventPayload217EnableVercelCiSameRepository bool
 
-// UserEventPayload217 The payload of the event, if requested.
-type UserEventPayload217 struct {
+// UserEventPayload218 The payload of the event, if requested.
+type UserEventPayload218 struct {
 	Alias       string  `json:"alias"`
 	ProjectId   *string `json:"projectId,omitempty"`
 	SandboxId   *string `json:"sandboxId,omitempty"`
 	SandboxName string  `json:"sandboxName"`
 }
 
-// UserEventPayload218 The payload of the event, if requested.
-type UserEventPayload218 struct {
+// UserEventPayload219 The payload of the event, if requested.
+type UserEventPayload219 struct {
 	Instances float32 `json:"instances"`
 	Url       string  `json:"url"`
 }
 
-// UserEventPayload219 The payload of the event, if requested.
-type UserEventPayload219 struct {
-	Email    string                      `json:"email"`
-	Verified UserEventPayload219Verified `json:"verified"`
-}
-
-// UserEventPayload219Verified defines model for UserEvent.Payload.219.Verified.
-type UserEventPayload219Verified bool
-
 // UserEventPayload220 The payload of the event, if requested.
 type UserEventPayload220 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload220ActorType `json:"actorType"`
-	Email     string                       `json:"email"`
-	Verified  UserEventPayload220Verified  `json:"verified"`
+	Email    string                      `json:"email"`
+	Verified UserEventPayload220Verified `json:"verified"`
 }
-
-// UserEventPayload220ActorType defines model for UserEvent.Payload.220.ActorType.
-type UserEventPayload220ActorType string
 
 // UserEventPayload220Verified defines model for UserEvent.Payload.220.Verified.
 type UserEventPayload220Verified bool
 
 // UserEventPayload221 The payload of the event, if requested.
 type UserEventPayload221 struct {
-	Email string `json:"email"`
+	// ActorId Okta user id.
+	ActorId   string                       `json:"actorId"`
+	ActorName *string                      `json:"actorName,omitempty"`
+	ActorType UserEventPayload221ActorType `json:"actorType"`
+	Email     string                       `json:"email"`
+	Verified  UserEventPayload221Verified  `json:"verified"`
 }
+
+// UserEventPayload221ActorType defines model for UserEvent.Payload.221.ActorType.
+type UserEventPayload221ActorType string
+
+// UserEventPayload221Verified defines model for UserEvent.Payload.221.Verified.
+type UserEventPayload221Verified bool
 
 // UserEventPayload222 The payload of the event, if requested.
 type UserEventPayload222 struct {
-	Name UserEvent_Payload_222_Name `json:"name"`
-	Uid  string                     `json:"uid"`
-}
-
-// UserEventPayload222Name0 defines model for UserEvent.Payload.222.Name.0.
-type UserEventPayload222Name0 = string
-
-// UserEventPayload222Name1 defines model for UserEvent.Payload.222.Name.1.
-type UserEventPayload222Name1 struct {
-	Name string `json:"name"`
-}
-
-// UserEvent_Payload_222_Name defines model for UserEvent.Payload.222.Name.
-type UserEvent_Payload_222_Name struct {
-	union json.RawMessage
+	Email string `json:"email"`
 }
 
 // UserEventPayload223 The payload of the event, if requested.
 type UserEventPayload223 struct {
+	Name UserEvent_Payload_223_Name `json:"name"`
+	Uid  string                     `json:"uid"`
+}
+
+// UserEventPayload223Name0 defines model for UserEvent.Payload.223.Name.0.
+type UserEventPayload223Name0 = string
+
+// UserEventPayload223Name1 defines model for UserEvent.Payload.223.Name.1.
+type UserEventPayload223Name1 struct {
+	Name string `json:"name"`
+}
+
+// UserEvent_Payload_223_Name defines model for UserEvent.Payload.223.Name.
+type UserEvent_Payload_223_Name struct {
+	union json.RawMessage
+}
+
+// UserEventPayload224 The payload of the event, if requested.
+type UserEventPayload224 struct {
 	NewName string  `json:"newName"`
 	OldName string  `json:"oldName"`
 	Uid     *string `json:"uid,omitempty"`
 }
 
-// UserEventPayload224 The payload of the event, if requested.
-type UserEventPayload224 struct {
-	Enabled        UserEventPayload224Enabled `json:"enabled"`
+// UserEventPayload225 The payload of the event, if requested.
+type UserEventPayload225 struct {
+	Enabled        UserEventPayload225Enabled `json:"enabled"`
 	FirstEnabledAt *float32                   `json:"firstEnabledAt,omitempty"`
 	ProjectId      *string                    `json:"projectId,omitempty"`
 	ProjectName    *string                    `json:"projectName,omitempty"`
 	UpdatedAt      float32                    `json:"updatedAt"`
 }
 
-// UserEventPayload224Enabled defines model for UserEvent.Payload.224.Enabled.
-type UserEventPayload224Enabled bool
-
-// UserEventPayload225 The payload of the event, if requested.
-type UserEventPayload225 struct {
-	Bio string `json:"bio"`
-}
+// UserEventPayload225Enabled defines model for UserEvent.Payload.225.Enabled.
+type UserEventPayload225Enabled bool
 
 // UserEventPayload226 The payload of the event, if requested.
 type UserEventPayload226 struct {
+	Bio string `json:"bio"`
+}
+
+// UserEventPayload227 The payload of the event, if requested.
+type UserEventPayload227 struct {
 	Max          float32 `json:"max"`
 	Min          float32 `json:"min"`
 	ScalingRules map[string]struct {
@@ -12425,8 +12468,8 @@ type UserEventPayload226 struct {
 	Url string `json:"url"`
 }
 
-// UserEventPayload227 The payload of the event, if requested.
-type UserEventPayload227 struct {
+// UserEventPayload228 The payload of the event, if requested.
+type UserEventPayload228 struct {
 	AnalyticsId *string `json:"analyticsId,omitempty"`
 	Previous    struct {
 		SampleRatePercent   *float32 `json:"sampleRatePercent"`
@@ -12438,33 +12481,33 @@ type UserEventPayload227 struct {
 	SpendLimitInDollars *float32 `json:"spendLimitInDollars"`
 }
 
-// UserEventPayload228 The payload of the event, if requested.
-type UserEventPayload228 struct {
-	StoreType UserEventPayload228StoreType `json:"storeType"`
-}
-
-// UserEventPayload228StoreType defines model for UserEvent.Payload.228.StoreType.
-type UserEventPayload228StoreType string
-
 // UserEventPayload229 The payload of the event, if requested.
 type UserEventPayload229 struct {
-	Access                *UserEventPayload229Access `json:"access,omitempty"`
+	StoreType UserEventPayload229StoreType `json:"storeType"`
+}
+
+// UserEventPayload229StoreType defines model for UserEvent.Payload.229.StoreType.
+type UserEventPayload229StoreType string
+
+// UserEventPayload230 The payload of the event, if requested.
+type UserEventPayload230 struct {
+	Access                *UserEventPayload230Access `json:"access,omitempty"`
 	ComputeUnitsMax       *float32                   `json:"computeUnitsMax,omitempty"`
 	ComputeUnitsMin       *float32                   `json:"computeUnitsMin,omitempty"`
 	Id                    string                     `json:"id"`
 	Name                  *string                    `json:"name,omitempty"`
 	SuspendTimeoutSeconds *float32                   `json:"suspendTimeoutSeconds,omitempty"`
-	Type                  UserEventPayload229Type    `json:"type"`
+	Type                  UserEventPayload230Type    `json:"type"`
 }
 
-// UserEventPayload229Access defines model for UserEvent.Payload.229.Access.
-type UserEventPayload229Access string
+// UserEventPayload230Access defines model for UserEvent.Payload.230.Access.
+type UserEventPayload230Access string
 
-// UserEventPayload229Type defines model for UserEvent.Payload.229.Type.
-type UserEventPayload229Type string
+// UserEventPayload230Type defines model for UserEvent.Payload.230.Type.
+type UserEventPayload230Type string
 
-// UserEventPayload230 The payload of the event, if requested.
-type UserEventPayload230 struct {
+// UserEventPayload231 The payload of the event, if requested.
+type UserEventPayload231 struct {
 	OwnerId *string `json:"ownerId,omitempty"`
 	Store   struct {
 		Id   string `json:"id"`
@@ -12472,79 +12515,79 @@ type UserEventPayload230 struct {
 	} `json:"store"`
 }
 
-// UserEventPayload231 The payload of the event, if requested.
-type UserEventPayload231 struct {
-	Access                *UserEventPayload231Access `json:"access,omitempty"`
+// UserEventPayload232 The payload of the event, if requested.
+type UserEventPayload232 struct {
+	Access                *UserEventPayload232Access `json:"access,omitempty"`
 	ComputeUnitsMax       *float32                   `json:"computeUnitsMax,omitempty"`
 	ComputeUnitsMin       *float32                   `json:"computeUnitsMin,omitempty"`
 	Id                    string                     `json:"id"`
-	Locked                UserEventPayload231Locked  `json:"locked"`
+	Locked                UserEventPayload232Locked  `json:"locked"`
 	Name                  *string                    `json:"name,omitempty"`
 	SuspendTimeoutSeconds *float32                   `json:"suspendTimeoutSeconds,omitempty"`
-	Type                  UserEventPayload231Type    `json:"type"`
+	Type                  UserEventPayload232Type    `json:"type"`
 }
 
-// UserEventPayload231Access defines model for UserEvent.Payload.231.Access.
-type UserEventPayload231Access string
+// UserEventPayload232Access defines model for UserEvent.Payload.232.Access.
+type UserEventPayload232Access string
 
-// UserEventPayload231Locked defines model for UserEvent.Payload.231.Locked.
-type UserEventPayload231Locked bool
+// UserEventPayload232Locked defines model for UserEvent.Payload.232.Locked.
+type UserEventPayload232Locked bool
 
-// UserEventPayload231Type defines model for UserEvent.Payload.231.Type.
-type UserEventPayload231Type string
+// UserEventPayload232Type defines model for UserEvent.Payload.232.Type.
+type UserEventPayload232Type string
 
-// UserEventPayload232 The payload of the event, if requested.
-type UserEventPayload232 struct {
+// UserEventPayload233 The payload of the event, if requested.
+type UserEventPayload233 struct {
 	ActorId    *string                       `json:"actorId,omitempty"`
-	ActorType  *UserEventPayload232ActorType `json:"actorType,omitempty"`
+	ActorType  *UserEventPayload233ActorType `json:"actorType,omitempty"`
 	CaseNumber *string                       `json:"caseNumber,omitempty"`
 	Client     *string                       `json:"client,omitempty"`
 	Reason     *string                       `json:"reason,omitempty"`
 }
 
-// UserEventPayload232ActorType defines model for UserEvent.Payload.232.ActorType.
-type UserEventPayload232ActorType string
-
-// UserEventPayload233 The payload of the event, if requested.
-type UserEventPayload233 struct {
-	Slug string `json:"slug"`
-}
+// UserEventPayload233ActorType defines model for UserEvent.Payload.233.ActorType.
+type UserEventPayload233ActorType string
 
 // UserEventPayload234 The payload of the event, if requested.
 type UserEventPayload234 struct {
-	ActorName *string                       `json:"actorName,omitempty"`
-	ActorType *UserEventPayload234ActorType `json:"actorType,omitempty"`
-	Disabled  *UserEventPayload234Disabled  `json:"disabled,omitempty"`
+	Slug string `json:"slug"`
 }
-
-// UserEventPayload234ActorType defines model for UserEvent.Payload.234.ActorType.
-type UserEventPayload234ActorType string
-
-// UserEventPayload234Disabled defines model for UserEvent.Payload.234.Disabled.
-type UserEventPayload234Disabled bool
 
 // UserEventPayload235 The payload of the event, if requested.
 type UserEventPayload235 struct {
-	IsSystemInitiated *UserEventPayload235IsSystemInitiated `json:"isSystemInitiated,omitempty"`
-	Next              *UserEventPayload235Next              `json:"next,omitempty"`
-	Previous          *UserEventPayload235Previous          `json:"previous,omitempty"`
-	Reason            *UserEventPayload235Reason            `json:"reason,omitempty"`
+	ActorName *string                       `json:"actorName,omitempty"`
+	ActorType *UserEventPayload235ActorType `json:"actorType,omitempty"`
+	Disabled  *UserEventPayload235Disabled  `json:"disabled,omitempty"`
 }
 
-// UserEventPayload235IsSystemInitiated defines model for UserEvent.Payload.235.IsSystemInitiated.
-type UserEventPayload235IsSystemInitiated bool
+// UserEventPayload235ActorType defines model for UserEvent.Payload.235.ActorType.
+type UserEventPayload235ActorType string
 
-// UserEventPayload235Next defines model for UserEvent.Payload.235.Next.
-type UserEventPayload235Next string
-
-// UserEventPayload235Previous defines model for UserEvent.Payload.235.Previous.
-type UserEventPayload235Previous string
-
-// UserEventPayload235Reason defines model for UserEvent.Payload.235.Reason.
-type UserEventPayload235Reason string
+// UserEventPayload235Disabled defines model for UserEvent.Payload.235.Disabled.
+type UserEventPayload235Disabled bool
 
 // UserEventPayload236 The payload of the event, if requested.
 type UserEventPayload236 struct {
+	IsSystemInitiated *UserEventPayload236IsSystemInitiated `json:"isSystemInitiated,omitempty"`
+	Next              *UserEventPayload236Next              `json:"next,omitempty"`
+	Previous          *UserEventPayload236Previous          `json:"previous,omitempty"`
+	Reason            *UserEventPayload236Reason            `json:"reason,omitempty"`
+}
+
+// UserEventPayload236IsSystemInitiated defines model for UserEvent.Payload.236.IsSystemInitiated.
+type UserEventPayload236IsSystemInitiated bool
+
+// UserEventPayload236Next defines model for UserEvent.Payload.236.Next.
+type UserEventPayload236Next string
+
+// UserEventPayload236Previous defines model for UserEvent.Payload.236.Previous.
+type UserEventPayload236Previous string
+
+// UserEventPayload236Reason defines model for UserEvent.Payload.236.Reason.
+type UserEventPayload236Reason string
+
+// UserEventPayload237 The payload of the event, if requested.
+type UserEventPayload237 struct {
 	By      string  `json:"by"`
 	ByUid   *string `json:"byUid,omitempty"`
 	Reasons *[]struct {
@@ -12553,63 +12596,63 @@ type UserEventPayload236 struct {
 	} `json:"reasons,omitempty"`
 	RemovedMemberCount *float32 `json:"removedMemberCount,omitempty"`
 	RemovedUsers       *map[string]struct {
-		Confirmed   UserEventPayload236RemovedUsersConfirmed `json:"confirmed"`
+		Confirmed   UserEventPayload237RemovedUsersConfirmed `json:"confirmed"`
 		ConfirmedAt *float32                                 `json:"confirmedAt,omitempty"`
-		Role        UserEventPayload236RemovedUsersRole      `json:"role"`
+		Role        UserEventPayload237RemovedUsersRole      `json:"role"`
 	} `json:"removedUsers,omitempty"`
 	Slug      string   `json:"slug"`
 	TeamId    string   `json:"teamId"`
 	Timestamp *float32 `json:"timestamp,omitempty"`
 }
 
-// UserEventPayload236RemovedUsersConfirmed defines model for UserEvent.Payload.236.RemovedUsers.Confirmed.
-type UserEventPayload236RemovedUsersConfirmed bool
+// UserEventPayload237RemovedUsersConfirmed defines model for UserEvent.Payload.237.RemovedUsers.Confirmed.
+type UserEventPayload237RemovedUsersConfirmed bool
 
-// UserEventPayload236RemovedUsersRole defines model for UserEvent.Payload.236.RemovedUsers.Role.
-type UserEventPayload236RemovedUsersRole string
-
-// UserEventPayload237 The payload of the event, if requested.
-type UserEventPayload237 struct {
-	Domain  *string                    `json:"domain,omitempty"`
-	Enabled UserEventPayload237Enabled `json:"enabled"`
-}
-
-// UserEventPayload237Enabled defines model for UserEvent.Payload.237.Enabled.
-type UserEventPayload237Enabled bool
+// UserEventPayload237RemovedUsersRole defines model for UserEvent.Payload.237.RemovedUsers.Role.
+type UserEventPayload237RemovedUsersRole string
 
 // UserEventPayload238 The payload of the event, if requested.
 type UserEventPayload238 struct {
-	Enabled     *UserEventPayload238Enabled    `json:"enabled"`
-	Environment UserEventPayload238Environment `json:"environment"`
-	ProjectId   string                         `json:"projectId"`
-	ProjectName string                         `json:"projectName"`
+	Domain  *string                    `json:"domain,omitempty"`
+	Enabled UserEventPayload238Enabled `json:"enabled"`
 }
 
 // UserEventPayload238Enabled defines model for UserEvent.Payload.238.Enabled.
 type UserEventPayload238Enabled bool
 
-// UserEventPayload238Environment defines model for UserEvent.Payload.238.Environment.
-type UserEventPayload238Environment string
-
 // UserEventPayload239 The payload of the event, if requested.
 type UserEventPayload239 struct {
-	Enabled     UserEventPayload239Enabled     `json:"enabled"`
+	Enabled     *UserEventPayload239Enabled    `json:"enabled"`
 	Environment UserEventPayload239Environment `json:"environment"`
+	ProjectId   string                         `json:"projectId"`
+	ProjectName string                         `json:"projectName"`
 }
 
 // UserEventPayload239Enabled defines model for UserEvent.Payload.239.Enabled.
-type UserEventPayload239Enabled string
+type UserEventPayload239Enabled bool
 
 // UserEventPayload239Environment defines model for UserEvent.Payload.239.Environment.
 type UserEventPayload239Environment string
 
 // UserEventPayload240 The payload of the event, if requested.
 type UserEventPayload240 struct {
-	EmailDomain *string `json:"emailDomain,omitempty"`
+	Enabled     UserEventPayload240Enabled     `json:"enabled"`
+	Environment UserEventPayload240Environment `json:"environment"`
 }
+
+// UserEventPayload240Enabled defines model for UserEvent.Payload.240.Enabled.
+type UserEventPayload240Enabled string
+
+// UserEventPayload240Environment defines model for UserEvent.Payload.240.Environment.
+type UserEventPayload240Environment string
 
 // UserEventPayload241 The payload of the event, if requested.
 type UserEventPayload241 struct {
+	EmailDomain *string `json:"emailDomain,omitempty"`
+}
+
+// UserEventPayload242 The payload of the event, if requested.
+type UserEventPayload242 struct {
 	BitbucketUsername *string `json:"bitbucketUsername,omitempty"`
 	GitUsername       *string `json:"gitUsername,omitempty"`
 	GithubUsername    *string `json:"githubUsername,omitempty"`
@@ -12620,10 +12663,10 @@ type UserEventPayload241 struct {
 	Username          *string `json:"username,omitempty"`
 }
 
-// UserEventPayload242 The payload of the event, if requested.
-type UserEventPayload242 struct {
+// UserEventPayload243 The payload of the event, if requested.
+type UserEventPayload243 struct {
 	// Automated Whether the removal was system-initiated rather than human-initiated.
-	Automated         *UserEventPayload242Automated `json:"automated,omitempty"`
+	Automated         *UserEventPayload243Automated `json:"automated,omitempty"`
 	BitbucketUsername *string                       `json:"bitbucketUsername,omitempty"`
 	DeletedUid        *string                       `json:"deletedUid,omitempty"`
 	DeletedUser       *struct {
@@ -12633,28 +12676,28 @@ type UserEventPayload242 struct {
 	DirectoryType  *string                          `json:"directoryType,omitempty"`
 	GithubUsername *string                          `json:"githubUsername,omitempty"`
 	GitlabUsername *string                          `json:"gitlabUsername,omitempty"`
-	NewPlan        *UserEventPayload242NewPlan      `json:"newPlan,omitempty"`
-	PreviousPlan   *UserEventPayload242PreviousPlan `json:"previousPlan,omitempty"`
+	NewPlan        *UserEventPayload243NewPlan      `json:"newPlan,omitempty"`
+	PreviousPlan   *UserEventPayload243PreviousPlan `json:"previousPlan,omitempty"`
 
 	// Reason Why the member was removed. When removed due to a plan downgrade, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `trial_expired`, `user_downgrade`).
 	Reason *string                  `json:"reason,omitempty"`
-	Role   *UserEventPayload242Role `json:"role,omitempty"`
+	Role   *UserEventPayload243Role `json:"role,omitempty"`
 }
 
-// UserEventPayload242Automated Whether the removal was system-initiated rather than human-initiated.
-type UserEventPayload242Automated bool
+// UserEventPayload243Automated Whether the removal was system-initiated rather than human-initiated.
+type UserEventPayload243Automated bool
 
-// UserEventPayload242NewPlan defines model for UserEvent.Payload.242.NewPlan.
-type UserEventPayload242NewPlan string
+// UserEventPayload243NewPlan defines model for UserEvent.Payload.243.NewPlan.
+type UserEventPayload243NewPlan string
 
-// UserEventPayload242PreviousPlan defines model for UserEvent.Payload.242.PreviousPlan.
-type UserEventPayload242PreviousPlan string
+// UserEventPayload243PreviousPlan defines model for UserEvent.Payload.243.PreviousPlan.
+type UserEventPayload243PreviousPlan string
 
-// UserEventPayload242Role defines model for UserEvent.Payload.242.Role.
-type UserEventPayload242Role string
+// UserEventPayload243Role defines model for UserEvent.Payload.243.Role.
+type UserEventPayload243Role string
 
-// UserEventPayload243 The payload of the event, if requested.
-type UserEventPayload243 struct {
+// UserEventPayload244 The payload of the event, if requested.
+type UserEventPayload244 struct {
 	Entitlement string `json:"entitlement"`
 	User        struct {
 		Id       string `json:"id"`
@@ -12662,8 +12705,8 @@ type UserEventPayload243 struct {
 	} `json:"user"`
 }
 
-// UserEventPayload244 The payload of the event, if requested.
-type UserEventPayload244 struct {
+// UserEventPayload245 The payload of the event, if requested.
+type UserEventPayload245 struct {
 	Entitlement        string  `json:"entitlement"`
 	PreviousCanceledAt *string `json:"previousCanceledAt,omitempty"`
 	User               struct {
@@ -12672,8 +12715,8 @@ type UserEventPayload244 struct {
 	} `json:"user"`
 }
 
-// UserEventPayload245 The payload of the event, if requested.
-type UserEventPayload245 struct {
+// UserEventPayload246 The payload of the event, if requested.
+type UserEventPayload246 struct {
 	DirectoryType *string `json:"directoryType,omitempty"`
 	Entitlement   string  `json:"entitlement"`
 	User          struct {
@@ -12682,8 +12725,8 @@ type UserEventPayload245 struct {
 	} `json:"user"`
 }
 
-// UserEventPayload246 The payload of the event, if requested.
-type UserEventPayload246 struct {
+// UserEventPayload247 The payload of the event, if requested.
+type UserEventPayload247 struct {
 	Entitlements *[]string `json:"entitlements,omitempty"`
 	InvitedBy    *struct {
 		Email  string  `json:"email"`
@@ -12703,8 +12746,8 @@ type UserEventPayload246 struct {
 	} `json:"updatedUser,omitempty"`
 }
 
-// UserEventPayload247 The payload of the event, if requested.
-type UserEventPayload247 struct {
+// UserEventPayload248 The payload of the event, if requested.
+type UserEventPayload248 struct {
 	BitbucketUsername *string                    `json:"bitbucketUsername,omitempty"`
 	GitUsername       *string                    `json:"gitUsername,omitempty"`
 	GithubUsername    *string                    `json:"githubUsername,omitempty"`
@@ -12712,191 +12755,191 @@ type UserEventPayload247 struct {
 	RequestedTeamName string                     `json:"requestedTeamName"`
 	RequestedTeamSlug *string                    `json:"requestedTeamSlug,omitempty"`
 	RequestedUserName *string                    `json:"requestedUserName,omitempty"`
-	Source            *UserEventPayload247Source `json:"source,omitempty"`
+	Source            *UserEventPayload248Source `json:"source,omitempty"`
 }
 
-// UserEventPayload247Source defines model for UserEvent.Payload.247.Source.
-type UserEventPayload247Source string
+// UserEventPayload248Source defines model for UserEvent.Payload.248.Source.
+type UserEventPayload248Source string
 
-// UserEventPayload248 The payload of the event, if requested.
-type UserEventPayload248 struct {
+// UserEventPayload249 The payload of the event, if requested.
+type UserEventPayload249 struct {
 	NextConcurrentBuilds     float32 `json:"nextConcurrentBuilds"`
 	PreviousConcurrentBuilds float32 `json:"previousConcurrentBuilds"`
 }
 
-// UserEventPayload249 The payload of the event, if requested.
-type UserEventPayload249 struct {
-	Plan  UserEventPayload249Plan `json:"plan"`
+// UserEventPayload250 The payload of the event, if requested.
+type UserEventPayload250 struct {
+	Plan  UserEventPayload250Plan `json:"plan"`
 	Trial *struct {
 		End   float32 `json:"end"`
 		Start float32 `json:"start"`
 	} `json:"trial,omitempty"`
 }
 
-// UserEventPayload249Plan defines model for UserEvent.Payload.249.Plan.
-type UserEventPayload249Plan string
-
-// UserEventPayload250 The payload of the event, if requested.
-type UserEventPayload250 struct {
-	ConvertedFromTrial UserEventPayload250ConvertedFromTrial `json:"convertedFromTrial"`
-	InvoiceId          string                                `json:"invoiceId"`
-	Plan               UserEventPayload250Plan               `json:"plan"`
-}
-
-// UserEventPayload250ConvertedFromTrial defines model for UserEvent.Payload.250.ConvertedFromTrial.
-type UserEventPayload250ConvertedFromTrial bool
-
 // UserEventPayload250Plan defines model for UserEvent.Payload.250.Plan.
 type UserEventPayload250Plan string
 
 // UserEventPayload251 The payload of the event, if requested.
 type UserEventPayload251 struct {
-	InviteCode *string `json:"inviteCode,omitempty"`
+	ConvertedFromTrial UserEventPayload251ConvertedFromTrial `json:"convertedFromTrial"`
+	InvoiceId          string                                `json:"invoiceId"`
+	Plan               UserEventPayload251Plan               `json:"plan"`
 }
+
+// UserEventPayload251ConvertedFromTrial defines model for UserEvent.Payload.251.ConvertedFromTrial.
+type UserEventPayload251ConvertedFromTrial bool
+
+// UserEventPayload251Plan defines model for UserEvent.Payload.251.Plan.
+type UserEventPayload251Plan string
 
 // UserEventPayload252 The payload of the event, if requested.
 type UserEventPayload252 struct {
-	Name *string `json:"name,omitempty"`
+	InviteCode *string `json:"inviteCode,omitempty"`
 }
 
 // UserEventPayload253 The payload of the event, if requested.
 type UserEventPayload253 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload253ActorType `json:"actorType"`
-	Name      *string                      `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 }
-
-// UserEventPayload253ActorType defines model for UserEvent.Payload.253.ActorType.
-type UserEventPayload253ActorType string
 
 // UserEventPayload254 The payload of the event, if requested.
 type UserEventPayload254 struct {
-	// RemoteCaching Represents configuration for remote caching
-	RemoteCaching *struct {
-		Enabled *UserEventPayload254RemoteCachingEnabled `json:"enabled,omitempty"`
-	} `json:"remoteCaching,omitempty"`
+	// ActorId Okta user id.
+	ActorId   string                       `json:"actorId"`
+	ActorName *string                      `json:"actorName,omitempty"`
+	ActorType UserEventPayload254ActorType `json:"actorType"`
+	Name      *string                      `json:"name,omitempty"`
 }
 
-// UserEventPayload254RemoteCachingEnabled defines model for UserEvent.Payload.254.RemoteCaching.Enabled.
-type UserEventPayload254RemoteCachingEnabled bool
+// UserEventPayload254ActorType defines model for UserEvent.Payload.254.ActorType.
+type UserEventPayload254ActorType string
 
 // UserEventPayload255 The payload of the event, if requested.
 type UserEventPayload255 struct {
-	DeletedCount float32 `json:"deletedCount"`
+	// RemoteCaching Represents configuration for remote caching
+	RemoteCaching *struct {
+		Enabled *UserEventPayload255RemoteCachingEnabled `json:"enabled,omitempty"`
+	} `json:"remoteCaching,omitempty"`
 }
+
+// UserEventPayload255RemoteCachingEnabled defines model for UserEvent.Payload.255.RemoteCaching.Enabled.
+type UserEventPayload255RemoteCachingEnabled bool
 
 // UserEventPayload256 The payload of the event, if requested.
 type UserEventPayload256 struct {
-	ActorName *string                       `json:"actorName,omitempty"`
-	ActorType *UserEventPayload256ActorType `json:"actorType,omitempty"`
-	Enrolled  *UserEventPayload256Enrolled  `json:"enrolled,omitempty"`
+	DeletedCount float32 `json:"deletedCount"`
 }
-
-// UserEventPayload256ActorType defines model for UserEvent.Payload.256.ActorType.
-type UserEventPayload256ActorType string
-
-// UserEventPayload256Enrolled defines model for UserEvent.Payload.256.Enrolled.
-type UserEventPayload256Enrolled bool
 
 // UserEventPayload257 The payload of the event, if requested.
 type UserEventPayload257 struct {
-	Enabled UserEventPayload257Enabled `json:"enabled"`
+	ActorName *string                       `json:"actorName,omitempty"`
+	ActorType *UserEventPayload257ActorType `json:"actorType,omitempty"`
+	Enrolled  *UserEventPayload257Enrolled  `json:"enrolled,omitempty"`
 }
 
-// UserEventPayload257Enabled defines model for UserEvent.Payload.257.Enabled.
-type UserEventPayload257Enabled string
+// UserEventPayload257ActorType defines model for UserEvent.Payload.257.ActorType.
+type UserEventPayload257ActorType string
+
+// UserEventPayload257Enrolled defines model for UserEvent.Payload.257.Enrolled.
+type UserEventPayload257Enrolled bool
 
 // UserEventPayload258 The payload of the event, if requested.
 type UserEventPayload258 struct {
 	Enabled UserEventPayload258Enabled `json:"enabled"`
-	Scope   UserEventPayload258Scope   `json:"scope"`
 }
 
 // UserEventPayload258Enabled defines model for UserEvent.Payload.258.Enabled.
-type UserEventPayload258Enabled bool
-
-// UserEventPayload258Scope defines model for UserEvent.Payload.258.Scope.
-type UserEventPayload258Scope string
+type UserEventPayload258Enabled string
 
 // UserEventPayload259 The payload of the event, if requested.
 type UserEventPayload259 struct {
-	Enforced UserEventPayload259Enforced `json:"enforced"`
+	Enabled UserEventPayload259Enabled `json:"enabled"`
+	Scope   UserEventPayload259Scope   `json:"scope"`
 }
 
-// UserEventPayload259Enforced defines model for UserEvent.Payload.259.Enforced.
-type UserEventPayload259Enforced bool
+// UserEventPayload259Enabled defines model for UserEvent.Payload.259.Enabled.
+type UserEventPayload259Enabled bool
+
+// UserEventPayload259Scope defines model for UserEvent.Payload.259.Scope.
+type UserEventPayload259Scope string
 
 // UserEventPayload260 The payload of the event, if requested.
 type UserEventPayload260 struct {
-	Next     *map[string]UserEvent_Payload_260_Next_AdditionalProperties     `json:"next,omitempty"`
-	Previous *map[string]UserEvent_Payload_260_Previous_AdditionalProperties `json:"previous,omitempty"`
+	Enforced UserEventPayload260Enforced `json:"enforced"`
 }
 
-// UserEventPayload260Next0 defines model for UserEvent.Payload.260.Next.0.
-type UserEventPayload260Next0 struct {
-	AccessGroupId string `json:"accessGroupId"`
-}
-
-// UserEventPayload260Next1 defines model for UserEvent.Payload.260.Next.1.
-type UserEventPayload260Next1 struct {
-	TeamPermissions *[]UserEventPayload260Next1TeamPermissions `json:"teamPermissions,omitempty"`
-	TeamRoles       []UserEventPayload260Next1TeamRoles        `json:"teamRoles"`
-}
-
-// UserEventPayload260Next1TeamPermissions defines model for UserEvent.Payload.260.Next.1.TeamPermissions.
-type UserEventPayload260Next1TeamPermissions string
-
-// UserEventPayload260Next1TeamRoles defines model for UserEvent.Payload.260.Next.1.TeamRoles.
-type UserEventPayload260Next1TeamRoles string
-
-// UserEventPayload260Next2 defines model for UserEvent.Payload.260.Next.2.
-type UserEventPayload260Next2 string
-
-// UserEvent_Payload_260_Next_AdditionalProperties defines model for UserEvent.payload.260.next.AdditionalProperties.
-type UserEvent_Payload_260_Next_AdditionalProperties struct {
-	union json.RawMessage
-}
-
-// UserEventPayload260Previous0 defines model for UserEvent.Payload.260.Previous.0.
-type UserEventPayload260Previous0 struct {
-	AccessGroupId string `json:"accessGroupId"`
-}
-
-// UserEventPayload260Previous1 defines model for UserEvent.Payload.260.Previous.1.
-type UserEventPayload260Previous1 struct {
-	TeamPermissions *[]UserEventPayload260Previous1TeamPermissions `json:"teamPermissions,omitempty"`
-	TeamRoles       []UserEventPayload260Previous1TeamRoles        `json:"teamRoles"`
-}
-
-// UserEventPayload260Previous1TeamPermissions defines model for UserEvent.Payload.260.Previous.1.TeamPermissions.
-type UserEventPayload260Previous1TeamPermissions string
-
-// UserEventPayload260Previous1TeamRoles defines model for UserEvent.Payload.260.Previous.1.TeamRoles.
-type UserEventPayload260Previous1TeamRoles string
-
-// UserEventPayload260Previous2 defines model for UserEvent.Payload.260.Previous.2.
-type UserEventPayload260Previous2 string
-
-// UserEvent_Payload_260_Previous_AdditionalProperties defines model for UserEvent.payload.260.previous.AdditionalProperties.
-type UserEvent_Payload_260_Previous_AdditionalProperties struct {
-	union json.RawMessage
-}
+// UserEventPayload260Enforced defines model for UserEvent.Payload.260.Enforced.
+type UserEventPayload260Enforced bool
 
 // UserEventPayload261 The payload of the event, if requested.
 type UserEventPayload261 struct {
-	Domain string   `json:"domain"`
-	Ips    []string `json:"ips"`
+	Next     *map[string]UserEvent_Payload_261_Next_AdditionalProperties     `json:"next,omitempty"`
+	Previous *map[string]UserEvent_Payload_261_Previous_AdditionalProperties `json:"previous,omitempty"`
+}
+
+// UserEventPayload261Next0 defines model for UserEvent.Payload.261.Next.0.
+type UserEventPayload261Next0 struct {
+	AccessGroupId string `json:"accessGroupId"`
+}
+
+// UserEventPayload261Next1 defines model for UserEvent.Payload.261.Next.1.
+type UserEventPayload261Next1 struct {
+	TeamPermissions *[]UserEventPayload261Next1TeamPermissions `json:"teamPermissions,omitempty"`
+	TeamRoles       []UserEventPayload261Next1TeamRoles        `json:"teamRoles"`
+}
+
+// UserEventPayload261Next1TeamPermissions defines model for UserEvent.Payload.261.Next.1.TeamPermissions.
+type UserEventPayload261Next1TeamPermissions string
+
+// UserEventPayload261Next1TeamRoles defines model for UserEvent.Payload.261.Next.1.TeamRoles.
+type UserEventPayload261Next1TeamRoles string
+
+// UserEventPayload261Next2 defines model for UserEvent.Payload.261.Next.2.
+type UserEventPayload261Next2 string
+
+// UserEvent_Payload_261_Next_AdditionalProperties defines model for UserEvent.payload.261.next.AdditionalProperties.
+type UserEvent_Payload_261_Next_AdditionalProperties struct {
+	union json.RawMessage
+}
+
+// UserEventPayload261Previous0 defines model for UserEvent.Payload.261.Previous.0.
+type UserEventPayload261Previous0 struct {
+	AccessGroupId string `json:"accessGroupId"`
+}
+
+// UserEventPayload261Previous1 defines model for UserEvent.Payload.261.Previous.1.
+type UserEventPayload261Previous1 struct {
+	TeamPermissions *[]UserEventPayload261Previous1TeamPermissions `json:"teamPermissions,omitempty"`
+	TeamRoles       []UserEventPayload261Previous1TeamRoles        `json:"teamRoles"`
+}
+
+// UserEventPayload261Previous1TeamPermissions defines model for UserEvent.Payload.261.Previous.1.TeamPermissions.
+type UserEventPayload261Previous1TeamPermissions string
+
+// UserEventPayload261Previous1TeamRoles defines model for UserEvent.Payload.261.Previous.1.TeamRoles.
+type UserEventPayload261Previous1TeamRoles string
+
+// UserEventPayload261Previous2 defines model for UserEvent.Payload.261.Previous.2.
+type UserEventPayload261Previous2 string
+
+// UserEvent_Payload_261_Previous_AdditionalProperties defines model for UserEvent.payload.261.previous.AdditionalProperties.
+type UserEvent_Payload_261_Previous_AdditionalProperties struct {
+	union json.RawMessage
 }
 
 // UserEventPayload262 The payload of the event, if requested.
 type UserEventPayload262 struct {
-	TokenTypes []string `json:"tokenTypes"`
+	Domain string   `json:"domain"`
+	Ips    []string `json:"ips"`
 }
 
 // UserEventPayload263 The payload of the event, if requested.
 type UserEventPayload263 struct {
+	TokenTypes []string `json:"tokenTypes"`
+}
+
+// UserEventPayload264 The payload of the event, if requested.
+type UserEventPayload264 struct {
 	ExportId string `json:"exportId"`
 	Filters  *struct {
 		AlertGroupId *string   `json:"alertGroupId,omitempty"`
@@ -12908,121 +12951,112 @@ type UserEventPayload263 struct {
 	To     float32 `json:"to"`
 }
 
-// UserEventPayload264 The payload of the event, if requested.
-type UserEventPayload264 struct {
-	FileId string `json:"fileId"`
-}
-
 // UserEventPayload265 The payload of the event, if requested.
 type UserEventPayload265 struct {
-	Slug *string `json:"slug,omitempty"`
+	FileId string `json:"fileId"`
 }
 
 // UserEventPayload266 The payload of the event, if requested.
 type UserEventPayload266 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload266ActorType `json:"actorType"`
-	Slug      *string                      `json:"slug,omitempty"`
+	Slug *string `json:"slug,omitempty"`
 }
-
-// UserEventPayload266ActorType defines model for UserEvent.Payload.266.ActorType.
-type UserEventPayload266ActorType string
 
 // UserEventPayload267 The payload of the event, if requested.
 type UserEventPayload267 struct {
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-	Sampling    *[]struct {
-		Env         *UserEventPayload267SamplingEnv `json:"env,omitempty"`
-		Rate        float32                         `json:"rate"`
-		RequestPath *string                         `json:"requestPath,omitempty"`
-		Type        UserEventPayload267SamplingType `json:"type"`
-	} `json:"sampling,omitempty"`
+	// ActorId Okta user id.
+	ActorId   string                       `json:"actorId"`
+	ActorName *string                      `json:"actorName,omitempty"`
+	ActorType UserEventPayload267ActorType `json:"actorType"`
+	Slug      *string                      `json:"slug,omitempty"`
 }
 
-// UserEventPayload267SamplingEnv defines model for UserEvent.Payload.267.Sampling.Env.
-type UserEventPayload267SamplingEnv string
-
-// UserEventPayload267SamplingType defines model for UserEvent.Payload.267.Sampling.Type.
-type UserEventPayload267SamplingType string
+// UserEventPayload267ActorType defines model for UserEvent.Payload.267.ActorType.
+type UserEventPayload267ActorType string
 
 // UserEventPayload268 The payload of the event, if requested.
 type UserEventPayload268 struct {
-	Reason UserEventPayload268Reason `json:"reason"`
+	ProjectId   string `json:"projectId"`
+	ProjectName string `json:"projectName"`
+	Sampling    *[]struct {
+		Env         *UserEventPayload268SamplingEnv `json:"env,omitempty"`
+		Rate        float32                         `json:"rate"`
+		RequestPath *string                         `json:"requestPath,omitempty"`
+		Type        UserEventPayload268SamplingType `json:"type"`
+	} `json:"sampling,omitempty"`
 }
 
-// UserEventPayload268Reason defines model for UserEvent.Payload.268.Reason.
-type UserEventPayload268Reason string
+// UserEventPayload268SamplingEnv defines model for UserEvent.Payload.268.Sampling.Env.
+type UserEventPayload268SamplingEnv string
+
+// UserEventPayload268SamplingType defines model for UserEvent.Payload.268.Sampling.Type.
+type UserEventPayload268SamplingType string
 
 // UserEventPayload269 The payload of the event, if requested.
 type UserEventPayload269 struct {
+	Reason UserEventPayload269Reason `json:"reason"`
+}
+
+// UserEventPayload269Reason defines model for UserEvent.Payload.269.Reason.
+type UserEventPayload269Reason string
+
+// UserEventPayload270 The payload of the event, if requested.
+type UserEventPayload270 struct {
 	ActorId *string `json:"actorId,omitempty"`
 
 	// ActorName Human-readable admin who performed the removal.
 	ActorName     *string                       `json:"actorName,omitempty"`
-	ActorType     *UserEventPayload269ActorType `json:"actorType,omitempty"`
+	ActorType     *UserEventPayload270ActorType `json:"actorType,omitempty"`
 	Reason        *string                       `json:"reason,omitempty"`
 	RecoveryCodes float32                       `json:"recoveryCodes"`
-	Totp          UserEventPayload269Totp       `json:"totp"`
+	Totp          UserEventPayload270Totp       `json:"totp"`
 }
 
-// UserEventPayload269ActorType defines model for UserEvent.Payload.269.ActorType.
-type UserEventPayload269ActorType string
+// UserEventPayload270ActorType defines model for UserEvent.Payload.270.ActorType.
+type UserEventPayload270ActorType string
 
-// UserEventPayload269Totp defines model for UserEvent.Payload.269.Totp.
-type UserEventPayload269Totp bool
+// UserEventPayload270Totp defines model for UserEvent.Payload.270.Totp.
+type UserEventPayload270Totp bool
 
-// UserEventPayload270 The payload of the event, if requested.
-type UserEventPayload270 struct {
+// UserEventPayload271 The payload of the event, if requested.
+type UserEventPayload271 struct {
 	DeletedAt *float32 `json:"deletedAt,omitempty"`
 	Username  string   `json:"username"`
 }
 
-// UserEventPayload271 The payload of the event, if requested.
-type UserEventPayload271 struct {
+// UserEventPayload272 The payload of the event, if requested.
+type UserEventPayload272 struct {
 	// ActorId Okta user id.
 	ActorId   string                       `json:"actorId"`
 	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload271ActorType `json:"actorType"`
+	ActorType UserEventPayload272ActorType `json:"actorType"`
 	DeletedAt *float32                     `json:"deletedAt,omitempty"`
 	Username  string                       `json:"username"`
 }
 
-// UserEventPayload271ActorType defines model for UserEvent.Payload.271.ActorType.
-type UserEventPayload271ActorType string
-
-// UserEventPayload272 The payload of the event, if requested.
-type UserEventPayload272 struct {
-	Username string `json:"username"`
-}
+// UserEventPayload272ActorType defines model for UserEvent.Payload.272.ActorType.
+type UserEventPayload272ActorType string
 
 // UserEventPayload273 The payload of the event, if requested.
 type UserEventPayload273 struct {
-	TeamName string `json:"teamName"`
+	Username string `json:"username"`
 }
 
 // UserEventPayload274 The payload of the event, if requested.
 type UserEventPayload274 struct {
-	TeamId   string `json:"teamId"`
 	TeamName string `json:"teamName"`
 }
 
 // UserEventPayload275 The payload of the event, if requested.
 type UserEventPayload275 struct {
-	ActorId   string                       `json:"actorId"`
-	ActorType UserEventPayload275ActorType `json:"actorType"`
-	Reason    *string                      `json:"reason,omitempty"`
+	TeamId   string `json:"teamId"`
+	TeamName string `json:"teamName"`
 }
-
-// UserEventPayload275ActorType defines model for UserEvent.Payload.275.ActorType.
-type UserEventPayload275ActorType string
 
 // UserEventPayload276 The payload of the event, if requested.
 type UserEventPayload276 struct {
 	ActorId   string                       `json:"actorId"`
 	ActorType UserEventPayload276ActorType `json:"actorType"`
+	Reason    *string                      `json:"reason,omitempty"`
 }
 
 // UserEventPayload276ActorType defines model for UserEvent.Payload.276.ActorType.
@@ -13032,156 +13066,165 @@ type UserEventPayload276ActorType string
 type UserEventPayload277 struct {
 	ActorId   string                       `json:"actorId"`
 	ActorType UserEventPayload277ActorType `json:"actorType"`
-	Enabled   UserEventPayload277Enabled   `json:"enabled"`
 }
 
 // UserEventPayload277ActorType defines model for UserEvent.Payload.277.ActorType.
 type UserEventPayload277ActorType string
 
-// UserEventPayload277Enabled defines model for UserEvent.Payload.277.Enabled.
-type UserEventPayload277Enabled bool
-
 // UserEventPayload278 The payload of the event, if requested.
 type UserEventPayload278 struct {
-	ActorId            string                                `json:"actorId"`
-	ActorType          UserEventPayload278ActorType          `json:"actorType"`
-	AutoBlockPrevented UserEventPayload278AutoBlockPrevented `json:"autoBlockPrevented"`
-	PreventUntil       *float32                              `json:"preventUntil,omitempty"`
-	Reason             *string                               `json:"reason,omitempty"`
+	ActorId   string                       `json:"actorId"`
+	ActorType UserEventPayload278ActorType `json:"actorType"`
+	Enabled   UserEventPayload278Enabled   `json:"enabled"`
 }
 
 // UserEventPayload278ActorType defines model for UserEvent.Payload.278.ActorType.
 type UserEventPayload278ActorType string
 
-// UserEventPayload278AutoBlockPrevented defines model for UserEvent.Payload.278.AutoBlockPrevented.
-type UserEventPayload278AutoBlockPrevented bool
+// UserEventPayload278Enabled defines model for UserEvent.Payload.278.Enabled.
+type UserEventPayload278Enabled bool
 
 // UserEventPayload279 The payload of the event, if requested.
 type UserEventPayload279 struct {
+	ActorId            string                                `json:"actorId"`
+	ActorType          UserEventPayload279ActorType          `json:"actorType"`
+	AutoBlockPrevented UserEventPayload279AutoBlockPrevented `json:"autoBlockPrevented"`
+	PreventUntil       *float32                              `json:"preventUntil,omitempty"`
+	Reason             *string                               `json:"reason,omitempty"`
+}
+
+// UserEventPayload279ActorType defines model for UserEvent.Payload.279.ActorType.
+type UserEventPayload279ActorType string
+
+// UserEventPayload279AutoBlockPrevented defines model for UserEvent.Payload.279.AutoBlockPrevented.
+type UserEventPayload279AutoBlockPrevented bool
+
+// UserEventPayload280 The payload of the event, if requested.
+type UserEventPayload280 struct {
 	Email     string `json:"email"`
 	PrevEmail string `json:"prevEmail"`
 }
 
-// UserEventPayload280 The payload of the event, if requested.
-type UserEventPayload280 struct {
+// UserEventPayload281 The payload of the event, if requested.
+type UserEventPayload281 struct {
 	// ActorId Okta user id.
 	ActorId   string                       `json:"actorId"`
 	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload280ActorType `json:"actorType"`
+	ActorType UserEventPayload281ActorType `json:"actorType"`
 	Email     string                       `json:"email"`
 	PrevEmail string                       `json:"prevEmail"`
 }
 
-// UserEventPayload280ActorType defines model for UserEvent.Payload.280.ActorType.
-type UserEventPayload280ActorType string
-
-// UserEventPayload281 The payload of the event, if requested.
-type UserEventPayload281 struct {
-	Decision struct {
-		Authoritative     UserEventPayload281DecisionAuthoritative     `json:"authoritative"`
-		Basis             UserEventPayload281DecisionBasis             `json:"basis"`
-		EmailDomain       string                                       `json:"emailDomain"`
-		EmailVerified     UserEventPayload281DecisionEmailVerified     `json:"emailVerified"`
-		HostedDomainMatch UserEventPayload281DecisionHostedDomainMatch `json:"hostedDomainMatch"`
-		MxOutcome         UserEventPayload281DecisionMxOutcome         `json:"mxOutcome"`
-	} `json:"decision"`
-	Outcome           UserEventPayload281Outcome  `json:"outcome"`
-	Provider          UserEventPayload281Provider `json:"provider"`
-	ProviderSubjectId string                      `json:"providerSubjectId"`
-}
-
-// UserEventPayload281DecisionAuthoritative defines model for UserEvent.Payload.281.Decision.Authoritative.
-type UserEventPayload281DecisionAuthoritative bool
-
-// UserEventPayload281DecisionBasis defines model for UserEvent.Payload.281.Decision.Basis.
-type UserEventPayload281DecisionBasis string
-
-// UserEventPayload281DecisionEmailVerified defines model for UserEvent.Payload.281.Decision.EmailVerified.
-type UserEventPayload281DecisionEmailVerified bool
-
-// UserEventPayload281DecisionHostedDomainMatch defines model for UserEvent.Payload.281.Decision.HostedDomainMatch.
-type UserEventPayload281DecisionHostedDomainMatch bool
-
-// UserEventPayload281DecisionMxOutcome defines model for UserEvent.Payload.281.Decision.MxOutcome.
-type UserEventPayload281DecisionMxOutcome string
-
-// UserEventPayload281Outcome defines model for UserEvent.Payload.281.Outcome.
-type UserEventPayload281Outcome string
-
-// UserEventPayload281Provider defines model for UserEvent.Payload.281.Provider.
-type UserEventPayload281Provider string
+// UserEventPayload281ActorType defines model for UserEvent.Payload.281.ActorType.
+type UserEventPayload281ActorType string
 
 // UserEventPayload282 The payload of the event, if requested.
 type UserEventPayload282 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload282ActorType `json:"actorType"`
-	Username  string                       `json:"username"`
+	Decision struct {
+		Authoritative     UserEventPayload282DecisionAuthoritative     `json:"authoritative"`
+		Basis             UserEventPayload282DecisionBasis             `json:"basis"`
+		EmailDomain       string                                       `json:"emailDomain"`
+		EmailVerified     UserEventPayload282DecisionEmailVerified     `json:"emailVerified"`
+		HostedDomainMatch UserEventPayload282DecisionHostedDomainMatch `json:"hostedDomainMatch"`
+		MxOutcome         UserEventPayload282DecisionMxOutcome         `json:"mxOutcome"`
+	} `json:"decision"`
+	Outcome           UserEventPayload282Outcome  `json:"outcome"`
+	Provider          UserEventPayload282Provider `json:"provider"`
+	ProviderSubjectId string                      `json:"providerSubjectId"`
 }
 
-// UserEventPayload282ActorType defines model for UserEvent.Payload.282.ActorType.
-type UserEventPayload282ActorType string
+// UserEventPayload282DecisionAuthoritative defines model for UserEvent.Payload.282.Decision.Authoritative.
+type UserEventPayload282DecisionAuthoritative bool
+
+// UserEventPayload282DecisionBasis defines model for UserEvent.Payload.282.Decision.Basis.
+type UserEventPayload282DecisionBasis string
+
+// UserEventPayload282DecisionEmailVerified defines model for UserEvent.Payload.282.Decision.EmailVerified.
+type UserEventPayload282DecisionEmailVerified bool
+
+// UserEventPayload282DecisionHostedDomainMatch defines model for UserEvent.Payload.282.Decision.HostedDomainMatch.
+type UserEventPayload282DecisionHostedDomainMatch bool
+
+// UserEventPayload282DecisionMxOutcome defines model for UserEvent.Payload.282.Decision.MxOutcome.
+type UserEventPayload282DecisionMxOutcome string
+
+// UserEventPayload282Outcome defines model for UserEvent.Payload.282.Outcome.
+type UserEventPayload282Outcome string
+
+// UserEventPayload282Provider defines model for UserEvent.Payload.282.Provider.
+type UserEventPayload282Provider string
 
 // UserEventPayload283 The payload of the event, if requested.
 type UserEventPayload283 struct {
-	CiEnabled      UserEventPayload283CiEnabled `json:"ciEnabled"`
+	// ActorId Okta user id.
+	ActorId   string                       `json:"actorId"`
+	ActorName *string                      `json:"actorName,omitempty"`
+	ActorType UserEventPayload283ActorType `json:"actorType"`
+	Username  string                       `json:"username"`
+}
+
+// UserEventPayload283ActorType defines model for UserEvent.Payload.283.ActorType.
+type UserEventPayload283ActorType string
+
+// UserEventPayload284 The payload of the event, if requested.
+type UserEventPayload284 struct {
+	CiEnabled      UserEventPayload284CiEnabled `json:"ciEnabled"`
 	OrganizationId string                       `json:"organizationId"`
 	Repository     string                       `json:"repository"`
 }
 
-// UserEventPayload283CiEnabled defines model for UserEvent.Payload.283.CiEnabled.
-type UserEventPayload283CiEnabled bool
+// UserEventPayload284CiEnabled defines model for UserEvent.Payload.284.CiEnabled.
+type UserEventPayload284CiEnabled bool
 
-// UserEventPayload284 The payload of the event, if requested.
-type UserEventPayload284 struct {
-	Cadence    UserEventPayload284Cadence `json:"cadence"`
+// UserEventPayload285 The payload of the event, if requested.
+type UserEventPayload285 struct {
+	Cadence    UserEventPayload285Cadence `json:"cadence"`
 	ProjectIds []string                   `json:"projectIds"`
-	Scope      *UserEventPayload284Scope  `json:"scope,omitempty"`
+	Scope      *UserEventPayload285Scope  `json:"scope,omitempty"`
 	Team       struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
 	} `json:"team"`
 }
 
-// UserEventPayload284Cadence defines model for UserEvent.Payload.284.Cadence.
-type UserEventPayload284Cadence string
-
-// UserEventPayload284Scope defines model for UserEvent.Payload.284.Scope.
-type UserEventPayload284Scope string
-
-// UserEventPayload285 The payload of the event, if requested.
-type UserEventPayload285 struct {
-	Next struct {
-		Enabled    UserEventPayload285NextEnabled `json:"enabled"`
-		IssuerUrls []string                       `json:"issuerUrls"`
-	} `json:"next"`
-	Previous struct {
-		Enabled    UserEventPayload285PreviousEnabled `json:"enabled"`
-		IssuerUrls []string                           `json:"issuerUrls"`
-	} `json:"previous"`
-	Scope UserEventPayload285Scope `json:"scope"`
-}
-
-// UserEventPayload285NextEnabled defines model for UserEvent.Payload.285.Next.Enabled.
-type UserEventPayload285NextEnabled bool
-
-// UserEventPayload285PreviousEnabled defines model for UserEvent.Payload.285.Previous.Enabled.
-type UserEventPayload285PreviousEnabled bool
+// UserEventPayload285Cadence defines model for UserEvent.Payload.285.Cadence.
+type UserEventPayload285Cadence string
 
 // UserEventPayload285Scope defines model for UserEvent.Payload.285.Scope.
 type UserEventPayload285Scope string
 
 // UserEventPayload286 The payload of the event, if requested.
 type UserEventPayload286 struct {
+	Next struct {
+		Enabled    UserEventPayload286NextEnabled `json:"enabled"`
+		IssuerUrls []string                       `json:"issuerUrls"`
+	} `json:"next"`
+	Previous struct {
+		Enabled    UserEventPayload286PreviousEnabled `json:"enabled"`
+		IssuerUrls []string                           `json:"issuerUrls"`
+	} `json:"previous"`
+	Scope UserEventPayload286Scope `json:"scope"`
+}
+
+// UserEventPayload286NextEnabled defines model for UserEvent.Payload.286.Next.Enabled.
+type UserEventPayload286NextEnabled bool
+
+// UserEventPayload286PreviousEnabled defines model for UserEvent.Payload.286.Previous.Enabled.
+type UserEventPayload286PreviousEnabled bool
+
+// UserEventPayload286Scope defines model for UserEvent.Payload.286.Scope.
+type UserEventPayload286Scope string
+
+// UserEventPayload287 The payload of the event, if requested.
+type UserEventPayload287 struct {
 	CheckId     string `json:"checkId"`
 	CheckName   string `json:"checkName"`
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 }
 
-// UserEventPayload288 The payload of the event, if requested.
-type UserEventPayload288 struct {
+// UserEventPayload289 The payload of the event, if requested.
+type UserEventPayload289 struct {
 	Deployment struct {
 		Id   string            `json:"id"`
 		Meta map[string]string `json:"meta"`
@@ -13193,8 +13236,8 @@ type UserEventPayload288 struct {
 	Url          string  `json:"url"`
 }
 
-// UserEventPayload289 The payload of the event, if requested.
-type UserEventPayload289 struct {
+// UserEventPayload290 The payload of the event, if requested.
+type UserEventPayload290 struct {
 	// ActorAccountId Stable account id on `provider`.
 	ActorAccountId *string `json:"actorAccountId"`
 
@@ -13211,35 +13254,35 @@ type UserEventPayload289 struct {
 	FailureCode *string `json:"failureCode,omitempty"`
 
 	// FailureStage Mirrors `PushFailureStage` in `api-git-providers`.
-	FailureStage *UserEventPayload289FailureStage `json:"failureStage,omitempty"`
+	FailureStage *UserEventPayload290FailureStage `json:"failureStage,omitempty"`
 
 	// InstallationId Set only when an App installation token was minted (GitHub only).
 	InstallationId  *string                     `json:"installationId"`
-	Outcome         UserEventPayload289Outcome  `json:"outcome"`
-	Provider        UserEventPayload289Provider `json:"provider"`
+	Outcome         UserEventPayload290Outcome  `json:"outcome"`
+	Provider        UserEventPayload290Provider `json:"provider"`
 	ResultCommitSha *string                     `json:"resultCommitSha"`
 	SourceCommitSha *string                     `json:"sourceCommitSha"`
 
 	// SourceRepo Source repository, "owner/name". Null when the pushed content was generated in-request (push-files-to-repo) rather than copied from a repository.
 	SourceRepo   *string                         `json:"sourceRepo"`
-	UsedAppToken UserEventPayload289UsedAppToken `json:"usedAppToken"`
+	UsedAppToken UserEventPayload290UsedAppToken `json:"usedAppToken"`
 }
 
-// UserEventPayload289FailureStage Mirrors `PushFailureStage` in `api-git-providers`.
-type UserEventPayload289FailureStage string
+// UserEventPayload290FailureStage Mirrors `PushFailureStage` in `api-git-providers`.
+type UserEventPayload290FailureStage string
 
-// UserEventPayload289Outcome defines model for UserEvent.Payload.289.Outcome.
-type UserEventPayload289Outcome string
+// UserEventPayload290Outcome defines model for UserEvent.Payload.290.Outcome.
+type UserEventPayload290Outcome string
 
-// UserEventPayload289Provider defines model for UserEvent.Payload.289.Provider.
-type UserEventPayload289Provider string
+// UserEventPayload290Provider defines model for UserEvent.Payload.290.Provider.
+type UserEventPayload290Provider string
 
-// UserEventPayload289UsedAppToken defines model for UserEvent.Payload.289.UsedAppToken.
-type UserEventPayload289UsedAppToken bool
+// UserEventPayload290UsedAppToken defines model for UserEvent.Payload.290.UsedAppToken.
+type UserEventPayload290UsedAppToken bool
 
-// UserEventPayload290 The payload of the event, if requested.
-type UserEventPayload290 struct {
-	Claimed     UserEventPayload290Claimed `json:"claimed"`
+// UserEventPayload291 The payload of the event, if requested.
+type UserEventPayload291 struct {
+	Claimed     UserEventPayload291Claimed `json:"claimed"`
 	ExternalId  string                     `json:"externalId"`
 	Name        *string                    `json:"name,omitempty"`
 	Namespace   *string                    `json:"namespace,omitempty"`
@@ -13247,22 +13290,22 @@ type UserEventPayload290 struct {
 	ProjectId   *string                    `json:"projectId,omitempty"`
 }
 
-// UserEventPayload290Claimed defines model for UserEvent.Payload.290.Claimed.
-type UserEventPayload290Claimed bool
+// UserEventPayload291Claimed defines model for UserEvent.Payload.291.Claimed.
+type UserEventPayload291Claimed bool
 
-// UserEventPayload291 The payload of the event, if requested.
-type UserEventPayload291 struct {
-	Enabled        UserEventPayload291Enabled `json:"enabled"`
+// UserEventPayload292 The payload of the event, if requested.
+type UserEventPayload292 struct {
+	Enabled        UserEventPayload292Enabled `json:"enabled"`
 	OrganizationId *string                    `json:"organizationId,omitempty"`
 	Repository     *string                    `json:"repository,omitempty"`
 	RepositoryId   string                     `json:"repositoryId"`
 }
 
-// UserEventPayload291Enabled defines model for UserEvent.Payload.291.Enabled.
-type UserEventPayload291Enabled bool
+// UserEventPayload292Enabled defines model for UserEvent.Payload.292.Enabled.
+type UserEventPayload292Enabled bool
 
-// UserEventPayload292 The payload of the event, if requested.
-type UserEventPayload292 struct {
+// UserEventPayload293 The payload of the event, if requested.
+type UserEventPayload293 struct {
 	CommitSha         string  `json:"commitSha"`
 	InvocationId      string  `json:"invocationId"`
 	OrganizationId    string  `json:"organizationId"`
@@ -13270,28 +13313,28 @@ type UserEventPayload292 struct {
 	Repository        string  `json:"repository"`
 }
 
-// UserEventPayload293 The payload of the event, if requested.
-type UserEventPayload293 struct {
+// UserEventPayload294 The payload of the event, if requested.
+type UserEventPayload294 struct {
 	Attempt        float32                 `json:"attempt"`
 	InvocationId   string                  `json:"invocationId"`
-	Mode           UserEventPayload293Mode `json:"mode"`
+	Mode           UserEventPayload294Mode `json:"mode"`
 	OrganizationId string                  `json:"organizationId"`
 	Repository     string                  `json:"repository"`
 }
 
-// UserEventPayload293Mode defines model for UserEvent.Payload.293.Mode.
-type UserEventPayload293Mode string
+// UserEventPayload294Mode defines model for UserEvent.Payload.294.Mode.
+type UserEventPayload294Mode string
 
-// UserEventPayload294 The payload of the event, if requested.
-type UserEventPayload294 struct {
+// UserEventPayload295 The payload of the event, if requested.
+type UserEventPayload295 struct {
 	AnalysisId     string `json:"analysisId"`
 	CommitSha      string `json:"commitSha"`
 	OrganizationId string `json:"organizationId"`
 	Repository     string `json:"repository"`
 }
 
-// UserEventPayload295 The payload of the event, if requested.
-type UserEventPayload295 struct {
+// UserEventPayload296 The payload of the event, if requested.
+type UserEventPayload296 struct {
 	// ActorAccountId Stable GitHub user id.
 	ActorAccountId *float32 `json:"actorAccountId"`
 
@@ -13302,7 +13345,7 @@ type UserEventPayload295 struct {
 	HeadSha           string `json:"headSha"`
 
 	// IsAuthor The actor opted in on their own pull request instead of approving it.
-	IsAuthor  *UserEventPayload295IsAuthor `json:"isAuthor,omitempty"`
+	IsAuthor  *UserEventPayload296IsAuthor `json:"isAuthor,omitempty"`
 	PrNumber  float32                      `json:"prNumber"`
 	ReviewUrl string                       `json:"reviewUrl"`
 
@@ -13310,61 +13353,61 @@ type UserEventPayload295 struct {
 	Team string `json:"team"`
 }
 
-// UserEventPayload295IsAuthor The actor opted in on their own pull request instead of approving it.
-type UserEventPayload295IsAuthor bool
-
-// UserEventPayload296 The payload of the event, if requested.
-type UserEventPayload296 struct {
-	GitOwnerName      string `json:"gitOwnerName"`
-	GitRepositoryName string `json:"gitRepositoryName"`
-	Next              struct {
-		AutoAddReviewers UserEventPayload296NextAutoAddReviewers `json:"autoAddReviewers"`
-		Enabled          UserEventPayload296NextEnabled          `json:"enabled"`
-	} `json:"next"`
-	Previous struct {
-		AutoAddReviewers UserEventPayload296PreviousAutoAddReviewers `json:"autoAddReviewers"`
-		Enabled          UserEventPayload296PreviousEnabled          `json:"enabled"`
-	} `json:"previous"`
-}
-
-// UserEventPayload296NextAutoAddReviewers defines model for UserEvent.Payload.296.Next.AutoAddReviewers.
-type UserEventPayload296NextAutoAddReviewers bool
-
-// UserEventPayload296NextEnabled defines model for UserEvent.Payload.296.Next.Enabled.
-type UserEventPayload296NextEnabled bool
-
-// UserEventPayload296PreviousAutoAddReviewers defines model for UserEvent.Payload.296.Previous.AutoAddReviewers.
-type UserEventPayload296PreviousAutoAddReviewers bool
-
-// UserEventPayload296PreviousEnabled defines model for UserEvent.Payload.296.Previous.Enabled.
-type UserEventPayload296PreviousEnabled bool
+// UserEventPayload296IsAuthor The actor opted in on their own pull request instead of approving it.
+type UserEventPayload296IsAuthor bool
 
 // UserEventPayload297 The payload of the event, if requested.
 type UserEventPayload297 struct {
+	GitOwnerName      string `json:"gitOwnerName"`
+	GitRepositoryName string `json:"gitRepositoryName"`
+	Next              struct {
+		AutoAddReviewers UserEventPayload297NextAutoAddReviewers `json:"autoAddReviewers"`
+		Enabled          UserEventPayload297NextEnabled          `json:"enabled"`
+	} `json:"next"`
+	Previous struct {
+		AutoAddReviewers UserEventPayload297PreviousAutoAddReviewers `json:"autoAddReviewers"`
+		Enabled          UserEventPayload297PreviousEnabled          `json:"enabled"`
+	} `json:"previous"`
+}
+
+// UserEventPayload297NextAutoAddReviewers defines model for UserEvent.Payload.297.Next.AutoAddReviewers.
+type UserEventPayload297NextAutoAddReviewers bool
+
+// UserEventPayload297NextEnabled defines model for UserEvent.Payload.297.Next.Enabled.
+type UserEventPayload297NextEnabled bool
+
+// UserEventPayload297PreviousAutoAddReviewers defines model for UserEvent.Payload.297.Previous.AutoAddReviewers.
+type UserEventPayload297PreviousAutoAddReviewers bool
+
+// UserEventPayload297PreviousEnabled defines model for UserEvent.Payload.297.Previous.Enabled.
+type UserEventPayload297PreviousEnabled bool
+
+// UserEventPayload298 The payload of the event, if requested.
+type UserEventPayload298 struct {
 	BoardId     string `json:"boardId"`
 	GrantId     string `json:"grantId"`
 	OperationId string `json:"operationId"`
 }
 
-// UserEventPayload298 The payload of the event, if requested.
-type UserEventPayload298 struct {
+// UserEventPayload299 The payload of the event, if requested.
+type UserEventPayload299 struct {
 	BoardId     string `json:"boardId"`
 	OperationId string `json:"operationId"`
 }
 
-// UserEventPayload299 The payload of the event, if requested.
-type UserEventPayload299 struct {
+// UserEventPayload300 The payload of the event, if requested.
+type UserEventPayload300 struct {
 	ActorName *string                       `json:"actorName,omitempty"`
-	ActorType *UserEventPayload299ActorType `json:"actorType,omitempty"`
+	ActorType *UserEventPayload300ActorType `json:"actorType,omitempty"`
 	BoardId   *string                       `json:"boardId,omitempty"`
 	Name      *string                       `json:"name,omitempty"`
 }
 
-// UserEventPayload299ActorType defines model for UserEvent.Payload.299.ActorType.
-type UserEventPayload299ActorType string
+// UserEventPayload300ActorType defines model for UserEvent.Payload.300.ActorType.
+type UserEventPayload300ActorType string
 
-// UserEventPayload300 The payload of the event, if requested.
-type UserEventPayload300 struct {
+// UserEventPayload301 The payload of the event, if requested.
+type UserEventPayload301 struct {
 	BoardId      string   `json:"boardId"`
 	Fields       []string `json:"fields"`
 	Name         string   `json:"name"`
@@ -13372,8 +13415,8 @@ type UserEventPayload300 struct {
 	PreviousName string   `json:"previousName"`
 }
 
-// UserEventPayload301 The payload of the event, if requested.
-type UserEventPayload301 struct {
+// UserEventPayload302 The payload of the event, if requested.
+type UserEventPayload302 struct {
 	BoardId     string  `json:"boardId"`
 	Environment string  `json:"environment"`
 	Name        string  `json:"name"`
@@ -13382,15 +13425,15 @@ type UserEventPayload301 struct {
 	UserId      *string `json:"userId,omitempty"`
 }
 
-// UserEventPayload302 The payload of the event, if requested.
-type UserEventPayload302 struct {
+// UserEventPayload303 The payload of the event, if requested.
+type UserEventPayload303 struct {
 	BoardId     string `json:"boardId"`
 	ChannelId   string `json:"channelId"`
 	OperationId string `json:"operationId"`
 }
 
-// UserEventPayload303 The payload of the event, if requested.
-type UserEventPayload303 struct {
+// UserEventPayload304 The payload of the event, if requested.
+type UserEventPayload304 struct {
 	BoardId     string `json:"boardId"`
 	ChannelId   string `json:"channelId"`
 	Environment string `json:"environment"`
@@ -13402,16 +13445,16 @@ type UserEventPayload303 struct {
 	UserId      *string `json:"userId,omitempty"`
 }
 
-// UserEventPayload304 The payload of the event, if requested.
-type UserEventPayload304 struct {
+// UserEventPayload305 The payload of the event, if requested.
+type UserEventPayload305 struct {
 	BoardId     string   `json:"boardId"`
 	ChannelId   string   `json:"channelId"`
 	Fields      []string `json:"fields"`
 	OperationId string   `json:"operationId"`
 }
 
-// UserEventPayload305 The payload of the event, if requested.
-type UserEventPayload305 struct {
+// UserEventPayload306 The payload of the event, if requested.
+type UserEventPayload306 struct {
 	BoardId     string  `json:"boardId"`
 	ChannelId   string  `json:"channelId"`
 	Environment *string `json:"environment,omitempty"`
@@ -13423,39 +13466,39 @@ type UserEventPayload305 struct {
 	SyncId    string  `json:"syncId"`
 }
 
-// UserEventPayload306 The payload of the event, if requested.
-type UserEventPayload306 struct {
-	BoardId     string                        `json:"boardId"`
-	OperationId string                        `json:"operationId"`
-	Visibility  UserEventPayload306Visibility `json:"visibility"`
-}
-
-// UserEventPayload306Visibility defines model for UserEvent.Payload.306.Visibility.
-type UserEventPayload306Visibility string
-
 // UserEventPayload307 The payload of the event, if requested.
 type UserEventPayload307 struct {
+	BoardId     string                        `json:"boardId"`
+	OperationId string                        `json:"operationId"`
+	Visibility  UserEventPayload307Visibility `json:"visibility"`
+}
+
+// UserEventPayload307Visibility defines model for UserEvent.Payload.307.Visibility.
+type UserEventPayload307Visibility string
+
+// UserEventPayload308 The payload of the event, if requested.
+type UserEventPayload308 struct {
 	BoardId      string   `json:"boardId"`
 	Environments []string `json:"environments"`
 	OperationId  string   `json:"operationId"`
 	ProjectId    string   `json:"projectId"`
 }
 
-// UserEventPayload308 The payload of the event, if requested.
-type UserEventPayload308 struct {
+// UserEventPayload309 The payload of the event, if requested.
+type UserEventPayload309 struct {
 	BoardId     string `json:"boardId"`
 	OperationId string `json:"operationId"`
 	ProjectId   string `json:"projectId"`
 }
 
-// UserEventPayload309 The payload of the event, if requested.
-type UserEventPayload309 struct {
+// UserEventPayload310 The payload of the event, if requested.
+type UserEventPayload310 struct {
 	OperationId string `json:"operationId"`
 	SchemaId    string `json:"schemaId"`
 }
 
-// UserEventPayload310 The payload of the event, if requested.
-type UserEventPayload310 struct {
+// UserEventPayload311 The payload of the event, if requested.
+type UserEventPayload311 struct {
 	AccessPolicy struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
@@ -13466,15 +13509,15 @@ type UserEventPayload310 struct {
 	} `json:"parentAccessPolicy,omitempty"`
 }
 
-// UserEventPayload311 The payload of the event, if requested.
-type UserEventPayload311 struct {
+// UserEventPayload312 The payload of the event, if requested.
+type UserEventPayload312 struct {
 	AccessPolicy struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"accessPolicy"`
 	Changes *struct {
 		AddedRestrictions   *[]string                                     `json:"addedRestrictions,omitempty"`
-		DescriptionChanged  *UserEventPayload311ChangesDescriptionChanged `json:"descriptionChanged,omitempty"`
+		DescriptionChanged  *UserEventPayload312ChangesDescriptionChanged `json:"descriptionChanged,omitempty"`
 		RemovedRestrictions *[]string                                     `json:"removedRestrictions,omitempty"`
 		UpdatedRestrictions *[]string                                     `json:"updatedRestrictions,omitempty"`
 	} `json:"changes,omitempty"`
@@ -13489,35 +13532,35 @@ type UserEventPayload311 struct {
 	} `json:"previousParentAccessPolicy,omitempty"`
 }
 
-// UserEventPayload311ChangesDescriptionChanged defines model for UserEvent.Payload.311.Changes.DescriptionChanged.
-type UserEventPayload311ChangesDescriptionChanged bool
+// UserEventPayload312ChangesDescriptionChanged defines model for UserEvent.Payload.312.Changes.DescriptionChanged.
+type UserEventPayload312ChangesDescriptionChanged bool
 
-// UserEventPayload312 The payload of the event, if requested.
-type UserEventPayload312 struct {
+// UserEventPayload313 The payload of the event, if requested.
+type UserEventPayload313 struct {
 	AccessPolicy struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"accessPolicy"`
 }
 
-// UserEventPayload313 The payload of the event, if requested.
-type UserEventPayload313 struct {
+// UserEventPayload314 The payload of the event, if requested.
+type UserEventPayload314 struct {
 	AccessPolicy struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
 	} `json:"accessPolicy"`
 	Member struct {
 		Id   string                        `json:"id"`
-		Kind UserEventPayload313MemberKind `json:"kind"`
+		Kind UserEventPayload314MemberKind `json:"kind"`
 		Name *string                       `json:"name,omitempty"`
 	} `json:"member"`
 }
 
-// UserEventPayload313MemberKind defines model for UserEvent.Payload.313.Member.Kind.
-type UserEventPayload313MemberKind string
+// UserEventPayload314MemberKind defines model for UserEvent.Payload.314.Member.Kind.
+type UserEventPayload314MemberKind string
 
-// UserEventPayload314 The payload of the event, if requested.
-type UserEventPayload314 struct {
+// UserEventPayload315 The payload of the event, if requested.
+type UserEventPayload315 struct {
 	// AccessPolicy Access policy bound to the key at creation.
 	AccessPolicy *struct {
 		Id   string  `json:"id"`
@@ -13537,35 +13580,35 @@ type UserEventPayload314 struct {
 
 		// LimitAmount Spend cap, in dollars.
 		LimitAmount   float32                                `json:"limitAmount"`
-		RefreshPeriod UserEventPayload314BudgetRefreshPeriod `json:"refreshPeriod"`
+		RefreshPeriod UserEventPayload315BudgetRefreshPeriod `json:"refreshPeriod"`
 	} `json:"budget,omitempty"`
 
 	// BypassAll True when the key was created to bypass all of the team's restrictions (the ZDR-only model restriction and the provider/model allowlist).
-	BypassAll *UserEventPayload314BypassAll `json:"bypassAll,omitempty"`
+	BypassAll *UserEventPayload315BypassAll `json:"bypassAll,omitempty"`
 
 	// ZdrExemption True when the key was created with a ZDR exemption.
-	ZdrExemption *UserEventPayload314ZdrExemption `json:"zdrExemption,omitempty"`
+	ZdrExemption *UserEventPayload315ZdrExemption `json:"zdrExemption,omitempty"`
 }
 
-// UserEventPayload314BudgetRefreshPeriod defines model for UserEvent.Payload.314.Budget.RefreshPeriod.
-type UserEventPayload314BudgetRefreshPeriod string
+// UserEventPayload315BudgetRefreshPeriod defines model for UserEvent.Payload.315.Budget.RefreshPeriod.
+type UserEventPayload315BudgetRefreshPeriod string
 
-// UserEventPayload314BypassAll True when the key was created to bypass all of the team's restrictions (the ZDR-only model restriction and the provider/model allowlist).
-type UserEventPayload314BypassAll bool
+// UserEventPayload315BypassAll True when the key was created to bypass all of the team's restrictions (the ZDR-only model restriction and the provider/model allowlist).
+type UserEventPayload315BypassAll bool
 
-// UserEventPayload314ZdrExemption True when the key was created with a ZDR exemption.
-type UserEventPayload314ZdrExemption bool
+// UserEventPayload315ZdrExemption True when the key was created with a ZDR exemption.
+type UserEventPayload315ZdrExemption bool
 
-// UserEventPayload315 The payload of the event, if requested.
-type UserEventPayload315 struct {
+// UserEventPayload316 The payload of the event, if requested.
+type UserEventPayload316 struct {
 	ApiKey struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"apiKey"`
 }
 
-// UserEventPayload316 The payload of the event, if requested.
-type UserEventPayload316 struct {
+// UserEventPayload317 The payload of the event, if requested.
+type UserEventPayload317 struct {
 	ApiKey struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
@@ -13580,9 +13623,9 @@ type UserEventPayload316 struct {
 
 		// LimitAmount Spend cap, in dollars.
 		LimitAmount   float32                                `json:"limitAmount"`
-		RefreshPeriod UserEventPayload316BudgetRefreshPeriod `json:"refreshPeriod"`
+		RefreshPeriod UserEventPayload317BudgetRefreshPeriod `json:"refreshPeriod"`
 	} `json:"budget,omitempty"`
-	Change        UserEventPayload316Change `json:"change"`
+	Change        UserEventPayload317Change `json:"change"`
 	Justification *string                   `json:"justification,omitempty"`
 
 	// PreviousBudget Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
@@ -13594,27 +13637,27 @@ type UserEventPayload316 struct {
 
 		// LimitAmount Spend cap, in dollars.
 		LimitAmount   float32                                        `json:"limitAmount"`
-		RefreshPeriod UserEventPayload316PreviousBudgetRefreshPeriod `json:"refreshPeriod"`
+		RefreshPeriod UserEventPayload317PreviousBudgetRefreshPeriod `json:"refreshPeriod"`
 	} `json:"previousBudget,omitempty"`
 }
 
-// UserEventPayload316BudgetRefreshPeriod defines model for UserEvent.Payload.316.Budget.RefreshPeriod.
-type UserEventPayload316BudgetRefreshPeriod string
+// UserEventPayload317BudgetRefreshPeriod defines model for UserEvent.Payload.317.Budget.RefreshPeriod.
+type UserEventPayload317BudgetRefreshPeriod string
 
-// UserEventPayload316Change defines model for UserEvent.Payload.316.Change.
-type UserEventPayload316Change string
+// UserEventPayload317Change defines model for UserEvent.Payload.317.Change.
+type UserEventPayload317Change string
 
-// UserEventPayload316PreviousBudgetRefreshPeriod defines model for UserEvent.Payload.316.PreviousBudget.RefreshPeriod.
-type UserEventPayload316PreviousBudgetRefreshPeriod string
+// UserEventPayload317PreviousBudgetRefreshPeriod defines model for UserEvent.Payload.317.PreviousBudget.RefreshPeriod.
+type UserEventPayload317PreviousBudgetRefreshPeriod string
 
-// UserEventPayload317 The payload of the event, if requested.
-type UserEventPayload317 struct {
-	Change     UserEventPayload317Change `json:"change"`
+// UserEventPayload318 The payload of the event, if requested.
+type UserEventPayload318 struct {
+	Change     UserEventPayload318Change `json:"change"`
 	Commitment *struct {
 		DeferredInvoiceTargetBalance string  `json:"deferredInvoiceTargetBalance"`
 		MaximumMonthlySpend          *string `json:"maximumMonthlySpend"`
 	} `json:"commitment,omitempty"`
-	Previous *UserEvent_Payload_317_Previous `json:"previous,omitempty"`
+	Previous *UserEvent_Payload_318_Previous `json:"previous,omitempty"`
 	Settings *struct {
 		MaximumMonthlySpend *string `json:"maximumMonthlySpend"`
 		MinimumBalance      string  `json:"minimumBalance"`
@@ -13622,33 +13665,25 @@ type UserEventPayload317 struct {
 	} `json:"settings,omitempty"`
 }
 
-// UserEventPayload317Change defines model for UserEvent.Payload.317.Change.
-type UserEventPayload317Change string
+// UserEventPayload318Change defines model for UserEvent.Payload.318.Change.
+type UserEventPayload318Change string
 
-// UserEventPayload317Previous0 defines model for UserEvent.Payload.317.Previous.0.
-type UserEventPayload317Previous0 struct {
+// UserEventPayload318Previous0 defines model for UserEvent.Payload.318.Previous.0.
+type UserEventPayload318Previous0 struct {
 	MaximumMonthlySpend *string `json:"maximumMonthlySpend"`
 	MinimumBalance      string  `json:"minimumBalance"`
 	TargetBalance       string  `json:"targetBalance"`
 }
 
-// UserEventPayload317Previous1 defines model for UserEvent.Payload.317.Previous.1.
-type UserEventPayload317Previous1 struct {
+// UserEventPayload318Previous1 defines model for UserEvent.Payload.318.Previous.1.
+type UserEventPayload318Previous1 struct {
 	DeferredInvoiceTargetBalance string  `json:"deferredInvoiceTargetBalance"`
 	MaximumMonthlySpend          *string `json:"maximumMonthlySpend"`
 }
 
-// UserEvent_Payload_317_Previous defines model for UserEvent.Payload.317.Previous.
-type UserEvent_Payload_317_Previous struct {
+// UserEvent_Payload_318_Previous defines model for UserEvent.Payload.318.Previous.
+type UserEvent_Payload_318_Previous struct {
 	union json.RawMessage
-}
-
-// UserEventPayload318 The payload of the event, if requested.
-type UserEventPayload318 struct {
-	AutoRouter struct {
-		Id          string   `json:"id"`
-		MemberCount *float32 `json:"memberCount,omitempty"`
-	} `json:"autoRouter"`
 }
 
 // UserEventPayload319 The payload of the event, if requested.
@@ -13657,64 +13692,72 @@ type UserEventPayload319 struct {
 		Id          string   `json:"id"`
 		MemberCount *float32 `json:"memberCount,omitempty"`
 	} `json:"autoRouter"`
-	ChangedFields *[]UserEventPayload319ChangedFields `json:"changedFields,omitempty"`
 }
-
-// UserEventPayload319ChangedFields defines model for UserEvent.Payload.319.ChangedFields.
-type UserEventPayload319ChangedFields string
 
 // UserEventPayload320 The payload of the event, if requested.
 type UserEventPayload320 struct {
+	AutoRouter struct {
+		Id          string   `json:"id"`
+		MemberCount *float32 `json:"memberCount,omitempty"`
+	} `json:"autoRouter"`
+	ChangedFields *[]UserEventPayload320ChangedFields `json:"changedFields,omitempty"`
+}
+
+// UserEventPayload320ChangedFields defines model for UserEvent.Payload.320.ChangedFields.
+type UserEventPayload320ChangedFields string
+
+// UserEventPayload321 The payload of the event, if requested.
+type UserEventPayload321 struct {
 	// Budget `api-key` defaults may cover only some key spend attributions.
 	Budget *struct {
 		AlertThresholds *[]float32                            `json:"alertThresholds,omitempty"`
-		AppliesTo       *[]UserEventPayload320BudgetAppliesTo `json:"appliesTo,omitempty"`
+		AppliesTo       *[]UserEventPayload321BudgetAppliesTo `json:"appliesTo,omitempty"`
 
 		// ExpiresAt When the budget lapses to the scope's default, in ms since the epoch.
 		ExpiresAt *float32 `json:"expiresAt,omitempty"`
 
 		// LimitAmount Spend cap, in dollars.
 		LimitAmount   float32                                `json:"limitAmount"`
-		RefreshPeriod UserEventPayload320BudgetRefreshPeriod `json:"refreshPeriod"`
+		RefreshPeriod UserEventPayload321BudgetRefreshPeriod `json:"refreshPeriod"`
 	} `json:"budget,omitempty"`
-	Change        UserEventPayload320Change `json:"change"`
+	Change        UserEventPayload321Change `json:"change"`
 	Justification *string                   `json:"justification,omitempty"`
 
 	// PreviousBudget `api-key` defaults may cover only some key spend attributions.
 	PreviousBudget *struct {
 		AlertThresholds *[]float32                                    `json:"alertThresholds,omitempty"`
-		AppliesTo       *[]UserEventPayload320PreviousBudgetAppliesTo `json:"appliesTo,omitempty"`
+		AppliesTo       *[]UserEventPayload321PreviousBudgetAppliesTo `json:"appliesTo,omitempty"`
 
 		// ExpiresAt When the budget lapses to the scope's default, in ms since the epoch.
 		ExpiresAt *float32 `json:"expiresAt,omitempty"`
 
 		// LimitAmount Spend cap, in dollars.
 		LimitAmount   float32                                        `json:"limitAmount"`
-		RefreshPeriod UserEventPayload320PreviousBudgetRefreshPeriod `json:"refreshPeriod"`
+		RefreshPeriod UserEventPayload321PreviousBudgetRefreshPeriod `json:"refreshPeriod"`
 	} `json:"previousBudget,omitempty"`
-	ScopeType UserEventPayload320ScopeType `json:"scopeType"`
+	ScopeType UserEventPayload321ScopeType `json:"scopeType"`
 }
 
-// UserEventPayload320BudgetAppliesTo defines model for UserEvent.Payload.320.Budget.AppliesTo.
-type UserEventPayload320BudgetAppliesTo string
+// UserEventPayload321BudgetAppliesTo defines model for UserEvent.Payload.321.Budget.AppliesTo.
+type UserEventPayload321BudgetAppliesTo string
 
-// UserEventPayload320BudgetRefreshPeriod defines model for UserEvent.Payload.320.Budget.RefreshPeriod.
-type UserEventPayload320BudgetRefreshPeriod string
+// UserEventPayload321BudgetRefreshPeriod defines model for UserEvent.Payload.321.Budget.RefreshPeriod.
+type UserEventPayload321BudgetRefreshPeriod string
 
-// UserEventPayload320Change defines model for UserEvent.Payload.320.Change.
-type UserEventPayload320Change string
+// UserEventPayload321Change defines model for UserEvent.Payload.321.Change.
+type UserEventPayload321Change string
 
-// UserEventPayload320PreviousBudgetAppliesTo defines model for UserEvent.Payload.320.PreviousBudget.AppliesTo.
-type UserEventPayload320PreviousBudgetAppliesTo string
+// UserEventPayload321PreviousBudgetAppliesTo defines model for UserEvent.Payload.321.PreviousBudget.AppliesTo.
+type UserEventPayload321PreviousBudgetAppliesTo string
 
-// UserEventPayload320PreviousBudgetRefreshPeriod defines model for UserEvent.Payload.320.PreviousBudget.RefreshPeriod.
-type UserEventPayload320PreviousBudgetRefreshPeriod string
+// UserEventPayload321PreviousBudgetRefreshPeriod defines model for UserEvent.Payload.321.PreviousBudget.RefreshPeriod.
+type UserEventPayload321PreviousBudgetRefreshPeriod string
 
-// UserEventPayload320ScopeType defines model for UserEvent.Payload.320.ScopeType.
-type UserEventPayload320ScopeType string
+// UserEventPayload321ScopeType defines model for UserEvent.Payload.321.ScopeType.
+type UserEventPayload321ScopeType string
 
-// UserEventPayload321 The payload of the event, if requested.
-type UserEventPayload321 struct {
+// UserEventPayload322 The payload of the event, if requested.
+type UserEventPayload322 struct {
 	Credential struct {
 		Id           string `json:"id"`
 		Name         string `json:"name"`
@@ -13722,13 +13765,13 @@ type UserEventPayload321 struct {
 	} `json:"credential"`
 }
 
-// UserEventPayload322 The payload of the event, if requested.
-type UserEventPayload322 struct {
+// UserEventPayload323 The payload of the event, if requested.
+type UserEventPayload323 struct {
 	Changes *struct {
-		Active            *UserEventPayload322ChangesActive            `json:"active,omitempty"`
-		KeyReplaced       *UserEventPayload322ChangesKeyReplaced       `json:"keyReplaced,omitempty"`
+		Active            *UserEventPayload323ChangesActive            `json:"active,omitempty"`
+		KeyReplaced       *UserEventPayload323ChangesKeyReplaced       `json:"keyReplaced,omitempty"`
 		PreviousName      *string                                      `json:"previousName,omitempty"`
-		ZeroDataRetention *UserEventPayload322ChangesZeroDataRetention `json:"zeroDataRetention,omitempty"`
+		ZeroDataRetention *UserEventPayload323ChangesZeroDataRetention `json:"zeroDataRetention,omitempty"`
 	} `json:"changes,omitempty"`
 	Credential struct {
 		Id           string `json:"id"`
@@ -13737,17 +13780,17 @@ type UserEventPayload322 struct {
 	} `json:"credential"`
 }
 
-// UserEventPayload322ChangesActive defines model for UserEvent.Payload.322.Changes.Active.
-type UserEventPayload322ChangesActive bool
+// UserEventPayload323ChangesActive defines model for UserEvent.Payload.323.Changes.Active.
+type UserEventPayload323ChangesActive bool
 
-// UserEventPayload322ChangesKeyReplaced defines model for UserEvent.Payload.322.Changes.KeyReplaced.
-type UserEventPayload322ChangesKeyReplaced bool
+// UserEventPayload323ChangesKeyReplaced defines model for UserEvent.Payload.323.Changes.KeyReplaced.
+type UserEventPayload323ChangesKeyReplaced bool
 
-// UserEventPayload322ChangesZeroDataRetention defines model for UserEvent.Payload.322.Changes.ZeroDataRetention.
-type UserEventPayload322ChangesZeroDataRetention bool
+// UserEventPayload323ChangesZeroDataRetention defines model for UserEvent.Payload.323.Changes.ZeroDataRetention.
+type UserEventPayload323ChangesZeroDataRetention bool
 
-// UserEventPayload323 The payload of the event, if requested.
-type UserEventPayload323 struct {
+// UserEventPayload324 The payload of the event, if requested.
+type UserEventPayload324 struct {
 	Added      []string `json:"added"`
 	Changed    []string `json:"changed"`
 	Credential struct {
@@ -13758,166 +13801,166 @@ type UserEventPayload323 struct {
 	Removed []string `json:"removed"`
 }
 
-// UserEventPayload324 The payload of the event, if requested.
-type UserEventPayload324 struct {
-	Enabled UserEventPayload324Enabled `json:"enabled"`
-}
-
-// UserEventPayload324Enabled defines model for UserEvent.Payload.324.Enabled.
-type UserEventPayload324Enabled bool
-
 // UserEventPayload325 The payload of the event, if requested.
 type UserEventPayload325 struct {
+	Enabled UserEventPayload325Enabled `json:"enabled"`
+}
+
+// UserEventPayload325Enabled defines model for UserEvent.Payload.325.Enabled.
+type UserEventPayload325Enabled bool
+
+// UserEventPayload326 The payload of the event, if requested.
+type UserEventPayload326 struct {
 	Amount           string `json:"amount"`
 	PurchaseIntentId string `json:"purchaseIntentId"`
 }
 
-// UserEventPayload326 The payload of the event, if requested.
-type UserEventPayload326 struct {
+// UserEventPayload327 The payload of the event, if requested.
+type UserEventPayload327 struct {
 	ModerationPolicyCount float32 `json:"moderationPolicyCount"`
 	PiiRedaction          struct {
-		From UserEventPayload326PiiRedactionFrom `json:"from"`
-		To   UserEventPayload326PiiRedactionTo   `json:"to"`
+		From UserEventPayload327PiiRedactionFrom `json:"from"`
+		To   UserEventPayload327PiiRedactionTo   `json:"to"`
 	} `json:"piiRedaction"`
 	PoliciesAdded    []string `json:"policiesAdded"`
 	PoliciesModified []string `json:"policiesModified"`
 	PoliciesRemoved  []string `json:"policiesRemoved"`
 }
 
-// UserEventPayload326PiiRedactionFrom defines model for UserEvent.Payload.326.PiiRedaction.From.
-type UserEventPayload326PiiRedactionFrom bool
+// UserEventPayload327PiiRedactionFrom defines model for UserEvent.Payload.327.PiiRedaction.From.
+type UserEventPayload327PiiRedactionFrom bool
 
-// UserEventPayload326PiiRedactionTo defines model for UserEvent.Payload.326.PiiRedaction.To.
-type UserEventPayload326PiiRedactionTo bool
-
-// UserEventPayload327 The payload of the event, if requested.
-type UserEventPayload327 struct {
-	Countries []string `json:"countries"`
-}
+// UserEventPayload327PiiRedactionTo defines model for UserEvent.Payload.327.PiiRedaction.To.
+type UserEventPayload327PiiRedactionTo bool
 
 // UserEventPayload328 The payload of the event, if requested.
 type UserEventPayload328 struct {
-	Enabled UserEventPayload328Enabled `json:"enabled"`
-	Mode    UserEventPayload328Mode    `json:"mode"`
-	Via     *UserEventPayload328Via    `json:"via,omitempty"`
+	Countries []string `json:"countries"`
 }
-
-// UserEventPayload328Enabled defines model for UserEvent.Payload.328.Enabled.
-type UserEventPayload328Enabled bool
-
-// UserEventPayload328Mode defines model for UserEvent.Payload.328.Mode.
-type UserEventPayload328Mode string
-
-// UserEventPayload328Via defines model for UserEvent.Payload.328.Via.
-type UserEventPayload328Via string
 
 // UserEventPayload329 The payload of the event, if requested.
 type UserEventPayload329 struct {
-	Kind UserEventPayload329Kind `json:"kind"`
-
-	// PreviousKind `null` when there was no config before: a set-up, not a switch.
-	PreviousKind *UserEventPayload329PreviousKind `json:"previousKind"`
-
-	// Via Only a set-up with the Vercel credential scan can come this way.
-	Via *UserEventPayload329Via `json:"via,omitempty"`
+	Enabled UserEventPayload329Enabled `json:"enabled"`
+	Mode    UserEventPayload329Mode    `json:"mode"`
+	Via     *UserEventPayload329Via    `json:"via,omitempty"`
 }
 
-// UserEventPayload329Kind defines model for UserEvent.Payload.329.Kind.
-type UserEventPayload329Kind string
+// UserEventPayload329Enabled defines model for UserEvent.Payload.329.Enabled.
+type UserEventPayload329Enabled bool
 
-// UserEventPayload329PreviousKind `null` when there was no config before: a set-up, not a switch.
-type UserEventPayload329PreviousKind string
+// UserEventPayload329Mode defines model for UserEvent.Payload.329.Mode.
+type UserEventPayload329Mode string
 
-// UserEventPayload329Via Only a set-up with the Vercel credential scan can come this way.
+// UserEventPayload329Via defines model for UserEvent.Payload.329.Via.
 type UserEventPayload329Via string
 
 // UserEventPayload330 The payload of the event, if requested.
 type UserEventPayload330 struct {
-	EndpointOrigin string `json:"endpointOrigin"`
+	Kind UserEventPayload330Kind `json:"kind"`
+
+	// PreviousKind `null` when there was no config before: a set-up, not a switch.
+	PreviousKind *UserEventPayload330PreviousKind `json:"previousKind"`
+
+	// Via Only a set-up with the Vercel credential scan can come this way.
+	Via *UserEventPayload330Via `json:"via,omitempty"`
 }
+
+// UserEventPayload330Kind defines model for UserEvent.Payload.330.Kind.
+type UserEventPayload330Kind string
+
+// UserEventPayload330PreviousKind `null` when there was no config before: a set-up, not a switch.
+type UserEventPayload330PreviousKind string
+
+// UserEventPayload330Via Only a set-up with the Vercel credential scan can come this way.
+type UserEventPayload330Via string
 
 // UserEventPayload331 The payload of the event, if requested.
 type UserEventPayload331 struct {
 	EndpointOrigin string `json:"endpointOrigin"`
-	Host           string `json:"host"`
 }
 
 // UserEventPayload332 The payload of the event, if requested.
 type UserEventPayload332 struct {
-	FailureMode    *UserEventPayload332FailureMode `json:"failureMode,omitempty"`
-	Mode           *UserEventPayload332Mode        `json:"mode,omitempty"`
-	RolloutPercent *float32                        `json:"rolloutPercent,omitempty"`
-	TimeoutMs      *float32                        `json:"timeoutMs,omitempty"`
-	Via            *UserEventPayload332Via         `json:"via,omitempty"`
+	EndpointOrigin string `json:"endpointOrigin"`
+	Host           string `json:"host"`
 }
-
-// UserEventPayload332FailureMode defines model for UserEvent.Payload.332.FailureMode.
-type UserEventPayload332FailureMode string
-
-// UserEventPayload332Mode defines model for UserEvent.Payload.332.Mode.
-type UserEventPayload332Mode string
-
-// UserEventPayload332Via defines model for UserEvent.Payload.332.Via.
-type UserEventPayload332Via string
 
 // UserEventPayload333 The payload of the event, if requested.
 type UserEventPayload333 struct {
-	PreviousSecretGracePeriodHours *float32 `json:"previousSecretGracePeriodHours,omitempty"`
+	FailureMode    *UserEventPayload333FailureMode `json:"failureMode,omitempty"`
+	Mode           *UserEventPayload333Mode        `json:"mode,omitempty"`
+	RolloutPercent *float32                        `json:"rolloutPercent,omitempty"`
+	TimeoutMs      *float32                        `json:"timeoutMs,omitempty"`
+	Via            *UserEventPayload333Via         `json:"via,omitempty"`
 }
+
+// UserEventPayload333FailureMode defines model for UserEvent.Payload.333.FailureMode.
+type UserEventPayload333FailureMode string
+
+// UserEventPayload333Mode defines model for UserEvent.Payload.333.Mode.
+type UserEventPayload333Mode string
+
+// UserEventPayload333Via defines model for UserEvent.Payload.333.Via.
+type UserEventPayload333Via string
 
 // UserEventPayload334 The payload of the event, if requested.
 type UserEventPayload334 struct {
-	HeaderNames []string `json:"headerNames"`
+	PreviousSecretGracePeriodHours *float32 `json:"previousSecretGracePeriodHours,omitempty"`
 }
 
 // UserEventPayload335 The payload of the event, if requested.
 type UserEventPayload335 struct {
-	Regions []string `json:"regions"`
+	HeaderNames []string `json:"headerNames"`
 }
 
 // UserEventPayload336 The payload of the event, if requested.
 type UserEventPayload336 struct {
-	Added   []string `json:"added"`
-	Removed []string `json:"removed"`
+	Regions []string `json:"regions"`
 }
 
 // UserEventPayload337 The payload of the event, if requested.
 type UserEventPayload337 struct {
+	Added   []string `json:"added"`
+	Removed []string `json:"removed"`
+}
+
+// UserEventPayload338 The payload of the event, if requested.
+type UserEventPayload338 struct {
 	ActorName *string `json:"actorName,omitempty"`
 
 	// ActorType Set on AI Gateway console changes, whose principal is the system.
-	ActorType *UserEventPayload337ActorType `json:"actorType,omitempty"`
+	ActorType *UserEventPayload338ActorType `json:"actorType,omitempty"`
 	Locked    []string                      `json:"locked"`
 	Unlocked  []string                      `json:"unlocked"`
 }
 
-// UserEventPayload337ActorType Set on AI Gateway console changes, whose principal is the system.
-type UserEventPayload337ActorType string
+// UserEventPayload338ActorType Set on AI Gateway console changes, whose principal is the system.
+type UserEventPayload338ActorType string
 
-// UserEventPayload338 The payload of the event, if requested.
-type UserEventPayload338 struct {
+// UserEventPayload339 The payload of the event, if requested.
+type UserEventPayload339 struct {
 	PrivateModel struct {
 		ProviderSlug string `json:"providerSlug"`
 		Slug         string `json:"slug"`
 	} `json:"privateModel"`
 }
 
-// UserEventPayload339 The payload of the event, if requested.
-type UserEventPayload339 struct {
+// UserEventPayload340 The payload of the event, if requested.
+type UserEventPayload340 struct {
 	PrivateModel struct {
 		Slug string `json:"slug"`
 	} `json:"privateModel"`
 }
 
-// UserEventPayload340 The payload of the event, if requested.
-type UserEventPayload340 struct {
+// UserEventPayload341 The payload of the event, if requested.
+type UserEventPayload341 struct {
 	PrivateProvider struct {
 		Slug string `json:"slug"`
 	} `json:"privateProvider"`
 }
 
-// UserEventPayload341 The payload of the event, if requested.
-type UserEventPayload341 struct {
+// UserEventPayload342 The payload of the event, if requested.
+type UserEventPayload342 struct {
 	Router struct {
 		DisplayName *string  `json:"displayName,omitempty"`
 		Id          string   `json:"id"`
@@ -13925,9 +13968,9 @@ type UserEventPayload341 struct {
 	} `json:"router"`
 }
 
-// UserEventPayload342 The payload of the event, if requested.
-type UserEventPayload342 struct {
-	ChangedFields *[]UserEventPayload342ChangedFields `json:"changedFields,omitempty"`
+// UserEventPayload343 The payload of the event, if requested.
+type UserEventPayload343 struct {
+	ChangedFields *[]UserEventPayload343ChangedFields `json:"changedFields,omitempty"`
 	Router        struct {
 		DisplayName *string  `json:"displayName,omitempty"`
 		Id          string   `json:"id"`
@@ -13935,11 +13978,11 @@ type UserEventPayload342 struct {
 	} `json:"router"`
 }
 
-// UserEventPayload342ChangedFields defines model for UserEvent.Payload.342.ChangedFields.
-type UserEventPayload342ChangedFields string
+// UserEventPayload343ChangedFields defines model for UserEvent.Payload.343.ChangedFields.
+type UserEventPayload343ChangedFields string
 
-// UserEventPayload343 The payload of the event, if requested.
-type UserEventPayload343 struct {
+// UserEventPayload344 The payload of the event, if requested.
+type UserEventPayload344 struct {
 	Rule struct {
 		Id           string  `json:"id"`
 		Model        *string `json:"model,omitempty"`
@@ -13948,10 +13991,10 @@ type UserEventPayload343 struct {
 	} `json:"rule"`
 }
 
-// UserEventPayload344 The payload of the event, if requested.
-type UserEventPayload344 struct {
-	ChangedFields        *[]UserEventPayload344ChangedFields `json:"changedFields,omitempty"`
-	Enabled              *UserEventPayload344Enabled         `json:"enabled,omitempty"`
+// UserEventPayload345 The payload of the event, if requested.
+type UserEventPayload345 struct {
+	ChangedFields        *[]UserEventPayload345ChangedFields `json:"changedFields,omitempty"`
+	Enabled              *UserEventPayload345Enabled         `json:"enabled,omitempty"`
 	PreviousRewriteModel *string                             `json:"previousRewriteModel,omitempty"`
 	Rule                 struct {
 		Id           string  `json:"id"`
@@ -13961,14 +14004,14 @@ type UserEventPayload344 struct {
 	} `json:"rule"`
 }
 
-// UserEventPayload344ChangedFields defines model for UserEvent.Payload.344.ChangedFields.
-type UserEventPayload344ChangedFields string
+// UserEventPayload345ChangedFields defines model for UserEvent.Payload.345.ChangedFields.
+type UserEventPayload345ChangedFields string
 
-// UserEventPayload344Enabled defines model for UserEvent.Payload.344.Enabled.
-type UserEventPayload344Enabled bool
+// UserEventPayload345Enabled defines model for UserEvent.Payload.345.Enabled.
+type UserEventPayload345Enabled bool
 
-// UserEventPayload345 The payload of the event, if requested.
-type UserEventPayload345 struct {
+// UserEventPayload346 The payload of the event, if requested.
+type UserEventPayload346 struct {
 	// AppId Associates the event with a Vercel App; rendered when `appName` is absent.
 	AppId   *string `json:"appId,omitempty"`
 	AppName *string `json:"appName,omitempty"`
@@ -13982,9 +14025,9 @@ type UserEventPayload345 struct {
 
 		// LimitAmount Spend cap, in dollars.
 		LimitAmount   float32                                `json:"limitAmount"`
-		RefreshPeriod UserEventPayload345BudgetRefreshPeriod `json:"refreshPeriod"`
+		RefreshPeriod UserEventPayload346BudgetRefreshPeriod `json:"refreshPeriod"`
 	} `json:"budget,omitempty"`
-	Change        UserEventPayload345Change `json:"change"`
+	Change        UserEventPayload346Change `json:"change"`
 	Justification *string                   `json:"justification,omitempty"`
 
 	// PreviousBudget Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from `@api/pubsub-types`) because `@api/pubsub-types` already depends on `@api/events`; importing it here would create a circular dependency. Must stay structurally aligned with `APIKeyBudget` in `@api/pubsub-types/event-payloads/api-keys`.
@@ -13996,83 +14039,83 @@ type UserEventPayload345 struct {
 
 		// LimitAmount Spend cap, in dollars.
 		LimitAmount   float32                                        `json:"limitAmount"`
-		RefreshPeriod UserEventPayload345PreviousBudgetRefreshPeriod `json:"refreshPeriod"`
+		RefreshPeriod UserEventPayload346PreviousBudgetRefreshPeriod `json:"refreshPeriod"`
 	} `json:"previousBudget,omitempty"`
 
 	// ProjectId Associates the event with a project for filtering; not rendered.
 	ProjectId   *string                      `json:"projectId,omitempty"`
 	ProjectName *string                      `json:"projectName,omitempty"`
-	ScopeType   UserEventPayload345ScopeType `json:"scopeType"`
+	ScopeType   UserEventPayload346ScopeType `json:"scopeType"`
 
 	// UserId Associates the event with a member for filtering; not rendered.
 	UserId   *string `json:"userId,omitempty"`
 	UserName *string `json:"userName,omitempty"`
 }
 
-// UserEventPayload345BudgetRefreshPeriod defines model for UserEvent.Payload.345.Budget.RefreshPeriod.
-type UserEventPayload345BudgetRefreshPeriod string
+// UserEventPayload346BudgetRefreshPeriod defines model for UserEvent.Payload.346.Budget.RefreshPeriod.
+type UserEventPayload346BudgetRefreshPeriod string
 
-// UserEventPayload345Change defines model for UserEvent.Payload.345.Change.
-type UserEventPayload345Change string
+// UserEventPayload346Change defines model for UserEvent.Payload.346.Change.
+type UserEventPayload346Change string
 
-// UserEventPayload345PreviousBudgetRefreshPeriod defines model for UserEvent.Payload.345.PreviousBudget.RefreshPeriod.
-type UserEventPayload345PreviousBudgetRefreshPeriod string
+// UserEventPayload346PreviousBudgetRefreshPeriod defines model for UserEvent.Payload.346.PreviousBudget.RefreshPeriod.
+type UserEventPayload346PreviousBudgetRefreshPeriod string
 
-// UserEventPayload345ScopeType defines model for UserEvent.Payload.345.ScopeType.
-type UserEventPayload345ScopeType string
-
-// UserEventPayload346 The payload of the event, if requested.
-type UserEventPayload346 struct {
-	Retention struct {
-		CeilingDays *float32                                `json:"ceilingDays,omitempty"`
-		CeilingMode UserEventPayload346RetentionCeilingMode `json:"ceilingMode"`
-		DefaultDays *float32                                `json:"defaultDays,omitempty"`
-		DefaultMode UserEventPayload346RetentionDefaultMode `json:"defaultMode"`
-	} `json:"retention"`
-}
-
-// UserEventPayload346RetentionCeilingMode defines model for UserEvent.Payload.346.Retention.CeilingMode.
-type UserEventPayload346RetentionCeilingMode string
-
-// UserEventPayload346RetentionDefaultMode defines model for UserEvent.Payload.346.Retention.DefaultMode.
-type UserEventPayload346RetentionDefaultMode string
+// UserEventPayload346ScopeType defines model for UserEvent.Payload.346.ScopeType.
+type UserEventPayload346ScopeType string
 
 // UserEventPayload347 The payload of the event, if requested.
 type UserEventPayload347 struct {
+	Retention struct {
+		CeilingDays *float32                                `json:"ceilingDays,omitempty"`
+		CeilingMode UserEventPayload347RetentionCeilingMode `json:"ceilingMode"`
+		DefaultDays *float32                                `json:"defaultDays,omitempty"`
+		DefaultMode UserEventPayload347RetentionDefaultMode `json:"defaultMode"`
+	} `json:"retention"`
+}
+
+// UserEventPayload347RetentionCeilingMode defines model for UserEvent.Payload.347.Retention.CeilingMode.
+type UserEventPayload347RetentionCeilingMode string
+
+// UserEventPayload347RetentionDefaultMode defines model for UserEvent.Payload.347.Retention.DefaultMode.
+type UserEventPayload347RetentionDefaultMode string
+
+// UserEventPayload348 The payload of the event, if requested.
+type UserEventPayload348 struct {
 	PreviousRetention *string `json:"previousRetention,omitempty"`
 	Retention         string  `json:"retention"`
 }
 
-// UserEventPayload348 The payload of the event, if requested.
-type UserEventPayload348 struct {
-	VirtualModelConfig struct {
-		DisplayName *string `json:"displayName,omitempty"`
-		Id          string  `json:"id"`
-		ModelSlug   *string `json:"modelSlug,omitempty"`
-	} `json:"virtualModelConfig"`
-}
-
 // UserEventPayload349 The payload of the event, if requested.
 type UserEventPayload349 struct {
-	ChangedFields      *[]UserEventPayload349ChangedFields `json:"changedFields,omitempty"`
 	VirtualModelConfig struct {
 		DisplayName *string `json:"displayName,omitempty"`
 		Id          string  `json:"id"`
 		ModelSlug   *string `json:"modelSlug,omitempty"`
 	} `json:"virtualModelConfig"`
 }
-
-// UserEventPayload349ChangedFields defines model for UserEvent.Payload.349.ChangedFields.
-type UserEventPayload349ChangedFields string
 
 // UserEventPayload350 The payload of the event, if requested.
 type UserEventPayload350 struct {
+	ChangedFields      *[]UserEventPayload350ChangedFields `json:"changedFields,omitempty"`
+	VirtualModelConfig struct {
+		DisplayName *string `json:"displayName,omitempty"`
+		Id          string  `json:"id"`
+		ModelSlug   *string `json:"modelSlug,omitempty"`
+	} `json:"virtualModelConfig"`
+}
+
+// UserEventPayload350ChangedFields defines model for UserEvent.Payload.350.ChangedFields.
+type UserEventPayload350ChangedFields string
+
+// UserEventPayload351 The payload of the event, if requested.
+type UserEventPayload351 struct {
 	Name    string `json:"name"`
 	OwnerId string `json:"ownerId"`
 }
 
-// UserEventPayload351 The payload of the event, if requested.
-type UserEventPayload351 struct {
+// UserEventPayload352 The payload of the event, if requested.
+type UserEventPayload352 struct {
 	Branch     *string `json:"branch,omitempty"`
 	DatabaseId string  `json:"databaseId"`
 
@@ -14084,8 +14127,8 @@ type UserEventPayload351 struct {
 	Region       string  `json:"region"`
 }
 
-// UserEventPayload352 The payload of the event, if requested.
-type UserEventPayload352 struct {
+// UserEventPayload353 The payload of the event, if requested.
+type UserEventPayload353 struct {
 	Branch      *string `json:"branch,omitempty"`
 	DatabaseId  string  `json:"databaseId"`
 	Environment string  `json:"environment"`
@@ -14096,8 +14139,8 @@ type UserEventPayload352 struct {
 	ProjectName string  `json:"projectName"`
 }
 
-// UserEventPayload353 The payload of the event, if requested.
-type UserEventPayload353 struct {
+// UserEventPayload354 The payload of the event, if requested.
+type UserEventPayload354 struct {
 	Branch           *string  `json:"branch,omitempty"`
 	DatabaseId       string   `json:"databaseId"`
 	Environment      string   `json:"environment"`
@@ -14112,22 +14155,22 @@ type UserEventPayload353 struct {
 		RowCount *float32 `json:"rowCount,omitempty"`
 	} `json:"queries"`
 	QueryCount float32                       `json:"queryCount"`
-	QueryType  UserEventPayload353QueryType  `json:"queryType"`
-	Readonly   UserEventPayload353Readonly   `json:"readonly"`
-	RolledBack UserEventPayload353RolledBack `json:"rolledBack"`
+	QueryType  UserEventPayload354QueryType  `json:"queryType"`
+	Readonly   UserEventPayload354Readonly   `json:"readonly"`
+	RolledBack UserEventPayload354RolledBack `json:"rolledBack"`
 }
 
-// UserEventPayload353QueryType defines model for UserEvent.Payload.353.QueryType.
-type UserEventPayload353QueryType string
+// UserEventPayload354QueryType defines model for UserEvent.Payload.354.QueryType.
+type UserEventPayload354QueryType string
 
-// UserEventPayload353Readonly defines model for UserEvent.Payload.353.Readonly.
-type UserEventPayload353Readonly bool
+// UserEventPayload354Readonly defines model for UserEvent.Payload.354.Readonly.
+type UserEventPayload354Readonly bool
 
-// UserEventPayload353RolledBack defines model for UserEvent.Payload.353.RolledBack.
-type UserEventPayload353RolledBack bool
+// UserEventPayload354RolledBack defines model for UserEvent.Payload.354.RolledBack.
+type UserEventPayload354RolledBack bool
 
-// UserEventPayload354 The payload of the event, if requested.
-type UserEventPayload354 struct {
+// UserEventPayload355 The payload of the event, if requested.
+type UserEventPayload355 struct {
 	Next struct {
 		PoolTier *string `json:"poolTier"`
 	} `json:"next"`
@@ -14136,8 +14179,8 @@ type UserEventPayload354 struct {
 	} `json:"previous"`
 }
 
-// UserEventPayload355 The payload of the event, if requested.
-type UserEventPayload355 struct {
+// UserEventPayload356 The payload of the event, if requested.
+type UserEventPayload356 struct {
 	Branch      *string `json:"branch,omitempty"`
 	DatabaseId  string  `json:"databaseId"`
 	Environment string  `json:"environment"`
@@ -14152,70 +14195,54 @@ type UserEventPayload355 struct {
 	Region      string `json:"region"`
 }
 
-// UserEventPayload356 The payload of the event, if requested.
-type UserEventPayload356 struct {
+// UserEventPayload357 The payload of the event, if requested.
+type UserEventPayload357 struct {
 	ProjectId   string   `json:"projectId"`
 	ProjectName string   `json:"projectName"`
 	SrcImages   []string `json:"srcImages"`
 }
 
-// UserEventPayload357 The payload of the event, if requested.
-type UserEventPayload357 struct {
+// UserEventPayload358 The payload of the event, if requested.
+type UserEventPayload358 struct {
 	ProjectId   string   `json:"projectId"`
 	ProjectName string   `json:"projectName"`
 	Tags        []string `json:"tags"`
 	Target      *string  `json:"target,omitempty"`
 }
 
-// UserEventPayload358 The payload of the event, if requested.
-type UserEventPayload358 struct {
-	Path        string `json:"path"`
-	ProjectId   string `json:"projectId"`
-	ProjectName string `json:"projectName"`
-}
-
 // UserEventPayload359 The payload of the event, if requested.
 type UserEventPayload359 struct {
+	Path        string `json:"path"`
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 }
 
 // UserEventPayload360 The payload of the event, if requested.
 type UserEventPayload360 struct {
+	ProjectId   string `json:"projectId"`
+	ProjectName string `json:"projectName"`
+}
+
+// UserEventPayload361 The payload of the event, if requested.
+type UserEventPayload361 struct {
 	ExpiresAt *float32 `json:"expiresAt,omitempty"`
 	ProjectId string   `json:"projectId"`
 	Scope     string   `json:"scope"`
 	Source    string   `json:"source"`
 }
 
-// UserEventPayload361 The payload of the event, if requested.
-type UserEventPayload361 struct {
+// UserEventPayload362 The payload of the event, if requested.
+type UserEventPayload362 struct {
 	ProjectId string `json:"projectId"`
 	Scope     string `json:"scope"`
 	Source    string `json:"source"`
 }
 
-// UserEventPayload362 The payload of the event, if requested.
-type UserEventPayload362 struct {
-	ConfigVersion UserEvent_Payload_362_ConfigVersion `json:"configVersion"`
-	ProjectId     string                              `json:"projectId"`
-	ProjectName   string                              `json:"projectName"`
-}
-
-// UserEventPayload362ConfigVersion0 defines model for UserEvent.Payload.362.ConfigVersion.0.
-type UserEventPayload362ConfigVersion0 = string
-
-// UserEventPayload362ConfigVersion1 defines model for UserEvent.Payload.362.ConfigVersion.1.
-type UserEventPayload362ConfigVersion1 = float32
-
-// UserEvent_Payload_362_ConfigVersion defines model for UserEvent.Payload.362.ConfigVersion.
-type UserEvent_Payload_362_ConfigVersion struct {
-	union json.RawMessage
-}
-
 // UserEventPayload363 The payload of the event, if requested.
 type UserEventPayload363 struct {
 	ConfigVersion UserEvent_Payload_363_ConfigVersion `json:"configVersion"`
+	ProjectId     string                              `json:"projectId"`
+	ProjectName   string                              `json:"projectName"`
 }
 
 // UserEventPayload363ConfigVersion0 defines model for UserEvent.Payload.363.ConfigVersion.0.
@@ -14231,9 +14258,7 @@ type UserEvent_Payload_363_ConfigVersion struct {
 
 // UserEventPayload364 The payload of the event, if requested.
 type UserEventPayload364 struct {
-	ConfigChangeCount *float32                            `json:"configChangeCount,omitempty"`
-	ConfigChanges     *[]map[string]interface{}           `json:"configChanges,omitempty"`
-	ConfigVersion     UserEvent_Payload_364_ConfigVersion `json:"configVersion"`
+	ConfigVersion UserEvent_Payload_364_ConfigVersion `json:"configVersion"`
 }
 
 // UserEventPayload364ConfigVersion0 defines model for UserEvent.Payload.364.ConfigVersion.0.
@@ -14249,12 +14274,9 @@ type UserEvent_Payload_364_ConfigVersion struct {
 
 // UserEventPayload365 The payload of the event, if requested.
 type UserEventPayload365 struct {
-	ConfigChangeCount *float32 `json:"configChangeCount,omitempty"`
-	ConfigChanges     *[]struct {
-		Action string  `json:"action"`
-		Id     *string `json:"id"`
-	} `json:"configChanges,omitempty"`
-	ConfigVersion UserEvent_Payload_365_ConfigVersion `json:"configVersion"`
+	ConfigChangeCount *float32                            `json:"configChangeCount,omitempty"`
+	ConfigChanges     *[]map[string]interface{}           `json:"configChanges,omitempty"`
+	ConfigVersion     UserEvent_Payload_365_ConfigVersion `json:"configVersion"`
 }
 
 // UserEventPayload365ConfigVersion0 defines model for UserEvent.Payload.365.ConfigVersion.0.
@@ -14270,65 +14292,86 @@ type UserEvent_Payload_365_ConfigVersion struct {
 
 // UserEventPayload366 The payload of the event, if requested.
 type UserEventPayload366 struct {
+	ConfigChangeCount *float32 `json:"configChangeCount,omitempty"`
+	ConfigChanges     *[]struct {
+		Action string  `json:"action"`
+		Id     *string `json:"id"`
+	} `json:"configChanges,omitempty"`
+	ConfigVersion UserEvent_Payload_366_ConfigVersion `json:"configVersion"`
+}
+
+// UserEventPayload366ConfigVersion0 defines model for UserEvent.Payload.366.ConfigVersion.0.
+type UserEventPayload366ConfigVersion0 = string
+
+// UserEventPayload366ConfigVersion1 defines model for UserEvent.Payload.366.ConfigVersion.1.
+type UserEventPayload366ConfigVersion1 = float32
+
+// UserEvent_Payload_366_ConfigVersion defines model for UserEvent.Payload.366.ConfigVersion.
+type UserEvent_Payload_366_ConfigVersion struct {
+	union json.RawMessage
+}
+
+// UserEventPayload367 The payload of the event, if requested.
+type UserEventPayload367 struct {
 	ConfigChangeCount float32                    `json:"configChangeCount"`
 	ConfigChanges     []map[string]interface{}   `json:"configChanges"`
 	ConfigVersion     float32                    `json:"configVersion"`
 	ProjectId         string                     `json:"projectId"`
 	ProjectName       *string                    `json:"projectName,omitempty"`
-	Restore           UserEventPayload366Restore `json:"restore"`
+	Restore           UserEventPayload367Restore `json:"restore"`
 }
 
-// UserEventPayload366Restore defines model for UserEvent.Payload.366.Restore.
-type UserEventPayload366Restore bool
+// UserEventPayload367Restore defines model for UserEvent.Payload.367.Restore.
+type UserEventPayload367Restore bool
 
-// UserEventPayload367 The payload of the event, if requested.
-type UserEventPayload367 struct {
+// UserEventPayload368 The payload of the event, if requested.
+type UserEventPayload368 struct {
 	ProjectId  string `json:"projectId"`
 	RuleGroups map[string]struct {
-		Action *UserEventPayload367RuleGroupsAction `json:"action,omitempty"`
-		Active UserEventPayload367RuleGroupsActive  `json:"active"`
+		Action *UserEventPayload368RuleGroupsAction `json:"action,omitempty"`
+		Active UserEventPayload368RuleGroupsActive  `json:"active"`
 	} `json:"ruleGroups"`
 	RulesetName string `json:"rulesetName"`
 }
 
-// UserEventPayload367RuleGroupsAction defines model for UserEvent.Payload.367.RuleGroups.Action.
-type UserEventPayload367RuleGroupsAction string
+// UserEventPayload368RuleGroupsAction defines model for UserEvent.Payload.368.RuleGroups.Action.
+type UserEventPayload368RuleGroupsAction string
 
-// UserEventPayload367RuleGroupsActive defines model for UserEvent.Payload.367.RuleGroups.Active.
-type UserEventPayload367RuleGroupsActive bool
+// UserEventPayload368RuleGroupsActive defines model for UserEvent.Payload.368.RuleGroups.Active.
+type UserEventPayload368RuleGroupsActive bool
 
-// UserEventPayload368 The payload of the event, if requested.
-type UserEventPayload368 struct {
-	Action      *UserEventPayload368Action `json:"action,omitempty"`
-	Active      UserEventPayload368Active  `json:"active"`
+// UserEventPayload369 The payload of the event, if requested.
+type UserEventPayload369 struct {
+	Action      *UserEventPayload369Action `json:"action,omitempty"`
+	Active      UserEventPayload369Active  `json:"active"`
 	ProjectId   string                     `json:"projectId"`
 	RulesetName string                     `json:"rulesetName"`
 }
 
-// UserEventPayload368Action defines model for UserEvent.Payload.368.Action.
-type UserEventPayload368Action string
+// UserEventPayload369Action defines model for UserEvent.Payload.369.Action.
+type UserEventPayload369Action string
 
-// UserEventPayload368Active defines model for UserEvent.Payload.368.Active.
-type UserEventPayload368Active bool
+// UserEventPayload369Active defines model for UserEvent.Payload.369.Active.
+type UserEventPayload369Active bool
 
-// UserEventPayload369 The payload of the event, if requested.
-type UserEventPayload369 struct {
+// UserEventPayload370 The payload of the event, if requested.
+type UserEventPayload370 struct {
 	ConsumerProjectId   string  `json:"consumerProjectId"`
 	ConsumerProjectName *string `json:"consumerProjectName,omitempty"`
 	ProjectId           string  `json:"projectId"`
 	ProjectName         *string `json:"projectName,omitempty"`
 }
 
-// UserEventPayload370 The payload of the event, if requested.
-type UserEventPayload370 struct {
-	Action UserEventPayload370Action `json:"action"`
-}
-
-// UserEventPayload370Action defines model for UserEvent.Payload.370.Action.
-type UserEventPayload370Action string
-
 // UserEventPayload371 The payload of the event, if requested.
 type UserEventPayload371 struct {
+	Action UserEventPayload371Action `json:"action"`
+}
+
+// UserEventPayload371Action defines model for UserEvent.Payload.371.Action.
+type UserEventPayload371Action string
+
+// UserEventPayload372 The payload of the event, if requested.
+type UserEventPayload372 struct {
 	Environment string `json:"environment"`
 
 	// ExpiresIn Seconds until the overrides expire.
@@ -14343,45 +14386,45 @@ type UserEventPayload371 struct {
 	ProjectName *string  `json:"projectName,omitempty"`
 }
 
-// UserEventPayload372 The payload of the event, if requested.
-type UserEventPayload372 struct {
+// UserEventPayload373 The payload of the event, if requested.
+type UserEventPayload373 struct {
 	NewOwnerId      string  `json:"newOwnerId"`
 	PreviousOwnerId string  `json:"previousOwnerId"`
 	ProjectId       string  `json:"projectId"`
 	ProjectName     *string `json:"projectName,omitempty"`
 }
 
-// UserEventPayload373 The payload of the event, if requested.
-type UserEventPayload373 struct {
+// UserEventPayload374 The payload of the event, if requested.
+type UserEventPayload374 struct {
 	EdgeConfigDigest string `json:"edgeConfigDigest"`
 	EdgeConfigId     string `json:"edgeConfigId"`
 	EdgeConfigSlug   string `json:"edgeConfigSlug"`
 }
 
-// UserEventPayload374 The payload of the event, if requested.
-type UserEventPayload374 struct {
+// UserEventPayload375 The payload of the event, if requested.
+type UserEventPayload375 struct {
 	EdgeConfigBackupVersionId string `json:"edgeConfigBackupVersionId"`
 	EdgeConfigDigest          string `json:"edgeConfigDigest"`
 	EdgeConfigId              string `json:"edgeConfigId"`
 	EdgeConfigSlug            string `json:"edgeConfigSlug"`
 }
 
-// UserEventPayload375 The payload of the event, if requested.
-type UserEventPayload375 struct {
+// UserEventPayload376 The payload of the event, if requested.
+type UserEventPayload376 struct {
 	EdgeConfigId     string                  `json:"edgeConfigId"`
 	EdgeConfigSchema *map[string]interface{} `json:"edgeConfigSchema,omitempty"`
 	EdgeConfigSlug   string                  `json:"edgeConfigSlug"`
 }
 
-// UserEventPayload376 The payload of the event, if requested.
-type UserEventPayload376 struct {
+// UserEventPayload377 The payload of the event, if requested.
+type UserEventPayload377 struct {
 	EdgeConfigDigest *string `json:"edgeConfigDigest,omitempty"`
 	EdgeConfigId     string  `json:"edgeConfigId"`
 	EdgeConfigSlug   string  `json:"edgeConfigSlug"`
 }
 
-// UserEventPayload377 The payload of the event, if requested.
-type UserEventPayload377 struct {
+// UserEventPayload378 The payload of the event, if requested.
+type UserEventPayload378 struct {
 	EdgeConfig struct {
 		Id   string `json:"id"`
 		Slug string `json:"slug"`
@@ -14389,33 +14432,33 @@ type UserEventPayload377 struct {
 	FromAccount struct {
 		Id       string                             `json:"id"`
 		Slug     *string                            `json:"slug,omitempty"`
-		Type     UserEventPayload377FromAccountType `json:"type"`
+		Type     UserEventPayload378FromAccountType `json:"type"`
 		Username *string                            `json:"username,omitempty"`
 	} `json:"fromAccount"`
 	ToAccount struct {
 		Id       string                           `json:"id"`
 		Slug     *string                          `json:"slug,omitempty"`
-		Type     UserEventPayload377ToAccountType `json:"type"`
+		Type     UserEventPayload378ToAccountType `json:"type"`
 		Username *string                          `json:"username,omitempty"`
 	} `json:"toAccount"`
 }
 
-// UserEventPayload377FromAccountType defines model for UserEvent.Payload.377.FromAccount.Type.
-type UserEventPayload377FromAccountType string
+// UserEventPayload378FromAccountType defines model for UserEvent.Payload.378.FromAccount.Type.
+type UserEventPayload378FromAccountType string
 
-// UserEventPayload377ToAccountType defines model for UserEvent.Payload.377.ToAccount.Type.
-type UserEventPayload377ToAccountType string
+// UserEventPayload378ToAccountType defines model for UserEvent.Payload.378.ToAccount.Type.
+type UserEventPayload378ToAccountType string
 
-// UserEventPayload378 The payload of the event, if requested.
-type UserEventPayload378 struct {
+// UserEventPayload379 The payload of the event, if requested.
+type UserEventPayload379 struct {
 	EdgeConfigId      string `json:"edgeConfigId"`
 	EdgeConfigSlug    string `json:"edgeConfigSlug"`
 	EdgeConfigTokenId string `json:"edgeConfigTokenId"`
 	Label             string `json:"label"`
 }
 
-// UserEventPayload379 The payload of the event, if requested.
-type UserEventPayload379 struct {
+// UserEventPayload380 The payload of the event, if requested.
+type UserEventPayload380 struct {
 	EdgeConfigId   string `json:"edgeConfigId"`
 	EdgeConfigSlug string `json:"edgeConfigSlug"`
 
@@ -14423,13 +14466,13 @@ type UserEventPayload379 struct {
 	EdgeConfigTokenIds []string `json:"edgeConfigTokenIds"`
 }
 
-// UserEventPayload380 The payload of the event, if requested.
-type UserEventPayload380 struct {
+// UserEventPayload381 The payload of the event, if requested.
+type UserEventPayload381 struct {
 	PrevProjectWebAnalytics *struct {
 		CanceledAt *float32                                           `json:"canceledAt,omitempty"`
 		DisabledAt *float32                                           `json:"disabledAt,omitempty"`
 		EnabledAt  *float32                                           `json:"enabledAt,omitempty"`
-		HasData    *UserEventPayload380PrevProjectWebAnalyticsHasData `json:"hasData,omitempty"`
+		HasData    *UserEventPayload381PrevProjectWebAnalyticsHasData `json:"hasData,omitempty"`
 		Id         string                                             `json:"id"`
 	} `json:"prevProjectWebAnalytics,omitempty"`
 	ProjectId           string `json:"projectId"`
@@ -14438,27 +14481,27 @@ type UserEventPayload380 struct {
 		CanceledAt *float32                                       `json:"canceledAt,omitempty"`
 		DisabledAt *float32                                       `json:"disabledAt,omitempty"`
 		EnabledAt  *float32                                       `json:"enabledAt,omitempty"`
-		HasData    *UserEventPayload380ProjectWebAnalyticsHasData `json:"hasData,omitempty"`
+		HasData    *UserEventPayload381ProjectWebAnalyticsHasData `json:"hasData,omitempty"`
 		Id         string                                         `json:"id"`
 	} `json:"projectWebAnalytics,omitempty"`
 }
 
-// UserEventPayload380PrevProjectWebAnalyticsHasData defines model for UserEvent.Payload.380.PrevProjectWebAnalytics.HasData.
-type UserEventPayload380PrevProjectWebAnalyticsHasData bool
+// UserEventPayload381PrevProjectWebAnalyticsHasData defines model for UserEvent.Payload.381.PrevProjectWebAnalytics.HasData.
+type UserEventPayload381PrevProjectWebAnalyticsHasData bool
 
-// UserEventPayload380ProjectWebAnalyticsHasData defines model for UserEvent.Payload.380.ProjectWebAnalytics.HasData.
-type UserEventPayload380ProjectWebAnalyticsHasData bool
+// UserEventPayload381ProjectWebAnalyticsHasData defines model for UserEvent.Payload.381.ProjectWebAnalytics.HasData.
+type UserEventPayload381ProjectWebAnalyticsHasData bool
 
-// UserEventPayload381 The payload of the event, if requested.
-type UserEventPayload381 struct {
+// UserEventPayload382 The payload of the event, if requested.
+type UserEventPayload382 struct {
 	DocumentId  string `json:"documentId"`
 	Fingerprint string `json:"fingerprint"`
 	Slug        string `json:"slug"`
 	Title       string `json:"title"`
 }
 
-// UserEventPayload382 The payload of the event, if requested.
-type UserEventPayload382 struct {
+// UserEventPayload383 The payload of the event, if requested.
+type UserEventPayload383 struct {
 	Count     float32 `json:"count"`
 	Documents []struct {
 		DocumentId  string `json:"documentId"`
@@ -14468,26 +14511,26 @@ type UserEventPayload382 struct {
 	} `json:"documents"`
 }
 
-// UserEventPayload383 The payload of the event, if requested.
-type UserEventPayload383 struct {
+// UserEventPayload384 The payload of the event, if requested.
+type UserEventPayload384 struct {
 	ProtectedProjectCount float32                              `json:"protectedProjectCount"`
-	ProtectionEnabled     UserEventPayload383ProtectionEnabled `json:"protectionEnabled"`
+	ProtectionEnabled     UserEventPayload384ProtectionEnabled `json:"protectionEnabled"`
 	Vulnerabilities       []string                             `json:"vulnerabilities"`
 }
 
-// UserEventPayload383ProtectionEnabled defines model for UserEvent.Payload.383.ProtectionEnabled.
-type UserEventPayload383ProtectionEnabled bool
+// UserEventPayload384ProtectionEnabled defines model for UserEvent.Payload.384.ProtectionEnabled.
+type UserEventPayload384ProtectionEnabled bool
 
-// UserEventPayload384 The payload of the event, if requested.
-type UserEventPayload384 struct {
+// UserEventPayload385 The payload of the event, if requested.
+type UserEventPayload385 struct {
 	Configuration struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"configuration"`
 }
 
-// UserEventPayload385 The payload of the event, if requested.
-type UserEventPayload385 struct {
+// UserEventPayload386 The payload of the event, if requested.
+type UserEventPayload386 struct {
 	Configuration struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -14499,8 +14542,8 @@ type UserEventPayload385 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload386 The payload of the event, if requested.
-type UserEventPayload386 struct {
+// UserEventPayload387 The payload of the event, if requested.
+type UserEventPayload387 struct {
 	Perimeter struct {
 		Id      string  `json:"id"`
 		Name    string  `json:"name"`
@@ -14508,8 +14551,8 @@ type UserEventPayload386 struct {
 	} `json:"perimeter"`
 }
 
-// UserEventPayload387 The payload of the event, if requested.
-type UserEventPayload387 struct {
+// UserEventPayload388 The payload of the event, if requested.
+type UserEventPayload388 struct {
 	Perimeter struct {
 		Id      string  `json:"id"`
 		Name    string  `json:"name"`
@@ -14518,8 +14561,8 @@ type UserEventPayload387 struct {
 	SourceVersion float32 `json:"sourceVersion"`
 }
 
-// UserEventPayload388 The payload of the event, if requested.
-type UserEventPayload388 struct {
+// UserEventPayload389 The payload of the event, if requested.
+type UserEventPayload389 struct {
 	Endpoint struct {
 		AwsServiceName  string    `json:"awsServiceName"`
 		ConfigurationId string    `json:"configurationId"`
@@ -14529,14 +14572,14 @@ type UserEventPayload388 struct {
 		VercelRegion    string    `json:"vercelRegion"`
 	} `json:"endpoint"`
 	NetworkName *string                  `json:"networkName,omitempty"`
-	Scope       UserEventPayload388Scope `json:"scope"`
+	Scope       UserEventPayload389Scope `json:"scope"`
 }
 
-// UserEventPayload388Scope defines model for UserEvent.Payload.388.Scope.
-type UserEventPayload388Scope string
+// UserEventPayload389Scope defines model for UserEvent.Payload.389.Scope.
+type UserEventPayload389Scope string
 
-// UserEventPayload389 The payload of the event, if requested.
-type UserEventPayload389 struct {
+// UserEventPayload390 The payload of the event, if requested.
+type UserEventPayload390 struct {
 	Endpoint struct {
 		AwsServiceName  string    `json:"awsServiceName"`
 		Id              string    `json:"id"`
@@ -14546,20 +14589,6 @@ type UserEventPayload389 struct {
 		VercelRegion    string    `json:"vercelRegion"`
 	} `json:"endpoint"`
 	ProjectName *string                   `json:"projectName,omitempty"`
-	Scope       *UserEventPayload389Scope `json:"scope,omitempty"`
-}
-
-// UserEventPayload389Scope defines model for UserEvent.Payload.389.Scope.
-type UserEventPayload389Scope string
-
-// UserEventPayload390 The payload of the event, if requested.
-type UserEventPayload390 struct {
-	PrivateLinkEndpoint struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-	} `json:"privateLinkEndpoint"`
-	ProjectId   string                    `json:"projectId"`
-	ProjectName *string                   `json:"projectName,omitempty"`
 	Scope       *UserEventPayload390Scope `json:"scope,omitempty"`
 }
 
@@ -14568,7 +14597,21 @@ type UserEventPayload390Scope string
 
 // UserEventPayload391 The payload of the event, if requested.
 type UserEventPayload391 struct {
-	Action   UserEventPayload391Action `json:"action"`
+	PrivateLinkEndpoint struct {
+		Id   string `json:"id"`
+		Name string `json:"name"`
+	} `json:"privateLinkEndpoint"`
+	ProjectId   string                    `json:"projectId"`
+	ProjectName *string                   `json:"projectName,omitempty"`
+	Scope       *UserEventPayload391Scope `json:"scope,omitempty"`
+}
+
+// UserEventPayload391Scope defines model for UserEvent.Payload.391.Scope.
+type UserEventPayload391Scope string
+
+// UserEventPayload392 The payload of the event, if requested.
+type UserEventPayload392 struct {
+	Action   UserEventPayload392Action `json:"action"`
 	AwsState string                    `json:"awsState"`
 	Endpoint struct {
 		Id   string `json:"id"`
@@ -14576,26 +14619,6 @@ type UserEventPayload391 struct {
 	} `json:"endpoint"`
 	PreviousStatus string                   `json:"previousStatus"`
 	ProjectId      string                   `json:"projectId"`
-	Scope          UserEventPayload391Scope `json:"scope"`
-	Status         string                   `json:"status"`
-}
-
-// UserEventPayload391Action defines model for UserEvent.Payload.391.Action.
-type UserEventPayload391Action string
-
-// UserEventPayload391Scope defines model for UserEvent.Payload.391.Scope.
-type UserEventPayload391Scope string
-
-// UserEventPayload392 The payload of the event, if requested.
-type UserEventPayload392 struct {
-	Action          UserEventPayload392Action `json:"action"`
-	AwsState        string                    `json:"awsState"`
-	ConfigurationId string                    `json:"configurationId"`
-	Endpoint        struct {
-		Id   string `json:"id"`
-		Name string `json:"name"`
-	} `json:"endpoint"`
-	PreviousStatus string                   `json:"previousStatus"`
 	Scope          UserEventPayload392Scope `json:"scope"`
 	Status         string                   `json:"status"`
 }
@@ -14608,6 +14631,26 @@ type UserEventPayload392Scope string
 
 // UserEventPayload393 The payload of the event, if requested.
 type UserEventPayload393 struct {
+	Action          UserEventPayload393Action `json:"action"`
+	AwsState        string                    `json:"awsState"`
+	ConfigurationId string                    `json:"configurationId"`
+	Endpoint        struct {
+		Id   string `json:"id"`
+		Name string `json:"name"`
+	} `json:"endpoint"`
+	PreviousStatus string                   `json:"previousStatus"`
+	Scope          UserEventPayload393Scope `json:"scope"`
+	Status         string                   `json:"status"`
+}
+
+// UserEventPayload393Action defines model for UserEvent.Payload.393.Action.
+type UserEventPayload393Action string
+
+// UserEventPayload393Scope defines model for UserEvent.Payload.393.Scope.
+type UserEventPayload393Scope string
+
+// UserEventPayload394 The payload of the event, if requested.
+type UserEventPayload394 struct {
 	Current struct {
 		AwsServiceName  string    `json:"awsServiceName"`
 		ConfigurationId string    `json:"configurationId"`
@@ -14625,14 +14668,14 @@ type UserEventPayload393 struct {
 		PrivateDnsNames *[]string `json:"privateDnsNames,omitempty"`
 		VercelRegion    string    `json:"vercelRegion"`
 	} `json:"prev"`
-	Scope UserEventPayload393Scope `json:"scope"`
+	Scope UserEventPayload394Scope `json:"scope"`
 }
 
-// UserEventPayload393Scope defines model for UserEvent.Payload.393.Scope.
-type UserEventPayload393Scope string
+// UserEventPayload394Scope defines model for UserEvent.Payload.394.Scope.
+type UserEventPayload394Scope string
 
-// UserEventPayload394 The payload of the event, if requested.
-type UserEventPayload394 struct {
+// UserEventPayload395 The payload of the event, if requested.
+type UserEventPayload395 struct {
 	Current struct {
 		AwsServiceName  string    `json:"awsServiceName"`
 		Id              string    `json:"id"`
@@ -14650,14 +14693,14 @@ type UserEventPayload394 struct {
 		VercelRegion    string    `json:"vercelRegion"`
 	} `json:"prev"`
 	ProjectName *string                   `json:"projectName,omitempty"`
-	Scope       *UserEventPayload394Scope `json:"scope,omitempty"`
+	Scope       *UserEventPayload395Scope `json:"scope,omitempty"`
 }
 
-// UserEventPayload394Scope defines model for UserEvent.Payload.394.Scope.
-type UserEventPayload394Scope string
+// UserEventPayload395Scope defines model for UserEvent.Payload.395.Scope.
+type UserEventPayload395Scope string
 
-// UserEventPayload395 The payload of the event, if requested.
-type UserEventPayload395 struct {
+// UserEventPayload396 The payload of the event, if requested.
+type UserEventPayload396 struct {
 	PreviousEndpoint struct {
 		EnvironmentIds  *[]string `json:"environmentIds,omitempty"`
 		Name            string    `json:"name"`
@@ -14671,14 +14714,14 @@ type UserEventPayload395 struct {
 	} `json:"privateLinkEndpoint"`
 	ProjectId   string                    `json:"projectId"`
 	ProjectName *string                   `json:"projectName,omitempty"`
-	Scope       *UserEventPayload395Scope `json:"scope,omitempty"`
+	Scope       *UserEventPayload396Scope `json:"scope,omitempty"`
 }
 
-// UserEventPayload395Scope defines model for UserEvent.Payload.395.Scope.
-type UserEventPayload395Scope string
+// UserEventPayload396Scope defines model for UserEvent.Payload.396.Scope.
+type UserEventPayload396Scope string
 
-// UserEventPayload396 The payload of the event, if requested.
-type UserEventPayload396 struct {
+// UserEventPayload397 The payload of the event, if requested.
+type UserEventPayload397 struct {
 	Configuration struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -14695,8 +14738,8 @@ type UserEventPayload396 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload397 The payload of the event, if requested.
-type UserEventPayload397 struct {
+// UserEventPayload398 The payload of the event, if requested.
+type UserEventPayload398 struct {
 	Configuration struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -14711,8 +14754,8 @@ type UserEventPayload397 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload398 The payload of the event, if requested.
-type UserEventPayload398 struct {
+// UserEventPayload399 The payload of the event, if requested.
+type UserEventPayload399 struct {
 	Configuration struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -14728,8 +14771,8 @@ type UserEventPayload398 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload399 The payload of the event, if requested.
-type UserEventPayload399 struct {
+// UserEventPayload400 The payload of the event, if requested.
+type UserEventPayload400 struct {
 	AccessGroup struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
@@ -14739,8 +14782,8 @@ type UserEventPayload399 struct {
 	TeamRoles       *[]string `json:"teamRoles,omitempty"`
 }
 
-// UserEventPayload400 The payload of the event, if requested.
-type UserEventPayload400 struct {
+// UserEventPayload401 The payload of the event, if requested.
+type UserEventPayload401 struct {
 	AccessGroup struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
@@ -14748,28 +14791,28 @@ type UserEventPayload400 struct {
 	Author *string `json:"author,omitempty"`
 }
 
-// UserEventPayload401 The payload of the event, if requested.
-type UserEventPayload401 struct {
+// UserEventPayload402 The payload of the event, if requested.
+type UserEventPayload402 struct {
 	AccessGroup struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"accessGroup"`
-	NextRole     *UserEventPayload401NextRole     `json:"next_role,omitempty"`
-	PreviousRole *UserEventPayload401PreviousRole `json:"previous_role,omitempty"`
+	NextRole     *UserEventPayload402NextRole     `json:"next_role,omitempty"`
+	PreviousRole *UserEventPayload402PreviousRole `json:"previous_role,omitempty"`
 	Project      struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
 	} `json:"project"`
 }
 
-// UserEventPayload401NextRole defines model for UserEvent.Payload.401.NextRole.
-type UserEventPayload401NextRole string
+// UserEventPayload402NextRole defines model for UserEvent.Payload.402.NextRole.
+type UserEventPayload402NextRole string
 
-// UserEventPayload401PreviousRole defines model for UserEvent.Payload.401.PreviousRole.
-type UserEventPayload401PreviousRole string
+// UserEventPayload402PreviousRole defines model for UserEvent.Payload.402.PreviousRole.
+type UserEventPayload402PreviousRole string
 
-// UserEventPayload402 The payload of the event, if requested.
-type UserEventPayload402 struct {
+// UserEventPayload403 The payload of the event, if requested.
+type UserEventPayload403 struct {
 	AccessGroup struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
@@ -14784,8 +14827,8 @@ type UserEventPayload402 struct {
 	TeamRoles               *[]string `json:"teamRoles,omitempty"`
 }
 
-// UserEventPayload403 The payload of the event, if requested.
-type UserEventPayload403 struct {
+// UserEventPayload404 The payload of the event, if requested.
+type UserEventPayload404 struct {
 	AccessGroup struct {
 		Id   string  `json:"id"`
 		Name *string `json:"name,omitempty"`
@@ -14797,8 +14840,8 @@ type UserEventPayload403 struct {
 	} `json:"user"`
 }
 
-// UserEventPayload404 The payload of the event, if requested.
-type UserEventPayload404 struct {
+// UserEventPayload405 The payload of the event, if requested.
+type UserEventPayload405 struct {
 	ApiKey struct {
 		Id      string `json:"id"`
 		Name    string `json:"name"`
@@ -14808,67 +14851,67 @@ type UserEventPayload404 struct {
 	PreviousName  *string  `json:"previousName,omitempty"`
 }
 
-// UserEventPayload405 The payload of the event, if requested.
-type UserEventPayload405 struct {
-	AppId       *string                           `json:"appId,omitempty"`
-	AppName     string                            `json:"appName"`
-	Permissions *[]UserEventPayload405Permissions `json:"permissions,omitempty"`
-	Scopes      []UserEventPayload405Scopes       `json:"scopes"`
-}
-
-// UserEventPayload405Permissions defines model for UserEvent.Payload.405.Permissions.
-type UserEventPayload405Permissions string
-
-// UserEventPayload405Scopes defines model for UserEvent.Payload.405.Scopes.
-type UserEventPayload405Scopes string
-
 // UserEventPayload406 The payload of the event, if requested.
 type UserEventPayload406 struct {
+	AppId       *string                           `json:"appId,omitempty"`
+	AppName     string                            `json:"appName"`
+	Permissions *[]UserEventPayload406Permissions `json:"permissions,omitempty"`
+	Scopes      []UserEventPayload406Scopes       `json:"scopes"`
+}
+
+// UserEventPayload406Permissions defines model for UserEvent.Payload.406.Permissions.
+type UserEventPayload406Permissions string
+
+// UserEventPayload406Scopes defines model for UserEvent.Payload.406.Scopes.
+type UserEventPayload406Scopes string
+
+// UserEventPayload407 The payload of the event, if requested.
+type UserEventPayload407 struct {
 	AppId   *string `json:"appId,omitempty"`
 	AppName string  `json:"appName"`
 }
 
-// UserEventPayload407 The payload of the event, if requested.
-type UserEventPayload407 struct {
-	AppId           *string                               `json:"appId,omitempty"`
-	AppName         string                                `json:"appName"`
-	NextPermissions *[]UserEventPayload407NextPermissions `json:"nextPermissions,omitempty"`
-	NextScopes      []UserEventPayload407NextScopes       `json:"nextScopes"`
-}
-
-// UserEventPayload407NextPermissions defines model for UserEvent.Payload.407.NextPermissions.
-type UserEventPayload407NextPermissions string
-
-// UserEventPayload407NextScopes defines model for UserEvent.Payload.407.NextScopes.
-type UserEventPayload407NextScopes string
-
 // UserEventPayload408 The payload of the event, if requested.
 type UserEventPayload408 struct {
+	AppId           *string                               `json:"appId,omitempty"`
+	AppName         string                                `json:"appName"`
+	NextPermissions *[]UserEventPayload408NextPermissions `json:"nextPermissions,omitempty"`
+	NextScopes      []UserEventPayload408NextScopes       `json:"nextScopes"`
+}
+
+// UserEventPayload408NextPermissions defines model for UserEvent.Payload.408.NextPermissions.
+type UserEventPayload408NextPermissions string
+
+// UserEventPayload408NextScopes defines model for UserEvent.Payload.408.NextScopes.
+type UserEventPayload408NextScopes string
+
+// UserEventPayload409 The payload of the event, if requested.
+type UserEventPayload409 struct {
 	After *struct {
-		Permissions *[]UserEventPayload408AfterPermissions `json:"permissions,omitempty"`
+		Permissions *[]UserEventPayload409AfterPermissions `json:"permissions,omitempty"`
 		Resources   *struct {
 			// ProjectIds Specific project IDs or all projects on the team (`['*']`).
 			ProjectIds struct {
 				Items struct {
-					Type UserEventPayload408AfterResourcesProjectIdsItemsType `json:"type"`
+					Type UserEventPayload409AfterResourcesProjectIdsItemsType `json:"type"`
 				} `json:"items"`
-				Required UserEventPayload408AfterResourcesProjectIdsRequired `json:"required"`
-				Type     UserEventPayload408AfterResourcesProjectIdsType     `json:"type"`
+				Required UserEventPayload409AfterResourcesProjectIdsRequired `json:"required"`
+				Type     UserEventPayload409AfterResourcesProjectIdsType     `json:"type"`
 			} `json:"projectIds"`
 		} `json:"resources,omitempty"`
 	} `json:"after,omitempty"`
 	AppId   *string `json:"appId,omitempty"`
 	AppName string  `json:"appName"`
 	Before  *struct {
-		Permissions *[]UserEventPayload408BeforePermissions `json:"permissions,omitempty"`
+		Permissions *[]UserEventPayload409BeforePermissions `json:"permissions,omitempty"`
 		Resources   *struct {
 			// ProjectIds Specific project IDs or all projects on the team (`['*']`).
 			ProjectIds struct {
 				Items struct {
-					Type UserEventPayload408BeforeResourcesProjectIdsItemsType `json:"type"`
+					Type UserEventPayload409BeforeResourcesProjectIdsItemsType `json:"type"`
 				} `json:"items"`
-				Required UserEventPayload408BeforeResourcesProjectIdsRequired `json:"required"`
-				Type     UserEventPayload408BeforeResourcesProjectIdsType     `json:"type"`
+				Required UserEventPayload409BeforeResourcesProjectIdsRequired `json:"required"`
+				Type     UserEventPayload409BeforeResourcesProjectIdsType     `json:"type"`
 			} `json:"projectIds"`
 		} `json:"resources,omitempty"`
 	} `json:"before,omitempty"`
@@ -14876,69 +14919,69 @@ type UserEventPayload408 struct {
 	OrganizationId *string `json:"organizationId,omitempty"`
 }
 
-// UserEventPayload408AfterPermissions defines model for UserEvent.Payload.408.After.Permissions.
-type UserEventPayload408AfterPermissions string
+// UserEventPayload409AfterPermissions defines model for UserEvent.Payload.409.After.Permissions.
+type UserEventPayload409AfterPermissions string
 
-// UserEventPayload408AfterResourcesProjectIdsItemsType defines model for UserEvent.Payload.408.After.Resources.ProjectIds.Items.Type.
-type UserEventPayload408AfterResourcesProjectIdsItemsType string
+// UserEventPayload409AfterResourcesProjectIdsItemsType defines model for UserEvent.Payload.409.After.Resources.ProjectIds.Items.Type.
+type UserEventPayload409AfterResourcesProjectIdsItemsType string
 
-// UserEventPayload408AfterResourcesProjectIdsRequired defines model for UserEvent.Payload.408.After.Resources.ProjectIds.Required.
-type UserEventPayload408AfterResourcesProjectIdsRequired bool
+// UserEventPayload409AfterResourcesProjectIdsRequired defines model for UserEvent.Payload.409.After.Resources.ProjectIds.Required.
+type UserEventPayload409AfterResourcesProjectIdsRequired bool
 
-// UserEventPayload408AfterResourcesProjectIdsType defines model for UserEvent.Payload.408.After.Resources.ProjectIds.Type.
-type UserEventPayload408AfterResourcesProjectIdsType string
+// UserEventPayload409AfterResourcesProjectIdsType defines model for UserEvent.Payload.409.After.Resources.ProjectIds.Type.
+type UserEventPayload409AfterResourcesProjectIdsType string
 
-// UserEventPayload408BeforePermissions defines model for UserEvent.Payload.408.Before.Permissions.
-type UserEventPayload408BeforePermissions string
+// UserEventPayload409BeforePermissions defines model for UserEvent.Payload.409.Before.Permissions.
+type UserEventPayload409BeforePermissions string
 
-// UserEventPayload408BeforeResourcesProjectIdsItemsType defines model for UserEvent.Payload.408.Before.Resources.ProjectIds.Items.Type.
-type UserEventPayload408BeforeResourcesProjectIdsItemsType string
+// UserEventPayload409BeforeResourcesProjectIdsItemsType defines model for UserEvent.Payload.409.Before.Resources.ProjectIds.Items.Type.
+type UserEventPayload409BeforeResourcesProjectIdsItemsType string
 
-// UserEventPayload408BeforeResourcesProjectIdsRequired defines model for UserEvent.Payload.408.Before.Resources.ProjectIds.Required.
-type UserEventPayload408BeforeResourcesProjectIdsRequired bool
+// UserEventPayload409BeforeResourcesProjectIdsRequired defines model for UserEvent.Payload.409.Before.Resources.ProjectIds.Required.
+type UserEventPayload409BeforeResourcesProjectIdsRequired bool
 
-// UserEventPayload408BeforeResourcesProjectIdsType defines model for UserEvent.Payload.408.Before.Resources.ProjectIds.Type.
-type UserEventPayload408BeforeResourcesProjectIdsType string
+// UserEventPayload409BeforeResourcesProjectIdsType defines model for UserEvent.Payload.409.Before.Resources.ProjectIds.Type.
+type UserEventPayload409BeforeResourcesProjectIdsType string
 
-// UserEventPayload409 The payload of the event, if requested.
-type UserEventPayload409 struct {
+// UserEventPayload410 The payload of the event, if requested.
+type UserEventPayload410 struct {
 	AppId          *string                           `json:"appId,omitempty"`
 	AppName        string                            `json:"appName"`
 	OrganizationId *string                           `json:"organizationId,omitempty"`
-	Permissions    *[]UserEventPayload409Permissions `json:"permissions,omitempty"`
+	Permissions    *[]UserEventPayload410Permissions `json:"permissions,omitempty"`
 	Resources      *struct {
 		// ProjectIds Specific project IDs or all projects on the team (`['*']`).
 		ProjectIds struct {
 			Items struct {
-				Type UserEventPayload409ResourcesProjectIdsItemsType `json:"type"`
+				Type UserEventPayload410ResourcesProjectIdsItemsType `json:"type"`
 			} `json:"items"`
-			Required UserEventPayload409ResourcesProjectIdsRequired `json:"required"`
-			Type     UserEventPayload409ResourcesProjectIdsType     `json:"type"`
+			Required UserEventPayload410ResourcesProjectIdsRequired `json:"required"`
+			Type     UserEventPayload410ResourcesProjectIdsType     `json:"type"`
 		} `json:"projectIds"`
 	} `json:"resources,omitempty"`
 }
 
-// UserEventPayload409Permissions defines model for UserEvent.Payload.409.Permissions.
-type UserEventPayload409Permissions string
+// UserEventPayload410Permissions defines model for UserEvent.Payload.410.Permissions.
+type UserEventPayload410Permissions string
 
-// UserEventPayload409ResourcesProjectIdsItemsType defines model for UserEvent.Payload.409.Resources.ProjectIds.Items.Type.
-type UserEventPayload409ResourcesProjectIdsItemsType string
+// UserEventPayload410ResourcesProjectIdsItemsType defines model for UserEvent.Payload.410.Resources.ProjectIds.Items.Type.
+type UserEventPayload410ResourcesProjectIdsItemsType string
 
-// UserEventPayload409ResourcesProjectIdsRequired defines model for UserEvent.Payload.409.Resources.ProjectIds.Required.
-type UserEventPayload409ResourcesProjectIdsRequired bool
+// UserEventPayload410ResourcesProjectIdsRequired defines model for UserEvent.Payload.410.Resources.ProjectIds.Required.
+type UserEventPayload410ResourcesProjectIdsRequired bool
 
-// UserEventPayload409ResourcesProjectIdsType defines model for UserEvent.Payload.409.Resources.ProjectIds.Type.
-type UserEventPayload409ResourcesProjectIdsType string
+// UserEventPayload410ResourcesProjectIdsType defines model for UserEvent.Payload.410.Resources.ProjectIds.Type.
+type UserEventPayload410ResourcesProjectIdsType string
 
-// UserEventPayload410 The payload of the event, if requested.
-type UserEventPayload410 struct {
+// UserEventPayload411 The payload of the event, if requested.
+type UserEventPayload411 struct {
 	AppId               *string `json:"appId,omitempty"`
 	AppName             string  `json:"appName"`
 	SecretLastFourChars *string `json:"secretLastFourChars,omitempty"`
 }
 
-// UserEventPayload411 The payload of the event, if requested.
-type UserEventPayload411 struct {
+// UserEventPayload412 The payload of the event, if requested.
+type UserEventPayload412 struct {
 	// App Note that not all historical events have this field.
 	App *struct {
 		// Id The App's ID.
@@ -14958,15 +15001,15 @@ type UserEventPayload411 struct {
 	IssuedBefore *float32 `json:"issuedBefore,omitempty"`
 }
 
-// UserEventPayload412 The payload of the event, if requested.
-type UserEventPayload412 struct {
+// UserEventPayload413 The payload of the event, if requested.
+type UserEventPayload413 struct {
 	AppId          *string `json:"appId,omitempty"`
 	AppName        string  `json:"appName"`
 	OrganizationId *string `json:"organizationId,omitempty"`
 }
 
-// UserEventPayload413 The payload of the event, if requested.
-type UserEventPayload413 struct {
+// UserEventPayload414 The payload of the event, if requested.
+type UserEventPayload414 struct {
 	// ExpiresAt UNIX timestamp in milliseconds.
 	ExpiresAt float32 `json:"expiresAt"`
 	Name      *string `json:"name,omitempty"`
@@ -14976,97 +15019,82 @@ type UserEventPayload413 struct {
 	SessionId       string `json:"sessionId"`
 }
 
-// UserEventPayload414 The payload of the event, if requested.
-type UserEventPayload414 struct {
+// UserEventPayload415 The payload of the event, if requested.
+type UserEventPayload415 struct {
 	Name      *string `json:"name,omitempty"`
 	SessionId string  `json:"sessionId"`
 }
 
-// UserEventPayload415 The payload of the event, if requested.
-type UserEventPayload415 struct {
+// UserEventPayload416 The payload of the event, if requested.
+type UserEventPayload416 struct {
 	Avatar *string `json:"avatar,omitempty"`
 }
 
-// UserEventPayload416 The payload of the event, if requested.
-type UserEventPayload416 struct {
-	OldPasswordProtection *struct {
-		DeploymentType UserEventPayload416OldPasswordProtectionDeploymentType `json:"deploymentType"`
-	} `json:"oldPasswordProtection"`
-	PasswordChanged    *UserEventPayload416PasswordChanged `json:"passwordChanged,omitempty"`
-	PasswordProtection *struct {
-		DeploymentType UserEventPayload416PasswordProtectionDeploymentType `json:"deploymentType"`
-	} `json:"passwordProtection"`
-	Scope UserEventPayload416Scope `json:"scope"`
-}
-
-// UserEventPayload416OldPasswordProtectionDeploymentType defines model for UserEvent.Payload.416.OldPasswordProtection.DeploymentType.
-type UserEventPayload416OldPasswordProtectionDeploymentType string
-
-// UserEventPayload416PasswordChanged defines model for UserEvent.Payload.416.PasswordChanged.
-type UserEventPayload416PasswordChanged bool
-
-// UserEventPayload416PasswordProtectionDeploymentType defines model for UserEvent.Payload.416.PasswordProtection.DeploymentType.
-type UserEventPayload416PasswordProtectionDeploymentType string
-
-// UserEventPayload416Scope defines model for UserEvent.Payload.416.Scope.
-type UserEventPayload416Scope string
-
 // UserEventPayload417 The payload of the event, if requested.
 type UserEventPayload417 struct {
-	OldSsoProtection *struct {
-		April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload417OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-		Cve55182MigrationAppliedFrom                  *UserEventPayload417OldSsoProtectionCve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-		DeploymentType                                UserEventPayload417OldSsoProtectionDeploymentType                                 `json:"deploymentType"`
-	} `json:"oldSsoProtection"`
-	Scope         UserEventPayload417Scope `json:"scope"`
-	SsoProtection *struct {
-		April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload417SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
-		Cve55182MigrationAppliedFrom                  *UserEventPayload417SsoProtectionCve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
-		DeploymentType                                UserEventPayload417SsoProtectionDeploymentType                                 `json:"deploymentType"`
-	} `json:"ssoProtection"`
+	OldPasswordProtection *struct {
+		DeploymentType UserEventPayload417OldPasswordProtectionDeploymentType `json:"deploymentType"`
+	} `json:"oldPasswordProtection"`
+	PasswordChanged    *UserEventPayload417PasswordChanged `json:"passwordChanged,omitempty"`
+	PasswordProtection *struct {
+		DeploymentType UserEventPayload417PasswordProtectionDeploymentType `json:"deploymentType"`
+	} `json:"passwordProtection"`
+	Scope UserEventPayload417Scope `json:"scope"`
 }
 
-// UserEventPayload417OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.417.OldSsoProtection.April2026SecurityIncidentMigrationAppliedFrom.
-type UserEventPayload417OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom string
+// UserEventPayload417OldPasswordProtectionDeploymentType defines model for UserEvent.Payload.417.OldPasswordProtection.DeploymentType.
+type UserEventPayload417OldPasswordProtectionDeploymentType string
 
-// UserEventPayload417OldSsoProtectionCve55182MigrationAppliedFrom defines model for UserEvent.Payload.417.OldSsoProtection.Cve55182MigrationAppliedFrom.
-type UserEventPayload417OldSsoProtectionCve55182MigrationAppliedFrom string
+// UserEventPayload417PasswordChanged defines model for UserEvent.Payload.417.PasswordChanged.
+type UserEventPayload417PasswordChanged bool
 
-// UserEventPayload417OldSsoProtectionDeploymentType defines model for UserEvent.Payload.417.OldSsoProtection.DeploymentType.
-type UserEventPayload417OldSsoProtectionDeploymentType string
+// UserEventPayload417PasswordProtectionDeploymentType defines model for UserEvent.Payload.417.PasswordProtection.DeploymentType.
+type UserEventPayload417PasswordProtectionDeploymentType string
 
 // UserEventPayload417Scope defines model for UserEvent.Payload.417.Scope.
 type UserEventPayload417Scope string
 
-// UserEventPayload417SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.417.SsoProtection.April2026SecurityIncidentMigrationAppliedFrom.
-type UserEventPayload417SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom string
-
-// UserEventPayload417SsoProtectionCve55182MigrationAppliedFrom defines model for UserEvent.Payload.417.SsoProtection.Cve55182MigrationAppliedFrom.
-type UserEventPayload417SsoProtectionCve55182MigrationAppliedFrom string
-
-// UserEventPayload417SsoProtectionDeploymentType defines model for UserEvent.Payload.417.SsoProtection.DeploymentType.
-type UserEventPayload417SsoProtectionDeploymentType string
-
 // UserEventPayload418 The payload of the event, if requested.
 type UserEventPayload418 struct {
-	Mode         *UserEventPayload418Mode         `json:"mode"`
-	PreviousMode *UserEventPayload418PreviousMode `json:"previousMode"`
-	Scope        UserEventPayload418Scope         `json:"scope"`
+	OldSsoProtection *struct {
+		April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload418OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
+		Cve55182MigrationAppliedFrom                  *UserEventPayload418OldSsoProtectionCve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
+		DeploymentType                                UserEventPayload418OldSsoProtectionDeploymentType                                 `json:"deploymentType"`
+	} `json:"oldSsoProtection"`
+	Scope         UserEventPayload418Scope `json:"scope"`
+	SsoProtection *struct {
+		April2026SecurityIncidentMigrationAppliedFrom *UserEventPayload418SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom `json:"april2026SecurityIncidentMigrationAppliedFrom,omitempty"`
+		Cve55182MigrationAppliedFrom                  *UserEventPayload418SsoProtectionCve55182MigrationAppliedFrom                  `json:"cve55182MigrationAppliedFrom,omitempty"`
+		DeploymentType                                UserEventPayload418SsoProtectionDeploymentType                                 `json:"deploymentType"`
+	} `json:"ssoProtection"`
 }
 
-// UserEventPayload418Mode defines model for UserEvent.Payload.418.Mode.
-type UserEventPayload418Mode string
+// UserEventPayload418OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.418.OldSsoProtection.April2026SecurityIncidentMigrationAppliedFrom.
+type UserEventPayload418OldSsoProtectionApril2026SecurityIncidentMigrationAppliedFrom string
 
-// UserEventPayload418PreviousMode defines model for UserEvent.Payload.418.PreviousMode.
-type UserEventPayload418PreviousMode string
+// UserEventPayload418OldSsoProtectionCve55182MigrationAppliedFrom defines model for UserEvent.Payload.418.OldSsoProtection.Cve55182MigrationAppliedFrom.
+type UserEventPayload418OldSsoProtectionCve55182MigrationAppliedFrom string
+
+// UserEventPayload418OldSsoProtectionDeploymentType defines model for UserEvent.Payload.418.OldSsoProtection.DeploymentType.
+type UserEventPayload418OldSsoProtectionDeploymentType string
 
 // UserEventPayload418Scope defines model for UserEvent.Payload.418.Scope.
 type UserEventPayload418Scope string
 
+// UserEventPayload418SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom defines model for UserEvent.Payload.418.SsoProtection.April2026SecurityIncidentMigrationAppliedFrom.
+type UserEventPayload418SsoProtectionApril2026SecurityIncidentMigrationAppliedFrom string
+
+// UserEventPayload418SsoProtectionCve55182MigrationAppliedFrom defines model for UserEvent.Payload.418.SsoProtection.Cve55182MigrationAppliedFrom.
+type UserEventPayload418SsoProtectionCve55182MigrationAppliedFrom string
+
+// UserEventPayload418SsoProtectionDeploymentType defines model for UserEvent.Payload.418.SsoProtection.DeploymentType.
+type UserEventPayload418SsoProtectionDeploymentType string
+
 // UserEventPayload419 The payload of the event, if requested.
 type UserEventPayload419 struct {
-	Mode         UserEventPayload419Mode         `json:"mode"`
-	PreviousMode UserEventPayload419PreviousMode `json:"previousMode"`
+	Mode         *UserEventPayload419Mode         `json:"mode"`
+	PreviousMode *UserEventPayload419PreviousMode `json:"previousMode"`
+	Scope        UserEventPayload419Scope         `json:"scope"`
 }
 
 // UserEventPayload419Mode defines model for UserEvent.Payload.419.Mode.
@@ -15075,8 +15103,23 @@ type UserEventPayload419Mode string
 // UserEventPayload419PreviousMode defines model for UserEvent.Payload.419.PreviousMode.
 type UserEventPayload419PreviousMode string
 
+// UserEventPayload419Scope defines model for UserEvent.Payload.419.Scope.
+type UserEventPayload419Scope string
+
 // UserEventPayload420 The payload of the event, if requested.
 type UserEventPayload420 struct {
+	Mode         UserEventPayload420Mode         `json:"mode"`
+	PreviousMode UserEventPayload420PreviousMode `json:"previousMode"`
+}
+
+// UserEventPayload420Mode defines model for UserEvent.Payload.420.Mode.
+type UserEventPayload420Mode string
+
+// UserEventPayload420PreviousMode defines model for UserEvent.Payload.420.PreviousMode.
+type UserEventPayload420PreviousMode string
+
+// UserEventPayload421 The payload of the event, if requested.
+type UserEventPayload421 struct {
 	PreviousRule struct {
 		Email string `json:"email"`
 	} `json:"previousRule"`
@@ -15086,8 +15129,8 @@ type UserEventPayload420 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload421 The payload of the event, if requested.
-type UserEventPayload421 struct {
+// UserEventPayload422 The payload of the event, if requested.
+type UserEventPayload422 struct {
 	NextRule *struct {
 		Email string `json:"email"`
 	} `json:"nextRule,omitempty"`
@@ -15100,8 +15143,8 @@ type UserEventPayload421 struct {
 	} `json:"team"`
 }
 
-// UserEventPayload422 The payload of the event, if requested.
-type UserEventPayload422 struct {
+// UserEventPayload423 The payload of the event, if requested.
+type UserEventPayload423 struct {
 	DeletedUid  *string `json:"deletedUid,omitempty"`
 	DeletedUser *struct {
 		Email    string `json:"email"`
@@ -15110,8 +15153,8 @@ type UserEventPayload422 struct {
 	EmailDomain *string `json:"emailDomain,omitempty"`
 }
 
-// UserEventPayload423 The payload of the event, if requested.
-type UserEventPayload423 struct {
+// UserEventPayload424 The payload of the event, if requested.
+type UserEventPayload424 struct {
 	Algorithm  string  `json:"algorithm"`
 	AppId      *string `json:"appId,omitempty"`
 	GrantId    *string `json:"grantId,omitempty"`
@@ -15125,22 +15168,22 @@ type UserEventPayload423 struct {
 	PolicyKind *string `json:"policyKind,omitempty"`
 }
 
-// UserEventPayload424 The payload of the event, if requested.
-type UserEventPayload424 struct {
+// UserEventPayload425 The payload of the event, if requested.
+type UserEventPayload425 struct {
 	IssuerId   string  `json:"issuerId"`
 	IssuerName string  `json:"issuerName"`
 	ManagedBy  *string `json:"managedBy,omitempty"`
 }
 
-// UserEventPayload425 The payload of the event, if requested.
-type UserEventPayload425 struct {
+// UserEventPayload426 The payload of the event, if requested.
+type UserEventPayload426 struct {
 	IssuerId   string  `json:"issuerId"`
 	IssuerName string  `json:"issuerName"`
 	KeyId      *string `json:"keyId,omitempty"`
 }
 
-// UserEventPayload426 The payload of the event, if requested.
-type UserEventPayload426 struct {
+// UserEventPayload427 The payload of the event, if requested.
+type UserEventPayload427 struct {
 	AppId        *string   `json:"appId,omitempty"`
 	ClientId     *string   `json:"clientId,omitempty"`
 	Environments *[]string `json:"environments,omitempty"`
@@ -15152,8 +15195,8 @@ type UserEventPayload426 struct {
 	ProjectId    *string   `json:"projectId,omitempty"`
 }
 
-// UserEventPayload427 The payload of the event, if requested.
-type UserEventPayload427 struct {
+// UserEventPayload428 The payload of the event, if requested.
+type UserEventPayload428 struct {
 	AppId *string `json:"appId,omitempty"`
 
 	// ChangedFields The names of the fields the update changed. Their values stay out of the event, which every team member can read.
@@ -15166,8 +15209,8 @@ type UserEventPayload427 struct {
 	PolicyKey     string    `json:"policyKey"`
 }
 
-// UserEventPayload428 The payload of the event, if requested.
-type UserEventPayload428 struct {
+// UserEventPayload429 The payload of the event, if requested.
+type UserEventPayload429 struct {
 	AppId      *string `json:"appId,omitempty"`
 	GrantId    *string `json:"grantId,omitempty"`
 	IssuerId   string  `json:"issuerId"`
@@ -15177,10 +15220,10 @@ type UserEventPayload428 struct {
 	PolicyKey  string  `json:"policyKey"`
 }
 
-// UserEventPayload429 The payload of the event, if requested.
-type UserEventPayload429 struct {
+// UserEventPayload430 The payload of the event, if requested.
+type UserEventPayload430 struct {
 	Env         *string                        `json:"env,omitempty"`
-	Factors     *UserEvent_Payload_429_Factors `json:"factors,omitempty"`
+	Factors     *UserEvent_Payload_430_Factors `json:"factors,omitempty"`
 	Geolocation *struct {
 		City *struct {
 			Names struct {
@@ -15206,108 +15249,108 @@ type UserEventPayload429 struct {
 	SsoType        *string                          `json:"ssoType,omitempty"`
 	UserAgent      *string                          `json:"userAgent,omitempty"`
 	Username       *string                          `json:"username,omitempty"`
-	ViaApple       *UserEventPayload429ViaApple     `json:"viaApple,omitempty"`
-	ViaBitbucket   *UserEventPayload429ViaBitbucket `json:"viaBitbucket,omitempty"`
-	ViaGithub      *UserEventPayload429ViaGithub    `json:"viaGithub,omitempty"`
-	ViaGitlab      *UserEventPayload429ViaGitlab    `json:"viaGitlab,omitempty"`
-	ViaGoogle      *UserEventPayload429ViaGoogle    `json:"viaGoogle,omitempty"`
-	ViaOTP         *UserEventPayload429ViaOTP       `json:"viaOTP,omitempty"`
-	ViaPasskey     *UserEventPayload429ViaPasskey   `json:"viaPasskey,omitempty"`
-	ViaSamlSso     *UserEventPayload429ViaSamlSso   `json:"viaSamlSso,omitempty"`
+	ViaApple       *UserEventPayload430ViaApple     `json:"viaApple,omitempty"`
+	ViaBitbucket   *UserEventPayload430ViaBitbucket `json:"viaBitbucket,omitempty"`
+	ViaGithub      *UserEventPayload430ViaGithub    `json:"viaGithub,omitempty"`
+	ViaGitlab      *UserEventPayload430ViaGitlab    `json:"viaGitlab,omitempty"`
+	ViaGoogle      *UserEventPayload430ViaGoogle    `json:"viaGoogle,omitempty"`
+	ViaOTP         *UserEventPayload430ViaOTP       `json:"viaOTP,omitempty"`
+	ViaPasskey     *UserEventPayload430ViaPasskey   `json:"viaPasskey,omitempty"`
+	ViaSamlSso     *UserEventPayload430ViaSamlSso   `json:"viaSamlSso,omitempty"`
 }
 
-// UserEventPayload429Factors0 defines model for UserEvent.Payload.429.Factors.0.
-type UserEventPayload429Factors0 = []struct {
-	Legacy   *UserEventPayload429Factors0Legacy `json:"legacy,omitempty"`
-	Origin   UserEventPayload429Factors0Origin  `json:"origin"`
+// UserEventPayload430Factors0 defines model for UserEvent.Payload.430.Factors.0.
+type UserEventPayload430Factors0 = []struct {
+	Legacy   *UserEventPayload430Factors0Legacy `json:"legacy,omitempty"`
+	Origin   UserEventPayload430Factors0Origin  `json:"origin"`
 	SsoType  *string                            `json:"ssoType,omitempty"`
 	TeamId   *string                            `json:"teamId,omitempty"`
 	Username *string                            `json:"username,omitempty"`
 }
 
-// UserEventPayload429Factors0Legacy defines model for UserEvent.Payload.429.Factors.0.Legacy.
-type UserEventPayload429Factors0Legacy bool
+// UserEventPayload430Factors0Legacy defines model for UserEvent.Payload.430.Factors.0.Legacy.
+type UserEventPayload430Factors0Legacy bool
 
-// UserEventPayload429Factors0Origin defines model for UserEvent.Payload.429.Factors.0.Origin.
-type UserEventPayload429Factors0Origin string
+// UserEventPayload430Factors0Origin defines model for UserEvent.Payload.430.Factors.0.Origin.
+type UserEventPayload430Factors0Origin string
 
-// UserEventPayload429Factors1 defines model for UserEvent.Payload.429.Factors.1.
-type UserEventPayload429Factors1 = []UserEvent_Payload_429_Factors_1_Item
+// UserEventPayload430Factors1 defines model for UserEvent.Payload.430.Factors.1.
+type UserEventPayload430Factors1 = []UserEvent_Payload_430_Factors_1_Item
 
-// UserEventPayload429Factors10 defines model for UserEvent.Payload.429.Factors.1.0.
-type UserEventPayload429Factors10 struct {
-	Legacy   *UserEventPayload429Factors10Legacy `json:"legacy,omitempty"`
-	Origin   UserEventPayload429Factors10Origin  `json:"origin"`
+// UserEventPayload430Factors10 defines model for UserEvent.Payload.430.Factors.1.0.
+type UserEventPayload430Factors10 struct {
+	Legacy   *UserEventPayload430Factors10Legacy `json:"legacy,omitempty"`
+	Origin   UserEventPayload430Factors10Origin  `json:"origin"`
 	SsoType  *string                             `json:"ssoType,omitempty"`
 	TeamId   *string                             `json:"teamId,omitempty"`
 	Username *string                             `json:"username,omitempty"`
 }
 
-// UserEventPayload429Factors10Legacy defines model for UserEvent.Payload.429.Factors.1.0.Legacy.
-type UserEventPayload429Factors10Legacy bool
+// UserEventPayload430Factors10Legacy defines model for UserEvent.Payload.430.Factors.1.0.Legacy.
+type UserEventPayload430Factors10Legacy bool
 
-// UserEventPayload429Factors10Origin defines model for UserEvent.Payload.429.Factors.1.0.Origin.
-type UserEventPayload429Factors10Origin string
+// UserEventPayload430Factors10Origin defines model for UserEvent.Payload.430.Factors.1.0.Origin.
+type UserEventPayload430Factors10Origin string
 
-// UserEventPayload429Factors11 defines model for UserEvent.Payload.429.Factors.1.1.
-type UserEventPayload429Factors11 struct {
-	Origin UserEventPayload429Factors11Origin `json:"origin"`
+// UserEventPayload430Factors11 defines model for UserEvent.Payload.430.Factors.1.1.
+type UserEventPayload430Factors11 struct {
+	Origin UserEventPayload430Factors11Origin `json:"origin"`
 }
 
-// UserEventPayload429Factors11Origin defines model for UserEvent.Payload.429.Factors.1.1.Origin.
-type UserEventPayload429Factors11Origin string
+// UserEventPayload430Factors11Origin defines model for UserEvent.Payload.430.Factors.1.1.Origin.
+type UserEventPayload430Factors11Origin string
 
-// UserEvent_Payload_429_Factors_1_Item defines model for UserEvent.Payload.429.Factors.1.Item.
-type UserEvent_Payload_429_Factors_1_Item struct {
+// UserEvent_Payload_430_Factors_1_Item defines model for UserEvent.Payload.430.Factors.1.Item.
+type UserEvent_Payload_430_Factors_1_Item struct {
 	union json.RawMessage
 }
 
-// UserEvent_Payload_429_Factors defines model for UserEvent.Payload.429.Factors.
-type UserEvent_Payload_429_Factors struct {
+// UserEvent_Payload_430_Factors defines model for UserEvent.Payload.430.Factors.
+type UserEvent_Payload_430_Factors struct {
 	union json.RawMessage
 }
 
-// UserEventPayload429ViaApple defines model for UserEvent.Payload.429.ViaApple.
-type UserEventPayload429ViaApple bool
+// UserEventPayload430ViaApple defines model for UserEvent.Payload.430.ViaApple.
+type UserEventPayload430ViaApple bool
 
-// UserEventPayload429ViaBitbucket defines model for UserEvent.Payload.429.ViaBitbucket.
-type UserEventPayload429ViaBitbucket bool
+// UserEventPayload430ViaBitbucket defines model for UserEvent.Payload.430.ViaBitbucket.
+type UserEventPayload430ViaBitbucket bool
 
-// UserEventPayload429ViaGithub defines model for UserEvent.Payload.429.ViaGithub.
-type UserEventPayload429ViaGithub bool
+// UserEventPayload430ViaGithub defines model for UserEvent.Payload.430.ViaGithub.
+type UserEventPayload430ViaGithub bool
 
-// UserEventPayload429ViaGitlab defines model for UserEvent.Payload.429.ViaGitlab.
-type UserEventPayload429ViaGitlab bool
+// UserEventPayload430ViaGitlab defines model for UserEvent.Payload.430.ViaGitlab.
+type UserEventPayload430ViaGitlab bool
 
-// UserEventPayload429ViaGoogle defines model for UserEvent.Payload.429.ViaGoogle.
-type UserEventPayload429ViaGoogle bool
+// UserEventPayload430ViaGoogle defines model for UserEvent.Payload.430.ViaGoogle.
+type UserEventPayload430ViaGoogle bool
 
-// UserEventPayload429ViaOTP defines model for UserEvent.Payload.429.ViaOTP.
-type UserEventPayload429ViaOTP bool
+// UserEventPayload430ViaOTP defines model for UserEvent.Payload.430.ViaOTP.
+type UserEventPayload430ViaOTP bool
 
-// UserEventPayload429ViaPasskey defines model for UserEvent.Payload.429.ViaPasskey.
-type UserEventPayload429ViaPasskey bool
+// UserEventPayload430ViaPasskey defines model for UserEvent.Payload.430.ViaPasskey.
+type UserEventPayload430ViaPasskey bool
 
-// UserEventPayload429ViaSamlSso defines model for UserEvent.Payload.429.ViaSamlSso.
-type UserEventPayload429ViaSamlSso bool
-
-// UserEventPayload430 The payload of the event, if requested.
-type UserEventPayload430 struct {
-	Login    string                      `json:"login"`
-	Provider UserEventPayload430Provider `json:"provider"`
-}
-
-// UserEventPayload430Provider defines model for UserEvent.Payload.430.Provider.
-type UserEventPayload430Provider string
+// UserEventPayload430ViaSamlSso defines model for UserEvent.Payload.430.ViaSamlSso.
+type UserEventPayload430ViaSamlSso bool
 
 // UserEventPayload431 The payload of the event, if requested.
 type UserEventPayload431 struct {
-	EnablePolyrepoBranchRouting *UserEventPayload431EnablePolyrepoBranchRouting `json:"enablePolyrepoBranchRouting,omitempty"`
+	Login    string                      `json:"login"`
+	Provider UserEventPayload431Provider `json:"provider"`
+}
+
+// UserEventPayload431Provider defines model for UserEvent.Payload.431.Provider.
+type UserEventPayload431Provider string
+
+// UserEventPayload432 The payload of the event, if requested.
+type UserEventPayload432 struct {
+	EnablePolyrepoBranchRouting *UserEventPayload432EnablePolyrepoBranchRouting `json:"enablePolyrepoBranchRouting,omitempty"`
 	FallbackEnvironment         *string                                         `json:"fallbackEnvironment,omitempty"`
 	Id                          string                                          `json:"id"`
 	Name                        *string                                         `json:"name,omitempty"`
 	Prev                        struct {
-		EnablePolyrepoBranchRouting *UserEventPayload431PrevEnablePolyrepoBranchRouting `json:"enablePolyrepoBranchRouting,omitempty"`
+		EnablePolyrepoBranchRouting *UserEventPayload432PrevEnablePolyrepoBranchRouting `json:"enablePolyrepoBranchRouting,omitempty"`
 		FallbackEnvironment         string                                              `json:"fallbackEnvironment"`
 		Name                        string                                              `json:"name"`
 		Slug                        string                                              `json:"slug"`
@@ -15315,106 +15358,72 @@ type UserEventPayload431 struct {
 	Slug *string `json:"slug,omitempty"`
 }
 
-// UserEventPayload431EnablePolyrepoBranchRouting defines model for UserEvent.Payload.431.EnablePolyrepoBranchRouting.
-type UserEventPayload431EnablePolyrepoBranchRouting bool
+// UserEventPayload432EnablePolyrepoBranchRouting defines model for UserEvent.Payload.432.EnablePolyrepoBranchRouting.
+type UserEventPayload432EnablePolyrepoBranchRouting bool
 
-// UserEventPayload431PrevEnablePolyrepoBranchRouting defines model for UserEvent.Payload.431.Prev.EnablePolyrepoBranchRouting.
-type UserEventPayload431PrevEnablePolyrepoBranchRouting bool
-
-// UserEventPayload432 The payload of the event, if requested.
-type UserEventPayload432 struct {
-	OrganizationId string `json:"organizationId"`
-	UserId         string `json:"userId"`
-}
+// UserEventPayload432PrevEnablePolyrepoBranchRouting defines model for UserEvent.Payload.432.Prev.EnablePolyrepoBranchRouting.
+type UserEventPayload432PrevEnablePolyrepoBranchRouting bool
 
 // UserEventPayload433 The payload of the event, if requested.
 type UserEventPayload433 struct {
-	OrganizationId   string `json:"organizationId"`
-	OrganizationSlug string `json:"organizationSlug"`
-	TargetUser       string `json:"targetUser"`
+	OrganizationId string `json:"organizationId"`
+	UserId         string `json:"userId"`
 }
 
 // UserEventPayload434 The payload of the event, if requested.
 type UserEventPayload434 struct {
 	OrganizationId   string `json:"organizationId"`
 	OrganizationSlug string `json:"organizationSlug"`
+	TargetUser       string `json:"targetUser"`
 }
 
 // UserEventPayload435 The payload of the event, if requested.
 type UserEventPayload435 struct {
-	Avatar         *string `json:"avatar"`
-	OrganizationId string  `json:"organizationId"`
+	OrganizationId   string `json:"organizationId"`
+	OrganizationSlug string `json:"organizationSlug"`
 }
 
 // UserEventPayload436 The payload of the event, if requested.
 type UserEventPayload436 struct {
+	Avatar         *string `json:"avatar"`
+	OrganizationId string  `json:"organizationId"`
+}
+
+// UserEventPayload437 The payload of the event, if requested.
+type UserEventPayload437 struct {
 	Name           string `json:"name"`
 	OrganizationId string `json:"organizationId"`
 	RootTeamId     string `json:"rootTeamId"`
 	Slug           string `json:"slug"`
 }
 
-// UserEventPayload437 The payload of the event, if requested.
-type UserEventPayload437 struct {
-	Domain         string `json:"domain"`
-	OrganizationId string `json:"organizationId"`
-}
-
 // UserEventPayload438 The payload of the event, if requested.
 type UserEventPayload438 struct {
-	DirectoryId    string `json:"directoryId"`
+	Domain         string `json:"domain"`
 	OrganizationId string `json:"organizationId"`
 }
 
 // UserEventPayload439 The payload of the event, if requested.
 type UserEventPayload439 struct {
-	DirectoryGroupId string `json:"directoryGroupId"`
-	DirectoryId      string `json:"directoryId"`
-	GroupName        string `json:"groupName"`
-	Next             struct {
-		OrganizationPermissions []UserEventPayload439NextOrganizationPermissions `json:"organizationPermissions"`
-		TeamRoles               []UserEventPayload439NextTeamRoles               `json:"teamRoles"`
-		Teams                   map[string]struct {
-			TeamRoles []UserEventPayload439NextTeamsTeamRoles `json:"teamRoles"`
-		} `json:"teams"`
-	} `json:"next"`
+	DirectoryId    string `json:"directoryId"`
 	OrganizationId string `json:"organizationId"`
-
-	// Previous The overwritten assignments; `null` when the upsert created the group.
-	Previous *struct {
-		OrganizationPermissions []UserEventPayload439PreviousOrganizationPermissions `json:"organizationPermissions"`
-		TeamRoles               []UserEventPayload439PreviousTeamRoles               `json:"teamRoles"`
-		Teams                   map[string]struct {
-			TeamRoles []UserEventPayload439PreviousTeamsTeamRoles `json:"teamRoles"`
-		} `json:"teams"`
-	} `json:"previous,omitempty"`
 }
-
-// UserEventPayload439NextOrganizationPermissions defines model for UserEvent.Payload.439.Next.OrganizationPermissions.
-type UserEventPayload439NextOrganizationPermissions string
-
-// UserEventPayload439NextTeamRoles defines model for UserEvent.Payload.439.Next.TeamRoles.
-type UserEventPayload439NextTeamRoles string
-
-// UserEventPayload439NextTeamsTeamRoles defines model for UserEvent.Payload.439.Next.Teams.TeamRoles.
-type UserEventPayload439NextTeamsTeamRoles string
-
-// UserEventPayload439PreviousOrganizationPermissions defines model for UserEvent.Payload.439.Previous.OrganizationPermissions.
-type UserEventPayload439PreviousOrganizationPermissions string
-
-// UserEventPayload439PreviousTeamRoles defines model for UserEvent.Payload.439.Previous.TeamRoles.
-type UserEventPayload439PreviousTeamRoles string
-
-// UserEventPayload439PreviousTeamsTeamRoles defines model for UserEvent.Payload.439.Previous.Teams.TeamRoles.
-type UserEventPayload439PreviousTeamsTeamRoles string
 
 // UserEventPayload440 The payload of the event, if requested.
 type UserEventPayload440 struct {
 	DirectoryGroupId string `json:"directoryGroupId"`
 	DirectoryId      string `json:"directoryId"`
-	OrganizationId   string `json:"organizationId"`
+	GroupName        string `json:"groupName"`
+	Next             struct {
+		OrganizationPermissions []UserEventPayload440NextOrganizationPermissions `json:"organizationPermissions"`
+		TeamRoles               []UserEventPayload440NextTeamRoles               `json:"teamRoles"`
+		Teams                   map[string]struct {
+			TeamRoles []UserEventPayload440NextTeamsTeamRoles `json:"teamRoles"`
+		} `json:"teams"`
+	} `json:"next"`
+	OrganizationId string `json:"organizationId"`
 
-	// Previous The deleted configuration's assignments — the audit record's before-side.
+	// Previous The overwritten assignments; `null` when the upsert created the group.
 	Previous *struct {
 		OrganizationPermissions []UserEventPayload440PreviousOrganizationPermissions `json:"organizationPermissions"`
 		TeamRoles               []UserEventPayload440PreviousTeamRoles               `json:"teamRoles"`
@@ -15423,6 +15432,15 @@ type UserEventPayload440 struct {
 		} `json:"teams"`
 	} `json:"previous,omitempty"`
 }
+
+// UserEventPayload440NextOrganizationPermissions defines model for UserEvent.Payload.440.Next.OrganizationPermissions.
+type UserEventPayload440NextOrganizationPermissions string
+
+// UserEventPayload440NextTeamRoles defines model for UserEvent.Payload.440.Next.TeamRoles.
+type UserEventPayload440NextTeamRoles string
+
+// UserEventPayload440NextTeamsTeamRoles defines model for UserEvent.Payload.440.Next.Teams.TeamRoles.
+type UserEventPayload440NextTeamsTeamRoles string
 
 // UserEventPayload440PreviousOrganizationPermissions defines model for UserEvent.Payload.440.Previous.OrganizationPermissions.
 type UserEventPayload440PreviousOrganizationPermissions string
@@ -15435,263 +15453,272 @@ type UserEventPayload440PreviousTeamsTeamRoles string
 
 // UserEventPayload441 The payload of the event, if requested.
 type UserEventPayload441 struct {
+	DirectoryGroupId string `json:"directoryGroupId"`
+	DirectoryId      string `json:"directoryId"`
+	OrganizationId   string `json:"organizationId"`
+
+	// Previous The deleted configuration's assignments — the audit record's before-side.
+	Previous *struct {
+		OrganizationPermissions []UserEventPayload441PreviousOrganizationPermissions `json:"organizationPermissions"`
+		TeamRoles               []UserEventPayload441PreviousTeamRoles               `json:"teamRoles"`
+		Teams                   map[string]struct {
+			TeamRoles []UserEventPayload441PreviousTeamsTeamRoles `json:"teamRoles"`
+		} `json:"teams"`
+	} `json:"previous,omitempty"`
+}
+
+// UserEventPayload441PreviousOrganizationPermissions defines model for UserEvent.Payload.441.Previous.OrganizationPermissions.
+type UserEventPayload441PreviousOrganizationPermissions string
+
+// UserEventPayload441PreviousTeamRoles defines model for UserEvent.Payload.441.Previous.TeamRoles.
+type UserEventPayload441PreviousTeamRoles string
+
+// UserEventPayload441PreviousTeamsTeamRoles defines model for UserEvent.Payload.441.Previous.Teams.TeamRoles.
+type UserEventPayload441PreviousTeamsTeamRoles string
+
+// UserEventPayload442 The payload of the event, if requested.
+type UserEventPayload442 struct {
 	CopiedDomains          []string                                  `json:"copiedDomains"`
-	EnabledOrganizationEmu UserEventPayload441EnabledOrganizationEmu `json:"enabledOrganizationEmu"`
+	EnabledOrganizationEmu UserEventPayload442EnabledOrganizationEmu `json:"enabledOrganizationEmu"`
 	EnabledTeamIds         []string                                  `json:"enabledTeamIds"`
 	OrganizationId         string                                    `json:"organizationId"`
 	TeamId                 string                                    `json:"teamId"`
 	TeamSlug               string                                    `json:"teamSlug"`
 }
 
-// UserEventPayload441EnabledOrganizationEmu defines model for UserEvent.Payload.441.EnabledOrganizationEmu.
-type UserEventPayload441EnabledOrganizationEmu bool
-
-// UserEventPayload442 The payload of the event, if requested.
-type UserEventPayload442 struct {
-	Enabled           UserEventPayload442Enabled         `json:"enabled"`
-	EnforcedTeamIds   []string                           `json:"enforcedTeamIds"`
-	OrganizationId    string                             `json:"organizationId"`
-	PreviousEnabled   UserEventPayload442PreviousEnabled `json:"previousEnabled"`
-	Trigger           UserEventPayload442Trigger         `json:"trigger"`
-	UnenforcedTeamIds []string                           `json:"unenforcedTeamIds"`
-}
-
-// UserEventPayload442Enabled defines model for UserEvent.Payload.442.Enabled.
-type UserEventPayload442Enabled bool
-
-// UserEventPayload442PreviousEnabled defines model for UserEvent.Payload.442.PreviousEnabled.
-type UserEventPayload442PreviousEnabled bool
-
-// UserEventPayload442Trigger defines model for UserEvent.Payload.442.Trigger.
-type UserEventPayload442Trigger string
+// UserEventPayload442EnabledOrganizationEmu defines model for UserEvent.Payload.442.EnabledOrganizationEmu.
+type UserEventPayload442EnabledOrganizationEmu bool
 
 // UserEventPayload443 The payload of the event, if requested.
 type UserEventPayload443 struct {
-	Enabled        UserEventPayload443Enabled `json:"enabled"`
-	OrganizationId string                     `json:"organizationId"`
-	TeamId         string                     `json:"teamId"`
-	TeamSlug       string                     `json:"teamSlug"`
+	Enabled           UserEventPayload443Enabled         `json:"enabled"`
+	EnforcedTeamIds   []string                           `json:"enforcedTeamIds"`
+	OrganizationId    string                             `json:"organizationId"`
+	PreviousEnabled   UserEventPayload443PreviousEnabled `json:"previousEnabled"`
+	Trigger           UserEventPayload443Trigger         `json:"trigger"`
+	UnenforcedTeamIds []string                           `json:"unenforcedTeamIds"`
 }
 
 // UserEventPayload443Enabled defines model for UserEvent.Payload.443.Enabled.
 type UserEventPayload443Enabled bool
 
+// UserEventPayload443PreviousEnabled defines model for UserEvent.Payload.443.PreviousEnabled.
+type UserEventPayload443PreviousEnabled bool
+
+// UserEventPayload443Trigger defines model for UserEvent.Payload.443.Trigger.
+type UserEventPayload443Trigger string
+
 // UserEventPayload444 The payload of the event, if requested.
 type UserEventPayload444 struct {
-	Next struct {
-		Mode UserEventPayload444NextMode `json:"mode"`
-	} `json:"next"`
-	Previous struct {
-		Mode UserEventPayload444PreviousMode `json:"mode"`
-	} `json:"previous"`
+	Enabled        UserEventPayload444Enabled `json:"enabled"`
+	OrganizationId string                     `json:"organizationId"`
+	TeamId         string                     `json:"teamId"`
+	TeamSlug       string                     `json:"teamSlug"`
 }
 
-// UserEventPayload444NextMode defines model for UserEvent.Payload.444.Next.Mode.
-type UserEventPayload444NextMode string
-
-// UserEventPayload444PreviousMode defines model for UserEvent.Payload.444.Previous.Mode.
-type UserEventPayload444PreviousMode string
+// UserEventPayload444Enabled defines model for UserEvent.Payload.444.Enabled.
+type UserEventPayload444Enabled bool
 
 // UserEventPayload445 The payload of the event, if requested.
 type UserEventPayload445 struct {
+	Next struct {
+		Mode UserEventPayload445NextMode `json:"mode"`
+	} `json:"next"`
+	Previous struct {
+		Mode UserEventPayload445PreviousMode `json:"mode"`
+	} `json:"previous"`
+}
+
+// UserEventPayload445NextMode defines model for UserEvent.Payload.445.Next.Mode.
+type UserEventPayload445NextMode string
+
+// UserEventPayload445PreviousMode defines model for UserEvent.Payload.445.Previous.Mode.
+type UserEventPayload445PreviousMode string
+
+// UserEventPayload446 The payload of the event, if requested.
+type UserEventPayload446 struct {
 	Name           string `json:"name"`
 	OrganizationId string `json:"organizationId"`
 }
 
-// UserEventPayload446 The payload of the event, if requested.
-type UserEventPayload446 struct {
+// UserEventPayload447 The payload of the event, if requested.
+type UserEventPayload447 struct {
 	OrganizationId string `json:"organizationId"`
 	Slug           string `json:"slug"`
 }
 
-// UserEventPayload447 The payload of the event, if requested.
-type UserEventPayload447 struct {
-	BillingPlan    UserEventPayload447BillingPlan `json:"billingPlan"`
+// UserEventPayload448 The payload of the event, if requested.
+type UserEventPayload448 struct {
+	BillingPlan    UserEventPayload448BillingPlan `json:"billingPlan"`
 	OrganizationId string                         `json:"organizationId"`
 	TeamId         string                         `json:"teamId"`
 }
 
-// UserEventPayload447BillingPlan defines model for UserEvent.Payload.447.BillingPlan.
-type UserEventPayload447BillingPlan string
+// UserEventPayload448BillingPlan defines model for UserEvent.Payload.448.BillingPlan.
+type UserEventPayload448BillingPlan string
 
-// UserEventPayload448 The payload of the event, if requested.
-type UserEventPayload448 struct {
+// UserEventPayload449 The payload of the event, if requested.
+type UserEventPayload449 struct {
 	Next struct {
-		DsyncMode UserEventPayload448NextDsyncMode `json:"dsyncMode"`
+		DsyncMode UserEventPayload449NextDsyncMode `json:"dsyncMode"`
 	} `json:"next"`
 	OrganizationId string `json:"organizationId"`
 	Previous       struct {
-		DsyncMode UserEventPayload448PreviousDsyncMode `json:"dsyncMode"`
+		DsyncMode UserEventPayload449PreviousDsyncMode `json:"dsyncMode"`
 	} `json:"previous"`
 
 	// StartedExit True when this records the start of a move off organization Directory Sync. The team switches to `next.dsyncMode` after a job writes the directory's members as stored memberships.
-	StartedExit *UserEventPayload448StartedExit `json:"startedExit,omitempty"`
+	StartedExit *UserEventPayload449StartedExit `json:"startedExit,omitempty"`
 	TeamId      string                          `json:"teamId"`
 	TeamName    string                          `json:"teamName"`
 }
 
-// UserEventPayload448NextDsyncMode defines model for UserEvent.Payload.448.Next.DsyncMode.
-type UserEventPayload448NextDsyncMode string
+// UserEventPayload449NextDsyncMode defines model for UserEvent.Payload.449.Next.DsyncMode.
+type UserEventPayload449NextDsyncMode string
 
-// UserEventPayload448PreviousDsyncMode defines model for UserEvent.Payload.448.Previous.DsyncMode.
-type UserEventPayload448PreviousDsyncMode string
+// UserEventPayload449PreviousDsyncMode defines model for UserEvent.Payload.449.Previous.DsyncMode.
+type UserEventPayload449PreviousDsyncMode string
 
-// UserEventPayload448StartedExit True when this records the start of a move off organization Directory Sync. The team switches to `next.dsyncMode` after a job writes the directory's members as stored memberships.
-type UserEventPayload448StartedExit bool
+// UserEventPayload449StartedExit True when this records the start of a move off organization Directory Sync. The team switches to `next.dsyncMode` after a job writes the directory's members as stored memberships.
+type UserEventPayload449StartedExit bool
 
-// UserEventPayload449 The payload of the event, if requested.
-type UserEventPayload449 struct {
+// UserEventPayload450 The payload of the event, if requested.
+type UserEventPayload450 struct {
 	ConnectionType   string                      `json:"connectionType"`
-	Enforced         UserEventPayload449Enforced `json:"enforced"`
+	Enforced         UserEventPayload450Enforced `json:"enforced"`
 	OrganizationId   string                      `json:"organizationId"`
 	OrganizationSlug string                      `json:"organizationSlug"`
 	SourceTeamId     string                      `json:"sourceTeamId"`
 	SourceTeamName   string                      `json:"sourceTeamName"`
 }
 
-// UserEventPayload449Enforced defines model for UserEvent.Payload.449.Enforced.
-type UserEventPayload449Enforced bool
+// UserEventPayload450Enforced defines model for UserEvent.Payload.450.Enforced.
+type UserEventPayload450Enforced bool
 
-// UserEventPayload450 The payload of the event, if requested.
-type UserEventPayload450 struct {
+// UserEventPayload451 The payload of the event, if requested.
+type UserEventPayload451 struct {
 	ConnectionType   string `json:"connectionType"`
 	OrganizationId   string `json:"organizationId"`
 	OrganizationSlug string `json:"organizationSlug"`
 }
 
-// UserEventPayload451 The payload of the event, if requested.
-type UserEventPayload451 struct {
-	Enforced         UserEventPayload451Enforced         `json:"enforced"`
-	OrganizationId   string                              `json:"organizationId"`
-	OrganizationSlug string                              `json:"organizationSlug"`
-	PreviousEnforced UserEventPayload451PreviousEnforced `json:"previousEnforced"`
-}
-
-// UserEventPayload451Enforced defines model for UserEvent.Payload.451.Enforced.
-type UserEventPayload451Enforced bool
-
-// UserEventPayload451PreviousEnforced defines model for UserEvent.Payload.451.PreviousEnforced.
-type UserEventPayload451PreviousEnforced bool
-
 // UserEventPayload452 The payload of the event, if requested.
 type UserEventPayload452 struct {
-	Enabled          UserEventPayload452Enabled         `json:"enabled"`
-	OrganizationId   string                             `json:"organizationId"`
-	OrganizationSlug string                             `json:"organizationSlug"`
-	PreviousEnabled  UserEventPayload452PreviousEnabled `json:"previousEnabled"`
+	Enforced         UserEventPayload452Enforced         `json:"enforced"`
+	OrganizationId   string                              `json:"organizationId"`
+	OrganizationSlug string                              `json:"organizationSlug"`
+	PreviousEnforced UserEventPayload452PreviousEnforced `json:"previousEnforced"`
 }
 
-// UserEventPayload452Enabled defines model for UserEvent.Payload.452.Enabled.
-type UserEventPayload452Enabled bool
+// UserEventPayload452Enforced defines model for UserEvent.Payload.452.Enforced.
+type UserEventPayload452Enforced bool
 
-// UserEventPayload452PreviousEnabled defines model for UserEvent.Payload.452.PreviousEnabled.
-type UserEventPayload452PreviousEnabled bool
+// UserEventPayload452PreviousEnforced defines model for UserEvent.Payload.452.PreviousEnforced.
+type UserEventPayload452PreviousEnforced bool
 
 // UserEventPayload453 The payload of the event, if requested.
 type UserEventPayload453 struct {
-	Mode           UserEventPayload453Mode         `json:"mode"`
+	Enabled          UserEventPayload453Enabled         `json:"enabled"`
+	OrganizationId   string                             `json:"organizationId"`
+	OrganizationSlug string                             `json:"organizationSlug"`
+	PreviousEnabled  UserEventPayload453PreviousEnabled `json:"previousEnabled"`
+}
+
+// UserEventPayload453Enabled defines model for UserEvent.Payload.453.Enabled.
+type UserEventPayload453Enabled bool
+
+// UserEventPayload453PreviousEnabled defines model for UserEvent.Payload.453.PreviousEnabled.
+type UserEventPayload453PreviousEnabled bool
+
+// UserEventPayload454 The payload of the event, if requested.
+type UserEventPayload454 struct {
+	Mode           UserEventPayload454Mode         `json:"mode"`
 	OrganizationId string                          `json:"organizationId"`
-	PreviousMode   UserEventPayload453PreviousMode `json:"previousMode"`
+	PreviousMode   UserEventPayload454PreviousMode `json:"previousMode"`
 	TeamId         string                          `json:"teamId"`
 	TeamName       string                          `json:"teamName"`
 }
 
-// UserEventPayload453Mode defines model for UserEvent.Payload.453.Mode.
-type UserEventPayload453Mode string
+// UserEventPayload454Mode defines model for UserEvent.Payload.454.Mode.
+type UserEventPayload454Mode string
 
-// UserEventPayload453PreviousMode defines model for UserEvent.Payload.453.PreviousMode.
-type UserEventPayload453PreviousMode string
+// UserEventPayload454PreviousMode defines model for UserEvent.Payload.454.PreviousMode.
+type UserEventPayload454PreviousMode string
 
-// UserEventPayload454 The payload of the event, if requested.
-type UserEventPayload454 struct {
+// UserEventPayload455 The payload of the event, if requested.
+type UserEventPayload455 struct {
 	Project struct {
 		Id   *string `json:"id,omitempty"`
 		Name string  `json:"name"`
 	} `json:"project"`
 	ProjectMembership *struct {
 		CreatedAt float32                                  `json:"createdAt"`
-		Role      UserEventPayload454ProjectMembershipRole `json:"role"`
+		Role      UserEventPayload455ProjectMembershipRole `json:"role"`
 		Uid       string                                   `json:"uid"`
 		Username  *string                                  `json:"username,omitempty"`
 	} `json:"projectMembership"`
 }
 
-// UserEventPayload454ProjectMembershipRole defines model for UserEvent.Payload.454.ProjectMembership.Role.
-type UserEventPayload454ProjectMembershipRole string
+// UserEventPayload455ProjectMembershipRole defines model for UserEvent.Payload.455.ProjectMembership.Role.
+type UserEventPayload455ProjectMembershipRole string
 
-// UserEventPayload455 The payload of the event, if requested.
-type UserEventPayload455 struct {
+// UserEventPayload456 The payload of the event, if requested.
+type UserEventPayload456 struct {
 	Project struct {
 		Id              *string                        `json:"id,omitempty"`
 		InvitedUserId   *string                        `json:"invitedUserId,omitempty"`
 		InvitedUserName string                         `json:"invitedUserName"`
 		Name            string                         `json:"name"`
-		Role            UserEventPayload455ProjectRole `json:"role"`
+		Role            UserEventPayload456ProjectRole `json:"role"`
 	} `json:"project"`
 }
 
-// UserEventPayload455ProjectRole defines model for UserEvent.Payload.455.Project.Role.
-type UserEventPayload455ProjectRole string
+// UserEventPayload456ProjectRole defines model for UserEvent.Payload.456.Project.Role.
+type UserEventPayload456ProjectRole string
 
-// UserEventPayload456 The payload of the event, if requested.
-type UserEventPayload456 struct {
+// UserEventPayload457 The payload of the event, if requested.
+type UserEventPayload457 struct {
 	Project struct {
 		Id   *string `json:"id,omitempty"`
 		Name string  `json:"name"`
 	} `json:"project"`
 	RemovedMembership struct {
 		CreatedAt float32                                  `json:"createdAt"`
-		Role      UserEventPayload456RemovedMembershipRole `json:"role"`
+		Role      UserEventPayload457RemovedMembershipRole `json:"role"`
 		Uid       string                                   `json:"uid"`
 		Username  *string                                  `json:"username,omitempty"`
 	} `json:"removedMembership"`
 }
 
-// UserEventPayload456RemovedMembershipRole defines model for UserEvent.Payload.456.RemovedMembership.Role.
-type UserEventPayload456RemovedMembershipRole string
+// UserEventPayload457RemovedMembershipRole defines model for UserEvent.Payload.457.RemovedMembership.Role.
+type UserEventPayload457RemovedMembershipRole string
 
-// UserEventPayload457 The payload of the event, if requested.
-type UserEventPayload457 struct {
+// UserEventPayload458 The payload of the event, if requested.
+type UserEventPayload458 struct {
 	Project struct {
 		Id   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"project"`
 	ProjectMembership struct {
 		CreatedAt    *float32                                          `json:"createdAt,omitempty"`
-		PreviousRole *UserEventPayload457ProjectMembershipPreviousRole `json:"previousRole,omitempty"`
-		Role         *UserEventPayload457ProjectMembershipRole         `json:"role,omitempty"`
+		PreviousRole *UserEventPayload458ProjectMembershipPreviousRole `json:"previousRole,omitempty"`
+		Role         *UserEventPayload458ProjectMembershipRole         `json:"role,omitempty"`
 		Uid          *string                                           `json:"uid,omitempty"`
 		Username     *string                                           `json:"username,omitempty"`
 	} `json:"projectMembership"`
 }
 
-// UserEventPayload457ProjectMembershipPreviousRole defines model for UserEvent.Payload.457.ProjectMembership.PreviousRole.
-type UserEventPayload457ProjectMembershipPreviousRole string
+// UserEventPayload458ProjectMembershipPreviousRole defines model for UserEvent.Payload.458.ProjectMembership.PreviousRole.
+type UserEventPayload458ProjectMembershipPreviousRole string
 
-// UserEventPayload457ProjectMembershipRole defines model for UserEvent.Payload.457.ProjectMembership.Role.
-type UserEventPayload457ProjectMembershipRole string
-
-// UserEventPayload458 The payload of the event, if requested.
-type UserEventPayload458 struct {
-	DeliveryMode           UserEventPayload458DeliveryMode `json:"deliveryMode"`
-	DestinationAccountId   *string                         `json:"destinationAccountId,omitempty"`
-	DestinationAccountName *string                         `json:"destinationAccountName,omitempty"`
-	OriginAccountId        string                          `json:"originAccountId"`
-	OriginAccountName      string                          `json:"originAccountName"`
-	ProjectId              string                          `json:"projectId"`
-	ProjectName            string                          `json:"projectName"`
-	RequestedByUserId      *string                         `json:"requestedByUserId,omitempty"`
-}
-
-// UserEventPayload458DeliveryMode defines model for UserEvent.Payload.458.DeliveryMode.
-type UserEventPayload458DeliveryMode string
+// UserEventPayload458ProjectMembershipRole defines model for UserEvent.Payload.458.ProjectMembership.Role.
+type UserEventPayload458ProjectMembershipRole string
 
 // UserEventPayload459 The payload of the event, if requested.
 type UserEventPayload459 struct {
 	DeliveryMode           UserEventPayload459DeliveryMode `json:"deliveryMode"`
 	DestinationAccountId   *string                         `json:"destinationAccountId,omitempty"`
 	DestinationAccountName *string                         `json:"destinationAccountName,omitempty"`
-	ExpiresAt              string                          `json:"expiresAt"`
 	OriginAccountId        string                          `json:"originAccountId"`
 	OriginAccountName      string                          `json:"originAccountName"`
 	ProjectId              string                          `json:"projectId"`
@@ -15704,8 +15731,24 @@ type UserEventPayload459DeliveryMode string
 
 // UserEventPayload460 The payload of the event, if requested.
 type UserEventPayload460 struct {
-	ActorType              UserEventPayload460ActorType    `json:"actorType"`
 	DeliveryMode           UserEventPayload460DeliveryMode `json:"deliveryMode"`
+	DestinationAccountId   *string                         `json:"destinationAccountId,omitempty"`
+	DestinationAccountName *string                         `json:"destinationAccountName,omitempty"`
+	ExpiresAt              string                          `json:"expiresAt"`
+	OriginAccountId        string                          `json:"originAccountId"`
+	OriginAccountName      string                          `json:"originAccountName"`
+	ProjectId              string                          `json:"projectId"`
+	ProjectName            string                          `json:"projectName"`
+	RequestedByUserId      *string                         `json:"requestedByUserId,omitempty"`
+}
+
+// UserEventPayload460DeliveryMode defines model for UserEvent.Payload.460.DeliveryMode.
+type UserEventPayload460DeliveryMode string
+
+// UserEventPayload461 The payload of the event, if requested.
+type UserEventPayload461 struct {
+	ActorType              UserEventPayload461ActorType    `json:"actorType"`
+	DeliveryMode           UserEventPayload461DeliveryMode `json:"deliveryMode"`
 	DestinationAccountId   *string                         `json:"destinationAccountId,omitempty"`
 	DestinationAccountName *string                         `json:"destinationAccountName,omitempty"`
 	OriginAccountId        string                          `json:"originAccountId"`
@@ -15715,72 +15758,37 @@ type UserEventPayload460 struct {
 	RequestedByUserId      *string                         `json:"requestedByUserId,omitempty"`
 }
 
-// UserEventPayload460ActorType defines model for UserEvent.Payload.460.ActorType.
-type UserEventPayload460ActorType string
+// UserEventPayload461ActorType defines model for UserEvent.Payload.461.ActorType.
+type UserEventPayload461ActorType string
 
-// UserEventPayload460DeliveryMode defines model for UserEvent.Payload.460.DeliveryMode.
-type UserEventPayload460DeliveryMode string
+// UserEventPayload461DeliveryMode defines model for UserEvent.Payload.461.DeliveryMode.
+type UserEventPayload461DeliveryMode string
 
-// UserEventPayload461 The payload of the event, if requested.
-type UserEventPayload461 struct {
+// UserEventPayload462 The payload of the event, if requested.
+type UserEventPayload462 struct {
 	GitProvider                string `json:"gitProvider"`
 	GitProviderGroupDescriptor string `json:"gitProviderGroupDescriptor"`
 	GitScope                   string `json:"gitScope"`
 }
 
-// UserEventPayload462 The payload of the event, if requested.
-type UserEventPayload462 struct {
+// UserEventPayload463 The payload of the event, if requested.
+type UserEventPayload463 struct {
 	ConnectionId   string `json:"connectionId"`
 	ConnectionType string `json:"connectionType"`
 }
-
-// UserEventPayload463 The payload of the event, if requested.
-type UserEventPayload463 struct {
-	// ActivatedFromPending The details went live from ones saved earlier and tested.
-	ActivatedFromPending    *UserEventPayload463ActivatedFromPending    `json:"activatedFromPending,omitempty"`
-	ActorName               *string                                     `json:"actorName,omitempty"`
-	ActorType               *UserEventPayload463ActorType               `json:"actorType,omitempty"`
-	AttributeMappingChanged *UserEventPayload463AttributeMappingChanged `json:"attributeMappingChanged,omitempty"`
-
-	// AttributeMappingOnly Only the attribute mapping changed; the IdP and its URLs are kept.
-	AttributeMappingOnly            *UserEventPayload463AttributeMappingOnly `json:"attributeMappingOnly,omitempty"`
-	CertificateFingerprints         []string                                 `json:"certificateFingerprints"`
-	ConnectionId                    *string                                  `json:"connectionId,omitempty"`
-	Created                         UserEventPayload463Created               `json:"created"`
-	PreviousCertificateFingerprints *[]string                                `json:"previousCertificateFingerprints,omitempty"`
-
-	// Rebind The IdP or the user id rule changed, so members re-bind by email once.
-	Rebind *UserEventPayload463Rebind `json:"rebind,omitempty"`
-}
-
-// UserEventPayload463ActivatedFromPending The details went live from ones saved earlier and tested.
-type UserEventPayload463ActivatedFromPending bool
-
-// UserEventPayload463ActorType defines model for UserEvent.Payload.463.ActorType.
-type UserEventPayload463ActorType string
-
-// UserEventPayload463AttributeMappingChanged defines model for UserEvent.Payload.463.AttributeMappingChanged.
-type UserEventPayload463AttributeMappingChanged bool
-
-// UserEventPayload463AttributeMappingOnly Only the attribute mapping changed; the IdP and its URLs are kept.
-type UserEventPayload463AttributeMappingOnly bool
-
-// UserEventPayload463Created defines model for UserEvent.Payload.463.Created.
-type UserEventPayload463Created bool
-
-// UserEventPayload463Rebind The IdP or the user id rule changed, so members re-bind by email once.
-type UserEventPayload463Rebind bool
 
 // UserEventPayload464 The payload of the event, if requested.
 type UserEventPayload464 struct {
 	// ActivatedFromPending The details went live from ones saved earlier and tested.
 	ActivatedFromPending    *UserEventPayload464ActivatedFromPending    `json:"activatedFromPending,omitempty"`
+	ActorName               *string                                     `json:"actorName,omitempty"`
+	ActorType               *UserEventPayload464ActorType               `json:"actorType,omitempty"`
 	AttributeMappingChanged *UserEventPayload464AttributeMappingChanged `json:"attributeMappingChanged,omitempty"`
 
 	// AttributeMappingOnly Only the attribute mapping changed; the IdP and its URLs are kept.
 	AttributeMappingOnly            *UserEventPayload464AttributeMappingOnly `json:"attributeMappingOnly,omitempty"`
 	CertificateFingerprints         []string                                 `json:"certificateFingerprints"`
-	ConnectionId                    string                                   `json:"connectionId"`
+	ConnectionId                    *string                                  `json:"connectionId,omitempty"`
 	Created                         UserEventPayload464Created               `json:"created"`
 	PreviousCertificateFingerprints *[]string                                `json:"previousCertificateFingerprints,omitempty"`
 
@@ -15790,6 +15798,9 @@ type UserEventPayload464 struct {
 
 // UserEventPayload464ActivatedFromPending The details went live from ones saved earlier and tested.
 type UserEventPayload464ActivatedFromPending bool
+
+// UserEventPayload464ActorType defines model for UserEvent.Payload.464.ActorType.
+type UserEventPayload464ActorType string
 
 // UserEventPayload464AttributeMappingChanged defines model for UserEvent.Payload.464.AttributeMappingChanged.
 type UserEventPayload464AttributeMappingChanged bool
@@ -15805,93 +15816,125 @@ type UserEventPayload464Rebind bool
 
 // UserEventPayload465 The payload of the event, if requested.
 type UserEventPayload465 struct {
-	AttributeMappingChanged     *UserEventPayload465AttributeMappingChanged `json:"attributeMappingChanged,omitempty"`
-	AttributeMappingOnly        *UserEventPayload465AttributeMappingOnly    `json:"attributeMappingOnly,omitempty"`
+	// ActivatedFromPending The details went live from ones saved earlier and tested.
+	ActivatedFromPending    *UserEventPayload465ActivatedFromPending    `json:"activatedFromPending,omitempty"`
+	AttributeMappingChanged *UserEventPayload465AttributeMappingChanged `json:"attributeMappingChanged,omitempty"`
+
+	// AttributeMappingOnly Only the attribute mapping changed; the IdP and its URLs are kept.
+	AttributeMappingOnly            *UserEventPayload465AttributeMappingOnly `json:"attributeMappingOnly,omitempty"`
+	CertificateFingerprints         []string                                 `json:"certificateFingerprints"`
+	ConnectionId                    string                                   `json:"connectionId"`
+	Created                         UserEventPayload465Created               `json:"created"`
+	PreviousCertificateFingerprints *[]string                                `json:"previousCertificateFingerprints,omitempty"`
+
+	// Rebind The IdP or the user id rule changed, so members re-bind by email once.
+	Rebind *UserEventPayload465Rebind `json:"rebind,omitempty"`
+}
+
+// UserEventPayload465ActivatedFromPending The details went live from ones saved earlier and tested.
+type UserEventPayload465ActivatedFromPending bool
+
+// UserEventPayload465AttributeMappingChanged defines model for UserEvent.Payload.465.AttributeMappingChanged.
+type UserEventPayload465AttributeMappingChanged bool
+
+// UserEventPayload465AttributeMappingOnly Only the attribute mapping changed; the IdP and its URLs are kept.
+type UserEventPayload465AttributeMappingOnly bool
+
+// UserEventPayload465Created defines model for UserEvent.Payload.465.Created.
+type UserEventPayload465Created bool
+
+// UserEventPayload465Rebind The IdP or the user id rule changed, so members re-bind by email once.
+type UserEventPayload465Rebind bool
+
+// UserEventPayload466 The payload of the event, if requested.
+type UserEventPayload466 struct {
+	AttributeMappingChanged     *UserEventPayload466AttributeMappingChanged `json:"attributeMappingChanged,omitempty"`
+	AttributeMappingOnly        *UserEventPayload466AttributeMappingOnly    `json:"attributeMappingOnly,omitempty"`
 	CertificateFingerprints     []string                                    `json:"certificateFingerprints"`
 	ConnectionId                string                                      `json:"connectionId"`
 	LiveCertificateFingerprints []string                                    `json:"liveCertificateFingerprints"`
 }
 
-// UserEventPayload465AttributeMappingChanged defines model for UserEvent.Payload.465.AttributeMappingChanged.
-type UserEventPayload465AttributeMappingChanged bool
+// UserEventPayload466AttributeMappingChanged defines model for UserEvent.Payload.466.AttributeMappingChanged.
+type UserEventPayload466AttributeMappingChanged bool
 
-// UserEventPayload465AttributeMappingOnly defines model for UserEvent.Payload.465.AttributeMappingOnly.
-type UserEventPayload465AttributeMappingOnly bool
+// UserEventPayload466AttributeMappingOnly defines model for UserEvent.Payload.466.AttributeMappingOnly.
+type UserEventPayload466AttributeMappingOnly bool
 
-// UserEventPayload466 The payload of the event, if requested.
-type UserEventPayload466 struct {
+// UserEventPayload467 The payload of the event, if requested.
+type UserEventPayload467 struct {
 	ActorName               *string                       `json:"actorName,omitempty"`
-	ActorType               *UserEventPayload466ActorType `json:"actorType,omitempty"`
+	ActorType               *UserEventPayload467ActorType `json:"actorType,omitempty"`
 	CertificateFingerprints *[]string                     `json:"certificateFingerprints,omitempty"`
 	ConnectionId            *string                       `json:"connectionId,omitempty"`
 }
 
-// UserEventPayload466ActorType defines model for UserEvent.Payload.466.ActorType.
-type UserEventPayload466ActorType string
+// UserEventPayload467ActorType defines model for UserEvent.Payload.467.ActorType.
+type UserEventPayload467ActorType string
 
-// UserEventPayload467 The payload of the event, if requested.
-type UserEventPayload467 struct {
+// UserEventPayload468 The payload of the event, if requested.
+type UserEventPayload468 struct {
 	CertificateFingerprints []string `json:"certificateFingerprints"`
 	ConnectionId            string   `json:"connectionId"`
 }
 
-// UserEventPayload468 The payload of the event, if requested.
-type UserEventPayload468 struct {
-	CertificateFingerprints *[]string              `json:"certificateFingerprints,omitempty"`
-	ConnectionId            *string                `json:"connectionId,omitempty"`
-	To                      *UserEventPayload468To `json:"to,omitempty"`
-}
-
-// UserEventPayload468To defines model for UserEvent.Payload.468.To.
-type UserEventPayload468To string
-
 // UserEventPayload469 The payload of the event, if requested.
 type UserEventPayload469 struct {
-	ActorType               UserEventPayload469ActorType `json:"actorType"`
-	CertificateFingerprints *[]string                    `json:"certificateFingerprints,omitempty"`
-	ConnectionId            *string                      `json:"connectionId,omitempty"`
-	To                      *UserEventPayload469To       `json:"to,omitempty"`
+	CertificateFingerprints *[]string              `json:"certificateFingerprints,omitempty"`
+	ConnectionId            *string                `json:"connectionId,omitempty"`
+	To                      *UserEventPayload469To `json:"to,omitempty"`
 }
-
-// UserEventPayload469ActorType defines model for UserEvent.Payload.469.ActorType.
-type UserEventPayload469ActorType string
 
 // UserEventPayload469To defines model for UserEvent.Payload.469.To.
 type UserEventPayload469To string
 
 // UserEventPayload470 The payload of the event, if requested.
 type UserEventPayload470 struct {
-	ActorName    *string                       `json:"actorName,omitempty"`
-	ActorType    *UserEventPayload470ActorType `json:"actorType,omitempty"`
-	ConnectionId *string                       `json:"connectionId,omitempty"`
-	KeyId        string                        `json:"keyId"`
+	ActorType               UserEventPayload470ActorType `json:"actorType"`
+	CertificateFingerprints *[]string                    `json:"certificateFingerprints,omitempty"`
+	ConnectionId            *string                      `json:"connectionId,omitempty"`
+	To                      *UserEventPayload470To       `json:"to,omitempty"`
 }
 
 // UserEventPayload470ActorType defines model for UserEvent.Payload.470.ActorType.
 type UserEventPayload470ActorType string
 
+// UserEventPayload470To defines model for UserEvent.Payload.470.To.
+type UserEventPayload470To string
+
 // UserEventPayload471 The payload of the event, if requested.
 type UserEventPayload471 struct {
-	ActorName      *string                           `json:"actorName,omitempty"`
-	ActorType      *UserEventPayload471ActorType     `json:"actorType,omitempty"`
-	ConnectionId   *string                           `json:"connectionId,omitempty"`
-	KeyId          string                            `json:"keyId"`
-	SigningEnabled UserEventPayload471SigningEnabled `json:"signingEnabled"`
-	SigningKeyId   *string                           `json:"signingKeyId"`
+	ActorName    *string                       `json:"actorName,omitempty"`
+	ActorType    *UserEventPayload471ActorType `json:"actorType,omitempty"`
+	ConnectionId *string                       `json:"connectionId,omitempty"`
+	KeyId        string                        `json:"keyId"`
 }
 
 // UserEventPayload471ActorType defines model for UserEvent.Payload.471.ActorType.
 type UserEventPayload471ActorType string
 
-// UserEventPayload471SigningEnabled defines model for UserEvent.Payload.471.SigningEnabled.
-type UserEventPayload471SigningEnabled bool
-
 // UserEventPayload472 The payload of the event, if requested.
 type UserEventPayload472 struct {
+	ActorName      *string                           `json:"actorName,omitempty"`
+	ActorType      *UserEventPayload472ActorType     `json:"actorType,omitempty"`
+	ConnectionId   *string                           `json:"connectionId,omitempty"`
+	KeyId          string                            `json:"keyId"`
+	SigningEnabled UserEventPayload472SigningEnabled `json:"signingEnabled"`
+	SigningKeyId   *string                           `json:"signingKeyId"`
+}
+
+// UserEventPayload472ActorType defines model for UserEvent.Payload.472.ActorType.
+type UserEventPayload472ActorType string
+
+// UserEventPayload472SigningEnabled defines model for UserEvent.Payload.472.SigningEnabled.
+type UserEventPayload472SigningEnabled bool
+
+// UserEventPayload473 The payload of the event, if requested.
+type UserEventPayload473 struct {
 	Env     *string `json:"env,omitempty"`
 	Factors *[]struct {
-		Legacy   *UserEventPayload472FactorsLegacy `json:"legacy,omitempty"`
-		Origin   UserEventPayload472FactorsOrigin  `json:"origin"`
+		Legacy   *UserEventPayload473FactorsLegacy `json:"legacy,omitempty"`
+		Origin   UserEventPayload473FactorsOrigin  `json:"origin"`
 		SsoType  *string                           `json:"ssoType,omitempty"`
 		TeamId   *string                           `json:"teamId,omitempty"`
 		Username *string                           `json:"username,omitempty"`
@@ -15918,48 +15961,48 @@ type UserEventPayload472 struct {
 	SsoType      *string                          `json:"ssoType,omitempty"`
 	UserAgent    *string                          `json:"userAgent,omitempty"`
 	Username     *string                          `json:"username,omitempty"`
-	ViaApple     *UserEventPayload472ViaApple     `json:"viaApple,omitempty"`
-	ViaBitbucket *UserEventPayload472ViaBitbucket `json:"viaBitbucket,omitempty"`
-	ViaGithub    *UserEventPayload472ViaGithub    `json:"viaGithub,omitempty"`
-	ViaGitlab    *UserEventPayload472ViaGitlab    `json:"viaGitlab,omitempty"`
-	ViaGoogle    *UserEventPayload472ViaGoogle    `json:"viaGoogle,omitempty"`
-	ViaOTP       *UserEventPayload472ViaOTP       `json:"viaOTP,omitempty"`
-	ViaPasskey   *UserEventPayload472ViaPasskey   `json:"viaPasskey,omitempty"`
-	ViaSamlSso   *UserEventPayload472ViaSamlSso   `json:"viaSamlSso,omitempty"`
+	ViaApple     *UserEventPayload473ViaApple     `json:"viaApple,omitempty"`
+	ViaBitbucket *UserEventPayload473ViaBitbucket `json:"viaBitbucket,omitempty"`
+	ViaGithub    *UserEventPayload473ViaGithub    `json:"viaGithub,omitempty"`
+	ViaGitlab    *UserEventPayload473ViaGitlab    `json:"viaGitlab,omitempty"`
+	ViaGoogle    *UserEventPayload473ViaGoogle    `json:"viaGoogle,omitempty"`
+	ViaOTP       *UserEventPayload473ViaOTP       `json:"viaOTP,omitempty"`
+	ViaPasskey   *UserEventPayload473ViaPasskey   `json:"viaPasskey,omitempty"`
+	ViaSamlSso   *UserEventPayload473ViaSamlSso   `json:"viaSamlSso,omitempty"`
 }
 
-// UserEventPayload472FactorsLegacy defines model for UserEvent.Payload.472.Factors.Legacy.
-type UserEventPayload472FactorsLegacy bool
+// UserEventPayload473FactorsLegacy defines model for UserEvent.Payload.473.Factors.Legacy.
+type UserEventPayload473FactorsLegacy bool
 
-// UserEventPayload472FactorsOrigin defines model for UserEvent.Payload.472.Factors.Origin.
-type UserEventPayload472FactorsOrigin string
+// UserEventPayload473FactorsOrigin defines model for UserEvent.Payload.473.Factors.Origin.
+type UserEventPayload473FactorsOrigin string
 
-// UserEventPayload472ViaApple defines model for UserEvent.Payload.472.ViaApple.
-type UserEventPayload472ViaApple bool
+// UserEventPayload473ViaApple defines model for UserEvent.Payload.473.ViaApple.
+type UserEventPayload473ViaApple bool
 
-// UserEventPayload472ViaBitbucket defines model for UserEvent.Payload.472.ViaBitbucket.
-type UserEventPayload472ViaBitbucket bool
+// UserEventPayload473ViaBitbucket defines model for UserEvent.Payload.473.ViaBitbucket.
+type UserEventPayload473ViaBitbucket bool
 
-// UserEventPayload472ViaGithub defines model for UserEvent.Payload.472.ViaGithub.
-type UserEventPayload472ViaGithub bool
+// UserEventPayload473ViaGithub defines model for UserEvent.Payload.473.ViaGithub.
+type UserEventPayload473ViaGithub bool
 
-// UserEventPayload472ViaGitlab defines model for UserEvent.Payload.472.ViaGitlab.
-type UserEventPayload472ViaGitlab bool
+// UserEventPayload473ViaGitlab defines model for UserEvent.Payload.473.ViaGitlab.
+type UserEventPayload473ViaGitlab bool
 
-// UserEventPayload472ViaGoogle defines model for UserEvent.Payload.472.ViaGoogle.
-type UserEventPayload472ViaGoogle bool
+// UserEventPayload473ViaGoogle defines model for UserEvent.Payload.473.ViaGoogle.
+type UserEventPayload473ViaGoogle bool
 
-// UserEventPayload472ViaOTP defines model for UserEvent.Payload.472.ViaOTP.
-type UserEventPayload472ViaOTP bool
+// UserEventPayload473ViaOTP defines model for UserEvent.Payload.473.ViaOTP.
+type UserEventPayload473ViaOTP bool
 
-// UserEventPayload472ViaPasskey defines model for UserEvent.Payload.472.ViaPasskey.
-type UserEventPayload472ViaPasskey bool
+// UserEventPayload473ViaPasskey defines model for UserEvent.Payload.473.ViaPasskey.
+type UserEventPayload473ViaPasskey bool
 
-// UserEventPayload472ViaSamlSso defines model for UserEvent.Payload.472.ViaSamlSso.
-type UserEventPayload472ViaSamlSso bool
+// UserEventPayload473ViaSamlSso defines model for UserEvent.Payload.473.ViaSamlSso.
+type UserEventPayload473ViaSamlSso bool
 
-// UserEventPayload473 The payload of the event, if requested.
-type UserEventPayload473 struct {
+// UserEventPayload474 The payload of the event, if requested.
+type UserEventPayload474 struct {
 	BitbucketEmail  string `json:"bitbucketEmail"`
 	BitbucketLogin  string `json:"bitbucketLogin"`
 	BitbucketName   string `json:"bitbucketName"`
@@ -15968,16 +16011,16 @@ type UserEventPayload473 struct {
 	ZeitAccountType string `json:"zeitAccountType"`
 }
 
-// UserEventPayload474 The payload of the event, if requested.
-type UserEventPayload474 struct {
+// UserEventPayload475 The payload of the event, if requested.
+type UserEventPayload475 struct {
 	Email           string `json:"email"`
 	GithubLogin     string `json:"githubLogin"`
 	ZeitAccount     string `json:"zeitAccount"`
 	ZeitAccountType string `json:"zeitAccountType"`
 }
 
-// UserEventPayload475 The payload of the event, if requested.
-type UserEventPayload475 struct {
+// UserEventPayload476 The payload of the event, if requested.
+type UserEventPayload476 struct {
 	Email           string `json:"email"`
 	GitlabEmail     string `json:"gitlabEmail"`
 	GitlabLogin     string `json:"gitlabLogin"`
@@ -15986,36 +16029,36 @@ type UserEventPayload475 struct {
 	ZeitAccountType string `json:"zeitAccountType"`
 }
 
-// UserEventPayload476 The payload of the event, if requested.
-type UserEventPayload476 struct {
+// UserEventPayload477 The payload of the event, if requested.
+type UserEventPayload477 struct {
 	AcceptanceId string `json:"acceptanceId"`
 	TermsVersion string `json:"termsVersion"`
 }
 
-// UserEventPayload477 The payload of the event, if requested.
-type UserEventPayload477 struct {
-	Next     *UserEventPayload477Next     `json:"next"`
-	Previous *UserEventPayload477Previous `json:"previous"`
+// UserEventPayload478 The payload of the event, if requested.
+type UserEventPayload478 struct {
+	Next     *UserEventPayload478Next     `json:"next"`
+	Previous *UserEventPayload478Previous `json:"previous"`
 	TeamSlug *string                      `json:"teamSlug,omitempty"`
 }
 
-// UserEventPayload477Next defines model for UserEvent.Payload.477.Next.
-type UserEventPayload477Next string
+// UserEventPayload478Next defines model for UserEvent.Payload.478.Next.
+type UserEventPayload478Next string
 
-// UserEventPayload477Previous defines model for UserEvent.Payload.477.Previous.
-type UserEventPayload477Previous string
-
-// UserEventPayload478 The payload of the event, if requested.
-type UserEventPayload478 struct {
-	Action   UserEventPayload478Action `json:"action"`
-	TargetId string                    `json:"targetId"`
-}
-
-// UserEventPayload478Action defines model for UserEvent.Payload.478.Action.
-type UserEventPayload478Action string
+// UserEventPayload478Previous defines model for UserEvent.Payload.478.Previous.
+type UserEventPayload478Previous string
 
 // UserEventPayload479 The payload of the event, if requested.
 type UserEventPayload479 struct {
+	Action   UserEventPayload479Action `json:"action"`
+	TargetId string                    `json:"targetId"`
+}
+
+// UserEventPayload479Action defines model for UserEvent.Payload.479.Action.
+type UserEventPayload479Action string
+
+// UserEventPayload480 The payload of the event, if requested.
+type UserEventPayload480 struct {
 	Next *struct {
 		DeploymentSources *[]interface{} `json:"deploymentSources,omitempty"`
 		GitSources        *[]interface{} `json:"gitSources,omitempty"`
@@ -16026,26 +16069,26 @@ type UserEventPayload479 struct {
 	} `json:"previous"`
 }
 
-// UserEventPayload480 The payload of the event, if requested.
-type UserEventPayload480 struct {
-	Enabled UserEventPayload480Enabled `json:"enabled"`
-	Scope   *UserEventPayload480Scope  `json:"scope,omitempty"`
-}
-
-// UserEventPayload480Enabled defines model for UserEvent.Payload.480.Enabled.
-type UserEventPayload480Enabled bool
-
-// UserEventPayload480Scope defines model for UserEvent.Payload.480.Scope.
-type UserEventPayload480Scope string
-
 // UserEventPayload481 The payload of the event, if requested.
 type UserEventPayload481 struct {
+	Enabled UserEventPayload481Enabled `json:"enabled"`
+	Scope   *UserEventPayload481Scope  `json:"scope,omitempty"`
+}
+
+// UserEventPayload481Enabled defines model for UserEvent.Payload.481.Enabled.
+type UserEventPayload481Enabled bool
+
+// UserEventPayload481Scope defines model for UserEvent.Payload.481.Scope.
+type UserEventPayload481Scope string
+
+// UserEventPayload482 The payload of the event, if requested.
+type UserEventPayload482 struct {
 	DeletedCount float32  `json:"deletedCount"`
 	InviteIds    []string `json:"inviteIds"`
 }
 
-// UserEventPayload482 The payload of the event, if requested.
-type UserEventPayload482 struct {
+// UserEventPayload483 The payload of the event, if requested.
+type UserEventPayload483 struct {
 	ExpiresAt string  `json:"expiresAt"`
 	MaxUses   float32 `json:"maxUses"`
 	Name      *string `json:"name,omitempty"`
@@ -16053,14 +16096,14 @@ type UserEventPayload482 struct {
 	Role      string  `json:"role"`
 }
 
-// UserEventPayload483 The payload of the event, if requested.
-type UserEventPayload483 struct {
+// UserEventPayload484 The payload of the event, if requested.
+type UserEventPayload484 struct {
 	Name     *string `json:"name,omitempty"`
 	PublicId string  `json:"publicId"`
 }
 
-// UserEventPayload484 The payload of the event, if requested.
-type UserEventPayload484 struct {
+// UserEventPayload485 The payload of the event, if requested.
+type UserEventPayload485 struct {
 	DirectoryType  *string   `json:"directoryType,omitempty"`
 	Entitlements   *[]string `json:"entitlements,omitempty"`
 	InvitationRole *string   `json:"invitationRole,omitempty"`
@@ -16075,8 +16118,8 @@ type UserEventPayload484 struct {
 	TeamSlug *string `json:"teamSlug,omitempty"`
 }
 
-// UserEventPayload485 The payload of the event, if requested.
-type UserEventPayload485 struct {
+// UserEventPayload486 The payload of the event, if requested.
+type UserEventPayload486 struct {
 	BitbucketUsername *string `json:"bitbucketUsername,omitempty"`
 	GitUsername       *string `json:"gitUsername,omitempty"`
 	GithubUsername    *string `json:"githubUsername,omitempty"`
@@ -16085,17 +16128,17 @@ type UserEventPayload485 struct {
 	Username          *string `json:"username,omitempty"`
 }
 
-// UserEventPayload486 The payload of the event, if requested.
-type UserEventPayload486 struct {
+// UserEventPayload487 The payload of the event, if requested.
+type UserEventPayload487 struct {
 	DirectoryType           *string                                       `json:"directoryType,omitempty"`
 	Origin                  *string                                       `json:"origin,omitempty"`
 	PreviousRole            string                                        `json:"previousRole"`
-	PreviousTeamPermissions *[]UserEventPayload486PreviousTeamPermissions `json:"previousTeamPermissions,omitempty"`
-	PreviousTeamRoles       *[]UserEventPayload486PreviousTeamRoles       `json:"previousTeamRoles,omitempty"`
+	PreviousTeamPermissions *[]UserEventPayload487PreviousTeamPermissions `json:"previousTeamPermissions,omitempty"`
+	PreviousTeamRoles       *[]UserEventPayload487PreviousTeamRoles       `json:"previousTeamRoles,omitempty"`
 	Role                    *string                                       `json:"role,omitempty"`
 	SsoType                 *string                                       `json:"ssoType,omitempty"`
-	TeamPermissions         *[]UserEventPayload486TeamPermissions         `json:"teamPermissions,omitempty"`
-	TeamRoles               *[]UserEventPayload486TeamRoles               `json:"teamRoles,omitempty"`
+	TeamPermissions         *[]UserEventPayload487TeamPermissions         `json:"teamPermissions,omitempty"`
+	TeamRoles               *[]UserEventPayload487TeamRoles               `json:"teamRoles,omitempty"`
 	TeamSlug                *string                                       `json:"teamSlug,omitempty"`
 	UpdatedUid              *string                                       `json:"updatedUid,omitempty"`
 	UpdatedUser             *struct {
@@ -16104,210 +16147,210 @@ type UserEventPayload486 struct {
 	} `json:"updatedUser,omitempty"`
 }
 
-// UserEventPayload486PreviousTeamPermissions defines model for UserEvent.Payload.486.PreviousTeamPermissions.
-type UserEventPayload486PreviousTeamPermissions string
+// UserEventPayload487PreviousTeamPermissions defines model for UserEvent.Payload.487.PreviousTeamPermissions.
+type UserEventPayload487PreviousTeamPermissions string
 
-// UserEventPayload486PreviousTeamRoles defines model for UserEvent.Payload.486.PreviousTeamRoles.
-type UserEventPayload486PreviousTeamRoles string
+// UserEventPayload487PreviousTeamRoles defines model for UserEvent.Payload.487.PreviousTeamRoles.
+type UserEventPayload487PreviousTeamRoles string
 
-// UserEventPayload486TeamPermissions defines model for UserEvent.Payload.486.TeamPermissions.
-type UserEventPayload486TeamPermissions string
+// UserEventPayload487TeamPermissions defines model for UserEvent.Payload.487.TeamPermissions.
+type UserEventPayload487TeamPermissions string
 
-// UserEventPayload486TeamRoles defines model for UserEvent.Payload.486.TeamRoles.
-type UserEventPayload486TeamRoles string
+// UserEventPayload487TeamRoles defines model for UserEvent.Payload.487.TeamRoles.
+type UserEventPayload487TeamRoles string
 
-// UserEventPayload487 The payload of the event, if requested.
-type UserEventPayload487 struct {
-	Authorized UserEventPayload487Authorized `json:"authorized"`
+// UserEventPayload488 The payload of the event, if requested.
+type UserEventPayload488 struct {
+	Authorized UserEventPayload488Authorized `json:"authorized"`
 	Email      *string                       `json:"email,omitempty"`
 	Reason     *string                       `json:"reason,omitempty"`
 }
 
-// UserEventPayload487Authorized defines model for UserEvent.Payload.487.Authorized.
-type UserEventPayload487Authorized bool
-
-// UserEventPayload488 The payload of the event, if requested.
-type UserEventPayload488 struct {
-	Consent UserEventPayload488Consent `json:"consent"`
-}
-
-// UserEventPayload488Consent defines model for UserEvent.Payload.488.Consent.
-type UserEventPayload488Consent string
+// UserEventPayload488Authorized defines model for UserEvent.Payload.488.Authorized.
+type UserEventPayload488Authorized bool
 
 // UserEventPayload489 The payload of the event, if requested.
 type UserEventPayload489 struct {
-	OrganizationId string `json:"organizationId"`
+	Consent UserEventPayload489Consent `json:"consent"`
 }
+
+// UserEventPayload489Consent defines model for UserEvent.Payload.489.Consent.
+type UserEventPayload489Consent string
 
 // UserEventPayload490 The payload of the event, if requested.
 type UserEventPayload490 struct {
-	OrganizationId string   `json:"organizationId"`
-	TeamIds        []string `json:"teamIds"`
+	OrganizationId string `json:"organizationId"`
 }
 
 // UserEventPayload491 The payload of the event, if requested.
 type UserEventPayload491 struct {
-	TeamName *string `json:"teamName,omitempty"`
+	OrganizationId string   `json:"organizationId"`
+	TeamIds        []string `json:"teamIds"`
 }
 
 // UserEventPayload492 The payload of the event, if requested.
 type UserEventPayload492 struct {
-	Scope   UserEventPayload492Scope `json:"scope"`
-	ScopeId *string                  `json:"scopeId,omitempty"`
+	TeamName *string `json:"teamName,omitempty"`
 }
-
-// UserEventPayload492Scope defines model for UserEvent.Payload.492.Scope.
-type UserEventPayload492Scope string
 
 // UserEventPayload493 The payload of the event, if requested.
 type UserEventPayload493 struct {
-	FlowId         *string                   `json:"flowId,omitempty"`
-	LoginSessionId *string                   `json:"loginSessionId,omitempty"`
-	Method         UserEventPayload493Method `json:"method"`
-	Reason         string                    `json:"reason"`
+	Scope   UserEventPayload493Scope `json:"scope"`
+	ScopeId *string                  `json:"scopeId,omitempty"`
 }
 
-// UserEventPayload493Method defines model for UserEvent.Payload.493.Method.
-type UserEventPayload493Method string
+// UserEventPayload493Scope defines model for UserEvent.Payload.493.Scope.
+type UserEventPayload493Scope string
 
 // UserEventPayload494 The payload of the event, if requested.
 type UserEventPayload494 struct {
-	AllowedMethods []UserEventPayload494AllowedMethods `json:"allowedMethods"`
+	FlowId         *string                   `json:"flowId,omitempty"`
+	LoginSessionId *string                   `json:"loginSessionId,omitempty"`
+	Method         UserEventPayload494Method `json:"method"`
+	Reason         string                    `json:"reason"`
+}
+
+// UserEventPayload494Method defines model for UserEvent.Payload.494.Method.
+type UserEventPayload494Method string
+
+// UserEventPayload495 The payload of the event, if requested.
+type UserEventPayload495 struct {
+	AllowedMethods []UserEventPayload495AllowedMethods `json:"allowedMethods"`
 	FirstFactor    string                              `json:"firstFactor"`
 	FlowId         string                              `json:"flowId"`
 	LoginSessionId *string                             `json:"loginSessionId,omitempty"`
 }
 
-// UserEventPayload494AllowedMethods defines model for UserEvent.Payload.494.AllowedMethods.
-type UserEventPayload494AllowedMethods string
-
-// UserEventPayload495 The payload of the event, if requested.
-type UserEventPayload495 struct {
-	Action UserEventPayload495Action `json:"action"`
-	Reason string                    `json:"reason"`
-}
-
-// UserEventPayload495Action defines model for UserEvent.Payload.495.Action.
-type UserEventPayload495Action string
+// UserEventPayload495AllowedMethods defines model for UserEvent.Payload.495.AllowedMethods.
+type UserEventPayload495AllowedMethods string
 
 // UserEventPayload496 The payload of the event, if requested.
 type UserEventPayload496 struct {
-	Method *UserEventPayload496Method `json:"method,omitempty"`
-	Next   struct {
-		Enabled      UserEventPayload496NextEnabled      `json:"enabled"`
-		TotpVerified UserEventPayload496NextTotpVerified `json:"totpVerified"`
-	} `json:"next"`
-	Previous struct {
-		Enabled      UserEventPayload496PreviousEnabled      `json:"enabled"`
-		TotpVerified UserEventPayload496PreviousTotpVerified `json:"totpVerified"`
-	} `json:"previous"`
+	Action UserEventPayload496Action `json:"action"`
+	Reason string                    `json:"reason"`
 }
 
-// UserEventPayload496Method defines model for UserEvent.Payload.496.Method.
-type UserEventPayload496Method string
-
-// UserEventPayload496NextEnabled defines model for UserEvent.Payload.496.Next.Enabled.
-type UserEventPayload496NextEnabled bool
-
-// UserEventPayload496NextTotpVerified defines model for UserEvent.Payload.496.Next.TotpVerified.
-type UserEventPayload496NextTotpVerified bool
-
-// UserEventPayload496PreviousEnabled defines model for UserEvent.Payload.496.Previous.Enabled.
-type UserEventPayload496PreviousEnabled bool
-
-// UserEventPayload496PreviousTotpVerified defines model for UserEvent.Payload.496.Previous.TotpVerified.
-type UserEventPayload496PreviousTotpVerified bool
+// UserEventPayload496Action defines model for UserEvent.Payload.496.Action.
+type UserEventPayload496Action string
 
 // UserEventPayload497 The payload of the event, if requested.
 type UserEventPayload497 struct {
-	// Context Absent on events predating the field; those were all logins.
-	Context   *UserEventPayload497Context `json:"context,omitempty"`
-	Remaining float32                     `json:"remaining"`
-}
-
-// UserEventPayload497Context Absent on events predating the field; those were all logins.
-type UserEventPayload497Context string
-
-// UserEventPayload498 The payload of the event, if requested.
-type UserEventPayload498 struct {
-	MfaEnabled UserEventPayload498MfaEnabled `json:"mfaEnabled"`
-}
-
-// UserEventPayload498MfaEnabled defines model for UserEvent.Payload.498.MfaEnabled.
-type UserEventPayload498MfaEnabled bool
-
-// UserEventPayload499 The payload of the event, if requested.
-type UserEventPayload499 struct {
-	Mfa struct {
-		Enabled      UserEventPayload499MfaEnabled      `json:"enabled"`
-		TotpVerified UserEventPayload499MfaTotpVerified `json:"totpVerified"`
-	} `json:"mfa"`
-}
-
-// UserEventPayload499MfaEnabled defines model for UserEvent.Payload.499.Mfa.Enabled.
-type UserEventPayload499MfaEnabled bool
-
-// UserEventPayload499MfaTotpVerified defines model for UserEvent.Payload.499.Mfa.TotpVerified.
-type UserEventPayload499MfaTotpVerified bool
-
-// UserEventPayload500 The payload of the event, if requested.
-type UserEventPayload500 struct {
-	Enabled      UserEventPayload500Enabled      `json:"enabled"`
-	TotpVerified UserEventPayload500TotpVerified `json:"totpVerified"`
-}
-
-// UserEventPayload500Enabled defines model for UserEvent.Payload.500.Enabled.
-type UserEventPayload500Enabled bool
-
-// UserEventPayload500TotpVerified defines model for UserEvent.Payload.500.TotpVerified.
-type UserEventPayload500TotpVerified bool
-
-// UserEventPayload501 The payload of the event, if requested.
-type UserEventPayload501 struct {
-	Next struct {
-		Enabled      UserEventPayload501NextEnabled      `json:"enabled"`
-		TotpVerified UserEventPayload501NextTotpVerified `json:"totpVerified"`
+	Method *UserEventPayload497Method `json:"method,omitempty"`
+	Next   struct {
+		Enabled      UserEventPayload497NextEnabled      `json:"enabled"`
+		TotpVerified UserEventPayload497NextTotpVerified `json:"totpVerified"`
 	} `json:"next"`
 	Previous struct {
-		Enabled      UserEventPayload501PreviousEnabled      `json:"enabled"`
-		TotpVerified UserEventPayload501PreviousTotpVerified `json:"totpVerified"`
+		Enabled      UserEventPayload497PreviousEnabled      `json:"enabled"`
+		TotpVerified UserEventPayload497PreviousTotpVerified `json:"totpVerified"`
 	} `json:"previous"`
 }
 
-// UserEventPayload501NextEnabled defines model for UserEvent.Payload.501.Next.Enabled.
-type UserEventPayload501NextEnabled bool
+// UserEventPayload497Method defines model for UserEvent.Payload.497.Method.
+type UserEventPayload497Method string
 
-// UserEventPayload501NextTotpVerified defines model for UserEvent.Payload.501.Next.TotpVerified.
-type UserEventPayload501NextTotpVerified bool
+// UserEventPayload497NextEnabled defines model for UserEvent.Payload.497.Next.Enabled.
+type UserEventPayload497NextEnabled bool
 
-// UserEventPayload501PreviousEnabled defines model for UserEvent.Payload.501.Previous.Enabled.
-type UserEventPayload501PreviousEnabled bool
+// UserEventPayload497NextTotpVerified defines model for UserEvent.Payload.497.Next.TotpVerified.
+type UserEventPayload497NextTotpVerified bool
 
-// UserEventPayload501PreviousTotpVerified defines model for UserEvent.Payload.501.Previous.TotpVerified.
-type UserEventPayload501PreviousTotpVerified bool
+// UserEventPayload497PreviousEnabled defines model for UserEvent.Payload.497.Previous.Enabled.
+type UserEventPayload497PreviousEnabled bool
+
+// UserEventPayload497PreviousTotpVerified defines model for UserEvent.Payload.497.Previous.TotpVerified.
+type UserEventPayload497PreviousTotpVerified bool
+
+// UserEventPayload498 The payload of the event, if requested.
+type UserEventPayload498 struct {
+	// Context Absent on events predating the field; those were all logins.
+	Context   *UserEventPayload498Context `json:"context,omitempty"`
+	Remaining float32                     `json:"remaining"`
+}
+
+// UserEventPayload498Context Absent on events predating the field; those were all logins.
+type UserEventPayload498Context string
+
+// UserEventPayload499 The payload of the event, if requested.
+type UserEventPayload499 struct {
+	MfaEnabled UserEventPayload499MfaEnabled `json:"mfaEnabled"`
+}
+
+// UserEventPayload499MfaEnabled defines model for UserEvent.Payload.499.MfaEnabled.
+type UserEventPayload499MfaEnabled bool
+
+// UserEventPayload500 The payload of the event, if requested.
+type UserEventPayload500 struct {
+	Mfa struct {
+		Enabled      UserEventPayload500MfaEnabled      `json:"enabled"`
+		TotpVerified UserEventPayload500MfaTotpVerified `json:"totpVerified"`
+	} `json:"mfa"`
+}
+
+// UserEventPayload500MfaEnabled defines model for UserEvent.Payload.500.Mfa.Enabled.
+type UserEventPayload500MfaEnabled bool
+
+// UserEventPayload500MfaTotpVerified defines model for UserEvent.Payload.500.Mfa.TotpVerified.
+type UserEventPayload500MfaTotpVerified bool
+
+// UserEventPayload501 The payload of the event, if requested.
+type UserEventPayload501 struct {
+	Enabled      UserEventPayload501Enabled      `json:"enabled"`
+	TotpVerified UserEventPayload501TotpVerified `json:"totpVerified"`
+}
+
+// UserEventPayload501Enabled defines model for UserEvent.Payload.501.Enabled.
+type UserEventPayload501Enabled bool
+
+// UserEventPayload501TotpVerified defines model for UserEvent.Payload.501.TotpVerified.
+type UserEventPayload501TotpVerified bool
 
 // UserEventPayload502 The payload of the event, if requested.
 type UserEventPayload502 struct {
-	AccessTokenRotation     UserEventPayload502AccessTokenRotation `json:"accessTokenRotation"`
+	Next struct {
+		Enabled      UserEventPayload502NextEnabled      `json:"enabled"`
+		TotpVerified UserEventPayload502NextTotpVerified `json:"totpVerified"`
+	} `json:"next"`
+	Previous struct {
+		Enabled      UserEventPayload502PreviousEnabled      `json:"enabled"`
+		TotpVerified UserEventPayload502PreviousTotpVerified `json:"totpVerified"`
+	} `json:"previous"`
+}
+
+// UserEventPayload502NextEnabled defines model for UserEvent.Payload.502.Next.Enabled.
+type UserEventPayload502NextEnabled bool
+
+// UserEventPayload502NextTotpVerified defines model for UserEvent.Payload.502.Next.TotpVerified.
+type UserEventPayload502NextTotpVerified bool
+
+// UserEventPayload502PreviousEnabled defines model for UserEvent.Payload.502.Previous.Enabled.
+type UserEventPayload502PreviousEnabled bool
+
+// UserEventPayload502PreviousTotpVerified defines model for UserEvent.Payload.502.Previous.TotpVerified.
+type UserEventPayload502PreviousTotpVerified bool
+
+// UserEventPayload503 The payload of the event, if requested.
+type UserEventPayload503 struct {
+	AccessTokenRotation     UserEventPayload503AccessTokenRotation `json:"accessTokenRotation"`
 	IntegrationId           string                                 `json:"integrationId"`
 	IntegrationName         string                                 `json:"integrationName"`
 	IntegrationSlug         string                                 `json:"integrationSlug"`
 	PermanentTokensExpireAt *float32                               `json:"permanentTokensExpireAt,omitempty"`
 }
 
-// UserEventPayload502AccessTokenRotation defines model for UserEvent.Payload.502.AccessTokenRotation.
-type UserEventPayload502AccessTokenRotation bool
+// UserEventPayload503AccessTokenRotation defines model for UserEvent.Payload.503.AccessTokenRotation.
+type UserEventPayload503AccessTokenRotation bool
 
-// UserEventPayload503 The payload of the event, if requested.
-type UserEventPayload503 struct {
+// UserEventPayload504 The payload of the event, if requested.
+type UserEventPayload504 struct {
 	ConfigurationId string `json:"configurationId"`
 	IntegrationId   string `json:"integrationId"`
 	IntegrationName string `json:"integrationName"`
 	IntegrationSlug string `json:"integrationSlug"`
 }
 
-// UserEventPayload504 The payload of the event, if requested.
-type UserEventPayload504 struct {
+// UserEventPayload505 The payload of the event, if requested.
+type UserEventPayload505 struct {
 	ConfigurationId string  `json:"configurationId"`
 	IntegrationId   string  `json:"integrationId"`
 	IntegrationName *string `json:"integrationName,omitempty"`
@@ -16319,8 +16362,8 @@ type UserEventPayload504 struct {
 	UserId string `json:"userId"`
 }
 
-// UserEventPayload505 The payload of the event, if requested.
-type UserEventPayload505 struct {
+// UserEventPayload506 The payload of the event, if requested.
+type UserEventPayload506 struct {
 	ConfigurationId string    `json:"configurationId"`
 	ConfirmedScopes []string  `json:"confirmedScopes"`
 	IntegrationId   string    `json:"integrationId"`
@@ -16330,8 +16373,8 @@ type UserEventPayload505 struct {
 	ProjectIds      *[]string `json:"projectIds,omitempty"`
 }
 
-// UserEventPayload506 The payload of the event, if requested.
-type UserEventPayload506 struct {
+// UserEventPayload507 The payload of the event, if requested.
+type UserEventPayload507 struct {
 	DestinationTeamId   string `json:"destinationTeamId"`
 	DestinationTeamName string `json:"destinationTeamName"`
 	Integration         struct {
@@ -16342,8 +16385,8 @@ type UserEventPayload506 struct {
 	} `json:"integration"`
 }
 
-// UserEventPayload507 The payload of the event, if requested.
-type UserEventPayload507 struct {
+// UserEventPayload508 The payload of the event, if requested.
+type UserEventPayload508 struct {
 	Integration struct {
 		ConfigurationId string `json:"configurationId"`
 		Id              string `json:"id"`
@@ -16354,8 +16397,8 @@ type UserEventPayload507 struct {
 	OriginTeamName string `json:"originTeamName"`
 }
 
-// UserEventPayload508 The payload of the event, if requested.
-type UserEventPayload508 struct {
+// UserEventPayload509 The payload of the event, if requested.
+type UserEventPayload509 struct {
 	BillingPlanId   string  `json:"billingPlanId"`
 	BillingPlanName *string `json:"billingPlanName,omitempty"`
 	ConfigurationId string  `json:"configurationId"`
@@ -16365,36 +16408,36 @@ type UserEventPayload508 struct {
 	OwnerId         string  `json:"ownerId"`
 }
 
-// UserEventPayload509 The payload of the event, if requested.
-type UserEventPayload509 struct {
+// UserEventPayload510 The payload of the event, if requested.
+type UserEventPayload510 struct {
 	ConfigurationId string                            `json:"configurationId"`
 	IntegrationId   string                            `json:"integrationId"`
 	IntegrationName string                            `json:"integrationName"`
 	IntegrationSlug string                            `json:"integrationSlug"`
 	OwnerId         string                            `json:"ownerId"`
-	ProjectIds      *UserEvent_Payload_509_ProjectIds `json:"projectIds,omitempty"`
+	ProjectIds      *UserEvent_Payload_510_ProjectIds `json:"projectIds,omitempty"`
 }
 
-// UserEventPayload509ProjectIds0 defines model for UserEvent.Payload.509.ProjectIds.0.
-type UserEventPayload509ProjectIds0 = []string
+// UserEventPayload510ProjectIds0 defines model for UserEvent.Payload.510.ProjectIds.0.
+type UserEventPayload510ProjectIds0 = []string
 
-// UserEventPayload509ProjectIds1 defines model for UserEvent.Payload.509.ProjectIds.1.
-type UserEventPayload509ProjectIds1 string
+// UserEventPayload510ProjectIds1 defines model for UserEvent.Payload.510.ProjectIds.1.
+type UserEventPayload510ProjectIds1 string
 
-// UserEvent_Payload_509_ProjectIds defines model for UserEvent.Payload.509.ProjectIds.
-type UserEvent_Payload_509_ProjectIds struct {
+// UserEvent_Payload_510_ProjectIds defines model for UserEvent.Payload.510.ProjectIds.
+type UserEvent_Payload_510_ProjectIds struct {
 	union json.RawMessage
 }
 
-// UserEventPayload510 The payload of the event, if requested.
-type UserEventPayload510 struct {
+// UserEventPayload511 The payload of the event, if requested.
+type UserEventPayload511 struct {
 	IntegrationId   string `json:"integrationId"`
 	IntegrationName string `json:"integrationName"`
 	IntegrationSlug string `json:"integrationSlug"`
 }
 
-// UserEventPayload511 The payload of the event, if requested.
-type UserEventPayload511 struct {
+// UserEventPayload512 The payload of the event, if requested.
+type UserEventPayload512 struct {
 	Commands []struct {
 		Command   string  `json:"command"`
 		ErrorCode *string `json:"errorCode,omitempty"`
@@ -16405,29 +16448,13 @@ type UserEventPayload511 struct {
 	IntegrationId          string                         `json:"integrationId"`
 	IntegrationProductSlug string                         `json:"integrationProductSlug"`
 	IntegrationSlug        string                         `json:"integrationSlug"`
-	Readonly               UserEventPayload511Readonly    `json:"readonly"`
-	RequestKind            UserEventPayload511RequestKind `json:"requestKind"`
-	ResourceId             string                         `json:"resourceId"`
-}
-
-// UserEventPayload511Readonly defines model for UserEvent.Payload.511.Readonly.
-type UserEventPayload511Readonly bool
-
-// UserEventPayload511RequestKind defines model for UserEvent.Payload.511.RequestKind.
-type UserEventPayload511RequestKind string
-
-// UserEventPayload512 The payload of the event, if requested.
-type UserEventPayload512 struct {
-	ConfigurationId        string                         `json:"configurationId"`
-	ErrorCode              *string                        `json:"errorCode,omitempty"`
-	IntegrationId          string                         `json:"integrationId"`
-	IntegrationProductSlug string                         `json:"integrationProductSlug"`
-	IntegrationSlug        string                         `json:"integrationSlug"`
-	Pattern                *string                        `json:"pattern,omitempty"`
+	Readonly               UserEventPayload512Readonly    `json:"readonly"`
 	RequestKind            UserEventPayload512RequestKind `json:"requestKind"`
 	ResourceId             string                         `json:"resourceId"`
-	Type                   *string                        `json:"type,omitempty"`
 }
+
+// UserEventPayload512Readonly defines model for UserEvent.Payload.512.Readonly.
+type UserEventPayload512Readonly bool
 
 // UserEventPayload512RequestKind defines model for UserEvent.Payload.512.RequestKind.
 type UserEventPayload512RequestKind string
@@ -16439,9 +16466,10 @@ type UserEventPayload513 struct {
 	IntegrationId          string                         `json:"integrationId"`
 	IntegrationProductSlug string                         `json:"integrationProductSlug"`
 	IntegrationSlug        string                         `json:"integrationSlug"`
-	Keys                   []string                       `json:"keys"`
+	Pattern                *string                        `json:"pattern,omitempty"`
 	RequestKind            UserEventPayload513RequestKind `json:"requestKind"`
 	ResourceId             string                         `json:"resourceId"`
+	Type                   *string                        `json:"type,omitempty"`
 }
 
 // UserEventPayload513RequestKind defines model for UserEvent.Payload.513.RequestKind.
@@ -16454,7 +16482,7 @@ type UserEventPayload514 struct {
 	IntegrationId          string                         `json:"integrationId"`
 	IntegrationProductSlug string                         `json:"integrationProductSlug"`
 	IntegrationSlug        string                         `json:"integrationSlug"`
-	Key                    string                         `json:"key"`
+	Keys                   []string                       `json:"keys"`
 	RequestKind            UserEventPayload514RequestKind `json:"requestKind"`
 	ResourceId             string                         `json:"resourceId"`
 }
@@ -16464,6 +16492,21 @@ type UserEventPayload514RequestKind string
 
 // UserEventPayload515 The payload of the event, if requested.
 type UserEventPayload515 struct {
+	ConfigurationId        string                         `json:"configurationId"`
+	ErrorCode              *string                        `json:"errorCode,omitempty"`
+	IntegrationId          string                         `json:"integrationId"`
+	IntegrationProductSlug string                         `json:"integrationProductSlug"`
+	IntegrationSlug        string                         `json:"integrationSlug"`
+	Key                    string                         `json:"key"`
+	RequestKind            UserEventPayload515RequestKind `json:"requestKind"`
+	ResourceId             string                         `json:"resourceId"`
+}
+
+// UserEventPayload515RequestKind defines model for UserEvent.Payload.515.RequestKind.
+type UserEventPayload515RequestKind string
+
+// UserEventPayload516 The payload of the event, if requested.
+type UserEventPayload516 struct {
 	ConfigurationId        string   `json:"configurationId"`
 	DatabaseName           string   `json:"databaseName"`
 	ErrorCode              *string  `json:"errorCode"`
@@ -16481,35 +16524,35 @@ type UserEventPayload515 struct {
 		Tables   *[]string `json:"tables,omitempty"`
 	} `json:"queries"`
 	QueryCount float32                       `json:"queryCount"`
-	QueryType  UserEventPayload515QueryType  `json:"queryType"`
-	Readonly   UserEventPayload515Readonly   `json:"readonly"`
+	QueryType  UserEventPayload516QueryType  `json:"queryType"`
+	Readonly   UserEventPayload516Readonly   `json:"readonly"`
 	ResourceId string                        `json:"resourceId"`
-	RolledBack UserEventPayload515RolledBack `json:"rolledBack"`
+	RolledBack UserEventPayload516RolledBack `json:"rolledBack"`
 }
 
-// UserEventPayload515QueryType defines model for UserEvent.Payload.515.QueryType.
-type UserEventPayload515QueryType string
+// UserEventPayload516QueryType defines model for UserEvent.Payload.516.QueryType.
+type UserEventPayload516QueryType string
 
-// UserEventPayload515Readonly defines model for UserEvent.Payload.515.Readonly.
-type UserEventPayload515Readonly bool
+// UserEventPayload516Readonly defines model for UserEvent.Payload.516.Readonly.
+type UserEventPayload516Readonly bool
 
-// UserEventPayload515RolledBack defines model for UserEvent.Payload.515.RolledBack.
-type UserEventPayload515RolledBack bool
+// UserEventPayload516RolledBack defines model for UserEvent.Payload.516.RolledBack.
+type UserEventPayload516RolledBack bool
 
-// UserEventPayload516 The payload of the event, if requested.
-type UserEventPayload516 struct {
-	Activation               UserEventPayload516Activation `json:"activation"`
+// UserEventPayload517 The payload of the event, if requested.
+type UserEventPayload517 struct {
+	Activation               UserEventPayload517Activation `json:"activation"`
 	IntegrationId            string                        `json:"integrationId"`
 	IntegrationName          string                        `json:"integrationName"`
 	IntegrationSlug          string                        `json:"integrationSlug"`
 	RevokePreviousAfterHours *float32                      `json:"revokePreviousAfterHours,omitempty"`
 }
 
-// UserEventPayload516Activation defines model for UserEvent.Payload.516.Activation.
-type UserEventPayload516Activation string
+// UserEventPayload517Activation defines model for UserEvent.Payload.517.Activation.
+type UserEventPayload517Activation string
 
-// UserEventPayload517 The payload of the event, if requested.
-type UserEventPayload517 struct {
+// UserEventPayload518 The payload of the event, if requested.
+type UserEventPayload518 struct {
 	IntegrationId            string  `json:"integrationId"`
 	IntegrationName          string  `json:"integrationName"`
 	IntegrationSlug          string  `json:"integrationSlug"`
@@ -16517,8 +16560,8 @@ type UserEventPayload517 struct {
 	RevokePreviousAfterHours float32 `json:"revokePreviousAfterHours"`
 }
 
-// UserEventPayload518 The payload of the event, if requested.
-type UserEventPayload518 struct {
+// UserEventPayload519 The payload of the event, if requested.
+type UserEventPayload519 struct {
 	IntegrationId   string `json:"integrationId"`
 	IntegrationName string `json:"integrationName"`
 	IntegrationSlug string `json:"integrationSlug"`
@@ -16530,24 +16573,24 @@ type UserEventPayload518 struct {
 	} `json:"rotationPolicy"`
 }
 
-// UserEventPayload519 The payload of the event, if requested.
-type UserEventPayload519 struct {
+// UserEventPayload520 The payload of the event, if requested.
+type UserEventPayload520 struct {
 	IntegrationId           string   `json:"integrationId"`
 	IntegrationName         string   `json:"integrationName"`
 	IntegrationSlug         string   `json:"integrationSlug"`
 	PreviousSecretExpiresAt *float32 `json:"previousSecretExpiresAt"`
 }
 
-// UserEventPayload520 The payload of the event, if requested.
-type UserEventPayload520 struct {
-	InvoiceCollection UserEventPayload520InvoiceCollection `json:"invoiceCollection"`
-}
-
-// UserEventPayload520InvoiceCollection defines model for UserEvent.Payload.520.InvoiceCollection.
-type UserEventPayload520InvoiceCollection bool
-
 // UserEventPayload521 The payload of the event, if requested.
 type UserEventPayload521 struct {
+	InvoiceCollection UserEventPayload521InvoiceCollection `json:"invoiceCollection"`
+}
+
+// UserEventPayload521InvoiceCollection defines model for UserEvent.Payload.521.InvoiceCollection.
+type UserEventPayload521InvoiceCollection bool
+
+// UserEventPayload522 The payload of the event, if requested.
+type UserEventPayload522 struct {
 	Periods []struct {
 		EndDate      string  `json:"endDate"`
 		Percent      string  `json:"percent"`
@@ -16556,34 +16599,20 @@ type UserEventPayload521 struct {
 	} `json:"periods"`
 }
 
-// UserEventPayload522 The payload of the event, if requested.
-type UserEventPayload522 struct {
+// UserEventPayload523 The payload of the event, if requested.
+type UserEventPayload523 struct {
 	AllowedIntegrationCount      *float32                   `json:"allowedIntegrationCount,omitempty"`
 	AllowedIntegrationIds        *[]string                  `json:"allowedIntegrationIds,omitempty"`
-	Enabled                      UserEventPayload522Enabled `json:"enabled"`
+	Enabled                      UserEventPayload523Enabled `json:"enabled"`
 	ResourceOnlyIntegrationCount *float32                   `json:"resourceOnlyIntegrationCount,omitempty"`
 }
 
-// UserEventPayload522Enabled defines model for UserEvent.Payload.522.Enabled.
-type UserEventPayload522Enabled bool
-
-// UserEventPayload523 The payload of the event, if requested.
-type UserEventPayload523 struct {
-	Store struct {
-		Id   string                       `json:"id"`
-		Name *string                      `json:"name,omitempty"`
-		Type UserEventPayload523StoreType `json:"type"`
-	} `json:"store"`
-}
-
-// UserEventPayload523StoreType defines model for UserEvent.Payload.523.Store.Type.
-type UserEventPayload523StoreType string
+// UserEventPayload523Enabled defines model for UserEvent.Payload.523.Enabled.
+type UserEventPayload523Enabled bool
 
 // UserEventPayload524 The payload of the event, if requested.
 type UserEventPayload524 struct {
-	DestinationTeamId   string `json:"destinationTeamId"`
-	DestinationTeamName string `json:"destinationTeamName"`
-	Store               struct {
+	Store struct {
 		Id   string                       `json:"id"`
 		Name *string                      `json:"name,omitempty"`
 		Type UserEventPayload524StoreType `json:"type"`
@@ -16595,9 +16624,9 @@ type UserEventPayload524StoreType string
 
 // UserEventPayload525 The payload of the event, if requested.
 type UserEventPayload525 struct {
-	OriginTeamId   string `json:"originTeamId"`
-	OriginTeamName string `json:"originTeamName"`
-	Store          struct {
+	DestinationTeamId   string `json:"destinationTeamId"`
+	DestinationTeamName string `json:"destinationTeamName"`
+	Store               struct {
 		Id   string                       `json:"id"`
 		Name *string                      `json:"name,omitempty"`
 		Type UserEventPayload525StoreType `json:"type"`
@@ -16609,237 +16638,175 @@ type UserEventPayload525StoreType string
 
 // UserEventPayload526 The payload of the event, if requested.
 type UserEventPayload526 struct {
+	OriginTeamId   string `json:"originTeamId"`
+	OriginTeamName string `json:"originTeamName"`
+	Store          struct {
+		Id   string                       `json:"id"`
+		Name *string                      `json:"name,omitempty"`
+		Type UserEventPayload526StoreType `json:"type"`
+	} `json:"store"`
+}
+
+// UserEventPayload526StoreType defines model for UserEvent.Payload.526.Store.Type.
+type UserEventPayload526StoreType string
+
+// UserEventPayload527 The payload of the event, if requested.
+type UserEventPayload527 struct {
 	Id  string `json:"id"`
 	Url string `json:"url"`
 }
 
-// UserEventPayload527 The payload of the event, if requested.
-type UserEventPayload527 struct {
+// UserEventPayload528 The payload of the event, if requested.
+type UserEventPayload528 struct {
 	Currency *string  `json:"currency,omitempty"`
 	Price    *float32 `json:"price,omitempty"`
 }
 
-// UserEventPayload528 The payload of the event, if requested.
-type UserEventPayload528 struct {
+// UserEventPayload529 The payload of the event, if requested.
+type UserEventPayload529 struct {
 	Amount        float32 `json:"amount"`
 	InvoiceId     string  `json:"invoiceId"`
 	LineItemCount float32 `json:"lineItemCount"`
 	RefundReason  string  `json:"refundReason"`
 }
 
-// UserEventPayload529 The payload of the event, if requested.
-type UserEventPayload529 struct {
+// UserEventPayload530 The payload of the event, if requested.
+type UserEventPayload530 struct {
 	Amount           float32                             `json:"amount"`
 	InvoiceId        string                              `json:"invoiceId"`
 	NewInvoiceId     string                              `json:"newInvoiceId"`
-	SettlementMethod UserEventPayload529SettlementMethod `json:"settlementMethod"`
+	SettlementMethod UserEventPayload530SettlementMethod `json:"settlementMethod"`
 }
 
-// UserEventPayload529SettlementMethod defines model for UserEvent.Payload.529.SettlementMethod.
-type UserEventPayload529SettlementMethod string
+// UserEventPayload530SettlementMethod defines model for UserEvent.Payload.530.SettlementMethod.
+type UserEventPayload530SettlementMethod string
 
-// UserEventPayload530 The payload of the event, if requested.
-type UserEventPayload530 struct {
+// UserEventPayload531 The payload of the event, if requested.
+type UserEventPayload531 struct {
 	InvoiceId         string  `json:"invoiceId"`
 	ModificationCount float32 `json:"modificationCount"`
 	NewInvoiceId      string  `json:"newInvoiceId"`
 
 	// OriginalInvoiceLinked False when the new invoice was sent but the original wasn't updated to list it.
-	OriginalInvoiceLinked UserEventPayload530OriginalInvoiceLinked `json:"originalInvoiceLinked"`
+	OriginalInvoiceLinked UserEventPayload531OriginalInvoiceLinked `json:"originalInvoiceLinked"`
 }
 
-// UserEventPayload530OriginalInvoiceLinked False when the new invoice was sent but the original wasn't updated to list it.
-type UserEventPayload530OriginalInvoiceLinked bool
-
-// UserEventPayload531 The payload of the event, if requested.
-type UserEventPayload531 struct {
-	SubscriptionId string `json:"subscriptionId"`
-}
+// UserEventPayload531OriginalInvoiceLinked False when the new invoice was sent but the original wasn't updated to list it.
+type UserEventPayload531OriginalInvoiceLinked bool
 
 // UserEventPayload532 The payload of the event, if requested.
 type UserEventPayload532 struct {
-	PaymentMethodId string `json:"paymentMethodId"`
-	SubscriptionId  string `json:"subscriptionId"`
+	SubscriptionId string `json:"subscriptionId"`
 }
 
 // UserEventPayload533 The payload of the event, if requested.
 type UserEventPayload533 struct {
+	PaymentMethodId string `json:"paymentMethodId"`
+	SubscriptionId  string `json:"subscriptionId"`
+}
+
+// UserEventPayload534 The payload of the event, if requested.
+type UserEventPayload534 struct {
 	Brand           *string `json:"brand,omitempty"`
 	Last4           *string `json:"last4,omitempty"`
 	PaymentMethodId string  `json:"paymentMethodId"`
 }
 
-// UserEventPayload534 The payload of the event, if requested.
-type UserEventPayload534 struct {
-	ChangedFields []UserEventPayload534ChangedFields `json:"changedFields"`
-}
-
-// UserEventPayload534ChangedFields defines model for UserEvent.Payload.534.ChangedFields.
-type UserEventPayload534ChangedFields string
-
 // UserEventPayload535 The payload of the event, if requested.
 type UserEventPayload535 struct {
+	ChangedFields []UserEventPayload535ChangedFields `json:"changedFields"`
+}
+
+// UserEventPayload535ChangedFields defines model for UserEvent.Payload.535.ChangedFields.
+type UserEventPayload535ChangedFields string
+
+// UserEventPayload536 The payload of the event, if requested.
+type UserEventPayload536 struct {
 	PlanSlug       string  `json:"planSlug"`
 	SubscriptionId *string `json:"subscriptionId,omitempty"`
 }
 
-// UserEventPayload536 The payload of the event, if requested.
-type UserEventPayload536 struct {
-	Action         UserEventPayload536Action  `json:"action"`
-	Data           UserEvent_Payload_536_Data `json:"data"`
-	SubscriptionId *string                    `json:"subscriptionId,omitempty"`
-}
-
-// UserEventPayload536Action defines model for UserEvent.Payload.536.Action.
-type UserEventPayload536Action string
-
-// UserEventPayload536Data0 defines model for UserEvent.Payload.536.Data.0.
-type UserEventPayload536Data0 struct {
-	PlanSlug UserEventPayload536Data0PlanSlug `json:"planSlug"`
-	Reason   *UserEventPayload536Data0Reason  `json:"reason,omitempty"`
-}
-
-// UserEventPayload536Data0PlanSlug defines model for UserEvent.Payload.536.Data.0.PlanSlug.
-type UserEventPayload536Data0PlanSlug string
-
-// UserEventPayload536Data0Reason defines model for UserEvent.Payload.536.Data.0.Reason.
-type UserEventPayload536Data0Reason string
-
-// UserEventPayload536Data1 defines model for UserEvent.Payload.536.Data.1.
-type UserEventPayload536Data1 struct {
-	PlanSlug UserEventPayload536Data1PlanSlug `json:"planSlug"`
-}
-
-// UserEventPayload536Data1PlanSlug defines model for UserEvent.Payload.536.Data.1.PlanSlug.
-type UserEventPayload536Data1PlanSlug string
-
-// UserEvent_Payload_536_Data defines model for UserEvent.Payload.536.Data.
-type UserEvent_Payload_536_Data struct {
-	union json.RawMessage
-}
-
 // UserEventPayload537 The payload of the event, if requested.
 type UserEventPayload537 struct {
-	Action UserEventPayload537Action `json:"action"`
-	Data   struct {
-		PlanSlug UserEventPayload537DataPlanSlug `json:"planSlug"`
-	} `json:"data"`
-	SubscriptionId *string `json:"subscriptionId,omitempty"`
+	Action         UserEventPayload537Action  `json:"action"`
+	Data           UserEvent_Payload_537_Data `json:"data"`
+	SubscriptionId *string                    `json:"subscriptionId,omitempty"`
 }
 
 // UserEventPayload537Action defines model for UserEvent.Payload.537.Action.
 type UserEventPayload537Action string
 
-// UserEventPayload537DataPlanSlug defines model for UserEvent.Payload.537.Data.PlanSlug.
-type UserEventPayload537DataPlanSlug string
+// UserEventPayload537Data0 defines model for UserEvent.Payload.537.Data.0.
+type UserEventPayload537Data0 struct {
+	PlanSlug UserEventPayload537Data0PlanSlug `json:"planSlug"`
+	Reason   *UserEventPayload537Data0Reason  `json:"reason,omitempty"`
+}
+
+// UserEventPayload537Data0PlanSlug defines model for UserEvent.Payload.537.Data.0.PlanSlug.
+type UserEventPayload537Data0PlanSlug string
+
+// UserEventPayload537Data0Reason defines model for UserEvent.Payload.537.Data.0.Reason.
+type UserEventPayload537Data0Reason string
+
+// UserEventPayload537Data1 defines model for UserEvent.Payload.537.Data.1.
+type UserEventPayload537Data1 struct {
+	PlanSlug UserEventPayload537Data1PlanSlug `json:"planSlug"`
+}
+
+// UserEventPayload537Data1PlanSlug defines model for UserEvent.Payload.537.Data.1.PlanSlug.
+type UserEventPayload537Data1PlanSlug string
+
+// UserEvent_Payload_537_Data defines model for UserEvent.Payload.537.Data.
+type UserEvent_Payload_537_Data struct {
+	union json.RawMessage
+}
 
 // UserEventPayload538 The payload of the event, if requested.
 type UserEventPayload538 struct {
-	Action         UserEventPayload538Action `json:"action"`
-	Data           map[string]interface{}    `json:"data"`
-	SubscriptionId *string                   `json:"subscriptionId,omitempty"`
+	Action UserEventPayload538Action `json:"action"`
+	Data   struct {
+		PlanSlug UserEventPayload538DataPlanSlug `json:"planSlug"`
+	} `json:"data"`
+	SubscriptionId *string `json:"subscriptionId,omitempty"`
 }
 
 // UserEventPayload538Action defines model for UserEvent.Payload.538.Action.
 type UserEventPayload538Action string
 
+// UserEventPayload538DataPlanSlug defines model for UserEvent.Payload.538.Data.PlanSlug.
+type UserEventPayload538DataPlanSlug string
+
 // UserEventPayload539 The payload of the event, if requested.
 type UserEventPayload539 struct {
+	Action         UserEventPayload539Action `json:"action"`
+	Data           map[string]interface{}    `json:"data"`
+	SubscriptionId *string                   `json:"subscriptionId,omitempty"`
+}
+
+// UserEventPayload539Action defines model for UserEvent.Payload.539.Action.
+type UserEventPayload539Action string
+
+// UserEventPayload540 The payload of the event, if requested.
+type UserEventPayload540 struct {
 	ProductAliases []string `json:"productAliases"`
 	SubscriptionId *string  `json:"subscriptionId,omitempty"`
 }
 
-// UserEventPayload540 The payload of the event, if requested.
-type UserEventPayload540 struct {
-	Source UserEventPayload540Source `json:"source"`
-}
-
-// UserEventPayload540Source defines model for UserEvent.Payload.540.Source.
-type UserEventPayload540Source string
-
 // UserEventPayload541 The payload of the event, if requested.
 type UserEventPayload541 struct {
-	EffectiveAt float32 `json:"effectiveAt"`
+	Source UserEventPayload541Source `json:"source"`
 }
+
+// UserEventPayload541Source defines model for UserEvent.Payload.541.Source.
+type UserEventPayload541Source string
 
 // UserEventPayload542 The payload of the event, if requested.
 type UserEventPayload542 struct {
-	// Automated Whether the plan change was system-initiated rather than human-initiated.
-	Automated      *UserEventPayload542Automated      `json:"automated,omitempty"`
-	IsDowngrade    *UserEventPayload542IsDowngrade    `json:"isDowngrade,omitempty"`
-	IsReactivate   *UserEventPayload542IsReactivate   `json:"isReactivate,omitempty"`
-	IsTrialUpgrade *UserEventPayload542IsTrialUpgrade `json:"isTrialUpgrade,omitempty"`
-	Plan           string                             `json:"plan"`
-	PrevPlan       *string                            `json:"prevPlan,omitempty"`
-	PriorPlan      *string                            `json:"priorPlan,omitempty"`
-
-	// Reason Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`).
-	Reason             *string  `json:"reason,omitempty"`
-	RemovedMemberCount *float32 `json:"removedMemberCount,omitempty"`
-	RemovedUsers       *map[string]struct {
-		Confirmed   UserEventPayload542RemovedUsersConfirmed `json:"confirmed"`
-		ConfirmedAt *float32                                 `json:"confirmedAt,omitempty"`
-		JoinedFrom  *struct {
-			CommitId         *string                                                  `json:"commitId,omitempty"`
-			DsyncConnectedAt *float32                                                 `json:"dsyncConnectedAt,omitempty"`
-			DsyncUserId      *string                                                  `json:"dsyncUserId,omitempty"`
-			GitUserId        *UserEvent_Payload_542_RemovedUsers_JoinedFrom_GitUserId `json:"gitUserId,omitempty"`
-			GitUserLogin     *string                                                  `json:"gitUserLogin,omitempty"`
-			IdpUserId        *string                                                  `json:"idpUserId,omitempty"`
-			Origin           UserEventPayload542RemovedUsersJoinedFromOrigin          `json:"origin"`
-			RepoId           *string                                                  `json:"repoId,omitempty"`
-			RepoPath         *string                                                  `json:"repoPath,omitempty"`
-			SsoConnectedAt   *float32                                                 `json:"ssoConnectedAt,omitempty"`
-
-			// SsoIdFingerprint How `ssoUserId` and `idpUserId` were made; absent when unknown.
-			SsoIdFingerprint *string `json:"ssoIdFingerprint,omitempty"`
-			SsoUserId        *string `json:"ssoUserId,omitempty"`
-		} `json:"joinedFrom,omitempty"`
-		Role UserEventPayload542RemovedUsersRole `json:"role"`
-	} `json:"removedUsers,omitempty"`
-	Timestamp *float32 `json:"timestamp,omitempty"`
-	UserAgent *string  `json:"userAgent,omitempty"`
+	EffectiveAt float32 `json:"effectiveAt"`
 }
-
-// UserEventPayload542Automated Whether the plan change was system-initiated rather than human-initiated.
-type UserEventPayload542Automated bool
-
-// UserEventPayload542IsDowngrade defines model for UserEvent.Payload.542.IsDowngrade.
-type UserEventPayload542IsDowngrade bool
-
-// UserEventPayload542IsReactivate defines model for UserEvent.Payload.542.IsReactivate.
-type UserEventPayload542IsReactivate bool
-
-// UserEventPayload542IsTrialUpgrade defines model for UserEvent.Payload.542.IsTrialUpgrade.
-type UserEventPayload542IsTrialUpgrade bool
-
-// UserEventPayload542RemovedUsersConfirmed defines model for UserEvent.Payload.542.RemovedUsers.Confirmed.
-type UserEventPayload542RemovedUsersConfirmed bool
-
-// UserEventPayload542RemovedUsersJoinedFromGitUserId0 defines model for UserEvent.Payload.542.RemovedUsers.JoinedFrom.GitUserId.0.
-type UserEventPayload542RemovedUsersJoinedFromGitUserId0 = string
-
-// UserEventPayload542RemovedUsersJoinedFromGitUserId1 defines model for UserEvent.Payload.542.RemovedUsers.JoinedFrom.GitUserId.1.
-type UserEventPayload542RemovedUsersJoinedFromGitUserId1 = float32
-
-// UserEvent_Payload_542_RemovedUsers_JoinedFrom_GitUserId defines model for UserEvent.Payload.542.RemovedUsers.JoinedFrom.GitUserId.
-type UserEvent_Payload_542_RemovedUsers_JoinedFrom_GitUserId struct {
-	union json.RawMessage
-}
-
-// UserEventPayload542RemovedUsersJoinedFromOrigin defines model for UserEvent.Payload.542.RemovedUsers.JoinedFrom.Origin.
-type UserEventPayload542RemovedUsersJoinedFromOrigin string
-
-// UserEventPayload542RemovedUsersRole defines model for UserEvent.Payload.542.RemovedUsers.Role.
-type UserEventPayload542RemovedUsersRole string
 
 // UserEventPayload543 The payload of the event, if requested.
 type UserEventPayload543 struct {
-	// ActorId Okta user id.
-	ActorId   string                       `json:"actorId"`
-	ActorName *string                      `json:"actorName,omitempty"`
-	ActorType UserEventPayload543ActorType `json:"actorType"`
-
 	// Automated Whether the plan change was system-initiated rather than human-initiated.
 	Automated      *UserEventPayload543Automated      `json:"automated,omitempty"`
 	IsDowngrade    *UserEventPayload543IsDowngrade    `json:"isDowngrade,omitempty"`
@@ -16877,9 +16844,6 @@ type UserEventPayload543 struct {
 	UserAgent *string  `json:"userAgent,omitempty"`
 }
 
-// UserEventPayload543ActorType defines model for UserEvent.Payload.543.ActorType.
-type UserEventPayload543ActorType string
-
 // UserEventPayload543Automated Whether the plan change was system-initiated rather than human-initiated.
 type UserEventPayload543Automated bool
 
@@ -16914,52 +16878,131 @@ type UserEventPayload543RemovedUsersRole string
 
 // UserEventPayload544 The payload of the event, if requested.
 type UserEventPayload544 struct {
-	Currency *string                     `json:"currency,omitempty"`
-	Enabled  *UserEventPayload544Enabled `json:"enabled,omitempty"`
-	Price    *float32                    `json:"price,omitempty"`
+	// ActorId Okta user id.
+	ActorId   string                       `json:"actorId"`
+	ActorName *string                      `json:"actorName,omitempty"`
+	ActorType UserEventPayload544ActorType `json:"actorType"`
+
+	// Automated Whether the plan change was system-initiated rather than human-initiated.
+	Automated      *UserEventPayload544Automated      `json:"automated,omitempty"`
+	IsDowngrade    *UserEventPayload544IsDowngrade    `json:"isDowngrade,omitempty"`
+	IsReactivate   *UserEventPayload544IsReactivate   `json:"isReactivate,omitempty"`
+	IsTrialUpgrade *UserEventPayload544IsTrialUpgrade `json:"isTrialUpgrade,omitempty"`
+	Plan           string                             `json:"plan"`
+	PrevPlan       *string                            `json:"prevPlan,omitempty"`
+	PriorPlan      *string                            `json:"priorPlan,omitempty"`
+
+	// Reason Why the plan changed. For downgrades, this is a {@link DowngradeReason} from `@api/pubsub-types` (e.g. `user_downgrade`, `trial_expired`).
+	Reason             *string  `json:"reason,omitempty"`
+	RemovedMemberCount *float32 `json:"removedMemberCount,omitempty"`
+	RemovedUsers       *map[string]struct {
+		Confirmed   UserEventPayload544RemovedUsersConfirmed `json:"confirmed"`
+		ConfirmedAt *float32                                 `json:"confirmedAt,omitempty"`
+		JoinedFrom  *struct {
+			CommitId         *string                                                  `json:"commitId,omitempty"`
+			DsyncConnectedAt *float32                                                 `json:"dsyncConnectedAt,omitempty"`
+			DsyncUserId      *string                                                  `json:"dsyncUserId,omitempty"`
+			GitUserId        *UserEvent_Payload_544_RemovedUsers_JoinedFrom_GitUserId `json:"gitUserId,omitempty"`
+			GitUserLogin     *string                                                  `json:"gitUserLogin,omitempty"`
+			IdpUserId        *string                                                  `json:"idpUserId,omitempty"`
+			Origin           UserEventPayload544RemovedUsersJoinedFromOrigin          `json:"origin"`
+			RepoId           *string                                                  `json:"repoId,omitempty"`
+			RepoPath         *string                                                  `json:"repoPath,omitempty"`
+			SsoConnectedAt   *float32                                                 `json:"ssoConnectedAt,omitempty"`
+
+			// SsoIdFingerprint How `ssoUserId` and `idpUserId` were made; absent when unknown.
+			SsoIdFingerprint *string `json:"ssoIdFingerprint,omitempty"`
+			SsoUserId        *string `json:"ssoUserId,omitempty"`
+		} `json:"joinedFrom,omitempty"`
+		Role UserEventPayload544RemovedUsersRole `json:"role"`
+	} `json:"removedUsers,omitempty"`
+	Timestamp *float32 `json:"timestamp,omitempty"`
+	UserAgent *string  `json:"userAgent,omitempty"`
 }
 
-// UserEventPayload544Enabled defines model for UserEvent.Payload.544.Enabled.
-type UserEventPayload544Enabled bool
+// UserEventPayload544ActorType defines model for UserEvent.Payload.544.ActorType.
+type UserEventPayload544ActorType string
+
+// UserEventPayload544Automated Whether the plan change was system-initiated rather than human-initiated.
+type UserEventPayload544Automated bool
+
+// UserEventPayload544IsDowngrade defines model for UserEvent.Payload.544.IsDowngrade.
+type UserEventPayload544IsDowngrade bool
+
+// UserEventPayload544IsReactivate defines model for UserEvent.Payload.544.IsReactivate.
+type UserEventPayload544IsReactivate bool
+
+// UserEventPayload544IsTrialUpgrade defines model for UserEvent.Payload.544.IsTrialUpgrade.
+type UserEventPayload544IsTrialUpgrade bool
+
+// UserEventPayload544RemovedUsersConfirmed defines model for UserEvent.Payload.544.RemovedUsers.Confirmed.
+type UserEventPayload544RemovedUsersConfirmed bool
+
+// UserEventPayload544RemovedUsersJoinedFromGitUserId0 defines model for UserEvent.Payload.544.RemovedUsers.JoinedFrom.GitUserId.0.
+type UserEventPayload544RemovedUsersJoinedFromGitUserId0 = string
+
+// UserEventPayload544RemovedUsersJoinedFromGitUserId1 defines model for UserEvent.Payload.544.RemovedUsers.JoinedFrom.GitUserId.1.
+type UserEventPayload544RemovedUsersJoinedFromGitUserId1 = float32
+
+// UserEvent_Payload_544_RemovedUsers_JoinedFrom_GitUserId defines model for UserEvent.Payload.544.RemovedUsers.JoinedFrom.GitUserId.
+type UserEvent_Payload_544_RemovedUsers_JoinedFrom_GitUserId struct {
+	union json.RawMessage
+}
+
+// UserEventPayload544RemovedUsersJoinedFromOrigin defines model for UserEvent.Payload.544.RemovedUsers.JoinedFrom.Origin.
+type UserEventPayload544RemovedUsersJoinedFromOrigin string
+
+// UserEventPayload544RemovedUsersRole defines model for UserEvent.Payload.544.RemovedUsers.Role.
+type UserEventPayload544RemovedUsersRole string
 
 // UserEventPayload545 The payload of the event, if requested.
 type UserEventPayload545 struct {
-	// BudgetId The budget that paused the project, for `BUDGET_REACHED`. Absent on older events.
-	BudgetId    *string                         `json:"budgetId,omitempty"`
-	BudgetScope *UserEventPayload545BudgetScope `json:"budgetScope,omitempty"`
-	ProjectId   string                          `json:"projectId"`
-
-	// ProjectName Display name for Activity links. Optional for events stored before it was published.
-	ProjectName *string                        `json:"projectName,omitempty"`
-	ReasonCode  *UserEventPayload545ReasonCode `json:"reasonCode,omitempty"`
+	Currency *string                     `json:"currency,omitempty"`
+	Enabled  *UserEventPayload545Enabled `json:"enabled,omitempty"`
+	Price    *float32                    `json:"price,omitempty"`
 }
 
-// UserEventPayload545BudgetScope defines model for UserEvent.Payload.545.BudgetScope.
-type UserEventPayload545BudgetScope string
-
-// UserEventPayload545ReasonCode defines model for UserEvent.Payload.545.ReasonCode.
-type UserEventPayload545ReasonCode string
+// UserEventPayload545Enabled defines model for UserEvent.Payload.545.Enabled.
+type UserEventPayload545Enabled bool
 
 // UserEventPayload546 The payload of the event, if requested.
 type UserEventPayload546 struct {
-	ProjectId string `json:"projectId"`
+	// BudgetId The budget that paused the project, for `BUDGET_REACHED`. Absent on older events.
+	BudgetId    *string                         `json:"budgetId,omitempty"`
+	BudgetScope *UserEventPayload546BudgetScope `json:"budgetScope,omitempty"`
+	ProjectId   string                          `json:"projectId"`
 
 	// ProjectName Display name for Activity links. Optional for events stored before it was published.
 	ProjectName *string                        `json:"projectName,omitempty"`
 	ReasonCode  *UserEventPayload546ReasonCode `json:"reasonCode,omitempty"`
 }
 
+// UserEventPayload546BudgetScope defines model for UserEvent.Payload.546.BudgetScope.
+type UserEventPayload546BudgetScope string
+
 // UserEventPayload546ReasonCode defines model for UserEvent.Payload.546.ReasonCode.
 type UserEventPayload546ReasonCode string
 
 // UserEventPayload547 The payload of the event, if requested.
 type UserEventPayload547 struct {
+	ProjectId string `json:"projectId"`
+
+	// ProjectName Display name for Activity links. Optional for events stored before it was published.
+	ProjectName *string                        `json:"projectName,omitempty"`
+	ReasonCode  *UserEventPayload547ReasonCode `json:"reasonCode,omitempty"`
+}
+
+// UserEventPayload547ReasonCode defines model for UserEvent.Payload.547.ReasonCode.
+type UserEventPayload547ReasonCode string
+
+// UserEventPayload548 The payload of the event, if requested.
+type UserEventPayload548 struct {
 	// BlockedUntil When the pause ends unless the team resumes it, in epoch milliseconds.
 	BlockedUntil float32 `json:"blockedUntil"`
 
 	// BudgetId The budget that paused the product.
 	BudgetId    string                          `json:"budgetId"`
-	BudgetScope *UserEventPayload547BudgetScope `json:"budgetScope,omitempty"`
+	BudgetScope *UserEventPayload548BudgetScope `json:"budgetScope,omitempty"`
 
 	// BudgetScopeId The budget's product id, such as `prod_…` or `workflow`.
 	BudgetScopeId *string `json:"budgetScopeId,omitempty"`
@@ -16971,17 +17014,17 @@ type UserEventPayload547 struct {
 	ProductName *string `json:"productName,omitempty"`
 }
 
-// UserEventPayload547BudgetScope defines model for UserEvent.Payload.547.BudgetScope.
-type UserEventPayload547BudgetScope string
+// UserEventPayload548BudgetScope defines model for UserEvent.Payload.548.BudgetScope.
+type UserEventPayload548BudgetScope string
 
-// UserEventPayload548 The payload of the event, if requested.
-type UserEventPayload548 struct {
+// UserEventPayload549 The payload of the event, if requested.
+type UserEventPayload549 struct {
 	// BlockedUntil When the pause would have ended on its own, in epoch milliseconds.
 	BlockedUntil *float32 `json:"blockedUntil,omitempty"`
 
 	// BudgetId The budget whose pause was lifted.
 	BudgetId    string                          `json:"budgetId"`
-	BudgetScope *UserEventPayload548BudgetScope `json:"budgetScope,omitempty"`
+	BudgetScope *UserEventPayload549BudgetScope `json:"budgetScope,omitempty"`
 
 	// BudgetScopeId The budget's product id, such as `prod_…` or `workflow`.
 	BudgetScopeId *string `json:"budgetScopeId,omitempty"`
@@ -16993,11 +17036,11 @@ type UserEventPayload548 struct {
 	ProductName *string `json:"productName,omitempty"`
 }
 
-// UserEventPayload548BudgetScope defines model for UserEvent.Payload.548.BudgetScope.
-type UserEventPayload548BudgetScope string
+// UserEventPayload549BudgetScope defines model for UserEvent.Payload.549.BudgetScope.
+type UserEventPayload549BudgetScope string
 
-// UserEventPayload549 The payload of the event, if requested.
-type UserEventPayload549 struct {
+// UserEventPayload550 The payload of the event, if requested.
+type UserEventPayload550 struct {
 	Budget struct {
 		// BudgetItem Represents a budget for tracking and notifying teams on their spending.
 		BudgetItem struct {
@@ -17011,22 +17054,22 @@ type UserEventPayload549 struct {
 			Id string `json:"id"`
 
 			// IsActive Is the budget currently active for a customer
-			IsActive   UserEventPayload549BudgetBudgetItemIsActive `json:"isActive"`
+			IsActive   UserEventPayload550BudgetBudgetItemIsActive `json:"isActive"`
 			NotifiedAt []float32                                   `json:"notifiedAt"`
 
 			// PauseProjects Should all projects be paused if budget is exceeded
-			PauseProjects *UserEventPayload549BudgetBudgetItemPauseProjects `json:"pauseProjects,omitempty"`
+			PauseProjects *UserEventPayload550BudgetBudgetItemPauseProjects `json:"pauseProjects,omitempty"`
 			PreviousSpend []float32                                         `json:"previousSpend"`
 
 			// Scope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-			Scope *UserEventPayload549BudgetBudgetItemScope `json:"scope,omitempty"`
+			Scope *UserEventPayload550BudgetBudgetItemScope `json:"scope,omitempty"`
 
 			// ScopeId What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 			ScopeId *string `json:"scopeId,omitempty"`
 
 			// TeamId Partition key
 			TeamId string                                  `json:"teamId"`
-			Type   UserEventPayload549BudgetBudgetItemType `json:"type"`
+			Type   UserEventPayload550BudgetBudgetItemType `json:"type"`
 
 			// UpdatedAt Date time when budget is updated last
 			UpdatedAt *float32 `json:"updatedAt,omitempty"`
@@ -17041,76 +17084,17 @@ type UserEventPayload549 struct {
 	ProjectName *string `json:"projectName,omitempty"`
 }
 
-// UserEventPayload549BudgetBudgetItemIsActive Is the budget currently active for a customer
-type UserEventPayload549BudgetBudgetItemIsActive bool
+// UserEventPayload550BudgetBudgetItemIsActive Is the budget currently active for a customer
+type UserEventPayload550BudgetBudgetItemIsActive bool
 
-// UserEventPayload549BudgetBudgetItemPauseProjects Should all projects be paused if budget is exceeded
-type UserEventPayload549BudgetBudgetItemPauseProjects bool
+// UserEventPayload550BudgetBudgetItemPauseProjects Should all projects be paused if budget is exceeded
+type UserEventPayload550BudgetBudgetItemPauseProjects bool
 
-// UserEventPayload549BudgetBudgetItemScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-type UserEventPayload549BudgetBudgetItemScope string
+// UserEventPayload550BudgetBudgetItemScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
+type UserEventPayload550BudgetBudgetItemScope string
 
-// UserEventPayload549BudgetBudgetItemType defines model for UserEvent.Payload.549.Budget.BudgetItem.Type.
-type UserEventPayload549BudgetBudgetItemType string
-
-// UserEventPayload550 The payload of the event, if requested.
-type UserEventPayload550 struct {
-	// Budget Represents a budget for tracking and notifying teams on their spending.
-	Budget struct {
-		// CreatedAt Date time when budget is created
-		CreatedAt float32 `json:"createdAt"`
-
-		// FixedBudget Budget amount (USD / dollars)
-		FixedBudget float32 `json:"fixedBudget"`
-
-		// Id Sort key that needs to be unique per teamId
-		Id string `json:"id"`
-
-		// IsActive Is the budget currently active for a customer
-		IsActive   UserEventPayload550BudgetIsActive `json:"isActive"`
-		NotifiedAt []float32                         `json:"notifiedAt"`
-
-		// PauseProjects Should all projects be paused if budget is exceeded
-		PauseProjects *UserEventPayload550BudgetPauseProjects `json:"pauseProjects,omitempty"`
-		PreviousSpend []float32                               `json:"previousSpend"`
-
-		// Scope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-		Scope *UserEventPayload550BudgetScope `json:"scope,omitempty"`
-
-		// ScopeId What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
-		ScopeId *string `json:"scopeId,omitempty"`
-
-		// TeamId Partition key
-		TeamId string                        `json:"teamId"`
-		Type   UserEventPayload550BudgetType `json:"type"`
-
-		// UpdatedAt Date time when budget is updated last
-		UpdatedAt *float32 `json:"updatedAt,omitempty"`
-
-		// WebhookId Webhook id that corresponds to a webhook in Cosmos webhook collection
-		WebhookId *string `json:"webhookId,omitempty"`
-	} `json:"budget"`
-
-	// ProjectId Stored for project budgets. Same value as `budget.scopeId`.
-	ProjectId   *string `json:"projectId,omitempty"`
-	ProjectName *string `json:"projectName,omitempty"`
-
-	// ScopeName Stored when activity clients can't resolve the name, as for products.
-	ScopeName  *string `json:"scopeName,omitempty"`
-	WebhookUrl *string `json:"webhookUrl,omitempty"`
-}
-
-// UserEventPayload550BudgetIsActive Is the budget currently active for a customer
-type UserEventPayload550BudgetIsActive bool
-
-// UserEventPayload550BudgetPauseProjects Should all projects be paused if budget is exceeded
-type UserEventPayload550BudgetPauseProjects bool
-
-// UserEventPayload550BudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-type UserEventPayload550BudgetScope string
-
-// UserEventPayload550BudgetType defines model for UserEvent.Payload.550.Budget.Type.
-type UserEventPayload550BudgetType string
+// UserEventPayload550BudgetBudgetItemType defines model for UserEvent.Payload.550.Budget.BudgetItem.Type.
+type UserEventPayload550BudgetBudgetItemType string
 
 // UserEventPayload551 The payload of the event, if requested.
 type UserEventPayload551 struct {
@@ -17155,7 +17139,8 @@ type UserEventPayload551 struct {
 	ProjectName *string `json:"projectName,omitempty"`
 
 	// ScopeName Stored when activity clients can't resolve the name, as for products.
-	ScopeName *string `json:"scopeName,omitempty"`
+	ScopeName  *string `json:"scopeName,omitempty"`
+	WebhookUrl *string `json:"webhookUrl,omitempty"`
 }
 
 // UserEventPayload551BudgetIsActive Is the budget currently active for a customer
@@ -17208,6 +17193,64 @@ type UserEventPayload552 struct {
 		WebhookId *string `json:"webhookId,omitempty"`
 	} `json:"budget"`
 
+	// ProjectId Stored for project budgets. Same value as `budget.scopeId`.
+	ProjectId   *string `json:"projectId,omitempty"`
+	ProjectName *string `json:"projectName,omitempty"`
+
+	// ScopeName Stored when activity clients can't resolve the name, as for products.
+	ScopeName *string `json:"scopeName,omitempty"`
+}
+
+// UserEventPayload552BudgetIsActive Is the budget currently active for a customer
+type UserEventPayload552BudgetIsActive bool
+
+// UserEventPayload552BudgetPauseProjects Should all projects be paused if budget is exceeded
+type UserEventPayload552BudgetPauseProjects bool
+
+// UserEventPayload552BudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
+type UserEventPayload552BudgetScope string
+
+// UserEventPayload552BudgetType defines model for UserEvent.Payload.552.Budget.Type.
+type UserEventPayload552BudgetType string
+
+// UserEventPayload553 The payload of the event, if requested.
+type UserEventPayload553 struct {
+	// Budget Represents a budget for tracking and notifying teams on their spending.
+	Budget struct {
+		// CreatedAt Date time when budget is created
+		CreatedAt float32 `json:"createdAt"`
+
+		// FixedBudget Budget amount (USD / dollars)
+		FixedBudget float32 `json:"fixedBudget"`
+
+		// Id Sort key that needs to be unique per teamId
+		Id string `json:"id"`
+
+		// IsActive Is the budget currently active for a customer
+		IsActive   UserEventPayload553BudgetIsActive `json:"isActive"`
+		NotifiedAt []float32                         `json:"notifiedAt"`
+
+		// PauseProjects Should all projects be paused if budget is exceeded
+		PauseProjects *UserEventPayload553BudgetPauseProjects `json:"pauseProjects,omitempty"`
+		PreviousSpend []float32                               `json:"previousSpend"`
+
+		// Scope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
+		Scope *UserEventPayload553BudgetScope `json:"scope,omitempty"`
+
+		// ScopeId What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
+		ScopeId *string `json:"scopeId,omitempty"`
+
+		// TeamId Partition key
+		TeamId string                        `json:"teamId"`
+		Type   UserEventPayload553BudgetType `json:"type"`
+
+		// UpdatedAt Date time when budget is updated last
+		UpdatedAt *float32 `json:"updatedAt,omitempty"`
+
+		// WebhookId Webhook id that corresponds to a webhook in Cosmos webhook collection
+		WebhookId *string `json:"webhookId,omitempty"`
+	} `json:"budget"`
+
 	// PrevBudget Represents a budget for tracking and notifying teams on their spending.
 	PrevBudget *struct {
 		// CreatedAt Date time when budget is created
@@ -17220,22 +17263,22 @@ type UserEventPayload552 struct {
 		Id string `json:"id"`
 
 		// IsActive Is the budget currently active for a customer
-		IsActive   UserEventPayload552PrevBudgetIsActive `json:"isActive"`
+		IsActive   UserEventPayload553PrevBudgetIsActive `json:"isActive"`
 		NotifiedAt []float32                             `json:"notifiedAt"`
 
 		// PauseProjects Should all projects be paused if budget is exceeded
-		PauseProjects *UserEventPayload552PrevBudgetPauseProjects `json:"pauseProjects,omitempty"`
+		PauseProjects *UserEventPayload553PrevBudgetPauseProjects `json:"pauseProjects,omitempty"`
 		PreviousSpend []float32                                   `json:"previousSpend"`
 
 		// Scope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-		Scope *UserEventPayload552PrevBudgetScope `json:"scope,omitempty"`
+		Scope *UserEventPayload553PrevBudgetScope `json:"scope,omitempty"`
 
 		// ScopeId What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id or product group slug for `product`.
 		ScopeId *string `json:"scopeId,omitempty"`
 
 		// TeamId Partition key
 		TeamId string                            `json:"teamId"`
-		Type   UserEventPayload552PrevBudgetType `json:"type"`
+		Type   UserEventPayload553PrevBudgetType `json:"type"`
 
 		// UpdatedAt Date time when budget is updated last
 		UpdatedAt *float32 `json:"updatedAt,omitempty"`
@@ -17256,59 +17299,59 @@ type UserEventPayload552 struct {
 	WebhookUrl *string `json:"webhookUrl,omitempty"`
 }
 
-// UserEventPayload552BudgetIsActive Is the budget currently active for a customer
-type UserEventPayload552BudgetIsActive bool
+// UserEventPayload553BudgetIsActive Is the budget currently active for a customer
+type UserEventPayload553BudgetIsActive bool
 
-// UserEventPayload552BudgetPauseProjects Should all projects be paused if budget is exceeded
-type UserEventPayload552BudgetPauseProjects bool
+// UserEventPayload553BudgetPauseProjects Should all projects be paused if budget is exceeded
+type UserEventPayload553BudgetPauseProjects bool
 
-// UserEventPayload552BudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-type UserEventPayload552BudgetScope string
+// UserEventPayload553BudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
+type UserEventPayload553BudgetScope string
 
-// UserEventPayload552BudgetType defines model for UserEvent.Payload.552.Budget.Type.
-type UserEventPayload552BudgetType string
+// UserEventPayload553BudgetType defines model for UserEvent.Payload.553.Budget.Type.
+type UserEventPayload553BudgetType string
 
-// UserEventPayload552PrevBudgetIsActive Is the budget currently active for a customer
-type UserEventPayload552PrevBudgetIsActive bool
+// UserEventPayload553PrevBudgetIsActive Is the budget currently active for a customer
+type UserEventPayload553PrevBudgetIsActive bool
 
-// UserEventPayload552PrevBudgetPauseProjects Should all projects be paused if budget is exceeded
-type UserEventPayload552PrevBudgetPauseProjects bool
+// UserEventPayload553PrevBudgetPauseProjects Should all projects be paused if budget is exceeded
+type UserEventPayload553PrevBudgetPauseProjects bool
 
-// UserEventPayload552PrevBudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
-type UserEventPayload552PrevBudgetScope string
+// UserEventPayload553PrevBudgetScope Which budget this is. Matches Copper SDK `BudgetScope`. Omitted on events published before team/org/project scopes existed (treat as team).
+type UserEventPayload553PrevBudgetScope string
 
-// UserEventPayload552PrevBudgetType defines model for UserEvent.Payload.552.PrevBudget.Type.
-type UserEventPayload552PrevBudgetType string
+// UserEventPayload553PrevBudgetType defines model for UserEvent.Payload.553.PrevBudget.Type.
+type UserEventPayload553PrevBudgetType string
 
-// UserEventPayload553 The payload of the event, if requested.
-type UserEventPayload553 struct {
+// UserEventPayload554 The payload of the event, if requested.
+type UserEventPayload554 struct {
 	ProjectId   *string `json:"projectId,omitempty"`
 	ProjectName *string `json:"projectName,omitempty"`
 	WebhookUrl  *string `json:"webhookUrl,omitempty"`
 }
 
-// UserEventPayload554 The payload of the event, if requested.
-type UserEventPayload554 struct {
-	Tier UserEventPayload554Tier `json:"tier"`
-}
-
-// UserEventPayload554Tier defines model for UserEvent.Payload.554.Tier.
-type UserEventPayload554Tier string
-
 // UserEventPayload555 The payload of the event, if requested.
 type UserEventPayload555 struct {
+	Tier UserEventPayload555Tier `json:"tier"`
+}
+
+// UserEventPayload555Tier defines model for UserEvent.Payload.555.Tier.
+type UserEventPayload555Tier string
+
+// UserEventPayload556 The payload of the event, if requested.
+type UserEventPayload556 struct {
 	MetricName           string                 `json:"metricName"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// UserEventPayload556 The payload of the event, if requested.
-type UserEventPayload556 struct {
+// UserEventPayload557 The payload of the event, if requested.
+type UserEventPayload557 struct {
 	ProjectId   *string `json:"projectId,omitempty"`
 	ProjectName string  `json:"projectName"`
 }
 
-// UserEventPayload557 The payload of the event, if requested.
-type UserEventPayload557 struct {
+// UserEventPayload558 The payload of the event, if requested.
+type UserEventPayload558 struct {
 	ActionId    string   `json:"actionId"`
 	DetectionId *string  `json:"detectionId,omitempty"`
 	ExpiresAt   *float32 `json:"expiresAt,omitempty"`
@@ -17322,33 +17365,33 @@ type UserEventPayload557 struct {
 	} `json:"rules,omitempty"`
 }
 
-// UserEventPayload558 The payload of the event, if requested.
-type UserEventPayload558 struct {
+// UserEventPayload559 The payload of the event, if requested.
+type UserEventPayload559 struct {
 	RuleName string `json:"ruleName"`
 }
 
-// UserEventPayload559 The payload of the event, if requested.
-type UserEventPayload559 struct {
-	IsDefault       UserEventPayload559IsDefault `json:"isDefault"`
+// UserEventPayload560 The payload of the event, if requested.
+type UserEventPayload560 struct {
+	IsDefault       UserEventPayload560IsDefault `json:"isDefault"`
 	MinimumSeverity string                       `json:"minimumSeverity"`
 }
 
-// UserEventPayload559IsDefault defines model for UserEvent.Payload.559.IsDefault.
-type UserEventPayload559IsDefault bool
+// UserEventPayload560IsDefault defines model for UserEvent.Payload.560.IsDefault.
+type UserEventPayload560IsDefault bool
 
-// UserEventPayload560 The payload of the event, if requested.
-type UserEventPayload560 struct {
+// UserEventPayload561 The payload of the event, if requested.
+type UserEventPayload561 struct {
 	NextProjectCount     *float32 `json:"nextProjectCount"`
 	PreviousProjectCount *float32 `json:"previousProjectCount"`
 }
 
-// UserEventPayload561 The payload of the event, if requested.
-type UserEventPayload561 struct {
+// UserEventPayload562 The payload of the event, if requested.
+type UserEventPayload562 struct {
 	CustomAlertTitle string `json:"customAlertTitle"`
 }
 
-// UserEventPayload562 The payload of the event, if requested.
-type UserEventPayload562 struct {
+// UserEventPayload563 The payload of the event, if requested.
+type UserEventPayload563 struct {
 	AlertType      string  `json:"alertType"`
 	DetectionCount float32 `json:"detectionCount"`
 	Detections     []struct {
@@ -17361,20 +17404,20 @@ type UserEventPayload562 struct {
 	Severity  *string `json:"severity,omitempty"`
 }
 
-// UserEventPayload563 The payload of the event, if requested.
-type UserEventPayload563 struct {
+// UserEventPayload564 The payload of the event, if requested.
+type UserEventPayload564 struct {
 	AlertType    string `json:"alertType"`
 	Destinations struct {
-		Email           *UserEventPayload563DestinationsEmail                      `json:"email,omitempty"`
-		EmailRecipients *[]UserEvent_Payload_563_Destinations_EmailRecipients_Item `json:"emailRecipients,omitempty"`
-		InApp           *UserEventPayload563DestinationsInApp                      `json:"inApp,omitempty"`
-		Push            *UserEventPayload563DestinationsPush                       `json:"push,omitempty"`
+		Email           *UserEventPayload564DestinationsEmail                      `json:"email,omitempty"`
+		EmailRecipients *[]UserEvent_Payload_564_Destinations_EmailRecipients_Item `json:"emailRecipients,omitempty"`
+		InApp           *UserEventPayload564DestinationsInApp                      `json:"inApp,omitempty"`
+		Push            *UserEventPayload564DestinationsPush                       `json:"push,omitempty"`
 		Slack           *[]struct {
 			ChannelId        string  `json:"channelId"`
 			ConfigurationId  *string `json:"configurationId,omitempty"`
 			SlackWorkspaceId string  `json:"slackWorkspaceId"`
 		} `json:"slack,omitempty"`
-		Unavailable *[]UserEventPayload563DestinationsUnavailable `json:"unavailable,omitempty"`
+		Unavailable *[]UserEventPayload564DestinationsUnavailable `json:"unavailable,omitempty"`
 		Webhooks    *[]struct {
 			Integration *string `json:"integration,omitempty"`
 			WebhookId   string  `json:"webhookId"`
@@ -17385,55 +17428,55 @@ type UserEventPayload563 struct {
 	Severity  *string `json:"severity,omitempty"`
 }
 
-// UserEventPayload563DestinationsEmail defines model for UserEvent.Payload.563.Destinations.Email.
-type UserEventPayload563DestinationsEmail bool
+// UserEventPayload564DestinationsEmail defines model for UserEvent.Payload.564.Destinations.Email.
+type UserEventPayload564DestinationsEmail bool
 
-// UserEventPayload563DestinationsEmailRecipients0 defines model for UserEvent.Payload.563.Destinations.EmailRecipients.0.
-type UserEventPayload563DestinationsEmailRecipients0 struct {
+// UserEventPayload564DestinationsEmailRecipients0 defines model for UserEvent.Payload.564.Destinations.EmailRecipients.0.
+type UserEventPayload564DestinationsEmailRecipients0 struct {
 	MaskedEmail *string `json:"maskedEmail,omitempty"`
 	UserId      string  `json:"userId"`
 }
 
-// UserEventPayload563DestinationsEmailRecipients1 defines model for UserEvent.Payload.563.Destinations.EmailRecipients.1.
-type UserEventPayload563DestinationsEmailRecipients1 struct {
+// UserEventPayload564DestinationsEmailRecipients1 defines model for UserEvent.Payload.564.Destinations.EmailRecipients.1.
+type UserEventPayload564DestinationsEmailRecipients1 struct {
 	MaskedEmail string  `json:"maskedEmail"`
 	UserId      *string `json:"userId,omitempty"`
 }
 
-// UserEvent_Payload_563_Destinations_EmailRecipients_Item defines model for UserEvent.Payload.563.Destinations.EmailRecipients.Item.
-type UserEvent_Payload_563_Destinations_EmailRecipients_Item struct {
+// UserEvent_Payload_564_Destinations_EmailRecipients_Item defines model for UserEvent.Payload.564.Destinations.EmailRecipients.Item.
+type UserEvent_Payload_564_Destinations_EmailRecipients_Item struct {
 	union json.RawMessage
 }
 
-// UserEventPayload563DestinationsInApp defines model for UserEvent.Payload.563.Destinations.InApp.
-type UserEventPayload563DestinationsInApp bool
+// UserEventPayload564DestinationsInApp defines model for UserEvent.Payload.564.Destinations.InApp.
+type UserEventPayload564DestinationsInApp bool
 
-// UserEventPayload563DestinationsPush defines model for UserEvent.Payload.563.Destinations.Push.
-type UserEventPayload563DestinationsPush bool
+// UserEventPayload564DestinationsPush defines model for UserEvent.Payload.564.Destinations.Push.
+type UserEventPayload564DestinationsPush bool
 
-// UserEventPayload563DestinationsUnavailable defines model for UserEvent.Payload.563.Destinations.Unavailable.
-type UserEventPayload563DestinationsUnavailable string
+// UserEventPayload564DestinationsUnavailable defines model for UserEvent.Payload.564.Destinations.Unavailable.
+type UserEventPayload564DestinationsUnavailable string
 
-// UserEventPayload564 The payload of the event, if requested.
-type UserEventPayload564 struct {
+// UserEventPayload565 The payload of the event, if requested.
+type UserEventPayload565 struct {
 	GroupId   string `json:"groupId"`
 	ProjectId string `json:"projectId"`
 }
 
-// UserEventPayload565 The payload of the event, if requested.
-type UserEventPayload565 struct {
+// UserEventPayload566 The payload of the event, if requested.
+type UserEventPayload566 struct {
 	AlertType    string `json:"alertType"`
 	Destinations struct {
-		Email           *UserEventPayload565DestinationsEmail                      `json:"email,omitempty"`
-		EmailRecipients *[]UserEvent_Payload_565_Destinations_EmailRecipients_Item `json:"emailRecipients,omitempty"`
-		InApp           *UserEventPayload565DestinationsInApp                      `json:"inApp,omitempty"`
-		Push            *UserEventPayload565DestinationsPush                       `json:"push,omitempty"`
+		Email           *UserEventPayload566DestinationsEmail                      `json:"email,omitempty"`
+		EmailRecipients *[]UserEvent_Payload_566_Destinations_EmailRecipients_Item `json:"emailRecipients,omitempty"`
+		InApp           *UserEventPayload566DestinationsInApp                      `json:"inApp,omitempty"`
+		Push            *UserEventPayload566DestinationsPush                       `json:"push,omitempty"`
 		Slack           *[]struct {
 			ChannelId        string  `json:"channelId"`
 			ConfigurationId  *string `json:"configurationId,omitempty"`
 			SlackWorkspaceId string  `json:"slackWorkspaceId"`
 		} `json:"slack,omitempty"`
-		Unavailable *[]UserEventPayload565DestinationsUnavailable `json:"unavailable,omitempty"`
+		Unavailable *[]UserEventPayload566DestinationsUnavailable `json:"unavailable,omitempty"`
 		Webhooks    *[]struct {
 			Integration *string `json:"integration,omitempty"`
 			WebhookId   string  `json:"webhookId"`
@@ -17445,37 +17488,37 @@ type UserEventPayload565 struct {
 	Title     *string `json:"title,omitempty"`
 }
 
-// UserEventPayload565DestinationsEmail defines model for UserEvent.Payload.565.Destinations.Email.
-type UserEventPayload565DestinationsEmail bool
+// UserEventPayload566DestinationsEmail defines model for UserEvent.Payload.566.Destinations.Email.
+type UserEventPayload566DestinationsEmail bool
 
-// UserEventPayload565DestinationsEmailRecipients0 defines model for UserEvent.Payload.565.Destinations.EmailRecipients.0.
-type UserEventPayload565DestinationsEmailRecipients0 struct {
+// UserEventPayload566DestinationsEmailRecipients0 defines model for UserEvent.Payload.566.Destinations.EmailRecipients.0.
+type UserEventPayload566DestinationsEmailRecipients0 struct {
 	MaskedEmail *string `json:"maskedEmail,omitempty"`
 	UserId      string  `json:"userId"`
 }
 
-// UserEventPayload565DestinationsEmailRecipients1 defines model for UserEvent.Payload.565.Destinations.EmailRecipients.1.
-type UserEventPayload565DestinationsEmailRecipients1 struct {
+// UserEventPayload566DestinationsEmailRecipients1 defines model for UserEvent.Payload.566.Destinations.EmailRecipients.1.
+type UserEventPayload566DestinationsEmailRecipients1 struct {
 	MaskedEmail string  `json:"maskedEmail"`
 	UserId      *string `json:"userId,omitempty"`
 }
 
-// UserEvent_Payload_565_Destinations_EmailRecipients_Item defines model for UserEvent.Payload.565.Destinations.EmailRecipients.Item.
-type UserEvent_Payload_565_Destinations_EmailRecipients_Item struct {
+// UserEvent_Payload_566_Destinations_EmailRecipients_Item defines model for UserEvent.Payload.566.Destinations.EmailRecipients.Item.
+type UserEvent_Payload_566_Destinations_EmailRecipients_Item struct {
 	union json.RawMessage
 }
 
-// UserEventPayload565DestinationsInApp defines model for UserEvent.Payload.565.Destinations.InApp.
-type UserEventPayload565DestinationsInApp bool
+// UserEventPayload566DestinationsInApp defines model for UserEvent.Payload.566.Destinations.InApp.
+type UserEventPayload566DestinationsInApp bool
 
-// UserEventPayload565DestinationsPush defines model for UserEvent.Payload.565.Destinations.Push.
-type UserEventPayload565DestinationsPush bool
+// UserEventPayload566DestinationsPush defines model for UserEvent.Payload.566.Destinations.Push.
+type UserEventPayload566DestinationsPush bool
 
-// UserEventPayload565DestinationsUnavailable defines model for UserEvent.Payload.565.Destinations.Unavailable.
-type UserEventPayload565DestinationsUnavailable string
+// UserEventPayload566DestinationsUnavailable defines model for UserEvent.Payload.566.Destinations.Unavailable.
+type UserEventPayload566DestinationsUnavailable string
 
-// UserEventPayload566 The payload of the event, if requested.
-type UserEventPayload566 struct {
+// UserEventPayload567 The payload of the event, if requested.
+type UserEventPayload567 struct {
 	AlertId    string   `json:"alertId"`
 	AlertType  string   `json:"alertType"`
 	GroupId    string   `json:"groupId"`
@@ -17486,16 +17529,16 @@ type UserEventPayload566 struct {
 	Title      string   `json:"title"`
 }
 
-// UserEventPayload567 The payload of the event, if requested.
-type UserEventPayload567 struct {
+// UserEventPayload568 The payload of the event, if requested.
+type UserEventPayload568 struct {
 	DriveName   string `json:"driveName"`
 	ProjectId   string `json:"projectId"`
 	ProjectName string `json:"projectName"`
 	Region      string `json:"region"`
 }
 
-// UserEventPayload568 The payload of the event, if requested.
-type UserEventPayload568 struct {
+// UserEventPayload569 The payload of the event, if requested.
+type UserEventPayload569 struct {
 	DriveName    string `json:"driveName"`
 	ProjectId    string `json:"projectId"`
 	ProjectName  string `json:"projectName"`
@@ -17504,55 +17547,55 @@ type UserEventPayload568 struct {
 	SnapshotName string `json:"snapshotName"`
 }
 
-// UserEventPayload569 The payload of the event, if requested.
-type UserEventPayload569 struct {
+// UserEventPayload570 The payload of the event, if requested.
+type UserEventPayload570 struct {
 	ProjectId string `json:"projectId"`
 	SandboxId string `json:"sandboxId"`
 }
 
-// UserEventPayload570 The payload of the event, if requested.
-type UserEventPayload570 struct {
+// UserEventPayload571 The payload of the event, if requested.
+type UserEventPayload571 struct {
 	ExpiryNotificationLeadTime float32 `json:"expiryNotificationLeadTime"`
 	ProjectId                  string  `json:"projectId"`
 	ProjectName                string  `json:"projectName"`
 	SandboxName                string  `json:"sandboxName"`
 }
 
-// UserEventPayload571 The payload of the event, if requested.
-type UserEventPayload571 struct {
-	Processes   UserEventPayload571Processes `json:"processes"`
+// UserEventPayload572 The payload of the event, if requested.
+type UserEventPayload572 struct {
+	Processes   UserEventPayload572Processes `json:"processes"`
 	ProjectId   string                       `json:"projectId"`
 	SandboxName string                       `json:"sandboxName"`
 }
 
-// UserEventPayload571Processes defines model for UserEvent.Payload.571.Processes.
-type UserEventPayload571Processes string
+// UserEventPayload572Processes defines model for UserEvent.Payload.572.Processes.
+type UserEventPayload572Processes string
 
-// UserEventPayload572 The payload of the event, if requested.
-type UserEventPayload572 struct {
+// UserEventPayload573 The payload of the event, if requested.
+type UserEventPayload573 struct {
 	Email     string `json:"email"`
 	Name      string `json:"name"`
 	ProjectId string `json:"projectId"`
 	SandboxId string `json:"sandboxId"`
 }
 
-// UserEventPayload573 The payload of the event, if requested.
-type UserEventPayload573 struct {
+// UserEventPayload574 The payload of the event, if requested.
+type UserEventPayload574 struct {
 	ProjectId     string   `json:"projectId"`
 	ProjectName   string   `json:"projectName"`
 	SnapshotId    string   `json:"snapshotId"`
 	TargetRegions []string `json:"targetRegions"`
 }
 
-// UserEventPayload574 The payload of the event, if requested.
-type UserEventPayload574 struct {
+// UserEventPayload575 The payload of the event, if requested.
+type UserEventPayload575 struct {
 	ProjectId      string `json:"projectId"`
 	ProjectName    string `json:"projectName"`
 	RepositoryName string `json:"repositoryName"`
 }
 
-// UserEventPayload575 The payload of the event, if requested.
-type UserEventPayload575 struct {
+// UserEventPayload576 The payload of the event, if requested.
+type UserEventPayload576 struct {
 	Digest         string `json:"digest"`
 	ProjectId      string `json:"projectId"`
 	ProjectName    string `json:"projectName"`
@@ -17560,8 +17603,8 @@ type UserEventPayload575 struct {
 	RepositoryName string `json:"repositoryName"`
 }
 
-// UserEventPayload576 The payload of the event, if requested.
-type UserEventPayload576 struct {
+// UserEventPayload577 The payload of the event, if requested.
+type UserEventPayload577 struct {
 	Digest                string  `json:"digest"`
 	ProjectId             *string `json:"projectId,omitempty"`
 	ProjectName           string  `json:"projectName"`
@@ -17572,16 +17615,16 @@ type UserEventPayload576 struct {
 	RepositoryProjectId   *string `json:"repositoryProjectId,omitempty"`
 }
 
-// UserEventPayload577 The payload of the event, if requested.
-type UserEventPayload577 struct {
+// UserEventPayload578 The payload of the event, if requested.
+type UserEventPayload578 struct {
 	ProjectId      string `json:"projectId"`
 	ProjectName    string `json:"projectName"`
 	Reference      string `json:"reference"`
 	RepositoryName string `json:"repositoryName"`
 }
 
-// UserEventPayload578 The payload of the event, if requested.
-type UserEventPayload578 struct {
+// UserEventPayload579 The payload of the event, if requested.
+type UserEventPayload579 struct {
 	ProjectId          string `json:"projectId"`
 	ProjectName        string `json:"projectName"`
 	RepositoryName     string `json:"repositoryName"`
@@ -17589,35 +17632,35 @@ type UserEventPayload578 struct {
 	SharedWithTeamSlug string `json:"sharedWithTeamSlug"`
 }
 
-// UserEventPayload579 The payload of the event, if requested.
-type UserEventPayload579 struct {
+// UserEventPayload580 The payload of the event, if requested.
+type UserEventPayload580 struct {
 	ProjectId        string `json:"projectId"`
 	ProjectName      string `json:"projectName"`
 	RepositoryName   string `json:"repositoryName"`
 	SharedWithTeamId string `json:"sharedWithTeamId"`
 }
 
-// UserEventPayload580 The payload of the event, if requested.
-type UserEventPayload580 struct {
+// UserEventPayload581 The payload of the event, if requested.
+type UserEventPayload581 struct {
 	ProjectId      string                    `json:"projectId"`
 	ProjectName    string                    `json:"projectName"`
-	Public         UserEventPayload580Public `json:"public"`
+	Public         UserEventPayload581Public `json:"public"`
 	RepositoryName string                    `json:"repositoryName"`
 }
 
-// UserEventPayload580Public defines model for UserEvent.Payload.580.Public.
-type UserEventPayload580Public bool
+// UserEventPayload581Public defines model for UserEvent.Payload.581.Public.
+type UserEventPayload581Public bool
 
-// UserEventPayload581 The payload of the event, if requested.
-type UserEventPayload581 struct {
+// UserEventPayload582 The payload of the event, if requested.
+type UserEventPayload582 struct {
 	ProjectId      string   `json:"projectId"`
 	ProjectName    string   `json:"projectName"`
 	RemovedTeamIds []string `json:"removedTeamIds"`
 	RepositoryName string   `json:"repositoryName"`
 }
 
-// UserEventPayload582 The payload of the event, if requested.
-type UserEventPayload582 struct {
+// UserEventPayload583 The payload of the event, if requested.
+type UserEventPayload583 struct {
 	ChatId string `json:"chatId"`
 	Events []struct {
 		CacheCreationInputTokens float32 `json:"cacheCreationInputTokens"`
@@ -17637,75 +17680,25 @@ type UserEventPayload582 struct {
 	UseCase      string  `json:"useCase"`
 }
 
-// UserEventPayload583 The payload of the event, if requested.
-type UserEventPayload583 struct {
-	ChatId    string  `json:"chatId"`
-	ChatTitle *string `json:"chatTitle,omitempty"`
-}
-
 // UserEventPayload584 The payload of the event, if requested.
 type UserEventPayload584 struct {
 	ChatId    string  `json:"chatId"`
 	ChatTitle *string `json:"chatTitle,omitempty"`
-	MessageId string  `json:"messageId"`
 }
 
 // UserEventPayload585 The payload of the event, if requested.
 type UserEventPayload585 struct {
-	Next     UserEvent_Payload_585_Next     `json:"next"`
-	Previous UserEvent_Payload_585_Previous `json:"previous"`
-	UserId   string                         `json:"userId"`
-	UserName *string                        `json:"userName,omitempty"`
-}
-
-// UserEventPayload585Next0 defines model for UserEvent.Payload.585.Next.0.
-type UserEventPayload585Next0 struct {
-	Access UserEventPayload585Next0Access `json:"access"`
-}
-
-// UserEventPayload585Next0Access defines model for UserEvent.Payload.585.Next.0.Access.
-type UserEventPayload585Next0Access string
-
-// UserEventPayload585Next1 defines model for UserEvent.Payload.585.Next.1.
-type UserEventPayload585Next1 struct {
-	Access UserEventPayload585Next1Access `json:"access"`
-	Limit  string                         `json:"limit"`
-}
-
-// UserEventPayload585Next1Access defines model for UserEvent.Payload.585.Next.1.Access.
-type UserEventPayload585Next1Access string
-
-// UserEvent_Payload_585_Next defines model for UserEvent.Payload.585.Next.
-type UserEvent_Payload_585_Next struct {
-	union json.RawMessage
-}
-
-// UserEventPayload585Previous0 defines model for UserEvent.Payload.585.Previous.0.
-type UserEventPayload585Previous0 struct {
-	Access UserEventPayload585Previous0Access `json:"access"`
-}
-
-// UserEventPayload585Previous0Access defines model for UserEvent.Payload.585.Previous.0.Access.
-type UserEventPayload585Previous0Access string
-
-// UserEventPayload585Previous1 defines model for UserEvent.Payload.585.Previous.1.
-type UserEventPayload585Previous1 struct {
-	Access UserEventPayload585Previous1Access `json:"access"`
-	Limit  string                             `json:"limit"`
-}
-
-// UserEventPayload585Previous1Access defines model for UserEvent.Payload.585.Previous.1.Access.
-type UserEventPayload585Previous1Access string
-
-// UserEvent_Payload_585_Previous defines model for UserEvent.Payload.585.Previous.
-type UserEvent_Payload_585_Previous struct {
-	union json.RawMessage
+	ChatId    string  `json:"chatId"`
+	ChatTitle *string `json:"chatTitle,omitempty"`
+	MessageId string  `json:"messageId"`
 }
 
 // UserEventPayload586 The payload of the event, if requested.
 type UserEventPayload586 struct {
 	Next     UserEvent_Payload_586_Next     `json:"next"`
 	Previous UserEvent_Payload_586_Previous `json:"previous"`
+	UserId   string                         `json:"userId"`
+	UserName *string                        `json:"userName,omitempty"`
 }
 
 // UserEventPayload586Next0 defines model for UserEvent.Payload.586.Next.0.
@@ -17754,115 +17747,101 @@ type UserEvent_Payload_586_Previous struct {
 
 // UserEventPayload587 The payload of the event, if requested.
 type UserEventPayload587 struct {
-	Decision UserEventPayload587Decision `json:"decision"`
-	Version  string                      `json:"version"`
+	Next     UserEvent_Payload_587_Next     `json:"next"`
+	Previous UserEvent_Payload_587_Previous `json:"previous"`
 }
 
-// UserEventPayload587Decision defines model for UserEvent.Payload.587.Decision.
-type UserEventPayload587Decision string
+// UserEventPayload587Next0 defines model for UserEvent.Payload.587.Next.0.
+type UserEventPayload587Next0 struct {
+	Access UserEventPayload587Next0Access `json:"access"`
+}
+
+// UserEventPayload587Next0Access defines model for UserEvent.Payload.587.Next.0.Access.
+type UserEventPayload587Next0Access string
+
+// UserEventPayload587Next1 defines model for UserEvent.Payload.587.Next.1.
+type UserEventPayload587Next1 struct {
+	Access UserEventPayload587Next1Access `json:"access"`
+	Limit  string                         `json:"limit"`
+}
+
+// UserEventPayload587Next1Access defines model for UserEvent.Payload.587.Next.1.Access.
+type UserEventPayload587Next1Access string
+
+// UserEvent_Payload_587_Next defines model for UserEvent.Payload.587.Next.
+type UserEvent_Payload_587_Next struct {
+	union json.RawMessage
+}
+
+// UserEventPayload587Previous0 defines model for UserEvent.Payload.587.Previous.0.
+type UserEventPayload587Previous0 struct {
+	Access UserEventPayload587Previous0Access `json:"access"`
+}
+
+// UserEventPayload587Previous0Access defines model for UserEvent.Payload.587.Previous.0.Access.
+type UserEventPayload587Previous0Access string
+
+// UserEventPayload587Previous1 defines model for UserEvent.Payload.587.Previous.1.
+type UserEventPayload587Previous1 struct {
+	Access UserEventPayload587Previous1Access `json:"access"`
+	Limit  string                             `json:"limit"`
+}
+
+// UserEventPayload587Previous1Access defines model for UserEvent.Payload.587.Previous.1.Access.
+type UserEventPayload587Previous1Access string
+
+// UserEvent_Payload_587_Previous defines model for UserEvent.Payload.587.Previous.
+type UserEvent_Payload_587_Previous struct {
+	union json.RawMessage
+}
 
 // UserEventPayload588 The payload of the event, if requested.
 type UserEventPayload588 struct {
-	BillingConsent UserEventPayload588BillingConsent `json:"billingConsent"`
-	Source         string                            `json:"source"`
+	Decision UserEventPayload588Decision `json:"decision"`
+	Version  string                      `json:"version"`
 }
 
-// UserEventPayload588BillingConsent defines model for UserEvent.Payload.588.BillingConsent.
-type UserEventPayload588BillingConsent string
+// UserEventPayload588Decision defines model for UserEvent.Payload.588.Decision.
+type UserEventPayload588Decision string
 
 // UserEventPayload589 The payload of the event, if requested.
 type UserEventPayload589 struct {
-	Action              UserEventPayload589Action            `json:"action"`
-	CodeReviewEnabled   UserEventPayload589CodeReviewEnabled `json:"codeReviewEnabled"`
-	CodeReviewSelection *struct {
-		Initial   UserEventPayload589CodeReviewSelectionInitial   `json:"initial"`
-		Submitted UserEventPayload589CodeReviewSelectionSubmitted `json:"submitted"`
-	} `json:"codeReviewSelection,omitempty"`
-	CumulativeBalance string                      `json:"cumulativeBalance"`
-	Endpoint          UserEventPayload589Endpoint `json:"endpoint"`
-	LedgerId          string                      `json:"ledgerId"`
-	Next              struct {
-		Enabled          UserEventPayload589NextEnabled `json:"enabled"`
-		MaximumOverdraft *string                        `json:"maximumOverdraft"`
-	} `json:"next"`
-	Previous struct {
-		Enabled          UserEventPayload589PreviousEnabled `json:"enabled"`
-		MaximumOverdraft *string                            `json:"maximumOverdraft"`
-	} `json:"previous"`
-	RemovedTopupIds       []string                                 `json:"removedTopupIds"`
-	Source                string                                   `json:"source"`
-	TopupCleanupCompleted UserEventPayload589TopupCleanupCompleted `json:"topupCleanupCompleted"`
+	BillingConsent UserEventPayload589BillingConsent `json:"billingConsent"`
+	Source         string                            `json:"source"`
 }
 
-// UserEventPayload589Action defines model for UserEvent.Payload.589.Action.
-type UserEventPayload589Action string
-
-// UserEventPayload589CodeReviewEnabled defines model for UserEvent.Payload.589.CodeReviewEnabled.
-type UserEventPayload589CodeReviewEnabled bool
-
-// UserEventPayload589CodeReviewSelectionInitial defines model for UserEvent.Payload.589.CodeReviewSelection.Initial.
-type UserEventPayload589CodeReviewSelectionInitial bool
-
-// UserEventPayload589CodeReviewSelectionSubmitted defines model for UserEvent.Payload.589.CodeReviewSelection.Submitted.
-type UserEventPayload589CodeReviewSelectionSubmitted bool
-
-// UserEventPayload589Endpoint defines model for UserEvent.Payload.589.Endpoint.
-type UserEventPayload589Endpoint string
-
-// UserEventPayload589NextEnabled defines model for UserEvent.Payload.589.Next.Enabled.
-type UserEventPayload589NextEnabled bool
-
-// UserEventPayload589PreviousEnabled defines model for UserEvent.Payload.589.Previous.Enabled.
-type UserEventPayload589PreviousEnabled bool
-
-// UserEventPayload589TopupCleanupCompleted defines model for UserEvent.Payload.589.TopupCleanupCompleted.
-type UserEventPayload589TopupCleanupCompleted bool
+// UserEventPayload589BillingConsent defines model for UserEvent.Payload.589.BillingConsent.
+type UserEventPayload589BillingConsent string
 
 // UserEventPayload590 The payload of the event, if requested.
 type UserEventPayload590 struct {
-	Action              *UserEventPayload590Action `json:"action,omitempty"`
+	Action              UserEventPayload590Action            `json:"action"`
+	CodeReviewEnabled   UserEventPayload590CodeReviewEnabled `json:"codeReviewEnabled"`
 	CodeReviewSelection *struct {
 		Initial   UserEventPayload590CodeReviewSelectionInitial   `json:"initial"`
 		Submitted UserEventPayload590CodeReviewSelectionSubmitted `json:"submitted"`
 	} `json:"codeReviewSelection,omitempty"`
-	Endpoint *UserEventPayload590Endpoint `json:"endpoint,omitempty"`
-
-	// Next Automatic code review settings
-	Next struct {
-		// Enabled Whether automatic code reviews are enabled
-		Enabled UserEventPayload590NextEnabled `json:"enabled"`
-
-		// IncludeDrafts Whether to include draft pull requests in automatic reviews
-		IncludeDrafts UserEventPayload590NextIncludeDrafts `json:"includeDrafts"`
-
-		// Scope Which repository visibilities get automatic reviews
-		Scope UserEventPayload590NextScope `json:"scope"`
-
-		// SelectedRepos GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'.
-		SelectedRepos *[]string `json:"selectedRepos,omitempty"`
+	CumulativeBalance string                      `json:"cumulativeBalance"`
+	Endpoint          UserEventPayload590Endpoint `json:"endpoint"`
+	LedgerId          string                      `json:"ledgerId"`
+	Next              struct {
+		Enabled          UserEventPayload590NextEnabled `json:"enabled"`
+		MaximumOverdraft *string                        `json:"maximumOverdraft"`
 	} `json:"next"`
-
-	// Previous Automatic code review settings
-	Previous *struct {
-		// Enabled Whether automatic code reviews are enabled
-		Enabled UserEventPayload590PreviousEnabled `json:"enabled"`
-
-		// IncludeDrafts Whether to include draft pull requests in automatic reviews
-		IncludeDrafts UserEventPayload590PreviousIncludeDrafts `json:"includeDrafts"`
-
-		// Scope Which repository visibilities get automatic reviews
-		Scope UserEventPayload590PreviousScope `json:"scope"`
-
-		// SelectedRepos GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'.
-		SelectedRepos *[]string `json:"selectedRepos,omitempty"`
-	} `json:"previous,omitempty"`
-
-	// Source Caller-reported surface, not proof of a browser interaction or consent.
-	Source *string `json:"source,omitempty"`
+	Previous struct {
+		Enabled          UserEventPayload590PreviousEnabled `json:"enabled"`
+		MaximumOverdraft *string                            `json:"maximumOverdraft"`
+	} `json:"previous"`
+	RemovedTopupIds       []string                                 `json:"removedTopupIds"`
+	Source                string                                   `json:"source"`
+	TopupCleanupCompleted UserEventPayload590TopupCleanupCompleted `json:"topupCleanupCompleted"`
 }
 
 // UserEventPayload590Action defines model for UserEvent.Payload.590.Action.
 type UserEventPayload590Action string
+
+// UserEventPayload590CodeReviewEnabled defines model for UserEvent.Payload.590.CodeReviewEnabled.
+type UserEventPayload590CodeReviewEnabled bool
 
 // UserEventPayload590CodeReviewSelectionInitial defines model for UserEvent.Payload.590.CodeReviewSelection.Initial.
 type UserEventPayload590CodeReviewSelectionInitial bool
@@ -17873,148 +17852,212 @@ type UserEventPayload590CodeReviewSelectionSubmitted bool
 // UserEventPayload590Endpoint defines model for UserEvent.Payload.590.Endpoint.
 type UserEventPayload590Endpoint string
 
-// UserEventPayload590NextEnabled Whether automatic code reviews are enabled
+// UserEventPayload590NextEnabled defines model for UserEvent.Payload.590.Next.Enabled.
 type UserEventPayload590NextEnabled bool
 
-// UserEventPayload590NextIncludeDrafts Whether to include draft pull requests in automatic reviews
-type UserEventPayload590NextIncludeDrafts bool
-
-// UserEventPayload590NextScope Which repository visibilities get automatic reviews
-type UserEventPayload590NextScope string
-
-// UserEventPayload590PreviousEnabled Whether automatic code reviews are enabled
+// UserEventPayload590PreviousEnabled defines model for UserEvent.Payload.590.Previous.Enabled.
 type UserEventPayload590PreviousEnabled bool
 
-// UserEventPayload590PreviousIncludeDrafts Whether to include draft pull requests in automatic reviews
-type UserEventPayload590PreviousIncludeDrafts bool
-
-// UserEventPayload590PreviousScope Which repository visibilities get automatic reviews
-type UserEventPayload590PreviousScope string
+// UserEventPayload590TopupCleanupCompleted defines model for UserEvent.Payload.590.TopupCleanupCompleted.
+type UserEventPayload590TopupCleanupCompleted bool
 
 // UserEventPayload591 The payload of the event, if requested.
 type UserEventPayload591 struct {
+	Action              *UserEventPayload591Action `json:"action,omitempty"`
+	CodeReviewSelection *struct {
+		Initial   UserEventPayload591CodeReviewSelectionInitial   `json:"initial"`
+		Submitted UserEventPayload591CodeReviewSelectionSubmitted `json:"submitted"`
+	} `json:"codeReviewSelection,omitempty"`
+	Endpoint *UserEventPayload591Endpoint `json:"endpoint,omitempty"`
+
+	// Next Automatic code review settings
+	Next struct {
+		// Enabled Whether automatic code reviews are enabled
+		Enabled UserEventPayload591NextEnabled `json:"enabled"`
+
+		// IncludeDrafts Whether to include draft pull requests in automatic reviews
+		IncludeDrafts UserEventPayload591NextIncludeDrafts `json:"includeDrafts"`
+
+		// Scope Which repository visibilities get automatic reviews
+		Scope UserEventPayload591NextScope `json:"scope"`
+
+		// SelectedRepos GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'.
+		SelectedRepos *[]string `json:"selectedRepos,omitempty"`
+	} `json:"next"`
+
+	// Previous Automatic code review settings
+	Previous *struct {
+		// Enabled Whether automatic code reviews are enabled
+		Enabled UserEventPayload591PreviousEnabled `json:"enabled"`
+
+		// IncludeDrafts Whether to include draft pull requests in automatic reviews
+		IncludeDrafts UserEventPayload591PreviousIncludeDrafts `json:"includeDrafts"`
+
+		// Scope Which repository visibilities get automatic reviews
+		Scope UserEventPayload591PreviousScope `json:"scope"`
+
+		// SelectedRepos GitHub repos to scope automatic reviews to. Format: "owner/repo" (lowercase). Only used when scope='selected_repos'.
+		SelectedRepos *[]string `json:"selectedRepos,omitempty"`
+	} `json:"previous,omitempty"`
+
+	// Source Caller-reported surface, not proof of a browser interaction or consent.
+	Source *string `json:"source,omitempty"`
+}
+
+// UserEventPayload591Action defines model for UserEvent.Payload.591.Action.
+type UserEventPayload591Action string
+
+// UserEventPayload591CodeReviewSelectionInitial defines model for UserEvent.Payload.591.CodeReviewSelection.Initial.
+type UserEventPayload591CodeReviewSelectionInitial bool
+
+// UserEventPayload591CodeReviewSelectionSubmitted defines model for UserEvent.Payload.591.CodeReviewSelection.Submitted.
+type UserEventPayload591CodeReviewSelectionSubmitted bool
+
+// UserEventPayload591Endpoint defines model for UserEvent.Payload.591.Endpoint.
+type UserEventPayload591Endpoint string
+
+// UserEventPayload591NextEnabled Whether automatic code reviews are enabled
+type UserEventPayload591NextEnabled bool
+
+// UserEventPayload591NextIncludeDrafts Whether to include draft pull requests in automatic reviews
+type UserEventPayload591NextIncludeDrafts bool
+
+// UserEventPayload591NextScope Which repository visibilities get automatic reviews
+type UserEventPayload591NextScope string
+
+// UserEventPayload591PreviousEnabled Whether automatic code reviews are enabled
+type UserEventPayload591PreviousEnabled bool
+
+// UserEventPayload591PreviousIncludeDrafts Whether to include draft pull requests in automatic reviews
+type UserEventPayload591PreviousIncludeDrafts bool
+
+// UserEventPayload591PreviousScope Which repository visibilities get automatic reviews
+type UserEventPayload591PreviousScope string
+
+// UserEventPayload592 The payload of the event, if requested.
+type UserEventPayload592 struct {
 	// Next Mirrors the `code-review` setting value in `@api/api-settings`.
 	Next struct {
-		RepositoryScope *UserEventPayload591NextRepositoryScope `json:"repositoryScope,omitempty"`
+		RepositoryScope *UserEventPayload592NextRepositoryScope `json:"repositoryScope,omitempty"`
 	} `json:"next"`
 
 	// Previous Mirrors the `code-review` setting value in `@api/api-settings`.
 	Previous struct {
-		RepositoryScope *UserEventPayload591PreviousRepositoryScope `json:"repositoryScope,omitempty"`
-	} `json:"previous"`
-}
-
-// UserEventPayload591NextRepositoryScope defines model for UserEvent.Payload.591.Next.RepositoryScope.
-type UserEventPayload591NextRepositoryScope string
-
-// UserEventPayload591PreviousRepositoryScope defines model for UserEvent.Payload.591.Previous.RepositoryScope.
-type UserEventPayload591PreviousRepositoryScope string
-
-// UserEventPayload592 The payload of the event, if requested.
-type UserEventPayload592 struct {
-	// Next Mirrors the `security-review` setting value in `@api/api-settings`.
-	Next struct {
-		Enabled         UserEventPayload592NextEnabled          `json:"enabled"`
-		ProjectIds      *[]string                               `json:"projectIds,omitempty"`
-		ProjectScope    *UserEventPayload592NextProjectScope    `json:"projectScope,omitempty"`
-		RepositoryScope *UserEventPayload592NextRepositoryScope `json:"repositoryScope,omitempty"`
-	} `json:"next"`
-
-	// Previous Mirrors the `security-review` setting value in `@api/api-settings`.
-	Previous struct {
-		Enabled         UserEventPayload592PreviousEnabled          `json:"enabled"`
-		ProjectIds      *[]string                                   `json:"projectIds,omitempty"`
-		ProjectScope    *UserEventPayload592PreviousProjectScope    `json:"projectScope,omitempty"`
 		RepositoryScope *UserEventPayload592PreviousRepositoryScope `json:"repositoryScope,omitempty"`
 	} `json:"previous"`
 }
 
-// UserEventPayload592NextEnabled defines model for UserEvent.Payload.592.Next.Enabled.
-type UserEventPayload592NextEnabled bool
-
-// UserEventPayload592NextProjectScope defines model for UserEvent.Payload.592.Next.ProjectScope.
-type UserEventPayload592NextProjectScope string
-
 // UserEventPayload592NextRepositoryScope defines model for UserEvent.Payload.592.Next.RepositoryScope.
 type UserEventPayload592NextRepositoryScope string
-
-// UserEventPayload592PreviousEnabled defines model for UserEvent.Payload.592.Previous.Enabled.
-type UserEventPayload592PreviousEnabled bool
-
-// UserEventPayload592PreviousProjectScope defines model for UserEvent.Payload.592.Previous.ProjectScope.
-type UserEventPayload592PreviousProjectScope string
 
 // UserEventPayload592PreviousRepositoryScope defines model for UserEvent.Payload.592.Previous.RepositoryScope.
 type UserEventPayload592PreviousRepositoryScope string
 
 // UserEventPayload593 The payload of the event, if requested.
 type UserEventPayload593 struct {
+	// Next Mirrors the `security-review` setting value in `@api/api-settings`.
 	Next struct {
-		AttachScreenshots                    *UserEventPayload593NextAttachScreenshots `json:"attachScreenshots,omitempty"`
-		Autofix                              *UserEventPayload593NextAutofix           `json:"autofix,omitempty"`
-		Enabled                              UserEventPayload593NextEnabled            `json:"enabled"`
-		RepositoriesWithAttachScreenshots    *float32                                  `json:"repositoriesWithAttachScreenshots,omitempty"`
-		RepositoriesWithAutofix              *float32                                  `json:"repositoriesWithAutofix,omitempty"`
-		RepositoriesWithoutAttachScreenshots *float32                                  `json:"repositoriesWithoutAttachScreenshots,omitempty"`
-		RepositoriesWithoutAutofix           *float32                                  `json:"repositoriesWithoutAutofix,omitempty"`
-		RepositoryScope                      *UserEventPayload593NextRepositoryScope   `json:"repositoryScope,omitempty"`
+		Enabled         UserEventPayload593NextEnabled          `json:"enabled"`
+		ProjectIds      *[]string                               `json:"projectIds,omitempty"`
+		ProjectScope    *UserEventPayload593NextProjectScope    `json:"projectScope,omitempty"`
+		RepositoryScope *UserEventPayload593NextRepositoryScope `json:"repositoryScope,omitempty"`
 	} `json:"next"`
+
+	// Previous Mirrors the `security-review` setting value in `@api/api-settings`.
 	Previous struct {
-		AttachScreenshots                    *UserEventPayload593PreviousAttachScreenshots `json:"attachScreenshots,omitempty"`
-		Autofix                              *UserEventPayload593PreviousAutofix           `json:"autofix,omitempty"`
-		Enabled                              UserEventPayload593PreviousEnabled            `json:"enabled"`
-		RepositoriesWithAttachScreenshots    *float32                                      `json:"repositoriesWithAttachScreenshots,omitempty"`
-		RepositoriesWithAutofix              *float32                                      `json:"repositoriesWithAutofix,omitempty"`
-		RepositoriesWithoutAttachScreenshots *float32                                      `json:"repositoriesWithoutAttachScreenshots,omitempty"`
-		RepositoriesWithoutAutofix           *float32                                      `json:"repositoriesWithoutAutofix,omitempty"`
-		RepositoryScope                      *UserEventPayload593PreviousRepositoryScope   `json:"repositoryScope,omitempty"`
+		Enabled         UserEventPayload593PreviousEnabled          `json:"enabled"`
+		ProjectIds      *[]string                                   `json:"projectIds,omitempty"`
+		ProjectScope    *UserEventPayload593PreviousProjectScope    `json:"projectScope,omitempty"`
+		RepositoryScope *UserEventPayload593PreviousRepositoryScope `json:"repositoryScope,omitempty"`
 	} `json:"previous"`
 }
-
-// UserEventPayload593NextAttachScreenshots defines model for UserEvent.Payload.593.Next.AttachScreenshots.
-type UserEventPayload593NextAttachScreenshots bool
-
-// UserEventPayload593NextAutofix defines model for UserEvent.Payload.593.Next.Autofix.
-type UserEventPayload593NextAutofix bool
 
 // UserEventPayload593NextEnabled defines model for UserEvent.Payload.593.Next.Enabled.
 type UserEventPayload593NextEnabled bool
 
+// UserEventPayload593NextProjectScope defines model for UserEvent.Payload.593.Next.ProjectScope.
+type UserEventPayload593NextProjectScope string
+
 // UserEventPayload593NextRepositoryScope defines model for UserEvent.Payload.593.Next.RepositoryScope.
 type UserEventPayload593NextRepositoryScope string
 
-// UserEventPayload593PreviousAttachScreenshots defines model for UserEvent.Payload.593.Previous.AttachScreenshots.
-type UserEventPayload593PreviousAttachScreenshots bool
-
-// UserEventPayload593PreviousAutofix defines model for UserEvent.Payload.593.Previous.Autofix.
-type UserEventPayload593PreviousAutofix bool
-
 // UserEventPayload593PreviousEnabled defines model for UserEvent.Payload.593.Previous.Enabled.
 type UserEventPayload593PreviousEnabled bool
+
+// UserEventPayload593PreviousProjectScope defines model for UserEvent.Payload.593.Previous.ProjectScope.
+type UserEventPayload593PreviousProjectScope string
 
 // UserEventPayload593PreviousRepositoryScope defines model for UserEvent.Payload.593.Previous.RepositoryScope.
 type UserEventPayload593PreviousRepositoryScope string
 
 // UserEventPayload594 The payload of the event, if requested.
 type UserEventPayload594 struct {
+	Next struct {
+		AttachScreenshots                    *UserEventPayload594NextAttachScreenshots `json:"attachScreenshots,omitempty"`
+		Autofix                              *UserEventPayload594NextAutofix           `json:"autofix,omitempty"`
+		Enabled                              UserEventPayload594NextEnabled            `json:"enabled"`
+		RepositoriesWithAttachScreenshots    *float32                                  `json:"repositoriesWithAttachScreenshots,omitempty"`
+		RepositoriesWithAutofix              *float32                                  `json:"repositoriesWithAutofix,omitempty"`
+		RepositoriesWithoutAttachScreenshots *float32                                  `json:"repositoriesWithoutAttachScreenshots,omitempty"`
+		RepositoriesWithoutAutofix           *float32                                  `json:"repositoriesWithoutAutofix,omitempty"`
+		RepositoryScope                      *UserEventPayload594NextRepositoryScope   `json:"repositoryScope,omitempty"`
+	} `json:"next"`
+	Previous struct {
+		AttachScreenshots                    *UserEventPayload594PreviousAttachScreenshots `json:"attachScreenshots,omitempty"`
+		Autofix                              *UserEventPayload594PreviousAutofix           `json:"autofix,omitempty"`
+		Enabled                              UserEventPayload594PreviousEnabled            `json:"enabled"`
+		RepositoriesWithAttachScreenshots    *float32                                      `json:"repositoriesWithAttachScreenshots,omitempty"`
+		RepositoriesWithAutofix              *float32                                      `json:"repositoriesWithAutofix,omitempty"`
+		RepositoriesWithoutAttachScreenshots *float32                                      `json:"repositoriesWithoutAttachScreenshots,omitempty"`
+		RepositoriesWithoutAutofix           *float32                                      `json:"repositoriesWithoutAutofix,omitempty"`
+		RepositoryScope                      *UserEventPayload594PreviousRepositoryScope   `json:"repositoryScope,omitempty"`
+	} `json:"previous"`
+}
+
+// UserEventPayload594NextAttachScreenshots defines model for UserEvent.Payload.594.Next.AttachScreenshots.
+type UserEventPayload594NextAttachScreenshots bool
+
+// UserEventPayload594NextAutofix defines model for UserEvent.Payload.594.Next.Autofix.
+type UserEventPayload594NextAutofix bool
+
+// UserEventPayload594NextEnabled defines model for UserEvent.Payload.594.Next.Enabled.
+type UserEventPayload594NextEnabled bool
+
+// UserEventPayload594NextRepositoryScope defines model for UserEvent.Payload.594.Next.RepositoryScope.
+type UserEventPayload594NextRepositoryScope string
+
+// UserEventPayload594PreviousAttachScreenshots defines model for UserEvent.Payload.594.Previous.AttachScreenshots.
+type UserEventPayload594PreviousAttachScreenshots bool
+
+// UserEventPayload594PreviousAutofix defines model for UserEvent.Payload.594.Previous.Autofix.
+type UserEventPayload594PreviousAutofix bool
+
+// UserEventPayload594PreviousEnabled defines model for UserEvent.Payload.594.Previous.Enabled.
+type UserEventPayload594PreviousEnabled bool
+
+// UserEventPayload594PreviousRepositoryScope defines model for UserEvent.Payload.594.Previous.RepositoryScope.
+type UserEventPayload594PreviousRepositoryScope string
+
+// UserEventPayload595 The payload of the event, if requested.
+type UserEventPayload595 struct {
 	Amount               string  `json:"amount"`
 	Currency             string  `json:"currency"`
 	ExpiresAt            string  `json:"expiresAt"`
 	TrialCreditsIssuedAt float32 `json:"trialCreditsIssuedAt"`
 }
 
-// UserEventPayload595 The payload of the event, if requested.
-type UserEventPayload595 struct {
+// UserEventPayload596 The payload of the event, if requested.
+type UserEventPayload596 struct {
 	AutomationId   string                     `json:"automationId"`
-	Outcome        UserEventPayload595Outcome `json:"outcome"`
+	Outcome        UserEventPayload596Outcome `json:"outcome"`
 	PlanTemplateId string                     `json:"planTemplateId"`
 }
 
-// UserEventPayload595Outcome defines model for UserEvent.Payload.595.Outcome.
-type UserEventPayload595Outcome string
+// UserEventPayload596Outcome defines model for UserEvent.Payload.596.Outcome.
+type UserEventPayload596Outcome string
 
-// UserEventPayload596 The payload of the event, if requested.
-type UserEventPayload596 struct {
+// UserEventPayload597 The payload of the event, if requested.
+type UserEventPayload597 struct {
 	EventId    string  `json:"eventId"`
 	OccurredAt float32 `json:"occurredAt"`
 	SessionId  string  `json:"sessionId"`
@@ -18026,8 +18069,8 @@ type UserEventPayload596 struct {
 	Surface string `json:"surface"`
 }
 
-// UserEventPayload597 The payload of the event, if requested.
-type UserEventPayload597 struct {
+// UserEventPayload598 The payload of the event, if requested.
+type UserEventPayload598 struct {
 	ElevatedScopeCount float32 `json:"elevatedScopeCount"`
 
 	// ElevatedScopes Requested Vercel scopes that are not included in the baseline token.
@@ -18056,8 +18099,8 @@ type UserEventPayload597 struct {
 	Surface string `json:"surface"`
 }
 
-// UserEventPayload598 The payload of the event, if requested.
-type UserEventPayload598 struct {
+// UserEventPayload599 The payload of the event, if requested.
+type UserEventPayload599 struct {
 	ElevatedScopeCount float32 `json:"elevatedScopeCount"`
 
 	// ElevatedScopes Requested Vercel scopes that are not included in the baseline token.
@@ -18072,7 +18115,7 @@ type UserEventPayload598 struct {
 	// MergedScopes Baseline plus elevated Vercel scopes used when minting scoped tokens.
 	MergedScopes        []string                   `json:"mergedScopes"`
 	OccurredAt          float32                    `json:"occurredAt"`
-	Outcome             UserEventPayload598Outcome `json:"outcome"`
+	Outcome             UserEventPayload599Outcome `json:"outcome"`
 	PlanId              string                     `json:"planId"`
 	Reason              string                     `json:"reason"`
 	RequestedScopeCount float32                    `json:"requestedScopeCount"`
@@ -18088,51 +18131,13 @@ type UserEventPayload598 struct {
 	Surface string `json:"surface"`
 }
 
-// UserEventPayload598Outcome defines model for UserEvent.Payload.598.Outcome.
-type UserEventPayload598Outcome string
-
-// UserEventPayload599 The payload of the event, if requested.
-type UserEventPayload599 struct {
-	BranchRef *string `json:"branchRef"`
-	CommitSha *string `json:"commitSha,omitempty"`
-
-	// DeploymentId Null for a repository's findings and those of an undeployed commit.
-	DeploymentId *string `json:"deploymentId"`
-
-	// Environment Null for a repository's findings.
-	Environment       *string  `json:"environment"`
-	EventId           string   `json:"eventId"`
-	FindingId         string   `json:"findingId"`
-	FindingNumber     float32  `json:"findingNumber"`
-	OccurredAt        float32  `json:"occurredAt"`
-	PullRequestNumber *float32 `json:"pullRequestNumber,omitempty"`
-
-	// Repository The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.
-	Repository *string `json:"repository,omitempty"`
-	SessionId  string  `json:"sessionId"`
-
-	// SessionKind Currently emitted session kinds: chat, investigation.
-	SessionKind string `json:"sessionKind"`
-	Severity    string `json:"severity"`
-
-	// Surface Currently emitted surfaces: dashboard, internal, slack, automation, github.
-	Surface  string `json:"surface"`
-	TargetId string `json:"targetId"`
-
-	// TargetKind A repository's findings are in code no project runs.
-	TargetKind         UserEventPayload599TargetKind `json:"targetKind"`
-	TargetName         string                        `json:"targetName"`
-	VulnerabilityClass string                        `json:"vulnerabilityClass"`
-}
-
-// UserEventPayload599TargetKind A repository's findings are in code no project runs.
-type UserEventPayload599TargetKind string
+// UserEventPayload599Outcome defines model for UserEvent.Payload.599.Outcome.
+type UserEventPayload599Outcome string
 
 // UserEventPayload600 The payload of the event, if requested.
 type UserEventPayload600 struct {
-	BranchRef   *string                        `json:"branchRef"`
-	CloseReason UserEventPayload600CloseReason `json:"closeReason"`
-	CommitSha   *string                        `json:"commitSha,omitempty"`
+	BranchRef *string `json:"branchRef"`
+	CommitSha *string `json:"commitSha,omitempty"`
 
 	// DeploymentId Null for a repository's findings and those of an undeployed commit.
 	DeploymentId *string `json:"deploymentId"`
@@ -18163,20 +18168,17 @@ type UserEventPayload600 struct {
 	VulnerabilityClass string                        `json:"vulnerabilityClass"`
 }
 
-// UserEventPayload600CloseReason defines model for UserEvent.Payload.600.CloseReason.
-type UserEventPayload600CloseReason string
-
 // UserEventPayload600TargetKind A repository's findings are in code no project runs.
 type UserEventPayload600TargetKind string
 
 // UserEventPayload601 The payload of the event, if requested.
 type UserEventPayload601 struct {
-	BranchRef *string `json:"branchRef"`
-	CommitSha *string `json:"commitSha,omitempty"`
+	BranchRef   *string                        `json:"branchRef"`
+	CloseReason UserEventPayload601CloseReason `json:"closeReason"`
+	CommitSha   *string                        `json:"commitSha,omitempty"`
 
 	// DeploymentId Null for a repository's findings and those of an undeployed commit.
-	DeploymentId    *string                            `json:"deploymentId"`
-	DismissalReason UserEventPayload601DismissalReason `json:"dismissalReason"`
+	DeploymentId *string `json:"deploymentId"`
 
 	// Environment Null for a repository's findings.
 	Environment       *string  `json:"environment"`
@@ -18204,8 +18206,8 @@ type UserEventPayload601 struct {
 	VulnerabilityClass string                        `json:"vulnerabilityClass"`
 }
 
-// UserEventPayload601DismissalReason defines model for UserEvent.Payload.601.DismissalReason.
-type UserEventPayload601DismissalReason string
+// UserEventPayload601CloseReason defines model for UserEvent.Payload.601.CloseReason.
+type UserEventPayload601CloseReason string
 
 // UserEventPayload601TargetKind A repository's findings are in code no project runs.
 type UserEventPayload601TargetKind string
@@ -18216,19 +18218,16 @@ type UserEventPayload602 struct {
 	CommitSha *string `json:"commitSha,omitempty"`
 
 	// DeploymentId Null for a repository's findings and those of an undeployed commit.
-	DeploymentId *string `json:"deploymentId"`
+	DeploymentId    *string                            `json:"deploymentId"`
+	DismissalReason UserEventPayload602DismissalReason `json:"dismissalReason"`
 
 	// Environment Null for a repository's findings.
-	Environment          *string                    `json:"environment"`
-	EventId              string                     `json:"eventId"`
-	FindingId            string                     `json:"findingId"`
-	FindingNumber        float32                    `json:"findingNumber"`
-	FixCommitSha         *string                    `json:"fixCommitSha"`
-	FixPullRequestNumber float32                    `json:"fixPullRequestNumber"`
-	FixRepository        string                     `json:"fixRepository"`
-	OccurredAt           float32                    `json:"occurredAt"`
-	Outcome              UserEventPayload602Outcome `json:"outcome"`
-	PullRequestNumber    *float32                   `json:"pullRequestNumber,omitempty"`
+	Environment       *string  `json:"environment"`
+	EventId           string   `json:"eventId"`
+	FindingId         string   `json:"findingId"`
+	FindingNumber     float32  `json:"findingNumber"`
+	OccurredAt        float32  `json:"occurredAt"`
+	PullRequestNumber *float32 `json:"pullRequestNumber,omitempty"`
 
 	// Repository The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.
 	Repository *string `json:"repository,omitempty"`
@@ -18248,40 +18247,84 @@ type UserEventPayload602 struct {
 	VulnerabilityClass string                        `json:"vulnerabilityClass"`
 }
 
-// UserEventPayload602Outcome defines model for UserEvent.Payload.602.Outcome.
-type UserEventPayload602Outcome string
+// UserEventPayload602DismissalReason defines model for UserEvent.Payload.602.DismissalReason.
+type UserEventPayload602DismissalReason string
 
 // UserEventPayload602TargetKind A repository's findings are in code no project runs.
 type UserEventPayload602TargetKind string
 
 // UserEventPayload603 The payload of the event, if requested.
 type UserEventPayload603 struct {
+	BranchRef *string `json:"branchRef"`
+	CommitSha *string `json:"commitSha,omitempty"`
+
+	// DeploymentId Null for a repository's findings and those of an undeployed commit.
+	DeploymentId *string `json:"deploymentId"`
+
+	// Environment Null for a repository's findings.
+	Environment          *string                    `json:"environment"`
+	EventId              string                     `json:"eventId"`
+	FindingId            string                     `json:"findingId"`
+	FindingNumber        float32                    `json:"findingNumber"`
+	FixCommitSha         *string                    `json:"fixCommitSha"`
+	FixPullRequestNumber float32                    `json:"fixPullRequestNumber"`
+	FixRepository        string                     `json:"fixRepository"`
+	OccurredAt           float32                    `json:"occurredAt"`
+	Outcome              UserEventPayload603Outcome `json:"outcome"`
+	PullRequestNumber    *float32                   `json:"pullRequestNumber,omitempty"`
+
+	// Repository The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.
+	Repository *string `json:"repository,omitempty"`
+	SessionId  string  `json:"sessionId"`
+
+	// SessionKind Currently emitted session kinds: chat, investigation.
+	SessionKind string `json:"sessionKind"`
+	Severity    string `json:"severity"`
+
+	// Surface Currently emitted surfaces: dashboard, internal, slack, automation, github.
+	Surface  string `json:"surface"`
+	TargetId string `json:"targetId"`
+
+	// TargetKind A repository's findings are in code no project runs.
+	TargetKind         UserEventPayload603TargetKind `json:"targetKind"`
+	TargetName         string                        `json:"targetName"`
+	VulnerabilityClass string                        `json:"vulnerabilityClass"`
+}
+
+// UserEventPayload603Outcome defines model for UserEvent.Payload.603.Outcome.
+type UserEventPayload603Outcome string
+
+// UserEventPayload603TargetKind A repository's findings are in code no project runs.
+type UserEventPayload603TargetKind string
+
+// UserEventPayload604 The payload of the event, if requested.
+type UserEventPayload604 struct {
 	EventId     string  `json:"eventId"`
 	OccurredAt  float32 `json:"occurredAt"`
 	ProjectId   *string `json:"projectId"`
 	ProjectName *string `json:"projectName,omitempty"`
 }
 
-// UserEventPayload604 The payload of the event, if requested.
-type UserEventPayload604 struct {
+// UserEventPayload605 The payload of the event, if requested.
+type UserEventPayload605 struct {
 	DeploymentId string  `json:"deploymentId"`
 	ProjectId    string  `json:"projectId"`
 	ProjectName  *string `json:"projectName,omitempty"`
 	RunId        string  `json:"runId"`
 }
 
-// UserEventPayload605 The payload of the event, if requested.
-type UserEventPayload605 struct {
+// UserEventPayload606 The payload of the event, if requested.
+type UserEventPayload606 struct {
 	Domain    string `json:"domain"`
 	ProjectId string `json:"projectId"`
 }
 
-// UserEventPayload606 The payload of the event, if requested.
-type UserEventPayload606 struct {
+// UserEventPayload607 The payload of the event, if requested.
+type UserEventPayload607 struct {
 	// App optional since entries prior to 2025-10-13 do not contain app information
 	App *struct {
 		ClientAuthenticationUsed struct {
-			Method   UserEventPayload606AppClientAuthenticationUsedMethod `json:"method"`
+			Method   UserEventPayload607AppClientAuthenticationUsedMethod `json:"method"`
 			SecretId *string                                              `json:"secretId,omitempty"`
 		} `json:"clientAuthenticationUsed"`
 		ClientId string `json:"clientId"`
@@ -18295,7 +18338,7 @@ type UserEventPayload606 struct {
 
 	// AtTTL access_token TTL
 	AtTTL      float32                       `json:"atTTL"`
-	AuthMethod UserEventPayload606AuthMethod `json:"authMethod"`
+	AuthMethod UserEventPayload607AuthMethod `json:"authMethod"`
 
 	// Geolocation optional since entries prior to 2026-04-23 do not contain this field
 	Geolocation *struct {
@@ -18316,10 +18359,10 @@ type UserEventPayload606 struct {
 		} `json:"most_specific_subdivision,omitempty"`
 		RegionName *string `json:"regionName,omitempty"`
 	} `json:"geolocation,omitempty"`
-	GrantType UserEventPayload606GrantType `json:"grantType"`
+	GrantType UserEventPayload607GrantType `json:"grantType"`
 
 	// IncludesRefreshToken optional since entries prior to 2025-10-13 do not contain this field
-	IncludesRefreshToken *UserEventPayload606IncludesRefreshToken `json:"includesRefreshToken,omitempty"`
+	IncludesRefreshToken *UserEventPayload607IncludesRefreshToken `json:"includesRefreshToken,omitempty"`
 
 	// Ip optional since entries prior to 2026-04-23 do not contain this field
 	Ip *string `json:"ip,omitempty"`
@@ -18340,7 +18383,7 @@ type UserEventPayload606 struct {
 	PublicId *string `json:"publicId,omitempty"`
 
 	// RefreshTokenPrefix optional; only present when a refresh token was issued (offline_access).
-	RefreshTokenPrefix *UserEventPayload606RefreshTokenPrefix `json:"refreshTokenPrefix,omitempty"`
+	RefreshTokenPrefix *UserEventPayload607RefreshTokenPrefix `json:"refreshTokenPrefix,omitempty"`
 
 	// RefreshTokenPublicId optional; only present when a refresh token was issued (offline_access).
 	RefreshTokenPublicId *string `json:"refreshTokenPublicId,omitempty"`
@@ -18356,7 +18399,7 @@ type UserEventPayload606 struct {
 	SessionId *string `json:"sessionId,omitempty"`
 
 	// TokenPrefix optional since entries prior to 2026-04-23 do not contain this field
-	TokenPrefix *UserEventPayload606TokenPrefix `json:"tokenPrefix,omitempty"`
+	TokenPrefix *UserEventPayload607TokenPrefix `json:"tokenPrefix,omitempty"`
 
 	// TokenSuffix optional since entries prior to 2026-04-23 do not contain this field
 	TokenSuffix *string `json:"tokenSuffix,omitempty"`
@@ -18365,26 +18408,26 @@ type UserEventPayload606 struct {
 	UserAgent *string `json:"userAgent,omitempty"`
 }
 
-// UserEventPayload606AppClientAuthenticationUsedMethod defines model for UserEvent.Payload.606.App.ClientAuthenticationUsed.Method.
-type UserEventPayload606AppClientAuthenticationUsedMethod string
+// UserEventPayload607AppClientAuthenticationUsedMethod defines model for UserEvent.Payload.607.App.ClientAuthenticationUsed.Method.
+type UserEventPayload607AppClientAuthenticationUsedMethod string
 
-// UserEventPayload606AuthMethod defines model for UserEvent.Payload.606.AuthMethod.
-type UserEventPayload606AuthMethod string
+// UserEventPayload607AuthMethod defines model for UserEvent.Payload.607.AuthMethod.
+type UserEventPayload607AuthMethod string
 
-// UserEventPayload606GrantType defines model for UserEvent.Payload.606.GrantType.
-type UserEventPayload606GrantType string
+// UserEventPayload607GrantType defines model for UserEvent.Payload.607.GrantType.
+type UserEventPayload607GrantType string
 
-// UserEventPayload606IncludesRefreshToken optional since entries prior to 2025-10-13 do not contain this field
-type UserEventPayload606IncludesRefreshToken bool
+// UserEventPayload607IncludesRefreshToken optional since entries prior to 2025-10-13 do not contain this field
+type UserEventPayload607IncludesRefreshToken bool
 
-// UserEventPayload606RefreshTokenPrefix optional; only present when a refresh token was issued (offline_access).
-type UserEventPayload606RefreshTokenPrefix string
+// UserEventPayload607RefreshTokenPrefix optional; only present when a refresh token was issued (offline_access).
+type UserEventPayload607RefreshTokenPrefix string
 
-// UserEventPayload606TokenPrefix optional since entries prior to 2026-04-23 do not contain this field
-type UserEventPayload606TokenPrefix string
+// UserEventPayload607TokenPrefix optional since entries prior to 2026-04-23 do not contain this field
+type UserEventPayload607TokenPrefix string
 
-// UserEventPayload607 The payload of the event, if requested.
-type UserEventPayload607 struct {
+// UserEventPayload608 The payload of the event, if requested.
+type UserEventPayload608 struct {
 	AppName *string `json:"appName,omitempty"`
 
 	// Policy A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
@@ -18397,7 +18440,7 @@ type UserEventPayload607 struct {
 			Name   string `json:"name"`
 			Values []struct {
 				Value     string                                         `json:"value"`
-				Wildcards UserEventPayload607PolicyClaimsValuesWildcards `json:"wildcards"`
+				Wildcards UserEventPayload608PolicyClaimsValuesWildcards `json:"wildcards"`
 			} `json:"values"`
 		} `json:"claims"`
 		ClientId string `json:"clientId"`
@@ -18424,11 +18467,11 @@ type UserEventPayload607 struct {
 	} `json:"policy"`
 }
 
-// UserEventPayload607PolicyClaimsValuesWildcards defines model for UserEvent.Payload.607.Policy.Claims.Values.Wildcards.
-type UserEventPayload607PolicyClaimsValuesWildcards bool
+// UserEventPayload608PolicyClaimsValuesWildcards defines model for UserEvent.Payload.608.Policy.Claims.Values.Wildcards.
+type UserEventPayload608PolicyClaimsValuesWildcards bool
 
-// UserEventPayload608 The payload of the event, if requested.
-type UserEventPayload608 struct {
+// UserEventPayload609 The payload of the event, if requested.
+type UserEventPayload609 struct {
 	// After A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints' public response shape.
 	After struct {
 		// AccessTokenTtl Access token lifetime in seconds, or `null` when the app's default applies. Absent on events recorded before policies could set one.
@@ -18439,7 +18482,7 @@ type UserEventPayload608 struct {
 			Name   string `json:"name"`
 			Values []struct {
 				Value     string                                        `json:"value"`
-				Wildcards UserEventPayload608AfterClaimsValuesWildcards `json:"wildcards"`
+				Wildcards UserEventPayload609AfterClaimsValuesWildcards `json:"wildcards"`
 			} `json:"values"`
 		} `json:"claims"`
 		ClientId string `json:"clientId"`
@@ -18476,7 +18519,7 @@ type UserEventPayload608 struct {
 			Name   string `json:"name"`
 			Values []struct {
 				Value     string                                         `json:"value"`
-				Wildcards UserEventPayload608BeforeClaimsValuesWildcards `json:"wildcards"`
+				Wildcards UserEventPayload609BeforeClaimsValuesWildcards `json:"wildcards"`
 			} `json:"values"`
 		} `json:"claims"`
 		ClientId string `json:"clientId"`
@@ -18503,14 +18546,14 @@ type UserEventPayload608 struct {
 	} `json:"before"`
 }
 
-// UserEventPayload608AfterClaimsValuesWildcards defines model for UserEvent.Payload.608.After.Claims.Values.Wildcards.
-type UserEventPayload608AfterClaimsValuesWildcards bool
+// UserEventPayload609AfterClaimsValuesWildcards defines model for UserEvent.Payload.609.After.Claims.Values.Wildcards.
+type UserEventPayload609AfterClaimsValuesWildcards bool
 
-// UserEventPayload608BeforeClaimsValuesWildcards defines model for UserEvent.Payload.608.Before.Claims.Values.Wildcards.
-type UserEventPayload608BeforeClaimsValuesWildcards bool
+// UserEventPayload609BeforeClaimsValuesWildcards defines model for UserEvent.Payload.609.Before.Claims.Values.Wildcards.
+type UserEventPayload609BeforeClaimsValuesWildcards bool
 
-// UserEventPayload609 The payload of the event, if requested.
-type UserEventPayload609 struct {
+// UserEventPayload610 The payload of the event, if requested.
+type UserEventPayload610 struct {
 	CreatedByParentTeamId *string `json:"createdByParentTeamId,omitempty"`
 
 	// ExpiresAt Unix epoch milliseconds. Absent when the token never expires.
@@ -18535,20 +18578,20 @@ type UserEventPayload609 struct {
 	} `json:"geolocation,omitempty"`
 
 	// HasAuthorizationDetails Whether the token was issued with RFC 9396 authorization details.
-	HasAuthorizationDetails *UserEventPayload609HasAuthorizationDetails `json:"hasAuthorizationDetails,omitempty"`
+	HasAuthorizationDetails *UserEventPayload610HasAuthorizationDetails `json:"hasAuthorizationDetails,omitempty"`
 	Ip                      *string                                     `json:"ip,omitempty"`
 
 	// OrganizationId Present when the token is an Organization token.
 	OrganizationId *string `json:"organizationId,omitempty"`
 
 	// OrganizationScope Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO.
-	OrganizationScope *UserEventPayload609OrganizationScope `json:"organizationScope,omitempty"`
+	OrganizationScope *UserEventPayload610OrganizationScope `json:"organizationScope,omitempty"`
 
 	// OrganizationSlug Present when the token is an Organization token.
 	OrganizationSlug *string `json:"organizationSlug,omitempty"`
 
 	// Origin How the token was issued. Always `'manual'` for explicit PAT creation.
-	Origin UserEventPayload609Origin `json:"origin"`
+	Origin UserEventPayload610Origin `json:"origin"`
 
 	// ProjectId Present when `scope` is `'project'`.
 	ProjectId *string `json:"projectId,omitempty"`
@@ -18557,13 +18600,13 @@ type UserEventPayload609 struct {
 	ProjectName *string `json:"projectName,omitempty"`
 
 	// ProjectScope Present when `scope` is `'project'`.
-	ProjectScope *UserEventPayload609ProjectScope `json:"projectScope,omitempty"`
+	ProjectScope *UserEventPayload610ProjectScope `json:"projectScope,omitempty"`
 	ReqId        *string                          `json:"reqId,omitempty"`
 	ReqUrl       *string                          `json:"reqUrl,omitempty"`
 
 	// Scope Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
-	Scope  UserEventPayload609Scope   `json:"scope"`
-	Source *UserEventPayload609Source `json:"source,omitempty"`
+	Scope  UserEventPayload610Scope   `json:"scope"`
+	Source *UserEventPayload610Source `json:"source,omitempty"`
 
 	// TeamId Present when `scope` is `'team'` or `'project'`.
 	TeamId *string `json:"teamId,omitempty"`
@@ -18578,40 +18621,40 @@ type UserEventPayload609 struct {
 	TokenName string `json:"tokenName"`
 
 	// TokenPrefix The token prefix used when showing a safe checksum-style fingerprint.
-	TokenPrefix *UserEventPayload609TokenPrefix `json:"tokenPrefix,omitempty"`
+	TokenPrefix *UserEventPayload610TokenPrefix `json:"tokenPrefix,omitempty"`
 
 	// TokenSuffix The token checksum suffix.
 	TokenSuffix *string `json:"tokenSuffix,omitempty"`
 	UserAgent   *string `json:"userAgent,omitempty"`
 }
 
-// UserEventPayload609HasAuthorizationDetails Whether the token was issued with RFC 9396 authorization details.
-type UserEventPayload609HasAuthorizationDetails bool
+// UserEventPayload610HasAuthorizationDetails Whether the token was issued with RFC 9396 authorization details.
+type UserEventPayload610HasAuthorizationDetails bool
 
-// UserEventPayload609OrganizationScope Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO.
-type UserEventPayload609OrganizationScope bool
+// UserEventPayload610OrganizationScope Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO.
+type UserEventPayload610OrganizationScope bool
 
-// UserEventPayload609Origin How the token was issued. Always `'manual'` for explicit PAT creation.
-type UserEventPayload609Origin string
+// UserEventPayload610Origin How the token was issued. Always `'manual'` for explicit PAT creation.
+type UserEventPayload610Origin string
 
-// UserEventPayload609ProjectScope Present when `scope` is `'project'`.
-type UserEventPayload609ProjectScope string
+// UserEventPayload610ProjectScope Present when `scope` is `'project'`.
+type UserEventPayload610ProjectScope string
 
-// UserEventPayload609Scope Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
-type UserEventPayload609Scope string
+// UserEventPayload610Scope Scope of the token: - `'user'`: full-account token (not tied to any team). - `'team'`: scoped to a single team. - `'project'`: scoped to a single project within a team.
+type UserEventPayload610Scope string
 
-// UserEventPayload609Source defines model for UserEvent.Payload.609.Source.
-type UserEventPayload609Source string
+// UserEventPayload610Source defines model for UserEvent.Payload.610.Source.
+type UserEventPayload610Source string
 
-// UserEventPayload609TokenPrefix The token prefix used when showing a safe checksum-style fingerprint.
-type UserEventPayload609TokenPrefix string
+// UserEventPayload610TokenPrefix The token prefix used when showing a safe checksum-style fingerprint.
+type UserEventPayload610TokenPrefix string
 
-// UserEventPayload610 The payload of the event, if requested.
-type UserEventPayload610 struct {
+// UserEventPayload611 The payload of the event, if requested.
+type UserEventPayload611 struct {
 	// ActorTokenId The token's public ID.
 	ActorTokenId          string                      `json:"actorTokenId"`
 	CreatedByParentTeamId *string                     `json:"createdByParentTeamId,omitempty"`
-	Expired               *UserEventPayload610Expired `json:"expired,omitempty"`
+	Expired               *UserEventPayload611Expired `json:"expired,omitempty"`
 	Geolocation           *struct {
 		City *struct {
 			Names struct {
@@ -18631,21 +18674,21 @@ type UserEventPayload610 struct {
 		RegionName *string `json:"regionName,omitempty"`
 	} `json:"geolocation,omitempty"`
 	Ip           *string                          `json:"ip,omitempty"`
-	Leaked       *UserEventPayload610Leaked       `json:"leaked,omitempty"`
-	LogoutSource *UserEventPayload610LogoutSource `json:"logoutSource,omitempty"`
+	Leaked       *UserEventPayload611Leaked       `json:"leaked,omitempty"`
+	LogoutSource *UserEventPayload611LogoutSource `json:"logoutSource,omitempty"`
 
 	// OrganizationId Present when the token is an Organization token.
 	OrganizationId *string `json:"organizationId,omitempty"`
 
 	// OrganizationSlug Present when the token is an Organization token.
 	OrganizationSlug *string                     `json:"organizationSlug,omitempty"`
-	Origin           *UserEventPayload610Origin  `json:"origin,omitempty"`
-	Reason           *UserEventPayload610Reason  `json:"reason,omitempty"`
+	Origin           *UserEventPayload611Origin  `json:"origin,omitempty"`
+	Reason           *UserEventPayload611Reason  `json:"reason,omitempty"`
 	ReqId            *string                     `json:"reqId,omitempty"`
 	ReqUrl           *string                     `json:"reqUrl,omitempty"`
-	Revoked          *UserEventPayload610Revoked `json:"revoked,omitempty"`
-	Scope            *UserEventPayload610Scope   `json:"scope,omitempty"`
-	Source           *UserEventPayload610Source  `json:"source,omitempty"`
+	Revoked          *UserEventPayload611Revoked `json:"revoked,omitempty"`
+	Scope            *UserEventPayload611Scope   `json:"scope,omitempty"`
+	Source           *UserEventPayload611Source  `json:"source,omitempty"`
 	TeamId           *string                     `json:"teamId,omitempty"`
 	TokenId          string                      `json:"tokenId"`
 	TokenName        string                      `json:"tokenName"`
@@ -18653,32 +18696,32 @@ type UserEventPayload610 struct {
 	UserAgent        *string                     `json:"userAgent,omitempty"`
 }
 
-// UserEventPayload610Expired defines model for UserEvent.Payload.610.Expired.
-type UserEventPayload610Expired bool
+// UserEventPayload611Expired defines model for UserEvent.Payload.611.Expired.
+type UserEventPayload611Expired bool
 
-// UserEventPayload610Leaked defines model for UserEvent.Payload.610.Leaked.
-type UserEventPayload610Leaked bool
+// UserEventPayload611Leaked defines model for UserEvent.Payload.611.Leaked.
+type UserEventPayload611Leaked bool
 
-// UserEventPayload610LogoutSource defines model for UserEvent.Payload.610.LogoutSource.
-type UserEventPayload610LogoutSource string
+// UserEventPayload611LogoutSource defines model for UserEvent.Payload.611.LogoutSource.
+type UserEventPayload611LogoutSource string
 
-// UserEventPayload610Origin defines model for UserEvent.Payload.610.Origin.
-type UserEventPayload610Origin string
+// UserEventPayload611Origin defines model for UserEvent.Payload.611.Origin.
+type UserEventPayload611Origin string
 
-// UserEventPayload610Reason defines model for UserEvent.Payload.610.Reason.
-type UserEventPayload610Reason string
+// UserEventPayload611Reason defines model for UserEvent.Payload.611.Reason.
+type UserEventPayload611Reason string
 
-// UserEventPayload610Revoked defines model for UserEvent.Payload.610.Revoked.
-type UserEventPayload610Revoked bool
+// UserEventPayload611Revoked defines model for UserEvent.Payload.611.Revoked.
+type UserEventPayload611Revoked bool
 
-// UserEventPayload610Scope defines model for UserEvent.Payload.610.Scope.
-type UserEventPayload610Scope string
+// UserEventPayload611Scope defines model for UserEvent.Payload.611.Scope.
+type UserEventPayload611Scope string
 
-// UserEventPayload610Source defines model for UserEvent.Payload.610.Source.
-type UserEventPayload610Source string
+// UserEventPayload611Source defines model for UserEvent.Payload.611.Source.
+type UserEventPayload611Source string
 
-// UserEventPayload611 The payload of the event, if requested.
-type UserEventPayload611 struct {
+// UserEventPayload612 The payload of the event, if requested.
+type UserEventPayload612 struct {
 	// ActorTokenId The token's public ID.
 	ActorTokenId string  `json:"actorTokenId"`
 	DeletedCount float32 `json:"deletedCount"`
@@ -19965,114 +20008,4 @@ type ListAiGatewayVirtualModelConfigsParams struct {
 
 	// Slug The Team slug to perform the request on behalf of.
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// ListAiGatewayVirtualModelConfigsParamsIncludeArchived defines parameters for ListAiGatewayVirtualModelConfigs.
-type ListAiGatewayVirtualModelConfigsParamsIncludeArchived string
-
-// DeleteAiGatewayVirtualModelConfigBySlugParams defines parameters for DeleteAiGatewayVirtualModelConfigBySlug.
-type DeleteAiGatewayVirtualModelConfigBySlugParams struct {
-	OwnerId         *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
-	UpdatedBy       *string `form:"updatedBy,omitempty" json:"updatedBy,omitempty"`
-	ActingIp        *string `form:"actingIp,omitempty" json:"actingIp,omitempty"`
-	ActingUserAgent *string `form:"actingUserAgent,omitempty" json:"actingUserAgent,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// GetAiGatewayVirtualModelConfigBySlugParams defines parameters for GetAiGatewayVirtualModelConfigBySlug.
-type GetAiGatewayVirtualModelConfigBySlugParams struct {
-	OwnerId *string `form:"ownerId,omitempty" json:"ownerId,omitempty"`
-
-	// TeamId The Team identifier to perform the request on behalf of.
-	TeamId *string `form:"teamId,omitempty" json:"teamId,omitempty"`
-
-	// Slug The Team slug to perform the request on behalf of.
-	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
-}
-
-// UpdateAiGatewayVirtualModelConfigBySlugJSONBody defines parameters for UpdateAiGatewayVirtualModelConfigBySlug.
-type UpdateAiGatewayVirtualModelConfigBySlugJSONBody struct {
-	// AllowFallbackFromFast Allow fallback from fast to standard providers on failure. `null` removes the stored value.
-	AllowFallbackFromFast *bool `json:"allowFallbackFromFast,omitempty"`
-
-	// ByokCredentialIds The BYOK credentials that this virtual model can use. `null` removes the stored value.
-	ByokCredentialIds *[]string `json:"byokCredentialIds,omitempty"`
-
-	// Caching Use caching if available. `@default` ignores the value from the inference request. `null` removes the stored value.
-	Caching *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyCaching `json:"caching,omitempty"`
-
-	// Deleted Set to `false` to restore a deleted virtual model.
-	Deleted     *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyDeleted `json:"deleted,omitempty"`
-	Description *string                                                 `json:"description,omitempty"`
-
-	// DisallowPromptTraining Only use providers that do not train on prompts. `null` removes the stored value.
-	DisallowPromptTraining *bool `json:"disallowPromptTraining,omitempty"`
-
-	// DisplayName The name shown in the UI.
-	DisplayName *string `json:"displayName,omitempty"`
-
-	// Has Limit providers to those with these features. `null` removes the stored value.
-	Has *[]UpdateAiGatewayVirtualModelConfigBySlugJSONBodyHas `json:"has,omitempty"`
-
-	// HipaaCompliant Only use HIPAA-compliant providers. `null` removes the stored value.
-	HipaaCompliant *bool `json:"hipaaCompliant,omitempty"`
-
-	// InferenceRegion The region that requests are pinned to. `null` removes the stored value.
-	InferenceRegion *struct {
-		// GeoRegion The geo zone, for example `us` or `eu`. Required when `scope` is `zone`.
-		GeoRegion *string `json:"geoRegion,omitempty"`
-
-		// Providers Region overrides for each provider, keyed by provider slug.
-		Providers *map[string]*struct {
-			// GeoRegion The geo zone, for example `us` or `eu`. Required when `scope` is `zone`.
-			GeoRegion *string `json:"geoRegion,omitempty"`
-
-			// Scope The pin scope: `zone` (a geo zone) or `global`.
-			Scope *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyInferenceRegionProvidersScope `json:"scope,omitempty"`
-		} `json:"providers,omitempty"`
-
-		// Scope The pin scope: `zone` (a geo zone) or `global`.
-		Scope *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyInferenceRegionScope `json:"scope,omitempty"`
-	} `json:"inferenceRegion,omitempty"`
-
-	// ModelSlug The model that the virtual model resolves to: a catalog model such as `openai/gpt-4o-mini`, or one of your team's private models as `private/<slug>`. Required on create.
-	ModelSlug *string `json:"modelSlug,omitempty"`
-
-	// Models The ordered fallback models, optionally led by one conditional `{ model, when }` entry.
-	Models *[]UpdateAiGatewayVirtualModelConfigBySlugJSONBody_Models_Item `json:"models,omitempty"`
-
-	// ObservabilityTags Observability tags attached to requests through this virtual model.
-	ObservabilityTags *[]string `json:"observabilityTags,omitempty"`
-
-	// ProviderOnly Restrict routing to these providers.
-	ProviderOnly *[]string `json:"providerOnly,omitempty"`
-
-	// ProviderOptions Provider-specific options, keyed by provider slug. The slug of one of your team's private providers is also valid. `null` removes the stored value.
-	ProviderOptions *map[string]map[string]interface{} `json:"providerOptions,omitempty"`
-
-	// ProviderOrder The providers to try, in order.
-	ProviderOrder *[]string `json:"providerOrder,omitempty"`
-
-	// ProviderTimeouts Provider timeouts in milliseconds. `@default` ignores the value from the inference request. `null` removes the stored value.
-	ProviderTimeouts *UpdateAiGatewayVirtualModelConfigBySlugJSONBody_ProviderTimeouts `json:"providerTimeouts,omitempty"`
-
-	// ServiceTier The service tier for providers that support it. `@default` ignores the value from the inference request. `null` removes the stored value.
-	ServiceTier *UpdateAiGatewayVirtualModelConfigBySlugJSONBodyServiceTier `json:"serviceTier,omitempty"`
-
-	// Sort Rank eligible providers by an attribute. `@default` ignores the value from the inference request. `null` removes the stored value.
-	Sort *UpdateAiGatewayVirtualModelConfigBySlugJSONBodySort `json:"sort,omitempty"`
-
-	// Speed Only use the fastest providers, with short timeouts. `null` removes the stored value.
-	Speed *UpdateAiGatewayVirtualModelConfigBySlugJSONBodySpeed `json:"speed,omitempty"`
-
-	// Status The lifecycle status: `draft`, `active`, or `archived`. Any value other than `active` stops it serving requests. Defaults to `active`.
-	Status *string `json:"status,omitempty"`
-
-	// ZeroDataRetention Only use providers with zero data retention. `null` removes the stored value.
-	ZeroDataRetention *bool `json:"zeroDataRetention,omitempty"`
 }

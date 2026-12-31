@@ -14,6 +14,175 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// FromCreateSandboxesV3JSONBodyNetworkPolicy0 overwrites any union data inside the CreateSandboxesV3JSONBody_NetworkPolicy as the provided CreateSandboxesV3JSONBodyNetworkPolicy0
+func (t *CreateSandboxesV3JSONBody_NetworkPolicy) FromCreateSandboxesV3JSONBodyNetworkPolicy0(v CreateSandboxesV3JSONBodyNetworkPolicy0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateSandboxesV3JSONBodyNetworkPolicy0 performs a merge with any union data inside the CreateSandboxesV3JSONBody_NetworkPolicy, using the provided CreateSandboxesV3JSONBodyNetworkPolicy0
+func (t *CreateSandboxesV3JSONBody_NetworkPolicy) MergeCreateSandboxesV3JSONBodyNetworkPolicy0(v CreateSandboxesV3JSONBodyNetworkPolicy0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateSandboxesV3JSONBodyNetworkPolicy1 returns the union data inside the CreateSandboxesV3JSONBody_NetworkPolicy as a CreateSandboxesV3JSONBodyNetworkPolicy1
+func (t CreateSandboxesV3JSONBody_NetworkPolicy) AsCreateSandboxesV3JSONBodyNetworkPolicy1() (CreateSandboxesV3JSONBodyNetworkPolicy1, error) {
+	var body CreateSandboxesV3JSONBodyNetworkPolicy1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateSandboxesV3JSONBodyNetworkPolicy1 overwrites any union data inside the CreateSandboxesV3JSONBody_NetworkPolicy as the provided CreateSandboxesV3JSONBodyNetworkPolicy1
+func (t *CreateSandboxesV3JSONBody_NetworkPolicy) FromCreateSandboxesV3JSONBodyNetworkPolicy1(v CreateSandboxesV3JSONBodyNetworkPolicy1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateSandboxesV3JSONBodyNetworkPolicy1 performs a merge with any union data inside the CreateSandboxesV3JSONBody_NetworkPolicy, using the provided CreateSandboxesV3JSONBodyNetworkPolicy1
+func (t *CreateSandboxesV3JSONBody_NetworkPolicy) MergeCreateSandboxesV3JSONBodyNetworkPolicy1(v CreateSandboxesV3JSONBodyNetworkPolicy1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateSandboxesV3JSONBody_NetworkPolicy) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateSandboxesV3JSONBody_NetworkPolicy) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateSandboxesV3JSONBodySnapshotExpiration0 returns the union data inside the CreateSandboxesV3JSONBody_SnapshotExpiration as a CreateSandboxesV3JSONBodySnapshotExpiration0
+func (t CreateSandboxesV3JSONBody_SnapshotExpiration) AsCreateSandboxesV3JSONBodySnapshotExpiration0() (CreateSandboxesV3JSONBodySnapshotExpiration0, error) {
+	var body CreateSandboxesV3JSONBodySnapshotExpiration0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateSandboxesV3JSONBodySnapshotExpiration0 overwrites any union data inside the CreateSandboxesV3JSONBody_SnapshotExpiration as the provided CreateSandboxesV3JSONBodySnapshotExpiration0
+func (t *CreateSandboxesV3JSONBody_SnapshotExpiration) FromCreateSandboxesV3JSONBodySnapshotExpiration0(v CreateSandboxesV3JSONBodySnapshotExpiration0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateSandboxesV3JSONBodySnapshotExpiration0 performs a merge with any union data inside the CreateSandboxesV3JSONBody_SnapshotExpiration, using the provided CreateSandboxesV3JSONBodySnapshotExpiration0
+func (t *CreateSandboxesV3JSONBody_SnapshotExpiration) MergeCreateSandboxesV3JSONBodySnapshotExpiration0(v CreateSandboxesV3JSONBodySnapshotExpiration0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateSandboxesV3JSONBodySnapshotExpiration1 returns the union data inside the CreateSandboxesV3JSONBody_SnapshotExpiration as a CreateSandboxesV3JSONBodySnapshotExpiration1
+func (t CreateSandboxesV3JSONBody_SnapshotExpiration) AsCreateSandboxesV3JSONBodySnapshotExpiration1() (CreateSandboxesV3JSONBodySnapshotExpiration1, error) {
+	var body CreateSandboxesV3JSONBodySnapshotExpiration1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateSandboxesV3JSONBodySnapshotExpiration1 overwrites any union data inside the CreateSandboxesV3JSONBody_SnapshotExpiration as the provided CreateSandboxesV3JSONBodySnapshotExpiration1
+func (t *CreateSandboxesV3JSONBody_SnapshotExpiration) FromCreateSandboxesV3JSONBodySnapshotExpiration1(v CreateSandboxesV3JSONBodySnapshotExpiration1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateSandboxesV3JSONBodySnapshotExpiration1 performs a merge with any union data inside the CreateSandboxesV3JSONBody_SnapshotExpiration, using the provided CreateSandboxesV3JSONBodySnapshotExpiration1
+func (t *CreateSandboxesV3JSONBody_SnapshotExpiration) MergeCreateSandboxesV3JSONBodySnapshotExpiration1(v CreateSandboxesV3JSONBodySnapshotExpiration1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateSandboxesV3JSONBody_SnapshotExpiration) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateSandboxesV3JSONBody_SnapshotExpiration) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsCreateSandboxesV3JSONBodySource0 returns the union data inside the CreateSandboxesV3JSONBody_Source as a CreateSandboxesV3JSONBodySource0
+func (t CreateSandboxesV3JSONBody_Source) AsCreateSandboxesV3JSONBodySource0() (CreateSandboxesV3JSONBodySource0, error) {
+	var body CreateSandboxesV3JSONBodySource0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateSandboxesV3JSONBodySource0 overwrites any union data inside the CreateSandboxesV3JSONBody_Source as the provided CreateSandboxesV3JSONBodySource0
+func (t *CreateSandboxesV3JSONBody_Source) FromCreateSandboxesV3JSONBodySource0(v CreateSandboxesV3JSONBodySource0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateSandboxesV3JSONBodySource0 performs a merge with any union data inside the CreateSandboxesV3JSONBody_Source, using the provided CreateSandboxesV3JSONBodySource0
+func (t *CreateSandboxesV3JSONBody_Source) MergeCreateSandboxesV3JSONBodySource0(v CreateSandboxesV3JSONBodySource0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateSandboxesV3JSONBodySource1 returns the union data inside the CreateSandboxesV3JSONBody_Source as a CreateSandboxesV3JSONBodySource1
+func (t CreateSandboxesV3JSONBody_Source) AsCreateSandboxesV3JSONBodySource1() (CreateSandboxesV3JSONBodySource1, error) {
+	var body CreateSandboxesV3JSONBodySource1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateSandboxesV3JSONBodySource1 overwrites any union data inside the CreateSandboxesV3JSONBody_Source as the provided CreateSandboxesV3JSONBodySource1
+func (t *CreateSandboxesV3JSONBody_Source) FromCreateSandboxesV3JSONBodySource1(v CreateSandboxesV3JSONBodySource1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateSandboxesV3JSONBodySource1 performs a merge with any union data inside the CreateSandboxesV3JSONBody_Source, using the provided CreateSandboxesV3JSONBodySource1
+func (t *CreateSandboxesV3JSONBody_Source) MergeCreateSandboxesV3JSONBodySource1(v CreateSandboxesV3JSONBodySource1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsCreateSandboxesV3JSONBodySource2 returns the union data inside the CreateSandboxesV3JSONBody_Source as a CreateSandboxesV3JSONBodySource2
 func (t CreateSandboxesV3JSONBody_Source) AsCreateSandboxesV3JSONBodySource2() (CreateSandboxesV3JSONBodySource2, error) {
 	var body CreateSandboxesV3JSONBodySource2
@@ -11998,6 +12167,13 @@ type ClientInterface interface {
 	// Corresponds with PATCH /ai-gateway/virtual-model-configs/{vmcSlug} (the `UpdateAiGatewayVirtualModelConfigBySlug` operationId).
 	UpdateAiGatewayVirtualModelConfigBySlug(ctx context.Context, vmcSlug string, params *UpdateAiGatewayVirtualModelConfigBySlugParams, body UpdateAiGatewayVirtualModelConfigBySlugJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetUrlProtectionBypass Get the shareable links for a URL
+	//
+	// Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.
+	//
+	// Corresponds with GET /aliases/{id}/protection-bypass (the `GetUrlProtectionBypass` operationId).
+	GetUrlProtectionBypass(ctx context.Context, id string, params *GetUrlProtectionBypassParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PatchUrlProtectionBypassWithBody Update the protection bypass for a URL
 	//
 	// Update the protection bypass for the alias or deployment URL (used for user access & comment access for deployments). Used as shareable links and user scoped access for Vercel Authentication and also to allow external (logged in) people to comment on previews for Preview Comments (next-live-mode).
@@ -18632,6 +18808,23 @@ func (c *Client) UpdateAiGatewayVirtualModelConfigBySlug(ctx context.Context, vm
 	return c.Client.Do(req)
 }
 
+// GetUrlProtectionBypass Get the shareable links for a URL
+//
+// Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.
+//
+// Corresponds with GET /aliases/{id}/protection-bypass (the `GetUrlProtectionBypass` operationId).
+func (c *Client) GetUrlProtectionBypass(ctx context.Context, id string, params *GetUrlProtectionBypassParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetUrlProtectionBypassRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PatchUrlProtectionBypassWithBody Update the protection bypass for a URL
 //
 // Update the protection bypass for the alias or deployment URL (used for user access & comment access for deployments). Used as shareable links and user scoped access for Vercel Authentication and also to allow external (logged in) people to comment on previews for Preview Comments (next-live-mode).
@@ -19811,200 +20004,6 @@ func (c *Client) CreateNetwork(ctx context.Context, params *CreateNetworkParams,
 // Corresponds with DELETE /v1/connect/networks/{networkId} (the `DeleteNetwork` operationId).
 func (c *Client) DeleteNetwork(ctx context.Context, networkId string, params *DeleteNetworkParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteNetworkRequest(c.Server, networkId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ReadNetwork Read a Secure Compute network
-//
-// Allows to read a Secure Compute network.
-//
-// Corresponds with GET /v1/connect/networks/{networkId} (the `ReadNetwork` operationId).
-func (c *Client) ReadNetwork(ctx context.Context, networkId string, params *ReadNetworkParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewReadNetworkRequest(c.Server, networkId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateNetworkWithBody Update a Secure Compute network
-//
-// Allows to update a Secure Compute network.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/connect/networks/{networkId} (the `UpdateNetwork` operationId).
-func (c *Client) UpdateNetworkWithBody(ctx context.Context, networkId string, params *UpdateNetworkParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateNetworkRequestWithBody(c.Server, networkId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateNetwork Update a Secure Compute network
-//
-// Allows to update a Secure Compute network.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /v1/connect/networks/{networkId} (the `UpdateNetwork` operationId).
-func (c *Client) UpdateNetwork(ctx context.Context, networkId string, params *UpdateNetworkParams, body UpdateNetworkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateNetworkRequest(c.Server, networkId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetConnectorTokenWithBody Get a Connect token
-//
-// Get an access token for a connector identified by the path parameter and scoped to the requester.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/connect/token/{connector} (the `GetConnectorToken` operationId).
-func (c *Client) GetConnectorTokenWithBody(ctx context.Context, connector string, params *GetConnectorTokenParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetConnectorTokenRequestWithBody(c.Server, connector, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetConnectorToken Get a Connect token
-//
-// Get an access token for a connector identified by the path parameter and scoped to the requester.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/connect/token/{connector} (the `GetConnectorToken` operationId).
-func (c *Client) GetConnectorToken(ctx context.Context, connector string, params *GetConnectorTokenParams, body GetConnectorTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetConnectorTokenRequest(c.Server, connector, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetAllChecks Deprecated:
-// . Retrieve a list of all checks
-//
-// List all of the checks created for a deployment.
-//
-// Corresponds with GET /v1/deployments/{deploymentId}/checks (the `GetAllChecks` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) GetAllChecks(ctx context.Context, deploymentId string, params *GetAllChecksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAllChecksRequest(c.Server, deploymentId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateCheckWithBody Deprecated:
-// . Creates a new Check
-//
-// Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /v1/deployments/{deploymentId}/checks (the `CreateCheck` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) CreateCheckWithBody(ctx context.Context, deploymentId string, params *CreateCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCheckRequestWithBody(c.Server, deploymentId, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateCheck Deprecated:
-// . Creates a new Check
-//
-// Creates a new check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /v1/deployments/{deploymentId}/checks (the `CreateCheck` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) CreateCheck(ctx context.Context, deploymentId string, params *CreateCheckParams, body CreateCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCheckRequest(c.Server, deploymentId, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetCheck Deprecated:
-// . Get a single check
-//
-// Return a detailed response for a single check.
-//
-// Corresponds with GET /v1/deployments/{deploymentId}/checks/{checkId} (the `GetCheck` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) GetCheck(ctx context.Context, deploymentId string, checkId string, params *GetCheckParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetCheckRequest(c.Server, deploymentId, checkId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdateCheckWithBody Deprecated:
-// . Update a check
-//
-// Update an existing check. This endpoint must be called with an OAuth2 or it will produce a 400 error.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /v1/deployments/{deploymentId}/checks/{checkId} (the `UpdateCheck` operationId).
-// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-func (c *Client) UpdateCheckWithBody(ctx context.Context, deploymentId string, checkId string, params *UpdateCheckParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCheckRequestWithBody(c.Server, deploymentId, checkId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
